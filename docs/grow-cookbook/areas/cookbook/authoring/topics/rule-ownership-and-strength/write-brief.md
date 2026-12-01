@@ -207,3 +207,13 @@ RESULT: NOT CLEAN — 1 failing check.
 
 lint: fail 1
 ````
+
+## Round 2 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none
+
+Disputes so far (disputes.md):
+
+- R1.1: registering the guideline in `cookbook/index.json` and regenerating `guidelines/INDEX.md` (and the lint FM-03 failure it causes) is not the draft's to fix: the write brief says "Edit only the draft", the author's role forbids touching indexes ("Touch indexes, `triggers.yaml`, or approval metadata | That is the cookbook's file-management job, not authoring"; Method step 6), and conventions.md assigns the index entry to `cookr update` at integration; no text in the guideline can change it, so it belongs to the integrate stage
