@@ -6,6 +6,7 @@ Research: {{repo}}/{{artifact}}/research/research.md and research.json. Write
 from these alone: not from the current text, the devteam's text or memory.
 Second check: {{topic_dir}}/second-check.md (its corrections are below).
 Owner list: {{topic_dir}}/owner-list.md.
+Routing: {{topic_dir}}/routing.md (what the rules settled; below).
 cookr, this checkout's own (never an installed one): {{cookr}} <command>
 
 {{criteria}}
@@ -54,3 +55,6 @@ Second-check corrections, citation dropped (the claim stands; its strength is un
 
 Owner list:
 {{owner}}
+
+Routing:
+{{routing}}

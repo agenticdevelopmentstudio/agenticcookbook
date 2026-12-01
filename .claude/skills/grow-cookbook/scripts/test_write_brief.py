@@ -30,7 +30,7 @@ def test_every_prompt_carries_date_privacy_and_cookr_line():
         values = common(artifact=ARTIFACT, topic="feature-flags", topic_dir="/t", kind="existing",
                         claims="- a", reviews="r", diff="d", round="2", lint_rule="", open="- R1.1: x",
                         base="abc", copies="", last_run="out", verdicts="v", refuted="r", dropped="d",
-                        owner="o", frontmatter="f", max_rounds="3")
+                        owner="o", routing="g", frontmatter="f", max_rounds="3")
         text = wb.fill(name, values)
         assert "{{" not in text, name
         assert "2026-11-16" in text, name
@@ -93,14 +93,22 @@ def test_write_brief_from_the_trial(tmp_path):
     corrections = text.split("Second-check corrections, refuted (")[1].split("Second-check corrections, citation")[0]
     assert corrections.count("\n- ") == 6
     assert text.split("citation dropped (")[1].split("Owner list:")[0].strip().endswith("none")
+    owner, routing = text.split("Owner list:\n")[1].split("Routing:\n")
     for cid in ("openfeature-default-required-no-throw", "vendor-sdks-default-on-error"):
         assert f"- {cid}:" in corrections or cid in corrections
     assert "- gate-all-features: contradicted (claims: gate-all-features-prior" in text
     assert f"{repo}/{ARTIFACT}/research/research.md" in text
-    assert str(tdir / "owner-list.md") in text
+    assert str(tdir / "owner-list.md") in text and str(tdir / "routing.md") in text
     assert "`version`, `modified` and Change History are left" in text
-    assert "lead-in" in text
-    assert "spec-lists-flag-keys" in text.split("Owner list:")[1]
+    # both placeholders filled, from one build: the K2 question restating
+    # spec-lists-flag-keys is deduped out of the owner list, and the rule is
+    # routed to Leave out instead
+    assert "## Real splits\n\nnone" in owner and "spec lists flag keys" not in owner
+    assert "## Replace" in routing and "## Merge" in routing
+    assert "**spec-lists-flag-keys** (unsupported)" in routing.split("## Leave out")[1]
+    assert "**gate-all-features** (contradicted)" in routing.split("## Leave out")[0]
+    assert (tdir / "owner-list.md").read_text(encoding="utf-8").split("\n", 2)[2].strip() == owner.strip()
+    assert (tdir / "routing.md").read_text(encoding="utf-8").split("\n", 2)[2].strip() == routing.strip()
 
 
 def _round(tdir: Path, review: str, draft: str = "draft\n") -> None:
@@ -339,7 +347,7 @@ def test_relative_repo_and_cookr_py_name_the_same_files_as_absolute_ones(tmp_pat
     write = ["write", "topic", "--artifact", ARTIFACT, "--today", "2026-11-16"]
     _cli(other, *write[:1], str(tdir), *write[2:], "--repo", str(repo), "--cookr-py", str(py))
     first = (tdir / "write-brief.md").read_text(encoding="utf-8")
-    for f in ("write-brief.md", "owner-list.md", "base.txt"):
+    for f in ("write-brief.md", "owner-list.md", "routing.md", "base.txt"):
         (tdir / f).unlink(missing_ok=True)
     _cli(tmp_path, *write, "--repo", "repo", "--cookr-py", "venv/bin/python")
     assert (tdir / "write-brief.md").read_text(encoding="utf-8") == first
@@ -393,7 +401,7 @@ def test_no_filled_prompt_names_a_repo_path_without_the_repo():
         values = common(artifact=ARTIFACT, topic="feature-flags", topic_dir="/t", kind="existing",
                         claims="- a", reviews="r", diff="d", round="2", lint_rule="", open="- R1.1: x",
                         base="abc", copies="", last_run="out", verdicts="v", refuted="r", dropped="d",
-                        owner="o", frontmatter="f", max_rounds="3")
+                        owner="o", routing="g", frontmatter="f", max_rounds="3")
         for no, line in enumerate(wb.fill(name, values).splitlines(), 1):
             line = re.sub(re.escape(COOKR) + r"[^`]*", "", line)
             assert not _BARE.search(line), f"{name}:{no}: {line}"
@@ -473,7 +481,9 @@ def test_write_restart_moves_the_earlier_run_aside_and_starts_again_at_round_one
     assert wb.main([*args, "--restart"]) == 0
     run = tdir / "run-1"
     # 1.4.7, G5: the unnumbered files the stages wrote go too
-    whole = sorted([*moved, "draft.md", "owner-list.md", "review-prompt.md", "review.md"])
+    (tdir / "renames.json").write_text('{"old-name": "new-name"}\n', encoding="utf-8")
+    whole = sorted([*moved, "draft.md", "owner-list.md", "renames.json", "review-prompt.md", "review.md",
+                    "routing.md"])
     assert sorted(p.name for p in run.iterdir()) == whole
     assert not list(tdir.glob("*-[0-9]*.md"))
     brief = (tdir / "write-brief.md").read_text(encoding="utf-8")
@@ -489,7 +499,10 @@ def test_write_restart_moves_the_earlier_run_aside_and_starts_again_at_round_one
     assert wb.main(args) == 4
     assert wb.main([*args, "--restart"]) == 0
     assert sorted(p.name for p in (tdir / "run-2").iterdir()) == ["draft-1.md", "draft.md", "owner-list.md",
-                                                                  "review-1.md", "review-prompt.md", "review.md"]
+                                                                  "review-1.md", "review-prompt.md", "review.md",
+                                                                  "routing.md"]
+    # the new run's routing is rebuilt, and no rename of the old draft carries over
+    assert (tdir / "routing.md").exists() and not (tdir / "renames.json").exists()
     assert sorted(p.name for p in run.iterdir()) == whole
 
 
@@ -669,9 +682,11 @@ def test_write_restart_moves_the_stopped_run_whole_and_keeps_only_the_inputs(tmp
     wb.write(tdir, str(repo), PY, ARTIFACT, kind="existing", today="2026-11-16", restart_run=True)
     run = tdir / "run-1"
     kept = sorted(p.name for p in tdir.iterdir() if p.name != "run-1")
-    assert kept == sorted([*inputs, "research", "second-check.md", "write-brief.md", "owner-list.md"])
-    assert set(kept) - {"owner-list.md", "write-brief.md"} <= set(wb.RESTART_KEEPS)
-    assert sorted(p.name for p in run.iterdir()) == sorted(set(before) - set(kept) | {"owner-list.md"})
+    assert kept == sorted([*inputs, "research", "second-check.md", "write-brief.md", "owner-list.md",
+                           "routing.md"])
+    assert set(kept) - {"owner-list.md", "routing.md", "write-brief.md"} <= set(wb.RESTART_KEEPS)
+    assert sorted(p.name for p in run.iterdir()) == sorted(set(before) - set(kept)
+                                                           | {"owner-list.md", "routing.md"})
     for name, text in inputs.items():
         assert (tdir / name).read_text(encoding="utf-8") == text
     assert (tdir / "second-check.md").read_bytes() == second_check
