@@ -29,8 +29,8 @@
 ### Stricter teams and differing
 
 - **team-may-be-stricter**: A team MAY set a stricter requirement than its cookbook. (claims: rfc9325-floor-not-ceiling, rfc2026-applicability-statement-fixes-values, w3c-derived-profiles-do-not-contradict, iso-profiles-limited-and-designated)
-- **differ-from-should-with-reason**: A team MAY differ from a cookbook SHOULD when it records its reason. (claims: rfc2119-should-weigh-before-differing, rfc9325-differ-with-documented-reasons, rfc2026-recommended-from-accepted-wisdom, eslint-disable-comment-carries-reason, rfc2026-variance-recorded)
-- **team-differs-from-should-only-with-reason-never-from-must**: A team MUST NOT differ from a cookbook SHOULD without a recorded reason, nor from a cookbook MUST at all. (claims: rfc2119-should-weigh-before-differing, rfc9325-differ-with-documented-reasons, rfc2119-must-absolute, iso-requirement-no-deviation-if-conformance-claimed)
+- **differ-from-should-with-reason**: A team MAY differ from a cookbook SHOULD only when it records its reason. (claims: rfc2119-should-weigh-before-differing, rfc9325-differ-with-documented-reasons, rfc2026-recommended-from-accepted-wisdom, eslint-disable-comment-carries-reason, rfc2026-variance-recorded)
+- **team-never-breaks-a-must**: Ungraded (owner ruling, 2026-12-01): a team MUST NOT break a cookbook MUST. (claims: rfc2119-must-absolute, iso-requirement-no-deviation-if-conformance-claimed, owner-ruling-team-never-breaks-a-must)
 - **differ-from-must-fails-lint**: Lint SHOULD fail a team that differs from a cookbook MUST. (claims: rfc2119-must-absolute, iso-requirement-no-deviation-if-conformance-claimed, eslint-error-severity-fails-run, w3c-derived-profiles-do-not-contradict)
 
 ### One home per concept

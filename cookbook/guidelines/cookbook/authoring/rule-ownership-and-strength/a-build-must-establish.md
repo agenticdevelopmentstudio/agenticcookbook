@@ -19,7 +19,7 @@
 - `team-states-its-choices`: the team states the value it chose for each slot it fills
 - `team-may-be-stricter`: any stricter team requirement tightens the cookbook rather than contradicting it
 - `differ-from-should-with-reason`: each team difference from a cookbook SHOULD has its reason recorded
-- `team-differs-from-should-only-with-reason-never-from-must`: no team differs from a cookbook SHOULD without a recorded reason, or from a cookbook MUST
+- `team-never-breaks-a-must`: no team breaks a cookbook MUST
 - `differ-from-must-fails-lint`: lint fails a team that differs from a cookbook MUST
 - `one-home-per-concept`: each concept has one home topic, and neighbouring topics link to it
 - `same-wording-same-provision`: rules stating the same provision use identical wording
