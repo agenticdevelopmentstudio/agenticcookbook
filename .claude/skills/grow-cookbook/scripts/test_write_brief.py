@@ -69,7 +69,15 @@ def test_review_prompts_carry_the_rulings():
         assert criteria.strip().replace("{{repo}}", REPO) in text
         assert "## Checked" in text and "verdict: pass" in text
         assert "is never a finding" in " ".join(text.split())
-        assert "Only its wording is exempt" in text
+        flat = " ".join(text.split())
+        # rules decide: a returned rule's absence and a split's choice are never
+        # findings; an unmerged overlap, or a merge above the lower strength, is
+        assert "its absence from the guideline is never a finding" in flat
+        assert "which side the text should choose is the owner's, never a finding" in flat
+        assert ("left as separate rules, or merged into one stronger than the weakest of them, is a "
+                "finding") in flat
+        assert "Only its wording is exempt" not in text
+        assert "routing.md" in text and "renames.json" in text
         assert "citations are authoritative" in text
         assert "every instance" in text
     assert "## Rulings" in scoped and "fixed|disputed-accepted|routed|open" in scoped
@@ -174,6 +182,26 @@ def test_cli_prompt(tmp_path, capsys):
     assert rc == 0
     assert "- a-claim" in capsys.readouterr().out
     assert wb.main(["prompt", "second-check", "--repo", REPO, "--cookr-py", PY]) == 2
+
+
+def test_the_prompts_route_by_the_rules():
+    # rules decide, phase 2 task 10: research answers by rule 2, rule 4, then a
+    # split; the author writes what the rules settled and records renames.
+    def flat(name, **values):
+        return " ".join(wb.fill(name, common(artifact=ARTIFACT, **values)).split())
+    research = flat("research", topic_dir="/t")
+    assert "prior rule names are fixed" not in research
+    assert research.index("Rule 2, strength") < research.index("Rule 4, a value") < research.index("A real split")
+    assert '"verdict": "slot", "slot": "<kebab-name>"' in research
+    assert '"verdict": "split", "question":' in research
+    assert "`open_questions` holds exactly the `split` verdicts' questions" in research
+    assert "`\"unsupported\"` only when no source speaks to the practice at all" in research
+    brief = " ".join((HERE / "prompts" / "write-brief.md").read_text(encoding="utf-8").split())
+    author = flat("author", topic_dir="/t")
+    for text in (brief, author):
+        assert "renames.json" in text and "lowest strength among them" in text
+        assert "narrower carve-out binds" in text and "`## Slots`" in text and "SHOULD naming both" in text
+    assert "{{routing}}" in brief and "(claim: <rule-name>-prior)" not in brief
 
 
 def test_the_must_bar_has_one_source_criteria(tmp_path):

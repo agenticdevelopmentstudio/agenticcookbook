@@ -6,6 +6,8 @@ The guideline: {{repo}}/{{artifact}}/ (artifact.json and one .md per part).
 Its research: {{repo}}/{{artifact}}/research/research.json and research.md.
 The second check: {{topic_dir}}/second-check.md.
 The owner list: {{topic_dir}}/owner-list.md.
+What the rules settled: {{topic_dir}}/routing.md; renames and merges:
+{{topic_dir}}/renames.json (absent when there are none).
 The write brief the author worked from: {{topic_dir}}/write-brief.md.
 
 Run cookr exactly as `{{cookr}} <command>`: for example
@@ -18,7 +20,9 @@ This is round 1 of at most {{max_rounds}}: a full review.
 
 A finding names every instance of its class, not one example: when one rule's
 MUST outruns its claims, check every rule for the same and list them all in
-that one finding.
+that one finding. A rule returned to its team (left out) and the choice on a
+real split are never findings (criteria 5); an unmerged overlap and a merge
+above the lower strength are.
 
 Then run the /lint-artifact skill on {{repo}}/{{artifact}}, telling it to run cookr as
 above, and include its result. A lint WARN is not an error.

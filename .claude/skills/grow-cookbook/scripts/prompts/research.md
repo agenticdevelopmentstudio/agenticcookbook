@@ -68,18 +68,41 @@ files of your own:
     - `independence`: exactly one of `multi-independent`, `single`,
       `uncorroborated`.
   - A verdict for every rule the brief lists, keyed on the name the brief
-    gives it (prior rule names are fixed):
-    {"rule": "<name>", "verdict": "supported"|"contradicted"|"unsupported", "claims": [<ids>]}.
-    `supported` means supported at the rule's stated strength: a MUST
-    needs a source that requires it, not one that recommends it. A rule
-    whose strength the sources do not support is `unsupported`, with a
-    note in research.md saying which strength they do support.
-    Add a `new` verdict, naming a kebab-case rule, for each practice
-    the research finds that no listed rule covers, stating the strength
-    its sources support. Every verdict names at least one claim.
-  - A rule the research cannot support (`unsupported`), or finds
-    against (`contradicted`), is itself recorded as one claim, so the
-    rule can be kept and cite it while the owner decides:
+    gives it, and a verdict for each practice the research finds that no
+    listed rule covers, naming a kebab-case rule. Every verdict names at
+    least one claim. Settle each one by these rules, in this order; the
+    owner is asked only what none of them settles:
+    1. Rule 2, strength: the sources support the practice at some
+       strength. `{"rule": "<name>", "verdict": "supported", "claims": [<ids>]}`
+       when they support it at the rule's stated strength: a MUST needs a
+       source that requires it, not one that recommends it.
+       `"contradicted"` when they support a lower strength (a MUST whose
+       sources say "should", or sources split on whether to require it)
+       or find against the rule; research.md says which strength they
+       support, and the author writes the rule at that strength. A
+       stated safety duty may stay MUST, labelled as one. `"unsupported"`
+       only when no source speaks to the practice at all. A practice no
+       listed rule covers is `"new"`, at the strength its sources
+       support.
+    2. Rule 4, a value no source fixes: the sources support having a
+       value (a number, cadence, scale, vocabulary, or a policy where
+       any option meeting stated properties works) but fix none.
+       `{"rule": "<name>", "verdict": "slot", "slot": "<kebab-name>", "claims": [<ids>]}`:
+       the claims support the practice; a listed rule that carried a
+       value also names its `<rule-name>-prior` claim, so the old value
+       returns to the team as its setting.
+    3. A real split, only when all three hold: it is no question of how
+       strongly to require one practice (rule 2); the options are not
+       interchangeable settings, because a team choosing either would
+       contradict a sourced claim on the other side (rule 4); and each
+       side has at least one sourced claim, never a `-prior` one.
+       `{"rule": "<name>", "verdict": "split", "question": "<the owner's question>", "sides": [[<ids>], [<ids>]], "claims": [<every id of every side>]}`:
+       two or more sides, none empty, no claim on two sides, `claims`
+       exactly the ids of the sides.
+  - A listed rule the research cannot support (`unsupported`), finds
+    against or below its strength (`contradicted`), or turns into a
+    `slot`, is itself recorded as one claim, the old text the author
+    replaces or returns to the team, never evidence for any rule:
     - `id`: `<rule-name>-prior`; `question`: the question the rule
       falls under; `claim`: the rule's text; `quote`: the rule's text
       verbatim from the brief;
@@ -88,14 +111,17 @@ files of your own:
       `publisher` `agenticcookbook`, `date` `n.d.`, `url`
       `git:<base commit>:<artifact>/<part file>`, `accessed` {{today}};
     - `trust`: `{"score": 0, "basis": "no research source supports it"}`
-      (or, for a contradicted rule, the claims against it, by id);
+      (or, for a contradicted rule, the claims against it or for the
+      lower strength, by id);
       `independence`: `uncorroborated`;
     - the rule's verdict names this claim, and, for `contradicted`, the
-      claims that contradict it too.
+      claims that contradict it too; a `split` side never names it.
   - Every claim a rule will cite appears in some verdict's `claims`.
-  - What you could not establish goes under limitations; every question or
-    policy choice the owner must decide goes under `open_questions`, one
-    entry each, never into a claim.
+  - What you could not establish goes under limitations. `open_questions`
+    holds exactly the `split` verdicts' questions, each word for word, one
+    entry each, and nothing else: a strength the rules settle, a value
+    left to the team as a slot, or a policy choice that is no real split
+    is never an open question (`cookr validate --research` refuses one).
 - {{repo}}/{{artifact}}/research/research.md: the same findings, readable,
   under exactly these headings in this order: `## Best practices`,
   `## Known solutions`, `## Platform guidelines`, `## The expert's view`;
