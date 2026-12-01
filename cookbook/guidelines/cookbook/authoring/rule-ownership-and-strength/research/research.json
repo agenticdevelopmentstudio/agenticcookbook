@@ -5,10 +5,22 @@
   "base_commit": "d040e674f811de019a3cb4b72a10fb082be70738",
   "research_type": "How-to / troubleshooting (intent Decide; domain standards and knowledge governance; method standards bodies and guideline methodologies). Bar: How-to / troubleshooting, no escalation (owner ruling Q14).",
   "questions": [
-    {"id": "best-practices", "text": "Best practices: what is current best practice for this topic?"},
-    {"id": "known-solutions", "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"},
-    {"id": "platform-guidelines", "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"},
-    {"id": "experts-view", "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"}
+    {
+      "id": "best-practices",
+      "text": "Best practices: what is current best practice for this topic?"
+    },
+    {
+      "id": "known-solutions",
+      "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"
+    },
+    {
+      "id": "platform-guidelines",
+      "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"
+    },
+    {
+      "id": "experts-view",
+      "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"
+    }
   ],
   "methodology": {
     "method": "guidelines/researching/process/research-methodology-and-sources: orient, go to authoritative sources first (IETF RFC 2119, RFC 8174, RFC 2026, RFC 8126, RFC 9110, RFC 9325; W3C QA Framework Specification Guidelines and Variability in Specifications; ISO/IEC Directives Part 2; ISO/IEC 9899 N1570; WHATWG Infra; OASIS DITA 1.3; NIST on ISO/IEC 17000), then guideline methodologies (GRADE Handbook, GRADE Working Group papers in the Journal of Clinical Epidemiology and the BMJ, WHO handbook for guideline development), then tool documentation (ESLint, Open Policy Agent, Semantic Versioning); corroborate across independent publishers; record provenance at generation time.",
@@ -17,7 +29,9 @@
     "exclusion": "Pages not fetched; the Oxford CEBM pages and the NICE manual (403), iso.org and ANSI copies of the Directives (403), PubMed and PMC (captcha), NHMRC (timeout); secondary summaries restating a primary source already fetched.",
     "scoring": "guidelines/researching/evidence/verification-and-trust-scoring: Authority 30 + Independent corroboration 25 + Accuracy/verifiability 20 + Currency 10 + Transparency 15; domain bar How-to / troubleshooting (LOW-MEDIUM, broad independent consensus), no escalation."
   },
-  "agents": ["grow-cookbook research agent"],
+  "agents": [
+    "grow-cookbook research agent"
+  ],
   "sources": [
     "https://www.rfc-editor.org/rfc/rfc2119.txt",
     "https://www.rfc-editor.org/rfc/rfc8174.txt",
@@ -44,7 +58,10 @@
     "https://infra.spec.whatwg.org/",
     "https://en.wikipedia.org/wiki/Don%27t_repeat_yourself"
   ],
-  "dates": {"researched": "2026-12-01", "accessed": "2026-12-01"},
+  "dates": {
+    "researched": "2026-12-01",
+    "accessed": "2026-12-01"
+  },
   "summary": "The three-layer split holds: standards keep the mechanism of conformance apart from the values an implementation chooses (W3C discretionary items and the ICS, ISO/IEC 5.9 characteristics chosen by the supplier, C implementation-defined behaviour), tools keep a rule apart from its configuration (ESLint options, OPA policy decoupled from the service), and guideline methodologies make strength follow evidence (GRADE, WHO). GRADE adds that a strong recommendation on weak evidence is allowed in a few paradigmatic situations, life-threatening ones among them, and that a statement made without graded evidence must be visibly labelled, which supports the safety-duty clause. Old text is not evidence: GRADE says expert opinion is not a category of evidence and WHO requires recommendations made without rigorous review to be updated. Stricter consumers are standard practice (RFC 9325: a floor, not a ceiling; ISO and W3C profiles), deviating from a recommendation needs a documented reason (RFC 9325, RFC 2026), and a requirement admits no deviation if conformance is claimed (ISO/IEC 3.3.3). One home per concept is supported by ISO/IEC 5.7 and Clause 10, W3C normative references, DITA conref and WHATWG Infra. Renaming with an alias is supported by RFC 9110 (x-gzip) and ESLint replacedBy, but the sources keep the old name annotated rather than removing it. Two rules are unsupported: no source sends an unsupported recommendation back to its consumer (GRADE gives no recommendation or a labelled good practice statement; WHO updates it), and no source sets the strength at which overlapping requirements merge. Nine practices are missing and get new verdicts.",
   "open_questions": [
     "Where an unsupported rule goes: back to the team as its own policy (the rule as written), kept in the cookbook as a clearly labelled ungraded statement (GRADE good practice statements), or dropped with no recommendation (GRADE 6.1.4); the sources allow the last two and say nothing of the first.",
@@ -72,11 +89,23 @@
       "question": "best-practices",
       "claim": "In GRADE the strength of a recommendation reflects how confident the panel is that its desirable effects outweigh its undesirable effects.",
       "quote": "The strength of a recommendation reflects the extent to which a guideline panel is confident that desirable effects of an intervention outweigh undesirable effects , or vice versa, across the range of patients for whom the recommendation is intended.",
-      "citations": [{"title": "GRADE Handbook", "author": "H. Schünemann, J. Brożek, G. Guyatt, A. Oxman (eds.)", "publisher": "GRADE Working Group", "date": "2013-10", "url": "https://gdt.gradepro.org/app/handbook/handbook.html", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "GRADE Handbook",
+          "author": "H. Schünemann, J. Brożek, G. Guyatt, A. Oxman (eds.)",
+          "publisher": "GRADE Working Group",
+          "date": "2013-10",
+          "url": "https://gdt.gradepro.org/app/handbook/handbook.html",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "methodology handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GRADE strength of recommendation certainty of evidence handbook",
-      "trust": {"score": 80, "basis": "The GRADE Working Group's own handbook, the reference methodology for grading recommendations; verbatim; dated 2013 and being superseded by the GRADE Book."},
+      "trust": {
+        "score": 80,
+        "basis": "The GRADE Working Group's own handbook, the reference methodology for grading recommendations; verbatim; dated 2013 and being superseded by the GRADE Book."
+      },
       "independence": "single"
     },
     {
@@ -84,11 +113,23 @@
       "question": "best-practices",
       "claim": "GRADE makes a recommendation weak when the balance probably favours it but appreciable uncertainty exists.",
       "quote": "A weak recommendation is one for which the desirable effects probably outweigh the undesirable effects (weak recommendation for an intervention) or undesirable effects probably outweigh the desirable effects (weak recommendation against an intervention) but appreciable uncertainty exists.",
-      "citations": [{"title": "GRADE Handbook", "author": "H. Schünemann, J. Brożek, G. Guyatt, A. Oxman (eds.)", "publisher": "GRADE Working Group", "date": "2013-10", "url": "https://gdt.gradepro.org/app/handbook/handbook.html", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "GRADE Handbook",
+          "author": "H. Schünemann, J. Brożek, G. Guyatt, A. Oxman (eds.)",
+          "publisher": "GRADE Working Group",
+          "date": "2013-10",
+          "url": "https://gdt.gradepro.org/app/handbook/handbook.html",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "methodology handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GRADE weak conditional recommendation definition uncertainty",
-      "trust": {"score": 80, "basis": "GRADE Handbook section 6.1.2; verbatim; authoritative for the method."},
+      "trust": {
+        "score": 80,
+        "basis": "GRADE Handbook section 6.1.2; verbatim; authoritative for the method."
+      },
       "independence": "single"
     },
     {
@@ -96,11 +137,23 @@
       "question": "best-practices",
       "claim": "The smaller the net benefit and the lower the certainty, the more a weak recommendation is warranted.",
       "quote": "The smaller the net benefit and the lower certainty for that benefit, the more likely a weak recommendation is warranted",
-      "citations": [{"title": "GRADE Handbook", "author": "H. Schünemann, J. Brożek, G. Guyatt, A. Oxman (eds.)", "publisher": "GRADE Working Group", "date": "2013-10", "url": "https://gdt.gradepro.org/app/handbook/handbook.html", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "GRADE Handbook",
+          "author": "H. Schünemann, J. Brożek, G. Guyatt, A. Oxman (eds.)",
+          "publisher": "GRADE Working Group",
+          "date": "2013-10",
+          "url": "https://gdt.gradepro.org/app/handbook/handbook.html",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "methodology handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GRADE factors determining strength of recommendation",
-      "trust": {"score": 78, "basis": "GRADE Handbook section 6.2; verbatim."},
+      "trust": {
+        "score": 78,
+        "basis": "GRADE Handbook section 6.2; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -108,11 +161,23 @@
       "question": "best-practices",
       "claim": "GRADE keeps certainty of evidence and strength of recommendation as separate judgements: high certainty does not by itself make a recommendation strong, and a strong recommendation can rest on low certainty.",
       "quote": "high confidence in effect estimates does not necessarily imply strong recommendations, and strong recommendations can result from low or even very low confidence in effect estimates",
-      "citations": [{"title": "GRADE Handbook", "author": "H. Schünemann, J. Brożek, G. Guyatt, A. Oxman (eds.)", "publisher": "GRADE Working Group", "date": "2013-10", "url": "https://gdt.gradepro.org/app/handbook/handbook.html", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "GRADE Handbook",
+          "author": "H. Schünemann, J. Brożek, G. Guyatt, A. Oxman (eds.)",
+          "publisher": "GRADE Working Group",
+          "date": "2013-10",
+          "url": "https://gdt.gradepro.org/app/handbook/handbook.html",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "methodology handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GRADE separation quality of evidence strength of recommendation",
-      "trust": {"score": 78, "basis": "GRADE Handbook section 1.2; verbatim."},
+      "trust": {
+        "score": 78,
+        "basis": "GRADE Handbook section 1.2; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -120,11 +185,23 @@
       "question": "best-practices",
       "claim": "GRADE allows a strong recommendation on low or very low evidence in five paradigmatic situations, ones where the panel would regret little if later evidence disagreed.",
       "quote": "GRADE has identified five paradigmatic situations in which strong recommendations may be warranted despite low or very low quality of evidence (Table 6.3). These situations can be conceptualized as ones in which a panel would have a low level of regret if subsequent evidence showed that their recommendation was misguided.",
-      "citations": [{"title": "GRADE Handbook", "author": "H. Schünemann, J. Brożek, G. Guyatt, A. Oxman (eds.)", "publisher": "GRADE Working Group", "date": "2013-10", "url": "https://gdt.gradepro.org/app/handbook/handbook.html", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "GRADE Handbook",
+          "author": "H. Schünemann, J. Brożek, G. Guyatt, A. Oxman (eds.)",
+          "publisher": "GRADE Working Group",
+          "date": "2013-10",
+          "url": "https://gdt.gradepro.org/app/handbook/handbook.html",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "methodology handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GRADE strong recommendation low quality evidence paradigmatic situations",
-      "trust": {"score": 78, "basis": "GRADE Handbook section 6.1, Table 6.3; verbatim."},
+      "trust": {
+        "score": 78,
+        "basis": "GRADE Handbook section 6.1, Table 6.3; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -132,11 +209,23 @@
       "question": "best-practices",
       "claim": "One of the paradigmatic situations is a life-threatening one where low-quality evidence suggests benefit: a safety duty may justify a strong recommendation.",
       "quote": "When low quality evidence suggests benefit in a life threatening situation (evidence regarding harms can be low or high)",
-      "citations": [{"title": "GRADE Handbook", "author": "H. Schünemann, J. Brożek, G. Guyatt, A. Oxman (eds.)", "publisher": "GRADE Working Group", "date": "2013-10", "url": "https://gdt.gradepro.org/app/handbook/handbook.html", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "GRADE Handbook",
+          "author": "H. Schünemann, J. Brożek, G. Guyatt, A. Oxman (eds.)",
+          "publisher": "GRADE Working Group",
+          "date": "2013-10",
+          "url": "https://gdt.gradepro.org/app/handbook/handbook.html",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "methodology handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GRADE Table 6.3 life threatening situation strong recommendation",
-      "trust": {"score": 76, "basis": "GRADE Handbook Table 6.3; verbatim; clinical domain, applied here by analogy."},
+      "trust": {
+        "score": 76,
+        "basis": "GRADE Handbook Table 6.3; verbatim; clinical domain, applied here by analogy."
+      },
       "independence": "single"
     },
     {
@@ -144,11 +233,23 @@
       "question": "best-practices",
       "claim": "When confidence is too low, a GRADE panel makes no recommendation at all rather than handing the question to someone else.",
       "quote": "The confidence in effect estimates is so low that the panels feel a recommendation is too speculative",
-      "citations": [{"title": "GRADE Handbook", "author": "H. Schünemann, J. Brożek, G. Guyatt, A. Oxman (eds.)", "publisher": "GRADE Working Group", "date": "2013-10", "url": "https://gdt.gradepro.org/app/handbook/handbook.html", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "GRADE Handbook",
+          "author": "H. Schünemann, J. Brożek, G. Guyatt, A. Oxman (eds.)",
+          "publisher": "GRADE Working Group",
+          "date": "2013-10",
+          "url": "https://gdt.gradepro.org/app/handbook/handbook.html",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "methodology handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GRADE no recommendation evidence too speculative",
-      "trust": {"score": 76, "basis": "GRADE Handbook section 6.1.4; verbatim."},
+      "trust": {
+        "score": 76,
+        "basis": "GRADE Handbook section 6.1.4; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -156,11 +257,23 @@
       "question": "best-practices",
       "claim": "GRADE does not count expert opinion as a level of evidence; it is an interpretation of evidence.",
       "quote": "Expert opinion is not a category of quality of evidence. Expert opinion represents an interpretation of evidence in the context of experts' experiences and knowledge.",
-      "citations": [{"title": "GRADE Handbook", "author": "H. Schünemann, J. Brożek, G. Guyatt, A. Oxman (eds.)", "publisher": "GRADE Working Group", "date": "2013-10", "url": "https://gdt.gradepro.org/app/handbook/handbook.html", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "GRADE Handbook",
+          "author": "H. Schünemann, J. Brożek, G. Guyatt, A. Oxman (eds.)",
+          "publisher": "GRADE Working Group",
+          "date": "2013-10",
+          "url": "https://gdt.gradepro.org/app/handbook/handbook.html",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "methodology handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GRADE expert opinion not a category of quality of evidence",
-      "trust": {"score": 80, "basis": "GRADE Handbook section 5.1.1; verbatim; matches the BMJ paper by GRADE authors."},
+      "trust": {
+        "score": 80,
+        "basis": "GRADE Handbook section 5.1.1; verbatim; matches the BMJ paper by GRADE authors."
+      },
       "independence": "single"
     },
     {
@@ -168,11 +281,23 @@
       "question": "best-practices",
       "claim": "When several critical outcomes bear on one recommendation, GRADE takes the lowest certainty among them as the overall certainty.",
       "quote": "Therefore, the lowest quality of evidence for any of the critical outcomes determines the overall quality of evidence.",
-      "citations": [{"title": "GRADE Handbook", "author": "H. Schünemann, J. Brożek, G. Guyatt, A. Oxman (eds.)", "publisher": "GRADE Working Group", "date": "2013-10", "url": "https://gdt.gradepro.org/app/handbook/handbook.html", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "GRADE Handbook",
+          "author": "H. Schünemann, J. Brożek, G. Guyatt, A. Oxman (eds.)",
+          "publisher": "GRADE Working Group",
+          "date": "2013-10",
+          "url": "https://gdt.gradepro.org/app/handbook/handbook.html",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "methodology handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GRADE overall quality of evidence across outcomes lowest critical",
-      "trust": {"score": 74, "basis": "GRADE Handbook section 5.4; verbatim; about certainty across outcomes, only an analogue for merging rules."},
+      "trust": {
+        "score": 74,
+        "basis": "GRADE Handbook section 5.4; verbatim; about certainty across outcomes, only an analogue for merging rules."
+      },
       "independence": "single"
     },
     {
@@ -180,11 +305,23 @@
       "question": "best-practices",
       "claim": "WHO requires recommendations that were not based on rigorous evidence review to be updated by its evidence process, giving priority to contested areas and areas with new evidence.",
       "quote": "Updating guidelines can be challenging if evidence has to be retrieved to support a large number of existing recommendations. In this situation it is important to give priority to controversial areas, or those in which new evidence has emerged.",
-      "citations": [{"title": "WHO handbook for guideline development", "author": "World Health Organization", "publisher": "World Health Organization", "date": "2012", "url": "https://www.nsvrc.org/wp-content/uploads/2025/11/who-handbook-for-guideline-development.pdf", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "WHO handbook for guideline development",
+          "author": "World Health Organization",
+          "publisher": "World Health Organization",
+          "date": "2012",
+          "url": "https://www.nsvrc.org/wp-content/uploads/2025/11/who-handbook-for-guideline-development.pdf",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "methodology handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "WHO handbook for guideline development updating recommendations",
-      "trust": {"score": 72, "basis": "WHO's own guideline handbook (2012 edition) from a third-party copy; verbatim; superseded by later editions."},
+      "trust": {
+        "score": 72,
+        "basis": "WHO's own guideline handbook (2012 edition) from a third-party copy; verbatim; superseded by later editions."
+      },
       "independence": "single"
     },
     {
@@ -192,11 +329,23 @@
       "question": "best-practices",
       "claim": "At WHO, new evidence that contradicts a recommendation is weighed in an updated systematic review, and a change to the recommendation goes back through the review committee.",
       "quote": "Any interim update that involves changing recommendations, needs to be reviewed by the guidelines review committee.",
-      "citations": [{"title": "WHO handbook for guideline development", "author": "World Health Organization", "publisher": "World Health Organization", "date": "2012", "url": "https://www.nsvrc.org/wp-content/uploads/2025/11/who-handbook-for-guideline-development.pdf", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "WHO handbook for guideline development",
+          "author": "World Health Organization",
+          "publisher": "World Health Organization",
+          "date": "2012",
+          "url": "https://www.nsvrc.org/wp-content/uploads/2025/11/who-handbook-for-guideline-development.pdf",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "methodology handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "WHO handbook interim updates new evidence contradicting recommendations",
-      "trust": {"score": 72, "basis": "WHO handbook 2012, Interim updates; verbatim."},
+      "trust": {
+        "score": 72,
+        "basis": "WHO handbook 2012, Interim updates; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -204,11 +353,23 @@
       "question": "best-practices",
       "claim": "WHO makes a recommendation conditional when local adaptation must account for varied values or resources: a conditional recommendation leaves room for the adopter to decide.",
       "quote": "These are made when there is greater uncertainty about the four factors above or if local adaptation has to account for a greater variety in values and preferences, or when resource use makes the intervention suitable for some, but not for other locations.",
-      "citations": [{"title": "WHO handbook for guideline development", "author": "World Health Organization", "publisher": "World Health Organization", "date": "2012", "url": "https://www.nsvrc.org/wp-content/uploads/2025/11/who-handbook-for-guideline-development.pdf", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "WHO handbook for guideline development",
+          "author": "World Health Organization",
+          "publisher": "World Health Organization",
+          "date": "2012",
+          "url": "https://www.nsvrc.org/wp-content/uploads/2025/11/who-handbook-for-guideline-development.pdf",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "methodology handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "WHO handbook strong and conditional recommendations",
-      "trust": {"score": 72, "basis": "WHO handbook 2012, chapter 8; verbatim."},
+      "trust": {
+        "score": 72,
+        "basis": "WHO handbook 2012, chapter 8; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -216,11 +377,23 @@
       "question": "best-practices",
       "claim": "Conformity assessment demonstrates that specified requirements are fulfilled; what is assessed is limited to what is specified.",
       "quote": "demonstration that specified requirements (5.1) are fulfilled",
-      "citations": [{"title": "Glossary: Conformity Assessment", "author": "NIST", "publisher": "National Institute of Standards and Technology", "date": "n.d.", "url": "https://www.nist.gov/glossary-term/20976", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Glossary: Conformity Assessment",
+          "author": "NIST",
+          "publisher": "National Institute of Standards and Technology",
+          "date": "n.d.",
+          "url": "https://www.nist.gov/glossary-term/20976",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard (definition quoted from ISO/IEC 17000:2020)",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO/IEC 17000 conformity assessment definition first second third party",
-      "trust": {"score": 74, "basis": "NIST glossary quoting ISO/IEC 17000:2020; verbatim; the standard itself is paywalled."},
+      "trust": {
+        "score": 74,
+        "basis": "NIST glossary quoting ISO/IEC 17000:2020; verbatim; the standard itself is paywalled."
+      },
       "independence": "single"
     },
     {
@@ -228,11 +401,23 @@
       "question": "best-practices",
       "claim": "Conformity assessment names who attests: the supplier (first party), the user (second party) or an independent body (third party).",
       "quote": "a third party, which is an independent entity that is generally distinct from the first or second party",
-      "citations": [{"title": "Conformity Assessment Basics", "author": "NIST", "publisher": "National Institute of Standards and Technology", "date": "2023-02-10", "url": "https://www.nist.gov/standardsgov/conformity-assessment-basics", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Conformity Assessment Basics",
+          "author": "NIST",
+          "publisher": "National Institute of Standards and Technology",
+          "date": "2023-02-10",
+          "url": "https://www.nist.gov/standardsgov/conformity-assessment-basics",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "government standards guidance",
       "generated_by": "grow-cookbook research agent",
       "query": "NIST conformity assessment basics first party second party third party",
-      "trust": {"score": 72, "basis": "NIST standards guidance page; verbatim."},
+      "trust": {
+        "score": 72,
+        "basis": "NIST standards guidance page; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -240,11 +425,23 @@
       "question": "known-solutions",
       "claim": "In ESLint a rule is the mechanism: it checks an expectation and says what to do when it fails.",
       "quote": "A rule validates if your code meets a certain expectation, and what to do if it does not meet that expectation.",
-      "citations": [{"title": "Core Concepts", "author": "ESLint team", "publisher": "OpenJS Foundation (ESLint)", "date": "n.d.", "url": "https://eslint.org/docs/latest/use/core-concepts/", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Core Concepts",
+          "author": "ESLint team",
+          "publisher": "OpenJS Foundation (ESLint)",
+          "date": "n.d.",
+          "url": "https://eslint.org/docs/latest/use/core-concepts/",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "tool documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "ESLint core concepts rules configuration files plugins",
-      "trust": {"score": 72, "basis": "The tool's own documentation; verbatim; current."},
+      "trust": {
+        "score": 72,
+        "basis": "The tool's own documentation; verbatim; current."
+      },
       "independence": "single"
     },
     {
@@ -252,11 +449,23 @@
       "question": "known-solutions",
       "claim": "ESLint keeps each project's settings in the project's own configuration file, apart from the rules.",
       "quote": "An ESLint configuration file is a place where you put the configuration for ESLint in your project.",
-      "citations": [{"title": "Core Concepts", "author": "ESLint team", "publisher": "OpenJS Foundation (ESLint)", "date": "n.d.", "url": "https://eslint.org/docs/latest/use/core-concepts/", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Core Concepts",
+          "author": "ESLint team",
+          "publisher": "OpenJS Foundation (ESLint)",
+          "date": "n.d.",
+          "url": "https://eslint.org/docs/latest/use/core-concepts/",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "tool documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "ESLint core concepts rules configuration files plugins",
-      "trust": {"score": 72, "basis": "The tool's own documentation; verbatim; current."},
+      "trust": {
+        "score": 72,
+        "basis": "The tool's own documentation; verbatim; current."
+      },
       "independence": "single"
     },
     {
@@ -264,11 +473,23 @@
       "question": "known-solutions",
       "claim": "An ESLint rule ships default options and the user's configured options are merged over them: the rule names the slot and its default, the project fills it.",
       "quote": "If present, any user-provided options in their config will be merged on top of them recursively.",
-      "citations": [{"title": "Custom Rules", "author": "ESLint team", "publisher": "OpenJS Foundation (ESLint)", "date": "n.d.", "url": "https://eslint.org/docs/latest/extend/custom-rules", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Custom Rules",
+          "author": "ESLint team",
+          "publisher": "OpenJS Foundation (ESLint)",
+          "date": "n.d.",
+          "url": "https://eslint.org/docs/latest/extend/custom-rules",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "tool documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "ESLint custom rules meta defaultOptions deprecated replacedBy",
-      "trust": {"score": 72, "basis": "The tool's own documentation (meta.defaultOptions); verbatim; current."},
+      "trust": {
+        "score": 72,
+        "basis": "The tool's own documentation (meta.defaultOptions); verbatim; current."
+      },
       "independence": "single"
     },
     {
@@ -276,11 +497,23 @@
       "question": "known-solutions",
       "claim": "In ESLint only error-severity findings fail the run; warnings do not change the exit code.",
       "quote": "\"error\" or 2 - turn the rule on as an error (exit code is 1 when triggered).",
-      "citations": [{"title": "Configure Rules", "author": "ESLint team", "publisher": "OpenJS Foundation (ESLint)", "date": "n.d.", "url": "https://eslint.org/docs/latest/use/configure/rules", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Configure Rules",
+          "author": "ESLint team",
+          "publisher": "OpenJS Foundation (ESLint)",
+          "date": "n.d.",
+          "url": "https://eslint.org/docs/latest/use/configure/rules",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "tool documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "ESLint configure rules severity warn error exit code",
-      "trust": {"score": 72, "basis": "The tool's own documentation; verbatim; current."},
+      "trust": {
+        "score": 72,
+        "basis": "The tool's own documentation; verbatim; current."
+      },
       "independence": "single"
     },
     {
@@ -288,11 +521,23 @@
       "question": "known-solutions",
       "claim": "ESLint lets a project record why it turns a rule off, in the disabling comment itself.",
       "quote": "Configuration comments can include descriptions to explain why disabling or re-enabling the rule is necessary.",
-      "citations": [{"title": "Configure Rules", "author": "ESLint team", "publisher": "OpenJS Foundation (ESLint)", "date": "n.d.", "url": "https://eslint.org/docs/latest/use/configure/rules", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Configure Rules",
+          "author": "ESLint team",
+          "publisher": "OpenJS Foundation (ESLint)",
+          "date": "n.d.",
+          "url": "https://eslint.org/docs/latest/use/configure/rules",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "tool documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "ESLint disable comment description reason",
-      "trust": {"score": 70, "basis": "The tool's own documentation; verbatim; the description is allowed, not required."},
+      "trust": {
+        "score": 70,
+        "basis": "The tool's own documentation; verbatim; the description is allowed, not required."
+      },
       "independence": "single"
     },
     {
@@ -300,11 +545,23 @@
       "question": "known-solutions",
       "claim": "A deprecated ESLint rule is marked as deprecated and names its replacement rule.",
       "quote": "In the case of a deprecated rule, specify replacement rule(s).",
-      "citations": [{"title": "Custom Rules", "author": "ESLint team", "publisher": "OpenJS Foundation (ESLint)", "date": "n.d.", "url": "https://eslint.org/docs/latest/extend/custom-rules", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Custom Rules",
+          "author": "ESLint team",
+          "publisher": "OpenJS Foundation (ESLint)",
+          "date": "n.d.",
+          "url": "https://eslint.org/docs/latest/extend/custom-rules",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "tool documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "ESLint custom rules meta defaultOptions deprecated replacedBy",
-      "trust": {"score": 72, "basis": "The tool's own documentation (meta.replacedBy); verbatim; current."},
+      "trust": {
+        "score": 72,
+        "basis": "The tool's own documentation (meta.replacedBy); verbatim; current."
+      },
       "independence": "single"
     },
     {
@@ -312,11 +569,23 @@
       "question": "known-solutions",
       "claim": "Open Policy Agent keeps policy apart from the software that enforces it: the engine knows no particular policy.",
       "quote": "Open Policy Agent lets you decouple policy from that software service.",
-      "citations": [{"title": "Philosophy", "author": "Open Policy Agent authors", "publisher": "Open Policy Agent (CNCF)", "date": "n.d.", "url": "https://www.openpolicyagent.org/docs/philosophy", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Philosophy",
+          "author": "Open Policy Agent authors",
+          "publisher": "Open Policy Agent (CNCF)",
+          "date": "n.d.",
+          "url": "https://www.openpolicyagent.org/docs/philosophy",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "tool documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Open Policy Agent philosophy decouple policy data",
-      "trust": {"score": 72, "basis": "The tool's own documentation; verbatim; current."},
+      "trust": {
+        "score": 72,
+        "basis": "The tool's own documentation; verbatim; current."
+      },
       "independence": "single"
     },
     {
@@ -324,11 +593,23 @@
       "question": "known-solutions",
       "claim": "Semantic Versioning treats deprecating public functionality as a change that bumps the minor version, before the functionality is removed.",
       "quote": "It MUST be incremented if any public API functionality is marked as deprecated.",
-      "citations": [{"title": "Semantic Versioning 2.0.0", "author": "Tom Preston-Werner", "publisher": "semver.org", "date": "n.d.", "url": "https://semver.org/", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Semantic Versioning 2.0.0",
+          "author": "Tom Preston-Werner",
+          "publisher": "semver.org",
+          "date": "n.d.",
+          "url": "https://semver.org/",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "specification (community)",
       "generated_by": "grow-cookbook research agent",
       "query": "semantic versioning deprecating functionality",
-      "trust": {"score": 70, "basis": "The SemVer specification itself; verbatim; widely adopted community specification."},
+      "trust": {
+        "score": 70,
+        "basis": "The SemVer specification itself; verbatim; widely adopted community specification."
+      },
       "independence": "single"
     },
     {
@@ -336,11 +617,23 @@
       "question": "known-solutions",
       "claim": "DITA reuses content by reference (conref) instead of copying it.",
       "quote": "The DITA conref attributes provide mechanisms for reusing content.",
-      "citations": [{"title": "DITA Version 1.3 Part 3: All-Inclusive Edition, The conref attribute", "author": "OASIS DITA Technical Committee", "publisher": "OASIS", "date": "2015-12-17", "url": "https://docs.oasis-open.org/dita/dita/v1.3/os/part3-all-inclusive/archSpec/base/conref.html", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "DITA Version 1.3 Part 3: All-Inclusive Edition, The conref attribute",
+          "author": "OASIS DITA Technical Committee",
+          "publisher": "OASIS",
+          "date": "2015-12-17",
+          "url": "https://docs.oasis-open.org/dita/dita/v1.3/os/part3-all-inclusive/archSpec/base/conref.html",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "DITA conref reuse content single source",
-      "trust": {"score": 78, "basis": "OASIS standard text; verbatim."},
+      "trust": {
+        "score": 78,
+        "basis": "OASIS standard text; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -348,11 +641,23 @@
       "question": "platform-guidelines",
       "claim": "MUST marks an absolute requirement of the specification.",
       "quote": "MUST This word, or the terms \"REQUIRED\" or \"SHALL\", mean that the definition is an absolute requirement of the specification.",
-      "citations": [{"title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119)", "author": "S. Bradner", "publisher": "IETF (RFC Editor)", "date": "1997-03", "url": "https://www.rfc-editor.org/rfc/rfc2119.txt", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119)",
+          "author": "S. Bradner",
+          "publisher": "IETF (RFC Editor)",
+          "date": "1997-03",
+          "url": "https://www.rfc-editor.org/rfc/rfc2119.txt",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 2119 key words requirement levels definition",
-      "trust": {"score": 85, "basis": "The defining standard (BCP 14); verbatim; meaning owned by requirement-keywords, cited here only for the deviation question."},
+      "trust": {
+        "score": 85,
+        "basis": "The defining standard (BCP 14); verbatim; meaning owned by requirement-keywords, cited here only for the deviation question."
+      },
       "independence": "single"
     },
     {
@@ -360,11 +665,23 @@
       "question": "platform-guidelines",
       "claim": "SHOULD allows valid reasons to differ, after the implications are understood and weighed.",
       "quote": "SHOULD This word, or the adjective \"RECOMMENDED\", mean that there may exist valid reasons in particular circumstances to ignore a particular item, but the full implications must be understood and carefully weighed before choosing a different course.",
-      "citations": [{"title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119)", "author": "S. Bradner", "publisher": "IETF (RFC Editor)", "date": "1997-03", "url": "https://www.rfc-editor.org/rfc/rfc2119.txt", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119)",
+          "author": "S. Bradner",
+          "publisher": "IETF (RFC Editor)",
+          "date": "1997-03",
+          "url": "https://www.rfc-editor.org/rfc/rfc2119.txt",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 2119 key words requirement levels definition",
-      "trust": {"score": 85, "basis": "The defining standard (BCP 14); verbatim."},
+      "trust": {
+        "score": 85,
+        "basis": "The defining standard (BCP 14); verbatim."
+      },
       "independence": "single"
     },
     {
@@ -372,11 +689,23 @@
       "question": "platform-guidelines",
       "claim": "RFC 2119 reserves the imperatives for what interoperation actually requires or for limiting behaviour that could cause harm: a mandate needs a ground, and harm is one.",
       "quote": "In particular, they MUST only be used where it is actually required for interoperation or to limit behavior which has potential for causing harm (e.g., limiting retransmisssions)",
-      "citations": [{"title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119)", "author": "S. Bradner", "publisher": "IETF (RFC Editor)", "date": "1997-03", "url": "https://www.rfc-editor.org/rfc/rfc2119.txt", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119)",
+          "author": "S. Bradner",
+          "publisher": "IETF (RFC Editor)",
+          "date": "1997-03",
+          "url": "https://www.rfc-editor.org/rfc/rfc2119.txt",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 2119 guidance in the use of these imperatives",
-      "trust": {"score": 85, "basis": "RFC 2119 section 6; verbatim (the source's own spelling kept)."},
+      "trust": {
+        "score": 85,
+        "basis": "RFC 2119 section 6; verbatim (the source's own spelling kept)."
+      },
       "independence": "single"
     },
     {
@@ -384,11 +713,23 @@
       "question": "platform-guidelines",
       "claim": "The imperatives must not impose a method on implementors where interoperability does not require it: how a value or method is chosen belongs to the implementer unless a ground requires otherwise.",
       "quote": "they must not be used to try to impose a particular method on implementors where the method is not required for interoperability.",
-      "citations": [{"title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119)", "author": "S. Bradner", "publisher": "IETF (RFC Editor)", "date": "1997-03", "url": "https://www.rfc-editor.org/rfc/rfc2119.txt", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119)",
+          "author": "S. Bradner",
+          "publisher": "IETF (RFC Editor)",
+          "date": "1997-03",
+          "url": "https://www.rfc-editor.org/rfc/rfc2119.txt",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 2119 guidance in the use of these imperatives",
-      "trust": {"score": 85, "basis": "RFC 2119 section 6; verbatim."},
+      "trust": {
+        "score": 85,
+        "basis": "RFC 2119 section 6; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -396,11 +737,23 @@
       "question": "platform-guidelines",
       "claim": "Normative text need not use the keywords: a rule's words, not only its keyword, carry its obligation.",
       "quote": "Specifically, normative text does not require the use of these key words. They are used for clarity and consistency when that is what's wanted, but a lot of normative text does not use them and is still normative.",
-      "citations": [{"title": "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words (RFC 8174)", "author": "B. Leiba", "publisher": "IETF (RFC Editor)", "date": "2017-05", "url": "https://www.rfc-editor.org/rfc/rfc8174.txt", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words (RFC 8174)",
+          "author": "B. Leiba",
+          "publisher": "IETF (RFC Editor)",
+          "date": "2017-05",
+          "url": "https://www.rfc-editor.org/rfc/rfc8174.txt",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 8174 uppercase lowercase key words normative text",
-      "trust": {"score": 85, "basis": "BCP 14 update; verbatim."},
+      "trust": {
+        "score": 85,
+        "basis": "BCP 14 update; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -408,11 +761,23 @@
       "question": "platform-guidelines",
       "claim": "In the IETF a Recommended level rests on experience or generally accepted technical wisdom, and omitting it must be justified by a special circumstance.",
       "quote": "experience and/or generally accepted technical wisdom suggest its desirability in the domain of applicability of the AS. Vendors are strongly encouraged to include the functions, features, and protocols of Recommended TSs in their products, and should omit them only if the omission is justified by some special circumstance.",
-      "citations": [{"title": "The Internet Standards Process -- Revision 3 (RFC 2026)", "author": "S. Bradner", "publisher": "IETF (RFC Editor)", "date": "1996-10", "url": "https://www.rfc-editor.org/rfc/rfc2026.txt", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "The Internet Standards Process -- Revision 3 (RFC 2026)",
+          "author": "S. Bradner",
+          "publisher": "IETF (RFC Editor)",
+          "date": "1996-10",
+          "url": "https://www.rfc-editor.org/rfc/rfc2026.txt",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 2026 applicability statement requirement levels required recommended elective",
-      "trust": {"score": 82, "basis": "IETF process BCP 9; verbatim; old but in force."},
+      "trust": {
+        "score": 82,
+        "basis": "IETF process BCP 9; verbatim; old but in force."
+      },
       "independence": "single"
     },
     {
@@ -420,11 +785,23 @@
       "question": "platform-guidelines",
       "claim": "An IETF Applicability Statement, written for a particular domain, may fix the values or ranges a technical specification left open.",
       "quote": "An AS identifies the relevant TSs and the specific way in which they are to be combined, and may also specify particular values or ranges of TS parameters or subfunctions of a TS protocol that must be implemented.",
-      "citations": [{"title": "The Internet Standards Process -- Revision 3 (RFC 2026)", "author": "S. Bradner", "publisher": "IETF (RFC Editor)", "date": "1996-10", "url": "https://www.rfc-editor.org/rfc/rfc2026.txt", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "The Internet Standards Process -- Revision 3 (RFC 2026)",
+          "author": "S. Bradner",
+          "publisher": "IETF (RFC Editor)",
+          "date": "1996-10",
+          "url": "https://www.rfc-editor.org/rfc/rfc2026.txt",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 2026 applicability statement requirement levels required recommended elective",
-      "trust": {"score": 82, "basis": "RFC 2026 section 3.2; verbatim."},
+      "trust": {
+        "score": 82,
+        "basis": "RFC 2026 section 3.2; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -432,11 +809,23 @@
       "question": "platform-guidelines",
       "claim": "The IETF's own process allows a recorded variance from its requirements: even requirements can be departed from by an explicit, accountable decision.",
       "quote": "the IESG may enter a particular specification into, or advance it within, the standards track even though some of the requirements of this document have not or will not be met.",
-      "citations": [{"title": "The Internet Standards Process -- Revision 3 (RFC 2026)", "author": "S. Bradner", "publisher": "IETF (RFC Editor)", "date": "1996-10", "url": "https://www.rfc-editor.org/rfc/rfc2026.txt", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "The Internet Standards Process -- Revision 3 (RFC 2026)",
+          "author": "S. Bradner",
+          "publisher": "IETF (RFC Editor)",
+          "date": "1996-10",
+          "url": "https://www.rfc-editor.org/rfc/rfc2026.txt",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 2026 variance procedure",
-      "trust": {"score": 78, "basis": "RFC 2026 section 9.1; verbatim; about the IETF's process, applied by analogy."},
+      "trust": {
+        "score": 78,
+        "basis": "RFC 2026 section 9.1; verbatim; about the IETF's process, applied by analogy."
+      },
       "independence": "single"
     },
     {
@@ -444,11 +833,23 @@
       "question": "platform-guidelines",
       "claim": "IANA registries name one change controller for each registered value, so it is clear who may change or deprecate it.",
       "quote": "If the definition or reference for a registered value ever needs to change, or if a registered value needs to be deprecated, it is critical that IANA know who is authorized to make the change.",
-      "citations": [{"title": "Guidelines for Writing an IANA Considerations Section in RFCs (RFC 8126)", "author": "M. Cotton, B. Leiba, T. Narten", "publisher": "IETF (RFC Editor)", "date": "2017-06", "url": "https://www.rfc-editor.org/rfc/rfc8126.txt", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Guidelines for Writing an IANA Considerations Section in RFCs (RFC 8126)",
+          "author": "M. Cotton, B. Leiba, T. Narten",
+          "publisher": "IETF (RFC Editor)",
+          "date": "2017-06",
+          "url": "https://www.rfc-editor.org/rfc/rfc8126.txt",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 8126 change controller registry deprecated obsolete",
-      "trust": {"score": 82, "basis": "IETF BCP 26, section 2.3; verbatim."},
+      "trust": {
+        "score": 62,
+        "basis": "IETF BCP 26, section 2.3; verbatim. Second check 2026-12-01: refuted (quote-found yes, supports-claim partly): The quote says only that IANA must know who is authorized to make changes. Section 2.3 merely \"advises\" that registries name a change controller, and advises one per value only for registries that accept registrations from outside the IETF stream. It does not say IANA registries name one controller for every registered value; lowered 82->62."
+      },
       "independence": "single"
     },
     {
@@ -456,11 +857,23 @@
       "question": "platform-guidelines",
       "claim": "A deprecated or obsolete registry entry is annotated, not deleted; its information stays for the record.",
       "quote": "Any closure, obsolescence, or deprecation serves to annotate the registry involved; the information in the registry remains there for informational and historic purposes.",
-      "citations": [{"title": "Guidelines for Writing an IANA Considerations Section in RFCs (RFC 8126)", "author": "M. Cotton, B. Leiba, T. Narten", "publisher": "IETF (RFC Editor)", "date": "2017-06", "url": "https://www.rfc-editor.org/rfc/rfc8126.txt", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Guidelines for Writing an IANA Considerations Section in RFCs (RFC 8126)",
+          "author": "M. Cotton, B. Leiba, T. Narten",
+          "publisher": "IETF (RFC Editor)",
+          "date": "2017-06",
+          "url": "https://www.rfc-editor.org/rfc/rfc8126.txt",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 8126 change controller registry deprecated obsolete",
-      "trust": {"score": 82, "basis": "RFC 8126 section 9.6; verbatim."},
+      "trust": {
+        "score": 82,
+        "basis": "RFC 8126 section 9.6; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -468,11 +881,23 @@
       "question": "platform-guidelines",
       "claim": "HTTP keeps an old name as a deprecated alias of the new one (x-gzip for gzip), and recipients treat them as equivalent.",
       "quote": "A recipient SHOULD consider \"x-gzip\" to be equivalent to \"gzip\".",
-      "citations": [{"title": "HTTP Semantics (RFC 9110)", "author": "R. Fielding, M. Nottingham, J. Reschke (eds.)", "publisher": "IETF (RFC Editor)", "date": "2022-06", "url": "https://www.rfc-editor.org/rfc/rfc9110.txt", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "HTTP Semantics (RFC 9110)",
+          "author": "R. Fielding, M. Nottingham, J. Reschke (eds.)",
+          "publisher": "IETF (RFC Editor)",
+          "date": "2022-06",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 9110 x-gzip deprecated alias content coding registry",
-      "trust": {"score": 85, "basis": "Current HTTP standard; verbatim; the registry lists x-gzip as 'Deprecated (alias for gzip)'."},
+      "trust": {
+        "score": 65,
+        "basis": "Current HTTP standard; verbatim; the registry lists x-gzip as 'Deprecated (alias for gzip)'. Second check 2026-12-01: refuted (quote-found yes, supports-claim partly): Section 8.4.1.3 says only that recipients SHOULD treat \"x-gzip\" as equivalent to \"gzip\". It never calls x-gzip deprecated or an alias, or says HTTP keeps it as an old name; lowered 85->65."
+      },
       "independence": "single"
     },
     {
@@ -480,11 +905,23 @@
       "question": "platform-guidelines",
       "claim": "Where interoperability needs a number, HTTP states a recommended minimum and leaves the actual limit to the implementation.",
       "quote": "It is RECOMMENDED that all senders and recipients support, at a minimum, URIs with lengths of 8000 octets in protocol elements.",
-      "citations": [{"title": "HTTP Semantics (RFC 9110)", "author": "R. Fielding, M. Nottingham, J. Reschke (eds.)", "publisher": "IETF (RFC Editor)", "date": "2022-06", "url": "https://www.rfc-editor.org/rfc/rfc9110.txt", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "HTTP Semantics (RFC 9110)",
+          "author": "R. Fielding, M. Nottingham, J. Reschke (eds.)",
+          "publisher": "IETF (RFC Editor)",
+          "date": "2022-06",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 9110 URI length 8000 octets recommended",
-      "trust": {"score": 82, "basis": "Current HTTP standard; verbatim."},
+      "trust": {
+        "score": 82,
+        "basis": "Current HTTP standard; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -492,11 +929,23 @@
       "question": "platform-guidelines",
       "claim": "A best-practice BCP is a floor: specifications that reference it may set stricter requirements, and implementers follow the stricter ones.",
       "quote": "Other specifications that reference this document can have stricter requirements related to one or more aspects of the protocol, based on their particular circumstances (e.g., for use with a specific application protocol); when that is the case, implementers are advised to adhere to those stricter requirements.",
-      "citations": [{"title": "Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS) (RFC 9325, BCP 195)", "author": "Y. Sheffer, P. Saint-Andre, T. Fossati", "publisher": "IETF (RFC Editor)", "date": "2022-11", "url": "https://www.rfc-editor.org/rfc/rfc9325.txt", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS) (RFC 9325, BCP 195)",
+          "author": "Y. Sheffer, P. Saint-Andre, T. Fossati",
+          "publisher": "IETF (RFC Editor)",
+          "date": "2022-11",
+          "url": "https://www.rfc-editor.org/rfc/rfc9325.txt",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 9325 BCP 195 floor not a ceiling stricter requirements",
-      "trust": {"score": 84, "basis": "Current IETF BCP; verbatim; the same section says 'this document provides a floor, not a ceiling'."},
+      "trust": {
+        "score": 84,
+        "basis": "Current IETF BCP; verbatim; the same section says 'this document provides a floor, not a ceiling'."
+      },
       "independence": "single"
     },
     {
@@ -504,11 +953,23 @@
       "question": "platform-guidelines",
       "claim": "A consumer of the BCP is expected to conform to its recommendations unless it documents compelling reasons not to.",
       "quote": "Designers of new application protocols developed through the Internet Standards Process [RFC2026] are expected at minimum to conform to the best practices recommended here, unless they provide documentation of compelling reasons that would prevent such conformance",
-      "citations": [{"title": "Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS) (RFC 9325, BCP 195)", "author": "Y. Sheffer, P. Saint-Andre, T. Fossati", "publisher": "IETF (RFC Editor)", "date": "2022-11", "url": "https://www.rfc-editor.org/rfc/rfc9325.txt", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS) (RFC 9325, BCP 195)",
+          "author": "Y. Sheffer, P. Saint-Andre, T. Fossati",
+          "publisher": "IETF (RFC Editor)",
+          "date": "2022-11",
+          "url": "https://www.rfc-editor.org/rfc/rfc9325.txt",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 9325 BCP 195 floor not a ceiling stricter requirements",
-      "trust": {"score": 84, "basis": "Current IETF BCP; verbatim."},
+      "trust": {
+        "score": 84,
+        "basis": "Current IETF BCP; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -516,11 +977,23 @@
       "question": "platform-guidelines",
       "claim": "W3C names the Implementation Conformance Statement as the place an implementation states the capabilities and options it chose and its limitations.",
       "quote": "An Implementation Conformance Statement (ICS) provides information about an implementation to a specification, by presenting in a uniform manner the implemented capabilities (e.g., functions, features) and options as well as limitations of the implementation.",
-      "citations": [{"title": "QA Framework: Specification Guidelines", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA framework specification guidelines implementation conformance statement",
-      "trust": {"score": 82, "basis": "W3C Recommendation; verbatim; dated but unreplaced."},
+      "trust": {
+        "score": 82,
+        "basis": "W3C Recommendation; verbatim; dated but unreplaced."
+      },
       "independence": "single"
     },
     {
@@ -528,11 +1001,23 @@
       "question": "platform-guidelines",
       "claim": "A completed ICS does not show conformance: stating a capability is not testing it.",
       "quote": "Note that a completed ICS does not indicate conformance of the implementation. Hence, answering “yes” to indicate a capability is supported does not mean that the capability has been tested.",
-      "citations": [{"title": "QA Framework: Specification Guidelines", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA framework specification guidelines implementation conformance statement",
-      "trust": {"score": 80, "basis": "W3C Recommendation; verbatim."},
+      "trust": {
+        "score": 80,
+        "basis": "W3C Recommendation; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -540,11 +1025,23 @@
       "question": "platform-guidelines",
       "claim": "Conformance is measured only against normative content, and informative sections should not sound normative.",
       "quote": "Try to avoid language that sounds normative in an informative section. It might lead the readers to wrong assumptions.",
-      "citations": [{"title": "QA Framework: Specification Guidelines", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA framework normative informative conformance",
-      "trust": {"score": 80, "basis": "W3C Recommendation; verbatim; the same document says 'Conformance of implementations is defined by and measured against normative content.'"},
+      "trust": {
+        "score": 80,
+        "basis": "W3C Recommendation; verbatim; the same document says 'Conformance of implementations is defined by and measured against normative content.'"
+      },
       "independence": "single"
     },
     {
@@ -552,11 +1049,23 @@
       "question": "platform-guidelines",
       "claim": "A specification may deliberately leave choices to implementers, called discretionary items.",
       "quote": "These choices, also called discretionary items, give implementers of the technology the opportunity to decide from alternatives when building their applications and tools.",
-      "citations": [{"title": "QA Framework: Specification Guidelines", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA framework discretionary items implementation dependent values",
-      "trust": {"score": 80, "basis": "W3C Recommendation; verbatim."},
+      "trust": {
+        "score": 80,
+        "basis": "W3C Recommendation; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -564,11 +1073,23 @@
       "question": "platform-guidelines",
       "claim": "For an implementation-dependent value, the specification should give a range or set of permitted values rather than leave it open.",
       "quote": "For implementation-dependent values or features, if possible, provide a range or set of permitted values rather than leaving those values completely open.",
-      "citations": [{"title": "QA Framework: Specification Guidelines", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA framework discretionary items implementation dependent values",
-      "trust": {"score": 80, "basis": "W3C Recommendation, Good Practice 17; verbatim."},
+      "trust": {
+        "score": 80,
+        "basis": "W3C Recommendation, Good Practice 17; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -576,11 +1097,23 @@
       "question": "platform-guidelines",
       "claim": "A specification should not leave something optional just because its authors could not decide; too many options undo its usefulness.",
       "quote": "Do not make something an option just because the Working Group cannot decide on what to do or cannot reach consensus.",
-      "citations": [{"title": "QA Framework: Specification Guidelines", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA framework optional features good practice",
-      "trust": {"score": 80, "basis": "W3C Recommendation, Good Practice 15; verbatim; the document adds 'The greatest way to undo the utility of a specification is with too many optional features.'"},
+      "trust": {
+        "score": 60,
+        "basis": "W3C Recommendation, Good Practice 15; verbatim; the document adds 'The greatest way to undo the utility of a specification is with too many optional features.' Second check 2026-12-01: refuted (quote-found yes, supports-claim partly): The quote, from Good Practice 15, supports only the first half of the claim. The \"too many options\" half comes from the introduction to section 2.4.2, which is not in the quote: \"The greatest way to undo the utility of a specification is with too many optional features.\"; lowered 80->60."
+      },
       "independence": "single"
     },
     {
@@ -588,11 +1121,23 @@
       "question": "platform-guidelines",
       "claim": "A derived profile may tailor a base specification but should not contradict its predefined profiles.",
       "quote": "Derived profiles should not contradict predefined profiles, if there are any in the base specification.",
-      "citations": [{"title": "QA Framework: Specification Guidelines", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA framework profiles derived base specification",
-      "trust": {"score": 80, "basis": "W3C Recommendation; verbatim."},
+      "trust": {
+        "score": 80,
+        "basis": "W3C Recommendation; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -600,11 +1145,23 @@
       "question": "platform-guidelines",
       "claim": "W3C advises using features defined elsewhere by normative reference rather than rewriting them.",
       "quote": "Using features already defined in other documents helps to minimize the size of the specification and to avoid ambiguities by rewriting the same concepts.",
-      "citations": [{"title": "QA Framework: Specification Guidelines", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA framework normative references reuse",
-      "trust": {"score": 80, "basis": "W3C Recommendation; verbatim."},
+      "trust": {
+        "score": 80,
+        "basis": "W3C Recommendation; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -612,11 +1169,23 @@
       "question": "platform-guidelines",
       "claim": "A specification identifies its deprecated features and explains how to avoid each.",
       "quote": "For each deprecated feature, it is necessary to explain how implementers and users can avoid using it.",
-      "citations": [{"title": "QA Framework: Specification Guidelines", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA framework deprecated features requirement 12",
-      "trust": {"score": 80, "basis": "W3C Recommendation, Requirement 12; verbatim."},
+      "trust": {
+        "score": 60,
+        "basis": "W3C Recommendation, Requirement 12; verbatim. Second check 2026-12-01: refuted (quote-found yes, supports-claim partly): The quote, from Good Practice 21, supports only \"explains how to avoid each\". Identifying deprecated features is Requirement 12, which says to \"indicate the features from the previous version that are now deprecated\"; that text is not in the quote; lowered 80->60."
+      },
       "independence": "single"
     },
     {
@@ -624,11 +1193,23 @@
       "question": "platform-guidelines",
       "claim": "W3C requires the same phrases to carry the same meaning across a specification.",
       "quote": "Use the same phrases to convey the same meaning.",
-      "citations": [{"title": "QA Framework: Specification Guidelines", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson (eds.)",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA framework requirement 5 same phrases same meaning",
-      "trust": {"score": 78, "basis": "W3C Recommendation, Requirement 5; verbatim."},
+      "trust": {
+        "score": 78,
+        "basis": "W3C Recommendation, Requirement 5; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -636,11 +1217,23 @@
       "question": "platform-guidelines",
       "claim": "In ISO/IEC drafting a requirement admits no deviation if conformance is to be claimed, and a recommendation is a suggested choice that does not exclude others.",
       "quote": "requirement expression, in the content of a document (3.1.1), that conveys objectively verifiable criteria to be fulfilled and from which no deviation is permitted if conformance with the document is to be claimed",
-      "citations": [{"title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)", "author": "ISO and IEC", "publisher": "ISO/IEC", "date": "2021-05", "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)",
+          "author": "ISO and IEC",
+          "publisher": "ISO/IEC",
+          "date": "2021-05",
+          "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO/IEC Directives Part 2 requirement recommendation definition",
-      "trust": {"score": 80, "basis": "ISO/IEC drafting rules, 3.3.3; verbatim; quoted from a third-party redline copy."},
+      "trust": {
+        "score": 80,
+        "basis": "ISO/IEC drafting rules, 3.3.3; verbatim; quoted from a third-party redline copy."
+      },
       "independence": "single"
     },
     {
@@ -648,11 +1241,23 @@
       "question": "platform-guidelines",
       "claim": "ISO/IEC includes only requirements that can be verified.",
       "quote": "Requirements shall be objectively verifiable. Only those requirements that can be verified shall be included.",
-      "citations": [{"title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)", "author": "ISO and IEC", "publisher": "ISO/IEC", "date": "2021-05", "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)",
+          "author": "ISO and IEC",
+          "publisher": "ISO/IEC",
+          "date": "2021-05",
+          "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO/IEC Directives Part 2 verifiability requirements",
-      "trust": {"score": 80, "basis": "ISO/IEC drafting rules, 5.5; verbatim."},
+      "trust": {
+        "score": 80,
+        "basis": "ISO/IEC drafting rules, 5.5; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -660,11 +1265,23 @@
       "question": "platform-guidelines",
       "claim": "ISO/IEC keeps statements of another kind out of a technical document: guarantee conditions are excluded because they are commercial, not technical.",
       "quote": "Guarantee conditions shall not be included because they are commercial or contractual, rather than technical, in nature.",
-      "citations": [{"title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)", "author": "ISO and IEC", "publisher": "ISO/IEC", "date": "2021-05", "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)",
+          "author": "ISO and IEC",
+          "publisher": "ISO/IEC",
+          "date": "2021-05",
+          "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO/IEC Directives Part 2 verifiability requirements",
-      "trust": {"score": 78, "basis": "ISO/IEC drafting rules, 5.5; verbatim."},
+      "trust": {
+        "score": 78,
+        "basis": "ISO/IEC drafting rules, 5.5; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -672,11 +1289,23 @@
       "question": "platform-guidelines",
       "claim": "ISO/IEC uses identical wording for identical provisions and avoids synonyms.",
       "quote": "Identical wording should be used to express identical provisions.",
-      "citations": [{"title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)", "author": "ISO and IEC", "publisher": "ISO/IEC", "date": "2021-05", "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)",
+          "author": "ISO and IEC",
+          "publisher": "ISO/IEC",
+          "date": "2021-05",
+          "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO/IEC Directives Part 2 consistency identical wording",
-      "trust": {"score": 78, "basis": "ISO/IEC drafting rules, 5.6; verbatim."},
+      "trust": {
+        "score": 58,
+        "basis": "ISO/IEC drafting rules, 5.6; verbatim. Second check 2026-12-01: refuted (quote-found yes, supports-claim partly): The quote supports only identical wording, and as a \"should\". Avoiding synonyms is a separate bullet that is not quoted: \"The same terminology should be used throughout. The use of synonyms should be avoided.\"; lowered 78->58."
+      },
       "independence": "single"
     },
     {
@@ -684,11 +1313,23 @@
       "question": "platform-guidelines",
       "claim": "ISO/IEC avoids duplication: a requirement that appears elsewhere is invoked by reference, not repeated, and one subject is confined to one document.",
       "quote": "If it is necessary to invoke a requirement that appears elsewhere, this should be done by reference, not by repetition",
-      "citations": [{"title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)", "author": "ISO and IEC", "publisher": "ISO/IEC", "date": "2021-05", "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)",
+          "author": "ISO and IEC",
+          "publisher": "ISO/IEC",
+          "date": "2021-05",
+          "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO/IEC Directives Part 2 avoidance of duplication reference",
-      "trust": {"score": 80, "basis": "ISO/IEC drafting rules, 5.7; verbatim; 5.7 adds 'As far as possible, the requirements for one item or subject should be confined to one document.'"},
+      "trust": {
+        "score": 80,
+        "basis": "ISO/IEC drafting rules, 5.7; verbatim; 5.7 adds 'As far as possible, the requirements for one item or subject should be confined to one document.'"
+      },
       "independence": "single"
     },
     {
@@ -696,11 +1337,23 @@
       "question": "platform-guidelines",
       "claim": "ISO/IEC gives the reason for reference over repetition: repetition risks error and inconsistency.",
       "quote": "Repetition introduces the risk of error or inconsistency and increases the length of the document.",
-      "citations": [{"title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)", "author": "ISO and IEC", "publisher": "ISO/IEC", "date": "2021-05", "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)",
+          "author": "ISO and IEC",
+          "publisher": "ISO/IEC",
+          "date": "2021-05",
+          "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO/IEC Directives Part 2 avoidance of duplication reference",
-      "trust": {"score": 78, "basis": "ISO/IEC drafting rules, Clause 10; verbatim."},
+      "trust": {
+        "score": 78,
+        "basis": "ISO/IEC drafting rules, Clause 10; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -708,11 +1361,23 @@
       "question": "platform-guidelines",
       "claim": "Where a document leaves a characteristic to the supplier's choice, the chosen value is stated, and the document says how it is measured and stated.",
       "quote": "In some cases, a document may list characteristics that can be chosen freely by the supplier. The characteristics chosen shall be stated, for example on a nameplate, label or accompanying document.",
-      "citations": [{"title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)", "author": "ISO and IEC", "publisher": "ISO/IEC", "date": "2021-05", "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)",
+          "author": "ISO and IEC",
+          "publisher": "ISO/IEC",
+          "date": "2021-05",
+          "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO/IEC Directives Part 2 characteristics not specified values stated by supplier",
-      "trust": {"score": 80, "basis": "ISO/IEC drafting rules, 5.9; verbatim."},
+      "trust": {
+        "score": 60,
+        "basis": "ISO/IEC drafting rules, 5.9; verbatim. Second check 2026-12-01: refuted (quote-found yes, supports-claim partly): The quote covers only stating the chosen characteristics. The claim's second half, that the document says how values are measured and stated, comes from a later sentence that is not in the quote: \"Documents listing characteristics for which suppliers or purchasers are required to state values ... shall specify how such values are to be measured and stated.\"; lowered 80->60."
+      },
       "independence": "single"
     },
     {
@@ -720,11 +1385,23 @@
       "question": "platform-guidelines",
       "claim": "ISO/IEC does not leave health and safety requirements to the supplier's choice.",
       "quote": "This approach is not acceptable in the case of health and safety requirements.",
-      "citations": [{"title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)", "author": "ISO and IEC", "publisher": "ISO/IEC", "date": "2021-05", "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)",
+          "author": "ISO and IEC",
+          "publisher": "ISO/IEC",
+          "date": "2021-05",
+          "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO/IEC Directives Part 2 characteristics not specified values stated by supplier",
-      "trust": {"score": 80, "basis": "ISO/IEC drafting rules, 5.9; verbatim."},
+      "trust": {
+        "score": 80,
+        "basis": "ISO/IEC drafting rules, 5.9; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -732,11 +1409,23 @@
       "question": "platform-guidelines",
       "claim": "ISO/IEC limits profiles to essential needs and gives each a unique designator.",
       "quote": "The number of profiles shall be limited, and profiles defined only when essential to meet technical, regional or application needs.",
-      "citations": [{"title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)", "author": "ISO and IEC", "publisher": "ISO/IEC", "date": "2021-05", "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)",
+          "author": "ISO and IEC",
+          "publisher": "ISO/IEC",
+          "date": "2021-05",
+          "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO/IEC Directives Part 2 profiles",
-      "trust": {"score": 78, "basis": "ISO/IEC drafting rules, 6.6; verbatim."},
+      "trust": {
+        "score": 58,
+        "basis": "ISO/IEC drafting rules, 6.6; verbatim. Second check 2026-12-01: refuted (quote-found yes, supports-claim partly): The quote supports only the limit on profiles. The unique designator is in the next sentence, which is not quoted: \"Each profile defined by the scheme shall be identified with a unique designator\"; lowered 78->58."
+      },
       "independence": "single"
     },
     {
@@ -744,11 +1433,23 @@
       "question": "platform-guidelines",
       "claim": "ISO/IEC documents are written so any party can assess conformity, and hold assessment requirements only where needed for repeatable, reproducible results.",
       "quote": "Such documents shall not include requirements related to conformity assessment other than requirements which are necessary to provide repeatable and reproducible conformity assessment results.",
-      "citations": [{"title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)", "author": "ISO and IEC", "publisher": "ISO/IEC", "date": "2021-05", "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "ISO/IEC Directives, Part 2: Principles and rules for the structure and drafting of ISO and IEC documents (Edition 9.0)",
+          "author": "ISO and IEC",
+          "publisher": "ISO/IEC",
+          "date": "2021-05",
+          "url": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO/IEC Directives Part 2 neutrality principle conformity assessment",
-      "trust": {"score": 78, "basis": "ISO/IEC drafting rules, 33.1; verbatim."},
+      "trust": {
+        "score": 78,
+        "basis": "ISO/IEC drafting rules, 33.1; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -756,11 +1457,23 @@
       "question": "platform-guidelines",
       "claim": "The C standard leaves some behaviour implementation-defined, and each implementation documents how it chose.",
       "quote": "An implementation shall be accompanied by a document that defines all implementation-defined and locale-specific characteristics and all extensions.",
-      "citations": [{"title": "ISO/IEC 9899:201x Committee Draft N1570", "author": "ISO/IEC JTC1/SC22/WG14", "publisher": "ISO/IEC JTC1/SC22/WG14 (open-std.org)", "date": "2011-04-12", "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "ISO/IEC 9899:201x Committee Draft N1570",
+          "author": "ISO/IEC JTC1/SC22/WG14",
+          "publisher": "ISO/IEC JTC1/SC22/WG14 (open-std.org)",
+          "date": "2011-04-12",
+          "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard (committee draft)",
       "generated_by": "grow-cookbook research agent",
       "query": "C standard N1570 implementation-defined behavior document",
-      "trust": {"score": 78, "basis": "Final public committee draft of C11; verbatim; it defines 'implementation-defined behavior unspecified behavior where each implementation documents how the choice is made'."},
+      "trust": {
+        "score": 78,
+        "basis": "Final public committee draft of C11; verbatim; it defines 'implementation-defined behavior unspecified behavior where each implementation documents how the choice is made'."
+      },
       "independence": "single"
     },
     {
@@ -768,11 +1481,23 @@
       "question": "platform-guidelines",
       "claim": "WHATWG keeps the fundamental concepts shared by its standards in one standard and encourages cross-referencing terminology.",
       "quote": "The Infra Standard aims to define the fundamental concepts upon which standards are built.",
-      "citations": [{"title": "Infra Standard", "author": "WHATWG", "publisher": "WHATWG", "date": "2026-11-15", "url": "https://infra.spec.whatwg.org/", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Infra Standard",
+          "author": "WHATWG",
+          "publisher": "WHATWG",
+          "date": "2026-11-15",
+          "url": "https://infra.spec.whatwg.org/",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standard",
       "generated_by": "grow-cookbook research agent",
       "query": "WHATWG Infra standard fundamental concepts cross-referencing terminology",
-      "trust": {"score": 80, "basis": "WHATWG living standard; verbatim; it adds 'cross-referencing all terminology is strongly encouraged to avoid ambiguity.'"},
+      "trust": {
+        "score": 80,
+        "basis": "WHATWG living standard; verbatim; it adds 'cross-referencing all terminology is strongly encouraged to avoid ambiguity.'"
+      },
       "independence": "single"
     },
     {
@@ -780,11 +1505,23 @@
       "question": "experts-view",
       "claim": "GRADE methodologists say users must be able to tell whether a recommendation rests on graded evidence; a good practice statement is labelled, for example 'Ungraded'.",
       "quote": "Guideline users must be able to clearly distinguish whether a formal GRADE process underlies a particular recommendation.",
-      "citations": [{"title": "Guideline panels should seldom make good practice statements: guidance from the GRADE Working Group", "author": "G. H. Guyatt et al.", "publisher": "Elsevier (Journal of Clinical Epidemiology 80:3-7)", "date": "2016", "url": "https://www.ilcor.org/uploads/Tools-GRADE-guidelines-Good-Practice-Statement-1.pdf", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Guideline panels should seldom make good practice statements: guidance from the GRADE Working Group",
+          "author": "G. H. Guyatt et al.",
+          "publisher": "Elsevier (Journal of Clinical Epidemiology 80:3-7)",
+          "date": "2016",
+          "url": "https://www.ilcor.org/uploads/Tools-GRADE-guidelines-Good-Practice-Statement-1.pdf",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "peer-reviewed methodology paper",
       "generated_by": "grow-cookbook research agent",
       "query": "GRADE good practice statements guideline panels seldom",
-      "trust": {"score": 80, "basis": "Peer-reviewed GRADE Working Group guidance; verbatim; the paper adds 'Adding the word ''Ungraded'' can also make this issue more explicit.'"},
+      "trust": {
+        "score": 80,
+        "basis": "Peer-reviewed GRADE Working Group guidance; verbatim; the paper adds 'Adding the word ''Ungraded'' can also make this issue more explicit.'"
+      },
       "independence": "single"
     },
     {
@@ -792,11 +1529,23 @@
       "question": "experts-view",
       "claim": "GRADE methodologists warn that panels overuse ungraded statements: a mandate without evidence is the exception, not a loophole.",
       "quote": "primary concern was that guideline panels are at risk of overusing good practice statements",
-      "citations": [{"title": "Guideline panels should seldom make good practice statements: guidance from the GRADE Working Group", "author": "G. H. Guyatt et al.", "publisher": "Elsevier (Journal of Clinical Epidemiology 80:3-7)", "date": "2016", "url": "https://www.ilcor.org/uploads/Tools-GRADE-guidelines-Good-Practice-Statement-1.pdf", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Guideline panels should seldom make good practice statements: guidance from the GRADE Working Group",
+          "author": "G. H. Guyatt et al.",
+          "publisher": "Elsevier (Journal of Clinical Epidemiology 80:3-7)",
+          "date": "2016",
+          "url": "https://www.ilcor.org/uploads/Tools-GRADE-guidelines-Good-Practice-Statement-1.pdf",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "peer-reviewed methodology paper",
       "generated_by": "grow-cookbook research agent",
       "query": "GRADE good practice statements guideline panels seldom",
-      "trust": {"score": 78, "basis": "Peer-reviewed GRADE Working Group guidance; verbatim."},
+      "trust": {
+        "score": 58,
+        "basis": "Peer-reviewed GRADE Working Group guidance; verbatim. Second check 2026-12-01: refuted (quote-found yes, supports-claim partly): The source does warn that panels risk overusing good practice statements and should use them \"sparingly\". But it says these statements rest on compelling indirect evidence that is \"actually high quality\", so the claim's \"a mandate without evidence\" misstates GRADE's position; lowered 78->58."
+      },
       "independence": "single"
     },
     {
@@ -804,11 +1553,23 @@
       "question": "experts-view",
       "claim": "An opinion that does not state its supporting evidence cannot be judged for trustworthiness.",
       "quote": "If an expert offers an opinion (a conclusion) and does not clearly describe the basis for that opinion—that is, the supporting evidence—it is not possible to know what the evidence is or how trustworthy the opinion is.",
-      "citations": [{"title": "Distinguishing opinion from evidence in guidelines", "author": "H. J. Schünemann, Y. Zhang, A. D. Oxman", "publisher": "BMJ (BMJ 2019;366:l4606)", "date": "2019-07-18", "url": "https://www.ilcor.org/uploads/Tools-GRADE-guidelines-Expert-Opinion-vs-Guidelines.pdf", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Distinguishing opinion from evidence in guidelines",
+          "author": "H. J. Schünemann, Y. Zhang, A. D. Oxman",
+          "publisher": "BMJ (BMJ 2019;366:l4606)",
+          "date": "2019-07-18",
+          "url": "https://www.ilcor.org/uploads/Tools-GRADE-guidelines-Expert-Opinion-vs-Guidelines.pdf",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "peer-reviewed methodology paper",
       "generated_by": "grow-cookbook research agent",
       "query": "distinguishing opinion from evidence in guidelines BMJ",
-      "trust": {"score": 80, "basis": "Peer-reviewed BMJ analysis by GRADE methodologists; verbatim."},
+      "trust": {
+        "score": 80,
+        "basis": "Peer-reviewed BMJ analysis by GRADE methodologists; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -816,11 +1577,23 @@
       "question": "experts-view",
       "claim": "Expert experience can inform guidelines, but structures are needed so opinion is not confused with evidence.",
       "quote": "The experience of experts can be useful when developing guidelines, but structures need to be in place to avoid opinion being confused with evidence",
-      "citations": [{"title": "Distinguishing opinion from evidence in guidelines", "author": "H. J. Schünemann, Y. Zhang, A. D. Oxman", "publisher": "BMJ (BMJ 2019;366:l4606)", "date": "2019-07-18", "url": "https://www.ilcor.org/uploads/Tools-GRADE-guidelines-Expert-Opinion-vs-Guidelines.pdf", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Distinguishing opinion from evidence in guidelines",
+          "author": "H. J. Schünemann, Y. Zhang, A. D. Oxman",
+          "publisher": "BMJ (BMJ 2019;366:l4606)",
+          "date": "2019-07-18",
+          "url": "https://www.ilcor.org/uploads/Tools-GRADE-guidelines-Expert-Opinion-vs-Guidelines.pdf",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "peer-reviewed methodology paper",
       "generated_by": "grow-cookbook research agent",
       "query": "distinguishing opinion from evidence in guidelines BMJ",
-      "trust": {"score": 78, "basis": "Peer-reviewed BMJ analysis; verbatim."},
+      "trust": {
+        "score": 78,
+        "basis": "Peer-reviewed BMJ analysis; verbatim."
+      },
       "independence": "single"
     },
     {
@@ -828,11 +1601,23 @@
       "question": "experts-view",
       "claim": "Specification editors should carefully consider and justify any variability they allow.",
       "quote": "Specification editors need to carefully consider and justify any variability allowed",
-      "citations": [{"title": "Variability in Specifications", "author": "D. Hazaël-Massieux, L. Rosenthal (eds.)", "publisher": "W3C", "date": "2005-08-31", "url": "https://www.w3.org/TR/spec-variability/", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Variability in Specifications",
+          "author": "D. Hazaël-Massieux, L. Rosenthal (eds.)",
+          "publisher": "W3C",
+          "date": "2005-08-31",
+          "url": "https://www.w3.org/TR/spec-variability/",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standards editors' note",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C variability in specifications discretionary items profiles",
-      "trust": {"score": 74, "basis": "W3C Working Group Note by the QA Framework editors; verbatim; non-normative."},
+      "trust": {
+        "score": 74,
+        "basis": "W3C Working Group Note by the QA Framework editors; verbatim; non-normative."
+      },
       "independence": "single"
     },
     {
@@ -840,11 +1625,23 @@
       "question": "experts-view",
       "claim": "Specification editors give each discretionary item an identifier, because explicit recognition helps every stakeholder.",
       "quote": "Since explicit recognition of discretionary items has benefits for many stakeholders, it is good practice to provide an identifier for each item.",
-      "citations": [{"title": "Variability in Specifications", "author": "D. Hazaël-Massieux, L. Rosenthal (eds.)", "publisher": "W3C", "date": "2005-08-31", "url": "https://www.w3.org/TR/spec-variability/", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Variability in Specifications",
+          "author": "D. Hazaël-Massieux, L. Rosenthal (eds.)",
+          "publisher": "W3C",
+          "date": "2005-08-31",
+          "url": "https://www.w3.org/TR/spec-variability/",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "standards editors' note",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C variability in specifications discretionary items profiles",
-      "trust": {"score": 74, "basis": "W3C Working Group Note; verbatim; non-normative."},
+      "trust": {
+        "score": 74,
+        "basis": "W3C Working Group Note; verbatim; non-normative."
+      },
       "independence": "single"
     },
     {
@@ -852,11 +1649,23 @@
       "question": "experts-view",
       "claim": "Practitioners state one home per concept as DRY: every piece of knowledge has one authoritative representation.",
       "quote": "Every piece of knowledge must have a single, unambiguous, authoritative representation within a system.",
-      "citations": [{"title": "Don't repeat yourself", "author": "Wikipedia contributors", "publisher": "Wikipedia", "date": "n.d.", "url": "https://en.wikipedia.org/wiki/Don%27t_repeat_yourself", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "Don't repeat yourself",
+          "author": "Wikipedia contributors",
+          "publisher": "Wikipedia",
+          "date": "n.d.",
+          "url": "https://en.wikipedia.org/wiki/Don%27t_repeat_yourself",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "encyclopedia (secondary, quoting The Pragmatic Programmer, Hunt and Thomas, 1999)",
       "generated_by": "grow-cookbook research agent",
       "query": "don't repeat yourself single authoritative representation",
-      "trust": {"score": 50, "basis": "Secondary source quoting a widely cited practitioner book; verbatim as the page holds it; the book itself was not fetched."},
+      "trust": {
+        "score": 50,
+        "basis": "Secondary source quoting a widely cited practitioner book; verbatim as the page holds it; the book itself was not fetched."
+      },
       "independence": "single"
     },
     {
@@ -864,11 +1673,23 @@
       "question": "best-practices",
       "claim": "An unsupported rule leaves the cookbook and returns to the team as its own policy.",
       "quote": "An unsupported rule leaves the cookbook and returns to the team as its own policy.",
-      "citations": [{"title": "rule-ownership-and-strength (docs/superpowers/plans/2026-11-26-rules-decide.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:694ba13d8164c643f8d2c4ad4299c4a7fd4af8be:docs/superpowers/plans/2026-11-26-rules-decide.md", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "rule-ownership-and-strength (docs/superpowers/plans/2026-11-26-rules-decide.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:694ba13d8164c643f8d2c4ad4299c4a7fd4af8be:docs/superpowers/plans/2026-11-26-rules-decide.md",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule under verification: unsupported-rule-returns-to-team",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -876,41 +1697,303 @@
       "question": "best-practices",
       "claim": "and overlapping rules merge at the lower strength.",
       "quote": "and overlapping rules merge at the lower strength.",
-      "citations": [{"title": "rule-ownership-and-strength (docs/superpowers/plans/2026-11-26-rules-decide.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:694ba13d8164c643f8d2c4ad4299c4a7fd4af8be:docs/superpowers/plans/2026-11-26-rules-decide.md", "accessed": "2026-12-01"}],
+      "citations": [
+        {
+          "title": "rule-ownership-and-strength (docs/superpowers/plans/2026-11-26-rules-decide.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:694ba13d8164c643f8d2c4ad4299c4a7fd4af8be:docs/superpowers/plans/2026-11-26-rules-decide.md",
+          "accessed": "2026-12-01"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule under verification: overlapping-rules-merge-at-lower-strength",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     }
   ],
   "verdicts": [
-    {"rule": "engine-owns-mechanism", "verdict": "supported", "claims": ["opa-decouples-policy-from-service", "eslint-rule-validates-an-expectation", "eslint-project-owns-configuration"]},
-    {"rule": "cookbook-owns-practice-claims", "verdict": "supported", "claims": ["grade-strength-reflects-confidence-net-benefit", "grade-expert-opinion-not-evidence", "bmj-opinion-without-basis-untrustworthy", "w3c-normative-content-defines-conformance"]},
-    {"rule": "team-owns-contracts-and-settings", "verdict": "supported", "claims": ["eslint-project-owns-configuration", "eslint-rule-defaults-merged-with-user-options", "w3c-discretionary-items", "iso-supplier-chosen-characteristics-stated", "c-implementation-defined-documented", "rfc2119-no-imposed-method"]},
-    {"rule": "one-owner-per-statement-kind", "verdict": "supported", "claims": ["rfc8126-change-controller-named", "w3c-normative-content-defines-conformance", "iso-commercial-conditions-excluded", "opa-decouples-policy-from-service"]},
-    {"rule": "strength-follows-evidence", "verdict": "supported", "claims": ["grade-strength-reflects-confidence-net-benefit", "grade-weak-recommendation-under-uncertainty", "grade-net-benefit-and-certainty-set-strength", "grade-confidence-and-strength-are-separate", "grade-strong-despite-low-evidence-paradigms", "grade-life-threatening-paradigm", "gps-ungraded-statements-must-be-distinguishable", "rfc2119-must-only-where-required-or-harm", "rfc2026-recommended-from-accepted-wisdom", "who-conditional-allows-local-adaptation"]},
-    {"rule": "old-text-is-input-not-evidence", "verdict": "supported", "claims": ["grade-expert-opinion-not-evidence", "who-unreviewed-recommendations-updated", "bmj-opinion-without-basis-untrustworthy", "bmj-keep-opinion-apart-from-evidence"]},
-    {"rule": "contradicted-rule-is-replaced", "verdict": "supported", "claims": ["who-contradicting-evidence-changes-recommendation-through-review", "w3c-identify-deprecated-features", "eslint-deprecated-rule-names-replacement"]},
-    {"rule": "unsupported-rule-returns-to-team", "verdict": "unsupported", "claims": ["unsupported-rule-returns-to-team-prior", "grade-no-recommendation-when-too-speculative", "gps-ungraded-statements-must-be-distinguishable", "who-unreviewed-recommendations-updated"]},
-    {"rule": "slot-where-no-source-fixes-value", "verdict": "supported", "claims": ["w3c-discretionary-items", "iso-supplier-chosen-characteristics-stated", "c-implementation-defined-documented", "rfc2026-applicability-statement-fixes-values", "eslint-rule-defaults-merged-with-user-options", "rfc9110-recommended-floor-value"]},
-    {"rule": "team-may-be-stricter", "verdict": "supported", "claims": ["rfc9325-floor-not-ceiling", "rfc2026-applicability-statement-fixes-values", "w3c-derived-profiles-do-not-contradict", "iso-profiles-limited-and-designated"]},
-    {"rule": "differ-from-should-with-reason", "verdict": "supported", "claims": ["rfc2119-should-weigh-before-differing", "rfc9325-differ-with-documented-reasons", "rfc2026-recommended-from-accepted-wisdom", "eslint-disable-comment-carries-reason"]},
-    {"rule": "differ-from-must-fails-lint", "verdict": "supported", "claims": ["rfc2119-must-absolute", "iso-requirement-no-deviation-if-conformance-claimed", "eslint-error-severity-fails-run", "w3c-derived-profiles-do-not-contradict"]},
-    {"rule": "one-home-per-concept", "verdict": "supported", "claims": ["iso-avoid-duplication-refer", "iso-repetition-risks-inconsistency", "w3c-reference-not-rewrite", "dita-conref-reuses-content", "whatwg-infra-shared-concepts-referenced", "dry-single-authoritative-representation"]},
-    {"rule": "bar-holds-only-what-specialist-establishes", "verdict": "supported", "claims": ["iso-requirements-objectively-verifiable", "nist-conformity-assessment-demonstrates-specified-requirements", "nist-assessor-parties", "iso-neutrality-assessment-requirements-limited", "w3c-ics-is-not-conformance"]},
-    {"rule": "overpromising-name-renamed-with-alias", "verdict": "supported", "claims": ["rfc9110-deprecated-alias", "eslint-deprecated-rule-names-replacement", "rfc8126-deprecated-entries-stay-annotated", "semver-deprecation-is-a-versioned-change"]},
-    {"rule": "overlapping-rules-merge-at-lower-strength", "verdict": "unsupported", "claims": ["overlapping-rules-merge-at-lower-strength-prior", "grade-lowest-critical-outcome-sets-certainty", "iso-identical-wording-identical-provisions"]},
-    {"rule": "misplaced-statement", "verdict": "supported", "claims": ["w3c-normative-content-defines-conformance", "iso-commercial-conditions-excluded", "bmj-keep-opinion-apart-from-evidence", "rfc8126-change-controller-named"]},
-    {"rule": "team-differs-from-should-only-with-reason-never-from-must", "verdict": "supported", "claims": ["rfc2119-should-weigh-before-differing", "rfc9325-differ-with-documented-reasons", "rfc2119-must-absolute", "iso-requirement-no-deviation-if-conformance-claimed", "rfc2026-variance-recorded"]},
-    {"rule": "safety-must-labelled-ungraded", "verdict": "new", "strength": "MUST", "claims": ["gps-ungraded-statements-must-be-distinguishable", "gps-overuse-warned", "grade-strong-despite-low-evidence-paradigms"]},
-    {"rule": "slot-states-permitted-range", "verdict": "new", "strength": "SHOULD", "claims": ["w3c-slot-gives-permitted-range", "iso-supplier-chosen-characteristics-stated", "rfc9110-recommended-floor-value", "eslint-rule-defaults-merged-with-user-options"]},
-    {"rule": "slot-has-identifier", "verdict": "new", "strength": "SHOULD", "claims": ["variability-identify-each-discretionary-item", "iso-profiles-limited-and-designated"]},
-    {"rule": "no-slot-for-safety-requirements", "verdict": "new", "strength": "MUST", "claims": ["iso-no-free-choice-for-safety"]},
-    {"rule": "slots-justified-not-indecision", "verdict": "new", "strength": "SHOULD", "claims": ["w3c-no-option-for-indecision", "variability-justify-discretion", "iso-profiles-limited-and-designated"]},
-    {"rule": "team-states-its-choices", "verdict": "new", "strength": "SHOULD", "claims": ["w3c-ics-records-implementation-choices", "c-implementation-defined-documented", "iso-supplier-chosen-characteristics-stated"]},
-    {"rule": "retired-rule-kept-annotated", "verdict": "new", "strength": "SHOULD", "claims": ["rfc8126-deprecated-entries-stay-annotated", "w3c-identify-deprecated-features", "rfc9110-deprecated-alias", "semver-deprecation-is-a-versioned-change"]},
-    {"rule": "rule-has-named-change-owner", "verdict": "new", "strength": "SHOULD", "claims": ["rfc8126-change-controller-named"]},
-    {"rule": "same-wording-same-provision", "verdict": "new", "strength": "SHOULD", "claims": ["iso-identical-wording-identical-provisions", "w3c-same-phrase-same-meaning"]}
+    {
+      "rule": "engine-owns-mechanism",
+      "verdict": "supported",
+      "claims": [
+        "opa-decouples-policy-from-service",
+        "eslint-rule-validates-an-expectation",
+        "eslint-project-owns-configuration"
+      ]
+    },
+    {
+      "rule": "cookbook-owns-practice-claims",
+      "verdict": "supported",
+      "claims": [
+        "grade-strength-reflects-confidence-net-benefit",
+        "grade-expert-opinion-not-evidence",
+        "bmj-opinion-without-basis-untrustworthy",
+        "w3c-normative-content-defines-conformance"
+      ]
+    },
+    {
+      "rule": "team-owns-contracts-and-settings",
+      "verdict": "supported",
+      "claims": [
+        "eslint-project-owns-configuration",
+        "eslint-rule-defaults-merged-with-user-options",
+        "w3c-discretionary-items",
+        "iso-supplier-chosen-characteristics-stated",
+        "c-implementation-defined-documented",
+        "rfc2119-no-imposed-method"
+      ]
+    },
+    {
+      "rule": "one-owner-per-statement-kind",
+      "verdict": "supported",
+      "claims": [
+        "rfc8126-change-controller-named",
+        "w3c-normative-content-defines-conformance",
+        "iso-commercial-conditions-excluded",
+        "opa-decouples-policy-from-service"
+      ]
+    },
+    {
+      "rule": "strength-follows-evidence",
+      "verdict": "supported",
+      "claims": [
+        "grade-strength-reflects-confidence-net-benefit",
+        "grade-weak-recommendation-under-uncertainty",
+        "grade-net-benefit-and-certainty-set-strength",
+        "grade-confidence-and-strength-are-separate",
+        "grade-strong-despite-low-evidence-paradigms",
+        "grade-life-threatening-paradigm",
+        "gps-ungraded-statements-must-be-distinguishable",
+        "rfc2119-must-only-where-required-or-harm",
+        "rfc2026-recommended-from-accepted-wisdom",
+        "who-conditional-allows-local-adaptation"
+      ]
+    },
+    {
+      "rule": "old-text-is-input-not-evidence",
+      "verdict": "supported",
+      "claims": [
+        "grade-expert-opinion-not-evidence",
+        "who-unreviewed-recommendations-updated",
+        "bmj-opinion-without-basis-untrustworthy",
+        "bmj-keep-opinion-apart-from-evidence"
+      ]
+    },
+    {
+      "rule": "contradicted-rule-is-replaced",
+      "verdict": "supported",
+      "claims": [
+        "who-contradicting-evidence-changes-recommendation-through-review",
+        "w3c-identify-deprecated-features",
+        "eslint-deprecated-rule-names-replacement"
+      ]
+    },
+    {
+      "rule": "unsupported-rule-returns-to-team",
+      "verdict": "unsupported",
+      "claims": [
+        "unsupported-rule-returns-to-team-prior",
+        "grade-no-recommendation-when-too-speculative",
+        "gps-ungraded-statements-must-be-distinguishable",
+        "who-unreviewed-recommendations-updated"
+      ]
+    },
+    {
+      "rule": "slot-where-no-source-fixes-value",
+      "verdict": "supported",
+      "claims": [
+        "w3c-discretionary-items",
+        "iso-supplier-chosen-characteristics-stated",
+        "c-implementation-defined-documented",
+        "rfc2026-applicability-statement-fixes-values",
+        "eslint-rule-defaults-merged-with-user-options",
+        "rfc9110-recommended-floor-value"
+      ]
+    },
+    {
+      "rule": "team-may-be-stricter",
+      "verdict": "supported",
+      "claims": [
+        "rfc9325-floor-not-ceiling",
+        "rfc2026-applicability-statement-fixes-values",
+        "w3c-derived-profiles-do-not-contradict",
+        "iso-profiles-limited-and-designated"
+      ]
+    },
+    {
+      "rule": "differ-from-should-with-reason",
+      "verdict": "supported",
+      "claims": [
+        "rfc2119-should-weigh-before-differing",
+        "rfc9325-differ-with-documented-reasons",
+        "rfc2026-recommended-from-accepted-wisdom",
+        "eslint-disable-comment-carries-reason"
+      ]
+    },
+    {
+      "rule": "differ-from-must-fails-lint",
+      "verdict": "supported",
+      "claims": [
+        "rfc2119-must-absolute",
+        "iso-requirement-no-deviation-if-conformance-claimed",
+        "eslint-error-severity-fails-run",
+        "w3c-derived-profiles-do-not-contradict"
+      ]
+    },
+    {
+      "rule": "one-home-per-concept",
+      "verdict": "supported",
+      "claims": [
+        "iso-avoid-duplication-refer",
+        "iso-repetition-risks-inconsistency",
+        "w3c-reference-not-rewrite",
+        "dita-conref-reuses-content",
+        "whatwg-infra-shared-concepts-referenced",
+        "dry-single-authoritative-representation"
+      ]
+    },
+    {
+      "rule": "bar-holds-only-what-specialist-establishes",
+      "verdict": "supported",
+      "claims": [
+        "iso-requirements-objectively-verifiable",
+        "nist-conformity-assessment-demonstrates-specified-requirements",
+        "nist-assessor-parties",
+        "iso-neutrality-assessment-requirements-limited",
+        "w3c-ics-is-not-conformance"
+      ]
+    },
+    {
+      "rule": "overpromising-name-renamed-with-alias",
+      "verdict": "supported",
+      "claims": [
+        "rfc9110-deprecated-alias",
+        "eslint-deprecated-rule-names-replacement",
+        "rfc8126-deprecated-entries-stay-annotated",
+        "semver-deprecation-is-a-versioned-change"
+      ]
+    },
+    {
+      "rule": "overlapping-rules-merge-at-lower-strength",
+      "verdict": "unsupported",
+      "claims": [
+        "overlapping-rules-merge-at-lower-strength-prior",
+        "grade-lowest-critical-outcome-sets-certainty",
+        "iso-identical-wording-identical-provisions"
+      ]
+    },
+    {
+      "rule": "misplaced-statement",
+      "verdict": "supported",
+      "claims": [
+        "w3c-normative-content-defines-conformance",
+        "iso-commercial-conditions-excluded",
+        "bmj-keep-opinion-apart-from-evidence",
+        "rfc8126-change-controller-named"
+      ]
+    },
+    {
+      "rule": "team-differs-from-should-only-with-reason-never-from-must",
+      "verdict": "supported",
+      "claims": [
+        "rfc2119-should-weigh-before-differing",
+        "rfc9325-differ-with-documented-reasons",
+        "rfc2119-must-absolute",
+        "iso-requirement-no-deviation-if-conformance-claimed",
+        "rfc2026-variance-recorded"
+      ]
+    },
+    {
+      "rule": "safety-must-labelled-ungraded",
+      "verdict": "new",
+      "strength": "MUST",
+      "claims": [
+        "gps-ungraded-statements-must-be-distinguishable",
+        "gps-overuse-warned",
+        "grade-strong-despite-low-evidence-paradigms"
+      ]
+    },
+    {
+      "rule": "slot-states-permitted-range",
+      "verdict": "new",
+      "strength": "SHOULD",
+      "claims": [
+        "w3c-slot-gives-permitted-range",
+        "iso-supplier-chosen-characteristics-stated",
+        "rfc9110-recommended-floor-value",
+        "eslint-rule-defaults-merged-with-user-options"
+      ]
+    },
+    {
+      "rule": "slot-has-identifier",
+      "verdict": "new",
+      "strength": "SHOULD",
+      "claims": [
+        "variability-identify-each-discretionary-item",
+        "iso-profiles-limited-and-designated"
+      ]
+    },
+    {
+      "rule": "no-slot-for-safety-requirements",
+      "verdict": "new",
+      "strength": "MUST",
+      "claims": [
+        "iso-no-free-choice-for-safety"
+      ]
+    },
+    {
+      "rule": "slots-justified-not-indecision",
+      "verdict": "new",
+      "strength": "SHOULD",
+      "claims": [
+        "w3c-no-option-for-indecision",
+        "variability-justify-discretion",
+        "iso-profiles-limited-and-designated"
+      ]
+    },
+    {
+      "rule": "team-states-its-choices",
+      "verdict": "new",
+      "strength": "SHOULD",
+      "claims": [
+        "w3c-ics-records-implementation-choices",
+        "c-implementation-defined-documented",
+        "iso-supplier-chosen-characteristics-stated"
+      ]
+    },
+    {
+      "rule": "retired-rule-kept-annotated",
+      "verdict": "new",
+      "strength": "SHOULD",
+      "claims": [
+        "rfc8126-deprecated-entries-stay-annotated",
+        "w3c-identify-deprecated-features",
+        "rfc9110-deprecated-alias",
+        "semver-deprecation-is-a-versioned-change"
+      ]
+    },
+    {
+      "rule": "rule-has-named-change-owner",
+      "verdict": "new",
+      "strength": "SHOULD",
+      "claims": [
+        "rfc8126-change-controller-named"
+      ]
+    },
+    {
+      "rule": "same-wording-same-provision",
+      "verdict": "new",
+      "strength": "SHOULD",
+      "claims": [
+        "iso-identical-wording-identical-provisions",
+        "w3c-same-phrase-same-meaning"
+      ]
+    }
   ]
 }
