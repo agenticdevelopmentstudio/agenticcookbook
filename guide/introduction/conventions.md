@@ -241,9 +241,8 @@ names the slot and the team fills it. A team may be stricter than its cookbook; 
 SHOULD only with a recorded reason, and never from a MUST.
 
 The rules that decide which layer owns a statement, and what evidence earns MUST or SHOULD, are
-being researched as the guideline `rule-ownership-and-strength` under
-`cookbook/guidelines/cookbook/authoring/` with `/grow-cookbook`. Once it is written it is the
-authority, and this section follows it.
+[adc.guideline.cookbook.authoring.rule-ownership-and-strength](cookbook:0eab597e-13c6-4678-ac9f-4384d1aec25d).
+It is the authority, and this section follows it.
 
 ### Change History
 
@@ -484,6 +483,8 @@ Write each keyword in UPPERCASE. Use MUST, not SHALL. Write a prohibition as MUS
 "MUST not" or "MAY NOT". By default a broken MUST is a lint FAIL, a missed SHOULD a WARN, and only
 FAIL findings block approval. The full rules are in
 [adc.guideline.cookbook.authoring.requirement-keywords](cookbook:456f23bd-4523-47e8-9541-073ac046f2ad).
+What earns a rule its MUST or SHOULD is set by
+[adc.guideline.cookbook.authoring.rule-ownership-and-strength](cookbook:0eab597e-13c6-4678-ac9f-4384d1aec25d).
 
 ## Template Variables
 
@@ -518,7 +519,7 @@ A decision is `pending` while it is proposed, and `yes` once its stakeholders ag
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
-| 2.6.0 | 2026-12-01 | Mike Fullerton | Who Decides What: the engine, the cookbook and a team each own one kind of statement, decided by code, evidence and the team's author |
+| 2.6.0 | 2026-12-01 | Mike Fullerton | Who Decides What: the engine, the cookbook and a team each own one kind of statement, decided by code, evidence and the team's author; it and RFC 2119 Keywords link the researched rule-ownership-and-strength guideline |
 | 2.5.0 | 2026-11-21 | Mike Fullerton | Matched to the researched authoring guidelines: approval fields are not required, triggers follow activity-triggers, ingredients carry Compliance and a guideline may, ingredient Platform Notes, keyword meanings and case, history newest first, `{{app_domain}}` |
 | 2.4.0 | 2026-11-19 | Mike Fullerton | The standard: roled parts, named rules, one source per topic and research; copies are folded with `cookr fold`; a cookbook with `research-exempt.json` is research-first, and that file lists every topic still owed research |
 | 2.3.3 | 2026-11-16 | Mike Fullerton | `approved-by` and `approved-date` are written by /approve-artifact after lint, so lint does not check them |

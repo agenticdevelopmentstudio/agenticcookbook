@@ -1,0 +1,3 @@
+
+Checks that every requirement carries an RFC 2119 keyword, written in UPPERCASE where it is used normatively, since only the UPPERCASE form carries its defined meaning and bold adds none; that each keyword is read as RFC 2119 defines it; and that `/approve-artifact` stamps approval only at zero FAIL findings. For each SHOULD rule, checks whether the change keeps it or states why it skips it: the form subject, keyword, operation; the stated keyword interpretation; keywords kept out of informative text; one keyword set, with no 'MUST not' or 'MAY NOT'; and lint severity taken from the keyword.
+
