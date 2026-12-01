@@ -7,6 +7,8 @@ Two rules are unsupported:
 - **unsupported-rule-returns-to-team**: no source sends an unsupported recommendation back to its consumer. GRADE either makes no recommendation or keeps a clearly labelled ungraded statement, and WHO re-reviews the recommendation.
 - **overlapping-rules-merge-at-lower-strength**: no source sets the strength at which overlapping requirements merge.
 
+On 2026-12-01 the cookbook owner accepted the eight rules-decide rules as written. That acceptance is a ruling, not research evidence, and it is recorded as claims of its own, `owner ruling` in source type, each scored 0 for trust because no source grades it. Both rules above stand on it at MUST, each labelled "Ungraded (owner ruling, 2026-12-01)": unsupported-rule-returns-to-team on rule 3 (owner-ruling-unsupported-rule-returns-to-team) and overlapping-rules-merge-at-lower-strength on rule 8 (owner-ruling-overlapping-rules-merge-at-lower-strength). Their old text (the `-prior` claims) stays in the record as research input and is cited by no rule.
+
 The research does not find against conventions.md *Who Decides What*. Its two rules (misplaced-statement, team-differs-from-should-only-with-reason-never-from-must) are supported. One qualification applies to "never from a MUST": ISO/IEC ties "no deviation" to claiming conformance, and the IETF process allows a recorded variance. This is an open question, not a contradiction.
 
 Nine practices are missing from the topic, and each gets a `new` verdict:

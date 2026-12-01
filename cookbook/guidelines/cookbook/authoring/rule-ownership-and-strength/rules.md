@@ -15,7 +15,7 @@
 - **safety-must-used-sparingly**: A guideline SHOULD hold a safety-duty MUST only as the exception, never as a way around the evidence. (claim: gps-overuse-warned)
 - **old-text-is-input-not-evidence**: An author MUST treat old cookbook text as an input to research, never as evidence for a rule. (claims: grade-expert-opinion-not-evidence, who-unreviewed-recommendations-updated, bmj-opinion-without-basis-untrustworthy, bmj-keep-opinion-apart-from-evidence)
 - **contradicted-rule-is-replaced**: A rule the research contradicts SHOULD be replaced by the researched claim, through review. (claims: who-contradicting-evidence-changes-recommendation-through-review, w3c-identify-deprecated-features, eslint-deprecated-rule-names-replacement)
-- **unsupported-rule-returns-to-team**: The cookbook MUST keep this true: An unsupported rule leaves the cookbook and returns to the team as its own policy. (claim: unsupported-rule-returns-to-team-prior)
+- **unsupported-rule-returns-to-team**: Ungraded (owner ruling, 2026-12-01): a rule the research cannot support MUST leave the cookbook and return to the team as the team's own policy. (claim: owner-ruling-unsupported-rule-returns-to-team)
 
 ### Value slots
 
@@ -43,5 +43,5 @@
 - **bar-holds-only-what-specialist-establishes**: A bar SHOULD hold only what its specialist can verify. (claims: iso-requirements-objectively-verifiable, nist-conformity-assessment-demonstrates-specified-requirements, nist-assessor-parties, iso-neutrality-assessment-requirements-limited, w3c-ics-is-not-conformance)
 - **overpromising-name-renamed-with-alias**: An overpromising rule name SHOULD be renamed, with the old name kept as a deprecated alias of the new one. (claims: rfc9110-deprecated-alias, eslint-deprecated-rule-names-replacement, rfc8126-deprecated-entries-stay-annotated, semver-deprecation-is-a-versioned-change)
 - **retired-rule-kept-annotated**: A retired rule SHOULD stay on record, annotated as deprecated in a new version and naming its replacement, rather than be deleted. (claims: rfc8126-deprecated-entries-stay-annotated, w3c-identify-deprecated-features, semver-deprecation-is-a-versioned-change, eslint-deprecated-rule-names-replacement)
-- **overlapping-rules-merge-at-lower-strength**: When two rules overlap, the cookbook MUST keep this true: and overlapping rules merge at the lower strength. (claim: overlapping-rules-merge-at-lower-strength-prior)
+- **overlapping-rules-merge-at-lower-strength**: Ungraded (owner ruling, 2026-12-01): two overlapping rules MUST merge into one rule at the lower of their two strengths. (claim: owner-ruling-overlapping-rules-merge-at-lower-strength)
 

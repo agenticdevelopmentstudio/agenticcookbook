@@ -1715,6 +1715,70 @@
         "basis": "no research source supports it"
       },
       "independence": "uncorroborated"
+    },
+    {
+      "id": "owner-ruling-unsupported-rule-returns-to-team",
+      "question": "best-practices",
+      "claim": "On 2026-12-01 the cookbook owner ruled, by accepting rule 3 as written, that an unsupported rule leaves the cookbook and returns to the team as its own policy.",
+      "quote": "Old text is an input, never evidence. A contradicted rule is replaced by the researched claim. An unsupported rule leaves the cookbook and returns to the team as its own policy, so nothing is lost.",
+      "citations": [
+        {
+          "title": "Rules decide: where we are and the plan, section 4 (teamtesting docs/planning/2026-11-28-rules-decide-where-we-are-and-the-plan.md)",
+          "author": "Mike Fullerton",
+          "publisher": "myagenticteams/teamtesting",
+          "date": "2026-11-28",
+          "url": "git:c422f81080a7c2a8dfc98cad246041f6d403b0f9:docs/planning/2026-11-28-rules-decide-where-we-are-and-the-plan.md",
+          "accessed": "2026-12-01"
+        },
+        {
+          "title": "cookbook/authoring: area plan (docs/grow-cookbook/areas/cookbook/authoring/area-plan.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "2026-12-01",
+          "url": "git:f52d9ba550556c20ff9857055e8562baeb0e5d5c:docs/grow-cookbook/areas/cookbook/authoring/area-plan.md",
+          "accessed": "2026-12-01"
+        }
+      ],
+      "source_type": "owner ruling",
+      "generated_by": "grow-cookbook fix agent, recording the owner's 2026-12-01 acceptance",
+      "query": "owner ruling behind rule: unsupported-rule-returns-to-team",
+      "trust": {
+        "score": 0,
+        "basis": "An owner ruling, not research evidence: the cookbook owner accepted the eight rules as written on 2026-12-01. It fixes the rule by decision, so the rule carries an 'Ungraded (owner ruling, 2026-12-01)' label; no source grades it."
+      },
+      "independence": "uncorroborated"
+    },
+    {
+      "id": "owner-ruling-overlapping-rules-merge-at-lower-strength",
+      "question": "best-practices",
+      "claim": "On 2026-12-01 the cookbook owner ruled, by accepting rule 8 as written, that overlapping rules merge at the lower strength, as a mechanical step.",
+      "quote": "Names and duplicates are mechanical. An overpromising name is renamed with an alias. Overlapping rules merge at the lower strength.",
+      "citations": [
+        {
+          "title": "Rules decide: where we are and the plan, section 4 (teamtesting docs/planning/2026-11-28-rules-decide-where-we-are-and-the-plan.md)",
+          "author": "Mike Fullerton",
+          "publisher": "myagenticteams/teamtesting",
+          "date": "2026-11-28",
+          "url": "git:c422f81080a7c2a8dfc98cad246041f6d403b0f9:docs/planning/2026-11-28-rules-decide-where-we-are-and-the-plan.md",
+          "accessed": "2026-12-01"
+        },
+        {
+          "title": "cookbook/authoring: area plan (docs/grow-cookbook/areas/cookbook/authoring/area-plan.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "2026-12-01",
+          "url": "git:f52d9ba550556c20ff9857055e8562baeb0e5d5c:docs/grow-cookbook/areas/cookbook/authoring/area-plan.md",
+          "accessed": "2026-12-01"
+        }
+      ],
+      "source_type": "owner ruling",
+      "generated_by": "grow-cookbook fix agent, recording the owner's 2026-12-01 acceptance",
+      "query": "owner ruling behind rule: overlapping-rules-merge-at-lower-strength",
+      "trust": {
+        "score": 0,
+        "basis": "An owner ruling, not research evidence: the cookbook owner accepted the eight rules as written on 2026-12-01. It fixes the rule by decision, so the rule carries an 'Ungraded (owner ruling, 2026-12-01)' label; no source grades it."
+      },
+      "independence": "uncorroborated"
     }
   ],
   "verdicts": [
@@ -1801,7 +1865,8 @@
         "unsupported-rule-returns-to-team-prior",
         "grade-no-recommendation-when-too-speculative",
         "gps-ungraded-statements-must-be-distinguishable",
-        "who-unreviewed-recommendations-updated"
+        "who-unreviewed-recommendations-updated",
+        "owner-ruling-unsupported-rule-returns-to-team"
       ]
     },
     {
@@ -1885,7 +1950,8 @@
       "claims": [
         "overlapping-rules-merge-at-lower-strength-prior",
         "grade-lowest-critical-outcome-sets-certainty",
-        "iso-identical-wording-identical-provisions"
+        "iso-identical-wording-identical-provisions",
+        "owner-ruling-overlapping-rules-merge-at-lower-strength"
       ]
     },
     {
