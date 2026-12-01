@@ -6,7 +6,7 @@ version: 2.8.0
 status: accepted
 language: en
 created: 2026-03-27
-modified: '2026-11-24'
+modified: '2026-12-01'
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
@@ -31,12 +31,12 @@ Guidelines are organized by **use case** — the phase of work where they apply.
 | [Testing](#testing-19-guidelines) | 19 | Writing and structuring tests |
 | [Reviewing](#reviewing-10-guidelines) | 10 | Checking code quality, security, accessibility |
 | [Shipping](#shipping-10-guidelines) | 10 | Pre-commit, pre-PR, packaging |
-| [Cookbook](#cookbook-17-guidelines) | 17 | Writing cookbook content (recipes, skills, agents) |
+| [Cookbook](#cookbook-18-guidelines) | 18 | Writing cookbook content (recipes, skills, agents) |
 | [Researching](#researching-5-guidelines) | 5 | Gathering, verifying, and recording trustworthy research |
 | [Storytelling](#storytelling-6-guidelines) | 6 | Telling a project's story: positioning, explanation, narrative, grounded in the record |
 | [Brainstorming](#brainstorming-4-guidelines) | 4 | Framing a problem, generating ideas and converging, without anchoring |
 
-295 guidelines.
+296 guidelines.
 
 ---
 
@@ -388,7 +388,7 @@ Guidelines are organized by **use case** — the phase of work where they apply.
 
 ---
 
-### Cookbook (17 guidelines)
+### Cookbook (18 guidelines)
 
 
 **authoring**
@@ -398,6 +398,7 @@ Guidelines are organized by **use case** — the phase of work where they apply.
 - [Ingredient Formatting](cookbook/authoring/ingredient-formatting/)
 - [Principle Formatting](cookbook/authoring/principle-formatting/)
 - [Requirement Keywords](cookbook/authoring/requirement-keywords/)
+- [Rule Ownership and Strength](cookbook/authoring/rule-ownership-and-strength/)
 
 **recipe-quality**
 - [Behavioral Requirements](cookbook/recipe-quality/behavioral-requirements/)
