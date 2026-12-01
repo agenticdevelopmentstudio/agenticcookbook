@@ -16,15 +16,23 @@ Review criteria. Stage 4 reviews against exactly these, and the author writes to
 4. A rule's citations are authoritative. A verdict's `claims` list is stage
    2's record of the old rule: nobody compares it with the rule's citations,
    and research is not edited after stage 2. A rule may cite any claim of
-   research.json that some verdict names. Prior rule names (the names the
-   verdicts key on) are fixed; new rules may be named and renamed freely.
-5. The owner list (owner-list.md): a prior rule listed there keeps its prior
-   text word for word, citing `<rule>-prior`. Only its wording is exempt from
-   review, nothing else. Where the prior text has no RFC keyword, one lead-in
-   in front of it carries the keyword the old text implied ("In TypeScript,
-   the panel MUST be reached this way:"); owner-list.md lists the lead-in, and
-   it is the one change accepted. An open question listed there is the
-   owner's: the text does not settle it, and it is never a finding.
+   research.json that some verdict names, except a `<rule>-prior` claim: old
+   text is never evidence. A rule renamed or merged away is listed in the
+   topic's renames.json, mapping to its new name.
+5. What the rules settled (routing.md) and what is the owner's
+   (owner-list.md):
+   - a rule the research left unsupported is returned to its team: its
+     absence from the guideline is never a finding;
+   - a rule on a real split stands at SHOULD naming both sides until the
+     owner answers: which side the text should choose is the owner's, never
+     a finding; settling the split in the text is one;
+   - a contradicted rule is replaced from the claims it names: a rule still
+     in its prior words, or citing a `-prior` claim, is a finding;
+   - two or more rules requiring the same practice left as separate rules,
+     or merged into one stronger than the weakest of them, is a finding;
+     where one carves out a narrower case, the narrower carve-out binds;
+   - a slot is declared in `## Slots` and named by its rule: a rule fixing a
+     value the routing made a slot is a finding.
 6. Frontmatter: the author updates `summary` (160 characters or fewer,
    describing the new text), `tags`, `platforms` and `related` to match the
    new guideline. `version`, `modified` and Change History are left for stage

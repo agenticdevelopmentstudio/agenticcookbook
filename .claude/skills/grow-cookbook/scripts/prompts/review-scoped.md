@@ -6,6 +6,8 @@ The guideline: {{repo}}/{{artifact}}/ (artifact.json and one .md per part).
 Its research: {{repo}}/{{artifact}}/research/research.json and research.md.
 The second check: {{topic_dir}}/second-check.md.
 The owner list: {{topic_dir}}/owner-list.md.
+What the rules settled: {{topic_dir}}/routing.md; renames and merges:
+{{topic_dir}}/renames.json (absent when there are none).
 The earlier reviews: {{reviews}}
 The author's disputes: {{topic_dir}}/disputes.md (absent when there are none).
 What changed this round: {{diff}} (the diff from the previous draft).
@@ -35,7 +37,10 @@ The findings still open, to rule on:
    reviewed again.
 3. Never ask to reverse a fix an earlier round asked for unless you cite the
    claim that makes that fix wrong.
-A new finding names every instance of its class in the changed text.
+A new finding names every instance of its class in the changed text. A rule
+returned to its team (left out) and the choice on a real split are never
+findings (criteria 5); an unmerged overlap and a merge above the lower
+strength are.
 
 Then run the /lint-artifact skill on {{repo}}/{{artifact}}, telling it to run cookr as
 above, and include its result. A lint WARN is not an error.

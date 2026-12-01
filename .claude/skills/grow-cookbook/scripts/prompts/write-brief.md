@@ -17,12 +17,26 @@ Write one roled guideline, as a single markdown doc with frontmatter, that:
   claim;
 - adds a named rule for every `new` verdict, at the strength of its weakest
   cited claim;
-- leaves every rule on the owner list below worded exactly as its prior
-  text, citing its `<rule-name>-prior` claim: `(claim: <rule-name>-prior)`.
-  Where the prior text has no MUST, SHOULD or MAY, put one lead-in in front of
-  it carrying the keyword the old text implied, and keep the text after it
-  word for word;
-- settles none of the open questions on the owner list;
+- writes what the rules settled, as the routing below lists it. Old text is
+  never evidence: no rule keeps its prior wording or cites a
+  `<rule-name>-prior` claim.
+  - Replace: each `contradicted` rule is written afresh from the research
+    claims its routing entry names, at the strength they support, never in
+    its prior words;
+  - Leave out: each `unsupported` rule is left out of the guideline (it
+    returns to the team that wrote it);
+  - Slots: each slot is declared in a `## Slots` part, one item each,
+    `` - `slot-name`: what it is and what values it takes ``, and the rule
+    naming it is written to require the team's setting, never a value;
+  - Real splits: each rule on a split is written at SHOULD naming both
+    sides' practices, citing a claim of each side, until the owner answers;
+    the text settles no split;
+  - Merge: two or more rules requiring the same practice are written as one
+    rule at the lowest strength among them; where one carves out a narrower
+    case, the narrower carve-out binds;
+- records every rule it renames or merges away in {{topic_dir}}/renames.json,
+  one `"old-name": "new-name"` entry each, the merged-away name mapping to the
+  survivor; a rule kept under its own name is not listed;
 - follows {{repo}}/cookbook/guidelines/cookbook/authoring/guideline-formatting/rules.md,
   gf-roled-parts and gf-named-rules: an intro; a `## Rules` section of
   named rules `- **kebab-name**: … MUST|SHOULD|MAY …`; how-to and example
@@ -40,7 +54,8 @@ Write one roled guideline, as a single markdown doc with frontmatter, that:
   (gf-rule-cites-research);
 - {{frontmatter}}
 
-Edit only the draft. Never edit research, the owner list or another topic.
+Edit only the draft and renames.json. Never edit research, the owner list,
+the routing or another topic.
 A finding you think is wrong is disputed, not obeyed: see the round sections
 below, when there are any.
 
