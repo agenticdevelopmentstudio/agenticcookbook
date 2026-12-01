@@ -744,3 +744,29 @@ def test_only_the_builder_of_a_roled_artifact_carries_the_open_questions_notice(
     assert skill.OPEN_QUESTIONS_HEADING in by["builder"].text
     for kind in ("build-verifier", "reviewer", "review-verifier"):
         assert skill.OPEN_QUESTIONS_HEADING not in by[kind].text, kind
+
+
+def test_the_builder_and_the_reviewer_carry_a_slots_part(book):
+    folder = make_roled(book)
+    artifact = load_folder(folder)
+    rules = artifact.part("rules")
+    rules.text = ("- **must-do-it**: Code MUST do it within its `retry-budget`.\n\n")
+    artifact.parts.insert(2, Part("slots", "- `retry-budget`: how many retries; 0 or more.\n\n",
+                                  "Slots", "slots"))
+    write_folder(artifact, folder)
+    index_folders(book)
+    by = {s.kind: s.text for s in skill.compose_all(folder)}
+    assert "## Slots\n- `retry-budget`: how many retries" in by["builder"]
+    assert "## Slots\n- `retry-budget`: how many retries" in by["reviewer"]
+    assert "## Slots" not in by["build-verifier"] + by["review-verifier"]
+
+
+def test_an_artifact_with_no_slots_part_compiles_as_before_slots(book, monkeypatch):
+    from cookr.core import roles
+    folder = make_roled(book, triggers=["database-operations"])
+    index_folders(book)
+    now = [s.text for s in skill.compose_all(folder)]
+    before = {kind: tuple(r for r in carried if r != "slots") for kind, carried in roles.SKILL_ROLES.items()}
+    monkeypatch.setattr(roles, "SKILL_ROLES", before)
+    assert [s.text for s in skill.compose_all(folder)] == now
+

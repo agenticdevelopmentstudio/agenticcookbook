@@ -42,7 +42,7 @@ HISTORY_HEADING = "Change History"
 RESERVED = frozenset({INTRO, HISTORY, "artifact"})
 # What a part is for, so the skills compiled from an artifact can pick their
 # parts by role. Optional: a part with no role is compiled as it always was.
-ROLES = ("rules", "review-focus", "review-bar", "build-bar", "how-to", "examples",
+ROLES = ("rules", "slots", "review-focus", "review-bar", "build-bar", "how-to", "examples",
          "rationale", "references")
 
 _FRONTMATTER = re.compile(r"\A---\n(.*?)\n?---\n", re.S)

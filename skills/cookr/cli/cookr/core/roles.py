@@ -4,7 +4,8 @@ A part may carry a role (`artifact.ROLES`), so the skills compiled from an
 artifact can pick their parts by role. Four skills are compiled from a roled
 artifact; SKILL_ROLES lists the roles each one carries (the intro is implicit),
 and NEEDS the role without which it cannot be built. `rationale` and
-`references` belong to no skill body. The intro and the history never carry a
+`references` belong to no skill body. No skill NEEDS `slots`, so an artifact
+without one compiles as it always did. The intro and the history never carry a
 role.
 
 A rule in a `rules` part is a named requirement, one per named bullet:
@@ -18,6 +19,11 @@ code is ignored (fences per CommonMark: `history.without_fences`). A
 backticks and a colon: ``- `kebab-name`: …``; ``- `pytest` passes`` cites
 nothing.
 
+A `slots` part declares the values no source fixes (rule 4 of the cookbook's
+`rule-ownership-and-strength`), which the team's lens sets: one item per slot in
+the build bar's form, ``- `kebab-name`: <what the value is>``, and a rule names
+each slot in backticks. The builder and the reviewer carry the part.
+
 Findings, for a roled artifact only (one with no role never has a finding):
 - `unknown-role`: a part's role is not one of ROLES, or the intro or the
   history carries a role.
@@ -30,6 +36,11 @@ Findings, for a roled artifact only (one with no role never has a finding):
 - `duplicate-rule`: two named bullets share a name, requirement or not.
 - `uncited-rule`: a rule no `build-bar` part cites.
 - `unknown-citation`: a `build-bar` part cites a name that is no rule.
+- `unnamed-slot`: an item or a paragraph in a `slots` part is not
+  ``- `kebab-name`: <text>``.
+- `undescribed-slot`: a slot's text after its colon is blank.
+- `duplicate-slot`: two slots share a name.
+- `unreferenced-slot`: no rule in a `rules` part names the slot in backticks.
 - `twin-not-folded`: it lives under `guidelines/<use-case>/<tail>` while
   `guidelines/reviewing/<tail>` exists; its roles replace the reviewing twin.
 - `reviewing-folder`: it lives under `guidelines/reviewing/`, which is folded
@@ -64,9 +75,9 @@ from .skill import NAME_MAX, TYPE_DIRS, USE_CASES, SkillError, path_below_type, 
 from .twins import _RULE as _KEYWORD
 
 SKILL_ROLES: dict[str, tuple[str, ...]] = {
-    "builder": ("rules", "how-to", "examples"),
+    "builder": ("rules", "slots", "how-to", "examples"),
     "build-verifier": ("build-bar",),
-    "reviewer": ("rules", "review-focus"),
+    "reviewer": ("rules", "slots", "review-focus"),
     "review-verifier": ("review-bar",),
 }
 NEEDS: dict[str, str] = {
@@ -77,6 +88,7 @@ NEEDS: dict[str, str] = {
 }
 
 RULES = "rules"
+SLOTS = "slots"
 GUIDELINES, REVIEWING = "guidelines", "reviewing"
 UNROLED_TYPES = ("ingredient", "recipe")
 QUOTE = 40  # characters of an unnamed bullet quoted in its finding
@@ -87,6 +99,8 @@ _ITEM = re.compile(r"(?:[-*+]|\d+[.)])\s")
 _REQUIREMENT = re.compile(r"(?<![A-Za-z])(must|should|may)(?![A-Za-z])", re.I)
 _CITED = re.compile(r"^[ \t]*[-*+]\s+`([a-z0-9]+(?:-[a-z0-9]+)*)`:", re.M)
 _NEEDED_BY = {role: kind for kind, role in NEEDS.items()}
+#: A slot item: the build bar's citation form, ``- `kebab-name`: <text>``.
+_SLOT = re.compile(r"[-*+]\s+`([a-z0-9]+(?:-[a-z0-9]+)*)`:(.*)\Z", re.S)
 
 
 @dataclass
@@ -192,6 +206,43 @@ def rule_names(artifact: Artifact) -> list[str]:
     return [name for name, rule in _named(artifact) if rule]
 
 
+def slot_items(artifact: Artifact) -> list[tuple[str, str]]:
+    """(name, description) for each slot item in the artifact's `slots` parts,
+    in order; the description is the item's text after its colon (with the
+    lines that continue it), stripped. An item or paragraph not in the slot
+    form is left out (`unnamed-slot` reports it)."""
+    return [(m.group(1), m.group(2).strip())
+            for p in artifact.parts if p.role == SLOTS
+            for b in _blocks(p)[0] if (m := _SLOT.match(b))]
+
+
+def slot_names(artifact: Artifact) -> set[str]:
+    """The names of the slots the artifact's `slots` parts declare."""
+    return {name for name, _ in slot_items(artifact)}
+
+
+def _slot_findings(artifact: Artifact) -> list[tuple[str, str]]:
+    found: list[tuple[str, str]] = []
+    for p in artifact.parts:
+        if p.role != SLOTS:
+            continue
+        items, prose = _blocks(p)
+        for b in items:
+            if not _SLOT.match(b):
+                found.append(("unnamed-slot", f"part '{p.name}': {_quote(b)} is not ``- `name`: …``"))
+        for para in prose:
+            found.append(("unnamed-slot", f"part '{p.name}': {_quote(para)} is not ``- `name`: …``"))
+    slots = slot_items(artifact)
+    found += [("undescribed-slot", f"slot '{name}' has no description") for name, text in slots if not text]
+    for name, n in Counter(name for name, _ in slots).items():
+        if n > 1:
+            found.append(("duplicate-slot", f"slot '{name}' is declared {n} times"))
+    rules = "\n".join(rule_texts(artifact).values())
+    found += [("unreferenced-slot", f"slot '{name}' is named by no rule")
+              for name in dict.fromkeys(name for name, _ in slots) if f"`{name}`" not in rules]
+    return found
+
+
 def _citations(part: Part) -> list[str]:
     """The rule names a `build-bar` part cites, in order."""
     return _CITED.findall(without_fences(part.text))
@@ -254,6 +305,8 @@ def _findings(folder: Path, artifact: Artifact) -> list[tuple[str, str]]:
                   for name in rules if name not in cited]
         found += [("unknown-citation", f"build-bar part '{p.name}' cites '{name}', which is no rule")
                   for p in bars for name in dict.fromkeys(_citations(p)) if name not in rules]
+
+    found += _slot_findings(artifact)
 
     for d in folder.parents:
         if d.parent.name == GUIDELINES:
@@ -443,6 +496,10 @@ FIX = {
     "duplicate-rule": "Give each rule its own name.",
     "uncited-rule": "Add a build-bar line for the rule: ``- `kebab-name`: <what a build shows>``.",
     "unknown-citation": "Cite the rule by its name in the rules part, or drop the build-bar line.",
+    "unnamed-slot": "Write each slot as one item: ``- `kebab-name`: <what the value is>``.",
+    "undescribed-slot": "Say after the slot's colon what the value is and what a setting of it must meet.",
+    "duplicate-slot": "Declare each slot once.",
+    "unreferenced-slot": "Name the slot in backticks in the rule that requires it, or remove the slot.",
     "twin-not-folded": "Fold the reviewing twin into this artifact's review-focus and review-bar "
                        "parts, then remove the reviewing twin.",
     "tuned": "Remove the hosts/ directory: per-skill tuning of a roled artifact is not supported yet.",

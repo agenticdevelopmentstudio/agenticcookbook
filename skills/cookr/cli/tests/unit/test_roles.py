@@ -38,9 +38,9 @@ def found(*folders):
 
 def test_the_tables_cover_the_four_skills():
     assert roles.SKILL_ROLES == {
-        "builder": ("rules", "how-to", "examples"),
+        "builder": ("rules", "slots", "how-to", "examples"),
         "build-verifier": ("build-bar",),
-        "reviewer": ("rules", "review-focus"),
+        "reviewer": ("rules", "slots", "review-focus"),
         "review-verifier": ("review-bar",),
     }
     assert roles.NEEDS == {"builder": "rules", "build-verifier": "build-bar",
@@ -424,3 +424,75 @@ def test_a_citation_in_code_is_not_a_citation(tmp_path):
     folder = make(tmp_path, build_bar=Part("build_bar", BAR + "```\n- `gone-rule`: x\n```\n",
                                            "Build bar", "build-bar"))
     assert found(folder) == []
+
+
+# --- slots (a value no source fixes, set by the team's lens) ---
+
+SLOT_RULE = ("- **set-a-retry-budget**: A team MUST set and record its `retry-budget`; "
+             "no source fixes the number.\n")
+SLOT_BAR = "- `set-a-retry-budget`: the retry budget is recorded.\n"
+SLOT_ITEM = ("- `retry-budget`: the most times one failed step is retried before the failure is\n"
+             "  reported; a whole number of 0 or more, recorded with the reason for it.\n")
+
+
+def slotted(root, slots_text=SLOT_ITEM, rules_text=RULES + SLOT_RULE):
+    return make(root, rules=Part("rules", rules_text, "Rules", "rules"),
+                build_bar=Part("build_bar", BAR + SLOT_BAR, "Build bar", "build-bar"),
+                slots=Part("slots", slots_text, "Slots", "slots"))
+
+
+def test_slots_is_a_role():
+    assert "slots" in ROLES
+    assert "slots" not in roles.NEEDS.values()
+
+
+def test_a_well_formed_slots_part_has_no_finding(tmp_path):
+    folder = slotted(tmp_path)
+    assert found(folder) == []
+    artifact = load_folder(folder)
+    assert roles.slot_items(artifact) == [
+        ("retry-budget", "the most times one failed step is retried before the failure is\n"
+                         "  reported; a whole number of 0 or more, recorded with the reason for it.")]
+    assert roles.slot_names(artifact) == {"retry-budget"}
+
+
+def test_an_artifact_with_no_slots_part_declares_none(tmp_path):
+    assert roles.slot_names(load_folder(make(tmp_path))) == set()
+
+
+def test_an_unnamed_slot_item(tmp_path):
+    folder = slotted(tmp_path, SLOT_ITEM + "- a cadence the team picks\n")
+    assert found(folder) == [("unnamed-slot", "part 'slots': '- a cadence the team picks' is not "
+                                              "``- `name`: …``")]
+
+
+def test_a_paragraph_in_a_slots_part_is_an_unnamed_slot(tmp_path):
+    folder = slotted(tmp_path, "Each team sets these.\n\n" + SLOT_ITEM)
+    assert found(folder) == [("unnamed-slot", "part 'slots': 'Each team sets these.' is not "
+                                              "``- `name`: …``")]
+
+
+def test_an_undescribed_slot(tmp_path):
+    folder = slotted(tmp_path, "- `retry-budget`:\n")
+    assert found(folder) == [("undescribed-slot", "slot 'retry-budget' has no description")]
+
+
+def test_a_duplicate_slot(tmp_path):
+    folder = slotted(tmp_path, SLOT_ITEM + "- `retry-budget`: again.\n")
+    assert found(folder) == [("duplicate-slot", "slot 'retry-budget' is declared 2 times")]
+
+
+def test_an_unreferenced_slot(tmp_path):
+    folder = slotted(tmp_path, SLOT_ITEM + "- `review-cadence`: how often a reviewer checks in.\n")
+    assert found(folder) == [("unreferenced-slot", "slot 'review-cadence' is named by no rule")]
+
+
+def test_a_slot_named_only_outside_the_rules_is_unreferenced(tmp_path):
+    folder = slotted(tmp_path, rules_text=RULES + "- **set-a-budget**: A team MUST set a budget.\n")
+    assert ("unreferenced-slot", "slot 'retry-budget' is named by no rule") in found(folder)
+
+
+def test_every_slot_kind_has_a_fix():
+    for kind in ("unnamed-slot", "undescribed-slot", "duplicate-slot", "unreferenced-slot"):
+        assert roles.FIX[kind]
+
