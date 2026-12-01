@@ -226,23 +226,10 @@ never from a second copy of the topic.
 
 ### Who Decides What
 
-Three layers write the statements an agent follows, and each owns one kind of statement:
-
-| Layer | Owns | Decided by |
-|---|---|---|
-| Engine | Mechanism: how a team runs; it knows no team | Code and its tests |
-| Cookbook | Claims about practice: what to do, and how strongly | Evidence, kept in each topic's `research/` |
-| Team | Its contracts and settings: paths, enums, budgets, scales, vocabulary | The team's author |
-
-Each statement has one owner, by its kind. A statement in the wrong layer is misplaced: a practice
-claim that lives only in a team, or a team's contract written into a guideline as if it were
-practice. Where no source fixes a value (a number, a cadence, a scale, a vocabulary), the cookbook
-names the slot and the team fills it. A team may be stricter than its cookbook; it differs from a
-SHOULD only with a recorded reason, and never from a MUST.
-
-The rules that decide which layer owns a statement, and what evidence earns MUST or SHOULD, are
-[adc.guideline.cookbook.authoring.rule-ownership-and-strength](cookbook:0eab597e-13c6-4678-ac9f-4384d1aec25d).
-It is the authority, and this section follows it.
+Three layers write the statements an agent follows: the engine owns mechanism, the cookbook owns
+claims about practice and decides them by evidence, and a team owns its contracts and settings.
+[adc.guideline.cookbook.authoring.rule-ownership-and-strength](cookbook:0eab597e-13c6-4678-ac9f-4384d1aec25d)
+is the authority on who owns each kind of statement and what earns a rule its strength.
 
 ### Change History
 
@@ -483,7 +470,7 @@ Write each keyword in UPPERCASE. Use MUST, not SHALL. Write a prohibition as MUS
 "MUST not" or "MAY NOT". By default a broken MUST is a lint FAIL, a missed SHOULD a WARN, and only
 FAIL findings block approval. The full rules are in
 [adc.guideline.cookbook.authoring.requirement-keywords](cookbook:456f23bd-4523-47e8-9541-073ac046f2ad).
-What earns a rule its MUST or SHOULD is set by
+What earns a rule its strength is set by
 [adc.guideline.cookbook.authoring.rule-ownership-and-strength](cookbook:0eab597e-13c6-4678-ac9f-4384d1aec25d).
 
 ## Template Variables
@@ -519,7 +506,7 @@ A decision is `pending` while it is proposed, and `yes` once its stakeholders ag
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
-| 2.6.0 | 2026-12-01 | Mike Fullerton | Who Decides What: the engine, the cookbook and a team each own one kind of statement, decided by code, evidence and the team's author; it and RFC 2119 Keywords link the researched rule-ownership-and-strength guideline |
+| 2.6.0 | 2026-12-01 | Mike Fullerton | Who Decides What: a short pointer naming the three layers (engine: mechanism; cookbook: claims about practice, decided by evidence; team: its contracts and settings); it and RFC 2119 Keywords link the researched rule-ownership-and-strength guideline as the authority |
 | 2.5.0 | 2026-11-21 | Mike Fullerton | Matched to the researched authoring guidelines: approval fields are not required, triggers follow activity-triggers, ingredients carry Compliance and a guideline may, ingredient Platform Notes, keyword meanings and case, history newest first, `{{app_domain}}` |
 | 2.4.0 | 2026-11-19 | Mike Fullerton | The standard: roled parts, named rules, one source per topic and research; copies are folded with `cookr fold`; a cookbook with `research-exempt.json` is research-first, and that file lists every topic still owed research |
 | 2.3.3 | 2026-11-16 | Mike Fullerton | `approved-by` and `approved-date` are written by /approve-artifact after lint, so lint does not check them |
