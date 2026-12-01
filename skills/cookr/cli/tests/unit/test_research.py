@@ -335,7 +335,7 @@ def test_claim_ids_are_kebab_case_and_unique(tmp_path, monkeypatch, patch_refs):
     ]
 
 
-def test_a_verdict_is_one_of_four_and_cites_known_claims(tmp_path, monkeypatch, patch_refs):
+def test_a_verdict_is_one_of_six_and_cites_known_claims(tmp_path, monkeypatch, patch_refs):
     # A verdict may name a rule the write then drops or renames (a contradicted
     # one, say): the research records the rules as they stood when checked.
     cb, folder = roled(tmp_path, monkeypatch)
@@ -347,7 +347,7 @@ def test_a_verdict_is_one_of_four_and_cites_known_claims(tmp_path, monkeypatch, 
     ])
     assert kinds(cb, folder) == [
         ("bad-verdict", "verdict 2 cites 'nope', which is no claim"),
-        ("bad-verdict", "verdict 3 is not one of supported, contradicted, unsupported, new"),
+        ("bad-verdict", "verdict 3 is not one of supported, contradicted, unsupported, new, slot, split"),
     ]
 
 
@@ -401,19 +401,22 @@ def prior(cid="must-index-keys-prior"):
                  independence="uncorroborated")
 
 
-@pytest.mark.parametrize("verdict", ["unsupported", "contradicted"])
-def test_a_kept_rule_the_research_does_not_support_passes_with_a_warning(
+@pytest.mark.parametrize("verdict", ["unsupported", "contradicted", "supported"])
+def test_a_rule_still_citing_its_old_text_is_to_re_run_not_the_owners(
         verdict, tmp_path, monkeypatch, patch_refs, capsys):
+    # Old text is never evidence (rule 3), whatever the verdict: the rule is
+    # re-run under the rules, and it is no question for the owner.
     cb, folder = roled(tmp_path, monkeypatch, cite=" (claim: must-index-keys-prior)")
     write_research(folder, claims=[prior()],
                    verdicts=[{"rule": "must-index-keys", "verdict": verdict,
                               "claims": ["must-index-keys-prior"]}])
     assert kinds(cb, folder) == []
     assert [(f.kind, f.detail) for f in research.owner_rules(cb, [folder])] == [
-        ("owner-decides", f"rule 'must-index-keys' cites 'must-index-keys-prior', which the research "
-                          f"rules {verdict}")]
+        ("prior-rule-kept", "rule 'must-index-keys' cites 'must-index-keys-prior', the cookbook's text "
+                            "before research")]
     code, out = validate(cb, capsys, monkeypatch)
-    assert code == 0 and "owner-decides" in out and "must-index-keys-prior" in out
+    assert code == 0 and "prior-rule-kept" in out and "owner-decides" not in out
+    assert "to re-run under the rules" in out and "for the owner" not in out
     assert "Validation passed." in out
 
 
@@ -426,13 +429,13 @@ def test_a_supported_rule_is_left_to_no_one(tmp_path, monkeypatch, patch_refs):
 FEATURE_FLAGS = Path(__file__).resolve().parent.parent / "fixtures" / "research" / "feature-flags"
 
 
-def test_only_prior_rules_the_research_could_not_support_go_to_the_owner(
+def test_only_rules_citing_old_text_are_to_re_run_and_none_is_the_owners(
         tmp_path, monkeypatch, patch_refs):
     """The /grow-cookbook trial's feature-flags draft 1 against its research:
     nine rules cite a claim inside an unsupported or contradicted verdict (twelve
     pairs), but only four of them cite the prior cookbook text that verdict
-    records. Those four, and only those, are the owner's to decide; a new rule
-    citing a research claim of the same verdict is the author's and the reviewer's."""
+    records. Those four, and only those, are to re-run under the rules; the
+    research holds no split, so none is the owner's."""
     monkeypatch.chdir(tmp_path)
     new_repo(tmp_path)
     rules = (FEATURE_FLAGS / "rules.md").read_text(encoding="utf-8")
@@ -443,7 +446,8 @@ def test_only_prior_rules_the_research_could_not_support_go_to_the_owner(
     (folder / research.RESEARCH_DIR / research.RESEARCH_JSON).write_bytes(
         (FEATURE_FLAGS / "research.json").read_bytes())
     found = research.owner_rules(tmp_path / "cookbook", [folder])
-    assert sorted({f.detail.split("'")[1] for f in found}) == [
+    assert {f.kind for f in found} == {"prior-rule-kept"} and len(found) == 4
+    assert sorted(f.detail.split("'")[1] for f in found) == [
         "fail-fast-on-missing-config", "gate-all-features", "kotlin-sharedpreferences-default",
         "spec-lists-flag-keys"]
     assert all(f.detail.split("'")[3].endswith("-prior") for f in found)
@@ -465,6 +469,200 @@ def test_every_verdict_names_a_claim(tmp_path, monkeypatch, patch_refs):
         {"rule": "old-rule", "verdict": "unsupported", "claims": []},
     ])
     assert kinds(cb, folder) == [("bad-verdict", "verdict 2 names no claim")]
+
+
+# --- the slot and split verdicts (rules decide) ----------------------------------------------
+
+def side(cid):
+    return claim(cid, claim=f"{cid} holds.", quote=f"{cid} holds.")
+
+
+SPLIT_Q = "Are keys indexed always, or only where a parent is deleted?"
+
+
+def split(**overrides):
+    v = {"rule": "must-index-keys", "verdict": "split", "question": SPLIT_Q,
+         "sides": [["side-a"], ["side-b"]], "claims": ["side-a", "side-b"]}
+    v.update(overrides)
+    return v
+
+
+def write_split(folder, verdict=None, questions=(SPLIT_Q,), claims=None):
+    d = write_research(folder, claims=claims or [claim(), side("side-a"), side("side-b"), prior()],
+                       verdicts=[{"rule": "must-index-keys", "verdict": "supported", "claims": ["fk-index"]},
+                                 verdict or split()])
+    doc = json.loads((d / research.RESEARCH_JSON).read_text(encoding="utf-8"))
+    doc["open_questions"] = list(questions)
+    (d / research.RESEARCH_JSON).write_text(json.dumps(doc, indent=2), encoding="utf-8")
+
+
+def test_a_well_formed_split_verdict_passes(tmp_path, monkeypatch, patch_refs):
+    cb, folder = roled(tmp_path, monkeypatch)
+    write_split(folder)
+    assert kinds(cb, folder) == []
+    assert [f.kind for f in research.research_only(cb, folder)] == []
+
+
+@pytest.mark.parametrize("overrides, detail", [
+    ({"question": " "}, "verdict 2 is a split verdict with no 'question'"),
+    ({"sides": [["side-a", "side-b"]]}, "verdict 2 is a split verdict without two or more 'sides', each a "
+                                        "list of claim ids"),
+    ({"sides": [["side-a", "side-b"], []]}, "verdict 2: side 2 names no claim"),
+    ({"sides": [["side-a", "side-b"], ["side-b"]]}, "verdict 2: claim 'side-b' is on two sides"),
+    ({"sides": [["side-a"], ["side-b", "must-index-keys-prior"]],
+      "claims": ["side-a", "side-b", "must-index-keys-prior"]},
+     "verdict 2: side 2 names 'must-index-keys-prior', a prior cookbook text claim, which is no evidence for a "
+     "side"),
+    ({"claims": ["side-a", "side-b", "fk-index"]}, "verdict 2: its 'claims' are not exactly the union of its "
+                                                   "sides"),
+    ({"claims": ["side-a"]}, "verdict 2: its 'claims' are not exactly the union of its sides"),
+])
+def test_a_malformed_split_verdict_is_a_bad_verdict(overrides, detail, tmp_path, monkeypatch, patch_refs):
+    cb, folder = roled(tmp_path, monkeypatch)
+    write_split(folder, split(**overrides))
+    assert ("bad-verdict", detail) in kinds(cb, folder)
+
+
+def test_a_slot_verdict_names_a_kebab_slot(tmp_path, monkeypatch, patch_refs):
+    cb, folder = slotted_topic(tmp_path, monkeypatch)
+    for slot, ok in (("retry-budget", True), ("Retry Budget", False), (None, False)):
+        verdict = {"rule": "set-a-retry-budget", "verdict": "slot", "claims": ["fk-index"]}
+        if slot is not None:
+            verdict["slot"] = slot
+        write_research(folder, verdicts=[verdict])
+        found = [k for k, _ in kinds(cb, folder) if k == "bad-verdict"]
+        assert (found == []) is ok, slot
+
+
+SLOT_RULES = (RULE.format(cite=" (claim: fk-index)")
+              + "- **set-a-retry-budget**: A team MUST set its `retry-budget`. (claim: fk-index)\n")
+SLOTS_PART = "## Slots\n\n- `retry-budget`: the most retries of one step; a whole number of 0 or more.\n\n"
+
+
+def slotted_topic(tmp_path, monkeypatch, slots=SLOTS_PART):
+    """A cookbook with one roled guideline that declares `slots` (its `slots` part)."""
+    monkeypatch.chdir(tmp_path)
+    new_repo(tmp_path)
+    body = BODY.format(rules=SLOT_RULES).replace("## What a reviewer looks for", slots + "## What a reviewer "
+                                                 "looks for")
+    folder = add_doc(tmp_path, TOPIC, body, type="guideline")
+    (folder.parent / f"{folder.name}.md").unlink()
+    roles = ROLES + (["slots=slots"] if slots else [])
+    assert main(["roles", "set", str(folder), *[a for r in roles for a in ("--part", r)]]) == 0
+    return tmp_path / "cookbook", folder
+
+
+def test_a_slot_the_artifact_does_not_declare_is_undeclared(tmp_path, monkeypatch, patch_refs):
+    cb, folder = slotted_topic(tmp_path, monkeypatch)
+    verdicts = [{"rule": "must-index-keys", "verdict": "supported", "claims": ["fk-index"]},
+                {"rule": "set-a-retry-budget", "verdict": "slot", "slot": "retry-budget", "claims": ["fk-index"]}]
+    write_research(folder, verdicts=verdicts)
+    assert kinds(cb, folder) == []
+    write_research(folder, verdicts=[*verdicts, {"rule": "cap-steps", "verdict": "slot", "slot": "step-cap",
+                                                 "claims": ["fk-index"]}])
+    assert kinds(cb, folder) == [("undeclared-slot", "the slot verdict on rule 'cap-steps' names slot "
+                                                     "'step-cap', which the artifact's slots part does not "
+                                                     "declare")]
+    # a rule-citation kind: the research-only check, before any rule is written, skips it
+    assert "undeclared-slot" in research.RULE_KINDS
+    assert [f.kind for f in research.research_only(cb, folder)] == []
+
+
+def test_the_routing_kinds_fire_under_the_research_only_check_and_never_in_the_census(
+        tmp_path, monkeypatch, patch_refs, capsys):
+    cb, folder = roled(tmp_path, monkeypatch)
+    write_split(folder, questions=("Whether to keep the old rule.",))
+    only = sorted((f.kind, f.detail) for f in research.research_only(cb, folder))
+    assert only == [
+        ("open-question-not-split", "open question 'Whether to keep the old rule.' is no split verdict's "
+                                    "question"),
+        ("split-not-asked", f"the split on rule 'must-index-keys' asks {SPLIT_Q!r}, which open_questions "
+                            "does not hold"),
+    ]
+    assert research.ROUTING_KINDS == ("open-question-not-split", "split-not-asked")
+    assert kinds(cb, folder) == []
+    code, out = research_only(cb, folder, capsys, monkeypatch)
+    assert code == 1 and "open-question-not-split" in out and "split-not-asked" in out
+    code, out = validate(cb, capsys, monkeypatch)
+    assert code == 0 and "open-question-not-split" not in out
+
+
+def test_owner_decides_only_for_a_rule_on_a_split(tmp_path, monkeypatch, patch_refs, capsys):
+    cb, folder = roled(tmp_path, monkeypatch, cite=" (claims: side-a, side-b)")
+    write_split(folder)
+    assert [(f.kind, f.detail) for f in research.owner_rules(cb, [folder])] == [
+        ("owner-decides", "rule 'must-index-keys' cites 'side-a', a side of a real split")]
+    assert research.FIX["owner-decides"] == ("The owner decides between the two sides the split names; until "
+                                             "then the rule stands at SHOULD naming both.")
+    code, out = validate(cb, capsys, monkeypatch)
+    assert code == 0 and "1 rule(s) on a real split, for the owner" in out and "prior-rule-kept" not in out
+
+
+def test_a_rule_citing_an_unsupported_prior_claim_is_no_owner_question(tmp_path, monkeypatch, patch_refs):
+    cb, folder = roled(tmp_path, monkeypatch, cite=" (claim: must-index-keys-prior)")
+    write_split(folder, verdict={"rule": "must-index-keys", "verdict": "unsupported",
+                                 "claims": ["must-index-keys-prior"]}, questions=())
+    assert [f.kind for f in research.owner_rules(cb, [folder])] == ["prior-rule-kept"]
+    assert research.FIX["prior-rule-kept"].startswith("Old text is never evidence (rule 3): re-run the topic "
+                                                      "under `/grow-cookbook` 1.5.0")
+
+
+def test_validate_prints_the_owners_list_apart_from_the_re_run_list(tmp_path, monkeypatch, patch_refs, capsys):
+    cb, folder = roled(tmp_path, monkeypatch, cite=" (claims: side-a, must-index-keys-prior)")
+    write_split(folder)
+    assert sorted(f.kind for f in research.owner_rules(cb, [folder])) == ["owner-decides", "prior-rule-kept"]
+    code, out = validate(cb, capsys, monkeypatch)
+    assert code == 0 and "Validation passed." in out
+    owner = out.index("1 rule(s) on a real split, for the owner")
+    rerun = out.index("1 rule(s) still citing the cookbook's old text, to re-run under the rules")
+    assert owner < out.index("owner-decides", owner) < rerun < out.index("prior-rule-kept", rerun)
+
+
+def ruling(cid="owner-ruling-must-index-keys"):
+    return claim(cid, claim="The owner ruled the rule stands at MUST.", source_type=research.OWNER_RULING,
+                 quote="Accepted as written.", trust={"score": 0, "basis": "An owner ruling, not evidence."},
+                 independence="uncorroborated")
+
+
+@pytest.mark.parametrize("label, warned", [
+    ("Ungraded (owner ruling, 2026-12-01): ", []),
+    ("", ["unlabelled-owner-ruling"]),
+])
+def test_a_rule_on_an_owner_ruling_is_neither_the_owners_nor_to_re_run(
+        label, warned, tmp_path, monkeypatch, patch_refs):
+    # It may cite a split's side or a prior claim beside the ruling: the owner already decided.
+    monkeypatch.chdir(tmp_path)
+    new_repo(tmp_path)
+    rule = (f"- **must-index-keys**: {label}Every foreign key MUST have an index. "
+            "(claims: owner-ruling-must-index-keys, side-a, must-index-keys-prior)\n")
+    folder = add_doc(tmp_path, TOPIC, BODY.format(rules=rule), type="guideline")
+    (folder.parent / f"{folder.name}.md").unlink()
+    assert main(["roles", "set", str(folder), *[a for r in ROLES for a in ("--part", r)]]) == 0
+    write_split(folder, claims=[claim(), side("side-a"), side("side-b"), prior(), ruling()])
+    d = folder / research.RESEARCH_DIR / research.RESEARCH_JSON
+    doc = json.loads(d.read_text(encoding="utf-8"))
+    doc["verdicts"].append({"rule": "must-index-keys", "verdict": "supported",
+                            "claims": ["owner-ruling-must-index-keys", "must-index-keys-prior"]})
+    d.write_text(json.dumps(doc), encoding="utf-8")
+    cb = tmp_path / "cookbook"
+    assert kinds(cb, folder) == []
+    assert [f.kind for f in research.owner_rules(cb, [folder])] == warned
+
+
+LIVE = Path(__file__).resolve().parents[5] / "cookbook" / "guidelines" / "cookbook" / "authoring"
+
+
+def test_the_live_owner_ruled_rules_raise_nothing():
+    """rule-ownership-and-strength 1.0.2: its three rules resting on the
+    2026-12-01 owner ruling are labelled, so they raise no warning."""
+    folder = LIVE / "rule-ownership-and-strength"
+    if not folder.is_dir():
+        pytest.skip("not run from a cookbook checkout")
+    found = research.owner_rules(LIVE.parents[2], [folder])
+    ruled = {"unsupported-rule-returns-to-team", "overlapping-rules-merge-at-lower-strength",
+             "team-never-breaks-a-must"}
+    assert not [f for f in found if f.detail.split("'")[1] in ruled]
+    assert not [f for f in found if f.kind in ("owner-decides", "unlabelled-owner-ruling")]
 
 
 # --- the research-only check (end of stage 2) ---------------------------------------------

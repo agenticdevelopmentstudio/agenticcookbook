@@ -194,13 +194,24 @@ def _where(root: Path, folder: Path) -> str:
     return str(folder.relative_to(root)) if folder.is_relative_to(root) else str(folder)
 
 
+#: research.owner_rules' warnings, each kind with its own audience, printed apart in this order.
+OWNER_GROUPS = (
+    ("owner-decides", "rule(s) on a real split, for the owner"),
+    ("prior-rule-kept", "rule(s) still citing the cookbook's old text, to re-run under the rules"),
+    ("unlabelled-owner-ruling", "rule(s) resting on an owner ruling without its label"),
+)
+
+
 def _owner(root: Path, folders: list[Path], ui) -> None:
-    """Rules kept that the research does not support: a warning per rule, for the owner."""
-    owed = research.owner_rules(root, folders)
-    if owed:
-        ui.warn(f"{len(owed)} rule(s) the research does not support, left for the owner to decide:")
-        ui.table(["artifact", "finding", "detail", "fix"],
-                 [[_where(root, f.folder), f.kind, f.detail, research.FIX[f.kind]] for f in owed])
+    """research.owner_rules' warnings, never a failure, one group per audience:
+    real splits for the owner apart from the old rules to re-run."""
+    warned = research.owner_rules(root, folders)
+    for kind, heading in OWNER_GROUPS:
+        group = [f for f in warned if f.kind == kind]
+        if group:
+            ui.warn(f"{len(group)} {heading}:")
+            ui.table(["artifact", "finding", "detail", "fix"],
+                     [[_where(root, f.folder), f.kind, f.detail, research.FIX[f.kind]] for f in group])
 
 
 def _research_only(root: Path, folder: Path, ui) -> int:

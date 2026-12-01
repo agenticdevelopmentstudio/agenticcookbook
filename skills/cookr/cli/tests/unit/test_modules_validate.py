@@ -215,3 +215,39 @@ def test_validate_finds_index_configs_in_a_source_checkout(tmp_path, monkeypatch
     out = capsys.readouterr().out
     assert "No index configs found" not in out
     assert "recipes-flat" in out
+
+
+class _UI:
+    """Records what validate prints: (call, first argument)."""
+
+    def __init__(self):
+        self.calls = []
+
+    def warn(self, text):
+        self.calls.append(("warn", text))
+
+    def table(self, headers, rows):
+        self.calls.append(("table", [row[1] for row in rows]))
+
+
+def test_owner_warnings_print_apart_by_audience_each_with_its_count(tmp_path, monkeypatch):
+    # rules decide: real splits are the owner's; old rules still citing the
+    # cookbook's text are a re-run backlog; the two never share a list.
+    from cookr.core import research
+    from cookr.modules import validate as v
+    found = [research.ResearchFinding(tmp_path / "a", "prior-rule-kept", "rule 'x' cites 'x-prior', …"),
+             research.ResearchFinding(tmp_path / "a", "owner-decides", "rule 'y' cites 's', a side of a real split"),
+             research.ResearchFinding(tmp_path / "b", "prior-rule-kept", "rule 'z' cites 'z-prior', …")]
+    monkeypatch.setattr(research, "owner_rules", lambda root, folders: found)
+    ui = _UI()
+    v._owner(tmp_path, [tmp_path / "a", tmp_path / "b"], ui)
+    assert ui.calls == [
+        ("warn", "1 rule(s) on a real split, for the owner:"), ("table", ["owner-decides"]),
+        ("warn", "2 rule(s) still citing the cookbook's old text, to re-run under the rules:"),
+        ("table", ["prior-rule-kept", "prior-rule-kept"]),
+    ]
+    assert [k for k, _ in v.OWNER_GROUPS] == ["owner-decides", "prior-rule-kept", "unlabelled-owner-ruling"]
+    ui = _UI()
+    monkeypatch.setattr(research, "owner_rules", lambda root, folders: [])
+    v._owner(tmp_path, [], ui)
+    assert ui.calls == []

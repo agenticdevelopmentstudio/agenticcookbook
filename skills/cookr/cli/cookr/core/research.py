@@ -11,7 +11,15 @@ a spec:
   claim a rule cites:
   `{"rule", "verdict" (one of VERDICTS), "claims": [claim ids]}`. A verdict
   names the rule as it stood when checked, so a rule the write drops or
-  renames keeps its verdict.
+  renames keeps its verdict. Two verdicts carry more (the rules of
+  `guidelines/cookbook/authoring/rule-ownership-and-strength`): a `slot`
+  verdict (rule 4: the practice is sourced, its value is the team's) names
+  the kebab-case `slot` the guideline declares,
+  `{"rule", "verdict": "slot", "slot", "claims"}`; a `split` verdict (a real
+  split, the owner's) names the owner's `question` and two or more `sides`,
+  each a list of research claim ids, `claims` their union:
+  `{"rule", "verdict": "split", "question", "sides": [[ids], [ids]], "claims"}`.
+  `open_questions` holds exactly the split verdicts' questions.
 - `research/research.md`: the same, readable, under the four question
   headings (HEADINGS), in that order.
 
@@ -32,17 +40,24 @@ the artifacts the research-first work has touched: every artifact with a
 
 **Rules the research does not support.** Research that cannot support an
 existing rule records the rule itself as a claim, its source the cookbook's
-own text at the topic's base commit, with an `unsupported` verdict (or a
-`contradicted` one, when the research finds against it) naming that claim.
-A rule kept for the owner to decide cites that claim. It passes, and
-`owner_rules` reports it (`owner-decides`), a warning that validate prints
-and does not fail on. Only a rule citing such a prior claim is reported, never
-one citing a research claim that shares its verdict.
+own text at the topic's base commit (PRIOR_SOURCE), with an `unsupported`
+verdict (or a `contradicted` one, when the research finds against it) naming
+that claim. Old text is never evidence (rule 3): a contradicted rule is
+replaced from the research and an unsupported one returns to the team, so a
+rule still citing a prior claim, whatever its verdict, was written before the
+rules decided and is to be re-run (`prior-rule-kept`). Only a real split is
+the owner's (`owner-decides`): a rule citing a claim a `split` verdict names.
+A rule citing an owner ruling (OWNER_RULING) is neither: the owner already
+decided it, and it carries the "Ungraded (owner ruling" label where it is
+read (`unlabelled-owner-ruling` when not). `owner_rules` reports all three,
+warnings that validate prints and does not fail on.
 
 **The research-only check.** `research_only` reports a folder's research
 findings without the rule-citation ones (RULE_KINDS): it is what
 `cookr validate --research <folder>` runs at the end of research, before any
-rule cites it.
+rule cites it. It alone adds the routing findings (ROUTING_KINDS), which the
+whole-cookbook `census` leaves out: research fixed before them predates the
+rule that open questions are only splits' questions.
 
 Citations are required of every named rule: the `rules` parts' named bullets
 in a roled artifact, and every named bullet stating MUST, SHOULD or MAY in any
@@ -59,21 +74,35 @@ Findings:
   citation lacking one of CITATION_FIELDS.
 - `duplicate-claim`: two claims share an id.
 - `bad-verdict`: a verdict that is not one of VERDICTS, names no claim, or
-  cites an id that is no claim of the research.
+  cites an id that is no claim of the research; a `slot` verdict with no
+  kebab-case `slot`; a `split` verdict with a blank `question`, fewer than two
+  `sides`, an empty side, a claim on two sides, a prior claim on a side, or
+  `claims` that are not exactly the union of its sides.
 - `missing-question`: research.md lacks one of HEADINGS, or puts them out of order.
 - `rule-cites-nothing`: a rule cites no claim.
 - `citation-not-at-end`: a rule's citation is not the end of its bullet, or
   it has more than one.
 - `unknown-claim`: a rule cites an id that is no claim in research.json.
 - `unverdicted-claim`: a rule cites a claim no verdict names.
+- `undeclared-slot`: a `slot` verdict names a slot the artifact's `slots`
+  part does not declare (`roles.slot_names`).
+- `open-question-not-split` (research-only): an `open_questions` entry that
+  is no split verdict's question.
+- `split-not-asked` (research-only): a split verdict whose question is not in
+  `open_questions`.
 - `stale-exemption`: a topic in EXEMPT_FILE has its research, or is no artifact.
 - `duplicate-exemption`: EXEMPT_FILE lists a topic more than once.
 - `unreadable-exemption`: EXEMPT_FILE is not `{"topics": [paths]}`.
 
-Warning (`owner_rules`), never a failure:
-- `owner-decides`: a rule cites a prior-cookbook-text claim (PRIOR_SOURCE) that
-  a verdict rules OWNER_VERDICTS. A research claim in such a verdict is not
-  enough: only the old rule itself is the owner's.
+Warnings (`owner_rules`), never a failure, one per rule:
+- `owner-decides`: a rule cites a claim a `split` verdict names: a real
+  split, the owner's.
+- `prior-rule-kept`: a rule cites a prior-cookbook-text claim (PRIOR_SOURCE):
+  old text is never evidence, so the topic is re-run under the rules.
+- `unlabelled-owner-ruling`: a rule cites an owner-ruling claim (OWNER_RULING)
+  without the OWNER_RULING_LABEL.
+A rule citing an owner-ruling claim gets neither `owner-decides` nor
+`prior-rule-kept`.
 """
 
 from __future__ import annotations
@@ -88,7 +117,7 @@ from typing import Iterable, Optional
 from .artifact import ARTIFACT_FILE, HISTORY, INTRO, Artifact, ArtifactError, is_folder, load_folder
 from .errors import CookbookError
 from .markdown import CITATION, RESEARCH_DIR, code_masked
-from .roles import named_bullets, rule_texts, states_requirement
+from .roles import named_bullets, rule_texts, slot_names, states_requirement
 
 RESEARCH_JSON = "research.json"
 RESEARCH_MD = "research.md"
@@ -108,14 +137,19 @@ CLAIM_TEXT = ("claim", "source_type", "quote", "generated_by", "query")
 CITATION_FIELDS = ("title", "author", "publisher", "date", "url", "accessed")
 CLAIM_FIELDS = ("id", "question", *CLAIM_TEXT, "citations", "trust", "independence")
 INDEPENDENCE = ("multi-independent", "single", "uncorroborated")
-VERDICTS = ("supported", "contradicted", "unsupported", "new")
+VERDICTS = ("supported", "contradicted", "unsupported", "new", "slot", "split")
 #: The source_type of a claim that records the cookbook's own rule before research.
 PRIOR_SOURCE = "prior cookbook text"
+#: The source_type of a claim that records an owner's ruling: a decision, not evidence.
+OWNER_RULING = "owner ruling"
+#: What a rule resting on an owner ruling says where it is read.
+OWNER_RULING_LABEL = "Ungraded (owner ruling"
 
-#: The verdicts that leave a rule citing them for the owner to decide.
-OWNER_VERDICTS = ("unsupported", "contradicted")
 #: The findings on a rule's citations: the research-only check leaves them out.
-RULE_KINDS = frozenset({"rule-cites-nothing", "citation-not-at-end", "unknown-claim", "unverdicted-claim"})
+RULE_KINDS = frozenset({"rule-cites-nothing", "citation-not-at-end", "unknown-claim", "unverdicted-claim",
+                        "undeclared-slot"})
+#: The findings on how research routed its questions: only the research-only check reports them.
+ROUTING_KINDS = ("open-question-not-split", "split-not-asked")
 
 _ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 
@@ -212,6 +246,44 @@ def _headings(text: str) -> list[tuple[str, str]]:
     return []
 
 
+def _slot_problems(n: int, v: dict) -> list[str]:
+    """What is wrong with slot verdict `n`: it must name a kebab-case `slot`."""
+    slot = v.get("slot")
+    if not isinstance(slot, str) or not _ID.match(slot):
+        return [f"verdict {n} is a slot verdict with no kebab-case 'slot' (got {slot!r})"]
+    return []
+
+
+def _split_problems(n: int, v: dict, prior: set[str]) -> list[str]:
+    """What is wrong with split verdict `n`: a non-blank `question`, two or more
+    non-empty, disjoint `sides` of research (never prior) claim ids, and `claims`
+    exactly their union."""
+    out = []
+    if _blank(v.get("question")):
+        out.append(f"verdict {n} is a split verdict with no 'question'")
+    sides = v.get("sides")
+    if not isinstance(sides, list) or len(sides) < 2 or not all(isinstance(s, list) for s in sides):
+        return out + [f"verdict {n} is a split verdict without two or more 'sides', each a list of claim ids"]
+    seen: set[str] = set()
+    for i, side in enumerate(sides, 1):
+        if not side:
+            out.append(f"verdict {n}: side {i} names no claim")
+        for c in side:
+            if not isinstance(c, str):
+                out.append(f"verdict {n}: side {i} holds {c!r}, which is no claim id")
+                continue
+            if c in seen:
+                out.append(f"verdict {n}: claim {c!r} is on two sides")
+            if c in prior:
+                out.append(f"verdict {n}: side {i} names {c!r}, a prior cookbook text claim, which is no "
+                           "evidence for a side")
+            seen.add(c)
+    claims = [c for c in v.get("claims") or [] if isinstance(c, str)]
+    if set(claims) != seen or len(claims) != len(set(claims)):
+        out.append(f"verdict {n}: its 'claims' are not exactly the union of its sides")
+    return out
+
+
 def _findings(folder: Path, artifact: Optional[Artifact], exempt: Optional[set[Path]]) -> list[tuple[str, str]]:
     """`exempt` is None in a cookbook with no EXEMPT_FILE: only a roled artifact needs research there.
     `artifact` is None for a new topic's folder, which holds only its research until its text is
@@ -243,8 +315,11 @@ def _findings(folder: Path, artifact: Optional[Artifact], exempt: Optional[set[P
     found += [("duplicate-claim", f"claim {cid!r} appears {k} times")
               for cid, k in Counter(ids).items() if k > 1]
     known = set(ids)
+    prior = {c["id"] for c in doc["claims"]
+             if isinstance(c, dict) and isinstance(c.get("id"), str) and c.get("source_type") == PRIOR_SOURCE}
 
     ruled = set()
+    splits, slots = [], []
     for n, v in enumerate(doc.get("verdicts") or [], 1):
         if not isinstance(v, dict) or v.get("verdict") not in VERDICTS:
             found.append(("bad-verdict", f"verdict {n} is not one of {', '.join(VERDICTS)}"))
@@ -254,6 +329,28 @@ def _findings(folder: Path, artifact: Optional[Artifact], exempt: Optional[set[P
         found += [("bad-verdict", f"verdict {n} cites {c!r}, which is no claim")
                   for c in v.get("claims") or [] if c not in known]
         ruled.update(c for c in v.get("claims") or [] if isinstance(c, str))
+        if v["verdict"] == "slot":
+            problems = _slot_problems(n, v)
+            found += [("bad-verdict", p) for p in problems]
+            if not problems:
+                slots.append(v)
+        elif v["verdict"] == "split":
+            found += [("bad-verdict", p) for p in _split_problems(n, v, prior)]
+            splits.append(v)
+
+    asked = [q for q in doc.get("open_questions") or [] if isinstance(q, str)]
+    questions = {v.get("question") for v in splits if isinstance(v.get("question"), str)}
+    found += [("open-question-not-split", f"open question {q!r} is no split verdict's question")
+              for q in asked if q not in questions]
+    found += [("split-not-asked", f"the split on rule {v.get('rule')!r} asks {v['question']!r}, which "
+                                  "open_questions does not hold")
+              for v in splits if isinstance(v.get("question"), str) and v["question"].strip()
+              and v["question"] not in asked]
+    if artifact is not None:
+        declared = slot_names(artifact)
+        found += [("undeclared-slot", f"the slot verdict on rule {v.get('rule')!r} names slot "
+                                      f"'{v['slot']}', which the artifact's slots part does not declare")
+                  for v in slots if v["slot"] not in declared]
 
     for name, text in (rules_of(artifact) if artifact is not None else {}).items():
         cited = citations(text)
@@ -270,32 +367,31 @@ def _findings(folder: Path, artifact: Optional[Artifact], exempt: Optional[set[P
     return found
 
 
-def _verdicts_by_claim(folder: Path) -> dict[str, list[str]]:
-    """{claim id: the verdicts naming it}, from `folder`'s research.json ({} when unreadable)."""
+def _claims_by_source(folder: Path) -> dict[str, set[str]]:
+    """{source_type: the ids of `folder`'s claims with it}, from its research.json ({} when unreadable)."""
     doc = _read(folder / RESEARCH_DIR / RESEARCH_JSON)
-    out: dict[str, list[str]] = {}
-    for v in (doc or {}).get("verdicts") or []:
-        if isinstance(v, dict) and v.get("verdict") in VERDICTS:
-            for c in v.get("claims") or []:
-                if isinstance(c, str):
-                    out.setdefault(c, []).append(v["verdict"])
+    out: dict[str, set[str]] = {}
+    for c in (doc or {}).get("claims") or []:
+        if isinstance(c, dict) and isinstance(c.get("id"), str) and isinstance(c.get("source_type"), str):
+            out.setdefault(c["source_type"], set()).add(c["id"])
     return out
 
 
-def _prior_claims(folder: Path) -> set[str]:
-    """The ids of `folder`'s claims whose source is the cookbook's own text
-    before research (source_type PRIOR_SOURCE)."""
+def _split_claims(folder: Path) -> set[str]:
+    """The ids every `split` verdict of `folder`'s research.json names."""
     doc = _read(folder / RESEARCH_DIR / RESEARCH_JSON)
-    return {c["id"] for c in (doc or {}).get("claims") or []
-            if isinstance(c, dict) and isinstance(c.get("id"), str)
-            and c.get("source_type") == PRIOR_SOURCE}
+    return {c for v in (doc or {}).get("verdicts") or []
+            if isinstance(v, dict) and v.get("verdict") == "split"
+            for c in v.get("claims") or [] if isinstance(c, str)}
 
 
 def owner_rules(root: Path, folders: Iterable[Path]) -> list[ResearchFinding]:
-    """A warning for each rule of `folders` that cites the prior cookbook text
-    (a PRIOR_SOURCE claim) of a verdict the research rules unsupported or
-    contradicted: an old rule kept for the owner to decide. A rule citing a
-    research claim that sits in such a verdict is not the owner's."""
+    """The warnings on `folders`' rules, one per rule: `owner-decides` for a
+    rule citing a claim a `split` verdict names (a real split, the owner's);
+    `prior-rule-kept` for a rule citing a prior cookbook text claim (old text
+    is never evidence: re-run the topic); and for a rule citing an owner
+    ruling neither of those, but `unlabelled-owner-ruling` when it lacks
+    OWNER_RULING_LABEL."""
     found = []
     for folder in folders:
         if not (folder / RESEARCH_DIR).is_dir() or not is_folder(folder):
@@ -304,16 +400,27 @@ def owner_rules(root: Path, folders: Iterable[Path]) -> list[ResearchFinding]:
             artifact = load_folder(folder)
         except ArtifactError:
             continue
-        verdicts = _verdicts_by_claim(folder)
-        prior = _prior_claims(folder)
+        by_source = _claims_by_source(folder)
+        prior, ruling = by_source.get(PRIOR_SOURCE, set()), by_source.get(OWNER_RULING, set())
+        split = _split_claims(folder)
         for name, text in rules_of(artifact).items():
-            for c in dict.fromkeys(citations(text)):
-                if c not in prior:
-                    continue
-                for v in dict.fromkeys(verdicts.get(c, [])):
-                    if v in OWNER_VERDICTS:
-                        found.append(ResearchFinding(folder, "owner-decides",
-                                                     f"rule '{name}' cites '{c}', which the research rules {v}"))
+            cited = list(dict.fromkeys(citations(text)))
+            ruled = [c for c in cited if c in ruling]
+            if ruled:
+                if OWNER_RULING_LABEL not in text:
+                    found.append(ResearchFinding(folder, "unlabelled-owner-ruling",
+                                                 f"rule '{name}' cites the owner ruling '{ruled[0]}' without "
+                                                 f"the \"{OWNER_RULING_LABEL}\" label"))
+                continue
+            sided = [c for c in cited if c in split]
+            if sided:
+                found.append(ResearchFinding(folder, "owner-decides",
+                                             f"rule '{name}' cites '{sided[0]}', a side of a real split"))
+            old = [c for c in cited if c in prior]
+            if old:
+                found.append(ResearchFinding(folder, "prior-rule-kept",
+                                             f"rule '{name}' cites {', '.join(repr(c) for c in old)}, the "
+                                             "cookbook's text before research"))
     return found
 
 
@@ -391,7 +498,8 @@ def census(root: Path, folders: Iterable[Path]) -> list[ResearchFinding]:
             artifact = load_folder(folder)
         except ArtifactError:
             continue
-        findings += [ResearchFinding(folder, k, d) for k, d in _findings(folder, artifact, exempt)]
+        findings += [ResearchFinding(folder, k, d) for k, d in _findings(folder, artifact, exempt)
+                     if k not in ROUTING_KINDS]
     return findings + stale
 
 
@@ -404,7 +512,9 @@ FIX = {
                         + ", ".join(CLAIM_FIELDS) + "; each citation: " + ", ".join(CITATION_FIELDS) + ".",
     "duplicate-claim": "Give each claim its own id.",
     "bad-verdict": "Each verdict is one of " + ", ".join(VERDICTS) + " and names claims of the research "
-                   "(a rule the research cannot support is itself a claim: its source, the cookbook's text).",
+                   "(a rule the research cannot support is itself a claim: its source, the cookbook's text); "
+                   "a slot verdict names its kebab-case 'slot'; a split verdict names its 'question' and two "
+                   "or more disjoint, non-empty 'sides' of research claims, its 'claims' their union.",
     "missing-question": f"Put the four question headings in {RESEARCH_MD}, in order: " + "; ".join(HEADINGS) + ".",
     "rule-cites-nothing": "End the rule with the claims it stands on: `(claim: <id>)` or `(claims: <id>, <id>)`.",
     "citation-not-at-end": "Put the rule's one citation at the end of its bullet: "
@@ -415,6 +525,16 @@ FIX = {
     "unknown-claim": f"Cite a claim id from {RESEARCH_JSON}, or add the claim to the research.",
     "stale-exemption": f"Remove the topic from {EXEMPT_FILE}: it has its research, which is checked now, "
                        "or it is no artifact (moved, folded or deleted).",
-    "owner-decides": "The owner decides the rule: keep it as it is, reword it, or drop it.",
+    "owner-decides": "The owner decides between the two sides the split names; until then the rule stands at "
+                     "SHOULD naming both.",
+    "prior-rule-kept": "Old text is never evidence (rule 3): re-run the topic under `/grow-cookbook` 1.5.0, "
+                       "which replaces or returns the rule.",
+    "unlabelled-owner-ruling": f"Label the rule \"{OWNER_RULING_LABEL}, <date>)\" where it is read: it rests "
+                               "on a decision, not evidence.",
+    "undeclared-slot": "Declare the slot in the artifact's `slots` part (``- `<slot>`: <what it holds>``) and "
+                       "name it in the rule, or correct the verdict's 'slot'.",
+    "open-question-not-split": "An open question is only a real split's question: route it by rule 2 "
+                               "(strength) or rule 4 (a slot), or record it as a split verdict.",
+    "split-not-asked": "Add the split verdict's question to open_questions, word for word.",
     "unreadable-exemption": f"Make {EXEMPT_FILE} a JSON object: {{\"why\": …, \"topics\": [paths]}}.",
 }
