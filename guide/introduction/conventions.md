@@ -2,11 +2,11 @@
 id: 7a3e1f2c-8b4d-4e6a-9c5f-1d2e3f4a5b6c
 title: "Conventions"
 type: reference
-version: 2.5.0
+version: 2.6.0
 status: accepted
 language: en
 created: 2026-03-27
-modified: 2026-11-21
+modified: 2026-12-01
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
@@ -223,6 +223,27 @@ held only under `reviewing/<area>/` moves to `implementing/<area>/`.
 `cookr roles worklist` lists every topic with its survivor and its copies. The
 reviewer a topic needs comes from its own `review-focus` and `review-bar` parts,
 never from a second copy of the topic.
+
+### Who Decides What
+
+Three layers write the statements an agent follows, and each owns one kind of statement:
+
+| Layer | Owns | Decided by |
+|---|---|---|
+| Engine | Mechanism: how a team runs; it knows no team | Code and its tests |
+| Cookbook | Claims about practice: what to do, and how strongly | Evidence, kept in each topic's `research/` |
+| Team | Its contracts and settings: paths, enums, budgets, scales, vocabulary | The team's author |
+
+Each statement has one owner, by its kind. A statement in the wrong layer is misplaced: a practice
+claim that lives only in a team, or a team's contract written into a guideline as if it were
+practice. Where no source fixes a value (a number, a cadence, a scale, a vocabulary), the cookbook
+names the slot and the team fills it. A team may be stricter than its cookbook; it differs from a
+SHOULD only with a recorded reason, and never from a MUST.
+
+The rules that decide which layer owns a statement, and what evidence earns MUST or SHOULD, are
+being researched as the guideline `rule-ownership-and-strength` under
+`cookbook/guidelines/cookbook/authoring/` with `/grow-cookbook`. Once it is written it is the
+authority, and this section follows it.
 
 ### Change History
 
@@ -497,6 +518,7 @@ A decision is `pending` while it is proposed, and `yes` once its stakeholders ag
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 2.6.0 | 2026-12-01 | Mike Fullerton | Who Decides What: the engine, the cookbook and a team each own one kind of statement, decided by code, evidence and the team's author |
 | 2.5.0 | 2026-11-21 | Mike Fullerton | Matched to the researched authoring guidelines: approval fields are not required, triggers follow activity-triggers, ingredients carry Compliance and a guideline may, ingredient Platform Notes, keyword meanings and case, history newest first, `{{app_domain}}` |
 | 2.4.0 | 2026-11-19 | Mike Fullerton | The standard: roled parts, named rules, one source per topic and research; copies are folded with `cookr fold`; a cookbook with `research-exempt.json` is research-first, and that file lists every topic still owed research |
 | 2.3.3 | 2026-11-16 | Mike Fullerton | `approved-by` and `approved-date` are written by /approve-artifact after lint, so lint does not check them |
