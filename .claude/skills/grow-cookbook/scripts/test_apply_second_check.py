@@ -143,3 +143,18 @@ def test_claims_to_check_are_the_trials_38(tmp_path, capsys):
     assert blocks == set(ids)
     assert asc.main([str(art), "--list"]) == 0
     assert capsys.readouterr().out.split() == ids
+
+
+def test_slot_and_split_claims_are_checked_and_supported_ones_are_not(tmp_path):
+    """The author writes a slot's rule and a split's two sides from their claims,
+    so the second check covers them as it does a replacement's (rules decide)."""
+    art = tmp_path / "routing"
+    (art / "research").mkdir(parents=True)
+    shutil.copy(Path(__file__).resolve().parent / "fixtures" / "routing" / "research.json",
+                art / "research" / "research.json")
+    ids = asc.to_check(art)
+    assert asc.CHECKED == ("contradicted", "new", "slot", "split")
+    assert {"src-e", "src-f", "src-g", "src-o"} <= set(ids)                      # slot claims
+    assert {"src-h", "src-i", "src-j", "src-k", "src-p", "src-q"} <= set(ids)   # split claims
+    assert "src-s" not in ids                                                     # supported only
+    assert not [i for i in ids if i.endswith("-prior")] and len(ids) == len(set(ids))

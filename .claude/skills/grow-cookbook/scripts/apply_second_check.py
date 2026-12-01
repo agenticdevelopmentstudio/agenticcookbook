@@ -5,8 +5,10 @@
     python3 apply_second_check.py <artifact-folder> --list
 
 `--list` prints the claims the second check covers, one id per line: every
-claim a `contradicted` or `new` verdict names, in verdict order, except the
-`prior cookbook text` claims, which are the rules themselves.
+claim a `contradicted`, `new`, `slot` or `split` verdict names (CHECKED), in
+verdict order, except the `prior cookbook text` claims, which are the rules
+themselves. A slot's or a split's claims shape what the author writes as much
+as a replacement's do, so they are checked too.
 
 `second-check.md` holds one block per checked claim:
 
@@ -142,13 +144,16 @@ def apply(folder: Path, check: Path, date: str) -> dict:
     return report
 
 
+CHECKED = ("contradicted", "new", "slot", "split")   # the verdicts whose claims the author writes from
+
+
 def to_check(folder: Path) -> list[str]:
     """The claim ids the second check covers."""
     data = json.loads((folder / "research" / "research.json").read_text(encoding="utf-8"))
     prior = {c["id"] for c in data.get("claims", []) if c.get("source_type") == "prior cookbook text"}
     out: list[str] = []
     for v in data.get("verdicts", []):
-        if v.get("verdict") in ("contradicted", "new"):
+        if v.get("verdict") in CHECKED:
             out += [c for c in v.get("claims", []) if c not in prior and c not in out]
     return out
 

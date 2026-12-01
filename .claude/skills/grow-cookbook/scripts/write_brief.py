@@ -16,10 +16,12 @@ in place. A placeholder left unfilled is an error (exit 2), never a blank.
 
 `write` builds <topic-dir>/write-brief.md: the criteria verbatim, the strength
 rule, the verdicts, the second check's corrections per claim (the `- correction:`
-lines apply_second_check.py writes), the frontmatter rule and the owner list
-(owner_list.py), with absolute paths. It runs in round 1 only: once the topic
-dir holds a `review-<N>.md` or a `lossless-<N>.md`, `write` refuses (exit 4,
-naming the file), since rebuilding the brief would drop the `## Round <N>
+lines apply_second_check.py writes), the frontmatter rule, the owner list and
+the routing (owner_list.py, built once: `{{owner}}` holds the real splits and
+open questions, `{{routing}}` what the rules settled), with absolute paths. It
+writes owner-list.md and routing.md beside the brief. It runs in round 1
+only: once the topic dir holds a `review-<N>.md` or a `lossless-<N>.md`,
+`write` refuses (exit 4, naming the file), since rebuilding the brief would drop the `## Round <N>
 findings` and `## Lossless failure after round <N>` sections. With
 `--restart` (after stage 5 sent a research finding back to stage 2) it first
 moves the stopped run whole into a new `run-<k>/` subfolder (k the next free
@@ -28,8 +30,9 @@ RESTART_KEEPS (base.txt, current.md, stage 2's research-brief.md,
 team-run.md, agent-run.md and second-check.md, a research/ folder, earlier
 run-<k>/ folders and dotfiles), so review-N.md, lossless-N.md, draft-N.md,
 diff-N.md, disputes.md (its ids belong to the old run), draft.md, review.md,
-integrate.md, owner-list.md, the filled prompts, lossless-run.json and any
-log all go; write-brief.md stays, rebuilt, its `## From` sections kept.
+integrate.md, owner-list.md, routing.md, renames.json (the author's renames
+and merges belong to the old draft), the filled prompts, lossless-run.json and
+any log all go; write-brief.md stays, rebuilt, its `## From` sections kept.
 integrate.md goes whole (its `## For the owner` findings carry the old run's
 round ids, and its `integrated:` line the old run's end), but every
 `## From <topic>'s review` section in it (a finding a sibling's review routed
@@ -171,8 +174,8 @@ def restart(tdir: Path) -> Path | None:
     number): every file and folder at the topic's top level except
     RESTART_KEEPS, the run-<k>/ folders and dotfiles. The numbered round
     files, disputes.md (its ids belong to the old run), draft.md, review.md,
-    integrate.md, owner-list.md, the filled prompts, lossless-run.json and
-    any log all go. Then only what sibling topics routed to integrate.md (its
+    integrate.md, owner-list.md, routing.md, renames.json, the filled
+    prompts, lossless-run.json and any log all go. Then only what sibling topics routed to integrate.md (its
     `## From <topic>'s review` sections, verbatim) is written back to a new
     top-level integrate.md; the run's own `## For the owner` and its
     `integrated:` line stay in run-<k>/. None when there is nothing to move."""
@@ -208,7 +211,9 @@ def write(tdir: Path, repo: str, cookr_py: str, artifact: str, kind: str = "exis
         data = _research(repo, artifact)
         verdicts = "\n".join(f"- {v['rule']}: {v['verdict']} (claims: {', '.join(v.get('claims', []))})"
                              for v in data.get("verdicts", [])) or "none"
-        owner = owner_list.render(tdir.name, owner_list.build(Path(repo) / artifact))
+        routed = owner_list.build(Path(repo) / artifact)
+        owner = owner_list.render(tdir.name, routed)
+        routing = owner_list.render_routing(tdir.name, routed)
         refuted, dropped = _corrections(tdir)
         kept = _from_sections(path.read_text(encoding="utf-8")) if path.exists() else []
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
@@ -216,12 +221,14 @@ def write(tdir: Path, repo: str, cookr_py: str, artifact: str, kind: str = "exis
     text = fill("write-brief", common(repo, cookr_py, today, artifact=artifact, topic=tdir.name,
                                       topic_dir=str(tdir), kind=kind, verdicts=verdicts,
                                       refuted=refuted, dropped=dropped,
-                                      owner=owner.split("\n", 2)[2].strip(), frontmatter=FRONTMATTER))
+                                      owner=owner.split("\n", 2)[2].strip(),
+                                      routing=routing.split("\n", 2)[2].strip(), frontmatter=FRONTMATTER))
     if kept:
         text = text.rstrip("\n") + "\n\n" + "\n".join(kept)
     if restart_run:
         restart(tdir)
     (tdir / "owner-list.md").write_text(owner, encoding="utf-8")
+    (tdir / "routing.md").write_text(routing, encoding="utf-8")
     path.write_text(text, encoding="utf-8")
     return path
 
