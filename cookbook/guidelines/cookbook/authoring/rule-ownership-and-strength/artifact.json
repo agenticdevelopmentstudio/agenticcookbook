@@ -1,0 +1,75 @@
+{
+  "format": 2,
+  "meta": {
+    "id": "0eab597e-13c6-4678-ac9f-4384d1aec25d",
+    "title": "Rule Ownership and Strength",
+    "type": "guideline",
+    "version": "1.0.0",
+    "status": "draft",
+    "language": "en",
+    "created": "2026-12-01",
+    "modified": "2026-12-01",
+    "author": "Mike Fullerton",
+    "copyright": "2026 Mike Fullerton",
+    "license": "MIT",
+    "summary": "Who owns each statement (engine, cookbook, team), what evidence earns a rule its strength, value slots, differing from the cookbook, renames and one home.",
+    "platforms": [],
+    "tags": [
+      "authoring",
+      "rule-ownership",
+      "rule-strength",
+      "value-slots",
+      "evidence"
+    ],
+    "depends-on": [],
+    "related": [
+      "456f23bd-4523-47e8-9541-073ac046f2ad",
+      "99eb40d3-98a6-4213-9fee-f8a62694dba4"
+    ],
+    "references": [
+      "https://gdt.gradepro.org/app/handbook/handbook.html",
+      "https://www.nsvrc.org/wp-content/uploads/2025/11/who-handbook-for-guideline-development.pdf",
+      "https://www.ilcor.org/uploads/Tools-GRADE-guidelines-Good-Practice-Statement-1.pdf",
+      "https://www.ilcor.org/uploads/Tools-GRADE-guidelines-Expert-Opinion-vs-Guidelines.pdf",
+      "https://www.nist.gov/glossary-term/20976",
+      "https://www.nist.gov/standardsgov/conformity-assessment-basics",
+      "https://www.rfc-editor.org/rfc/rfc2119.txt",
+      "https://www.rfc-editor.org/rfc/rfc2026.txt",
+      "https://www.rfc-editor.org/rfc/rfc8126.txt",
+      "https://www.rfc-editor.org/rfc/rfc9110.txt",
+      "https://www.rfc-editor.org/rfc/rfc9325.txt",
+      "https://www.w3.org/TR/qaframe-spec/",
+      "https://www.w3.org/TR/spec-variability/",
+      "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf",
+      "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
+      "https://infra.spec.whatwg.org/",
+      "https://docs.oasis-open.org/dita/dita/v1.3/os/part3-all-inclusive/archSpec/base/conref.html",
+      "https://eslint.org/docs/latest/use/core-concepts/",
+      "https://eslint.org/docs/latest/extend/custom-rules",
+      "https://eslint.org/docs/latest/use/configure/rules",
+      "https://www.openpolicyagent.org/docs/philosophy",
+      "https://semver.org/",
+      "https://en.wikipedia.org/wiki/Don%27t_repeat_yourself"
+    ],
+    "approved-by": "",
+    "approved-date": "",
+    "triggers": [
+      "artifact-authoring",
+      "configuration"
+    ]
+  },
+  "synced": "ed8a8b0835d12515",
+  "parts": [
+    {"part": "intro"},
+    {"part": "rules", "heading": "Rules", "role": "rules"},
+    {"part": "deciding-who-owns-a-statement", "heading": "Deciding who owns a statement", "role": "how-to"},
+    {"part": "setting-a-rule-s-strength", "heading": "Setting a rule's strength", "role": "how-to"},
+    {"part": "examples", "heading": "Examples", "role": "examples"},
+    {"part": "what-a-reviewer-looks-for", "heading": "What a reviewer looks for", "role": "review-focus"},
+    {"part": "a-complete-review-must-establish", "heading": "A complete review must establish", "role": "review-bar"},
+    {"part": "a-build-must-establish", "heading": "A build must establish", "role": "build-bar"},
+    {"part": "rationale", "heading": "Rationale", "role": "rationale"},
+    {"part": "references", "heading": "References", "role": "references"},
+    {"part": "history", "heading": "Change History"}
+  ]
+}

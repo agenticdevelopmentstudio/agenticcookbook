@@ -1,0 +1,30 @@
+
+- `one-owner-per-statement-kind`: each statement has exactly one owner, set by its kind
+- `engine-owns-mechanism`: mechanism lives in the engine, which names no particular team
+- `cookbook-owns-practice-claims`: each claim about practice lives in the cookbook and rests on evidence
+- `team-owns-contracts-and-settings`: each contract or setting lives in the team's own configuration
+- `misplaced-statement`: no practice claim lives only in a team, and no team contract is written into a guideline as practice
+- `rule-has-named-change-owner`: each rule names the one owner who can change or deprecate it
+- `strength-follows-evidence`: each rule's keyword matches the evidence it cites
+- `safety-must-labelled-ungraded`: each MUST resting on a safety duty rather than mandating sources carries a visible safety-duty label
+- `safety-must-used-sparingly`: safety-duty MUSTs appear only as exceptions
+- `old-text-is-input-not-evidence`: no rule cites old cookbook text as its evidence
+- `contradicted-rule-is-replaced`: each rule the research contradicts is replaced by the researched claim, through review
+- `unsupported-rule-returns-to-team`: each unsupported rule has left the cookbook and returned to the team as its own policy
+- `slot-where-no-source-fixes-value`: each value no source fixes is a named slot the team fills
+- `slot-states-permitted-range`: each slot states its permitted range or set, and its default or floor where it has one
+- `slot-has-identifier`: each slot carries a unique identifier
+- `slots-justified-not-indecision`: each slot is justified by an essential need
+- `no-slot-for-safety-requirements`: no health or safety requirement is a slot
+- `team-states-its-choices`: the team states the value it chose for each slot it fills
+- `team-may-be-stricter`: any stricter team requirement tightens the cookbook rather than contradicting it
+- `differ-from-should-with-reason`: each team difference from a cookbook SHOULD has its reason recorded
+- `team-differs-from-should-only-with-reason-never-from-must`: no team differs from a cookbook SHOULD without a recorded reason, or from a cookbook MUST
+- `differ-from-must-fails-lint`: lint fails a team that differs from a cookbook MUST
+- `one-home-per-concept`: each concept has one home topic, and neighbouring topics link to it
+- `same-wording-same-provision`: rules stating the same provision use identical wording
+- `bar-holds-only-what-specialist-establishes`: each bar item is one its specialist can verify
+- `overpromising-name-renamed-with-alias`: each renamed overpromising rule keeps its old name as a deprecated alias
+- `retired-rule-kept-annotated`: each retired rule stays on record, annotated as deprecated and naming its replacement
+- `overlapping-rules-merge-at-lower-strength`: each merge of overlapping rules lands at the lower strength
+

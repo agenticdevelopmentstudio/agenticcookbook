@@ -1,0 +1,27 @@
+
+This section is informative. Each source below is informative; none is normative for this guideline.
+
+- [GRADE Handbook](https://gdt.gradepro.org/app/handbook/handbook.html)
+- [WHO handbook for guideline development](https://www.nsvrc.org/wp-content/uploads/2025/11/who-handbook-for-guideline-development.pdf)
+- [Guideline panels should seldom make good practice statements (GRADE Working Group)](https://www.ilcor.org/uploads/Tools-GRADE-guidelines-Good-Practice-Statement-1.pdf)
+- [Distinguishing opinion from evidence in guidelines (BMJ 2019;366:l4606)](https://www.ilcor.org/uploads/Tools-GRADE-guidelines-Expert-Opinion-vs-Guidelines.pdf)
+- [NIST Glossary: Conformity Assessment](https://www.nist.gov/glossary-term/20976)
+- [NIST: Conformity Assessment Basics](https://www.nist.gov/standardsgov/conformity-assessment-basics)
+- [RFC 2119: Key words for use in RFCs to Indicate Requirement Levels](https://www.rfc-editor.org/rfc/rfc2119.txt)
+- [RFC 2026: The Internet Standards Process, Revision 3](https://www.rfc-editor.org/rfc/rfc2026.txt)
+- [RFC 8126: Guidelines for Writing an IANA Considerations Section in RFCs](https://www.rfc-editor.org/rfc/rfc8126.txt)
+- [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.txt)
+- [RFC 9325: Recommendations for Secure Use of TLS and DTLS](https://www.rfc-editor.org/rfc/rfc9325.txt)
+- [W3C QA Framework: Specification Guidelines](https://www.w3.org/TR/qaframe-spec/)
+- [W3C: Variability in Specifications](https://www.w3.org/TR/spec-variability/)
+- [ISO/IEC Directives, Part 2](https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf)
+- [ISO/IEC 9899:201x Committee Draft N1570](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf)
+- [WHATWG Infra Standard](https://infra.spec.whatwg.org/)
+- [DITA 1.3: The conref attribute](https://docs.oasis-open.org/dita/dita/v1.3/os/part3-all-inclusive/archSpec/base/conref.html)
+- [ESLint: Core Concepts](https://eslint.org/docs/latest/use/core-concepts/)
+- [ESLint: Custom Rules](https://eslint.org/docs/latest/extend/custom-rules)
+- [ESLint: Configure Rules](https://eslint.org/docs/latest/use/configure/rules)
+- [Open Policy Agent: Philosophy](https://www.openpolicyagent.org/docs/philosophy)
+- [Semantic Versioning 2.0.0](https://semver.org/)
+- [Wikipedia: Don't repeat yourself](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
+
