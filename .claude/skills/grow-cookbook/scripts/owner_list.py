@@ -1,34 +1,54 @@
 #!/usr/bin/env python3
-"""Write a topic's owner-list.md from its research, and check a draft against it.
+"""Route a topic's research by the rules, write its owner list and routing, and check a draft.
 
-    python3 owner_list.py <artifact-folder> [--draft <draft.md>] [--out <owner-list.md>]
+    python3 owner_list.py <artifact-folder> [--draft <draft.md>] [--renames <renames.json>]
+        [--out <owner-list.md>] [--routing-out <routing.md>]
 
-The owner list holds:
+The rules are those of the cookbook guideline
+`cookbook/guidelines/cookbook/authoring/rule-ownership-and-strength`. Research
+settles each rule by them, and only what they cannot settle reaches the owner:
 
-(a) every prior rule whose verdict is `unsupported` or `contradicted`: the
-    rule, its verdict, the claims its verdict names, and the prior text (the
-    quote of the verdict's prior-cookbook-text claim, `<rule>-prior`), which
-    stage 3 keeps word for word. This is the predicate cookr's
-    `owner-decides` warning keys on: a claim whose source_type is "prior
-    cookbook text", named by a verdict of one of those two kinds;
-(b) every entry of research.json's `open_questions`, the questions and policy
-    choices research hands to the owner.
+- `contradicted` (rule 2, rule 3): routed **replaced**; the author writes the
+  rule from the verdict's research claims, never from the prior text;
+- `unsupported` (rule 3): routed **returned**; the rule leaves the guideline
+  and goes to the area's team-return file;
+- `slot` (rule 4): routed **slotted**; the rule names a slot the draft's
+  `## Slots` declares, and the team's lens sets its value;
+- `split`: a real split, the one thing the owner decides. The rule stands at
+  SHOULD naming both sides until the owner answers.
 
-Being on the list exempts only the rule's wording from review, nothing else.
+Two outputs for two readers, from one read of research.json:
 
-With `--draft` (stage 3 onward), each (a) rule in the draft's `## Rules` is
-compared with its prior text, citation stripped and whitespace collapsed:
-`verbatim`; `lead-in` (the prior text, whole, after a lead-in, accepted only
-when the prior text has no RFC keyword and the lead-in carries one: it is
-listed and is the one change the reviewer accepts); `reworded` (any other
-change, a lead-in on a prior rule that already has a keyword or a lead-in
-with none included); or `dropped` (no such rule). A reworded or
-dropped rule is a problem: exit 1. Without a draft every rule is `not-written`.
-A prior text with no RFC keyword is named as such (`keyword` false): stage 3
-may put a lead-in carrying the keyword in front of it.
+- owner-list.md (`--out`), the owner's: `## Real splits` (each split's rule,
+  question and the claims of each side) and `## Open questions` (legacy
+  questions only: research written before cookr 0.24.0 that no split asks and
+  the dedupe keeps).
+- routing.md (`--routing-out`), the author's: `## Replace`, `## Leave out`,
+  `## Slots` and `## Merge` (the merge rule, always present).
 
-Prints JSON {"prior": [...], "open_questions": [...], "problems": [...]};
-writes the markdown to --out when given.
+The dedupe (no question restates a rule on the list): a split's question is
+shown once, with its rule; a legacy open question that names a rule with a
+verdict (its kebab name, or that name with its hyphens read as spaces,
+case-insensitive, at word boundaries) is dropped into `deduped` with the rule
+it names, never silently lost.
+
+With `--draft` (stage 3 onward), each routed verdict gets a status from the
+draft's `## Rules` and `## Slots`; names resolve through `--renames`
+(renames.json, `{old: new}`):
+
+| verdict | right | problems |
+|---|---|---|
+| contradicted | `replaced` | `kept-prior`, `not-replaced`, `dropped` |
+| unsupported | `returned` | `kept-unsupported` |
+| slot | `slotted` | `kept-prior`, `undeclared-slot`, `dropped` |
+| split | `split` | `split-not-should`, `split-one-sided`, `dropped` |
+
+`kept-prior`: the rule cites a prior-cookbook-text claim (old text is never
+evidence, rule 3). `not-replaced`: it cites none of the verdict's research
+claims. A problem exits 1. Without a draft every status is `not-written`.
+
+Prints JSON {"splits", "settled": {"replaced", "returned", "slotted"},
+"open_questions", "deduped", "problems"}.
 """
 
 from __future__ import annotations
@@ -39,11 +59,20 @@ import re
 import sys
 from pathlib import Path
 
-OWNER_VERDICTS = ("unsupported", "contradicted")
 PRIOR_SOURCE = "prior cookbook text"
 _RULE = re.compile(r"^- \*\*([a-z0-9-]+)\*\*:\s*(.*)$")
-_KEYWORD = re.compile(r"\b(MUST|SHOULD|MAY|SHALL|REQUIRED|RECOMMENDED|OPTIONAL)\b")
+_SLOT = re.compile(r"^[-*+]\s+`([a-z0-9]+(?:-[a-z0-9]+)*)`:\s*(.*)$")
 _CITATION = re.compile(r"\s*\((?:claim|claims):[^)]*\)\s*$")
+_CITED = re.compile(r"\((?:claim|claims):\s*([^)]*)\)")
+_MUST = re.compile(r"\b(MUST|SHALL|REQUIRED)\b")
+_SHOULD = re.compile(r"\b(SHOULD|RECOMMENDED)\b")
+
+MERGE_RULE = ("Two or more rules of this guideline that require the same practice are written as "
+              "one rule, at the lowest strength among them; where one carves out a narrower case, "
+              "the narrower carve-out binds. Each merged-away name goes in `renames.json`, mapping "
+              "to the survivor (rule 8). `rule_merges.py` checks the strength.")
+PROBLEMS = frozenset({"kept-prior", "not-replaced", "dropped", "kept-unsupported", "undeclared-slot",
+                      "split-not-should", "split-one-sided"})
 
 
 def is_prior(claim: dict | None) -> bool:
@@ -55,16 +84,24 @@ def _norm(text: str) -> str:
     return " ".join(text.split())
 
 
-def draft_rules(text: str) -> dict[str, str]:
-    """Each named rule of a draft's `## Rules` section: name -> text without its citation."""
-    rules: dict[str, str] = {}
-    inside, current = False, None
+def _section(text: str, heading: str) -> list[str]:
+    """The lines of a draft's `## <heading>` section."""
+    out, inside = [], False
     for line in text.splitlines():
         if line.startswith("## "):
-            inside, current = line.strip() == "## Rules", None
+            inside = line.strip() == f"## {heading}"
             continue
-        if not inside:
-            continue
+        if inside:
+            out.append(line)
+    return out
+
+
+def _bodies(text: str) -> dict[str, str]:
+    """Each named rule of a draft's `## Rules` section: name -> its raw text,
+    continuation paragraphs joined, citations kept."""
+    rules: dict[str, str] = {}
+    current = None
+    for line in _section(text, "Rules"):
         m = _RULE.match(line)
         if m:
             current = m.group(1)
@@ -75,70 +112,193 @@ def draft_rules(text: str) -> dict[str, str]:
             rules[current] += " " + line.strip()
         else:
             current = None
-    return {name: _norm(_CITATION.sub("", body)) for name, body in rules.items()}
+    return rules
 
 
-def compare(prior: str, written: str | None) -> tuple[str, str]:
-    if written is None:
-        return "dropped", ""
-    prior, written = _norm(prior), _norm(written)
-    if written == prior:
-        return "verbatim", ""
-    lead = written[: -len(prior)].strip() if written.endswith(prior) else ""
-    if lead and not _KEYWORD.search(prior) and _KEYWORD.search(lead):
-        return "lead-in", lead
-    return "reworded", ""
+def draft_rules(text: str) -> dict[str, str]:
+    """Each named rule of a draft's `## Rules` section: name -> text without its citation."""
+    return {name: _norm(_CITATION.sub("", body)) for name, body in _bodies(text).items()}
 
 
-def build(folder: Path, draft: Path | None = None) -> dict:
+def draft_slots(text: str) -> set[str]:
+    """The slot names a draft's `## Slots` section declares (``- `name`: text``,
+    the form cookr's `slots` role reads)."""
+    return {m.group(1) for line in _section(text, "Slots") if (m := _SLOT.match(line))}
+
+
+def cited(body: str) -> set[str]:
+    """The claim ids a rule's text cites, in every `(claim: …)` or `(claims: …)`."""
+    return {c.strip() for group in _CITED.findall(body) for c in group.split(",") if c.strip()}
+
+
+def resolve(name: str, renames: dict[str, str]) -> str:
+    """The name a verdict's rule is written under now.
+
+    Seam for rule aliases (phase 2's paused alias task): today only the topic's
+    renames.json resolves a name; the artifact's recorded aliases join here."""
+    return renames.get(name, name)
+
+
+def _publisher(claim: dict) -> str:
+    return "; ".join(dict.fromkeys(c.get("publisher", "") for c in claim.get("citations", [])
+                                   if c.get("publisher"))) or claim.get("source_type", "")
+
+
+def _names_rule(question: str, rule: str) -> bool:
+    words = rule.split("-")
+    kebab = r"(?<![A-Za-z0-9-])" + re.escape(rule) + r"(?![A-Za-z0-9-])"
+    spaced = r"(?<![A-Za-z0-9])" + r"\s+".join(map(re.escape, words)) + r"(?![A-Za-z0-9])"
+    return bool(re.search(kebab, question, re.I) or re.search(spaced, question, re.I))
+
+
+def _status(verdict: dict, claims: dict, rules: dict[str, str] | None, slots: set[str],
+            renames: dict[str, str]) -> tuple[str, list[str], str | None]:
+    """(status, every problem, the name it is written under) for one routed verdict."""
+    kind, name = verdict["verdict"], resolve(verdict["rule"], renames)
+    if rules is None:
+        return "not-written", [], None
+    body = rules.get(name)
+    if kind == "unsupported":
+        return ("kept-unsupported", ["kept-unsupported"], name) if body is not None else ("returned", [], None)
+    if body is None:
+        return "dropped", ["dropped"], None
+    ids = cited(body)
+    named = set(verdict.get("claims", []))
+    prior = {c for c in named if is_prior(claims.get(c))} | {f"{verdict['rule']}-prior"}
+    problems: list[str] = []
+    if kind == "contradicted":
+        if ids & prior:
+            problems.append("kept-prior")
+        elif not ids & (named - prior):
+            problems.append("not-replaced")
+        right = "replaced"
+    elif kind == "slot":
+        if ids & prior:
+            problems.append("kept-prior")
+        if verdict.get("slot") not in slots:
+            problems.append("undeclared-slot")
+        right = "slotted"
+    else:  # split
+        text = _CITATION.sub("", body)
+        if _MUST.search(text) or not _SHOULD.search(text):
+            problems.append("split-not-should")
+        sides = [set(s) for s in verdict.get("sides", [])]
+        if sum(1 for s in sides if s & ids) < 2:
+            problems.append("split-one-sided")
+        right = "split"
+    return (problems[0] if problems else right), problems, name
+
+
+def build(folder: Path, draft: Path | None = None, renames: Path | None = None) -> dict:
     data = json.loads((folder / "research" / "research.json").read_text(encoding="utf-8"))
     claims = {c["id"]: c for c in data.get("claims", [])}
-    rules = draft_rules(draft.read_text(encoding="utf-8")) if draft else None
-    prior, problems = [], []
+    text = draft.read_text(encoding="utf-8") if draft else None
+    rules = _bodies(text) if text is not None else None
+    slots = draft_slots(text) if text is not None else set()
+    names = json.loads(renames.read_text(encoding="utf-8")) if renames and renames.is_file() else {}
+    splits, problems = [], []
+    settled: dict[str, list] = {"replaced": [], "returned": [], "slotted": []}
+    routing = {"contradicted": "replaced", "unsupported": "returned", "slot": "slotted"}
     for verdict in data.get("verdicts", []):
-        if verdict.get("verdict") not in OWNER_VERDICTS:
+        kind = verdict.get("verdict")
+        if kind not in (*routing, "split"):
             continue
-        named = [claims[c] for c in verdict.get("claims", []) if is_prior(claims.get(c))]
-        if not named:
+        status, found, written = _status(verdict, claims, rules, slots, names)
+        named = verdict.get("claims", [])
+        prior = next((claims[c] for c in named if is_prior(claims.get(c))), None)
+        entry = {"rule": verdict["rule"], "status": status}
+        if written and written != verdict["rule"]:
+            entry["written_as"] = written
+        if kind == "split":
+            entry |= {"question": verdict.get("question", ""),
+                      "sides": [[{"id": c, "claim": claims.get(c, {}).get("claim", ""),
+                                  "publisher": _publisher(claims.get(c, {}))} for c in side]
+                                for side in verdict.get("sides", [])]}
+            splits.append(entry)
+        else:
+            entry |= {"prior": prior["quote"] if prior else "", "prior_claim": prior["id"] if prior else "",
+                      "claims": [{"id": c, "claim": claims[c].get("claim", ""),
+                                  "publisher": _publisher(claims[c])}
+                                 for c in named if c in claims and not is_prior(claims[c])]}
+            if kind == "slot":
+                entry["slot"] = verdict.get("slot", "")
+            settled[routing[kind]].append(entry)
+        problems += [{"rule": verdict["rule"], "verdict": kind, "status": p,
+                      **({"written_as": written} if written else {})} for p in found]
+    asked = {s["question"] for s in splits}
+    ruled = [v["rule"] for v in data.get("verdicts", []) if v.get("rule")]
+    open_questions, deduped = [], []
+    for q in data.get("open_questions", []):
+        if q in asked:
             continue
-        claim = next((c for c in named if c["id"] == f"{verdict['rule']}-prior"), named[0])
-        entry = {"rule": verdict["rule"], "verdict": verdict["verdict"],
-                 "claims": verdict.get("claims", []), "prior": claim["quote"],
-                 "against": [claims[c]["claim"] for c in verdict.get("claims", [])
-                             if c in claims and c != claim["id"]],
-                 "status": "not-written", "lead_in": "",
-                 "keyword": bool(_KEYWORD.search(claim["quote"]))}
-        if rules is not None:
-            entry["status"], entry["lead_in"] = compare(claim["quote"], rules.get(verdict["rule"]))
-            if entry["status"] in ("reworded", "dropped"):
-                problems.append({"rule": entry["rule"], "status": entry["status"],
-                                 "prior": claim["quote"], "written": rules.get(verdict["rule"])})
-        prior.append(entry)
-    return {"prior": prior, "open_questions": list(data.get("open_questions", [])), "problems": problems}
+        hit = next((r for r in ruled if _names_rule(q, r)), None)
+        if hit:
+            deduped.append({"question": q, "rule": hit})
+        else:
+            open_questions.append(q)
+    return {"splits": splits, "settled": settled, "open_questions": open_questions,
+            "deduped": deduped, "problems": problems}
+
+
+def _flag(status: str) -> str:
+    return f" PROBLEM: {status}" if status in PROBLEMS else ""
 
 
 def render(topic: str, result: dict) -> str:
+    """owner-list.md: the real splits and the legacy open questions, nothing else."""
     out = [f"# Owner list: {topic}", "",
-           "For each rule below, only the rule's wording is exempt from review; everything "
-           "else about it is reviewed as usual.", "",
-           "## Prior rules the research could not support", ""]
-    if not result["prior"]:
+           "Only a real split reaches the owner: research settles strength (rule 2) and values "
+           "(rule 4), and a contradicted or unsupported rule is replaced or returned (rule 3). "
+           "Each split's rule stands at SHOULD naming both sides until the owner answers.", "",
+           "## Real splits", ""]
+    if not result["splits"]:
         out.append("none")
-    for r in result["prior"]:
-        line = (f"- **{r['rule']}** — verdict `{r['verdict']}` (claims: {', '.join(r['claims'])}). "
-                f"Prior text, kept word for word: \"{r['prior']}\"")
-        if not r["keyword"]:
-            line += (" It has no RFC keyword: stage 3 keeps it word for word and may put one "
-                     "lead-in in front of it carrying the keyword the old text implied.")
-        if r["lead_in"]:
-            line += f" lead-in: \"{r['lead_in']}\" (the one change the reviewer accepts)"
-        if r["status"] not in ("not-written", "verbatim", "lead-in"):
-            line += f" PROBLEM: {r['status']}"
-        out.append(line)
-        for against in r["against"]:
-            out.append(f"  - against: {against}")
+    for s in result["splits"]:
+        out.append(f"- **{s['rule']}**: {s['question']}{_flag(s['status'])}")
+        for i, side in enumerate(s["sides"], 1):
+            out.append(f"  - side {i}:")
+            out += [f"    - {c['claim']} ({c['publisher']}; claim `{c['id']}`)" for c in side]
     out += ["", "## Open questions", ""]
     out += [f"- {q}" for q in result["open_questions"]] or ["none"]
+    return "\n".join(out) + "\n"
+
+
+def render_routing(topic: str, result: dict) -> str:
+    """routing.md: what the rules settled, for the author to write."""
+    settled = result["settled"]
+
+    def claims(entry: dict) -> list[str]:
+        return [f"  - from: {c['claim']} ({c['publisher']}; claim `{c['id']}`)" for c in entry["claims"]]
+
+    out = [f"# Routing: {topic}", "",
+           "The rules of `cookbook/guidelines/cookbook/authoring/rule-ownership-and-strength` settled "
+           "these; write them as routed. Old text is an input, never evidence: no rule cites a prior "
+           "claim.", "", "## Replace", ""]
+    if not settled["replaced"]:
+        out.append("none")
+    for r in settled["replaced"]:
+        out.append(f"- **{r['rule']}** (contradicted): write it from the research claims below, at the "
+                   f"strength research.md says they support; never the prior text.{_flag(r['status'])}")
+        out += claims(r)
+    out += ["", "## Leave out", ""]
+    if not settled["returned"]:
+        out.append("none")
+    for r in settled["returned"]:
+        out.append(f"- **{r['rule']}** (unsupported): leave it out of the guideline; it returns to the "
+                   f"team as its own policy through the area's team-return file.{_flag(r['status'])}")
+        if r["prior"]:
+            out.append(f"  - prior text: \"{r['prior']}\"")
+    out += ["", "## Slots", ""]
+    if not settled["slotted"]:
+        out.append("none")
+    for r in settled["slotted"]:
+        out.append(f"- **{r['rule']}** (slot `{r['slot']}`): declare `{r['slot']}` in `## Slots` and "
+                   f"write the rule naming it; no source fixes its value, so the team's lens sets it."
+                   f"{_flag(r['status'])}")
+        out += claims(r)
+        if r["prior"]:
+            out.append(f"  - the old value, which returns as the team's setting: \"{r['prior']}\"")
+    out += ["", "## Merge", "", MERGE_RULE]
     return "\n".join(out) + "\n"
 
 
@@ -146,11 +306,15 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("folder", type=Path)
     ap.add_argument("--draft", type=Path)
+    ap.add_argument("--renames", type=Path)
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--routing-out", type=Path)
     args = ap.parse_args(argv)
-    result = build(args.folder, args.draft)
+    result = build(args.folder, args.draft, args.renames)
     if args.out:
         args.out.write_text(render(args.folder.name, result), encoding="utf-8")
+    if args.routing_out:
+        args.routing_out.write_text(render_routing(args.folder.name, result), encoding="utf-8")
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 1 if result["problems"] else 0
 

@@ -1,0 +1,666 @@
+{
+  "topic": "routing",
+  "artifact": "guidelines/x/routing",
+  "base_commit": "0000000",
+  "open_questions": [
+    "Are decision records immutable once accepted, or edited in place?",
+    "Which failures may be retried?",
+    "May triage change anything?",
+    "Which of the two to pin?",
+    "Whether to keep a 'return kept' rule as a house convention.",
+    "Whether the area should add a topic on release notes."
+  ],
+  "claims": [
+    {
+      "id": "replace-ok-prior",
+      "question": "prior-rules",
+      "claim": "The cookbook said: Every step MUST be retried three times.",
+      "quote": "Every step MUST be retried three times.",
+      "citations": [
+        {
+          "title": "rules.md",
+          "publisher": "agenticcookbook",
+          "url": "git:0000000:guidelines/x/routing/rules.md"
+        }
+      ],
+      "source_type": "prior cookbook text",
+      "trust": {
+        "score": 0,
+        "basis": "Old text is an input, never evidence."
+      }
+    },
+    {
+      "id": "src-a",
+      "question": "best-practices",
+      "claim": "Retry only idempotent steps.",
+      "quote": "Retry only idempotent steps.",
+      "citations": [
+        {
+          "title": "src-a",
+          "publisher": "Vendor A",
+          "url": "https://example.com/src-a"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "trust": {
+        "score": 80,
+        "basis": "fixture"
+      }
+    },
+    {
+      "id": "replace-renamed-prior",
+      "question": "prior-rules",
+      "claim": "The cookbook said: Logs MUST be plain text.",
+      "quote": "Logs MUST be plain text.",
+      "citations": [
+        {
+          "title": "rules.md",
+          "publisher": "agenticcookbook",
+          "url": "git:0000000:guidelines/x/routing/rules.md"
+        }
+      ],
+      "source_type": "prior cookbook text",
+      "trust": {
+        "score": 0,
+        "basis": "Old text is an input, never evidence."
+      }
+    },
+    {
+      "id": "src-b",
+      "question": "best-practices",
+      "claim": "Structured logs aid search.",
+      "quote": "Structured logs aid search.",
+      "citations": [
+        {
+          "title": "src-b",
+          "publisher": "Vendor B",
+          "url": "https://example.com/src-b"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "trust": {
+        "score": 80,
+        "basis": "fixture"
+      }
+    },
+    {
+      "id": "replace-kept-prior",
+      "question": "prior-rules",
+      "claim": "The cookbook said: Builds MUST take under a minute.",
+      "quote": "Builds MUST take under a minute.",
+      "citations": [
+        {
+          "title": "rules.md",
+          "publisher": "agenticcookbook",
+          "url": "git:0000000:guidelines/x/routing/rules.md"
+        }
+      ],
+      "source_type": "prior cookbook text",
+      "trust": {
+        "score": 0,
+        "basis": "Old text is an input, never evidence."
+      }
+    },
+    {
+      "id": "src-c",
+      "question": "best-practices",
+      "claim": "Fast builds help.",
+      "quote": "Fast builds help.",
+      "citations": [
+        {
+          "title": "src-c",
+          "publisher": "Vendor C",
+          "url": "https://example.com/src-c"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "trust": {
+        "score": 80,
+        "basis": "fixture"
+      }
+    },
+    {
+      "id": "replace-uncited-prior",
+      "question": "prior-rules",
+      "claim": "The cookbook said: Tests MUST run nightly.",
+      "quote": "Tests MUST run nightly.",
+      "citations": [
+        {
+          "title": "rules.md",
+          "publisher": "agenticcookbook",
+          "url": "git:0000000:guidelines/x/routing/rules.md"
+        }
+      ],
+      "source_type": "prior cookbook text",
+      "trust": {
+        "score": 0,
+        "basis": "Old text is an input, never evidence."
+      }
+    },
+    {
+      "id": "src-d",
+      "question": "best-practices",
+      "claim": "Tests run on every change.",
+      "quote": "Tests run on every change.",
+      "citations": [
+        {
+          "title": "src-d",
+          "publisher": "Vendor D",
+          "url": "https://example.com/src-d"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "trust": {
+        "score": 80,
+        "basis": "fixture"
+      }
+    },
+    {
+      "id": "replace-dropped-prior",
+      "question": "prior-rules",
+      "claim": "The cookbook said: Docs MUST be in a wiki.",
+      "quote": "Docs MUST be in a wiki.",
+      "citations": [
+        {
+          "title": "rules.md",
+          "publisher": "agenticcookbook",
+          "url": "git:0000000:guidelines/x/routing/rules.md"
+        }
+      ],
+      "source_type": "prior cookbook text",
+      "trust": {
+        "score": 0,
+        "basis": "Old text is an input, never evidence."
+      }
+    },
+    {
+      "id": "src-n",
+      "question": "best-practices",
+      "claim": "Docs live beside the code.",
+      "quote": "Docs live beside the code.",
+      "citations": [
+        {
+          "title": "src-n",
+          "publisher": "Vendor N",
+          "url": "https://example.com/src-n"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "trust": {
+        "score": 80,
+        "basis": "fixture"
+      }
+    },
+    {
+      "id": "return-ok-prior",
+      "question": "prior-rules",
+      "claim": "The cookbook said: Decision records MUST live under `sites/<name>/decisions/`.",
+      "quote": "Decision records MUST live under `sites/<name>/decisions/`.",
+      "citations": [
+        {
+          "title": "rules.md",
+          "publisher": "agenticcookbook",
+          "url": "git:0000000:guidelines/x/routing/rules.md"
+        }
+      ],
+      "source_type": "prior cookbook text",
+      "trust": {
+        "score": 0,
+        "basis": "Old text is an input, never evidence."
+      }
+    },
+    {
+      "id": "return-kept-prior",
+      "question": "prior-rules",
+      "claim": "The cookbook said: Specs MUST name their owner.",
+      "quote": "Specs MUST name their owner.",
+      "citations": [
+        {
+          "title": "rules.md",
+          "publisher": "agenticcookbook",
+          "url": "git:0000000:guidelines/x/routing/rules.md"
+        }
+      ],
+      "source_type": "prior cookbook text",
+      "trust": {
+        "score": 0,
+        "basis": "Old text is an input, never evidence."
+      }
+    },
+    {
+      "id": "slot-ok-prior",
+      "question": "prior-rules",
+      "claim": "The cookbook said: A reviewer MUST check in every 25 browser steps.",
+      "quote": "A reviewer MUST check in every 25 browser steps.",
+      "citations": [
+        {
+          "title": "rules.md",
+          "publisher": "agenticcookbook",
+          "url": "git:0000000:guidelines/x/routing/rules.md"
+        }
+      ],
+      "source_type": "prior cookbook text",
+      "trust": {
+        "score": 0,
+        "basis": "Old text is an input, never evidence."
+      }
+    },
+    {
+      "id": "src-e",
+      "question": "best-practices",
+      "claim": "Agents need a step budget.",
+      "quote": "Agents need a step budget.",
+      "citations": [
+        {
+          "title": "src-e",
+          "publisher": "Vendor E",
+          "url": "https://example.com/src-e"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "trust": {
+        "score": 80,
+        "basis": "fixture"
+      }
+    },
+    {
+      "id": "src-f",
+      "question": "best-practices",
+      "claim": "Reviews need a cadence.",
+      "quote": "Reviews need a cadence.",
+      "citations": [
+        {
+          "title": "src-f",
+          "publisher": "Vendor F",
+          "url": "https://example.com/src-f"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "trust": {
+        "score": 80,
+        "basis": "fixture"
+      }
+    },
+    {
+      "id": "slot-kept-prior",
+      "question": "prior-rules",
+      "claim": "The cookbook said: A run MUST stop after 40 steps.",
+      "quote": "A run MUST stop after 40 steps.",
+      "citations": [
+        {
+          "title": "rules.md",
+          "publisher": "agenticcookbook",
+          "url": "git:0000000:guidelines/x/routing/rules.md"
+        }
+      ],
+      "source_type": "prior cookbook text",
+      "trust": {
+        "score": 0,
+        "basis": "Old text is an input, never evidence."
+      }
+    },
+    {
+      "id": "src-g",
+      "question": "best-practices",
+      "claim": "Runs need a cap.",
+      "quote": "Runs need a cap.",
+      "citations": [
+        {
+          "title": "src-g",
+          "publisher": "Vendor G",
+          "url": "https://example.com/src-g"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "trust": {
+        "score": 80,
+        "basis": "fixture"
+      }
+    },
+    {
+      "id": "src-o",
+      "question": "best-practices",
+      "claim": "Caps need a number.",
+      "quote": "Caps need a number.",
+      "citations": [
+        {
+          "title": "src-o",
+          "publisher": "Vendor O",
+          "url": "https://example.com/src-o"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "trust": {
+        "score": 80,
+        "basis": "fixture"
+      }
+    },
+    {
+      "id": "src-h",
+      "question": "best-practices",
+      "claim": "Records are immutable once accepted.",
+      "quote": "Records are immutable once accepted.",
+      "citations": [
+        {
+          "title": "src-h",
+          "publisher": "Vendor H",
+          "url": "https://example.com/src-h"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "trust": {
+        "score": 80,
+        "basis": "fixture"
+      }
+    },
+    {
+      "id": "src-i",
+      "question": "best-practices",
+      "claim": "Records are edited in place.",
+      "quote": "Records are edited in place.",
+      "citations": [
+        {
+          "title": "src-i",
+          "publisher": "Vendor I",
+          "url": "https://example.com/src-i"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "trust": {
+        "score": 80,
+        "basis": "fixture"
+      }
+    },
+    {
+      "id": "src-j",
+      "question": "best-practices",
+      "claim": "Retry transient failures.",
+      "quote": "Retry transient failures.",
+      "citations": [
+        {
+          "title": "src-j",
+          "publisher": "Vendor J",
+          "url": "https://example.com/src-j"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "trust": {
+        "score": 80,
+        "basis": "fixture"
+      }
+    },
+    {
+      "id": "src-k",
+      "question": "best-practices",
+      "claim": "Never retry; fail fast.",
+      "quote": "Never retry; fail fast.",
+      "citations": [
+        {
+          "title": "src-k",
+          "publisher": "Vendor K",
+          "url": "https://example.com/src-k"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "trust": {
+        "score": 80,
+        "basis": "fixture"
+      }
+    },
+    {
+      "id": "src-l",
+      "question": "best-practices",
+      "claim": "Triage may relabel.",
+      "quote": "Triage may relabel.",
+      "citations": [
+        {
+          "title": "src-l",
+          "publisher": "Vendor L",
+          "url": "https://example.com/src-l"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "trust": {
+        "score": 80,
+        "basis": "fixture"
+      }
+    },
+    {
+      "id": "src-m",
+      "question": "best-practices",
+      "claim": "Triage changes nothing.",
+      "quote": "Triage changes nothing.",
+      "citations": [
+        {
+          "title": "src-m",
+          "publisher": "Vendor M",
+          "url": "https://example.com/src-m"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "trust": {
+        "score": 80,
+        "basis": "fixture"
+      }
+    },
+    {
+      "id": "src-p",
+      "question": "best-practices",
+      "claim": "Pin one.",
+      "quote": "Pin one.",
+      "citations": [
+        {
+          "title": "src-p",
+          "publisher": "Vendor P",
+          "url": "https://example.com/src-p"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "trust": {
+        "score": 80,
+        "basis": "fixture"
+      }
+    },
+    {
+      "id": "src-q",
+      "question": "best-practices",
+      "claim": "Pin the other.",
+      "quote": "Pin the other.",
+      "citations": [
+        {
+          "title": "src-q",
+          "publisher": "Vendor Q",
+          "url": "https://example.com/src-q"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "trust": {
+        "score": 80,
+        "basis": "fixture"
+      }
+    },
+    {
+      "id": "src-s",
+      "question": "best-practices",
+      "claim": "A supported practice.",
+      "quote": "A supported practice.",
+      "citations": [
+        {
+          "title": "src-s",
+          "publisher": "Vendor S",
+          "url": "https://example.com/src-s"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "trust": {
+        "score": 80,
+        "basis": "fixture"
+      }
+    }
+  ],
+  "verdicts": [
+    {
+      "rule": "replace-ok",
+      "verdict": "contradicted",
+      "claims": [
+        "replace-ok-prior",
+        "src-a"
+      ]
+    },
+    {
+      "rule": "replace-renamed",
+      "verdict": "contradicted",
+      "claims": [
+        "replace-renamed-prior",
+        "src-b"
+      ]
+    },
+    {
+      "rule": "replace-kept",
+      "verdict": "contradicted",
+      "claims": [
+        "replace-kept-prior",
+        "src-c"
+      ]
+    },
+    {
+      "rule": "replace-uncited",
+      "verdict": "contradicted",
+      "claims": [
+        "replace-uncited-prior",
+        "src-d"
+      ]
+    },
+    {
+      "rule": "replace-dropped",
+      "verdict": "contradicted",
+      "claims": [
+        "replace-dropped-prior",
+        "src-n"
+      ]
+    },
+    {
+      "rule": "return-ok",
+      "verdict": "unsupported",
+      "claims": [
+        "return-ok-prior"
+      ]
+    },
+    {
+      "rule": "return-kept",
+      "verdict": "unsupported",
+      "claims": [
+        "return-kept-prior"
+      ]
+    },
+    {
+      "rule": "slot-ok",
+      "verdict": "slot",
+      "slot": "review-cadence",
+      "claims": [
+        "slot-ok-prior",
+        "src-e"
+      ]
+    },
+    {
+      "rule": "slot-undeclared",
+      "verdict": "slot",
+      "slot": "retry-budget",
+      "claims": [
+        "src-f"
+      ]
+    },
+    {
+      "rule": "slot-kept",
+      "verdict": "slot",
+      "slot": "step-cap",
+      "claims": [
+        "slot-kept-prior",
+        "src-g"
+      ]
+    },
+    {
+      "rule": "slot-dropped",
+      "verdict": "slot",
+      "slot": "pin-count",
+      "claims": [
+        "src-o"
+      ]
+    },
+    {
+      "rule": "split-ok",
+      "verdict": "split",
+      "question": "Are decision records immutable once accepted, or edited in place?",
+      "sides": [
+        [
+          "src-h"
+        ],
+        [
+          "src-i"
+        ]
+      ],
+      "claims": [
+        "src-h",
+        "src-i"
+      ]
+    },
+    {
+      "rule": "split-must",
+      "verdict": "split",
+      "question": "Which failures may be retried?",
+      "sides": [
+        [
+          "src-j"
+        ],
+        [
+          "src-k"
+        ]
+      ],
+      "claims": [
+        "src-j",
+        "src-k"
+      ]
+    },
+    {
+      "rule": "split-one",
+      "verdict": "split",
+      "question": "May triage change anything?",
+      "sides": [
+        [
+          "src-l"
+        ],
+        [
+          "src-m"
+        ]
+      ],
+      "claims": [
+        "src-l",
+        "src-m"
+      ]
+    },
+    {
+      "rule": "split-dropped",
+      "verdict": "split",
+      "question": "Which of the two to pin?",
+      "sides": [
+        [
+          "src-p"
+        ],
+        [
+          "src-q"
+        ]
+      ],
+      "claims": [
+        "src-p",
+        "src-q"
+      ]
+    },
+    {
+      "rule": "kept-supported",
+      "verdict": "supported",
+      "claims": [
+        "src-s"
+      ]
+    }
+  ]
+}
