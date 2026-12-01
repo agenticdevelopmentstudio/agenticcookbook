@@ -1,4 +1,4 @@
-"""owner_list.py: the owner list, written and checked by script.
+"""owner_list.py: research routed by the rules, the owner list of real splits, and the draft check.
 
     python3 -m pytest .claude/skills/grow-cookbook/scripts -q
 """
@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import owner_list  # noqa: E402
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
+ROUTING = FIXTURES / "routing"
 
 
 def artifact(tmp: Path, topic: str) -> Path:
@@ -24,75 +25,171 @@ def artifact(tmp: Path, topic: str) -> Path:
     return art
 
 
-def test_feature_flags_owner_list_is_the_four_prior_rules_and_the_open_questions(tmp_path):
-    art = artifact(tmp_path, "feature-flags")
-    result = owner_list.build(art, FIXTURES / "feature-flags" / "draft.md")
-    rules = {r["rule"]: r for r in result["prior"]}
-    assert sorted(rules) == ["fail-fast-on-missing-config", "gate-all-features",
-                             "kotlin-sharedpreferences-default", "spec-lists-flag-keys"]
-    assert rules["gate-all-features"]["status"] == "verbatim"
-    assert rules["kotlin-sharedpreferences-default"]["status"] == "lead-in"
-    assert rules["kotlin-sharedpreferences-default"]["lead_in"] == "In Kotlin, the local default SHOULD be:"
-    assert rules["fail-fast-on-missing-config"]["lead_in"] == "The app MUST do this:"
-    assert len(result["open_questions"]) == 5
+def routed(tmp: Path, draft: Path | None = ROUTING / "draft.md", renames: Path | None = ROUTING / "renames.json"):
+    return owner_list.build(artifact(tmp, "routing"), draft, renames)
+
+
+def statuses(result: dict) -> dict[str, str]:
+    entries = result["splits"] + [e for group in result["settled"].values() for e in group]
+    return {e["rule"]: e["status"] for e in entries}
+
+
+# --- the routing fixture: each verdict, each status, each problem ---
+
+def test_each_verdict_is_routed_and_checked_against_the_draft(tmp_path):
+    result = routed(tmp_path)
+    assert statuses(result) == {
+        "replace-ok": "replaced", "replace-renamed": "replaced", "replace-kept": "kept-prior",
+        "replace-uncited": "not-replaced", "replace-dropped": "dropped",
+        "return-ok": "returned", "return-kept": "kept-unsupported",
+        "slot-ok": "slotted", "slot-undeclared": "undeclared-slot", "slot-kept": "kept-prior",
+        "slot-dropped": "dropped",
+        "split-ok": "split", "split-must": "split-not-should", "split-one": "split-one-sided",
+        "split-dropped": "dropped",
+    }
+    assert sorted(result["settled"]) == ["replaced", "returned", "slotted"]
+    assert "kept-supported" not in statuses(result)
+
+
+def test_every_problem_is_listed_with_its_verdict(tmp_path):
+    problems = {(p["rule"], p["verdict"], p["status"]) for p in routed(tmp_path)["problems"]}
+    assert problems == {
+        ("replace-kept", "contradicted", "kept-prior"), ("replace-uncited", "contradicted", "not-replaced"),
+        ("replace-dropped", "contradicted", "dropped"), ("return-kept", "unsupported", "kept-unsupported"),
+        ("slot-undeclared", "slot", "undeclared-slot"), ("slot-kept", "slot", "kept-prior"),
+        ("slot-dropped", "slot", "dropped"), ("split-must", "split", "split-not-should"),
+        ("split-one", "split", "split-one-sided"), ("split-dropped", "split", "dropped"),
+    }
+
+
+def test_a_renamed_rule_resolves_through_renames(tmp_path):
+    result = routed(tmp_path)
+    [entry] = [e for e in result["settled"]["replaced"] if e["rule"] == "replace-renamed"]
+    assert entry["status"] == "replaced" and entry["written_as"] == "logs-are-structured"
+
+
+def test_without_renames_a_renamed_rule_is_dropped(tmp_path):
+    assert statuses(routed(tmp_path, renames=None))["replace-renamed"] == "dropped"
+
+
+def test_without_a_draft_every_status_is_not_written(tmp_path):
+    result = routed(tmp_path, draft=None)
+    assert set(statuses(result).values()) == {"not-written"}
     assert result["problems"] == []
 
 
-def test_debug_modes_lead_in_is_listed(tmp_path):
-    art = artifact(tmp_path, "debug-mode")
-    result = owner_list.build(art, FIXTURES / "debug-mode" / "draft.md")
-    [rule] = result["prior"]
-    assert rule["rule"] == "typescript-debug-access"
-    assert rule["lead_in"] == "In TypeScript, the panel MUST be reached this way:"
-    text = owner_list.render("debug-mode", result)
-    assert "lead-in: \"In TypeScript, the panel MUST be reached this way:\"" in text
-    assert "## Open questions" in text and text.count("\n- ", text.index("## Open questions")) == 3
+def test_a_slot_entry_carries_its_slot_and_the_old_value(tmp_path):
+    [entry] = [e for e in routed(tmp_path)["settled"]["slotted"] if e["rule"] == "slot-ok"]
+    assert entry["slot"] == "review-cadence"
+    assert entry["prior"] == "A reviewer MUST check in every 25 browser steps."
+    assert [c["id"] for c in entry["claims"]] == ["src-e"]
 
 
-def test_a_reworded_or_dropped_owner_rule_is_a_problem(tmp_path, capsys):
-    art = artifact(tmp_path, "feature-flags")
+def test_a_split_carries_its_question_and_both_sides(tmp_path):
+    [split] = [s for s in routed(tmp_path)["splits"] if s["rule"] == "split-ok"]
+    assert split["question"] == "Are decision records immutable once accepted, or edited in place?"
+    assert [[c["id"] for c in side] for side in split["sides"]] == [["src-h"], ["src-i"]]
+    assert split["sides"][0][0]["publisher"] == "Vendor H"
+
+
+def test_a_splits_question_is_printed_once(tmp_path):
+    result = routed(tmp_path)
+    question = "Are decision records immutable once accepted, or edited in place?"
+    assert question not in result["open_questions"]
+    assert owner_list.render("routing", result).count(question) == 1
+
+
+def test_a_legacy_question_naming_a_rule_is_deduped(tmp_path):
+    result = routed(tmp_path)
+    assert result["deduped"] == [{"question": "Whether to keep a 'return kept' rule as a house convention.",
+                                  "rule": "return-kept"}]
+    assert result["open_questions"] == ["Whether the area should add a topic on release notes."]
+
+
+def test_the_owner_list_holds_only_real_splits_and_open_questions(tmp_path):
+    text = owner_list.render("routing", routed(tmp_path))
+    assert text.startswith("# Owner list: routing\n")
+    heads = [line for line in text.splitlines() if line.startswith("## ")]
+    assert heads == ["## Real splits", "## Open questions"]
+    assert "**split-ok**" in text and "**return-ok**" not in text and "**replace-ok**" not in text
+    assert "PROBLEM: split-not-should" in text
+
+
+def test_an_empty_owner_list_says_none(tmp_path):
+    art = _research(tmp_path, "contradicted")
+    text = owner_list.render("topic", owner_list.build(art))
+    assert "## Real splits\n\nnone\n" in text and "## Open questions\n\nnone\n" in text
+
+
+def test_the_routing_file_has_its_four_parts(tmp_path):
+    out = tmp_path / "routing.md"
+    code = owner_list.main([str(artifact(tmp_path, "routing")), "--routing-out", str(out)])
+    assert code == 0
+    text = out.read_text(encoding="utf-8")
+    heads = [line for line in text.splitlines() if line.startswith("## ")]
+    assert heads == ["## Replace", "## Leave out", "## Slots", "## Merge"]
+    assert "**replace-ok** (contradicted)" in text and "claim `src-a`" in text
+    assert "**return-ok** (unsupported)" in text
+    assert "Decision records MUST live under `sites/<name>/decisions/`." in text
+    assert "**slot-ok** (slot `review-cadence`)" in text
+    assert owner_list.MERGE_RULE in text
+
+
+def test_the_merge_rule_is_always_in_the_routing_file(tmp_path):
+    art = _research(tmp_path, "supported")
+    text = owner_list.render_routing("topic", owner_list.build(art))
+    assert "## Replace\n\nnone" in text and owner_list.MERGE_RULE in text
+
+
+def test_a_problem_exits_1_and_still_writes_both_files(tmp_path, capsys):
+    art = artifact(tmp_path, "routing")
+    out, routing = tmp_path / "owner-list.md", tmp_path / "routing.md"
+    code = owner_list.main([str(art), "--draft", str(ROUTING / "draft.md"), "--renames",
+                            str(ROUTING / "renames.json"), "--out", str(out), "--routing-out", str(routing)])
+    assert code == 1
+    result = json.loads(capsys.readouterr().out)
+    assert set(result) == {"splits", "settled", "open_questions", "deduped", "problems"}
+    assert out.exists() and routing.exists()
+
+
+# --- legacy research (written before cookr 0.24.0) still reads ---
+
+def test_feature_flags_k2_question_is_deduped_naming_its_rule(tmp_path):
+    result = owner_list.build(artifact(tmp_path, "feature-flags"))
+    assert {"question": next(q for q in json.loads((FIXTURES / "feature-flags" / "research.json").read_text())
+                             ["open_questions"] if q.startswith("Whether to keep a 'spec lists flag keys'")),
+            "rule": "spec-lists-flag-keys"} in result["deduped"]
+    assert not any("spec lists flag keys" in q for q in result["open_questions"])
+    assert result["splits"] == []
+
+
+def test_feature_flags_legacy_rules_route_per_the_draft(tmp_path):
+    result = owner_list.build(artifact(tmp_path, "feature-flags"), FIXTURES / "feature-flags" / "draft.md")
+    got = statuses(result)
+    # the legacy draft kept every prior rule word for word, citing its prior claim
+    assert got["spec-lists-flag-keys"] == "kept-unsupported"
+    for rule in ("gate-all-features", "fail-fast-on-missing-config", "kotlin-sharedpreferences-default"):
+        assert got[rule] == "kept-prior", rule
+    assert sorted(e["rule"] for e in result["settled"]["replaced"]) == [
+        "fail-fast-on-missing-config", "gate-all-features", "kotlin-sharedpreferences-default"]
+
+
+def test_an_unsupported_rule_left_out_of_the_draft_is_returned(tmp_path):
     draft = tmp_path / "draft.md"
     text = (FIXTURES / "feature-flags" / "draft.md").read_text(encoding="utf-8")
-    text = text.replace("gated behind feature flags from initial", "gated behind flags from first")
-    text = "\n".join(l for l in text.splitlines() if "**spec-lists-flag-keys**" not in l)
-    draft.write_text(text, encoding="utf-8")
-    out = tmp_path / "owner-list.md"
-    assert owner_list.main([str(art), "--draft", str(draft), "--out", str(out)]) == 1
-    problems = json.loads(capsys.readouterr().out)["problems"]
-    assert sorted(p["rule"] for p in problems) == ["gate-all-features", "spec-lists-flag-keys"]
-    assert {p["status"] for p in problems} == {"reworded", "dropped"}
-    assert out.exists()
+    draft.write_text("\n".join(l for l in text.splitlines() if "**spec-lists-flag-keys**" not in l),
+                     encoding="utf-8")
+    result = owner_list.build(artifact(tmp_path, "feature-flags"), draft)
+    assert statuses(result)["spec-lists-flag-keys"] == "returned"
 
 
-def test_before_stage_3_the_list_is_written_without_a_draft(tmp_path):
-    art = artifact(tmp_path, "feature-flags")
-    out = tmp_path / "owner-list.md"
-    assert owner_list.main([str(art), "--out", str(out)]) == 0
-    text = out.read_text(encoding="utf-8")
-    assert "**gate-all-features**" in text and "All features MUST be gated" in text
-    assert "only the rule's wording is exempt from review" in text
+def test_debug_mode_legacy_research_reads(tmp_path):
+    result = owner_list.build(artifact(tmp_path, "debug-mode"), FIXTURES / "debug-mode" / "draft.md")
+    assert statuses(result) == {"typescript-debug-access": "kept-prior"}
+    assert len(result["open_questions"]) + len(result["deduped"]) == 3
 
 
-def test_keywordless_prior_rules_are_named(tmp_path):
-    art = artifact(tmp_path, "feature-flags")
-    result = owner_list.build(art)
-    keyless = sorted(r["rule"] for r in result["prior"] if not r["keyword"])
-    assert keyless == ["fail-fast-on-missing-config", "kotlin-sharedpreferences-default"]
-    text = owner_list.render("feature-flags", result)
-    assert text.count("no RFC keyword") == 2
-
-
-def test_a_lead_in_is_accepted_only_on_a_keywordless_prior_and_only_carrying_a_keyword():
-    keyless = "the local default is false"
-    assert owner_list.compare(keyless, "In Kotlin, the value SHOULD be: the local default is false") == (
-        "lead-in", "In Kotlin, the value SHOULD be:")
-    # the lead-in carries no RFC keyword
-    assert owner_list.compare(keyless, "In Kotlin: the local default is false") == ("reworded", "")
-    # the prior already has a keyword: no lead-in is allowed in front of it
-    keyed = "All features MUST be gated"
-    assert owner_list.compare(keyed, "In production, all MUST: All features MUST be gated") == ("reworded", "")
-    assert owner_list.compare(keyed, keyed) == ("verbatim", "")
-
+# --- small pieces ---
 
 def _research(tmp: Path, verdict: str, claim_id: str = "old-rule-prior") -> Path:
     art = tmp / "topic"
@@ -106,17 +203,37 @@ def _research(tmp: Path, verdict: str, claim_id: str = "old-rule-prior") -> Path
     return art
 
 
-def test_only_owner_verdicts_put_a_prior_rule_on_the_list(tmp_path):
+def test_only_routed_verdicts_are_listed(tmp_path):
     for verdict, listed in (("supported", False), ("new", False), ("unsupported", True), ("contradicted", True)):
         art = _research(tmp_path / verdict, verdict)
-        assert bool(owner_list.build(art)["prior"]) is listed, verdict
+        result = owner_list.build(art)
+        assert bool(statuses(result)) is listed, verdict
 
 
-def test_the_prior_claim_is_any_prior_source_claim_the_verdict_names(tmp_path):
-    # cookr's owner-decides keys on source_type within an owner verdict, not on the id
+def test_any_prior_source_claim_the_verdict_names_is_prior(tmp_path):
+    # the prior claim is keyed on source_type, not on its id
     art = _research(tmp_path, "contradicted", claim_id="the-old-wording")
-    [entry] = owner_list.build(art)["prior"]
-    assert entry["prior"] == "Old text MUST hold"
+    draft = tmp_path / "draft.md"
+    draft.write_text("## Rules\n\n- **old-rule**: Old text MUST hold. (claim: the-old-wording)\n", encoding="utf-8")
+    [entry] = owner_list.build(art, draft)["settled"]["replaced"]
+    assert entry["prior"] == "Old text MUST hold" and entry["status"] == "kept-prior"
+
+
+def test_a_rule_name_is_matched_at_word_boundaries():
+    assert owner_list._names_rule("Whether to keep a 'Spec Lists Flag Keys' rule", "spec-lists-flag-keys")
+    assert owner_list._names_rule("Is `spec-lists-flag-keys` needed?", "spec-lists-flag-keys")
+    assert not owner_list._names_rule("Whether spec-lists-flag-keys-v2 holds", "spec-lists-flag-keys")
+    assert not owner_list._names_rule("Whether specs list flag keys", "spec-lists-flag-keys")
+
+
+def test_citations_are_read_from_every_paragraph():
+    body = "Do it. (claim: a) More text. (claims: b, c)"
+    assert owner_list.cited(body) == {"a", "b", "c"}
+
+
+def test_draft_slots_reads_the_slots_section():
+    text = "## Rules\n\n- `not-a-slot`: x\n\n## Slots\n\n- `retry-budget`: how many.\n- `cap`: a cap.\n\n## Build bar\n"
+    assert owner_list.draft_slots(text) == {"retry-budget", "cap"}
 
 
 def test_a_rule_keeps_its_later_paragraphs_across_blank_lines():
