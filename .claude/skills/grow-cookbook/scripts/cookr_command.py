@@ -67,14 +67,17 @@ def package_dir(command: str | os.PathLike) -> Path | None:
     three levels above the command in a checkout (`<checkout>/lib` for
     `<checkout>/tools/cookr/bin/cookr`; the tree `./install` copies has the
     same shape), or `<prefix>/lib/adtoolkit/lib` for the command installed to
-    `<prefix>/bin` (`~/.local/lib/adtoolkit/lib`). None when neither holds the
-    engine: the caller's python must then import it from its own
-    environment."""
+    `<prefix>/bin` (`~/.local/lib/adtoolkit/lib`), or `~/.local/lib/adtoolkit/lib`
+    for a copy of the command anywhere else. They are the places the command's
+    own `_kit_root` tries, in its order, so the engine found is the one the
+    command runs. None when none holds the engine: the caller's python must
+    then import it from its own environment."""
     here = Path(command).resolve().parent
     candidates = []
     if here.parent.parent.name == "tools":
         candidates.append(here.parent.parent.parent / "lib")
     candidates.append(here.parent / "lib" / "adtoolkit" / "lib")
+    candidates.append(Path.home() / ".local" / "lib" / "adtoolkit" / "lib")
     for lib in candidates:
         if (lib / ENGINE / "__init__.py").is_file():
             return lib

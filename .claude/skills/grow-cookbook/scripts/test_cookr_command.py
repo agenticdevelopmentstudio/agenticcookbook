@@ -54,7 +54,21 @@ def test_a_symlinked_command_is_followed_to_its_kit(tmp_path):
     assert cookr_command.package_dir(link) == lib.resolve()
 
 
-def test_no_engine_in_either_place_is_none(tmp_path):
+def test_a_copy_of_the_command_elsewhere_runs_the_engine_installed_at_home(tmp_path, monkeypatch):
+    # the command's own _kit_root falls back to ~/.local/lib/adtoolkit, so a
+    # copy outside ~/.local/bin runs, and the engine it runs is that one
+    home = tmp_path / "home"
+    monkeypatch.setenv("HOME", str(home))
+    lib = _engine(home / ".local" / "lib" / "adtoolkit" / "lib")
+    command = _command(tmp_path / "opt" / "bin" / "cookr")
+    assert cookr_command.package_dir(command) == lib
+    # the kit beside the command comes first, as it does for the command
+    beside = _engine(tmp_path / "opt" / "lib" / "adtoolkit" / "lib")
+    assert cookr_command.package_dir(command) == beside.resolve()
+
+
+def test_no_engine_in_any_place_is_none(tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path / "home"))      # no kit installed at home
     # a command alone, and one beside the layouts that used to answer: the
     # tool's own lib/ (the `cookr` package, which is only the front now) and
     # `_cookr_pkg/`, where the installer this repo once had put the package
