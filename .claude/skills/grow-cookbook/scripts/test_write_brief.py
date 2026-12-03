@@ -18,7 +18,13 @@ FIX = HERE / "fixtures"
 REPO = "/repo"
 PY = "/venv/bin/python"
 ARTIFACT = "cookbook/guidelines/implementing/feature-management/feature-flags"
-COOKR = f"PYTHONPATH={REPO}/skills/cookr/cli {PY} -P -m cookr -p {REPO}"
+CMD = "/kit/bin/cookr"      # the installed cookr command (cookr lives in adtoolkit, tools/cookr/)
+COOKR = f"{PY} -P {CMD} -p {REPO}"
+
+
+@pytest.fixture(autouse=True)
+def _installed_cookr(monkeypatch):
+    monkeypatch.setenv("COOKR_CMD", CMD)      # never the machine's own; the subprocesses inherit it
 
 
 def common(**extra):
@@ -357,7 +363,7 @@ def test_relative_repo_and_cookr_py_name_the_same_files_as_absolute_ones(tmp_pat
 
 
 def cookr_of(repo, py) -> str:
-    return f"PYTHONPATH={repo}/skills/cookr/cli {py} -P -m cookr -p {repo}"
+    return f"{py} -P {CMD} -p {repo}"
 
 
 def test_a_tilde_path_is_expanded_before_it_is_made_absolute(tmp_path):

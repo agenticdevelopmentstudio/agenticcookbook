@@ -9,7 +9,7 @@ skill replaces none of it:
 
 | Who | Does |
 |---|---|
-| `cookr` (this checkout's) | the gap measure (`roles gaps`), `compile`, `convert`, `roles set`, `roles check`, `roles lossless`, `validate`, `bump` |
+| `cookr` (the installed command, from adtoolkit) | the gap measure (`roles gaps`), `compile`, `convert`, `roles set`, `roles check`, `roles lossless`, `validate`, `bump` |
 | the devteam's `speciality_reference.py` | each speciality's own text, the gap measure's reference (*The reference text*, below) |
 | `scripts/write_on_success.py` | a command's output written to its file only when the command succeeds; the file's folder must exist, or `--mkdir` (first, before the file) creates it; a missing folder, or a temp file it cannot create, is one line and exit 2 (G174, 1.4.37); a command that edited the file in place is refused, exit 2, its edit stands (G231, 1.4.40) |
 | `scripts/plan_skeleton.py` | an area plan's section headings in order, with each digest line in place: `copy_check.py --digest` under Overlaps; `unmeasured.py --check --digest`, the saved `run_gaps.py --digest`, `run_gaps.py --check --hints --digest` (1.4.40, G248) and `stage_status.py --digest` under Step-4 re-check; read-only; a script with no line is named in its place and the exit is 1 (G181, 1.4.37) |
@@ -46,8 +46,9 @@ text, and the row's `copied` names them.
 
 The filler puts in today's date, the privacy line (no personal names, email
 addresses or project details in any web search or fetch) and the exact cookr
-line, `PYTHONPATH=<repo>/skills/cookr/cli $COOKR_PY -P -m cookr -p <repo>`, so
-no agent guesses the date or looks for a `cookr` on PATH. A placeholder left
+line, `$COOKR_PY -P <cookr> -p <repo>` (`<cookr>` the installed command's path:
+`$COOKR_CMD`, else `cookr` on PATH; with none the filler exits 2), so
+no agent guesses the date or which `cookr` to run. A placeholder left
 unfilled is an error (exit 2, naming it): give the missing `--set`, never a
 blank. Dispatch the printed text exactly as it is.
 

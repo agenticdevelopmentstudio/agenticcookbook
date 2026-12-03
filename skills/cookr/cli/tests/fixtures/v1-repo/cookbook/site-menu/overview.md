@@ -1,3 +1,0 @@
-
-Site menu recipe fixture.
-

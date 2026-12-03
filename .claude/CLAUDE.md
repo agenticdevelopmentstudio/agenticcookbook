@@ -26,6 +26,12 @@ README.md                # human-facing documentation
   skills/                # repo-specific skills
 ```
 
+## cookr
+
+`cookr`, the tool that validates, indexes and compiles the cookbook, is not in this repo. This repo holds content and no tool source. cookr lives in the adtoolkit repo under `tools/cookr/`, and adtoolkit's `./install` installs it: the `cookr` command in `~/.local/bin`, the cookr skill, and the recipes-first reminder hook.
+
+cookr carries committed copies of some of this repo's content: the compiled `cookbook/principles`, `guide/introduction/conventions.md` and `glossary.md`, the two `_template.md` files under `cookbook/ingredients/` and `cookbook/recipes/`, the guidelines `cookbook/guidelines/cookbook/recipe-quality` and `cookbook/guidelines/implementing/ui/platform-design-languages`, and `tbd/compliance/*.md`. After changing any of those here, run `python3 tools/cookr/scripts/materialize_references.py <this repo>` in an adtoolkit checkout and commit the result there.
+
 ## Cookbook Artifacts
 
 A **cookbook artifact** is any content item in the cookbook: a principle, guideline, ingredient, or recipe. Each artifact is a standalone markdown file with YAML frontmatter, named requirements, and a change history. See `guide/introduction/glossary.md` for the full definition.

@@ -6,9 +6,11 @@
 from __future__ import annotations
 
 import json
+import os
 import pytest
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -87,10 +89,25 @@ def stamped(d: Path, n: int = 1, fmt: int | None = FORMAT) -> None:
     (d / "reference.json").write_text(json.dumps(rows), encoding="utf-8")
 
 
+# cookr is the installed command, not part of the repo (it lives in adtoolkit,
+# tools/cookr/). The tests never run the real one: $COOKR_CMD names no command
+# until a test installs a stand-in that answers `--version`.
+_FAKES = Path(tempfile.mkdtemp(prefix="fake-cookr-"))
+NO_COOKR = str(_FAKES / "none" / "cookr")
+
+
+@pytest.fixture(autouse=True)
+def _no_installed_cookr(monkeypatch):
+    monkeypatch.setenv("COOKR_CMD", NO_COOKR)      # restored after each test, whatever it set since
+
+
 def cookr_skill(repo: Path, version="0.21.4") -> None:
-    f = repo / "skills" / "cookr" / "SKILL.md"
+    """Make the installed cookr one of `version` (`repo` is kept for the
+    callers: the version is no longer read from the repo)."""
+    f = _FAKES / version / "cookr"
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(f'---\nname: cookr\nversion: "{version}"\n---\n', encoding="utf-8")
+    f.write_text(f'print("cookr {version}")\n', encoding="utf-8")
+    os.environ["COOKR_CMD"] = str(f)
 
 
 def run(repo: Path) -> dict:
@@ -140,7 +157,7 @@ def test_a_topic_the_plan_does_not_place_defaults_to_the_area(tmp_path):
     assert run(tmp_path)["topics"]["rows"]["artifact"] == f"cookbook/guidelines/{AREA}/rows"
 
 
-def test_the_status_says_whether_the_repos_cookr_is_new_enough(tmp_path):
+def test_the_status_says_whether_the_installed_cookr_is_new_enough(tmp_path):
     # 0.19.3 brings `validate --research`, which stage 2 ends with; 0.19.4 lets
     # cookr run from any directory, which the skill no longer says to `cd` for;
     # 0.19.5 makes `roles check` and `validate --research` on one folder read
@@ -157,7 +174,7 @@ def test_the_status_says_whether_the_repos_cookr_is_new_enough(tmp_path):
     for old in ("0.21.3", "0.21.2", "0.21.1", "0.21.0", "0.20.2", "0.19.5"):
         cookr_skill(tmp_path, old)
         assert run(tmp_path)["cookr"] == {"version": old, "minimum": "0.21.4", "ok": False}
-    (tmp_path / "skills/cookr/SKILL.md").unlink()
+    os.environ["COOKR_CMD"] = NO_COOKR      # no cookr command at all
     assert run(tmp_path)["cookr"] == {"version": None, "minimum": "0.21.4", "ok": False}
 
 
@@ -395,11 +412,11 @@ def test_a_repo_with_no_cookbook_fails_loudly(tmp_path):
     written_topic(good)
     script = str(Path(stage_status.__file__))
     ws = str(good / "docs" / "grow-cookbook")
-    for repo in ("other", "only-cookbook-dir", "only-cookr"):
+    # The marker is the cookbook/ directory alone: cookr is installed, not in the repo.
+    for repo in ("other", "only-docs"):
         (tmp_path / repo).mkdir()
-    (tmp_path / "only-cookbook-dir" / "cookbook").mkdir()
-    cookr_skill(tmp_path / "only-cookr")
-    for repo in ("other", "only-cookbook-dir", "only-cookr"):
+    (tmp_path / "only-docs" / "docs").mkdir()
+    for repo in ("other", "only-docs"):
         r = subprocess.run([sys.executable, script, AREA, "--workspace", ws, "--repo", str(tmp_path / repo)],
                            capture_output=True, text=True)
         assert (r.returncode, r.stdout) == (2, ""), repo

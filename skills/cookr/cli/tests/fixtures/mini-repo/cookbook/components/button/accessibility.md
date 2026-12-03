@@ -1,3 +1,0 @@
-
-Button is keyboard accessible.
-

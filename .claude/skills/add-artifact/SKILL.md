@@ -28,19 +28,21 @@ Then stop.
 
 ## Running cookr
 
-`cookr` below always means this checkout's own cookr, run exactly as:
+`cookr` below always means the installed `cookr` command, run exactly as:
 
 ```
-PYTHONPATH=<repo>/skills/cookr/cli $COOKR_PY -m cookr -p <repo> <command>
+$COOKR_PY <cookr> -p <repo> <command>
 ```
 
-`<repo>` is this checkout's root (`git rev-parse --show-toplevel`). `$COOKR_PY`
+cookr is not part of this repo: it lives in adtoolkit (`tools/cookr/`), and
+adtoolkit's `./install` puts the command in `~/.local/bin`. `<cookr>` is that
+command's path (`command -v cookr`). `<repo>` is this checkout's root
+(`git rev-parse --show-toplevel`). `$COOKR_PY`
 is a Python 3.11 or later that imports `rich`, `questionary` and `yaml`:
 `python3` when `python3 -c "import rich, questionary, yaml"` exits 0, else
 `~/.cache/grow-cookbook/cookr-venv/bin/python` (see `/grow-cookbook`, *COOKR_PY*);
-a caller that names one, such as `/grow-cookbook`, passes its own. Write the
-path itself into each command. Never an installed `cookr` on PATH, and never
-the `skills/cookr/bin/cookr` shim.
+a caller that names a line, such as `/grow-cookbook`, passes its own. Write the
+paths themselves into each command.
 
 ## Argument Resolution
 

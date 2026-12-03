@@ -21,18 +21,24 @@ import pytest
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import cookr_command  # noqa: E402
 import quote_building as qb  # noqa: E402
 import run_gaps  # noqa: E402
 from reference_format import REFERENCE_FORMAT as FORMAT  # noqa: E402
 import stage_status  # noqa: E402
 
-CLI = HERE.parents[3] / "skills" / "cookr" / "cli"
+# The installed cookr command ($COOKR_CMD, else `cookr` on PATH): cookr lives in
+# adtoolkit (tools/cookr/), and adtoolkit's ./install puts it in ~/.local/bin.
+CLI = cookr_command.find()
+_LIB = cookr_command.package_dir(CLI) if CLI else None
 AREA = "implementing/sec"
 
 pytestmark = pytest.mark.skipif(
-    subprocess.run([sys.executable, "-c", "import cookr"], env={**os.environ, "PYTHONPATH": str(CLI)},
-                   capture_output=True).returncode != 0,
-    reason="cookr does not import under this python (run the suite with $COOKR_PY)")
+    _LIB is None or subprocess.run([sys.executable, "-c", "import cookr"],
+                                   env={**os.environ, "PYTHONPATH": str(_LIB)},
+                                   capture_output=True).returncode != 0,
+    reason="no installed cookr (adtoolkit's ./install, or $COOKR_CMD), or it does not import under this "
+           "python (run the suite with $COOKR_PY)")
 
 # Sentence 1 holds `:`, `;` and `—`: cookr cuts it in three pieces at `:` and
 # `;`, quote_building keeps it whole; every piece must carry number 1.
@@ -162,7 +168,7 @@ def build(tmp: Path, plan: bool = True) -> tuple[Path, Path]:
 def run(repo: Path, ws: Path, capsys, *extra: str) -> tuple[int, dict | None, str]:
     capsys.readouterr()
     code = run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo),
-                          "--cookr-cli", str(CLI), *extra])
+                          "--cookr", str(CLI), *extra])
     cap = capsys.readouterr()
     return code, (json.loads(cap.out) if cap.out.strip() else None), cap.err
 
@@ -644,12 +650,15 @@ def test_a_failed_cookr_run_exits_2_and_keeps_the_previous_file(tmp_path, capsys
 
 
 def test_cookr_pieces_raises_when_cookr_cannot_cut(tmp_path):
-    # 1.4.20 Nit 3: a cli without cookr is a failure, never "no pieces".
+    # 1.4.20 Nit 3: a command with no cookr package beside it, or no command
+    # at all, is a failure, never "no pieces".
     f = tmp_path / "x.txt"
     f.write_text("One sentence long enough to be measured by cookr here.\n")
-    (tmp_path / "empty-cli").mkdir()
+    (tmp_path / "empty" / "bin").mkdir(parents=True)
     with pytest.raises(ValueError):
-        run_gaps.cookr_pieces(str(f), sys.executable, tmp_path / "empty-cli")
+        run_gaps.cookr_pieces(str(f), sys.executable, tmp_path / "empty" / "bin" / "cookr")
+    with pytest.raises(ValueError):
+        run_gaps.cookr_pieces(str(f), sys.executable, None)
     assert run_gaps.cookr_pieces(str(f), sys.executable, CLI) == [
         ["One sentence long enough to be measured by cookr here.", True]]
 
@@ -675,12 +684,11 @@ def test_a_cookr_run_printing_no_json_exits_2_and_keeps_the_previous_file(tmp_pa
     gaps = ws / "areas" / AREA / "gaps"
     gaps.mkdir()
     (gaps / "authn.json").write_text("old\n")
-    fake = tmp_path / "fake-cli"
-    (fake / "cookr").mkdir(parents=True)
-    (fake / "cookr" / "__init__.py").write_text("")
-    (fake / "cookr" / "__main__.py").write_text("print('not json')\n")
+    fake = tmp_path / "fake" / "bin" / "cookr"      # a cookr command that prints no JSON
+    fake.parent.mkdir(parents=True)
+    fake.write_text("print('not json')\n")
     capsys.readouterr()
-    code = run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr-cli", str(fake)])
+    code = run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr", str(fake)])
     out = json.loads(capsys.readouterr().out)
     assert code == 2 and sorted(f["topic"] for f in out["failed"] if "topic" in f) == ["authn", "authz", "vp"]
     assert (gaps / "authn.json").read_text() == "old\n"
@@ -2047,7 +2055,7 @@ def test_digest_is_one_line_the_plan_records(tmp_path, capsys):
     run(repo, ws, capsys)
     rp = ws / "areas" / AREA / "run_gaps.json"
     capsys.readouterr()
-    code = run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr-cli", str(CLI),
+    code = run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr", str(CLI),
                           "--check", "--digest"])
     line = capsys.readouterr().out
     assert line.count("\n") == 1 and code == 0
@@ -2055,7 +2063,7 @@ def test_digest_is_one_line_the_plan_records(tmp_path, capsys):
     for part in ("changes 0", "not_compared 0", "would_clear 0", "r9_stale 0", "stale_reference 0",
                  "unplaced 0", "failed 0", "hints off (report)", f"report {blob_hash(rp)}"):
         assert part in line, (part, line)
-    code = run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr-cli", str(CLI),
+    code = run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr", str(CLI),
                           "--digest"])
     lines = capsys.readouterr().out.splitlines()
     # G122 (1.4.36): without --check, the saved report's digest, never a run
@@ -2113,7 +2121,7 @@ def test_keys_summary_and_digest_without_check_read_the_saved_report_and_write_n
         code, out, _ = run(repo, ws, capsys, flag)
         assert code == 0 and out == json_keys.keys(saved) and rp.read_bytes() == before
     capsys.readouterr()
-    code = run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr-cli", str(CLI),
+    code = run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr", str(CLI),
                           "--digest"])
     line = capsys.readouterr().out.splitlines()[0]
     assert code == 0 and line.startswith(f"run_gaps.py {AREA}: saved report; ") and "hints on" in line, line
@@ -2664,7 +2672,7 @@ def test_check_lists_a_verdict_changing_the_total_as_a_verdict_change_and_the_di
     assert (v["id"], v["was"], v["now"], v["total_delta"]) == (row["id"], None, "held", -1), v
     assert chk["measured_total"] == out["measured_total"] - 1
     capsys.readouterr()
-    run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr-cli", str(CLI), "--check",
+    run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr", str(CLI), "--check",
                    "--digest"])
     line = capsys.readouterr().out
     assert f"gap_total_rows 1; measured_total {out['measured_total'] - 1}" in line and "verdict_changes 1" in line, line
@@ -2821,7 +2829,7 @@ def test_a_saved_report_older_than_its_marks_says_it_was_not_re_run(tmp_path, ca
     out = run(repo, ws, capsys)[1]
     def err_of(*flags) -> str:
         capsys.readouterr()
-        run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr-cli", str(CLI), *flags])
+        run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr", str(CLI), *flags])
         return capsys.readouterr().err
     for flags in (("--rows", "held_by_wording"), ("--keys",), ("--digest",)):
         assert "not re-run" not in err_of(*flags)
@@ -2869,7 +2877,7 @@ def test_a_check_with_new_keys_names_them_on_stderr(tmp_path, capsys):
     del saved["numbering_differs"]
     rp.write_text(json.dumps(saved))
     capsys.readouterr()
-    run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr-cli", str(CLI),
+    run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr", str(CLI),
                    "--check", "--digest"])
     cap = capsys.readouterr()
     assert "new_keys 1" in cap.out and "run_gaps.py: new_keys: numbering_differs" in cap.err, cap
@@ -2890,10 +2898,10 @@ def test_an_unknown_area_or_a_workspace_without_areas_exits_2(tmp_path, capsys, 
     # G198 (L13): never an empty run over an area that is not there.
     repo, ws = build(tmp_path)
     capsys.readouterr()
-    code = run_gaps.main(["--area", bad, "--workspace", str(ws), "--repo", str(repo), "--cookr-cli", str(CLI)])
+    code = run_gaps.main(["--area", bad, "--workspace", str(ws), "--repo", str(repo), "--cookr", str(CLI)])
     err = capsys.readouterr().err
     assert code == 2 and "unknown area" in err, err
-    code = run_gaps.main(["--area", AREA, "--workspace", str(tmp_path), "--repo", str(repo), "--cookr-cli", str(CLI)])
+    code = run_gaps.main(["--area", AREA, "--workspace", str(tmp_path), "--repo", str(repo), "--cookr", str(CLI)])
     assert code == 2 and "no areas/" in capsys.readouterr().err
 
 
@@ -3157,7 +3165,7 @@ def test_the_first_check_lists_each_counted_rows_last_verdict(tmp_path, capsys):
     assert rows["lacking:building/security:1@authn"] == {"id": "lacking:building/security:1@authn",
                                                           "last_verdict": "none", "verdict_was": "none"}
     capsys.readouterr()
-    run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr-cli", str(CLI),
+    run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr", str(CLI),
                    "--check", "--digest"])
     line = capsys.readouterr().out.strip().splitlines()[-1]
     assert "counted_with_prior_verdict 1" in line and re.search(r"counted_never_judged \d+", line)
@@ -3851,7 +3859,7 @@ def test_the_digest_names_every_row_behind_a_counted_rows_and_measured_total_dif
     assert "another area" in differ[0]["why"]
     assert len(chk["counted_rows"]) - len(differ) == chk["measured_total"], chk
     capsys.readouterr()
-    run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr-cli", str(CLI),
+    run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr", str(CLI),
                    "--check", "--digest"])
     line = capsys.readouterr().out.strip().splitlines()[-1]
     assert "counted_rows_differ 1 (building/security:2@authz:" in line, line
@@ -3875,7 +3883,7 @@ def test_the_first_check_prints_the_old_stated_figure_the_new_measured_one_and_t
                    "verdict_changes": len(chk["verdict_changes"]),
                    "verdict_changes_delta": sum(r["total_delta"] for r in chk["verdict_changes"])}, fig
     capsys.readouterr()
-    run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr-cli", str(CLI),
+    run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr", str(CLI),
                    "--check", "--digest"])
     line = capsys.readouterr().out.strip().splitlines()[-1]
     assert (f"stated 1 -> measured {m} ({m - 1:+d}: counted_with_prior_verdict {fig['counted_with_prior_verdict']}, "
@@ -3893,7 +3901,7 @@ def test_a_saved_report_view_older_than_a_hand_judgment_names_the_one_refresh_co
         (a / name).write_text("{}")
         os.utime(rp, ((a / name).stat().st_mtime - 10,) * 2)
         capsys.readouterr()
-        run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr-cli", str(CLI), "--digest"])
+        run_gaps.main(["--area", AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr", str(CLI), "--digest"])
         err = capsys.readouterr().err
         assert name in err and f"run_gaps.py --area {AREA} --workspace {ws} --repo {repo} --hints" in err, err
         (a / name).unlink()
@@ -3935,7 +3943,7 @@ def test_the_area_may_be_given_positionally_as_unmeasured_and_copy_check_take_it
     repo, ws = build(tmp_path)
     _, want, _ = run(repo, ws, capsys)
     capsys.readouterr()
-    assert run_gaps.main([AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr-cli", str(CLI), "--keys"]) == 0
+    assert run_gaps.main([AREA, "--workspace", str(ws), "--repo", str(repo), "--cookr", str(CLI), "--keys"]) == 0
     assert json.loads(capsys.readouterr().out)["measured_total"] == want["measured_total"]
     with pytest.raises(SystemExit):
         run_gaps.main([AREA, "--area", "other/area", "--workspace", str(ws), "--repo", str(repo), "--keys"])

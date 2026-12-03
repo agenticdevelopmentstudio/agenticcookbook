@@ -5,7 +5,7 @@ The guideline: {{repo}}/{{artifact}}/ (artifact.json and one .md per part).
 Its accounting: {{repo}}/{{artifact}}/lossless.json. Each `moved` entry maps a
 sentence of the old text (at commit {{base}}) to the rules or parts that now
 carry it; each `obsolete` entry names a sentence dropped, with the reason.
-Run cookr, this checkout's own, exactly as `{{cookr}} <command>`.
+Run cookr exactly as `{{cookr}} <command>`.
 
 For each entry that the last run below reports "reworded, and no judged pass"
 or obsolete and unjudged:

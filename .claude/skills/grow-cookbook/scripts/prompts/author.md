@@ -24,8 +24,8 @@ the claim to its citations, at the strength the claims allow); a lost
 sentence no cited claim can cover is disputed in disputes.md instead of added
 uncovered.
 
-Check your draft with this checkout's cookr, run exactly as
-`{{cookr}} <command>`; never an installed cookr.
+Check your draft with cookr, run exactly as
+`{{cookr}} <command>`.
 
 Write exactly one file, {{topic_dir}}/draft.md: the complete guideline doc,
 frontmatter included; and, only to dispute a finding, {{topic_dir}}/disputes.md

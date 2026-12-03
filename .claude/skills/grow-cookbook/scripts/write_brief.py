@@ -9,8 +9,9 @@
 
 Every prompt the skill dispatches is a template in prompts/ with `{{name}}`
 placeholders; this fills it. Each fill carries today's date, the privacy line
-and the exact cookr line (`PYTHONPATH=<repo>/skills/cookr/cli <python> -P -m cookr
--p <repo>`); `{{criteria}}` is prompts/criteria.md, the review criteria, filled
+and the exact cookr line (`<python> -P <cookr> -p <repo>`, `<cookr>` being the
+installed cookr command: $COOKR_CMD, else `cookr` on PATH; cookr_command.py; with
+no cookr command a fill is an error, exit 2); `{{criteria}}` is prompts/criteria.md, the review criteria, filled
 in place. A placeholder left unfilled is an error (exit 2), never a blank.
 
 `write` builds <topic-dir>/write-brief.md: the criteria verbatim, the strength
@@ -78,6 +79,7 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 
 import apply_second_check  # noqa: E402
+import cookr_command  # noqa: E402
 import owner_list  # noqa: E402
 import review_findings  # noqa: E402
 
@@ -112,7 +114,11 @@ _from_sections = review_findings.from_sections   # a `## From <topic>'s review` 
 
 
 def cookr_line(repo: str, cookr_py: str) -> str:
-    return f"PYTHONPATH={repo}/skills/cookr/cli {cookr_py} -P -m cookr -p {repo}"
+    """The cookr line: the installed cookr command, run under `cookr_py`."""
+    command = cookr_command.find()
+    if command is None:
+        raise Unfilled(cookr_command.MISSING)
+    return cookr_command.line(repo, cookr_py, command)
 
 
 def common(repo: str, cookr_py: str, today: str | None = None, **extra) -> dict:
@@ -396,6 +402,9 @@ def main(argv: list[str] | None = None) -> int:
         args.cookr_py = os.path.expanduser(args.cookr_py)
         if os.sep in args.cookr_py:
             args.cookr_py = os.path.abspath(args.cookr_py)
+        if cookr_command.find() is None:      # before `write --restart` moves anything
+            print(f"error: {cookr_command.MISSING}", file=sys.stderr)
+            return 2
     try:
         if args.cmd == "prompt":
             extra = dict(kv.split("=", 1) for kv in args.set)

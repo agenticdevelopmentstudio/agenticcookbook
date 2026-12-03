@@ -238,9 +238,9 @@ either governs (1.4.36, G141).
    printed, its message included, and exits with the command's code. It exits 2 when the command edited `<file>`
    in place (an editor such as `sed -i` that prints nothing): nothing is written over it, the edit stands, and one
    line says so; run an in-place edit on its own, never under this wrapper (1.4.40, G231).
-   The command form is the one shown: `-- PYTHONPATH=<path> $COOKR_PY -P -m cookr ...`,
-   the assignment as the first word after `--`, no `env` (a test runs this
-   form; `env PYTHONPATH=...` works too but is not the form).
+   The command form is the one shown: `-- $COOKR_PY -P <cookr> ...`,
+   the python as the first word after `--`, no `env` (a `NAME=VALUE` word
+   before the command is still read as an environment assignment).
    Every command is shell-neutral, the same in bash and zsh: to see a
    command's exit code, end its line with `; echo exit=$?`, never
    `${PIPESTATUS[0]}` (bash only) or a pipe into `tee` (1.4.18, G43).
@@ -559,7 +559,7 @@ Each topic's command, for example for the `indexing` topic of `implementing/data
 the speciality `data/indexing` stands on, with this repo at
 `/work/agenticcookbook` and the default workspace:
 ```
-$COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/write_on_success.py /work/agenticcookbook/docs/grow-cookbook/areas/implementing/data/gaps/indexing.json -- PYTHONPATH=/work/agenticcookbook/skills/cookr/cli $COOKR_PY -P -m cookr -p /work/agenticcookbook roles gaps cookbook/guidelines/implementing/data/indexing --against /work/agenticcookbook/docs/grow-cookbook/areas/implementing/data/reference/data--indexing.txt --json
+$COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/write_on_success.py /work/agenticcookbook/docs/grow-cookbook/areas/implementing/data/gaps/indexing.json -- $COOKR_PY -P ~/.local/bin/cookr -p /work/agenticcookbook roles gaps cookbook/guidelines/implementing/data/indexing --against /work/agenticcookbook/docs/grow-cookbook/areas/implementing/data/reference/data--indexing.txt --json
 ```
 Each file's `lacking_sentences` is the speciality's text, in its own
 wording, that the topic does not hold.
@@ -976,10 +976,9 @@ In full, run from `<repo>`, `A` written as its absolute path
 relative to the repo and `<speciality-file>` the reference file's name
 (`/` as `--`: `data--indexing.txt`) (1.4.37, G173):
 ```
-$COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/write_on_success.py A/gaps/new-<name>.json -- PYTHONPATH=<repo>/skills/cookr/cli $COOKR_PY -P -m cookr -p <repo> roles gaps <survivor-folder> --against A/reference/<speciality-file> --json
+$COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/write_on_success.py A/gaps/new-<name>.json -- $COOKR_PY -P <cookr> -p <repo> roles gaps <survivor-folder> --against A/reference/<speciality-file> --json
 ```
-`env PYTHONPATH=<repo>/skills/cookr/cli $COOKR_PY -P -m cookr ...` after the
-`--` works too.
+`<cookr>` is the installed command's path (SKILL.md, *The cookr this skill runs*).
 The plan quotes its counts from that file. `run_gaps.py` lists in
 `r9_targets` each new topic's candidate survivor outside the area, with the
 `out` file it owes, and never measures that folder as a topic of this area

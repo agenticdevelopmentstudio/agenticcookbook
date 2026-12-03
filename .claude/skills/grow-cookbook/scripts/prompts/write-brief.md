@@ -6,7 +6,7 @@ Research: {{repo}}/{{artifact}}/research/research.md and research.json. Write
 from these alone: not from the current text, the devteam's text or memory.
 Second check: {{topic_dir}}/second-check.md (its corrections are below).
 Owner list: {{topic_dir}}/owner-list.md.
-cookr, this checkout's own (never an installed one): {{cookr}} <command>
+cookr, run exactly as: {{cookr}} <command>
 
 {{criteria}}
 

@@ -24,8 +24,6 @@ def test_its_headings_are_stage_status_plan_sections_in_order(tmp_path):
     (repo / "cookbook" / "guidelines" / "a" / "b").mkdir(parents=True)
     ws = tmp_path / "ws"
     (ws / "areas").mkdir(parents=True)      # G198 (1.4.39): a workspace holds areas/
-    (repo / "skills" / "cookr").mkdir(parents=True)
-    (repo / "skills" / "cookr" / "SKILL.md").write_text("cookr\n", encoding="utf-8")
     r = subprocess.run([sys.executable, "-I", str(HERE / "plan_skeleton.py"), "--area", "a/b", "--workspace", str(ws),
                         "--repo", str(repo)], capture_output=True, text=True)
     heads = [line[3:] for line in r.stdout.splitlines() if line.startswith("## ")]

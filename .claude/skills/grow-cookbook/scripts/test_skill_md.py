@@ -86,7 +86,7 @@ def test_rulings_are_in_the_procedure():
         ("SKILL.md", "Quote all it lists: `building`, `marked_here`, `mark_conflicts` (step 1.2"),  # G8/G15/G19
         ("references/stage-1.md", "read every existing plan's `merged` rows that point at this area's folders"),  # G9
         ("SKILL.md", "`incoming` merge and carrying its research questions"),  # G9
-        ("references/stage-1.md", "the assignment as the first word after `--`, no `env`"),  # G17
+        ("references/stage-1.md", "the python as the first word after `--`, no `env`"),  # G17
         ("references/stage-1.md", "that topic's folder (`<topic-folder>`, relative to `<repo>`), except a row `unmeasured.py` (step 1.2) lists in `survivor_elsewhere`, and of every speciality"),  # 1.4.14, M1; 1.4.15, N1'
         ("references/stage-1.md", "`unmeasured.py` runs before step 1.3, whose gaps commands need its"),  # M1; 1.4.15, N2'
         ("SKILL.md", "name each `unread_marks` file to the owner"),  # 1.4.15, N3'
@@ -100,7 +100,7 @@ def test_rulings_are_in_the_procedure():
         ("SKILL.md", "--area <area> --worklist"),                      # E2
         ("references/stage-2.md", "Quote each one **verbatim**"),                   # E28
         ("references/stage-2.md", "takes the artifact folder"),                     # E48
-        ("SKILL.md", "PYTHONPATH=<repo>/skills/cookr/cli $COOKR_PY -P -m cookr -p <repo>"),  # E9/E59
+        ("SKILL.md", "$COOKR_PY -P <cookr> -p <repo>"),  # E9/E59
         ("SKILL.md", "A lossless failure never goes to the owner"),    # fix round 1, ruling 1
         ("SKILL.md", "This is the one place `append` runs"),           # m9
         ("SKILL.md", "`next: stop`"),                                  # ruling 3

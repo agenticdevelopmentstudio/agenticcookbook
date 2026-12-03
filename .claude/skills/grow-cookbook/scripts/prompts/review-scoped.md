@@ -10,7 +10,7 @@ The earlier reviews: {{reviews}}
 The author's disputes: {{topic_dir}}/disputes.md (absent when there are none).
 What changed this round: {{diff}} (the diff from the previous draft).
 
-Run cookr, this checkout's own, as `{{cookr}} <command>`: for example
+Run cookr exactly as `{{cookr}} <command>`: for example
 `{{cookr}} roles check {{artifact}}`.
 
 This is round {{round}} of at most {{max_rounds}}: a scoped re-review, not a

@@ -1,10 +1,19 @@
 # Status — compiled artifacts and routed skills
 
-*Updated:* 2026-11-20 (PR #87). *Derives from:* `226f310` (PR #64, agenticcookbook),
+*Updated:* 2026-12-03 (cookr moved to adtoolkit); before that 2026-11-20 (PR #87). *Derives from:* `226f310` (PR #64, agenticcookbook),
 `2ac4109` (PR #2, skill-router), PR #66 (`revise-corpus-conformance`),
 PR #72 (`dd2e4670`, `44c510bf`), PR #74 (`689ab01`, `e75c550`), PR #78
 (`48d460aa`, `40c02a7f`, `63522f3f`), `52df843b` (cookr 0.13.1), and
 skill-router `a7a9177` (0.6.0), `262439a` (0.7.0), `cb1207a`.
+
+**2026-12-03: cookr moved out of this repo.** cookr (0.23.9: the CLI, its skill
+and its hook) now lives in adtoolkit under `tools/cookr/`, and adtoolkit's
+`./install` installs it. This repo holds content only: the top-level `skills/`
+tree and the root `install` and `uninstall` are gone, and every cookr source
+path and `./install` below describes the repo as it was on that entry's date. A
+machine's cookbook locations moved from `~/.cookr/locations.json` to
+`~/.adtoolkit/cookr.json`; the compiled sets and the install receipt stay
+under `~/.cookr`.
 
 Read this first to resume the work. The design lives in the
 [plan](../superpowers/plans/2026-10-03-compiled-artifacts-and-skills.md) and the
@@ -240,12 +249,13 @@ Every cookbook artifact (456 of them: 44 principles, 351 guideline files — 258
 unique — 48 ingredients, 13 recipes) is a **source folder**
 (`<name>/artifact.json` plus one `.md` per section). Since `971a6490` the
 folder is the only committed form; no compiled `<name>.md` sits beside it, and
-readers that want a doc compile one (./install compiles cookr's references).
+readers that want a doc compile one (cookr's own references are compiled copies
+committed in adtoolkit, refreshed there with `materialize_references.py`).
 
 **Closed by PR #74:** cookr's `validate` and `update` read folders now (on
 2026-11-07 they still read docs).
 
-cookr (`skills/cookr/`, cookr 0.10.0, cookr skill 0.11.0) is the compiler:
+cookr (in adtoolkit, `tools/cookr/`, since 2026-12-03; cookr 0.10.0 and cookr skill 0.11.0 when this was written) is the compiler:
 
 - `convert` / `convert --update` — doc → folder, lossless; folds `.md` edits back.
 - `compile --target doc|skill [--for T]` — folder → doc, or → one routed skill

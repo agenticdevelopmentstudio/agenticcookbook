@@ -48,8 +48,9 @@ outside the area, is that new topic's R9 target (G53): listed in
 "new-<name>.json"}, owed in `r9_missing` until that file exists, and never
 measured as an existing topic.
 
-Each command runs under `write_on_success.py` (`PYTHONPATH=<cli> $COOKR_PY
--P -m cookr`, `<cli>` being `<repo>/skills/cookr/cli` when it holds cookr) into a
+Each command runs under `write_on_success.py` (`$COOKR_PY -P <cookr>`, `<cookr>`
+being the installed cookr command: `--cookr`, else $COOKR_CMD, else `cookr` on
+PATH; cookr_command.py) into a
 scratch file in `--out` (default `A/gaps`); the file gains, per reference,
 `lacking_numbers`: beside each `lacking_sentences` piece, the number
 quote_building.py gives the sentence holding it (cookr also cuts at `;` and
@@ -244,6 +245,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import cookr_command  # noqa: E402
 from json_keys import cap, keys as output_keys, owner_of, split_keys  # noqa: E402
 from mark import stale_homes  # noqa: E402
 from paraphrase_hints import rank, topic_sentences, words  # noqa: E402
@@ -530,10 +532,17 @@ def _write_json(path: Path, data: dict) -> None:
 def cookr_pieces(file: str, cookr_py: str, cli: Path | None) -> list[list]:
     """Every piece cookr cuts `file` into, in order, as [piece, measured]:
     measured false for one it drops (under MIN_WORDS words). A piece with
-    no words is left out. Raises ValueError when cookr cannot cut it."""
-    env = dict(os.environ)
-    if cli is not None:
-        env["PYTHONPATH"] = str(cli)
+    no words is left out. `cli` is the installed cookr command; the cut is
+    cookr's own (`cookr.core.gaps.pieces`, imported from the package that
+    command runs, which no cookr command prints). Raises ValueError when
+    cookr cannot cut it."""
+    if cli is None:
+        raise ValueError(f"cookr could not cut {file}: {cookr_command.MISSING}")
+    lib = cookr_command.package_dir(cli)
+    if lib is None:
+        raise ValueError(f"cookr could not cut {file}: no cookr package beside {cli} (is it the cookr that "
+                         "adtoolkit's ./install installs?)")
+    env = {**os.environ, "PYTHONPATH": str(lib)}
     code = ("import json, sys; from cookr.core.gaps import MIN_WORDS, pieces; "
             "t = open(sys.argv[1], encoding='utf-8').read(); "
             "print(json.dumps([[p, len(n.split()) >= MIN_WORDS] for p, n in pieces(t)]))")
@@ -551,11 +560,11 @@ def _measure(t: dict, target: Path, repo: Path, cookr_py: str, cli: Path | None,
     """Run one topic's command into a scratch file under write_on_success.py,
     number its lacking pieces, then put it in place at `target` in one
     atomic replace: (data, "") or (None, why)."""
+    if cli is None:
+        return None, cookr_command.MISSING
     scratch = target.parent / f".{target.name}.run"
     command = [sys.executable, "-I", str(HERE / "write_on_success.py"), str(scratch.resolve()), "--"]
-    if cli is not None:
-        command.append(f"PYTHONPATH={cli}")
-    command += [cookr_py, "-P", "-m", "cookr", "-p", str(repo), "roles", "gaps", t["folder"]]
+    command += [cookr_py, "-P", str(cli), "-p", str(repo), "roles", "gaps", t["folder"]]
     for _, f in t["against"]:
         command += ["--against", f]
     command.append("--json")
@@ -3017,7 +3026,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--repo", help="default: the nearest cookbook at or above this directory (repo_path.py)")
     ap.add_argument("--out", help="the gaps folder (default A/gaps)")
     ap.add_argument("--cookr-py", default=sys.executable, help="default: this python ($COOKR_PY)")
-    ap.add_argument("--cookr-cli", help="default: <repo>/skills/cookr/cli when it holds cookr")
+    ap.add_argument("--cookr", help="the installed cookr command (default: $COOKR_CMD, else `cookr` on PATH)")
     ap.add_argument("--digest", action="store_true", help="print one line instead of the JSON: the verdict, "
                     "exit, each list's count, hints and the saved report's hash, for the plan (G120)")
     ap.add_argument("--keys", "--summary", action="store_true", help="print each output key only, never dropping one: a list as {\"rows\": N} or [], a dict as its keys, a scalar as it is (json_keys.py); without --check, of the saved report, never a run (G122)")
@@ -3057,8 +3066,7 @@ def main(argv: list[str] | None = None) -> int:
         print(why, file=sys.stderr)
         return 2
     out = Path(os.path.abspath(a.out)) if a.out else ws / "areas" / a.area / "gaps"
-    cli = Path(a.cookr_cli) if a.cookr_cli else repo / "skills" / "cookr" / "cli"
-    cli = cli if (cli / "cookr").is_dir() else None
+    cli = cookr_command.find(a.cookr)      # the installed cookr command; None when there is none
     devteam = Path(os.path.abspath(os.path.expanduser(a.devteam))) if a.devteam else repo.parent.parent
     area_dir = (ws / "areas" / a.area).resolve()
     gaps_dir, where = area_dir / "gaps", out.resolve()

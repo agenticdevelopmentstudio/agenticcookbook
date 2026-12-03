@@ -15,7 +15,7 @@ never leaves an empty or partial `<out-file>` (a previous one stays as it
 was). A success that prints `<out-file>`'s own bytes leaves it untouched, its
 modification time too, so an idempotent re-run changes nothing; the command's stderr passes through and its exit code is this script's. Leading
 `NAME=VALUE` words set the command's environment, as they would in a shell, so
-a whole `PYTHONPATH=... <python> -P -m cookr ...` line fits after `--`.
+a whole `NAME=VALUE <python> ...` line fits after `--`.
 
 G231 (1.4.40): a command that edits `<out-file>` itself (an in-place editor
 that prints nothing; `sed -i`) is refused: exit 2, nothing written over it,

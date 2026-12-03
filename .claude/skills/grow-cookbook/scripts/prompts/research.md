@@ -102,7 +102,7 @@ files of your own:
   each finding names its claim id. Do not repeat trust scores or
   independence here: research.json holds them, once.
 
-Check your two files with this checkout's cookr, exactly this line:
+Check your two files with cookr, exactly this line:
   {{cookr}} validate --research {{artifact}}
 (`--research` takes the artifact folder, not its `research/` folder.) It must
 print `Research passed.`; correct what it names until it does.

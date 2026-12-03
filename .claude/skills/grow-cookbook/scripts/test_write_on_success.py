@@ -79,11 +79,11 @@ def test_a_failures_stdout_is_shown_not_kept(tmp_path):
     assert list(tmp_path.iterdir()) == []
 
 
-def test_the_skills_command_form_pythonpath_then_python_dash_m(tmp_path):
-    # 1.4.13, G17: the form SKILL.md and stage-1.md show,
-    # `-- PYTHONPATH=<repo>/skills/cookr/cli $COOKR_PY -m cookr ...`, with the
-    # assignment as the first word after `--` (no `env`), imports the module
-    # from that PYTHONPATH.
+def test_a_name_value_word_before_the_command_is_an_environment_assignment(tmp_path):
+    # 1.4.13, G17: `-- NAME=VALUE <python> -m <module> ...`, the assignment as
+    # the first word after `--` (no `env`), runs the command with it set. The
+    # skill's cookr line no longer needs one (cookr is the installed command,
+    # `-- $COOKR_PY -P <cookr> ...`); the wrapper still takes the form.
     cli = tmp_path / "cli"
     (cli / "probe_cookr").mkdir(parents=True)
     (cli / "probe_cookr" / "__init__.py").write_text("")

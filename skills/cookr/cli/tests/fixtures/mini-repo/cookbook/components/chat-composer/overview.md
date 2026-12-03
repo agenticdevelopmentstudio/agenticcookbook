@@ -1,3 +1,0 @@
-
-Chat composer component fixture.
-

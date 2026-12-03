@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""The cookr every grow-cookbook script runs: the installed `cookr` command.
+
+cookr is not part of this repo. It lives in adtoolkit (`tools/cookr/`), and
+adtoolkit's `./install` puts the `cookr` command in `~/.local/bin`. The skill
+runs that command under `$COOKR_PY`:
+
+    $COOKR_PY -P <cookr> -p <repo> <command>
+
+`<cookr>` is the command's path: `--cookr` where a script takes it, else
+`$COOKR_CMD`, else `cookr` on PATH (`command -v cookr`).
+
+    $COOKR_PY cookr_command.py [--cookr PATH]
+
+prints JSON `{"cookr", "version", "package"}`: the command's path, what
+`--version` answers, and the folder holding its `cookr` package. Exits 2,
+with one line on stderr, when there is no cookr command. Stdlib only.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ENV = "COOKR_CMD"
+MISSING = ("no `cookr` command: adtoolkit's ./install puts it in ~/.local/bin (cookr lives in adtoolkit, "
+           f"tools/cookr/); or name it with ${ENV}")
+
+
+def find(given: str | os.PathLike | None = None) -> Path | None:
+    """The cookr command: `given`, else $COOKR_CMD, else `cookr` on PATH; None
+    when there is none. A path named by `given` or $COOKR_CMD is taken as
+    written and made absolute (never resolved, so the line a brief carries
+    names the path the owner named); one that does not exist fails where it
+    is run, naming itself."""
+    named = given or os.environ.get(ENV)
+    if named:
+        return Path(os.path.abspath(os.path.expanduser(named)))
+    on_path = shutil.which("cookr")
+    return Path(os.path.abspath(on_path)) if on_path else None
+
+
+def package_dir(command: str | os.PathLike) -> Path | None:
+    """The folder holding the `cookr` package the command at `command` runs,
+    as adtoolkit lays a tool out: `lib/` beside the command's `bin/` in a
+    checkout (`tools/cookr/bin/cookr`), or the installed tool tree beside the
+    `bin/` it was installed to (`~/.local/lib/adtoolkit/tools/cookr/lib`).
+    None when neither holds it."""
+    try:
+        above = Path(command).resolve().parents[1]
+    except IndexError:
+        return None
+    for lib in (above / "lib", above / "lib" / "adtoolkit" / "tools" / "cookr" / "lib"):
+        if (lib / "cookr").is_dir():
+            return lib
+    return None
+
+
+def version(command: str | os.PathLike | None, python: str = sys.executable) -> str | None:
+    """What `<command> --version` answers ("cookr 0.23.9" gives "0.23.9"),
+    run under `python`; None when there is no command or it gives none."""
+    if command is None:
+        return None
+    try:
+        r = subprocess.run([python, str(command), "--version"], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    m = re.search(r"\b(\d+(?:\.\d+)+)\b", r.stdout) if r.returncode == 0 else None
+    return m.group(1) if m else None
+
+
+def line(repo: str | os.PathLike, cookr_py: str, command: str | os.PathLike) -> str:
+    """The exact cookr line a prompt or a brief carries."""
+    return f"{cookr_py} -P {command} -p {repo}"
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--cookr", help=f"the cookr command (default: ${ENV}, else `cookr` on PATH)")
+    a = ap.parse_args(argv)
+    command = find(a.cookr)
+    if command is None:
+        print(f"cookr_command.py: {MISSING}", file=sys.stderr)
+        return 2
+    lib = package_dir(command)
+    print(json.dumps({"cookr": str(command), "version": version(command),
+                      "package": str(lib) if lib else None}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

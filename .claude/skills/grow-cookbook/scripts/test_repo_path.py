@@ -64,8 +64,6 @@ def _area_ws(tmp: Path) -> tuple[Path, Path]:
     ws, r = tmp / "ws", tmp / "r"
     (ws / "areas" / "implementing" / "x").mkdir(parents=True)
     (r / "cookbook" / "guidelines" / "implementing" / "x").mkdir(parents=True)
-    (r / "skills" / "cookr").mkdir(parents=True)
-    (r / "skills" / "cookr" / "SKILL.md").write_text("x")
     (ws / "worklist.json").write_text('{"batches": []}')
     return ws, r
 

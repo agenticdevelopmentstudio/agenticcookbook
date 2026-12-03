@@ -86,13 +86,18 @@ directory. A stage reads only the files the
 stages before it wrote, so any stage can be re-run alone. A stage whose input
 file is missing stops and names the stage that writes it.
 
-**The cookr this skill runs** is this checkout's own, never an installed one:
+**The cookr this skill runs** is the installed `cookr` command, run under
+`$COOKR_PY`. cookr is not part of this repo: it lives in adtoolkit
+(`tools/cookr/`), and adtoolkit's `./install` puts the command in `~/.local/bin`.
 
 ```
-PYTHONPATH=<repo>/skills/cookr/cli $COOKR_PY -P -m cookr -p <repo> <command>
+$COOKR_PY -P <cookr> -p <repo> <command>
 ```
 
-Below, `cookr <command>` always means that whole line. cookr may be run from any
+`<cookr>` is that command's path, written out: what `command -v cookr` prints,
+or `$COOKR_CMD` when it is set (`scripts/cookr_command.py` prints the one the
+scripts use). With no `cookr` command, stop and say so: adtoolkit's `./install`
+installs it. Below, `cookr <command>` always means that whole line. cookr may be run from any
 directory: an artifact path below, relative to `<repo>`, resolves against the `-p <repo>`
 the line carries, and an absolute path works too. Any other file argument, such
 as `roles gaps --against <file>`, resolves against the current directory like
@@ -103,11 +108,12 @@ any command's file argument, which is why `A` is absolute.
 $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/stage_status.py --area <area> --workspace <workspace> --repo <repo>
 ```
 **When it exits 2, stop** and show its message: `<repo>` holds no cookbook
-(no `cookbook/` or no `skills/cookr/SKILL.md`), so `<repo>` was derived
+(no `cookbook/` directory), so `<repo>` was derived
 wrongly. It prints JSON:
-- `cookr`: this checkout's cookr version (from `skills/cookr/SKILL.md`) and
+- `cookr`: the installed cookr's version (what `<cookr> --version` answers;
+  null with no `cookr` command) and
   whether it is at least 0.21.4. **When `cookr.ok` is false, stop**: say
-  "this checkout's cookr is `<version>`; /grow-cookbook needs 0.21.4 or later"
+  "the installed cookr is `<version>`; /grow-cookbook needs 0.21.4 or later"
   and do nothing else. An older cookr has no `roles gaps`, which stage 1
   measures with, and before 0.19.5 no Research check, so `validate` would
   pass research that is missing, and no `validate --research`, which stage 2
@@ -455,15 +461,15 @@ open findings are in `integrate.md`.
 3. `cookr bump <artifact> --summary "<what changed>"`: the version,
    `modified` and Change History that stages 3 and 4 left alone.
 4. `/add-artifact <artifact>`: lint, approval, the index, the counts. Tell it
-   to run cookr exactly as `PYTHONPATH=<repo>/skills/cookr/cli $COOKR_PY -P -m cookr -p <repo>`,
-   with the path of `$COOKR_PY` written out.
+   to run cookr exactly as `$COOKR_PY -P <cookr> -p <repo>`,
+   with the paths of `$COOKR_PY` and `<cookr>` written out.
 5. Last, add the line `integrated: <today>` to `integrate.md`. Only that
    line marks the topic integrated for `stage_status.py`; an `integrate.md`
    holding only findings for the owner does not.
 
 ## Guards
 
-- **This checkout's cookr, 0.21.4 or later.** Never an installed `cookr`.
+- **The installed cookr, 0.21.4 or later**, run under `$COOKR_PY` as the line above gives it.
 - **Research first.** No rule is written that cites no claim, and no claim is
   taken from the devteam's text, the existing artifact, or memory.
 - **The owner approves the area plan** before any research, and decides each

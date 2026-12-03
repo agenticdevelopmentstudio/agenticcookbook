@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "http://agenticdevelopercookbook.com/schemas/artifact.schema.json",
   "title": "Artifact",
-  "description": "Schema for artifact.json — the manifest of a cookbook artifact source folder (cookr format 2). `meta` holds what a compiled doc shows as YAML frontmatter; `parts` lists, in order, the part files that compose the artifact's body. Identity is `meta.id` (a UUID); the readable rdid and the folder path live in the cookbook's index.json (index.schema.json), never here. cookr's type registry (skills/cookr/cli/cookr/core/artifact_types.py) checks the per-type section rules this schema cannot express.",
+  "description": "Schema for artifact.json — the manifest of a cookbook artifact source folder (cookr format 2). `meta` holds what a compiled doc shows as YAML frontmatter; `parts` lists, in order, the part files that compose the artifact's body. Identity is `meta.id` (a UUID); the readable rdid and the folder path live in the cookbook's index.json (index.schema.json), never here. cookr's type registry (cookr's `core/artifact_types.py`, in adtoolkit under tools/cookr/lib/cookr/) checks the per-type section rules this schema cannot express.",
   "type": "object",
   "required": [
     "format",

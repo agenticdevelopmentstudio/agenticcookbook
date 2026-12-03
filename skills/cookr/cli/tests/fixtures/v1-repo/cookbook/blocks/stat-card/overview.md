@@ -1,3 +1,0 @@
-
-Stat card component fixture.
-

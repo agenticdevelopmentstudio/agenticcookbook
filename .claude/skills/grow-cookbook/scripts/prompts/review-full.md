@@ -8,7 +8,7 @@ The second check: {{topic_dir}}/second-check.md.
 The owner list: {{topic_dir}}/owner-list.md.
 The write brief the author worked from: {{topic_dir}}/write-brief.md.
 
-Run cookr, this checkout's own, as `{{cookr}} <command>`: for example
+Run cookr exactly as `{{cookr}} <command>`: for example
 `{{cookr}} roles check {{artifact}}`, or `{{cookr}} compile {{artifact}}` to read
 the guideline as one doc (delete the doc afterwards).
 

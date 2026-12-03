@@ -168,8 +168,9 @@ lists those touching this area, both the merges into it and this plan's merges
 into another area, and every artifact this plan and another both keep (Action
 `kept`): `{"kind": "double-keep", "topic", "plans", "artifact", "why"}`.
 
-`cookr` is the repo's own cookr version (skills/cookr/SKILL.md's `version`);
-`ok` is false below MINIMUM, and /grow-cookbook stops then.
+`cookr` is the installed cookr's version (what the `cookr` command answers
+`--version` with; cookr_command.py finds the command); `ok` is false below
+MINIMUM, or with no cookr command, and /grow-cookbook stops then.
 
 `next` is the first stage a topic still owes, but "plan" for every topic until
 the plan exists and "approve" until its approval is current; the area's `next`
@@ -214,6 +215,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import cookr_command  # noqa: E402
 import review_findings  # noqa: E402
 from json_keys import keys as output_keys  # noqa: E402
 from reference_format import (NO_REPORT_WHY, NO_WRITER, REPORT_STALE_WHY, is_current, r9_stale, report_row,  # noqa: E402
@@ -231,11 +233,10 @@ def _version(text: str) -> tuple[int, ...]:
     return tuple(int(n) for n in re.findall(r"\d+", text)[:3])
 
 
-def cookr(repo: Path) -> dict:
-    """The repo's own cookr version, and whether it is at least MINIMUM."""
-    f = repo / "skills" / "cookr" / "SKILL.md"
-    m = re.search(r'^version:\s*"?([0-9.]+)"?\s*$', f.read_text(encoding="utf-8"), re.M) if f.is_file() else None
-    version = m.group(1) if m else None
+def cookr() -> dict:
+    """The installed cookr's version (cookr_command.py: $COOKR_CMD, else
+    `cookr` on PATH), and whether it is at least MINIMUM."""
+    version = cookr_command.version(cookr_command.find())
     return {"version": version, "minimum": MINIMUM,
             "ok": version is not None and _version(version) >= _version(MINIMUM)}
 
@@ -771,7 +772,7 @@ def status(area: str, workspace: Path, repo: Path) -> dict:
     pending = pending_target(area, workspace, repo)
     return {"area": area, "dir": str(dir_), "plan": plan, "approval": appr, "approval_why": appr_why,
             # N4-I-2: the hash to copy into the approval, never given over a stale reference.
-            "reference_hash": None if stale_ref else reference_hash(dir_), "cookr": cookr(repo),
+            "reference_hash": None if stale_ref else reference_hash(dir_), "cookr": cookr(),
             "topics": topics, "incoming": incoming, "incoming_unplanned": incoming_unplanned(area, workspace, repo),
             "conflicts": conflicts, "pending_target": pending,
             "speciality_points_at_copy": speciality_points_at_copy(area, workspace, repo),
@@ -2247,12 +2248,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     ws = Path(os.path.abspath(os.path.expanduser(a.workspace))) if a.workspace else repo / "docs" / "grow-cookbook"
     # A repo with no cookbook would read as an area with nothing done (every
-    # artifact missing, cookr None): say so and stop instead.
-    lacks = [what for what, there in (("no cookbook/ directory", (repo / "cookbook").is_dir()),
-                                      ("no skills/cookr/SKILL.md", (repo / "skills/cookr/SKILL.md").is_file()))
-             if not there]
-    if lacks:
-        print(f"stage_status.py: --repo {repo} holds no cookbook ({', '.join(lacks)}). Pass the cookbook "
+    # artifact missing): say so and stop instead.
+    if not (repo / "cookbook").is_dir():
+        print(f"stage_status.py: --repo {repo} holds no cookbook (no cookbook/ directory). Pass the cookbook "
               "checkout's root: git -C ${CLAUDE_SKILL_DIR} rev-parse --show-toplevel", file=sys.stderr)
         return 2
     why = check_area("stage_status.py", ws, a.area, repo)         # G198 (1.4.39)
