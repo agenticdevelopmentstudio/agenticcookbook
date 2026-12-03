@@ -13,7 +13,8 @@ runs that command under `$COOKR_PY`:
     $COOKR_PY cookr_command.py [--cookr PATH]
 
 prints JSON `{"cookr", "version", "package"}`: the command's path, what
-`--version` answers, and the folder holding its `cookr` package. Exits 2,
+`--version` answers, and the folder holding its `cookr` package (null when
+the command runs one `$COOKR_PY` imports from its own environment). Exits 2,
 with one line on stderr, when there is no cookr command. Stdlib only.
 """
 
@@ -50,13 +51,13 @@ def package_dir(command: str | os.PathLike) -> Path | None:
     """The folder holding the `cookr` package the command at `command` runs,
     as adtoolkit lays a tool out: `lib/` beside the command's `bin/` in a
     checkout (`tools/cookr/bin/cookr`), or the installed tool tree beside the
-    `bin/` it was installed to (`~/.local/lib/adtoolkit/tools/cookr/lib`).
-    None when neither holds it."""
-    try:
-        above = Path(command).resolve().parents[1]
-    except IndexError:
-        return None
-    for lib in (above / "lib", above / "lib" / "adtoolkit" / "tools" / "cookr" / "lib"):
+    `bin/` it was installed to (`~/.local/lib/adtoolkit/tools/cookr/lib`); or
+    `_cookr_pkg/` beside the command, where the installer this repo once had
+    put it. None when none of them holds it: the command then runs a cookr
+    its own python imports (a pip-installed one), and so must the caller."""
+    here = Path(command).resolve().parent
+    above = here.parent
+    for lib in (above / "lib", above / "lib" / "adtoolkit" / "tools" / "cookr" / "lib", here / "_cookr_pkg"):
         if (lib / "cookr").is_dir():
             return lib
     return None

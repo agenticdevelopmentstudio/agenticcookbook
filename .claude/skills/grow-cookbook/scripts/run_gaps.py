@@ -534,21 +534,22 @@ def cookr_pieces(file: str, cookr_py: str, cli: Path | None) -> list[list]:
     measured false for one it drops (under MIN_WORDS words). A piece with
     no words is left out. `cli` is the installed cookr command; the cut is
     cookr's own (`cookr.core.gaps.pieces`, imported from the package that
-    command runs, which no cookr command prints). Raises ValueError when
-    cookr cannot cut it."""
+    command runs, which no cookr command prints: the folder
+    cookr_command.package_dir finds, else whatever `cookr_py` itself
+    imports). Raises ValueError when cookr cannot cut it."""
     if cli is None:
         raise ValueError(f"cookr could not cut {file}: {cookr_command.MISSING}")
     lib = cookr_command.package_dir(cli)
-    if lib is None:
-        raise ValueError(f"cookr could not cut {file}: no cookr package beside {cli} (is it the cookr that "
-                         "adtoolkit's ./install installs?)")
-    env = {**os.environ, "PYTHONPATH": str(lib)}
+    env = {**os.environ, "PYTHONPATH": str(lib)} if lib else None      # None: cookr_py's own environment
     code = ("import json, sys; from cookr.core.gaps import MIN_WORDS, pieces; "
             "t = open(sys.argv[1], encoding='utf-8').read(); "
             "print(json.dumps([[p, len(n.split()) >= MIN_WORDS] for p, n in pieces(t)]))")
     # -P: never the working directory on the path (G44), and a fixed cwd too
     r = subprocess.run([cookr_py, "-P", "-c", code, file], capture_output=True, text=True, env=env,
                        cwd=HERE)
+    if r.returncode != 0 and lib is None and "No module named 'cookr" in r.stderr:
+        raise ValueError(f"cookr could not cut {file}: no cookr package beside {cli}, and {cookr_py} imports "
+                         "none (is it the cookr that adtoolkit's ./install installs?)")
     if r.returncode != 0:
         raise ValueError(f"cookr could not cut {file}: {(r.stderr.strip().splitlines() or ['?'])[-1]}"
                          + python_hint(r.stderr, cookr_py))
