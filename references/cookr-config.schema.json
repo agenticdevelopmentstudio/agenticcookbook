@@ -93,6 +93,15 @@
         }
       }
     },
+    "standards": {
+      "type": "object",
+      "description": "The design standard that governs each root group: a root's `group` (the whole string, as written on the roots) mapped to the name of a standard in this repo's cookbook (`cookbook/standards/<name>/`, standard.schema.json). Optional. A group governed by another repo's standard names a local adopt-only standard that adopts it. Loading checks only that each value is a non-empty string; a key that is no root's group, and a value that is no standard in the cookbook (a standard's name matches `^[a-z0-9][a-z0-9-]*$`), are `cookr standard lint` findings, not load errors.",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The name of a standard in this repo's cookbook"
+      }
+    },
     "ignore": {
       "type": "array",
       "items": {
