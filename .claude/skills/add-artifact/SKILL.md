@@ -3,7 +3,7 @@ name: add-artifact
 version: "2.0.1"
 description: "Integrate a new or modified cookbook artifact — lint, approve, update the index and indexes, sync documentation. Implements the after-adding-an-artifact rule."
 argument-hint: "[path-or-name]"
-allowed-tools: Read, Glob, Grep, Edit, Write, Bash(rsync *), Bash(wc *), Bash(date *), Bash(cookr *), Bash(PYTHONPATH=*), AskUserQuestion
+allowed-tools: Read, Glob, Grep, Edit, Write, Bash(rsync *), Bash(wc *), Bash(date *), Bash(cookr *), Bash(python3 *), Bash(~/.cache/grow-cookbook/cookr-venv/bin/python *), Bash(command -v cookr), AskUserQuestion
 context: fork
 ---
 

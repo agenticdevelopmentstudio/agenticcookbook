@@ -3,7 +3,7 @@ name: lint-artifact
 version: "2.0.2"
 description: "Lint a cookbook artifact (principle, guideline, or recipe) against its type's formatting compliance checks. Auto-detects type from frontmatter."
 argument-hint: "[path-or-name]"
-allowed-tools: Read, Glob, Grep, Bash(wc *), Bash(git rev-parse *), Bash(PYTHONPATH=*), AskUserQuestion
+allowed-tools: Read, Glob, Grep, Bash(wc *), Bash(git rev-parse *), Bash(python3 *), Bash(~/.cache/grow-cookbook/cookr-venv/bin/python *), Bash(command -v cookr), AskUserQuestion
 context: fork
 model: sonnet
 ---

@@ -3,7 +3,7 @@ name: grow-cookbook
 version: "1.4.48"
 description: "Add or rewrite cookbook guidelines from research, one area at a time: plan the area, research each topic, write it with cited rules, review, integrate."
 argument-hint: "<plan|research|write|review|integrate> <area> [--workspace <dir>] [--topic <name>]"
-allowed-tools: Read, Glob, Grep, Edit, Write, Agent, Skill, Bash(PYTHONPATH=*), Bash(myteams *), Bash(git *), Bash(python3 *), Bash(~/.cache/grow-cookbook/cookr-venv/bin/python *), Bash(date *), Bash(mkdir *), Bash(cat *), Bash(cp *), Bash(mv *), Bash(rm *)
+allowed-tools: Read, Glob, Grep, Edit, Write, Agent, Skill, Bash(command -v cookr), Bash(myteams *), Bash(git *), Bash(python3 *), Bash(~/.cache/grow-cookbook/cookr-venv/bin/python *), Bash(date *), Bash(mkdir *), Bash(cat *), Bash(cp *), Bash(mv *), Bash(rm *)
 ---
 
 # Grow Cookbook v1.4.48
