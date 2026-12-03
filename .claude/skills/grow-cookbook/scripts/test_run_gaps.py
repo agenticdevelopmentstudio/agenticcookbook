@@ -34,10 +34,21 @@ CLI = cookr_command.find()
 _LIB = cookr_command.package_dir(CLI) if CLI else None
 AREA = "implementing/sec"
 
+
+def _cannot_run() -> bool:
+    """Whether the suite has no cookr to run: none installed, or one this
+    python cannot import. An installed cookr whose engine has no gaps module
+    (one older than this skill) is not that: the suite runs and fails, so a
+    cut that cannot be imported is never a quiet skip."""
+    if _LIB is None:
+        return True
+    r = subprocess.run([sys.executable, "-c", "import cookbook_engine.gaps"],
+                       env={**os.environ, "PYTHONPATH": str(_LIB)}, capture_output=True, text=True)
+    return r.returncode != 0 and "No module named 'cookbook_engine" not in r.stderr
+
+
 pytestmark = pytest.mark.skipif(
-    _LIB is None or subprocess.run([sys.executable, "-c", "import cookbook_engine.gaps"],
-                                   env={**os.environ, "PYTHONPATH": str(_LIB)},
-                                   capture_output=True).returncode != 0,
+    _cannot_run(),
     reason="no installed cookr (adtoolkit's ./install, or $COOKR_CMD), or it does not import under this "
            "python (run the suite with $COOKR_PY)")
 
