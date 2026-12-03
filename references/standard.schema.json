@@ -33,9 +33,12 @@
           "additionalProperties": false,
           "properties": {
             "cookbook": {
-              "type": "string",
+              "type": [
+                "string",
+                "null"
+              ],
               "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-              "description": "UUID of the cookbook holding the adopted standard, which MUST be a dependency declared in this repo's .cookr.json. Absent: the adopted standard is in this cookbook."
+              "description": "UUID of the cookbook holding the adopted standard, which MUST be a dependency declared in this repo's .cookr.json. Absent or null: the adopted standard is in this cookbook. cookr writes it absent."
             },
             "standard": {
               "type": "string",
