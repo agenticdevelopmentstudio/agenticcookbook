@@ -35,7 +35,8 @@ Then stop.
 $COOKR_PY <cookr> -p <repo> <command>
 ```
 
-cookr is not part of this repo: it lives in adtoolkit (`tools/cookr/`), and
+cookr is not part of this repo: it lives in adtoolkit (the command in `tools/cookr/`,
+its code in `lib/cookbook_engine/` and the three `tools/cookbook-*` tools), and
 adtoolkit's `./install` puts the command in `~/.local/bin`. `<cookr>` is that
 command's path (`command -v cookr`). `<repo>` is this checkout's root
 (`git rev-parse --show-toplevel`). `$COOKR_PY`

@@ -18,7 +18,7 @@ FIX = HERE / "fixtures"
 REPO = "/repo"
 PY = "/venv/bin/python"
 ARTIFACT = "cookbook/guidelines/implementing/feature-management/feature-flags"
-CMD = "/kit/bin/cookr"      # the installed cookr command (cookr lives in adtoolkit, tools/cookr/)
+CMD = "/kit/bin/cookr"      # the installed cookr command (cookr lives in adtoolkit, the command in tools/cookr/)
 COOKR = f"{PY} -P {CMD} -p {REPO}"
 
 

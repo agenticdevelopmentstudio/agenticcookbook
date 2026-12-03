@@ -44,7 +44,8 @@ text, and the row's `copied` names them.
 
 ## The cookr command
 
-cookr is not part of this repo: it lives in adtoolkit (`tools/cookr/`), and
+cookr is not part of this repo: it lives in adtoolkit (the command in `tools/cookr/`,
+its code in `lib/cookbook_engine/` and the three `tools/cookbook-*` tools), and
 adtoolkit's `./install` puts the `cookr` command in `~/.local/bin`. The skill
 runs that command under `$COOKR_PY`. `scripts/cookr_command.py` prints the
 one the scripts use: `--cookr` where a script is given it, else `$COOKR_CMD`,

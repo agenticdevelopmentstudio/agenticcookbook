@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "http://agenticdevelopercookbook.com/schemas/artifact.schema.json",
   "title": "Artifact",
-  "description": "Schema for artifact.json — the manifest of a cookbook artifact source folder (cookr format 2). `meta` holds what a compiled doc shows as YAML frontmatter; `parts` lists, in order, the part files that compose the artifact's body. Identity is `meta.id` (a UUID); the readable rdid and the folder path live in the cookbook's index.json (index.schema.json), never here. The `type` enum and the per-type `required` clauses in `meta.allOf` are generated from adtoolkit's type registry (`lib/cookbook_engine/registry.py`) by `tools/cookr/scripts/generate_schemas.py`. In `meta.allOf` the generator owns the entries whose `if` tests `type` alone and replaces them as a set on every run, so one of those written or edited by hand is lost; every other entry is hand-written and passes through untouched. `cookbook_engine`'s `artifact_types.py` checks the per-type section rules this schema cannot express.",
+  "description": "Schema for artifact.json — the manifest of a cookbook artifact source folder (cookr format 2). `meta` holds what a compiled doc shows as YAML frontmatter; `parts` lists, in order, the part files that compose the artifact's body. Identity is `meta.id` (a UUID); the readable rdid and the folder path live in the cookbook's index.json (index.schema.json), never here. The `type` enum and the per-type `required` clauses in `meta.allOf` are generated from adtoolkit's type registry (`lib/cookbook_engine/registry.py`) by `tools/cookbook-upkeep/scripts/generate_schemas.py`. In `meta.allOf` the generator owns the entries whose `if` tests `type` alone and replaces them as a set on every run, so one of those written or edited by hand is lost; every other entry is hand-written and passes through untouched. `cookbook_engine`'s `artifact_types.py` checks the per-type section rules this schema cannot express.",
   "type": "object",
   "required": [
     "format",
@@ -153,7 +153,7 @@
       "minLength": 16
     },
     "routes": {
-      "description": "skill-router routes for the compiled `skill` target, replacing the derived ones (cookr core/skill.py). Each is tiers separated by `/`, synonyms within a tier by `,`.",
+      "description": "skill-router routes for the compiled `skill` target, replacing the derived ones (adtoolkit's `lib/cookbook_engine/skill.py`). Each is tiers separated by `/`, synonyms within a tier by `,`.",
       "type": "array",
       "minItems": 1,
       "items": {
@@ -194,7 +194,7 @@
             "type": "string"
           },
           "role": {
-            "description": "What the part is for, so the skills compiled from the artifact can pick their parts by role. Optional: a part with no role is compiled as it always was. The values are `ROLES` in adtoolkit's `lib/cookbook_engine/artifact.py`; this list is hand-written, so keep it in step with that one. cookr's `core/roles.py` checks what this schema does not: the intro and the history never carry a role, and in an artifact where any part has a role every other part has one.",
+            "description": "What the part is for, so the skills compiled from the artifact can pick their parts by role. Optional: a part with no role is compiled as it always was. The values are `ROLES` in adtoolkit's `lib/cookbook_engine/artifact.py`; this list is hand-written, so keep it in step with that one. adtoolkit's `lib/cookbook_engine/roles.py` checks what this schema does not: the intro and the history never carry a role, and in an artifact where any part has a role every other part has one.",
             "enum": [
               "rules",
               "review-focus",

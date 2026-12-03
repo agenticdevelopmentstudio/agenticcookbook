@@ -92,7 +92,7 @@ def stamped(d: Path, n: int = 1, fmt: int | None = FORMAT) -> None:
 
 
 # cookr is the installed command, not part of the repo (it lives in adtoolkit,
-# tools/cookr/). The tests never run the real one: $COOKR_CMD names no command
+# the command in tools/cookr/). The tests never run the real one: $COOKR_CMD names no command
 # until a test installs a stand-in that answers `--version`.
 _FAKES = Path(tempfile.mkdtemp(prefix="fake-cookr-"))
 atexit.register(shutil.rmtree, _FAKES, ignore_errors=True)      # nothing of a run stays in $TMPDIR

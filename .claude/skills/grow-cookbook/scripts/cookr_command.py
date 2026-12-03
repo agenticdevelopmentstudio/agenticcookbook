@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """The cookr every grow-cookbook script runs: the installed `cookr` command.
 
-cookr is not part of this repo. It lives in adtoolkit (`tools/cookr/`), and
-adtoolkit's `./install` puts the `cookr` command in `~/.local/bin`. The skill
-runs that command under `$COOKR_PY`:
+cookr is not part of this repo. It lives in adtoolkit: the command is
+`tools/cookr/`, and its code is the engine (`lib/cookbook_engine/`) and the
+three tools whose subcommands it runs (`tools/cookbook-recipes`,
+`tools/cookbook-upkeep`, `tools/cookbook-skills`). adtoolkit's `./install`
+puts the `cookr` command in `~/.local/bin`. The skill runs that command under
+`$COOKR_PY`:
 
     $COOKR_PY -P <cookr> -p <repo> <command>
 
@@ -14,8 +17,9 @@ names cookr takes (run_gaps.py, stage_status.py, write_brief.py), else
     $COOKR_PY cookr_command.py [--cookr PATH]
 
 prints JSON `{"cookr", "version", "package"}`: the command's path, what
-`--version` answers, and the folder holding its `cookr` package (null when
-the command runs one `$COOKR_PY` imports from its own environment). Exits 2,
+`--version` answers, and the folder holding the `cookbook_engine` package it
+runs (null when the command is not laid out as adtoolkit lays it out, and
+`$COOKR_PY` must import the engine from its own environment). Exits 2,
 with one line on stderr, when there is no cookr command. Stdlib only.
 """
 
@@ -31,8 +35,9 @@ import sys
 from pathlib import Path
 
 ENV = "COOKR_CMD"
+ENGINE = "cookbook_engine"      # the package of adtoolkit's shared lib/ that holds cookr's engine
 MISSING = ("no `cookr` command: adtoolkit's ./install puts it in ~/.local/bin (cookr lives in adtoolkit, "
-           f"tools/cookr/); or name it with ${ENV}")
+           f"the command in tools/cookr/); or name it with ${ENV}")
 
 
 def find(given: str | os.PathLike | None = None) -> Path | None:
@@ -57,17 +62,21 @@ def use(given: str | os.PathLike | None) -> None:
 
 
 def package_dir(command: str | os.PathLike) -> Path | None:
-    """The folder holding the `cookr` package the command at `command` runs,
-    as adtoolkit lays a tool out: `lib/` beside the command's `bin/` in a
-    checkout (`tools/cookr/bin/cookr`), or the installed tool tree beside the
-    `bin/` it was installed to (`~/.local/lib/adtoolkit/tools/cookr/lib`); or
-    `_cookr_pkg/` beside the command, where the installer this repo once had
-    put it. None when none of them holds it: the command then runs a cookr
-    its own python imports (a pip-installed one), and so must the caller."""
+    """The folder holding the `cookbook_engine` package the command at
+    `command` runs, as adtoolkit lays its kit out: the kit's shared `lib/`,
+    three levels above the command in a checkout (`<checkout>/lib` for
+    `<checkout>/tools/cookr/bin/cookr`; the tree `./install` copies has the
+    same shape), or `<prefix>/lib/adtoolkit/lib` for the command installed to
+    `<prefix>/bin` (`~/.local/lib/adtoolkit/lib`). None when neither holds the
+    engine: the caller's python must then import it from its own
+    environment."""
     here = Path(command).resolve().parent
-    above = here.parent
-    for lib in (above / "lib", above / "lib" / "adtoolkit" / "tools" / "cookr" / "lib", here / "_cookr_pkg"):
-        if (lib / "cookr").is_dir():
+    candidates = []
+    if here.parent.parent.name == "tools":
+        candidates.append(here.parent.parent.parent / "lib")
+    candidates.append(here.parent / "lib" / "adtoolkit" / "lib")
+    for lib in candidates:
+        if (lib / ENGINE / "__init__.py").is_file():
             return lib
     return None
 

@@ -14,7 +14,7 @@
       "paths": [".pre-commit-hooks.yaml"],
       "depends_on": [],
       "shared": false,
-      "holds": "Root-level hook definitions, listed by exact name: .pre-commit-hooks.yaml (the cookbook-validate/cookbook-lint pre-commit hook definitions, running the installed `cookr`, consumed by downstream repos). The repo ships no installer: `cookr` lives in adtoolkit (`tools/cookr/`) and adtoolkit's `./install` installs it."
+      "holds": "Root-level hook definitions, listed by exact name: .pre-commit-hooks.yaml (the cookbook-validate/cookbook-lint pre-commit hook definitions, running the installed `cookr`, consumed by downstream repos). The repo ships no installer: `cookr` lives in adtoolkit (the command in `tools/cookr/`, its code in `lib/cookbook_engine/` and the three `tools/cookbook-*` tools) and adtoolkit's `./install` installs it."
     },
     {
       "name": "docs",

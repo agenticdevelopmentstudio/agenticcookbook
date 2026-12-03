@@ -12,7 +12,8 @@ against what the indexing engine would generate now.
 
 ## Setup
 
-1. Install the CLI: `cookr` lives in the adtoolkit repo (`tools/cookr/`); run
+1. Install the CLI: `cookr` lives in the adtoolkit repo (the command in `tools/cookr/`,
+   its code in `lib/cookbook_engine/` and the three `tools/cookbook-*` tools); run
    adtoolkit's `./install`, which puts `cookr` in `~/.local/bin`.
    Verify with `command -v cookr`.
 2. In the repo that contains your cookbook, install pre-commit

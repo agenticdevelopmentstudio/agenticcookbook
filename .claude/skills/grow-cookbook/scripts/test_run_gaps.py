@@ -28,13 +28,14 @@ from reference_format import REFERENCE_FORMAT as FORMAT  # noqa: E402
 import stage_status  # noqa: E402
 
 # The installed cookr command ($COOKR_CMD, else `cookr` on PATH): cookr lives in
-# adtoolkit (tools/cookr/), and adtoolkit's ./install puts it in ~/.local/bin.
+# adtoolkit (the command in tools/cookr/, the engine in lib/cookbook_engine/),
+# and adtoolkit's ./install puts it in ~/.local/bin.
 CLI = cookr_command.find()
 _LIB = cookr_command.package_dir(CLI) if CLI else None
 AREA = "implementing/sec"
 
 pytestmark = pytest.mark.skipif(
-    _LIB is None or subprocess.run([sys.executable, "-c", "import cookr"],
+    _LIB is None or subprocess.run([sys.executable, "-c", "import cookbook_engine.gaps"],
                                    env={**os.environ, "PYTHONPATH": str(_LIB)},
                                    capture_output=True).returncode != 0,
     reason="no installed cookr (adtoolkit's ./install, or $COOKR_CMD), or it does not import under this "
@@ -650,7 +651,7 @@ def test_a_failed_cookr_run_exits_2_and_keeps_the_previous_file(tmp_path, capsys
 
 
 def test_cookr_pieces_raises_when_cookr_cannot_cut(tmp_path):
-    # 1.4.20 Nit 3: a command with no cookr package beside it, or no command
+    # 1.4.20 Nit 3: a command with no cookbook_engine package beside it, or no command
     # at all, is a failure, never "no pieces".
     f = tmp_path / "x.txt"
     f.write_text("One sentence long enough to be measured by cookr here.\n")
