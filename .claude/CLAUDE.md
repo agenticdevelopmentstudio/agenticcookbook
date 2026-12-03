@@ -37,7 +37,7 @@ The other direction is generated too. In `references/artifact.schema.json` the `
 
 ## Cookbook Artifacts
 
-A **cookbook artifact** is any content item in the cookbook: a principle, guideline, ingredient, or recipe. Each artifact is a standalone markdown file with YAML frontmatter, named requirements, and a change history. See `guide/introduction/glossary.md` for the full definition.
+A **cookbook artifact** is any content item in the cookbook: a principle, guideline, ingredient, or recipe, or a topic entry of a design standard (type `standard`; this cookbook holds the topic catalogue, `cookbook/standards/catalogue.json`, and no standard of its own). Each artifact is a standalone markdown file with YAML frontmatter, named requirements, and a change history. See `guide/introduction/glossary.md` for the full definition.
 
 | Type | Count | Path | Description |
 |------|-------|------|-------------|
