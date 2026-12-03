@@ -87,17 +87,15 @@ stages before it wrote, so any stage can be re-run alone. A stage whose input
 file is missing stops and names the stage that writes it.
 
 **The cookr this skill runs** is the installed `cookr` command, run under
-`$COOKR_PY`. cookr is not part of this repo: it lives in adtoolkit
-(`tools/cookr/`), and adtoolkit's `./install` puts the command in `~/.local/bin`.
+`$COOKR_PY` (where it comes from: `references/tools.md`, *The cookr command*):
 
 ```
 $COOKR_PY -P <cookr> -p <repo> <command>
 ```
 
-`<cookr>` is that command's path, written out: what `command -v cookr` prints,
-or `$COOKR_CMD` when it is set (`scripts/cookr_command.py` prints the one the
-scripts use). With no `cookr` command, stop and say so: adtoolkit's `./install`
-installs it. Below, `cookr <command>` always means that whole line. cookr may be run from any
+`<cookr>` is that command's path, written out: `$COOKR_CMD` when it is set, else
+what `command -v cookr` prints. With no `cookr` command, stop and say so. Below,
+`cookr <command>` always means that whole line. cookr may be run from any
 directory: an artifact path below, relative to `<repo>`, resolves against the `-p <repo>`
 the line carries, and an absolute path works too. Any other file argument, such
 as `roles gaps --against <file>`, resolves against the current directory like
@@ -111,8 +109,7 @@ $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/stage_status.py --area <area> --workspace 
 (no `cookbook/` directory), so `<repo>` was derived
 wrongly. It prints JSON:
 - `cookr`: the installed cookr's version (what `<cookr> --version` answers;
-  null with no `cookr` command) and
-  whether it is at least 0.21.4. **When `cookr.ok` is false, stop**: say
+  null with no `cookr` command) and whether it is at least 0.21.4. **When `cookr.ok` is false, stop**: say
   "the installed cookr is `<version>`; /grow-cookbook needs 0.21.4 or later"
   and do nothing else. An older cookr has no `roles gaps`, which stage 1
   measures with, and before 0.19.5 no Research check, so `validate` would

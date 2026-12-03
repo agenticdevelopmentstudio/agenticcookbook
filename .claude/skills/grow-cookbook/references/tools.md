@@ -42,6 +42,14 @@ whole from the topic's reviewer and review-verifier skills (no
 `_Cookbook guidance` line marks them), so they are not the speciality's own
 text, and the row's `copied` names them.
 
+## The cookr command
+
+cookr is not part of this repo: it lives in adtoolkit (`tools/cookr/`), and
+adtoolkit's `./install` puts the `cookr` command in `~/.local/bin`. The skill
+runs that command under `$COOKR_PY`. `scripts/cookr_command.py` prints the
+one the scripts use: `--cookr` where a script is given it, else `$COOKR_CMD`,
+else `cookr` on PATH. With none, adtoolkit's `./install` installs it.
+
 ## The prompt filler
 
 The filler puts in today's date, the privacy line (no personal names, email
