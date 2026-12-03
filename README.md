@@ -108,7 +108,7 @@ my-app-cookbook/
     └── research/               # design research and evaluations
 ```
 
-See `references/cookbook.schema.json` for the manifest's JSON Schema (format 2: every manifest carries `format`, `id` and `rdid`), `references/index.schema.json` for `index.json`, `references/artifact.schema.json` for an artifact's `artifact.json`, and `references/cookr-config.schema.json` for a repo's `.cookr.json`. A complete example lives at `references/examples/my-document-editor-cookbook/`.
+See `references/cookbook.schema.json` for the manifest's JSON Schema (format 2: every manifest carries `format`, `id` and `rdid`), `references/index.schema.json` for `index.json`, `references/artifact.schema.json` for an artifact's `artifact.json`, and `references/cookr-config.schema.json` for a repo's `.cookr.json`. The type list in `artifact.schema.json` (with its per-type `required` clauses) and the kind list in `index.schema.json` are generated from adtoolkit's type registry by its `tools/cookr/scripts/generate_schemas.py`; change them there, not by hand. A complete example lives at `references/examples/my-document-editor-cookbook/`.
 
 ## Where cookr comes from
 
