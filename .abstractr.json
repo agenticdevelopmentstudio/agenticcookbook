@@ -32,10 +32,10 @@
     },
     {
       "name": "repo-meta",
-      "paths": [".claude/", ".gitignore", "README.md", "LICENSE"],
+      "paths": [".claude/", ".gitignore", "README.md", "LICENSE", "VERSION", ".versionr.json"],
       "depends_on": [],
       "shared": false,
-      "holds": "How this repo is worked on rather than what it publishes: the project CLAUDE.md, its rules/ and skills/ (add-artifact, approve-artifact, create-artifact, install-cookbook-global, lint-artifact, repair-cookbook) and settings.json, git's ignore file, the repo-root README, and LICENSE."
+      "holds": "How this repo is worked on rather than what it publishes: the project CLAUDE.md, its rules/ and skills/ (add-artifact, approve-artifact, create-artifact, install-cookbook-global, lint-artifact, repair-cookbook) and settings.json, git's ignore file, the repo-root README, LICENSE, and versionr's two files: VERSION (the repo's version) and .versionr.json (the products and where each keeps its version)."
     }
   ],
   "rules": {
