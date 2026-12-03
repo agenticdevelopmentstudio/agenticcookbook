@@ -547,9 +547,13 @@ def cookr_pieces(file: str, cookr_py: str, cli: Path | None) -> list[list]:
     # -P: never the working directory on the path (G44), and a fixed cwd too
     r = subprocess.run([cookr_py, "-P", "-c", code, file], capture_output=True, text=True, env=env,
                        cwd=HERE)
-    if r.returncode != 0 and lib is None and "No module named 'cookbook_engine" in r.stderr:
-        raise ValueError(f"cookr could not cut {file}: no cookbook_engine package beside {cli}, and {cookr_py} imports "
-                         "none (is it the cookr that adtoolkit's ./install installs?)")
+    if r.returncode != 0 and "No module named 'cookbook_engine" in r.stderr:
+        # the engine is missing, not the python: never the $COOKR_PY hint
+        if lib is None:
+            raise ValueError(f"cookr could not cut {file}: no cookbook_engine package beside {cli}, and {cookr_py} "
+                             "imports none (is it the cookr that adtoolkit's ./install installs?)")
+        raise ValueError(f"cookr could not cut {file}: the cookr at {cli} is older than this skill: {lib} holds no "
+                         "cookbook_engine.gaps (run adtoolkit's ./install again)")
     if r.returncode != 0:
         raise ValueError(f"cookr could not cut {file}: {(r.stderr.strip().splitlines() or ['?'])[-1]}"
                          + python_hint(r.stderr, cookr_py))

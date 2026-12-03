@@ -664,6 +664,21 @@ def test_cookr_pieces_raises_when_cookr_cannot_cut(tmp_path):
         ["One sentence long enough to be measured by cookr here.", True]]
 
 
+def test_cookr_pieces_names_a_cookr_older_than_the_engine(tmp_path):
+    # an engine with no gaps module (a cookr installed before the cut moved
+    # into cookbook_engine) is named as that, never as a python that cannot
+    # run cookr
+    f = tmp_path / "x.txt"
+    f.write_text("One sentence long enough to be measured by cookr here.\n")
+    kit = tmp_path / "adtoolkit"
+    (kit / "lib" / "cookbook_engine").mkdir(parents=True)
+    (kit / "lib" / "cookbook_engine" / "__init__.py").write_text("")
+    (kit / "tools" / "cookr" / "bin").mkdir(parents=True)
+    with pytest.raises(ValueError) as e:
+        run_gaps.cookr_pieces(str(f), sys.executable, kit / "tools" / "cookr" / "bin" / "cookr")
+    assert "older than this skill" in str(e.value) and "hint:" not in str(e.value)
+
+
 def test_a_building_file_cookr_cannot_cut_is_a_failed_speciality(tmp_path, capsys, monkeypatch):
     # 1.4.20 Nit 3: the failure names the speciality under `speciality`, not
     # `topic`, and exits 2.
