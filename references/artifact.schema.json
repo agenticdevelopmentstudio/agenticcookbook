@@ -192,6 +192,19 @@
           },
           "heading": {
             "type": "string"
+          },
+          "role": {
+            "description": "What the part is for, so the skills compiled from the artifact can pick their parts by role. Optional: a part with no role is compiled as it always was. The values are `ROLES` in adtoolkit's `lib/cookbook_engine/artifact.py`; this list is hand-written, so keep it in step with that one. cookr's `core/roles.py` checks what this schema does not: the intro and the history never carry a role, and in an artifact where any part has a role every other part has one.",
+            "enum": [
+              "rules",
+              "review-focus",
+              "review-bar",
+              "build-bar",
+              "how-to",
+              "examples",
+              "rationale",
+              "references"
+            ]
           }
         }
       }
