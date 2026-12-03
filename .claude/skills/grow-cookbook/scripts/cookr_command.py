@@ -7,7 +7,8 @@ runs that command under `$COOKR_PY`:
 
     $COOKR_PY -P <cookr> -p <repo> <command>
 
-`<cookr>` is the command's path: `--cookr` where a script takes it, else
+`<cookr>` is the command's path: `--cookr`, which every script that runs or
+names cookr takes (run_gaps.py, stage_status.py, write_brief.py), else
 `$COOKR_CMD`, else `cookr` on PATH (`command -v cookr`).
 
     $COOKR_PY cookr_command.py [--cookr PATH]
@@ -45,6 +46,14 @@ def find(given: str | os.PathLike | None = None) -> Path | None:
         return Path(os.path.abspath(os.path.expanduser(named)))
     on_path = shutil.which("cookr")
     return Path(os.path.abspath(on_path)) if on_path else None
+
+
+def use(given: str | os.PathLike | None) -> None:
+    """Make a script's `--cookr` the command every later find() returns, in
+    this process and the ones it starts: it becomes $COOKR_CMD, written
+    absolute. Nothing changes when `given` is empty."""
+    if given:
+        os.environ[ENV] = str(find(given))
 
 
 def package_dir(command: str | os.PathLike) -> Path | None:

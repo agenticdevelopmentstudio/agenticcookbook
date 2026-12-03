@@ -10,7 +10,7 @@
 Every prompt the skill dispatches is a template in prompts/ with `{{name}}`
 placeholders; this fills it. Each fill carries today's date, the privacy line
 and the exact cookr line (`<python> -P <cookr> -p <repo>`, `<cookr>` being the
-installed cookr command: $COOKR_CMD, else `cookr` on PATH; cookr_command.py; with
+installed cookr command: `--cookr PATH` where --repo is taken, else $COOKR_CMD, else `cookr` on PATH; cookr_command.py; with
 no cookr command a fill is an error, exit 2); `{{criteria}}` is prompts/criteria.md, the review criteria, filled
 in place. A placeholder left unfilled is an error (exit 2), never a blank.
 
@@ -367,6 +367,7 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("topic_dir", type=Path)
         p.add_argument("--repo", required=True)
         p.add_argument("--cookr-py", default=os.environ.get("COOKR_PY"), required="COOKR_PY" not in os.environ)
+        p.add_argument("--cookr", help="the installed cookr command (default: $COOKR_CMD, else `cookr` on PATH)")
         p.add_argument("--today")
 
     p = sub.add_parser("prompt")
@@ -402,6 +403,7 @@ def main(argv: list[str] | None = None) -> int:
         args.cookr_py = os.path.expanduser(args.cookr_py)
         if os.sep in args.cookr_py:
             args.cookr_py = os.path.abspath(args.cookr_py)
+        cookr_command.use(args.cookr)
         if cookr_command.find() is None:      # before `write --restart` moves anything
             print(f"error: {cookr_command.MISSING}", file=sys.stderr)
             return 2

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Where an area stands in /grow-cookbook: which stage files exist, per topic.
 
-    stage_status.py <area> [--workspace DIR] [--repo DIR]
+    stage_status.py <area> [--workspace DIR] [--repo DIR] [--cookr PATH]
 
 <area> is the area's path below cookbook/guidelines/. A relative DIR is
 relative to the current directory; --workspace defaults to
@@ -169,7 +169,8 @@ into another area, and every artifact this plan and another both keep (Action
 `kept`): `{"kind": "double-keep", "topic", "plans", "artifact", "why"}`.
 
 `cookr` is the installed cookr's version (what the `cookr` command answers
-`--version` with; cookr_command.py finds the command); `ok` is false below
+`--version` with; cookr_command.py finds the command: `--cookr`, else
+$COOKR_CMD, else `cookr` on PATH); `ok` is false below
 MINIMUM, or with no cookr command, and /grow-cookbook stops then.
 
 `next` is the first stage a topic still owes, but "plan" for every topic until
@@ -234,8 +235,8 @@ def _version(text: str) -> tuple[int, ...]:
 
 
 def cookr() -> dict:
-    """The installed cookr's version (cookr_command.py: $COOKR_CMD, else
-    `cookr` on PATH), and whether it is at least MINIMUM."""
+    """The installed cookr's version (cookr_command.py: `--cookr`, else
+    $COOKR_CMD, else `cookr` on PATH), and whether it is at least MINIMUM."""
     version = cookr_command.version(cookr_command.find())
     return {"version": version, "minimum": MINIMUM,
             "ok": version is not None and _version(version) >= _version(MINIMUM)}
@@ -2237,8 +2238,10 @@ def main(argv: list[str] | None = None) -> int:
                          "--check --hints --digest and stage_status.py --digest, in that order; an old one is first "
                          "saved as A/first-check-before-<this skill version>.txt (gapfix13, G262, G267)")
     ap.add_argument("--repo", help="default: the nearest cookbook at or above this directory (repo_path.py)")
+    ap.add_argument("--cookr", help="the installed cookr command (default: $COOKR_CMD, else `cookr` on PATH)")
     a = ap.parse_args(argv)
     a.area = area_arg(ap, a)
+    cookr_command.use(a.cookr)
     # A relative path is relative to the current directory, as any shell file
     # argument is; both are made absolute here so `dir` names one place.
     try:
