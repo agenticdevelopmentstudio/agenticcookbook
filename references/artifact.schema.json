@@ -166,12 +166,12 @@
       "type": "string"
     },
     "twin_differs": {
-      "description": "Why this guideline says something different from its twins under other use cases (cookr core/twins.py). Absent: it must say the same.",
+      "description": "Why this guideline says something different from its twins under other use cases (adtoolkit's `lib/cookbook_engine/twins.py`). Absent: it must say the same.",
       "type": "string",
       "minLength": 1
     },
     "informational": {
-      "description": "Why this guideline states no MUST/SHOULD/MAY rule (cookr core/twins.py). Absent: it must state one.",
+      "description": "Why this guideline states no MUST/SHOULD/MAY rule (adtoolkit's `lib/cookbook_engine/twins.py`). Absent: it must state one.",
       "type": "string",
       "minLength": 1
     },
