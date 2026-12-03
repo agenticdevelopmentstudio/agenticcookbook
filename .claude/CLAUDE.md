@@ -32,6 +32,8 @@ README.md                # human-facing documentation
 
 cookr carries committed copies of some of this repo's content: the compiled `cookbook/principles`, `guide/introduction/conventions.md` and `glossary.md`, the two `_template.md` files under `cookbook/ingredients/` and `cookbook/recipes/`, the guidelines `cookbook/guidelines/cookbook/recipe-quality` and `cookbook/guidelines/implementing/ui/platform-design-languages`, and `tbd/compliance/*.md`. After changing any of those here, run `python3 tools/cookr/scripts/materialize_references.py <this repo>` in an adtoolkit checkout and commit the result there.
 
+The other direction is generated too. In `references/artifact.schema.json` the `type` enum and the whole of `meta.allOf`, and in `references/index.schema.json` the `kind` enum, come from adtoolkit's type registry (`lib/cookbook_engine/registry.py`). Never edit those by hand: change the registry, run `python3 tools/cookr/scripts/generate_schemas.py <this repo>` in an adtoolkit checkout, and commit what it writes here. The same command with `--check` writes nothing and exits 1 when a schema has drifted.
+
 ## Cookbook Artifacts
 
 A **cookbook artifact** is any content item in the cookbook: a principle, guideline, ingredient, or recipe. Each artifact is a standalone markdown file with YAML frontmatter, named requirements, and a change history. See `guide/introduction/glossary.md` for the full definition.
