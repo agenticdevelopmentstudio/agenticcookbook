@@ -144,17 +144,19 @@ The cookbook's public-facing website (React 19, TypeScript, Tailwind CSS 4) and 
 
 ```
 cookbook/                # cookbook content root
-  introduction/          # getting started, conventions, glossary
   principles/            # 44 engineering principles
   guidelines/            # 296 use-case-organized guidelines
   ingredients/           # atomic component specs (building blocks)
   recipes/               # compositions of ingredients into features
   standards/             # catalogue.json: the topics every design standard answers (no standard here)
+  index.md               # table of contents
+guide/
+  introduction/          # getting started, conventions, glossary
+  appendix/              # research materials
+references/              # external best-practices links, schemas (standard and standard-catalogue among them), examples
+tbd/
   compliance/            # 10 compliance categories (81 checks)
   workflows/             # 6 workflow specs (plan, implement, verify, review)
-  reference/             # external best-practices links, schemas (standard and standard-catalogue among them), examples
-  appendix/              # research materials
-  index.md               # table of contents
 README.md                # this file
 ```
 
