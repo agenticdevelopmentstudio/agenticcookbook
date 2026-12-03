@@ -34,7 +34,8 @@
           "settles": {
             "type": "string",
             "minLength": 1,
-            "description": "One line saying what an entry for this topic settles"
+            "pattern": "\\S",
+            "description": "One line saying what an entry for this topic settles. Not blank: cookr refuses one that is only whitespace."
           }
         }
       }
