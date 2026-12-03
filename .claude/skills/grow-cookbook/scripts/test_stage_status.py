@@ -5,10 +5,12 @@
 
 from __future__ import annotations
 
+import atexit
 import json
 import os
 import pytest
 import re
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -93,12 +95,18 @@ def stamped(d: Path, n: int = 1, fmt: int | None = FORMAT) -> None:
 # tools/cookr/). The tests never run the real one: $COOKR_CMD names no command
 # until a test installs a stand-in that answers `--version`.
 _FAKES = Path(tempfile.mkdtemp(prefix="fake-cookr-"))
+atexit.register(shutil.rmtree, _FAKES, ignore_errors=True)      # nothing of a run stays in $TMPDIR
 NO_COOKR = str(_FAKES / "none" / "cookr")
+_env = None      # the running test's monkeypatch: $COOKR_CMD is only ever set through it
 
 
 @pytest.fixture(autouse=True)
 def _no_installed_cookr(monkeypatch):
-    monkeypatch.setenv("COOKR_CMD", NO_COOKR)      # restored after each test, whatever it set since
+    global _env
+    monkeypatch.setenv("COOKR_CMD", NO_COOKR)
+    _env = monkeypatch
+    yield
+    _env = None      # a caller outside a test of this module fails, rather than leaving $COOKR_CMD set
 
 
 def cookr_skill(repo: Path, version="0.21.4") -> None:
@@ -107,7 +115,7 @@ def cookr_skill(repo: Path, version="0.21.4") -> None:
     f = _FAKES / version / "cookr"
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(f'print("cookr {version}")\n', encoding="utf-8")
-    os.environ["COOKR_CMD"] = str(f)
+    _env.setenv("COOKR_CMD", str(f))
 
 
 def run(repo: Path) -> dict:
@@ -174,7 +182,7 @@ def test_the_status_says_whether_the_installed_cookr_is_new_enough(tmp_path):
     for old in ("0.21.3", "0.21.2", "0.21.1", "0.21.0", "0.20.2", "0.19.5"):
         cookr_skill(tmp_path, old)
         assert run(tmp_path)["cookr"] == {"version": old, "minimum": "0.21.4", "ok": False}
-    os.environ["COOKR_CMD"] = NO_COOKR      # no cookr command at all
+    _env.setenv("COOKR_CMD", NO_COOKR)      # no cookr command at all
     assert run(tmp_path)["cookr"] == {"version": None, "minimum": "0.21.4", "ok": False}
 
 
