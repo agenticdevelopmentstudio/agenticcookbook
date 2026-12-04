@@ -661,14 +661,19 @@ def test_a_failed_cookr_run_exits_2_and_keeps_the_previous_file(tmp_path, capsys
     assert out["building"][0]["partial"] == ["authz"]     # M2: figures without authz are not the area's
 
 
-def test_cookr_pieces_raises_when_cookr_cannot_cut(tmp_path):
+def test_cookr_pieces_raises_when_cookr_cannot_cut(tmp_path, monkeypatch):
     # 1.4.20 Nit 3: a command with no cookbook_engine package beside it, or no command
     # at all, is a failure, never "no pieces".
     f = tmp_path / "x.txt"
     f.write_text("One sentence long enough to be measured by cookr here.\n")
     (tmp_path / "empty" / "bin").mkdir(parents=True)
-    with pytest.raises(ValueError):
-        run_gaps.cookr_pieces(str(f), sys.executable, tmp_path / "empty" / "bin" / "cookr")
+    with monkeypatch.context() as m:
+        # a copy of the command anywhere else runs the engine installed at
+        # ~/.local/lib/adtoolkit/lib (cookr_command.package_dir): a home with
+        # no kit, or the host's installed adtoolkit would answer for it
+        m.setenv("HOME", str(tmp_path / "home"))
+        with pytest.raises(ValueError):
+            run_gaps.cookr_pieces(str(f), sys.executable, tmp_path / "empty" / "bin" / "cookr")
     with pytest.raises(ValueError):
         run_gaps.cookr_pieces(str(f), sys.executable, None)
     assert run_gaps.cookr_pieces(str(f), sys.executable, CLI) == [
