@@ -137,7 +137,7 @@
                 "type": "object",
                 "description": "The unit's record against its design standard, written by `cookr standard record`. Absent: the unit was never looked at. A key is a topic that applies. Null: not yet judged against it. An object: judged to conform, with the topic's digest in the resolved standard and the location's hash at the judging.",
                 "propertyNames": {
-                  "pattern": "^[a-z0-9-]+$"
+                  "pattern": "^[a-z0-9][a-z0-9-]*$"
                 },
                 "additionalProperties": {
                   "oneOf": [
