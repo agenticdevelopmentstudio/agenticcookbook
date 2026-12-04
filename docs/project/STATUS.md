@@ -1,6 +1,6 @@
 # Status — compiled artifacts and routed skills
 
-*Updated:* 2026-12-03 (cookr moved to adtoolkit); before that 2026-11-20 (PR #87). *Derives from:* `226f310` (PR #64, agenticcookbook),
+*Updated:* 2026-12-04 (design standards: the catalogue and schemas, `936434d9..aeb02c2f`); 2026-12-03 (cookr moved to adtoolkit); before that 2026-11-20 (PR #87). *Derives from:* `226f310` (PR #64, agenticcookbook),
 `2ac4109` (PR #2, skill-router), PR #66 (`revise-corpus-conformance`),
 PR #72 (`dd2e4670`, `44c510bf`), PR #74 (`689ab01`, `e75c550`), PR #78
 (`48d460aa`, `40c02a7f`, `63522f3f`), `52df843b` (cookr 0.13.1), and
@@ -14,6 +14,24 @@ path and `./install` below describes the repo as it was on that entry's date. A
 machine's cookbook locations moved from `~/.cookr/locations.json` to
 `~/.adtoolkit/cookr.json`; the compiled sets and the install receipt stay
 under `~/.cookr`.
+
+**2026-12-03/04: design standards.** A design standard is a project's
+settled answers, topic by topic, to how its product is built, as a new
+artifact type, `standard`. The design, and what was built for it phase by
+phase, is in adtoolkit at `docs/designs/design-standards.md`; the tools are
+adtoolkit's (`standard-conformance`, `standard-lookup`, `standard-author`).
+This repo holds the bottom layer and no standard of its own: the topic
+catalogue every standard answers, `cookbook/standards/catalogue.json` (fifteen
+topics), and the two hand-written schemas, `references/standard.schema.json`
+and `references/standard-catalogue.schema.json`. `references/index.schema.json`
+gained an implementation row's `topics` record, which `cookr standard record`
+writes; `README.md`, `.claude/CLAUDE.md` and
+`guide/introduction/glossary.md` describe all of it. In adtoolkit the
+`development-playbook` now builds from a repo's standard and the contract's
+judge checks its rules. One step is open there: marking an answered topic
+`open` for a gap found while building is refused (`status-drops-rules`,
+criterion 7.4 of the design-standards contract), and the fix is with the
+owner.
 
 Read this first to resume the work. The design lives in the
 [plan](../superpowers/plans/2026-10-03-compiled-artifacts-and-skills.md) and the
