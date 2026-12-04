@@ -93,13 +93,13 @@ file is missing stops and names the stage that writes it.
 $COOKR_PY -P <cookr> -p <repo> <command>
 ```
 
-`<cookr>` is that command's path, written out: `$COOKR_CMD` when it is set, else
-what `command -v cookr` prints. With no `cookr` command, stop and say so. Below,
-`cookr <command>` always means that whole line. cookr may be run from any
-directory: an artifact path below, relative to `<repo>`, resolves against the `-p <repo>`
-the line carries, and an absolute path works too. Any other file argument, such
-as `roles gaps --against <file>`, resolves against the current directory like
-any command's file argument, which is why `A` is absolute.
+`<cookr>` is that command's path, written out: `$COOKR_CMD` when it is set, else what `command -v cookr` prints;
+`$COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/cookr_command.py` prints it as JSON, with its version and the folder of
+the engine it runs, and exits 2 when there is none. With no `cookr` command, stop and say so. Below,
+`cookr <command>` always means that whole line. cookr may be run from any directory: an artifact path below,
+relative to `<repo>`, resolves against the `-p <repo>` the line carries, and an absolute path works too. Any
+other file argument, such as `roles gaps --against <file>`, resolves against the current directory like any
+command's file argument, which is why `A` is absolute.
 
 **Where the area stands.** Before every stage, run
 ```
