@@ -17,6 +17,9 @@ import paraphrase_hints  # noqa: E402
 import stage_status  # noqa: E402
 import test_paraphrase_hints as tph  # noqa: E402
 import test_stage_status as tss  # noqa: E402
+# tss.cookr_skill sets $COOKR_CMD through the monkeypatch this autouse fixture
+# hands it; imported here, it runs for this module's tests too
+from test_stage_status import _no_installed_cookr  # noqa: E402,F401
 
 
 def test_every_key_is_kept_and_an_empty_list_prints_as_one():
