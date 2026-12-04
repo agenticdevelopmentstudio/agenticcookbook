@@ -35,7 +35,7 @@ Definitions of terms used throughout the Agentic Developer Cookbook.
 
 **Fragment** — A `#section/item` reference to a specific section or item within the same document. Example: `#requirements/ordered-list`. Links between documents name a whole artifact and carry no fragment.
 
-**Index** — `cookbook/index.json`: one entry per artifact and compliance check, keyed by UUID, holding its kind, rdid, path and implementations, plus a `foreign` cache of the rdids of other cookbooks' artifacts this one links to. Edited only through cookr commands (`update`, `rename`, `implements`, `confirm`).
+**Index** — `cookbook/index.json`: one entry per artifact and compliance check, keyed by UUID, holding its kind, rdid, path and implementations, plus a `foreign` cache of the rdids of other cookbooks' artifacts this one links to. An implementation may also carry `topics`, its record against its design standard. Edited only through cookr commands (`update`, `rename`, `relink`, `implements`, `confirm`, `standard record`).
 
 **Guideline** — A topic-oriented rule that applies during planning and implementation. Covers testing, security, accessibility, internationalization, concurrency, logging, and more. Organized by topic in `cookbook/guidelines/`.
 
