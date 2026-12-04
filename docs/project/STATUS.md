@@ -28,10 +28,12 @@ gained an implementation row's `topics` record, which `cookr standard record`
 writes; `README.md`, `.claude/CLAUDE.md` and
 `guide/introduction/glossary.md` describe all of it. In adtoolkit the
 `development-playbook` now builds from a repo's standard and the contract's
-judge checks its rules. One step is open there: marking an answered topic
-`open` for a gap found while building is refused (`status-drops-rules`,
-criterion 7.4 of the design-standards contract), and the fix is with the
-owner.
+judge checks its rules. A gap found while building on a topic that holds
+rules (criterion 7.4 of the design-standards contract) is now marked
+`reopened`: a fourth status whose rules stay in force, whose note is the
+pending question, and which `references/standard-catalogue.schema.json`
+names. It is built on adtoolkit's branch `design-standards-reopened` and this
+repo's branch of the same name, which land together.
 
 Read this first to resume the work. The design lives in the
 [plan](../superpowers/plans/2026-10-03-compiled-artifacts-and-skills.md) and the
