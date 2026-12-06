@@ -24,13 +24,16 @@ Two outputs for two readers, from one read of research.json:
   questions only: research written before cookr 0.24.0 that no split asks and
   the dedupe keeps).
 - routing.md (`--routing-out`), the author's: `## Replace`, `## Leave out`,
-  `## Slots` and `## Merge` (the merge rule, always present).
+  `## Slots`, `## Merge` (the merge rule, always present) and `## Deduped
+  questions` (`none` when empty).
 
 The dedupe (no question restates a rule on the list): a split's question is
-shown once, with its rule; a legacy open question that names a rule with a
-verdict (its kebab name, or that name with its hyphens read as spaces,
-case-insensitive, at word boundaries) is dropped into `deduped` with the rule
-it names, never silently lost.
+shown once, with its rule; a legacy open question that names a routed rule
+(a contradicted, unsupported, slot or split verdict's; its kebab name, or
+that name with its hyphens read as spaces, case-insensitive, at word
+boundaries) is dropped into `deduped` with the rule it names, and routing.md
+prints it under `## Deduped questions`, never silently lost. A supported or
+new rule is never routed, so a question naming one stays open.
 
 With `--draft` (stage 3 onward), each routed verdict gets a status from the
 draft's `## Rules` and `## Slots`; a verdict's rule name resolves through the
@@ -303,7 +306,8 @@ def build(folder: Path, draft: Path | None = None, renames: Path | None = None) 
         problems += _draft_problems(rules, data.get("verdicts", []), claims, names, aliases, problems,
                                     settled["returned"])
     asked = {s["question"] for s in splits}
-    ruled = [v["rule"] for v in data.get("verdicts", []) if v.get("rule")]
+    ruled = [v["rule"] for v in data.get("verdicts", [])
+             if v.get("rule") and v.get("verdict") in (*routing, "split")]
     open_questions, deduped = [], []
     for q in data.get("open_questions", []):
         if q in asked:
@@ -375,7 +379,8 @@ def render_routing(topic: str, result: dict) -> str:
         out += claims(r)
         if r["prior"]:
             out.append(f"  - the old value, which returns as the team's setting: \"{r['prior']}\"")
-    out += ["", "## Merge", "", MERGE_RULE]
+    out += ["", "## Merge", "", MERGE_RULE, "", "## Deduped questions", ""]
+    out += [f"- {d['question']} (names `{d['rule']}`, routed above)" for d in result["deduped"]] or ["none"]
     return "\n".join(out) + "\n"
 
 

@@ -373,3 +373,29 @@ def test_a_slot_named_only_in_the_citation_is_not_named(tmp_path):
                      "- **slot-ok**: A reviewer MUST check in every 25 steps. (claims: src-e, `review-cadence`)")
     assert statuses(owner_list.build(artifact(tmp_path, "routing"), draft,
                                      ROUTING / "renames.json"))["slot-ok"] == "slot-not-named"
+
+
+# --- f6: only a routed rule dedupes, and a deduped question is printed ---
+
+def _with_supported_logging(tmp_path) -> Path:
+    folder = artifact(tmp_path, "routing")
+    data = json.loads((folder / "research" / "research.json").read_text(encoding="utf-8"))
+    data["verdicts"].append({"rule": "logging", "verdict": "supported", "claims": ["src-s"]})
+    data["open_questions"].append("Should logging include user IDs?")
+    (folder / "research" / "research.json").write_text(json.dumps(data), encoding="utf-8")
+    return folder
+
+
+def test_a_question_naming_a_supported_rule_stays_open(tmp_path):
+    result = owner_list.build(_with_supported_logging(tmp_path))
+    assert "Should logging include user IDs?" in result["open_questions"]
+    assert all(d["rule"] != "logging" for d in result["deduped"])
+    assert "- Should logging include user IDs?" in owner_list.render("routing", result)
+
+
+def test_routing_md_prints_each_deduped_question(tmp_path):
+    result = owner_list.build(artifact(tmp_path, "routing"))
+    text = owner_list.render_routing("routing", result)
+    assert "## Deduped questions" in text
+    assert ("- Whether to keep a 'return kept' rule as a house convention. (names `return-kept`, routed above)"
+            in text)

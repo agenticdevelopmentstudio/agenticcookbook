@@ -105,9 +105,12 @@ for two readers:
 
 **The dedupe.** No question restates a rule on the list: a split's
 question is printed once, under its rule; a legacy open question that
-names a rule with a verdict (its kebab name, or that name with its hyphens
-read as spaces, case-insensitive, at word boundaries) is dropped into the
-JSON's `deduped` list with the rule it names, never silently lost.
+names a routed rule (a contradicted, unsupported, slot or split verdict's;
+its kebab name, or that name with its hyphens read as spaces,
+case-insensitive, at word boundaries) is dropped into the JSON's `deduped`
+list with the rule it names, and routing.md prints it under `## Deduped
+questions`, never silently lost. A question naming a supported or new rule
+stays open.
 
 A split's rule is written at SHOULD, naming both practices and citing
 claims of both sides, until the owner answers.
