@@ -2,11 +2,11 @@
 id: 39931D07-F23F-4980-A055-6916E722A01F
 title: "Guideline Formatting Compliance"
 type: compliance
-version: 2.1.2
+version: 2.2.0
 status: draft
 language: en
 created: 2026-04-04
-modified: 2026-11-16
+modified: 2026-12-06
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
@@ -156,7 +156,7 @@ Every bullet in a `rules` part MUST be a named rule: `- **kebab-name**: … MUST
 
 The guideline MUST keep the research it was written from in `research/` in its folder: `research/research.json`, in the shape of the research-results document (`guidelines/researching/evidence/research-results-document`), and `research/research.md`, the same, readable, under the four question headings in this order: `## Best practices`, `## Known solutions`, `## Platform guidelines`, `## The expert's view`.
 
-Each claim in `research.json`'s `claims` list is the per-claim record: `id` (kebab-case, unique), `question` (`best-practices`, `known-solutions`, `platform-guidelines` or `experts-view`), `claim`, `citations` (each with `title`, `author`, `publisher`, `date`, `url`, `accessed`), `source_type`, `quote`, `generated_by`, `query`, `trust` (`{"score": 0-100, "basis"}`) and `independence` (`multi-independent`, `single` or `uncorroborated`). The `verdicts` list gives each rule checked a verdict, `supported`, `contradicted`, `unsupported` or `new`, and the claims it rests on, at least one; every claim a rule cites MUST be named by a verdict. A rule the research cannot support is recorded as a claim itself, its source the cookbook's own text at the topic's base commit, with an `unsupported` verdict (`contradicted` when the research finds against it) naming that claim; a rule kept for the owner cites it, and `cookr validate` passes it with an `owner-decides` warning naming the rule and the claim.
+Each claim in `research.json`'s `claims` list is the per-claim record: `id` (kebab-case, unique), `question` (`best-practices`, `known-solutions`, `platform-guidelines` or `experts-view`), `claim`, `citations` (each with `title`, `author`, `publisher`, `date`, `url`, `accessed`), `source_type`, `quote`, `generated_by`, `query`, `trust` (`{"score": 0-100, "basis"}`) and `independence` (`multi-independent`, `single` or `uncorroborated`). The `verdicts` list gives each rule checked a verdict, `supported`, `contradicted`, `unsupported`, `new`, `slot` (naming its `slot`) or `split` (its `question` and two or more `sides` of sourced claims), and the claims it rests on, at least one; every claim a rule cites MUST be named by a verdict. An existing rule is recorded as a claim itself, its source the cookbook's own text at the topic's base commit, and old text is never evidence: a `contradicted` rule is replaced from the research's claims, an `unsupported` rule returns to the team word for word through the area's team-return file, a value no source fixes is a `slot` declared in the `slots` part, and sourced claims that disagree are a `split`, the rule at SHOULD naming both sides. `cookr validate` warns `owner-decides` only for a rule citing a split's claim, `prior-rule-kept` for a rule still citing the prior text, and `unlabelled-owner-ruling` for a rule citing an owner ruling without its label.
 
 **Applies when:** always, unless the guideline is listed in `cookbook/research-exempt.json` as a topic written before research-first whose research is still to come.
 
@@ -179,6 +179,7 @@ Each named rule MUST cite the claims of its research it stands on, once, at the 
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 2.2.0 | 2026-12-06 | Mike Fullerton | gf-research-folder: the rules decide: `slot` and `split` verdicts; contradicted rules replaced, unsupported rules returned to the team; `owner-decides` only for a real split, with `prior-rule-kept` and `unlabelled-owner-ruling` |
 | 2.1.2 | 2026-11-16 | Mike Fullerton | gf-research-folder: every verdict names a claim; a rule the research cannot support cites itself as a claim, for the owner; gf-roled-parts: one build-bar line per named rule |
 | 2.1.1 | 2026-11-16 | Mike Fullerton | gf-research-folder: every cited claim has a verdict; gf-rule-cites-research: one citation, ending the rule |
 | 2.1.0 | 2026-11-16 | Mike Fullerton | Roled guidelines: gf-roled-parts, gf-named-rules, gf-research-folder and gf-rule-cites-research |

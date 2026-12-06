@@ -2,11 +2,11 @@
 id: 7a3e1f2c-8b4d-4e6a-9c5f-1d2e3f4a5b6c
 title: "Conventions"
 type: reference
-version: 2.6.0
+version: 2.7.0
 status: accepted
 language: en
 created: 2026-03-27
-modified: 2026-12-01
+modified: 2026-12-06
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
@@ -134,7 +134,7 @@ convert an existing one without losing a word.
 
 ### Roles
 
-A part may carry a `role` in `artifact.json`: `rules`, `how-to`, `examples`,
+A part may carry a `role` in `artifact.json`: `rules`, `slots`, `how-to`, `examples`,
 `review-focus`, `review-bar`, `build-bar`, `rationale` or `references`. The
 intro and the history never carry one. An artifact with no role is compiled as
 it always was. A guideline with roles may live under any use-case folder but
@@ -147,13 +147,18 @@ gives every other part a role, names each rule in its `rules` parts
 `gf-roled-parts` rule of
 [adc.guideline.cookbook.authoring.guideline-formatting](cookbook:99eb40d3-98a6-4213-9fee-f8a62694dba4).
 
+A `slots` part is optional. It declares the values no source fixes, which a
+team's lens sets: one item per slot, ``- `kebab-name`: <what the value is>``,
+each named in backticks by the rule that requires it. The builder and the
+reviewer carry it.
+
 It compiles to four skills, each the intro plus the parts of its roles:
 
 | Skill | Roles | Name |
 |---|---|---|
-| builder | `rules`, `how-to`, `examples` | `<use-case>-<tail>` |
+| builder | `rules`, `slots`, `how-to`, `examples` | `<use-case>-<tail>` |
 | build-verifier | `build-bar` | `verifying-build-<tail>` |
-| reviewer | `rules`, `review-focus` | `reviewing-<tail>` |
+| reviewer | `rules`, `slots`, `review-focus` | `reviewing-<tail>` |
 | review-verifier | `review-bar` | `verifying-review-<tail>` |
 
 The builder keeps the name the artifact would have unroled; the other three
@@ -181,10 +186,23 @@ in the artifact's folder, in `research/`:
   `accessed`), `source_type`, `quote`, `generated_by`, `query`, `trust`
   (`{"score": 0-100, "basis"}`) and `independence` (`multi-independent`,
   `single` or `uncorroborated`). Its `verdicts` list gives each rule
-  checked its verdict, one of `supported`, `contradicted`, `unsupported` or
-  `new`, with the claims it rests on (at least one); every claim a rule
-  cites is named by a verdict. 
-  A rule the research cannot support is recorded as a claim itself, its source the cookbook's own text at the topic's base commit, with an `unsupported` verdict (`contradicted` when the research finds against it) naming that claim; a rule kept for the owner cites it, and `cookr validate` passes it with an `owner-decides` warning naming the rule and the claim.
+  checked its verdict, one of `supported`, `contradicted`, `unsupported`,
+  `new`, `slot` (with the `slot` it names) or `split` (with its `question`
+  and two or more `sides` of sourced claims), with the claims it rests on (at
+  least one); every claim a rule cites is named by a verdict.
+  An existing rule is recorded as a claim itself, its source the cookbook's
+  own text at the topic's base commit. Old text is never evidence (rules 2
+  to 4 of `rule-ownership-and-strength`): a `contradicted` rule is replaced
+  from the research's claims; an `unsupported` rule leaves the guideline
+  and returns to the team word for word, through the area's team-return
+  file; a value no source fixes is a `slot`, and its prior value returns as
+  the team's setting of it; sourced claims that disagree are a `split`, the
+  rule standing at SHOULD naming both sides. `cookr validate` warns, never
+  failing: `owner-decides` only for a rule citing a split's claim, the one
+  question that goes to the owner; `prior-rule-kept` for a rule still citing
+  the prior text, whose topic is re-run under the rules; and
+  `unlabelled-owner-ruling` for a rule citing an owner ruling without its
+  label.
 - `research/research.md`: the same, readable, under four headings in this
   order: `## Best practices`, `## Known solutions`, `## Platform guidelines`,
   `## The expert's view`.
@@ -194,6 +212,12 @@ Each named rule cites the claims it stands on, once, at the end of its bullet:
 citation is provenance, not content: the compiled skills leave it out, and
 `cookr roles lossless` reads a rule without it, so a rule that gains its
 citation is still verbatim.
+
+A rule's name changes only through `cookr roles rename <folder> <old> <new>`,
+which records `old -> new` in the top-level `rule_aliases` of `artifact.json`
+(`{old: current}`; aliases never chain). A verdict or citation that names the
+old name still resolves through it: `cookr roles rule <folder> <name>` prints
+the current name, and exits 1 for a name that is neither a rule nor an alias.
 
 `cookr validate --research <folder>` checks one folder's research alone,
 without its rules' citations: the check at the end of research, before any
@@ -506,6 +530,7 @@ A decision is `pending` while it is proposed, and `yes` once its stakeholders ag
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 2.7.0 | 2026-12-06 | Mike Fullerton | The rules decide: the `slots` role and its two skills; the `slot` and `split` verdicts; contradicted rules replaced, unsupported rules returned to the team; `owner-decides` only for a real split, with `prior-rule-kept` and `unlabelled-owner-ruling`; a rule renamed only through `cookr roles rename`, its old name kept in `rule_aliases` |
 | 2.6.0 | 2026-12-01 | Mike Fullerton | Who Decides What: a short pointer naming the three layers (engine: mechanism; cookbook: claims about practice, decided by evidence; team: its contracts and settings); it and RFC 2119 Keywords link the researched rule-ownership-and-strength guideline as the authority |
 | 2.5.0 | 2026-11-21 | Mike Fullerton | Matched to the researched authoring guidelines: approval fields are not required, triggers follow activity-triggers, ingredients carry Compliance and a guideline may, ingredient Platform Notes, keyword meanings and case, history newest first, `{{app_domain}}` |
 | 2.4.0 | 2026-11-19 | Mike Fullerton | The standard: roled parts, named rules, one source per topic and research; copies are folded with `cookr fold`; a cookbook with `research-exempt.json` is research-first, and that file lists every topic still owed research |
