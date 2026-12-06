@@ -42,12 +42,13 @@ written by `cookr roles rename`) and then this run's `--renames`
 |---|---|---|
 | contradicted | `replaced` | `kept-prior`, `not-replaced`, `dropped` |
 | unsupported | `returned` | `kept-unsupported` |
-| slot | `slotted` | `kept-prior`, `undeclared-slot`, `dropped` |
+| slot | `slotted` | `kept-prior`, `undeclared-slot`, `slot-not-named`, `dropped` |
 | split | `split` | `kept-prior`, `split-not-should`, `split-one-sided`, `dropped` |
 
 `kept-prior`: the rule cites a prior-cookbook-text claim (old text is never
 evidence, rule 3). `not-replaced`: it cites none of the verdict's research
-claims. Every other rule of the draft is checked too: one citing a prior
+claims. `slot-not-named`: the rule's text does not name its slot in
+backticks, so it may still fix the value itself. Every other rule of the draft is checked too: one citing a prior
 claim (any claim quoting the cookbook's own text, or any verdict's
 `<rule>-prior`) is `kept-prior` on the verdict that claim belongs to, or
 `kept-unsupported` when that verdict is `unsupported`; one whose text is an
@@ -79,7 +80,7 @@ MERGE_RULE = ("Two or more rules of this guideline that require the same practic
               "the narrower carve-out binds. Each merged-away name goes in `renames.json`, mapping "
               "to the survivor (rule 8). `rule_merges.py` checks the strength.")
 PROBLEMS = frozenset({"kept-prior", "not-replaced", "dropped", "kept-unsupported", "undeclared-slot",
-                      "split-not-should", "split-one-sided"})
+                      "slot-not-named", "split-not-should", "split-one-sided"})
 
 
 def is_prior(claim: dict | None) -> bool:
@@ -199,6 +200,8 @@ def _status(verdict: dict, claims: dict, rules: dict[str, str] | None, slots: se
             problems.append("kept-prior")
         if verdict.get("slot") not in slots:
             problems.append("undeclared-slot")
+        if f"`{verdict.get('slot')}`" not in _CITATION.sub("", body):
+            problems.append("slot-not-named")
         right = "slotted"
     else:  # split
         if ids & prior:

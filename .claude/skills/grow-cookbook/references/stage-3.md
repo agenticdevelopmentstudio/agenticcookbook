@@ -209,7 +209,7 @@ verdict's rule name through the artifact's `rule_aliases` and then
 |---|---|---|
 | `contradicted` | `replaced`: the rule cites at least one of the verdict's research claims and not its prior claim | `kept-prior`, `not-replaced`, `dropped` |
 | `unsupported` | `returned`: no rule of that name or alias | `kept-unsupported` |
-| `slot` | `slotted`: the rule cites no prior claim and `## Slots` declares the slot | `kept-prior`, `undeclared-slot`, `dropped` |
+| `slot` | `slotted`: the rule cites no prior claim, names the slot in backticks, and `## Slots` declares it | `kept-prior`, `undeclared-slot`, `slot-not-named`, `dropped` |
 | `split` | `split`: the rule is at SHOULD (no MUST), citing claims of both sides and no prior claim | `kept-prior`, `split-not-should`, `split-one-sided`, `dropped` |
 
 Every other rule of the draft is checked as well: one citing a prior claim is

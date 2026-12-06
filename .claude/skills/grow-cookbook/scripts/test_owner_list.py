@@ -352,3 +352,24 @@ def test_an_unsupported_rule_kept_under_a_new_name_is_kept_unsupported(tmp_path)
 def test_the_routing_fixture_reports_each_kept_rule_once(tmp_path):
     names = [p["written_as"] for p in routed(tmp_path)["problems"] if "written_as" in p]
     assert len(names) == len(set(names))
+
+
+# --- f5: a slotted rule names its slot ---
+
+def test_a_slot_rule_that_does_not_name_its_slot_is_a_problem(tmp_path):
+    draft = _drafted(tmp_path,
+                     "- **slot-kept**: A run MUST stop at its `step-cap`, 40 steps. (claims: slot-kept-prior, src-g)",
+                     "- **slot-kept**: A run MUST stop at 40 steps. (claim: src-g)")
+    result = owner_list.build(artifact(tmp_path, "routing"), draft, ROUTING / "renames.json")
+    assert statuses(result)["slot-kept"] == "slot-not-named"
+    assert ("slot-kept", "slot", "slot-not-named") in {(p["rule"], p["verdict"], p["status"])
+                                                       for p in result["problems"]}
+    assert "PROBLEM: slot-not-named" in owner_list.render_routing("routing", result)
+
+
+def test_a_slot_named_only_in_the_citation_is_not_named(tmp_path):
+    draft = _drafted(tmp_path,
+                     "- **slot-ok**: A reviewer MUST check in at the team's `review-cadence`. (claims: src-e)",
+                     "- **slot-ok**: A reviewer MUST check in every 25 steps. (claims: src-e, `review-cadence`)")
+    assert statuses(owner_list.build(artifact(tmp_path, "routing"), draft,
+                                     ROUTING / "renames.json"))["slot-ok"] == "slot-not-named"
