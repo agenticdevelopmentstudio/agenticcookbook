@@ -59,6 +59,10 @@ claim (any claim quoting the cookbook's own text, or any verdict's
 `unsupported` verdict's prior quote, under whatever name, is
 `kept-unsupported` on that verdict. A problem exits 1. Without a draft every status is `not-written`.
 
+`malformed-input`: research.json or renames.json is no JSON, or not the
+shape read here (claims with string ids, verdicts each naming its rule, a
+renames object of strings); its `detail` says which, and nothing is routed.
+
 Prints JSON {"splits", "settled": {"replaced", "returned", "slotted"},
 "open_questions", "deduped", "problems"}.
 """
@@ -84,7 +88,7 @@ MERGE_RULE = ("Two or more rules of this guideline that require the same practic
               "the narrower carve-out binds. Each merged-away name goes in `renames.json`, mapping "
               "to the survivor (rule 8). `rule_merges.py` checks the strength.")
 PROBLEMS = frozenset({"kept-prior", "not-replaced", "dropped", "kept-unsupported", "undeclared-slot",
-                      "slot-not-named", "split-not-should", "split-one-sided"})
+                      "slot-not-named", "split-not-should", "split-one-sided", "malformed-input"})
 
 
 def is_prior(claim: dict | None) -> bool:
@@ -267,13 +271,49 @@ def _draft_problems(rules: dict[str, str], verdicts: list, claims: dict, renames
     return out
 
 
+def _load(path: Path, what: str, why: list[str]):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as e:
+        why.append(f"{what} is no JSON: {e}")
+        return None
+
+
+def _malformed(data, names) -> list[str]:
+    """What is wrong with the shapes build reads; [] when nothing is."""
+    why = []
+    if not (isinstance(names, dict) and all(isinstance(k, str) and isinstance(v, str) for k, v in names.items())):
+        why.append("renames.json is no {old-name: new-name} object of strings")
+    if not isinstance(data, dict):
+        return why + ["research.json is no JSON object"]
+    for key in ("claims", "verdicts", "open_questions"):
+        if not isinstance(data.get(key, []), list):
+            why.append(f"research.json `{key}` is no list")
+    if why:
+        return why
+    why += [f"claim {i} has no string id" for i, c in enumerate(data.get("claims", []))
+            if not (isinstance(c, dict) and isinstance(c.get("id"), str))]
+    for i, v in enumerate(data.get("verdicts", [])):
+        if not (isinstance(v, dict) and isinstance(v.get("rule"), str) and v["rule"]):
+            why.append(f"verdict {i} names no rule")
+        elif not all(isinstance(v.get(k, []), list) for k in ("claims", "sides")):
+            why.append(f"verdict {i} ({v['rule']}): `claims` or `sides` is no list")
+    return why
+
+
 def build(folder: Path, draft: Path | None = None, renames: Path | None = None) -> dict:
-    data = json.loads((folder / "research" / "research.json").read_text(encoding="utf-8"))
+    why: list[str] = []
+    data = _load(folder / "research" / "research.json", "research.json", why)
+    names = _load(renames, "renames.json", why) if renames and renames.is_file() else {}
+    why = why or _malformed(data, names)
+    if why:
+        return {"splits": [], "settled": {"replaced": [], "returned": [], "slotted": []},
+                "open_questions": [], "deduped": [],
+                "problems": [{"rule": "", "verdict": "", "status": "malformed-input", "detail": w} for w in why]}
     claims = {c["id"]: c for c in data.get("claims", [])}
     text = draft.read_text(encoding="utf-8") if draft else None
     rules = _bodies(text) if text is not None else None
     slots = draft_slots(text) if text is not None else set()
-    names = json.loads(renames.read_text(encoding="utf-8")) if renames and renames.is_file() else {}
     aliases = recorded_aliases(folder)
     splits, problems = [], []
     settled: dict[str, list] = {"replaced": [], "returned": [], "slotted": []}
@@ -295,7 +335,7 @@ def build(folder: Path, draft: Path | None = None, renames: Path | None = None) 
                                 for side in verdict.get("sides", [])]}
             splits.append(entry)
         else:
-            entry |= {"prior": prior["quote"] if prior else "", "prior_claim": prior["id"] if prior else "",
+            entry |= {"prior": prior.get("quote", "") if prior else "", "prior_claim": prior["id"] if prior else "",
                       "claims": [{"id": c, "claim": claims[c].get("claim", ""),
                                   "publisher": _publisher(claims[c])}
                                  for c in named if c in claims and not is_prior(claims[c])]}

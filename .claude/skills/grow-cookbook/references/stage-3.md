@@ -227,6 +227,9 @@ maps each to its survivor through `renames.json` and the aliases. For a
 survivor two or more base rules map to, its strongest keyword ranks no
 higher than the weakest of theirs (MUST 3, SHOULD 2, MAY 1):
 `merged-above-lower-strength` when it does, `merge-target-missing` for a
-rename to no rule of the draft. Exit 1 from either script sends the draft
+rename to no rule of the draft. Malformed input is a problem too, never a
+traceback: `malformed-input` from `owner_list.py` (research.json or
+renames.json of the wrong shape), `renames-malformed` from `rule_merges.py`.
+Exit 1 from either script sends the draft
 back to step 4 with that problem appended to the brief; it never goes to
 review.

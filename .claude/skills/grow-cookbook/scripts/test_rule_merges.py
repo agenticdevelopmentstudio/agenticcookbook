@@ -216,3 +216,11 @@ def test_a_new_topic_with_research_still_has_no_base_rules(tmp_path):
         "claims": [{"id": "a-prior", "source_type": "prior cookbook text", "quote": "Teams MAY do a."}],
         "verdicts": [{"rule": "a", "verdict": "contradicted", "claims": ["a-prior"]}]}), encoding="utf-8")
     assert rule_merges.base_rules(tmp_path, ART, "HEAD") == {}
+
+
+# --- f10: a malformed renames file is a JSON problem ---
+
+def test_a_renames_file_that_is_a_list_is_a_json_problem(tmp_path, capsys):
+    code, out = run(tmp_path, capsys, BASE, {"ab": "Teams SHOULD do a and b."}, ["a", "ab"])
+    assert code == 1 and out["merges"] == []
+    assert [p["kind"] for p in out["problems"]] == ["renames-malformed"]

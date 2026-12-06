@@ -426,3 +426,30 @@ def test_a_split_citing_each_sides_own_claim_is_split(tmp_path):
     folder = _overlapping_split(tmp_path)
     draft = _drafted(tmp_path, KEPT, KEPT + "\n- **overlap**: Teams SHOULD do x or y. (claims: src-a, src-c)")
     assert statuses(owner_list.build(folder, draft, ROUTING / "renames.json"))["overlap"] == "split"
+
+
+# --- f10: malformed input is a JSON problem, never a traceback ---
+
+def test_a_renames_file_that_is_a_list_is_malformed_input(tmp_path):
+    renames = tmp_path / "renames.json"
+    renames.write_text('["old", "new"]', encoding="utf-8")
+    result = owner_list.build(artifact(tmp_path, "routing"), ROUTING / "draft.md", renames)
+    assert [p["status"] for p in result["problems"]] == ["malformed-input"]
+    assert "renames.json" in result["problems"][0]["detail"]
+
+
+def test_a_verdict_naming_no_rule_is_malformed_input(tmp_path):
+    folder = artifact(tmp_path, "routing")
+    data = json.loads((folder / "research" / "research.json").read_text(encoding="utf-8"))
+    data["verdicts"].append({"verdict": "contradicted", "claims": ["src-a"]})
+    (folder / "research" / "research.json").write_text(json.dumps(data), encoding="utf-8")
+    result = owner_list.build(folder, ROUTING / "draft.md", ROUTING / "renames.json")
+    assert [p["status"] for p in result["problems"]] == ["malformed-input"]
+    assert "names no rule" in result["problems"][0]["detail"]
+
+
+def test_malformed_input_prints_json_and_exits_1(tmp_path, capsys):
+    folder = artifact(tmp_path, "routing")
+    (folder / "research" / "research.json").write_text("{not json", encoding="utf-8")
+    assert owner_list.main([str(folder)]) == 1
+    assert json.loads(capsys.readouterr().out)["problems"][0]["status"] == "malformed-input"

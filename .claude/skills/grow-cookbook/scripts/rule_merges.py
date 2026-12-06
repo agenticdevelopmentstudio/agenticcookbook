@@ -24,6 +24,7 @@ MAY/OPTIONAL 1, none 0). Problems:
 - `merged-above-lower-strength`: the survivor is stronger than the weakest
   rule merged into it;
 - `merge-target-missing`: a rename's new name is no rule of the draft;
+- `renames-malformed`: renames.json is no JSON object of string names;
 - `base-unreadable`: `<rev>` is no commit, or the artifact's `artifact.json`
   at `<rev>` or its research.json is no JSON object.
 
@@ -154,7 +155,16 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     renames = {}
     if args.renames and args.renames.is_file():
-        renames = json.loads(args.renames.read_text(encoding="utf-8"))
+        try:
+            renames = json.loads(args.renames.read_text(encoding="utf-8"))
+        except ValueError:
+            renames = None
+    if not (isinstance(renames, dict) and all(isinstance(k, str) and isinstance(v, str)
+                                              for k, v in renames.items())):
+        print(json.dumps({"merges": [], "problems": [
+            {"kind": "renames-malformed", "detail": f"{args.renames} is no {{old-name: new-name}} object"}]},
+            indent=2, ensure_ascii=False))
+        return 1
     draft = draft_rules(args.draft.read_text(encoding="utf-8"))
     aliases = recorded_aliases(args.repo / args.artifact)
     try:
