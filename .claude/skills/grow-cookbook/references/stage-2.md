@@ -42,8 +42,9 @@ The research cites the topic's current rules at this commit, and stage
    - **Name every rule.** A rule with no `**name**:` (a prose sentence or a
      bullet list) gets a kebab-case name in the brief, one name per rule, the
      same name for the same text repeated in several parts. These names are
-     fixed from here on: research verdicts key on them, and stage 3 keeps
-     them. Mark each rule whose text has no MUST, SHOULD or MAY as having no
+     fixed from here on: research verdicts key on them, and stage 3 changes
+     one only through `renames.json`, which `cookr roles rename` records as
+     an alias of the new name. Mark each rule whose text has no MUST, SHOULD or MAY as having no
      RFC keyword.
    - Score each claim 0–100 per `guidelines/researching/evidence/verification-and-trust-scoring`,
      applying the principles `cite-the-claim-not-the-document`,
@@ -69,12 +70,10 @@ The research cites the topic's current rules at this commit, and stage
   WebFetch), with the `research` prompt:
 
 The prompt holds everything the research needs: the method files, the
-four questions, the shape of every claim and verdict, the
-`<rule-name>-prior` claim for a rule the research cannot support, the
-open questions for the owner, and the `cookr validate --research` line
-it checks its files with. `supported` there means supported **at the
-rule's stated strength**: a MUST whose sources say "should" is
-`unsupported`, with the claim saying so. Save the reply to
+four questions, the shape of every claim and verdict, the routing by the
+rules (step 3), the `<rule-name>-prior` claim, the splits' questions for
+the owner, and the `cookr validate --research` line it checks its files
+with. Save the reply to
 `agent-run.md`. Steps 3 and 4 then check the two files the agent wrote
 against what they require and correct them, rather than writing them anew.
 
@@ -88,16 +87,41 @@ against what they require and correct them, rather than writing them anew.
    (see `guide/introduction/conventions.md`, *Research*), with the values the
    `research` prompt lists. A team claim with no quoted source is fetched and
    quoted, or dropped and listed under limitations. Each existing or devteam
-   rule, under the name the brief gave it, gets a verdict,
-   `{"rule": "<name>", "verdict": "supported"|"contradicted"|"unsupported"|"new", "claims": [<ids>]}`,
-   with `supported` meaning supported at the rule's stated strength; a rule
-   the research cannot support or finds against is recorded as its own
-   `<rule-name>-prior` claim. Each practice no rule covers gets a `new`
-   verdict naming the rule stage 3 will write. Every verdict names at least
-   one claim. What the research leaves to a policy choice goes in
-   `open_questions`, one entry per question: the owner list carries them.
-   (When the fallback Agent ran, it wrote this file: check it holds all of
-   this.)
+   rule, under the name the brief gave it, and each practice the research
+   finds, gets a verdict decided by the rules of
+   `cookbook/guidelines/cookbook/authoring/rule-ownership-and-strength`, in order: rule 2, then rule 4, then a real split.
+   - **Rule 2, strength.** Sources that support the practice at the rule's
+     stated strength: `supported`. At a lower strength (a MUST whose sources
+     say "should", or sources split on whether to require it):
+     `contradicted`, naming the claims, with research.md saying which
+     strength they support; the author writes the rule at that strength. A
+     stated safety duty may stay MUST, labelled as one. `unsupported` means
+     only that no source speaks to the practice at all.
+   - **Rule 4, a value no source fixes.** Sources that support *having* a
+     value (a number, cadence, scale, vocabulary, or a policy any option
+     meeting stated properties satisfies) but fix none: `slot`, naming the
+     kebab-case `slot` the artifact's `## Slots` part declares. A prior rule
+     that carried a value also names its `<rule-name>-prior` claim, so the
+     old value returns to the team as its setting.
+   - **Neither: a real split**, only when all three hold: it is no question
+     of how strongly to require one practice (rule 2); the options are not
+     interchangeable settings, since a team choosing either would contradict
+     a sourced claim on the other side (rule 4); and each side has at least
+     one sourced claim, never a prior one. The verdict carries the owner's
+     `question` and two or more `sides`, lists of claim ids, and its
+     `claims` are exactly the union of the sides.
+
+   Each verdict is
+   `{"rule": "<name>", "verdict": "supported"|"contradicted"|"unsupported"|"new"|"slot"|"split", "claims": [<ids>]}`,
+   with `slot` on a slot verdict and `question` and `sides` on a split. A
+   rule the research does not support at its stated strength, or leaves to
+   a slot, is recorded as its own `<rule-name>-prior` claim, its source the
+   cookbook's text at the base commit: old text is never evidence. Each
+   practice no rule covers gets a `new` verdict naming the rule stage 3 will
+   write. Every verdict names at least one claim. `open_questions` holds
+   exactly the `split` verdicts' questions, one each, and nothing else: the
+   owner list carries them. (When the fallback Agent ran, it wrote this
+   file: check it holds all of this.)
 
 ## Step 4: research.md
 
@@ -118,9 +142,10 @@ against what they require and correct them, rather than writing them anew.
 
 ## Step 6: The second check
 
-6. Second check, the independent check of every `contradicted` and `new`
-   claim. List the claims it covers (every claim a `contradicted` or `new`
-   verdict names, except the `prior cookbook text` claims):
+6. Second check, the independent check of every claim the author writes
+   from. List the claims it covers (every claim a `contradicted`, `new`,
+   `slot` or `split` verdict names, except the `prior cookbook text`
+   claims):
 
 Whether the team or the fallback did the research, dispatch one fresh
 Agent (`subagent_type: general-purpose`, `model: opus`; it uses WebFetch)
@@ -149,10 +174,15 @@ stop and report its output.
 (that gives "not an artifact source folder"). It must print
 `Research passed.` It checks research.json and research.md (every claim
 field and value, every verdict, the four headings) and the exemption
-list, and leaves out the rules' citations, which stage 3 writes. On a
-finding, correct the file it names and run it again. Its
-`owner-decides` warnings are expected here only if the topic's rules
-already cite claims; they are stage 5's to list.
+list, and leaves out the rules' citations, which stage 3 writes. It also
+checks the routing: an `open_questions` entry that is no split's
+`question` (`open-question-not-split`) and a split whose question is not
+in `open_questions` (`split-not-asked`). Those two run only under
+`--research`, never in the whole-cookbook check, so research fixed before
+cookr 0.24.0 is not failed by them. On a finding, correct the file it
+names and run it again. Its `owner-decides` and `prior-rule-kept`
+warnings appear here only if the topic's rules already cite claims; they
+are stage 5's.
 
 ## After stage 2
 

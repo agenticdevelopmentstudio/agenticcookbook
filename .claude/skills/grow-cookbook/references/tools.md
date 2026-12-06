@@ -9,7 +9,7 @@ skill replaces none of it:
 
 | Who | Does |
 |---|---|
-| `cookr` (the installed command, from adtoolkit) | the gap measure (`roles gaps`), `compile`, `convert`, `roles set`, `roles check`, `roles lossless`, `validate`, `bump` |
+| `cookr` (the installed command, from adtoolkit) | the gap measure (`roles gaps`), `compile`, `convert`, `roles set`, `roles check`, `roles lossless`, `roles rename`, `roles rule`, `validate`, `bump` |
 | the devteam's `speciality_reference.py` | each speciality's own text, the gap measure's reference (*The reference text*, below) |
 | `scripts/write_on_success.py` | a command's output written to its file only when the command succeeds; the file's folder must exist, or `--mkdir` (first, before the file) creates it; a missing folder, or a temp file it cannot create, is one line and exit 2 (G174, 1.4.37); a command that edited the file in place is refused, exit 2, its edit stands (G231, 1.4.40) |
 | `scripts/plan_skeleton.py` | an area plan's section headings in order, with each digest line in place: `copy_check.py --digest` under Overlaps; `unmeasured.py --check --digest`, the saved `run_gaps.py --digest`, `run_gaps.py --check --hints --digest` (1.4.40, G248) and `stage_status.py --digest` under Step-4 re-check; read-only; a script with no line is named in its place and the exit is 1 (G181, 1.4.37) |
@@ -50,6 +50,21 @@ adtoolkit's `./install` puts the `cookr` command in `~/.local/bin`. The skill
 runs that command under `$COOKR_PY`. `scripts/cookr_command.py` prints the
 one the scripts use: `--cookr` where a script is given it, else `$COOKR_CMD`,
 else `cookr` on PATH. With none, adtoolkit's `./install` installs it.
+
+The skill needs cookr 0.24.0 or later (`stage_status.py`'s `MINIMUM`,
+compared with what `<cookr> --version` answers). 0.24.0 is where the rules
+decide: the `slot` and `split` verdicts and their checks (`bad-verdict`
+widened, `undeclared-slot`, and under `validate --research` only
+`open-question-not-split` and `split-not-asked`), `owner-decides` only for
+a rule on a real split beside `prior-rule-kept` and
+`unlabelled-owner-ruling`, the `slots` role, `roles rename` and
+`roles rule` with `artifact.json`'s `rule_aliases`, and `roles lossless`
+accounting a prior rule `returned` or `replaced`. Earlier releases lack
+more: before 0.21.4 `--retarget` accepts targets that trip; before 0.21.3
+`roles lossless` has no `--retarget` and does not refuse a second one;
+before 0.21.0 `roles lossless` reports `---` lines and a repeated title as
+lost; before 0.20.0 there is no `roles gaps`, which stage 1 measures with;
+before 0.19.5 no Research check and no `validate --research`.
 
 ## The prompt filler
 
@@ -106,7 +121,9 @@ is none (from the workspace, outside the repo). Pass `--repo` every time
 | `repo_path.py` | the cookbook repo every script that reads it uses: `--repo`, else the nearest folder at or above the current directory holding `cookbook/guidelines/`, else exit 2 (G76) |
 | `team_probe.py` | whether a myteams team can run, without starting one (stages 2 and 3) |
 | `apply_second_check.py` | the claims the second check covers (`--list`), and its result applied to `research.json` (stage 2) |
-| `owner_list.py` | `owner-list.md` from the research, and a draft checked against it (stage 3) |
+| `owner_list.py` | the research routed by the rules (`<artifact-folder> [--draft <draft.md>] [--renames <renames.json>] [--out <owner-list.md>] [--routing-out <routing.md>]`): `owner-list.md`, the owner's (the real splits, and legacy open questions the dedupe keeps), and `routing.md`, the author's (`## Replace`, `## Leave out`, `## Slots`, `## Merge`); with `--draft`, each verdict's status (`replaced`, `returned`, `slotted`, `split`) or problem, a rule name resolved through `rule_aliases` and `--renames`; prints `{"splits", "settled", "open_questions", "deduped", "problems"}`, exit 1 on a problem (stage 3) |
+| `rule_merges.py` | rule 8's check (`<repo> <artifact> --base <rev> --draft <draft.md> [--renames <renames.json>]`): each survivor two or more base rules merge into is no stronger than the weakest of them (`merged-above-lower-strength`), and each rename names a rule of the draft (`merge-target-missing`); prints `{"merges", "problems"}`, exit 1 on a problem (stage 3) |
+| `team_return.py` | the area's team-return file (`<area-dir> [--repo <repo>] [--check] [--json]`), `<area-dir>/team-return.md`: per researched topic, each `unsupported` prior rule that left its folder and each `slot` verdict's prior value, quoted word for word with its url, naming no team; the same bytes on a second run; `--check` writes nothing, exit 1 when stale (stage 5) |
 | `write_brief.py` | the prompts, the write brief, each review round's brief and review prompt (stages 2–5) |
 | `review_findings.py` | review rounds parsed and counted; open findings to the owner (stage 4) |
 

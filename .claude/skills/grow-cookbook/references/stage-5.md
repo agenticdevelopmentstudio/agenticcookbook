@@ -9,8 +9,8 @@ here are numbered as there.
 status` says `next: integrate`, or `next: owner` and its open findings are in
 `integrate.md`), `A/topics/<topic>/base.txt`.
 **Writes:** `<artifact>/lossless.json`, `A/topics/<topic>/lossless-<N>.md`
-(on a hard failure), `A/topics/<topic>/integrate.md`, a log of each command
-and its result.
+(on a hard failure), `A/topics/<topic>/integrate.md`, the area's
+`A/team-return.md`, a log of each command and its result.
 
 ## Step 1: Nothing the topic held is lost
 
@@ -24,7 +24,12 @@ and its result.
 
 Exit 0: on to step 2. A new topic has no base text: log that and go
 on. A `---` line or a heading that only repeats the title is no
-sentence and is never reported.
+sentence and is never reported. A prior rule the research routed away is
+meant to leave, and cookr accounts it from `research/research.json` with
+no judge: a base sentence held by the prior quote of an `unsupported` or
+`slot` verdict is `returned`, and one held by a `contradicted` verdict's
+prior quote, whose rule (by name or alias) now cites research claims, is
+`replaced`. Neither is ever missing.
 
 ### Step 1.2: lossless.json
 
@@ -103,16 +108,22 @@ goes to the owner.
 ## Step 2: cookr validate
 
 2. `cookr validate` must pass, its Research section included. The topic left
-   `research-exempt.json` in stage 2. Copy every `owner-decides` warning it
-   prints for this topic (each names a rule and the prior claim it cites,
-   whose verdict the research rules `unsupported` or `contradicted`) into
-   `integrate.md` under `## For the owner`, with the owner list's open
-   questions, and give the owner that list, with every `## From <topic>'s
-   review` section in `integrate.md` (findings siblings routed there), when
-   the stage ends: those rules
-   stand as they were until the owner decides each. They are warnings:
-   validate still passes. They match `owner-list.md`'s prior rules; a rule
-   in one and not the other is a stage 3 error.
+   `research-exempt.json` in stage 2. Its three warnings never fail it:
+   - `owner-decides`: a rule citing a claim of a `split` verdict, a real
+     split the rules could not settle, the only thing that goes to the
+     owner. Copy every one it prints for this topic into `integrate.md`
+     under `## For the owner`, with the owner list's open questions, and
+     give the owner that list, with every `## From <topic>'s review`
+     section in `integrate.md` (findings siblings routed there), when the
+     stage ends: each split's rule stands at SHOULD, naming both sides,
+     until the owner answers. They match `owner-list.md`'s `## Real
+     splits`; a split in one and not the other is a stage 3 error.
+   - `prior-rule-kept`: a rule still citing a prior-text claim. Stage 3's
+     check refuses that (`kept-prior`), so on this topic it is a stage 3
+     error, fixed there; it never goes to the owner. On a topic researched
+     before the rules decided, it marks the topic to re-run.
+   - `unlabelled-owner-ruling`: a rule citing an owner ruling without its
+     label; a stage 3 error on this topic.
    - If it fails on this topic (its folder is named in the finding), fix the
      cause in the stage that owns it: a research finding (`missing-question`,
      `incomplete-claim`, `bad-verdict`, `unverdicted-claim`,
@@ -126,3 +137,14 @@ goes to the owner.
    - If it fails on something this topic did not touch, run
      `/repair-cookbook`, then this step again.
    - If it still fails, stop and report the output verbatim.
+
+   Once it passes, write the area's team-return file with `team_return.py`
+   (the line is in SKILL.md). `A/team-return.md` lists, per researched
+   topic of the area, every `unsupported` prior rule that has left its
+   folder (by name or through its `rule_aliases`, rule 3) and every `slot`
+   verdict's prior value (rule 4), each with the prior quote word for word
+   and its citation url. It names no team: it records provenance only, for
+   the team to place each rule. It is rewritten whole, topics and rules
+   sorted, so a second run writes the same bytes; `--check` writes nothing
+   and exits 1 when the file on disk is stale. Exit 1 (no worklist batch
+   for the area, unreadable research) stops the stage: report it.

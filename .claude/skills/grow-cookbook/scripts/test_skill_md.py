@@ -49,8 +49,8 @@ def test_every_prompt_is_named_with_its_fill_line():
 
 def test_versions_agree():
     m = re.search(r'^version: "([\d.]+)"', SKILL, re.M)
-    assert m and m.group(1) == "1.4.48"
-    assert SKILL.count("v1.4.48") >= 3
+    assert m and m.group(1) == "1.5.0"
+    assert SKILL.count("v1.5.0") >= 3
     assert f"at least {stage_status.MINIMUM}" in SKILL and f"cookr, {stage_status.MINIMUM} or later" in SKILL
 
 
@@ -61,11 +61,14 @@ def test_rulings_are_in_the_procedure():
         ("references/stage-4.md", "`## Checked`"),                                  # A3
         ("references/stage-4.md", "never asks to reverse an earlier fix"),          # A4
         ("SKILL.md", "keeps `base.txt`, `current.md` and the brief"),  # A6
-        ("references/stage-3.md", "exempts only the rule's wording"),               # B1
-        ("references/stage-2.md", "supported at the rule's stated strength"),       # B3
         ("SKILL.md", "A rule's citations are authoritative"),          # C
-        ("SKILL.md", "prior rule names never change"),                 # C
-        ("references/stage-3.md", "one lead-in in front of it"),                    # D
+        ("SKILL.md", "decides each real split"),                       # 1.5.0, rules decide: B1 retired
+        ("SKILL.md", "only through `cookr roles rename`"),             # 1.5.0: C, names change by alias
+        ("SKILL.md", "The rules decide"),                              # 1.5.0: the guard
+        ("references/stage-2.md", "in order: rule 2, then rule 4, then a real split"),  # 1.5.0: B3 retired
+        ("references/stage-3.md", "`## Replace`"),                                  # 1.5.0: the routing
+        ("references/stage-3.md", "cookr roles rename <artifact> --file"),          # 1.5.0: renames
+        ("references/stage-5.md", "only thing that goes to the owner"),             # 1.5.0: owner-decides
         ("SKILL.md", "writes the accounting"),                         # E
         ("references/stage-5.md", "--pin-for"),                                     # E
         ("SKILL.md", "one topic at a time, in the order of the plan's"), # F
@@ -370,6 +373,9 @@ def test_rulings_are_in_the_procedure():
     assert "a copy with `fold_check` false is not folded" not in everywhere  # G16
     assert "platform/platform-windows" not in everywhere      # gapfix13 (G261): the map names building/
     assert "area-plan-before-<old" not in everywhere          # gapfix13 (G262): one backup name
+    assert "one lead-in in front of it" not in everywhere     # 1.5.0: no prior text kept word for word (D retired)
+    assert "exempts only the rule's wording" not in everywhere  # 1.5.0: B1 retired
+    assert "prior rule names never change" not in everywhere  # 1.5.0: C, rename keeps an alias
 
 
 def test_append_runs_in_one_step():

@@ -8,9 +8,12 @@ here are numbered as there.
 **Reads:** `A/area-plan.md`, `<artifact>/research/`, `A/topics/<topic>/second-check.md`,
 and, from round 2, `A/topics/<topic>/review.md`.
 **Writes:** `A/topics/<topic>/base.txt`, `A/topics/<topic>/write-brief.md`,
-`A/topics/<topic>/owner-list.md`, `A/topics/<topic>/current.md` (an existing
-topic only), `A/topics/<topic>/draft.md`, `A/topics/<topic>/disputes.md` (when
-the author disputes a finding), and the artifact folder.
+`A/topics/<topic>/owner-list.md`, `A/topics/<topic>/routing.md`,
+`A/topics/<topic>/current.md` (an existing topic only),
+`A/topics/<topic>/draft.md`, `A/topics/<topic>/renames.json` (when the
+author renames or merges a rule), `A/topics/<topic>/disputes.md` (when the
+author disputes a finding), and the artifact folder, its `rule_aliases`
+included.
 
 ## Step 1: The base
 
@@ -30,7 +33,7 @@ lossless check would compare the topic with itself.
 3. The write brief, by script:
 - round 1:
 
-  It writes `write-brief.md` and `owner-list.md`. The brief carries, up
+  It writes `write-brief.md`, `owner-list.md` and `routing.md`. The brief carries, up
   front, the review criteria (`prompts/criteria.md`) word for word; the
   strength rule: each rule at the strength of the weakest claim it cites,
   with the criteria's item 3, its one source, on which claims cannot
@@ -39,7 +42,7 @@ lossless check would compare the topic with itself.
   frontmatter rule (the author updates `summary`, 160 characters or
   fewer, `tags`, `platforms` and `related` to match the new text, and
   leaves `version`, `modified` and Change History to stage 5's
-  `cookr bump`); and the owner list. `write` keeps every `## From
+  `cookr bump`); the owner list; and the routing. `write` keeps every `## From
   <topic>'s review` section already in the brief (a finding a sibling's
   review routed here), verbatim, at the end of the rebuilt brief.
 - each later round: nothing to run. Stage 4's count step (step 3) ran
@@ -54,7 +57,7 @@ lossless check would compare the topic with itself.
   `review-<N>.md`, `lossless-<N>.md`, `draft-<N>.md` and `diff-<N>.md`,
   `disputes.md` (its ids belong to the old run), and every other file the
   stages wrote at the topic's top level, such as `draft.md`, `review.md`,
-  `owner-list.md`, `review-prompt.md`, `author-prompt.md`,
+  `owner-list.md`, `routing.md`, `renames.json`, `review-prompt.md`, `author-prompt.md`,
   `lossless-judge-prompt.md`, `lossless-run.json` and any log. Only the
   topic's inputs stay (`RESTART_KEEPS` in `write_brief.py`): `base.txt`,
   `current.md`, stage 2's `research-brief.md`, `team-run.md`,
@@ -71,16 +74,54 @@ lossless check would compare the topic with itself.
   the research cannot be read it exits 5 and nothing has moved. `review_findings.py status` reads
   only the topic folder's top level.
 
-### The owner list
+### The owner list and the routing
 
-**The owner list** (`owner-list.md`, from `owner_list.py`) holds (a)
-every prior rule whose verdict is `unsupported` or `contradicted`, with
-its prior text, and (b) every `open_questions` entry of the research.
-Being on it exempts only the rule's wording from review, nothing else.
-A prior rule with no RFC keyword is named as such: the author keeps its
-text word for word and may put one lead-in in front of it carrying the
-keyword the old text implied ("In TypeScript, the panel MUST be reached
-this way:"); that lead-in is the one change the reviewer accepts.
+`owner_list.py` reads the research once and settles each verdict by the
+rules of `cookbook/guidelines/cookbook/authoring/rule-ownership-and-strength`;
+only what the rules cannot settle reaches the owner. It writes two files
+for two readers:
+
+- **`owner-list.md`, the owner's:** `## Real splits`, one entry per
+  `split` verdict (the rule, its question, and each side's claims with
+  their text and publisher), then `## Open questions`, only the legacy
+  questions of research written before cookr 0.24.0 that no split asks and
+  the dedupe keeps; `none` when empty. Nothing else: no prior rule is on
+  it, and no prior text is kept word for word.
+- **`routing.md`, the author's** (`{{routing}}` in the write brief): the
+  rules the research settled, for the author to write.
+  - `## Replace`: each `contradicted` rule (rule 3), written from the
+    verdict's research claims at the strength they support (rule 2), never
+    from the prior text.
+  - `## Leave out`: each `unsupported` rule (rule 3), which no source
+    speaks to. It leaves the guideline; stage 5's `team_return.py` returns
+    its text to the team.
+  - `## Slots`: each `slot` verdict (rule 4). The rule names a slot the
+    draft's `## Slots` part declares, ``- `slot-name`: <what the value
+    is>``; a prior value returns to the team as its setting.
+  - `## Merge`: the merge rule (rule 8). Two or more rules of the guideline
+    that require the same practice are written as one rule, at the lowest
+    strength among them; where one carves out a narrower case, the narrower
+    carve-out binds.
+
+**The dedupe.** No question restates a rule on the list: a split's
+question is printed once, under its rule; a legacy open question that
+names a rule with a verdict (its kebab name, or that name with its hyphens
+read as spaces, case-insensitive, at word boundaries) is dropped into the
+JSON's `deduped` list with the rule it names, never silently lost.
+
+A split's rule is written at SHOULD, naming both practices and citing
+claims of both sides, until the owner answers.
+
+### renames.json
+
+The author records every rule it renames or merges away in
+`A/topics/<topic>/renames.json`, `{"<old-name>": "<new-name>"}`; with
+none, there is no file. A rule's name changes only this way: step 5
+records it in the artifact with `cookr roles rename --file`, which keeps
+each old name in `artifact.json`'s `rule_aliases`, so a verdict or
+citation naming it still finds the rule (`cookr roles rule <artifact>
+<name>` prints the current name), and step 7 reads it. Never rename a rule
+by hand in a rules part or `artifact.json`.
 
 ## Step 4: The guideline author
 
@@ -120,6 +161,15 @@ no owner list and no other topic.
      cookr convert <artifact>.md
      rm <repo>/<artifact>.md
      ```
+   Then, when `renames.json` exists, record its renames and merges:
+   ```
+   cookr roles rename <artifact> --file A/topics/<topic>/renames.json
+   ```
+   A merged-away name whose survivor is already a rule becomes an alias of
+   it. cookr refuses (exit 2) a name that is not kebab-case, a pair where
+   neither name is a rule, a new name already a different rule or an
+   alias, and an old name already an alias of another rule: correct
+   `renames.json` with the author (step 4), never `artifact.json`.
 
 ## Step 6: Part roles
 
@@ -128,8 +178,9 @@ no owner list and no other topic.
    them with `$COOKR_PY -c "import json; print([p['part'] for p in json.load(open('<repo>/<artifact>/artifact.json'))['parts']])"`.
    Each role is the one the gf-roled-parts table in
    `cookbook/guidelines/cookbook/authoring/guideline-formatting/rules.md` gives what
-   the part holds (`rules`, `how-to`, `examples`, `review-focus`,
-   `review-bar`, `build-bar`, `rationale` or `references`). For example, a
+   the part holds (`rules`, `slots`, `how-to`, `examples`, `review-focus`,
+   `review-bar`, `build-bar`, `rationale` or `references`); a `## Slots`
+   part, which declares the values no source fixes, is `slots`. For example, a
    topic whose parts are `intro`, `rules`, `covering-indexes`,
    `partial-indexes`, `what-a-reviewer-looks-for`,
    `a-complete-review-must-establish`, `a-build-must-establish`,
@@ -146,11 +197,26 @@ no owner list and no other topic.
      --part references=references
    ```
 
-## Step 7: The owner-list check
+## Step 7: The routing and merge checks
 
-7. Check the draft against the owner list:
+7. Check the draft against the research's routing, then its merges:
 
-Each prior rule is `verbatim`, `lead-in` (listed in owner-list.md, the
-change the reviewer accepts), `reworded` or `dropped`. Exit 1 (a rule
-reworded or dropped) sends the draft back to step 4 with that problem
-appended to the brief; it never goes to review.
+`owner_list.py --draft` gives each verdict a status, resolving the
+verdict's rule name through the artifact's `rule_aliases` and then
+`renames.json`:
+
+| Verdict | Status when right | Problem (exit 1) |
+|---|---|---|
+| `contradicted` | `replaced`: the rule cites at least one of the verdict's research claims and not its prior claim | `kept-prior`, `not-replaced`, `dropped` |
+| `unsupported` | `returned`: no rule of that name or alias | `kept-unsupported` |
+| `slot` | `slotted`: the rule cites no prior claim and `## Slots` declares the slot | `kept-prior`, `undeclared-slot`, `dropped` |
+| `split` | `split`: the rule is at SHOULD (no MUST), citing claims of both sides | `split-not-should`, `split-one-sided`, `dropped` |
+
+`rule_merges.py` reads the base rules (`git show <base>:<artifact>/rules.md`)
+and maps each to its survivor through `renames.json` and the aliases. For a
+survivor two or more base rules map to, its strongest keyword ranks no
+higher than the weakest of theirs (MUST 3, SHOULD 2, MAY 1):
+`merged-above-lower-strength` when it does, `merge-target-missing` for a
+rename to no rule of the draft. Exit 1 from either script sends the draft
+back to step 4 with that problem appended to the brief; it never goes to
+review.

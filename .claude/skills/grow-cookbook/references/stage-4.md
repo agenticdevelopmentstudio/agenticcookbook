@@ -7,6 +7,7 @@ is in SKILL.md, stage 4 step 3.
 ## Reads and writes
 
 **Reads:** the artifact folder, `<artifact>/research/`, `A/topics/<topic>/owner-list.md`,
+`A/topics/<topic>/routing.md`, `A/topics/<topic>/renames.json` (when there is one),
 `A/topics/<topic>/second-check.md`, `A/topics/<topic>/write-brief.md`, and from
 round 2 the saved `review-<N>.md`, `draft-<N>.md` and `disputes.md`.
 **Writes:** `A/topics/<topic>/review-prompt.md`, `A/topics/<topic>/review.md`,
@@ -31,8 +32,11 @@ It prints `{"round", "prompt"[, "diff"]}` and writes `review-prompt.md`:
   cited claim, and never asks to reverse an earlier fix without citing
   the claim that makes it wrong.
 Both prompts say that a stale `version`, `modified` or Change History is
-never a finding (stage 5's `cookr bump` writes them), that the owner list
-exempts only wording, and that a rule's citations are authoritative.
+never a finding (stage 5's `cookr bump` writes them), that a rule's
+citations are authoritative, and what the rules settled (criteria item 5):
+a rule returned to its team (left out) and the choice on a real split are
+never findings, while a replaced rule is reviewed like any other rule, and
+an unmerged overlap or a merge above the lower strength is a finding.
 
 ## Step 2: The review
 

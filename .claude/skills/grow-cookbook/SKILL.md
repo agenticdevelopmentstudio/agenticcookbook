@@ -1,12 +1,12 @@
 ---
 name: grow-cookbook
-version: "1.4.48"
+version: "1.5.0"
 description: "Add or rewrite cookbook guidelines from research, one area at a time: plan the area, research each topic, write it with cited rules, review, integrate."
 argument-hint: "<plan|research|write|review|integrate> <area> [--workspace <dir>] [--topic <name>]"
 allowed-tools: Read, Glob, Grep, Edit, Write, Agent, Skill, Bash(command -v cookr), Bash(myteams *), Bash(git *), Bash(python3 *), Bash(~/.cache/grow-cookbook/cookr-venv/bin/python *), Bash(date *), Bash(mkdir *), Bash(cat *), Bash(cp *), Bash(mv *), Bash(rm *)
 ---
 
-# Grow Cookbook v1.4.48
+# Grow Cookbook v1.5.0
 
 The procedure for adding to the cookbook: an area is planned, each topic in it
 is researched, written as a roled guideline whose every rule cites its
@@ -49,9 +49,9 @@ runs every script, the devteam's included; a brief naming another venv for it ch
 
 ## Startup
 
-grow-cookbook v1.4.48
+grow-cookbook v1.5.0
 
-If `$ARGUMENTS` is `--version`, respond with exactly `grow-cookbook v1.4.48` and stop.
+If `$ARGUMENTS` is `--version`, respond with exactly `grow-cookbook v1.5.0` and stop.
 
 1. Check `$COOKR_PY`:
    ```
@@ -109,19 +109,10 @@ $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/stage_status.py --area <area> --workspace 
 (no `cookbook/` directory), so `<repo>` was derived
 wrongly. It prints JSON:
 - `cookr`: the installed cookr's version (what `<cookr> --version` answers;
-  null with no `cookr` command) and whether it is at least 0.21.4. **When `cookr.ok` is false, stop**: say
-  "the installed cookr is `<version>`; /grow-cookbook needs 0.21.4 or later"
-  and do nothing else. An older cookr has no `roles gaps`, which stage 1
-  measures with, and before 0.19.5 no Research check, so `validate` would
-  pass research that is missing, and no `validate --research`, which stage 2
-  ends with. Before 0.21.0, `validate` flags as the owner's every rule citing
-  any claim of an unsupported or contradicted verdict, not only its prior
-  claim, and `roles lossless` reports `---` lines and a repeated title as
-  lost sentences. Before 0.21.3, `roles lossless` has no `--retarget` and
-  does not refuse a second retarget (0.21.1 ignores a `retargeted` record
-  outright), so stage 5's one-retarget guarantee would be absent; before
-  0.21.4, `--retarget` accepts targets that trip, spending the one retarget
-  on them.
+  null with no `cookr` command) and whether it is at least 0.24.0. **When `cookr.ok` is false, stop**: say
+  "the installed cookr is `<version>`; /grow-cookbook needs 0.24.0 or later"
+  and do nothing else. An older cookr lacks what the rules decide with: the `slot` and `split` verdicts,
+  `roles rename` and `roles rule`, and lossless's `returned` and `replaced` (`references/tools.md`, *The cookr command*).
 - whether the plan exists, and whether its approval is `current` (it names
   the plan's `git hash-object` and `reference-hash`, A/reference.json's, 1.4.30).
 - per topic: its `artifact` (below), which stage files exist, the `next`
@@ -343,21 +334,23 @@ artifact again, which now holds the failed draft.
      $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/write_brief.py prompt author --repo <repo> --cookr-py $COOKR_PY --set artifact=<artifact> --set topic_dir=A/topics/<topic>
      ```
 5. Put the draft in the topic's source folder, then delete the doc (a new
-   topic: `cookr convert` without `--update`):
+   topic: `cookr convert` without `--update`); when the author wrote `renames.json`, record its renames as aliases:
    ```
    cp A/topics/<topic>/draft.md <repo>/<artifact>.md
    cookr convert --update <artifact>.md
    rm <repo>/<artifact>.md
+   cookr roles rename <artifact> --file A/topics/<topic>/renames.json
    ```
-6. Give every part but `intro` and `history` its role, one `--part` per part:
+6. Give every part but `intro` and `history` its role (a `## Slots` part `slots`), one `--part` per part:
    ```
    cookr roles set <artifact> --part <part>=<role> [--part <part>=<role>]...
    ```
-7. Check the draft against the owner list:
+7. Check the draft against the research's routing, then its merges (rule 8):
    ```
-   $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/owner_list.py <repo>/<artifact> --draft A/topics/<topic>/draft.md --out A/topics/<topic>/owner-list.md
+   $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/owner_list.py <repo>/<artifact> --draft A/topics/<topic>/draft.md --renames A/topics/<topic>/renames.json --out A/topics/<topic>/owner-list.md --routing-out A/topics/<topic>/routing.md
+   $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/rule_merges.py <repo> <artifact> --base $(cat A/topics/<topic>/base.txt) --draft A/topics/<topic>/draft.md --renames A/topics/<topic>/renames.json
    ```
-   Exit 1 sends the draft back to step 4; it never goes to review.
+   Exit 1 from either sends the draft back to step 4; it never goes to review.
 8. `cookr roles check <artifact>` must report no finding. **Next:** stage 4.
 
 ## Stage 4: Review each topic
@@ -449,12 +442,16 @@ open findings are in `integrate.md`.
       again; `review_findings.py status` decides: `next: integrate` runs
       step 1 again, `next: stop` stops the topic. A lossless failure never
       goes to the owner.
-2. `cookr validate` must pass, its Research section included. Copy every
-   `owner-decides` warning into `integrate.md` under `## For the owner`, and
-   give the owner that list, with every `## From <topic>'s review` section in
-   `integrate.md`, when the stage ends. On a failure on this topic,
+2. `cookr validate` must pass, its Research section included. Copy every `owner-decides` warning (a rule on a
+   real split, the one question the rules leave the owner) into `integrate.md` under `## For the owner`, and
+   give the owner that list, with every `## From <topic>'s review` section in `integrate.md`, when the stage ends;
+   a `prior-rule-kept` warning on this topic is a stage 3 error. On a failure on this topic,
    fix the cause in the stage that owns it; on one it did not touch, run
-   `/repair-cookbook`; if it still fails, stop and report the output verbatim.
+   `/repair-cookbook`; if it still fails, stop and report the output verbatim. Once it passes, write the
+   area's team-return file, `A/team-return.md` (the prior rules and slot values research returned to the team):
+   ```
+   $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/team_return.py A --repo <repo>
+   ```
 3. `cookr bump <artifact> --summary "<what changed>"`: the version,
    `modified` and Change History that stages 3 and 4 left alone.
 4. `/add-artifact <artifact>`: lint, approval, the index, the counts. Tell it
@@ -466,17 +463,18 @@ open findings are in `integrate.md`.
 
 ## Guards
 
-- **The installed cookr, 0.21.4 or later**, run under `$COOKR_PY` as the line above gives it.
+- **The installed cookr, 0.24.0 or later**, run under `$COOKR_PY` as the line above gives it.
 - **Research first.** No rule is written that cites no claim, and no claim is
   taken from the devteam's text, the existing artifact, or memory.
-- **The owner approves the area plan** before any research, and decides each
-  rule in `owner-list.md`.
+- **The owner approves the area plan** before any research, and decides each real split in `owner-list.md`.
+- **The rules decide** (`cookbook/guidelines/cookbook/authoring/rule-ownership-and-strength`). Research settles strength (rule 2) and values (rule 4); a contradicted rule is
+  replaced and an unsupported one returned to the team (rule 3); overlapping rules merge at the lower strength (rule 8).
+  Only a real split reaches the owner.
 - **One topic per research dispatch.** A topic's research never borrows another's run.
   Topics may be researched in parallel; stages 3 and 4 take one topic at a
   time, in the plan's order.
-- **The research is fixed after stage 2.** A rule's citations are
-  authoritative; the author never edits research, and prior rule names never
-  change.
+- **The research is fixed after stage 2.** A rule's citations are authoritative; the author never edits research,
+  and a rule's name changes only through `cookr roles rename`, which keeps the old name as an alias.
 - **At most 3 review rounds**, plus one per lossless failure; a lossless
   failure gets exactly one round, under the cap or past it. Round 1 is
   full, later rounds scoped; after round 3 the open findings go to the owner
