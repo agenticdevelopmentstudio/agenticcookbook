@@ -1,8 +1,8 @@
 {
   "topic": "test-impact-analysis",
   "artifact": "cookbook/guidelines/testing/quality-assurance/test-impact-analysis",
-  "scope": "How a team chooses which tests (or test targets) to run for a change so the run stays fast without missing a test the change breaks: the selection methods (build-graph affected-target queries, coverage-based mapping, path filters, predictive selection), how selection fails safe when a change cannot be mapped, which changes select everything (build config, dependencies, shared inputs), the periodic full run, and what evidence a selection decision records so it can be checked. Excluding quarantined tests from the gate belongs to flaky-test-quarantine, suite shape to test-pyramid, and classifying a failed selected test to test-failure-triage; no team-specific layout, tag, selector, path or output contract is researched.",
-  "base_commit": "77a898dbc718928bbd96ef617723c83ec69cd549",
+  "scope": "How a team chooses which tests (or test targets) to run for a change so the run stays fast without missing a test the change breaks: the selection methods (build-graph affected-target queries, coverage-based mapping, path filters, predictive selection), how selection fails safe when a change cannot be mapped, which changes select everything (build configuration, dependencies, shared inputs), the periodic full run, and what evidence a selection decision records so it can be checked. Excluding quarantined tests from the gate belongs to flaky-test-quarantine, suite shape to test-pyramid, and classifying a failed selected test to test-failure-triage; no team-specific layout, tag, selector, path or output contract is researched.",
+  "base_commit": "f7736c6943a7d03f4426f4cf02638d12b705ddf8",
   "research_type": "Technology / software (intent Decide; domain change-based test selection; Technical MEDIUM bar, with every figure on selection recall, missed failures or time saved held to the Statistical MED-HIGH bar: study, sample, measure and result named)",
   "questions": [
     {
@@ -23,18 +23,19 @@
     }
   ],
   "methodology": {
-    "method": "guidelines/researching/process/research-methodology-and-sources: orient (domain: change-based regression test selection in CI), go first to the build-system and CI owners' own documentation (Bazel, Nx, Turborepo, Pants, Gradle and Develocity, GitHub Actions, GitLab CI, Azure Pipelines, Android TEST_MAPPING, Xcode test plans) and to the published selection studies themselves (Meta, Google TAP, Ekstazi, RTSLinux), then to the selection tools' own READMEs and docs (bazel-diff, target-determinator, Launchable); practitioner sources (Paul Hammant on martinfowler.com, the Mill build blog) only where no primary covers the point; record provenance at generation time.",
-    "search_strategy": "WebSearch for each tool's affected / changed / impact-analysis documentation and for the published studies by title; every cited page fetched with WebFetch, PDFs (Memon et al. 2017, Celik et al. 2017, Leong et al. 2019) extracted with pdftotext and quotes checked against the extracted text, with the PDF ligatures (fi, ff) restored to the printed words.",
-    "inclusion": "Official documentation of the build systems, CI services and selection tools; peer-reviewed or archived papers reporting industrial or open-source selection results with sample and measure disclosed; vendor documentation for the vendor's own product behaviour; practitioner articles only for experience no primary source covers, flagged in trust basis.",
-    "exclusion": "Search-result snippets; tutorial and content-farm posts surfaced by search (qaskills.sh, oneuptime.com, graphite guides) whose claims were not traceable to a primary; pages that could not be read (the Google Testing Blog 'Efficacy Presubmit' body, the CloudBees Smart Tests observation page, which returned 404); any claim not backed by a fetched quote.",
-    "scoring": "guidelines/researching/evidence/verification-and-trust-scoring: Authority 30 + Independent corroboration 25 + Accuracy/verifiability 20 + Currency 10 + Transparency 15, capped by the Technical MEDIUM ceiling for tool behaviour and by the Statistical MED-HIGH bar for figures; vendor claims about their own commercial products are discounted for conflict of interest; independence counted multi-independent only when two independent publishers hold the quoted words, so claims corroborated in substance but not in wording are marked single with the corroboration named in basis."
+    "method": "guidelines/researching/process/research-methodology-and-sources: orient (domain: change-based regression test selection in CI); go first to the build-system and CI owners' own documentation (Bazel, Nx, Turborepo, Pants, Gradle and Develocity, GitHub Actions, GitLab CI, Azure Pipelines, AWS DevOps Guidance, Android TEST_MAPPING, Xcode test plans) and to the published selection studies themselves (Meta, Google TAP, Ekstazi, RTSLinux); then to the selection tools' own READMEs and docs (bazel-diff, target-determinator, Launchable); practitioner sources (Paul Hammant on martinfowler.com, the Mill build blog) only where no primary source covers the point; provenance recorded at generation time. The earlier research of this artifact was not cited and no claim was copied from it; every quote here was re-read from the source on 2026-12-06.",
+    "search_strategy": "WebSearch for each tool's affected / changed / impact-analysis documentation and for the published studies by title; every cited page fetched (WebFetch, and the same URL downloaded and converted to text so each quote could be matched word for word); PDFs (Memon et al. 2017, Celik et al. 2017, Leong et al. 2019, Machalica et al. 2019) extracted with pdftotext, quotes checked against the extracted text with the PDF ligatures (fi, ff) and line-break hyphens restored to the printed words.",
+    "inclusion": "Official documentation of the build systems, CI services and selection tools; peer-reviewed or archived papers reporting industrial or open-source selection results with sample and measure disclosed; vendor documentation for the vendor's own product behaviour; practitioner articles only for experience no primary source covers, flagged in the trust basis.",
+    "exclusion": "Search-result snippets and summaries; tutorial and content-farm posts surfaced by search whose claims could not be traced to a primary; vendor marketing figures with no disclosed method; any claim not backed by a fetched quote; the prior cookbook text as evidence (it is recorded only as -prior claims).",
+    "scoring": "guidelines/researching/evidence/verification-and-trust-scoring: Authority 30 + Independent corroboration 25 + Accuracy/verifiability 20 + Currency 10 + Transparency 15, capped by the Technical MEDIUM ceiling for tool behaviour and by the Statistical MED-HIGH bar for figures; vendor statements about their own commercial products are discounted for conflict of interest; independence counted multi-independent only when two independent publishers hold the quoted words, so claims corroborated in substance but not in wording are marked single with the corroboration named in the basis."
   },
   "agents": [
     "grow-cookbook research agent"
   ],
   "sources": [
     "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/test-impact-analysis",
-    "https://nx.dev/ci/features/affected",
+    "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/qa.ft.4-balance-developer-feedback-and-test-coverage-using-advanced-test-selection.html",
+    "https://nx.dev/docs/features/ci-features/affected",
     "https://turborepo.dev/docs/reference/run",
     "https://bazel.build/query/language",
     "https://github.com/bazel-contrib/target-determinator",
@@ -43,11 +44,12 @@
     "https://docs.develocity.ai/predictive-test-selection/",
     "https://docs.gradle.org/current/userguide/java_testing.html",
     "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+    "https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks",
     "https://docs.gitlab.com/ci/yaml/",
     "https://source.android.com/docs/core/tests/development/test-mapping",
     "https://developer.apple.com/documentation/xcode/organizing-tests-to-improve-feedback",
     "https://engineering.fb.com/2018/11/21/developer-tools/predictive-test-selection/",
-    "https://arxiv.org/abs/1810.05286",
+    "https://arxiv.org/pdf/1810.05286",
     "https://web.eecs.umich.edu/~xwangsd/courses/w23/readings/googletest.pdf",
     "https://mpapad.github.io/publications/pdfs/ICSE-SEIP2019.pdf",
     "https://users.ece.utexas.edu/~gligoric/papers/abstracts/GligoricETAL15Ekstazi.txt",
@@ -59,35 +61,27 @@
     "https://mill-build.org/blog/3-selective-testing.html"
   ],
   "dates": {
-    "researched": "2026-11-24",
-    "accessed": "2026-11-24"
+    "researched": "2026-12-06",
+    "accessed": "2026-12-06"
   },
-  "summary": "Only one of the five listed rules holds at its stated strength: fail-closed-when-unsure is supported at SHOULD. Every safe-selection tool read here falls back to selecting everything when it cannot map a change: Azure TIA, bazel-diff, Turborepo on a shallow checkout, GitHub Actions when the diff times out, GitLab when there is no push event. The research literature defines a safe technique as one that selects all affected tests. The other four rules state their checks as fails, i.e. MUST. The sources support them only at SHOULD. Tools record why each test was selected (Develocity, Nx --explain, target-determinator -verbose) and treat every changed file as a correctness input (bazel-diff), but none requires a written justification per selection, a written account of every changed path, or a statement of each fallback. Tools also legitimately select tests for reasons outside the diff: previously failing, new, changed or flaky tests. No source speaks to reasoning from commit messages; tools select from the changed files and, at best, their content hashes. The research finds ten practices no listed rule covers: a change of unknown reach selects everything; shared inputs such as lockfiles and build config select everything; selection follows the dependency graph, not paths alone; diff against a known-good base; run the full suite periodically or after merge; always select new, changed and recently failing tests; validate selection against full runs; record why each test was selected; measure selection recall and savings with a named study; and path-skipped required checks must be handled. Published figures: Meta reports at least 95% of individual test failures and 99.9% of faulty changes still caught at half the testing cost; Google TAP saw 63K of 5.5 million affected test targets ever fail in a month; Ekstazi cut end-to-end test time by 32% on average across 615 revisions of 32 projects.",
-  "open_questions": [
-    "How often the periodic full run happens and where: Azure TIA leaves the periodicity configurable, Launchable names post-merge and nightly, Develocity names nightly and pre-release, and Google TAP runs all affected targets per milestone (about every 45 minutes); the owner decides whether the rule names one cadence or requires the team to set and record one.",
-    "Whether predictive (machine-learned) selection may gate a merge on its own, or only run pre-merge with a deterministic or full run behind it: Meta and Develocity accept a bounded miss rate, while the safe-selection literature does not.",
-    "Whether each-selection-justified-by-diff, every-changed-path-accounted-for, fail-closed-is-stated and reasoning-cites-diff-contents keep their fail (MUST) strength as team checks or are restated at the SHOULD strength the sources support.",
-    "Whether a test selected for a reason outside the diff (previously failing, newly added, recently flaky, as Azure TIA and Develocity do) counts as justified under each-selection-justified-by-diff.",
-    "Which file classes a team may declare as unable to affect tests (Azure TIA's TIA_IncludePathFilters exclusions, GitHub paths-ignore), and who approves that list, since every exclusion narrows a fail-safe fallback.",
-    "Which shared inputs select everything in the cookbook's general rule (lockfiles, build and CI configuration, toolchains, shared test fixtures): the tools differ, with Nx defaulting a lockfile change to every task and Pants treating a lockfile change as changing all users of any dependency."
-  ],
+  "summary": "Of the twenty listed rules, thirteen hold at their stated strength, two become slots and five are contradicted. Selection that cannot map a change fails safe in every safe-selection tool read (Azure TIA, Turborepo on a shallow checkout, GitHub Actions on a diff timeout, GitLab with no push event, Develocity with no server), so fail-closed-when-unsure is supported at SHOULD; shared inputs such as lockfiles select every user (Nx, Pants), selection by declared dependencies or recorded coverage is what the build owners and Google TAP do, and a known-good base (Nx's latest successful commit, Pants' merge base) anchors the diff. The full suite is still run later or on a schedule (Azure, Develocity, Launchable, AWS, Meta's stabilisation stage, Xcode's umbrella scheme), selection is validated against full runs (Azure, Launchable observation mode, Develocity's simulator, Meta's learning runs), and its recall and savings are measured (Meta: over 95% of test failures and over 99.9% of faulty changes reported at half the cost). Tools record why each test was or was not selected (Develocity, Nx --explain, target-determinator --verbose) and whether a run fell back (bazel-diff). The four rules stated as MUST fails (each-selection-justified-by-diff, every-changed-path-accounted-for, fail-closed-is-stated, reasoning-cites-diff-contents) are spoken to by the sources only at SHOULD: no source requires them. The window for 'recent' tests and the retraining cadence of a learned selector are values no source fixes, so they become slots. Two practices no rule covers are new: optimise execution before adopting predictive selection, and do not let predictive selection exclude security-related tests (AWS).",
+  "open_questions": [],
   "limitations": [
-    "Google TAP has no public product documentation; its selection behaviour is taken from Memon et al. (ICSE-SEIP 2017) and Leong et al. (ICSE-SEIP 2019), read from copies hosted by a university course page and an author's site. The Google Testing Blog post 'Efficacy Presubmit' (2018-09-17) returned its title but not its body, so it is not cited.",
-    "Buck2's own documentation on changed-target selection was not fetched; Buck2 is not covered beyond what the Bazel-family tools show.",
-    "Azure DevOps Test Impact Analysis covers only managed .NET Framework code on a single machine (.NET Core and multi-machine topologies are unsupported) and its body dates from 2018 though the page was updated 2026-05-07; its behaviour is current for the product but narrow.",
-    "Launchable is now published as CloudBees Smart Tests; the CloudBees observation-mode page returned 404, so Launchable's own help site was used. Launchable, Develocity and Meta's figures are vendor- or owner-reported and not independently replicated.",
-    "The GitHub Actions page's exact wording of its changed-file limit for path filters was not captured verbatim, so no claim rests on it; the GitLab CI YAML reference was read from character 170000 on for rules:changes only.",
-    "PDF text was extracted with pdftotext, which drops fi and ff ligatures; quotes restore the printed words (e.g. 'affected', 'find').",
-    "Apple's Xcode documentation says nothing about change-based selection; Android's guidance is limited to TEST_MAPPING directory and file-pattern rules for presubmit; no Windows guidance applies beyond Azure DevOps.",
-    "No source was found that addresses selection judgments resting on commit messages or branch names, so reasoning-cites-diff-contents could be neither supported nor contradicted on that point."
+    "Google TAP has no public product documentation; its selection behaviour is taken from Memon et al. (ICSE-SEIP 2017) and Leong et al. (ICSE-SEIP 2019), read from copies hosted by a university course page and an author's site.",
+    "Buck2's own documentation on changed-target selection was not read; Buck2 is not covered beyond what the Bazel-family tools show.",
+    "Azure DevOps Test Impact Analysis covers only managed .NET Framework code on a single machine, and its page dates from 2018 (updated 2026); its guidance is the platform owner's but its scope is narrow.",
+    "No source requires (MUST) that a selection's output justify each selected test, account for every changed path, state its fallback, or cite diff contents; the tools that record these do so as a feature, so the strength the research supports for them is SHOULD.",
+    "log-each-fallback rests on tool design (bazel-diff logs which path each run took; Develocity records why each test was or was not selected), not on an owner's explicit recommendation to log fallbacks.",
+    "The Statistical-bar figures come from single organisations' own systems (Meta, Google) or a single research group's open-source evaluation (Ekstazi, RTSLinux); none is replicated independently, so each figure is reported with its sample and scored single.",
+    "Apple and Android have no change-based selection guidance: Xcode test plans run a chosen subset or the whole umbrella scheme, and Android TEST_MAPPING maps directories to presubmit and postsubmit groups; nothing else on those platforms bears on the topic."
   ],
   "license": "MIT (this research record); quoted material remains under its sources' terms and is quoted for verification.",
   "claims": [
     {
       "id": "rts-safe-selects-all-affected",
       "question": "best-practices",
-      "claim": "In regression test selection, a safe technique always selects every affected test, and a precise one selects no unaffected test; safety and precision are the two axes on which techniques are judged.",
-      "quote": "a safe technique always selects all affected tests, while a precise technique does not select any unaffected test",
+      "claim": "In regression test selection, a safe technique always selects every affected test and a precise one selects no unaffected test; techniques are judged on these two axes.",
+      "quote": "This leads to a whole spectrum of techniques, which all greatly vary in safety and precision: a safe technique always selects all affected tests, while a precise technique does not select any unaffected test",
       "citations": [
         {
           "title": "Regression Test Selection Across JVM Boundaries (ESEC/FSE 2017)",
@@ -95,959 +89,1271 @@
           "publisher": "ACM (author manuscript hosted by NSF Public Access Repository)",
           "date": "2017-09-04",
           "url": "https://par.nsf.gov/servlets/purl/10055460",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "peer-reviewed conference paper",
       "generated_by": "grow-cookbook research agent",
-      "query": "regression test selection safe precise dynamic file dependencies multilingual",
+      "query": "regression test selection across JVM boundaries RTSLinux safe precise",
       "trust": {
-        "score": 78,
-        "basis": "Peer-reviewed ESEC/FSE paper restating the standard definition it cites to Rothermel and Harrold 1997; definitional, stable, and matched in substance by the safe-fallback behaviour of Azure TIA and bazel-diff."
+        "score": 80,
+        "basis": "Peer-reviewed ESEC/FSE paper restating the standard definition it cites to earlier RTS literature; definitional and stable; matched in substance (not wording) by the safe-fallback behaviour of Azure TIA and bazel-diff."
       },
       "independence": "single"
     },
     {
-      "id": "bazel-diff-fallback-costs-speed",
+      "id": "aws-tia-examines-code-differences",
       "question": "best-practices",
-      "claim": "When bazel-diff cannot derive an incremental result it falls back to a full computation, trading speed but never correctness, and logs which path each run took.",
-      "quote": "A fallback costs speed, never correctness, and the log says which path each run took.",
+      "claim": "Test impact analysis decides which tests a change most likely affects by examining the differences in the codebase, and runs only that subset.",
+      "quote": "By examining the differences in the codebase, TIA determines the tests that are most likely to be affected by the recent changes. This results in running only a relevant subset of the entire test suite, ensuring efficiency without the need for machine learning models.",
       "citations": [
         {
-          "title": "bazel-diff README",
-          "author": "Tinder",
-          "publisher": "GitHub",
+          "title": "[QA.FT.4] Balance developer feedback and test coverage using advanced test selection - DevOps Guidance",
+          "author": "Amazon Web Services",
+          "publisher": "Amazon Web Services (AWS Well-Architected DevOps Guidance)",
           "date": "n.d.",
-          "url": "https://github.com/Tinder/bazel-diff",
-          "accessed": "2026-11-24"
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/qa.ft.4-balance-developer-feedback-and-test-coverage-using-advanced-test-selection.html",
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "official tool documentation",
+      "source_type": "official guidance (cloud platform owner)",
       "generated_by": "grow-cookbook research agent",
-      "query": "bazel-diff impacted targets generate-hashes README",
+      "query": "Azure DevOps Test Impact Analysis pipelines",
+      "trust": {
+        "score": 74,
+        "basis": "Platform owner's published DevOps guidance; definitional; consistent in substance with Azure TIA's own page; undated, so currency is assumed from the live page."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "aws-optimize-before-predictive-selection",
+      "question": "best-practices",
+      "claim": "Before adopting machine-learned test selection, a team should first optimise test execution by parallelising, removing stale or ineffective tests, improving test infrastructure and reordering tests for faster feedback.",
+      "quote": "Before choosing to implement advanced test selection methods using machine learning (ML). you should first optimize test execution through parallelization, reducing stale or ineffective tests, improving the infrastructure the tests are run on, and changing the order of tests to optimize for faster feedback.",
+      "citations": [
+        {
+          "title": "[QA.FT.4] Balance developer feedback and test coverage using advanced test selection - DevOps Guidance",
+          "author": "Amazon Web Services",
+          "publisher": "Amazon Web Services (AWS Well-Architected DevOps Guidance)",
+          "date": "n.d.",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/qa.ft.4-balance-developer-feedback-and-test-coverage-using-advanced-test-selection.html",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official guidance (cloud platform owner)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Azure DevOps Test Impact Analysis pipelines",
       "trust": {
         "score": 70,
-        "basis": "The tool owner's own README describing its behaviour (authority for the tool); a design principle rather than a measured result; corroborated in substance by Azure TIA's safe fallback and Turborepo's shallow-checkout behaviour."
+        "basis": "Platform owner's guidance stated as 'should'; single publisher; the practice is marked OPTIONAL in AWS's own category, so it supports SHOULD, not MUST."
       },
       "independence": "single"
     },
     {
-      "id": "bazel-diff-changed-list-is-correctness-contract",
+      "id": "aws-full-suite-runs-asynchronously",
       "question": "best-practices",
-      "claim": "The list of changed files fed to a selection must include every file that actually changed; a changed file left off it silently drops the targets it impacts.",
-      "quote": "The list must be a superset of what actually changed: a truly-changed file left off it is content-skipped on both sides and its impacted targets are missed, so treat the list as a correctness contract.",
+      "claim": "A team using predictive selection should run the full set of tests asynchronously outside the development workflow and feed failures back to the team.",
+      "quote": "Provide eventual consistency of test results by running the full set of tests asynchronously outside of the development workflow. If there are tests that fail at this stage, provide feedback to the development team so that they can triage the issues and decide if they need to roll back the change.",
       "citations": [
         {
-          "title": "bazel-diff README (Query Service, POST /impacted_targets)",
-          "author": "Tinder",
-          "publisher": "GitHub",
+          "title": "[QA.FT.4] Balance developer feedback and test coverage using advanced test selection - DevOps Guidance",
+          "author": "Amazon Web Services",
+          "publisher": "Amazon Web Services (AWS Well-Architected DevOps Guidance)",
           "date": "n.d.",
-          "url": "https://github.com/Tinder/bazel-diff",
-          "accessed": "2026-11-24"
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/qa.ft.4-balance-developer-feedback-and-test-coverage-using-advanced-test-selection.html",
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "official tool documentation",
+      "source_type": "official guidance (cloud platform owner)",
       "generated_by": "grow-cookbook research agent",
-      "query": "bazel-diff impacted targets generate-hashes README",
+      "query": "Azure DevOps Test Impact Analysis pipelines",
       "trust": {
-        "score": 48,
-        "basis": "Tool owner's README, stated for its own query service; the principle generalises (Azure TIA likewise reasons per changed file) but no second publisher states it in these terms. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): The source sets this rule for one input: bazel-diff's `modifiedFilepaths` list in the query-server API (the same optimisation as `generate-hashes --modified-filepaths`). The claim widens it to any changed-file list fed to any selection; lowered 68->48."
+        "score": 76,
+        "basis": "Platform owner's recommendation ('we recommend putting additional controls in place'); corroborated in substance by Azure TIA, Develocity, Launchable and Meta, which are independent publishers using different words."
       },
       "independence": "single"
     },
     {
-      "id": "launchable-full-suite-later-in-pipeline",
+      "id": "aws-no-predictive-exclusion-of-security-tests",
       "question": "best-practices",
-      "claim": "A team that runs a selected subset should still run the full suite at some later point in its pipeline.",
-      "quote": "After subsetting your tests, you should make sure to run the full suite of tests at some point later in your pipeline.",
+      "claim": "Predictive test selection should not be used to exclude security-related tests, nor relied on for sensitive, business-critical systems.",
+      "quote": "We do not recommend using predictive test selection to exclude security-related tests or relying on this approach for sensitive systems which are critical to your business.",
       "citations": [
         {
-          "title": "Use-cases for Predictive Test Selection",
-          "author": "Launchable, Inc.",
-          "publisher": "Launchable",
+          "title": "[QA.FT.4] Balance developer feedback and test coverage using advanced test selection - DevOps Guidance",
+          "author": "Amazon Web Services",
+          "publisher": "Amazon Web Services (AWS Well-Architected DevOps Guidance)",
           "date": "n.d.",
-          "url": "https://help.launchableinc.com/features/predictive-test-selection/use-cases-for-predictive-test-selection/",
-          "accessed": "2026-11-24"
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/qa.ft.4-balance-developer-feedback-and-test-coverage-using-advanced-test-selection.html",
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "vendor documentation",
+      "source_type": "official guidance (cloud platform owner)",
       "generated_by": "grow-cookbook research agent",
-      "query": "Launchable docs subset full test suite run periodically nightly recommendation predictive test selection",
+      "query": "Azure DevOps Test Impact Analysis pipelines",
       "trust": {
-        "score": 66,
-        "basis": "Vendor's own product guidance (some commercial interest, but the advice limits rather than promotes the product); corroborated in substance by Azure TIA's recommended periodic run and Develocity's remaining-tests mode."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "launchable-full-suite-nightly",
-      "question": "best-practices",
-      "claim": "Moving a suite earlier in the pipeline as a subset does not end the full nightly run, whose results keep training the selection.",
-      "quote": "You'll also want to continue running the full test suite every night",
-      "citations": [
-        {
-          "title": "Use-cases for Predictive Test Selection",
-          "author": "Launchable, Inc.",
-          "publisher": "Launchable",
-          "date": "n.d.",
-          "url": "https://help.launchableinc.com/features/predictive-test-selection/use-cases-for-predictive-test-selection/",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "vendor documentation",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Launchable docs subset full test suite run periodically nightly recommendation predictive test selection",
-      "trust": {
-        "score": 64,
-        "basis": "Vendor documentation; the cadence (nightly) is one vendor's recommendation, corroborated in kind by Paul Hammant's nightly all-tests job but not as a standard."
+        "score": 70,
+        "basis": "Platform owner's explicit 'we do not recommend' (SHOULD NOT strength); single publisher, no other source read speaks to security tests."
       },
       "independence": "single"
     },
     {
       "id": "tap-affected-targets-reverse-dependencies",
       "question": "best-practices",
-      "claim": "Google's TAP treats as affected every test target that directly or indirectly depends on the modified files, computed from declared build dependencies.",
-      "quote": "outputs all test targets that directly or indirectly depend on the modified files; these are called AFFECTED test targets.",
+      "claim": "Google's TAP selects as affected every test target that directly or indirectly depends on the modified files, from a reverse-dependency structure built from the declared BUILD dependencies.",
+      "quote": "a reverse dependency structure that eventually outputs all test targets that directly or indirectly depend on the modified files; these are called AFFECTED test targets. TAP needs to execute these AFFECTED test targets to ensure that the latest changes did not cause breakages.",
       "citations": [
         {
           "title": "Taming Google-Scale Continuous Testing (ICSE-SEIP 2017)",
           "author": "Atif Memon, Zebao Gao, Bao Nguyen, Sanjeev Dhanda, Eric Nickell, Rob Siemborski, John Micco",
-          "publisher": "IEEE/ACM ICSE 2017 Software Engineering in Practice (copy hosted by University of Michigan)",
-          "date": "2017",
+          "publisher": "IEEE/ACM ICSE-SEIP (copy hosted by a University of Michigan course page)",
+          "date": "2017-05",
           "url": "https://web.eecs.umich.edu/~xwangsd/courses/w23/readings/googletest.pdf",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "peer-reviewed industry paper",
+      "source_type": "peer-reviewed industrial paper",
       "generated_by": "grow-cookbook research agent",
-      "query": "Google TAP presubmit test selection affected targets build dependency all tests transitively depend",
+      "query": "Taming Google-Scale Continuous Testing milestones affected test targets",
+      "trust": {
+        "score": 78,
+        "basis": "Peer-reviewed paper by Google engineers describing their own production system; primary for TAP; read from a third-party-hosted copy of the published paper; matches Bazel's rdeps and Meta's build-dependency selection in substance."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "tap-milestones-batch-commits",
+      "question": "best-practices",
+      "claim": "Because running every affected target for each change is infeasible at its scale, TAP bundles consecutive commits into milestones and runs together all affected targets left unexecuted since the previous milestone.",
+      "quote": "Hence, TAP postpones running test targets until it determines a time to cut a milestone using heuristics based on the tradeoff between delay to execute work, and getting the data about the freshest CL possible when that delay is minimum. All affected test targets that remained unexecuted since the previous milestone are run together.",
+      "citations": [
+        {
+          "title": "Taming Google-Scale Continuous Testing (ICSE-SEIP 2017)",
+          "author": "Atif Memon, Zebao Gao, Bao Nguyen, Sanjeev Dhanda, Eric Nickell, Rob Siemborski, John Micco",
+          "publisher": "IEEE/ACM ICSE-SEIP (copy hosted by a University of Michigan course page)",
+          "date": "2017-05",
+          "url": "https://web.eecs.umich.edu/~xwangsd/courses/w23/readings/googletest.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "peer-reviewed industrial paper",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Taming Google-Scale Continuous Testing milestones affected test targets",
+      "trust": {
+        "score": 76,
+        "basis": "Primary description of Google's own system in a peer-reviewed paper; one organisation's practice, presented as a response to its scale, which supports MAY rather than a recommendation."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "tap-all-affected-infeasible-per-change",
+      "question": "best-practices",
+      "claim": "At Google's churn rate, executing all affected targets for each individual change is prohibited because it may run into millions of targets and hours.",
+      "quote": "As mentioned earlier, Google’s code churn rate prohibits the execution of all affected targets (which may run into Millions for some CLs and take hours to run) for each individual change.",
+      "citations": [
+        {
+          "title": "Taming Google-Scale Continuous Testing (ICSE-SEIP 2017)",
+          "author": "Atif Memon, Zebao Gao, Bao Nguyen, Sanjeev Dhanda, Eric Nickell, Rob Siemborski, John Micco",
+          "publisher": "IEEE/ACM ICSE-SEIP (copy hosted by a University of Michigan course page)",
+          "date": "2017-05",
+          "url": "https://web.eecs.umich.edu/~xwangsd/courses/w23/readings/googletest.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "peer-reviewed industrial paper",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Taming Google-Scale Continuous Testing milestones affected test targets",
       "trust": {
         "score": 74,
-        "basis": "Peer-reviewed paper co-authored by Google TAP engineers describing their own system (high authority, primary); 2017, so current practice may have moved; matched by Bazel's rdeps operator and Nx's input-based selection."
+        "basis": "Primary statement by the system's operators; scale-specific condition, so it frames batching as a response to infeasibility, matching the rule's 'where ... infeasible' condition."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "leong-presubmit-and-postsubmit-stages",
+      "question": "best-practices",
+      "claim": "Google's TAP tests in two stages: pre-submit, typically limited to targets in the modified code's projects, and post-submit, which considers affected targets across all projects.",
+      "quote": "TAP utilizes two stages of testing: pre-submit and postsubmit. Pre-submit testing occurs prior to commit, and is typically limited to targets in the modified code’s set of projects. Post-submit testing occurs after commit and considers affected targets across all projects in the shared code repository.",
+      "citations": [
+        {
+          "title": "Assessing Transition-based Test Selection Algorithms at Google (ICSE-SEIP 2019)",
+          "author": "Claire Leong, Abhayendra Singh, Mike Papadakis, Yves Le Traon, John Micco",
+          "publisher": "IEEE/ACM ICSE-SEIP (author copy hosted on an author's site)",
+          "date": "2019-05",
+          "url": "https://mpapad.github.io/publications/pdfs/ICSE-SEIP2019.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "peer-reviewed industrial paper",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Taming Google-Scale Continuous Testing milestones affected test targets",
+      "trust": {
+        "score": 76,
+        "basis": "Peer-reviewed paper co-authored by Google engineers describing TAP; independent in publisher from Android's TEST_MAPPING page, which describes the same presubmit/postsubmit split in other words."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "meta-build-deps-select-all-possibly-impacted",
+      "question": "best-practices",
+      "claim": "Selecting the tests that transitively depend on the modified code by the build dependencies identifies every test that could possibly be impacted when the build enforces strict isolation, at the cost of selecting many tests.",
+      "quote": "More importantly, strict build isolation enforced by the build system guarantees this technique identifies all tests that could possibly be impacted by the change. A major disadvantage of this approach is the number of tests selected on code changes",
+      "citations": [
+        {
+          "title": "Predictive Test Selection (arXiv:1810.05286v2; ICSE-SEIP 2019)",
+          "author": "Mateusz Machalica, Alex Samylkin, Meredith Porth, Satish Chandra",
+          "publisher": "arXiv (Facebook, Inc.)",
+          "date": "2019-05-29",
+          "url": "https://arxiv.org/pdf/1810.05286",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "peer-reviewed industrial paper (preprint)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "predictive test selection Facebook Machalica arXiv",
+      "trust": {
+        "score": 78,
+        "basis": "Primary industrial paper from the system's builders; agrees in substance with Google TAP's affected-target selection and Bazel's rdeps; conditional on build isolation, which the claim states."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "meta-stabilization-runs-all-tests",
+      "question": "best-practices",
+      "claim": "At Facebook, every few hours all tests are run on the latest main branch to catch breakages that slipped through earlier, selective stages.",
+      "quote": "Once every few hours, all tests are exercised on the most recent version of master branch. Tickets are created for failing tests, which are then triaged either to their respective owners or authors of breaking changes. This stage aims to catch any breakages that slipped through prior stages",
+      "citations": [
+        {
+          "title": "Predictive Test Selection (arXiv:1810.05286v2; ICSE-SEIP 2019)",
+          "author": "Mateusz Machalica, Alex Samylkin, Meredith Porth, Satish Chandra",
+          "publisher": "arXiv (Facebook, Inc.)",
+          "date": "2019-05-29",
+          "url": "https://arxiv.org/pdf/1810.05286",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "peer-reviewed industrial paper (preprint)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "predictive test selection Facebook Machalica arXiv",
+      "trust": {
+        "score": 76,
+        "basis": "Primary description of Meta's pipeline stage; corroborated in substance by Azure TIA, Develocity, Launchable and AWS, who all keep a later full run."
       },
       "independence": "single"
     },
     {
       "id": "bazel-rdeps-operator",
       "question": "known-solutions",
-      "claim": "Bazel's query language finds the targets that depend on a changed set through its rdeps operator over a universe set.",
-      "quote": "The `rdeps(u, x)` operator evaluates to the reverse dependencies of the argument set x within the transitive closure of the universe set u.",
+      "claim": "Bazel's query language computes the reverse dependencies of a set of targets within the transitive closure of a universe, the primitive for finding everything that depends on what changed.",
+      "quote": "The rdeps(u, x) operator evaluates to the reverse dependencies of the argument set x within the transitive closure of the universe set u.",
       "citations": [
         {
           "title": "The Bazel Query Reference",
           "author": "The Bazel Authors",
-          "publisher": "Google (bazel.build)",
+          "publisher": "Bazel (bazel.build)",
           "date": "n.d.",
           "url": "https://bazel.build/query/language",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "bazel query rdeps tests operator reverse dependencies",
+      "query": "bazel-diff impacted targets hashes",
       "trust": {
-        "score": 80,
-        "basis": "Bazel's own current reference documentation (authority, transparency); definitional."
+        "score": 82,
+        "basis": "Build owner's current reference documentation, describing its own operator; Technical bar met."
       },
       "independence": "single"
     },
     {
       "id": "bazel-tests-operator",
       "question": "known-solutions",
-      "claim": "Bazel's tests operator narrows a target set to its test rules, so rdeps followed by tests yields the tests affected by a change.",
-      "quote": "The `tests(x)` operator returns the set of all test rules in set x, expanding any `test_suite` rules into the set of individual tests that they refer to, and applying filtering by `tag` and `size`.",
+      "claim": "Bazel's tests() operator returns the test rules in a target set, expanding test suites and filtering by tag and size.",
+      "quote": "The tests(x) operator returns the set of all test rules in set x, expanding any test_suite rules into the set of individual tests that they refer to, and applying filtering by tag and size.",
       "citations": [
         {
           "title": "The Bazel Query Reference",
           "author": "The Bazel Authors",
-          "publisher": "Google (bazel.build)",
+          "publisher": "Bazel (bazel.build)",
           "date": "n.d.",
           "url": "https://bazel.build/query/language",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "bazel query rdeps tests operator reverse dependencies",
+      "query": "bazel-diff impacted targets hashes",
       "trust": {
-        "score": 80,
-        "basis": "Bazel's own current reference documentation; definitional."
+        "score": 82,
+        "basis": "Build owner's current reference documentation, describing its own operator."
       },
       "independence": "single"
     },
     {
       "id": "target-determinator-changed-targets",
       "question": "known-solutions",
-      "claim": "Target Determinator computes which Bazel targets changed between two Git commits, so selection is anchored to an explicit before and after revision.",
+      "claim": "target-determinator lists the Bazel targets affected between two git commits, and its driver tests every target it identifies.",
       "quote": "Target determinator is a binary (and Go API) used to determine which Bazel targets changed between two git commits.",
       "citations": [
         {
-          "title": "target-determinator README",
+          "title": "bazel-contrib/target-determinator README",
           "author": "bazel-contrib",
-          "publisher": "GitHub",
+          "publisher": "GitHub (bazel-contrib)",
           "date": "n.d.",
           "url": "https://github.com/bazel-contrib/target-determinator",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "official tool documentation",
+      "source_type": "tool documentation (README)",
       "generated_by": "grow-cookbook research agent",
-      "query": "bazel target determinator affected targets between commits",
+      "query": "bazel-diff impacted targets hashes",
       "trust": {
-        "score": 72,
-        "basis": "The tool's own README under the bazel-contrib organisation; describes its purpose only."
+        "score": 70,
+        "basis": "Maintainers' own README describing the tool; community-maintained under bazel-contrib, not the Bazel core docs."
       },
       "independence": "single"
     },
     {
       "id": "target-determinator-verbose-explains",
       "question": "known-solutions",
-      "claim": "Target Determinator can explain why each target it selects is being run.",
-      "quote": "why each target is getting run",
+      "claim": "target-determinator offers a verbose mode that explains why each target is selected to run.",
+      "quote": "Whether to explain (messily) why each target is getting run",
       "citations": [
         {
-          "title": "target-determinator README",
+          "title": "bazel-contrib/target-determinator README",
           "author": "bazel-contrib",
-          "publisher": "GitHub",
+          "publisher": "GitHub (bazel-contrib)",
           "date": "n.d.",
           "url": "https://github.com/bazel-contrib/target-determinator",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "official tool documentation",
+      "source_type": "tool documentation (README)",
       "generated_by": "grow-cookbook research agent",
-      "query": "bazel target determinator affected targets between commits",
+      "query": "bazel-diff impacted targets hashes",
       "trust": {
-        "score": 66,
-        "basis": "Tool's own README describing its -verbose flag in a fragment; the README gives no further detail of what the explanation contains."
+        "score": 68,
+        "basis": "Maintainers' README for a flag's help text; shows the tool records reasons, not that a team must."
       },
       "independence": "single"
     },
     {
       "id": "bazel-diff-hashes-all-inputs",
       "question": "known-solutions",
-      "claim": "bazel-diff hashes every attribute and input of a target, so any change to a target's inputs, not only its own source files, marks it impacted.",
-      "quote": "`generate-hashes` is a canonical SHA256 value representing all attributes and inputs into a target.",
+      "claim": "bazel-diff hashes every attribute and input of each target, including the rule implementation, so a change to any input changes the target's hash.",
+      "quote": "generate-hashes is a canonical SHA256 value representing all attributes and inputs into a target.",
       "citations": [
         {
-          "title": "bazel-diff README",
+          "title": "Tinder/bazel-diff README",
           "author": "Tinder",
-          "publisher": "GitHub",
+          "publisher": "GitHub (Tinder)",
           "date": "n.d.",
           "url": "https://github.com/Tinder/bazel-diff",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "official tool documentation",
+      "source_type": "tool documentation (README)",
       "generated_by": "grow-cookbook research agent",
-      "query": "bazel-diff impacted targets generate-hashes README",
+      "query": "bazel-diff impacted targets hashes",
       "trust": {
         "score": 70,
-        "basis": "Tool owner's README describing its own hashing; definitional for the tool."
+        "basis": "Maintainers' own README for an actively maintained open-source tool; describes its own design."
       },
       "independence": "single"
     },
     {
       "id": "bazel-diff-content-hashes",
       "question": "known-solutions",
-      "claim": "bazel-diff decides a source file changed from a hash of its content, not from its name or the commit metadata.",
+      "claim": "bazel-diff decides that a source file changed from a SHA256 hash of its content.",
       "quote": "For source_file inputs the content of the file are converted into a SHA256 value.",
       "citations": [
         {
-          "title": "bazel-diff README",
+          "title": "Tinder/bazel-diff README",
           "author": "Tinder",
-          "publisher": "GitHub",
+          "publisher": "GitHub (Tinder)",
           "date": "n.d.",
           "url": "https://github.com/Tinder/bazel-diff",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "official tool documentation",
+      "source_type": "tool documentation (README)",
       "generated_by": "grow-cookbook research agent",
-      "query": "bazel-diff impacted targets generate-hashes README",
+      "query": "bazel-diff impacted targets hashes",
       "trust": {
         "score": 70,
-        "basis": "Tool owner's README describing its own behaviour; definitional for the tool."
+        "basis": "Maintainers' own README describing its hashing; a design choice of one tool, supporting MAY."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "bazel-diff-fallback-logged",
+      "question": "known-solutions",
+      "claim": "When bazel-diff cannot derive impacted targets incrementally it falls back to a full generation, which costs speed but never correctness, and its log says which path each run took.",
+      "quote": "A fallback costs speed, never correctness, and the log says which path each run took.",
+      "citations": [
+        {
+          "title": "Tinder/bazel-diff README",
+          "author": "Tinder",
+          "publisher": "GitHub (Tinder)",
+          "date": "n.d.",
+          "url": "https://github.com/Tinder/bazel-diff",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "tool documentation (README)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "bazel-diff impacted targets hashes",
+      "trust": {
+        "score": 68,
+        "basis": "Maintainers' own README; the only source read that names logging the fallback path, so it is tool design rather than an owner's recommendation."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "bazel-diff-changed-list-correctness-contract",
+      "question": "known-solutions",
+      "claim": "When bazel-diff is given a list of modified files, the list must be a superset of what actually changed, because a changed file left off it has its impacted targets missed.",
+      "quote": "The list must be a superset of what actually changed: a truly-changed file left off it is content-skipped on both sides and its impacted targets are missed, so treat the list as a correctness contract.",
+      "citations": [
+        {
+          "title": "Tinder/bazel-diff README",
+          "author": "Tinder",
+          "publisher": "GitHub (Tinder)",
+          "date": "n.d.",
+          "url": "https://github.com/Tinder/bazel-diff",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "tool documentation (README)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "bazel-diff impacted targets hashes",
+      "trust": {
+        "score": 70,
+        "basis": "Maintainers' own README stating a correctness requirement of the tool's input ('must'); scoped to that tool's API, so it supports a general SHOULD."
       },
       "independence": "single"
     },
     {
       "id": "pants-changed-dependents",
       "question": "known-solutions",
-      "claim": "Pants' --changed-since runs only on the directly changed files unless --changed-dependents asks it to include the targets that depend on them.",
-      "quote": "By default, `--changed-since` will only run over files directly changed.",
+      "claim": "Pants finds changed files from git and, with --changed-dependents, also selects the direct or transitive dependents of what changed.",
+      "quote": "Use --changed-dependents=direct or --changed-dependents=transitive for this",
       "citations": [
         {
-          "title": "Advanced target selection",
-          "author": "Pants project contributors",
-          "publisher": "Pants Build (pantsbuild.org)",
+          "title": "Advanced target selection | Pantsbuild",
+          "author": "Pants project",
+          "publisher": "Pantsbuild",
           "date": "n.d.",
           "url": "https://www.pantsbuild.org/stable/docs/using-pants/advanced-target-selection",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "pants changed-since changed-dependents transitive test selection",
+      "query": "Nx affected base latest successful commit",
       "trust": {
         "score": 78,
-        "basis": "Pants' own current documentation (stable docs); definitional."
+        "basis": "Build owner's current documentation of its own flag; matches Bazel rdeps and Nx affected in substance."
       },
       "independence": "single"
     },
     {
-      "id": "turborepo-affected",
+      "id": "pants-merge-base-for-presubmit",
       "question": "known-solutions",
-      "claim": "Turborepo's --affected flag runs only the packages affected by changes on the current branch.",
-      "quote": "Filter to only packages that are affected by changes on the current branch.",
+      "claim": "For presubmit runs, Pants directs finding the merge base relative to origin/main and running all tests changed since that commit.",
+      "quote": "To do that properly, you will first need to find the merge base relative to origin/main and run all tests changed since that commit",
       "citations": [
         {
-          "title": "run (Turborepo API reference)",
+          "title": "Advanced target selection | Pantsbuild",
+          "author": "Pants project",
+          "publisher": "Pantsbuild",
+          "date": "n.d.",
+          "url": "https://www.pantsbuild.org/stable/docs/using-pants/advanced-target-selection",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Nx affected base latest successful commit",
+      "trust": {
+        "score": 76,
+        "basis": "Build owner's documentation, phrased as how to do it 'properly'; independent of Nx, which names a different known-good base (latest successful commit)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pants-lockfile-change-all-users",
+      "question": "known-solutions",
+      "claim": "In Pants, a change to any single dependency in a lockfile or requirements target generator marks every user of any of its dependencies as changed, transitively.",
+      "quote": "In particular, any change to a single dependency within a lockfile or a target generator (such as python_requirements ) will consider all users of any dependency changed, transitively.",
+      "citations": [
+        {
+          "title": "Advanced target selection | Pantsbuild",
+          "author": "Pants project",
+          "publisher": "Pantsbuild",
+          "date": "n.d.",
+          "url": "https://www.pantsbuild.org/stable/docs/using-pants/advanced-target-selection",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Nx affected base latest successful commit",
+      "trust": {
+        "score": 78,
+        "basis": "Build owner's documentation of its own behaviour; independent of Nx, which states the same practice for lockfiles in other words."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "turborepo-affected-package-level",
+      "question": "known-solutions",
+      "claim": "Turborepo's --affected compares main...HEAD by default and works at package level, selecting all of a package's tasks if any file in it changed.",
+      "quote": "By default, --affected operates at the package level: if any file in a package changed, all of its tasks are selected.",
+      "citations": [
+        {
+          "title": "run | Turborepo",
           "author": "Vercel",
           "publisher": "Turborepo (turborepo.dev)",
-          "date": "n.d.",
+          "date": "2026-12-04",
           "url": "https://turborepo.dev/docs/reference/run",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "turborepo run affected flag shallow clone all packages changed",
+      "query": "Nx affected base latest successful commit",
       "trust": {
         "score": 78,
-        "basis": "Turborepo's own current reference documentation; definitional."
+        "basis": "Tool owner's reference, updated two days before access."
       },
       "independence": "single"
     },
     {
-      "id": "meta-build-deps-overselect",
+      "id": "turborepo-shallow-checkout-all-changed",
       "question": "known-solutions",
-      "claim": "Selection by build dependencies over-selects: at Meta it marked tests as impacted more often than was actually necessary.",
-      "quote": "It ends up saying \"yes, this test is impacted\" more often than is actually necessary.",
+      "claim": "Turborepo's affected comparison needs the whole history between base and head; if the checkout is too shallow, every package is considered changed.",
+      "quote": "If the checkout is too shallow, then all packages will be considered changed.",
       "citations": [
         {
-          "title": "Predictive test selection: A more efficient way to ensure reliability of code changes",
-          "author": "Mateusz Machalica, Alex Samylkin, Meredith Porth, Satish Chandra",
-          "publisher": "Engineering at Meta",
-          "date": "2018-11-21",
-          "url": "https://engineering.fb.com/2018/11/21/developer-tools/predictive-test-selection/",
-          "accessed": "2026-11-24"
+          "title": "run | Turborepo",
+          "author": "Vercel",
+          "publisher": "Turborepo (turborepo.dev)",
+          "date": "2026-12-04",
+          "url": "https://turborepo.dev/docs/reference/run",
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "engineering blog by the system owner",
+      "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Meta Facebook predictive test selection build dependency selection",
+      "query": "Nx affected base latest successful commit",
       "trust": {
-        "score": 68,
-        "basis": "The system owner's engineering blog, consistent with its arXiv paper; a qualitative claim from one company's monorepo, not replicated elsewhere; 2018."
+        "score": 80,
+        "basis": "Tool owner's current reference describing its fail-safe behaviour; matches Azure TIA, GitHub and GitLab fallbacks in substance."
       },
       "independence": "single"
     },
     {
-      "id": "meta-predictive-selection-results",
+      "id": "nx-selects-by-task-inputs",
       "question": "known-solutions",
-      "claim": "Meta's predictive test selection, learned from historical test outcomes and deployed in production, halved testing infrastructure cost while still reporting over 95% of individual test failures and over 99.9% of faulty changes (study: Machalica et al., arXiv 1810.05286; sample: changes submitted to Facebook's monolithic repository CI; measures: share of individual test failures and of faulty changes still reported, infrastructure cost).",
-      "quote": "Deployed in production, the strategy reduces the total infrastructure cost of testing code changes by a factor of two, while guaranteeing that over 95% of individual test failures and over 99.9% of faulty changes are still reported back to developers.",
+      "claim": "Nx selects a task as affected when the change touches one of the task's declared inputs, and also selects the tasks that read a selected task's outputs.",
+      "quote": "Nx selects a task when your change touches one of its inputs, not by the task hierarchy in the task graph.",
       "citations": [
         {
-          "title": "Predictive Test Selection (arXiv:1810.05286)",
-          "author": "Mateusz Machalica, Alex Samylkin, Meredith Porth, Satish Chandra",
-          "publisher": "arXiv",
-          "date": "2018-10-11",
-          "url": "https://arxiv.org/abs/1810.05286",
-          "accessed": "2026-11-24"
+          "title": "Run Only Tasks Affected by a PR | Nx",
+          "author": "Nrwl",
+          "publisher": "Nx (nx.dev)",
+          "date": "n.d.",
+          "url": "https://nx.dev/docs/features/ci-features/affected",
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "preprint industry study (statistical)",
+      "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Predictive Test Selection Machalica arXiv 1810.05286",
+      "query": "Nx affected base latest successful commit",
       "trust": {
-        "score": 66,
-        "basis": "Statistical bar: study, sample and measures disclosed in the paper, but a preprint (not peer-reviewed), reported by the system's owners about their own deployment, and not independently replicated; the blog repeats the same figures from the same publisher, so it is not corroboration."
+        "score": 80,
+        "basis": "Tool owner's current documentation of its own selection rule."
       },
       "independence": "single"
     },
     {
-      "id": "tap-affected-targets-rarely-fail",
+      "id": "nx-dependson-not-affected",
       "question": "known-solutions",
-      "claim": "Most affected tests never fail: over 500K changes between 2016-02-11 and 2016-03-11, Google TAP saw only 63K of 5.5 million affected test targets ever fail (study: Memon et al., ICSE-SEIP 2017; measure: affected test targets that ever failed).",
-      "quote": "of the 5.5 Million affected tests that we analyzed for a time period, only 63K ever failed.",
+      "claim": "In Nx, a dependsOn ordering edge alone does not carry a change to the dependent task; only inputs do.",
+      "quote": "dependsOn alone doesn't make a task affected.",
       "citations": [
         {
-          "title": "Taming Google-Scale Continuous Testing (ICSE-SEIP 2017)",
-          "author": "Atif Memon, Zebao Gao, Bao Nguyen, Sanjeev Dhanda, Eric Nickell, Rob Siemborski, John Micco",
-          "publisher": "IEEE/ACM ICSE 2017 Software Engineering in Practice (copy hosted by University of Michigan)",
-          "date": "2017",
-          "url": "https://web.eecs.umich.edu/~xwangsd/courses/w23/readings/googletest.pdf",
-          "accessed": "2026-11-24"
+          "title": "Run Only Tasks Affected by a PR | Nx",
+          "author": "Nrwl",
+          "publisher": "Nx (nx.dev)",
+          "date": "n.d.",
+          "url": "https://nx.dev/docs/features/ci-features/affected",
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "peer-reviewed industry study (statistical)",
+      "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Taming Google-Scale Continuous Testing Memon ICSE 2017",
+      "query": "Nx affected base latest successful commit",
       "trust": {
-        "score": 74,
-        "basis": "Statistical bar met: peer-reviewed, sample (over 500K CLs, 2016-02-11 to 2016-03-11, 5.5 million unique test targets, over 4 billion outcomes) and measure disclosed; one company, one month, 2016 data."
+        "score": 78,
+        "basis": "Tool owner's current documentation; tool-specific detail that shows selection follows declared inputs, not ordering."
       },
       "independence": "single"
     },
     {
-      "id": "tap-milestones-batch-commits",
+      "id": "nx-lockfile-affects-every-task",
       "question": "known-solutions",
-      "claim": "Because running every affected target per change was infeasible, Google TAP batches consecutive commits into milestones and runs all targets affected since the previous milestone together.",
-      "quote": "TAPs milestone strategy is to bundle a number of consecutive code commits together, and run (or cut) a milestone as frequently as possible given the available compute resources.",
+      "claim": "By default in Nx, a change to the package manager's lock file affects every task.",
+      "quote": "By default, a change to your package manager's lock file affects every task.",
       "citations": [
         {
-          "title": "Taming Google-Scale Continuous Testing (ICSE-SEIP 2017)",
-          "author": "Atif Memon, Zebao Gao, Bao Nguyen, Sanjeev Dhanda, Eric Nickell, Rob Siemborski, John Micco",
-          "publisher": "IEEE/ACM ICSE 2017 Software Engineering in Practice (copy hosted by University of Michigan)",
-          "date": "2017",
-          "url": "https://web.eecs.umich.edu/~xwangsd/courses/w23/readings/googletest.pdf",
-          "accessed": "2026-11-24"
+          "title": "Run Only Tasks Affected by a PR | Nx",
+          "author": "Nrwl",
+          "publisher": "Nx (nx.dev)",
+          "date": "n.d.",
+          "url": "https://nx.dev/docs/features/ci-features/affected",
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "peer-reviewed industry paper",
+      "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Taming Google-Scale Continuous Testing Memon ICSE 2017",
+      "query": "Nx affected base latest successful commit",
       "trust": {
-        "score": 72,
-        "basis": "Peer-reviewed paper by the system's engineers describing their own system; 2017."
+        "score": 80,
+        "basis": "Tool owner's current documentation of a default; independent of Pants, which treats lockfile changes the same way in other words."
       },
       "independence": "single"
     },
     {
-      "id": "ekstazi-time-savings",
+      "id": "nx-explain-why-affected",
       "question": "known-solutions",
-      "claim": "Ekstazi, a dynamic file-dependency selector for Java, cut end-to-end testing time by 32% on average and 54% for longer-running suites (study: Gligoric, Eloussi and Marinov, ISSTA 2015; sample: 615 revisions of 32 open-source Java projects; measure: end-to-end testing time against running all tests).",
-      "quote": "Ekstazi reduced the end-to-end testing time 32% on average, and 54% for longer-running test suites.",
+      "claim": "Nx's --explain flag shows why each task is affected and can write the reasons as JSON.",
+      "quote": "Use the --explain flag to show why tasks are affected.",
       "citations": [
         {
-          "title": "Practical Regression Test Selection with Dynamic File Dependencies (ISSTA 2015), abstract",
-          "author": "Milos Gligoric, Lamyaa Eloussi, Darko Marinov",
-          "publisher": "ACM ISSTA 2015 (abstract hosted by University of Texas at Austin)",
-          "date": "2015",
-          "url": "https://users.ece.utexas.edu/~gligoric/papers/abstracts/GligoricETAL15Ekstazi.txt",
-          "accessed": "2026-11-24"
+          "title": "Run Only Tasks Affected by a PR | Nx",
+          "author": "Nrwl",
+          "publisher": "Nx (nx.dev)",
+          "date": "n.d.",
+          "url": "https://nx.dev/docs/features/ci-features/affected",
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "peer-reviewed study (statistical)",
+      "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Ekstazi regression test selection dynamic file dependencies safe non-code files ISSTA 2015",
+      "query": "Nx affected base latest successful commit",
       "trust": {
-        "score": 72,
-        "basis": "Statistical bar met: peer-reviewed (ACM SIGSOFT Distinguished Paper), sample and measure disclosed in the abstract; read from the authors' abstract page, not the full paper; 2015, open-source Java only."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "single-language-rts-unsafe",
-      "question": "known-solutions",
-      "claim": "Dynamic selectors that trace dependencies inside one language runtime miss dependencies that cross language or process boundaries, which makes them unsafe for multilingual projects.",
-      "quote": "are all language-specific (i.e., unable to observe dependencies that span across languages), making them unsafe for multilingual projects.",
-      "citations": [
-        {
-          "title": "Regression Test Selection Across JVM Boundaries (ESEC/FSE 2017)",
-          "author": "Ahmet Celik, Marko Vasic, Aleksandar Milicevic, Milos Gligoric",
-          "publisher": "ACM (author manuscript hosted by NSF Public Access Repository)",
-          "date": "2017-09-04",
-          "url": "https://par.nsf.gov/servlets/purl/10055460",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "peer-reviewed conference paper",
-      "generated_by": "grow-cookbook research agent",
-      "query": "regression test selection safe precise dynamic file dependencies multilingual",
-      "trust": {
-        "score": 74,
-        "basis": "Peer-reviewed ESEC/FSE paper with measured evidence; corroborated in substance by Azure TIA's restriction to managed code and Hammant's note that resource files cannot be mapped."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "rtslinux-ekstazi-misses-dependencies",
-      "question": "known-solutions",
-      "claim": "A JVM-level dynamic selector (Ekstazi) collected only 16.99% of the file dependencies an OS-level monitor (RTSLinux) found on the same projects, so it missed tests the change affected (study: Celik et al., ESEC/FSE 2017; measure: dependencies collected).",
-      "quote": "We find that Ekstazi collects only 16.99% of dependencies collected by RTSLinux",
-      "citations": [
-        {
-          "title": "Regression Test Selection Across JVM Boundaries (ESEC/FSE 2017)",
-          "author": "Ahmet Celik, Marko Vasic, Aleksandar Milicevic, Milos Gligoric",
-          "publisher": "ACM (author manuscript hosted by NSF Public Access Repository)",
-          "date": "2017-09-04",
-          "url": "https://par.nsf.gov/servlets/purl/10055460",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "peer-reviewed study (statistical)",
-      "generated_by": "grow-cookbook research agent",
-      "query": "regression test selection safe precise dynamic file dependencies multilingual",
-      "trust": {
-        "score": 68,
-        "basis": "Statistical bar: peer-reviewed with method disclosed, but the authors compare their own tool (RTSLinux) against an earlier one from the same group, on a selected set of open-source projects; not replicated."
+        "score": 76,
+        "basis": "Tool owner's documentation of a reporting feature; shows reasons can be recorded, not that they must be."
       },
       "independence": "single"
     },
     {
       "id": "develocity-pts-always-chooses",
       "question": "known-solutions",
-      "claim": "Develocity Predictive Test Selection always selects tests that are recently new, recently changed, recently failed or recently flaky, whatever the model predicts.",
-      "quote": "Tests will always be chosen if they're recently new, recently changed, recently failed, or recently flaky.",
+      "claim": "Develocity Predictive Test Selection always chooses tests that are recently new, changed, failed or flaky, without fixing what 'recently' means in the guide.",
+      "quote": "Tests will always be chosen if they’re recently new, recently changed, recently failed, or recently flaky.",
       "citations": [
         {
-          "title": "Predictive Test Selection Guide (Develocity 2026.3)",
+          "title": "Predictive Test Selection | Develocity (2026.3)",
           "author": "Gradle Technologies",
           "publisher": "Develocity documentation (docs.develocity.ai)",
           "date": "n.d.",
           "url": "https://docs.develocity.ai/predictive-test-selection/",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "vendor documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Develocity Gradle predictive test selection guide",
+      "query": "Develocity predictive test selection documentation",
       "trust": {
         "score": 72,
-        "basis": "Vendor's current documentation of its own product behaviour (authority for the product, some commercial interest); corroborated in substance by Azure TIA's inclusion of previously failing and newly added tests."
+        "basis": "Vendor's current documentation of its own product behaviour; corroborated in substance by Azure TIA (previously failing and newly added tests); the window is not stated."
       },
       "independence": "single"
     },
     {
       "id": "develocity-pts-trades-comprehensiveness",
       "question": "known-solutions",
-      "claim": "Predictive selection trades comprehensiveness for speed, so it belongs where feedback speed matters most.",
-      "quote": "trades testing comprehensiveness for faster feedback",
+      "claim": "Develocity states that predictive selection trades testing comprehensiveness for faster feedback, suiting local and pre-merge builds.",
+      "quote": "Predictive Test Selection trades testing comprehensiveness for faster feedback, making it worthwhile for many test executions where reducing feedback time is critical, such as local and pre-merge/pull-request builds.",
       "citations": [
         {
-          "title": "Predictive Test Selection Guide (Develocity 2026.3)",
+          "title": "Predictive Test Selection | Develocity (2026.3)",
           "author": "Gradle Technologies",
           "publisher": "Develocity documentation (docs.develocity.ai)",
           "date": "n.d.",
           "url": "https://docs.develocity.ai/predictive-test-selection/",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "vendor documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Develocity Gradle predictive test selection guide",
+      "query": "Develocity predictive test selection documentation",
       "trust": {
-        "score": 70,
-        "basis": "Vendor's own documentation, conceding a limit of its product (reduces the conflict-of-interest discount)."
+        "score": 74,
+        "basis": "Vendor's own statement of its product's limit; against-interest admission, so not discounted for conflict."
       },
       "independence": "single"
     },
     {
       "id": "develocity-remaining-tests-mode",
       "question": "known-solutions",
-      "claim": "Develocity pairs its selected-tests mode in early stages with a remaining-tests mode in later, less frequent stages (nightly, pre-release) so that every test is eventually run.",
-      "quote": "to ensure that all tests are ultimately executed",
+      "claim": "Develocity advises running the remaining tests in a later CI stage, such as nightly or pre-release builds, so that all tests are ultimately executed.",
+      "quote": "A typical usage pattern is to use the “relevant tests” selection mode for early and frequent QA stages, such as local pre-commit checks and pre-merge CI jobs, and the “remaining tests” selection mode for later and less frequent extended coverage QA stages, such as nightly or pre-release builds, to ensure that all tests are ultimately executed.",
       "citations": [
         {
-          "title": "Predictive Test Selection Guide (Develocity 2026.3)",
+          "title": "Predictive Test Selection | Develocity (2026.3)",
           "author": "Gradle Technologies",
           "publisher": "Develocity documentation (docs.develocity.ai)",
           "date": "n.d.",
           "url": "https://docs.develocity.ai/predictive-test-selection/",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "vendor documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Develocity Gradle predictive test selection guide",
+      "query": "Develocity predictive test selection documentation",
       "trust": {
-        "score": 70,
-        "basis": "Vendor's current documentation; corroborated in substance by Launchable's and Azure TIA's full-run guidance."
+        "score": 76,
+        "basis": "Vendor's current documentation ('it's advisable'); corroborated in substance by Azure TIA, Launchable, AWS and Meta."
       },
       "independence": "single"
     },
     {
       "id": "develocity-records-selection-reason",
       "question": "known-solutions",
-      "claim": "Each Develocity build scan records which tests were selected and which were not, with the reason for each.",
-      "quote": "indicates which tests were selected and which weren't along with the reason why",
+      "claim": "Develocity's Build Scan records which tests were selected and which were not, with the reason for each.",
+      "quote": "The Build Scan® indicates which tests were selected and which weren’t along with the reason why.",
       "citations": [
         {
-          "title": "Predictive Test Selection Guide (Develocity 2026.3)",
+          "title": "Predictive Test Selection | Develocity (2026.3)",
           "author": "Gradle Technologies",
           "publisher": "Develocity documentation (docs.develocity.ai)",
           "date": "n.d.",
           "url": "https://docs.develocity.ai/predictive-test-selection/",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "vendor documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Develocity Gradle predictive test selection guide",
+      "query": "Develocity predictive test selection documentation",
       "trust": {
-        "score": 72,
-        "basis": "Vendor's current documentation of its own reporting; corroborated in substance by Nx --explain and target-determinator -verbose."
+        "score": 74,
+        "basis": "Vendor's current documentation of its own record; matched in substance by Nx --explain, target-determinator --verbose and Azure TIA reporting."
       },
       "independence": "single"
     },
     {
-      "id": "launchable-model-inputs",
+      "id": "develocity-unreachable-runs-all",
       "question": "known-solutions",
-      "claim": "Launchable's selection model learns from the historical correlation between changed files and failed tests, alongside test history and change characteristics.",
-      "quote": "The historical correlation between changed files and failed tests.",
+      "claim": "When Develocity's server is unreachable, Predictive Test Selection is deactivated and all tests run.",
+      "quote": "If the server is unreachable, Predictive Test Selection is deactivated and all tests are executed.",
       "citations": [
         {
-          "title": "How Launchable selects tests",
-          "author": "Launchable, Inc.",
-          "publisher": "Launchable",
+          "title": "Predictive Test Selection | Develocity (2026.3)",
+          "author": "Gradle Technologies",
+          "publisher": "Develocity documentation (docs.develocity.ai)",
           "date": "n.d.",
-          "url": "https://help.launchableinc.com/features/predictive-test-selection/how-launchable-selects-tests/",
-          "accessed": "2026-11-24"
+          "url": "https://docs.develocity.ai/predictive-test-selection/",
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "vendor documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Launchable how Launchable selects tests model changed files",
+      "query": "Develocity predictive test selection documentation",
       "trust": {
-        "score": 64,
-        "basis": "Vendor's own description of a proprietary model; not independently verifiable; consistent with Meta's published approach."
+        "score": 76,
+        "basis": "Vendor's current documentation of its fail-safe; matches Azure TIA, Turborepo, GitHub and GitLab in substance."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "develocity-simulator-compares-actual-results",
+      "question": "known-solutions",
+      "claim": "Develocity's simulator compares actual test results with what predictive selection would have done, reporting the share of failures predicted and the time saved.",
+      "quote": "The simulator works by comparing actual test results from Build Scan data to what would have happened if the build used Predictive Test Selection",
+      "citations": [
+        {
+          "title": "Predictive Test Selection | Develocity (2026.3)",
+          "author": "Gradle Technologies",
+          "publisher": "Develocity documentation (docs.develocity.ai)",
+          "date": "n.d.",
+          "url": "https://docs.develocity.ai/predictive-test-selection/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Develocity predictive test selection documentation",
+      "trust": {
+        "score": 74,
+        "basis": "Vendor's current documentation; corroborated in substance by Launchable observation mode, Azure TIA's T1/T2 check and Meta's learning runs."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "develocity-model-updated-each-scan",
+      "question": "known-solutions",
+      "claim": "Develocity trains its predictive model on code changes and test outcomes and updates it with each new Build Scan.",
+      "quote": "Develocity trains the predictive model on code changes and test outcomes from your Build Scan data, and updates it with each new Build Scan.",
+      "citations": [
+        {
+          "title": "Predictive Test Selection | Develocity (2026.3)",
+          "author": "Gradle Technologies",
+          "publisher": "Develocity documentation (docs.develocity.ai)",
+          "date": "n.d.",
+          "url": "https://docs.develocity.ai/predictive-test-selection/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Develocity predictive test selection documentation",
+      "trust": {
+        "score": 72,
+        "basis": "Vendor's documentation of its own training cadence (continuous), which differs from Meta's weekly cadence: the cadence is a setting, not fixed by the sources."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "launchable-full-suite-later-in-pipeline",
+      "question": "known-solutions",
+      "claim": "Launchable advises that after subsetting, a team runs the full suite at some later point in its pipeline, for example after a pull request is merged.",
+      "quote": "After subsetting your tests, you should make sure to run the full suite of tests at some point later in your pipeline. This enables you to catch any issues that may not be caught by the subset.",
+      "citations": [
+        {
+          "title": "Use-cases for Predictive Test Selection | Launchable Docs",
+          "author": "Launchable, Inc.",
+          "publisher": "Launchable Docs (help.launchableinc.com)",
+          "date": "n.d.",
+          "url": "https://help.launchableinc.com/features/predictive-test-selection/use-cases-for-predictive-test-selection/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Launchable predictive test selection run full suite later observation mode",
+      "trust": {
+        "score": 74,
+        "basis": "Vendor's documentation ('you should'), against its commercial interest in fewer runs; corroborated in substance by Develocity, Azure and AWS."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "launchable-full-suite-nightly",
+      "question": "known-solutions",
+      "claim": "When a long nightly suite is subset to run earlier, Launchable advises continuing to run the full suite every night.",
+      "quote": "You'll also want to continue running the full test suite every night",
+      "citations": [
+        {
+          "title": "Use-cases for Predictive Test Selection | Launchable Docs",
+          "author": "Launchable, Inc.",
+          "publisher": "Launchable Docs (help.launchableinc.com)",
+          "date": "n.d.",
+          "url": "https://help.launchableinc.com/features/predictive-test-selection/use-cases-for-predictive-test-selection/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Launchable predictive test selection run full suite later observation mode",
+      "trust": {
+        "score": 70,
+        "basis": "Vendor's documentation; one example cadence (nightly) among several the sources name."
       },
       "independence": "single"
     },
     {
       "id": "launchable-observation-mode",
       "question": "known-solutions",
-      "claim": "Launchable's observation mode runs the full suite while recording what the subset would have run, so a team can compare the subset against the full run before relying on it.",
-      "quote": "the recorded results will be presented separately so you can compare running the subset against running the full suite.",
+      "claim": "Launchable's observation mode runs all tests while recording the subset's results separately, so a team can compare the subset against the full suite before relying on it.",
+      "quote": "When observation mode is enabled for a test session, the output of each launchable subset command made against that test session will always include all tests, but the recorded results will be presented separately so you can compare running the subset against running the full suite.",
       "citations": [
         {
-          "title": "Observing subset behavior",
+          "title": "Observing subset behavior | Launchable Docs",
           "author": "Launchable, Inc.",
-          "publisher": "Launchable",
+          "publisher": "Launchable Docs (help.launchableinc.com)",
           "date": "n.d.",
           "url": "https://help.launchableinc.com/features/predictive-test-selection/observing-subset-behavior/",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "vendor documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Launchable predictive test selection documentation confidence subset observation mode",
+      "query": "Launchable predictive test selection run full suite later observation mode",
       "trust": {
-        "score": 66,
-        "basis": "Vendor's documentation of its own feature; corroborated in substance by Azure TIA's T1/T2 validation and Develocity's simulator."
+        "score": 72,
+        "basis": "Vendor's documentation of its validation mode; page last modified about three years before access; corroborated in substance by Azure TIA and Develocity's simulator."
       },
       "independence": "single"
     },
     {
-      "id": "nx-selects-by-task-inputs",
-      "question": "platform-guidelines",
-      "claim": "Nx selects a task as affected when the change touches one of that task's declared inputs, not by its place in the task graph.",
-      "quote": "Nx selects a task when your change touches one of its inputs, not by the task hierarchy in the task graph.",
+      "id": "launchable-model-inputs",
+      "question": "known-solutions",
+      "claim": "Launchable's model is trained on test history, test characteristics, the historical correlation between changed files and failed tests, path similarity and change characteristics, not on a file-to-test map alone.",
+      "quote": "A model is not just a simple mapping of files to tests.",
       "citations": [
         {
-          "title": "Run Only Tasks Affected by a PR",
-          "author": "Nx (Narwhal Technologies)",
-          "publisher": "nx.dev",
+          "title": "How Launchable selects tests | Launchable Docs",
+          "author": "Launchable, Inc.",
+          "publisher": "Launchable Docs (help.launchableinc.com)",
           "date": "n.d.",
-          "url": "https://nx.dev/ci/features/affected",
-          "accessed": "2026-11-24"
+          "url": "https://help.launchableinc.com/features/predictive-test-selection/how-launchable-selects-tests/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "vendor documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Launchable predictive test selection run full suite later observation mode",
+      "trust": {
+        "score": 64,
+        "basis": "Vendor's description of its own proprietary model; not independently verifiable; discounted for conflict of interest."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "meta-predictive-selection-results",
+      "question": "known-solutions",
+      "claim": "Statistical: in Meta's production deployment on its monolithic repository, predictive test selection reported over 95% of individual test failures and over 99.9% of faulty changes while halving the total infrastructure cost of change-based testing and selecting under a third of the build-dependency tests.",
+      "quote": "Deployed in production, the strategy reduces the total infrastructure cost of testing code changes by a factor of two, while guaranteeing that over 95% of individual test failures and over 99.9% of faulty changes are still reported back to developers.",
+      "citations": [
+        {
+          "title": "Predictive Test Selection (arXiv:1810.05286v2; ICSE-SEIP 2019)",
+          "author": "Mateusz Machalica, Alex Samylkin, Meredith Porth, Satish Chandra",
+          "publisher": "arXiv (Facebook, Inc.)",
+          "date": "2019-05-29",
+          "url": "https://arxiv.org/pdf/1810.05286",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "peer-reviewed industrial paper (preprint)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "predictive test selection Facebook Machalica arXiv",
+      "trust": {
+        "score": 70,
+        "basis": "Statistical bar: study named (Machalica et al.), sample (changes to Meta's mobile monorepo, evaluated on a sampled quarter of submitted changes), measures (test recall, change recall, infrastructure cost) and result disclosed; one organisation's own system, unreplicated, so held below 75."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "meta-learning-test-runs",
+      "question": "known-solutions",
+      "claim": "Meta estimates its selector's recall by sampling submitted changes and, off-peak, running all build-dependent tests on each, then computing test and change recall and selection rate.",
+      "quote": "During such run we exercise all test targets in DependentTests(d) and record their results. We then compute test and change recalls, as well as selection rate of s on changes in D0 and assume they are a good approximation of performance of s on D.",
+      "citations": [
+        {
+          "title": "Predictive Test Selection (arXiv:1810.05286v2; ICSE-SEIP 2019)",
+          "author": "Mateusz Machalica, Alex Samylkin, Meredith Porth, Satish Chandra",
+          "publisher": "arXiv (Facebook, Inc.)",
+          "date": "2019-05-29",
+          "url": "https://arxiv.org/pdf/1810.05286",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "peer-reviewed industrial paper (preprint)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "predictive test selection Facebook Machalica arXiv",
+      "trust": {
+        "score": 76,
+        "basis": "Primary method description by the system's builders; matched in substance by Azure TIA's T1/T2 check, Launchable observation mode and Develocity's simulator."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "meta-retrain-weekly",
+      "question": "known-solutions",
+      "claim": "Meta retrains its selection model on a weekly basis with freshly collected data, asserts the new model meets predefined recall and selection-rate criteria, and only then deploys it.",
+      "quote": "Since we evaluate the model’s performance on only one week worth of test outcomes, we cannot guarantee it remains unchanged for a much longer period of time. For this reason, we have automated the following process to occur on a weekly basis:",
+      "citations": [
+        {
+          "title": "Predictive Test Selection (arXiv:1810.05286v2; ICSE-SEIP 2019)",
+          "author": "Mateusz Machalica, Alex Samylkin, Meredith Porth, Satish Chandra",
+          "publisher": "arXiv (Facebook, Inc.)",
+          "date": "2019-05-29",
+          "url": "https://arxiv.org/pdf/1810.05286",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "peer-reviewed industrial paper (preprint)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "predictive test selection Facebook Machalica arXiv",
+      "trust": {
+        "score": 74,
+        "basis": "Primary description of Meta's retraining process; the weekly cadence is Meta's own and differs from Develocity's per-scan updates, so the sources fix no cadence."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ekstazi-time-savings",
+      "question": "known-solutions",
+      "claim": "Statistical: Ekstazi, which tracks tests' dynamic dependencies on files, reduced end-to-end testing time by 32% on average (54% for longer-running suites) against running all tests, over 615 revisions of 32 open-source Java projects.",
+      "quote": "We implemented Ekstazi for Java and JUnit, and evaluated it on 615 revisions of 32 open-source projects (totaling almost 5M LOC) with shorter- and longer-running test suites. The results show that Ekstazi reduced the end-to-end testing time 32% on average, and 54% for longer-running test suites, compared to executing all tests.",
+      "citations": [
+        {
+          "title": "Practical Regression Test Selection with Dynamic File Dependencies (ISSTA 2015), abstract",
+          "author": "Milos Gligoric, Lamyaa Eloussi, Darko Marinov",
+          "publisher": "University of Texas at Austin (author's abstract page)",
+          "date": "2015-07",
+          "url": "https://users.ece.utexas.edu/~gligoric/papers/abstracts/GligoricETAL15Ekstazi.txt",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "peer-reviewed conference paper (abstract)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "regression test selection across JVM boundaries RTSLinux safe precise",
+      "trust": {
+        "score": 68,
+        "basis": "Statistical bar: study, sample (615 revisions, 32 projects), measure (end-to-end time vs. retest-all) and result named in the peer-reviewed abstract; full paper not read; single research group."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "rtslinux-ekstazi-misses-dependencies",
+      "question": "known-solutions",
+      "claim": "Statistical: on 420 revisions of 21 Java projects that escape the JVM, Ekstazi collected on average only 16.99% of the files RTSLinux observed, so a single-language dynamic tool can miss dependencies; RTSLinux skipped 74.17% of tests and saved 52.83% of testing time.",
+      "quote": "Our findings show Ekstazi is less safe, as it collects only (on average) 16.99% of accessed files collected by RTSLinux. Despite being safer than Ekstazi, RTSLinux achieves comparable savings, both in the number of tests skipped and the overall testing time.",
+      "citations": [
+        {
+          "title": "Regression Test Selection Across JVM Boundaries (ESEC/FSE 2017)",
+          "author": "Ahmet Celik, Marko Vasic, Aleksandar Milicevic, Milos Gligoric",
+          "publisher": "ACM (author manuscript hosted by NSF Public Access Repository)",
+          "date": "2017-09-04",
+          "url": "https://par.nsf.gov/servlets/purl/10055460",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "peer-reviewed conference paper",
+      "generated_by": "grow-cookbook research agent",
+      "query": "regression test selection across JVM boundaries RTSLinux safe precise",
+      "trust": {
+        "score": 70,
+        "basis": "Statistical bar: study, sample (420 revisions of 21 projects), measures (share of dependencies collected, tests skipped, time saved) and results named in a peer-reviewed paper; authors overlap with Ekstazi's, so not independent of it."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "single-language-rts-unsafe",
+      "question": "known-solutions",
+      "claim": "Existing dynamic regression test selection techniques are language-specific and cannot observe dependencies that span languages, which makes them unsafe for multilingual projects.",
+      "quote": "Existing dynamic RTS techniques [14, 21, 37, 67, 69, 71, 77, 86] are all language-specific (i.e., unable to observe dependencies that span across languages), making them unsafe for multilingual projects.",
+      "citations": [
+        {
+          "title": "Regression Test Selection Across JVM Boundaries (ESEC/FSE 2017)",
+          "author": "Ahmet Celik, Marko Vasic, Aleksandar Milicevic, Milos Gligoric",
+          "publisher": "ACM (author manuscript hosted by NSF Public Access Repository)",
+          "date": "2017-09-04",
+          "url": "https://par.nsf.gov/servlets/purl/10055460",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "peer-reviewed conference paper",
+      "generated_by": "grow-cookbook research agent",
+      "query": "regression test selection across JVM boundaries RTSLinux safe precise",
+      "trust": {
+        "score": 74,
+        "basis": "Peer-reviewed paper; corroborated in substance by Meta's paper (static analysis hard to apply across language boundaries) and Azure TIA's managed-code-only scope."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "tap-affected-tests-rarely-fail",
+      "question": "known-solutions",
+      "claim": "Statistical: of 5.5 million affected tests Google analysed over a period, only 63 thousand ever failed, so dependency-based selection runs many tests that never fail.",
+      "quote": "For example, one of our results showed that of the 5.5 Million affected tests that we analyzed for a time period, only 63K ever failed.",
+      "citations": [
+        {
+          "title": "Taming Google-Scale Continuous Testing (ICSE-SEIP 2017)",
+          "author": "Atif Memon, Zebao Gao, Bao Nguyen, Sanjeev Dhanda, Eric Nickell, Rob Siemborski, John Micco",
+          "publisher": "IEEE/ACM ICSE-SEIP (copy hosted by a University of Michigan course page)",
+          "date": "2017-05",
+          "url": "https://web.eecs.umich.edu/~xwangsd/courses/w23/readings/googletest.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "peer-reviewed industrial paper",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Taming Google-Scale Continuous Testing milestones affected test targets",
+      "trust": {
+        "score": 68,
+        "basis": "Statistical bar: study, sample (5.5M affected tests, February to March 2016), measure (ever failed) and result named; one organisation's data, unreplicated; matched in substance by Meta's 'almost 99.9%' of build-dependency-selected targets passing."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "leong-selection-remains-open",
+      "question": "known-solutions",
+      "claim": "Google's evaluation of five transition-based selection algorithms on real TAP data found they did not perform as well as earlier reports suggested, and that the test selection problem remains largely open.",
+      "quote": "Our results show that algorithms based on the recent (transition) execution history do not perform as well as expected (given the previously reported results) and that the test selection problem remains largely open.",
+      "citations": [
+        {
+          "title": "Assessing Transition-based Test Selection Algorithms at Google (ICSE-SEIP 2019)",
+          "author": "Claire Leong, Abhayendra Singh, Mike Papadakis, Yves Le Traon, John Micco",
+          "publisher": "IEEE/ACM ICSE-SEIP (author copy hosted on an author's site)",
+          "date": "2019-05",
+          "url": "https://mpapad.github.io/publications/pdfs/ICSE-SEIP2019.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "peer-reviewed industrial paper",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Taming Google-Scale Continuous Testing milestones affected test targets",
+      "trust": {
+        "score": 72,
+        "basis": "Peer-reviewed industry-academic paper with Google data; supports measuring a selector on one's own history rather than trusting published results."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "azure-tia-robust-selection",
+      "question": "platform-guidelines",
+      "claim": "Microsoft's Test Impact Analysis selects existing impacted tests together with previously failing tests and newly added tests.",
+      "quote": "A robust test selection mechanism. It includes existing impacted tests, previously failing tests, and newly added tests.",
+      "citations": [
+        {
+          "title": "Use Test Impact Analysis - Azure Pipelines | Microsoft Learn",
+          "author": "Microsoft",
+          "publisher": "Microsoft Learn",
+          "date": "2026-05-07",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/test-impact-analysis",
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "nx affected how affected projects are determined lock file base head",
+      "query": "Azure DevOps Test Impact Analysis pipelines",
       "trust": {
         "score": 78,
-        "basis": "Nx's own current CI documentation (authority); definitional for the tool."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "nx-lockfile-affects-every-task",
-      "question": "platform-guidelines",
-      "claim": "By default Nx treats a change to the package manager's lock file as affecting every task.",
-      "quote": "By default, a change to your package manager's lock file affects every task.",
-      "citations": [
-        {
-          "title": "Run Only Tasks Affected by a PR",
-          "author": "Nx (Narwhal Technologies)",
-          "publisher": "nx.dev",
-          "date": "n.d.",
-          "url": "https://nx.dev/ci/features/affected",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "official documentation",
-      "generated_by": "grow-cookbook research agent",
-      "query": "nx affected how affected projects are determined lock file base head",
-      "trust": {
-        "score": 76,
-        "basis": "Nx's own current documentation; corroborated in substance by Pants' lockfile behaviour."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "nx-dependson-not-affected",
-      "question": "platform-guidelines",
-      "claim": "A task-ordering edge alone does not make a task affected in Nx; only declared inputs carry a change, so inputs must be declared accurately.",
-      "quote": "`dependsOn` alone doesn't make a task affected.",
-      "citations": [
-        {
-          "title": "Run Only Tasks Affected by a PR",
-          "author": "Nx (Narwhal Technologies)",
-          "publisher": "nx.dev",
-          "date": "n.d.",
-          "url": "https://nx.dev/ci/features/affected",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "official documentation",
-      "generated_by": "grow-cookbook research agent",
-      "query": "nx affected how affected projects are determined lock file base head",
-      "trust": {
-        "score": 76,
-        "basis": "Nx's own current documentation; definitional for the tool."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "nx-base-latest-successful-commit",
-      "question": "platform-guidelines",
-      "claim": "Nx recommends diffing against the latest commit on main whose CI run succeeded, rather than the plain branch tip.",
-      "quote": "The recommended approach is to set the base SHA to the latest successful commit on the `main` branch.",
-      "citations": [
-        {
-          "title": "Run Only Tasks Affected by a PR",
-          "author": "Nx (Narwhal Technologies)",
-          "publisher": "nx.dev",
-          "date": "n.d.",
-          "url": "https://nx.dev/ci/features/affected",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "official documentation",
-      "generated_by": "grow-cookbook research agent",
-      "query": "nx affected how affected projects are determined lock file base head",
-      "trust": {
-        "score": 76,
-        "basis": "Nx's own current documentation, phrased as its recommendation; corroborated in kind by GitLab's compare_to guidance."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "nx-explain-why-affected",
-      "question": "platform-guidelines",
-      "claim": "Nx can show why each task was selected as affected.",
-      "quote": "Use the `--explain` flag to show why tasks are affected.",
-      "citations": [
-        {
-          "title": "Run Only Tasks Affected by a PR",
-          "author": "Nx (Narwhal Technologies)",
-          "publisher": "nx.dev",
-          "date": "n.d.",
-          "url": "https://nx.dev/ci/features/affected",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "official documentation",
-      "generated_by": "grow-cookbook research agent",
-      "query": "nx affected how affected projects are determined lock file base head",
-      "trust": {
-        "score": 76,
-        "basis": "Nx's own current documentation; corroborated in substance by Develocity's per-test selection reason."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "turborepo-shallow-checkout-all-changed",
-      "question": "platform-guidelines",
-      "claim": "Turborepo needs the whole history between base and head; if the checkout is too shallow it treats every package as changed.",
-      "quote": "If the checkout is too shallow, then all packages will be considered changed.",
-      "citations": [
-        {
-          "title": "run (Turborepo API reference)",
-          "author": "Vercel",
-          "publisher": "Turborepo (turborepo.dev)",
-          "date": "n.d.",
-          "url": "https://turborepo.dev/docs/reference/run",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "official documentation",
-      "generated_by": "grow-cookbook research agent",
-      "query": "turborepo run affected flag shallow clone all packages changed",
-      "trust": {
-        "score": 78,
-        "basis": "Turborepo's own current documentation; corroborated in substance by GitHub Actions' and GitLab's run-on-unknown behaviour."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "pants-lockfile-change-all-users",
-      "question": "platform-guidelines",
-      "claim": "Pants cannot trace transitive third-party dependencies for changed-file selection, so a change to any dependency in a lockfile is treated as changing all users of any dependency.",
-      "quote": "Changes to third-party dependencies (particularly, dependencies of dependencies) may not be surfaced as you expect",
-      "citations": [
-        {
-          "title": "Advanced target selection",
-          "author": "Pants project contributors",
-          "publisher": "Pants Build (pantsbuild.org)",
-          "date": "n.d.",
-          "url": "https://www.pantsbuild.org/stable/docs/using-pants/advanced-target-selection",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "official documentation",
-      "generated_by": "grow-cookbook research agent",
-      "query": "pants changed-since changed-dependents transitive test selection",
-      "trust": {
-        "score": 56,
-        "basis": "Pants' own current documentation stating a limit of its tool; corroborated in substance by Nx's lockfile default. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): The quote is only the hedge that third-party changes \"may not be surfaced as you expect\". The claim's main point is in the next sentence, which the quote leaves out: any change to one dependency in a lockfile or target generator \"will consider all users of any dependency changed, transitively.\"; lowered 76->56."
+        "basis": "Platform owner's documentation of its own feature; corroborated in substance by Develocity, an independent publisher; window for 'previously' not stated."
       },
       "independence": "single"
     },
     {
       "id": "azure-tia-safe-fallback",
       "question": "platform-guidelines",
-      "claim": "Azure DevOps Test Impact Analysis runs every test for any commit or scenario it cannot understand, such as changes to HTML or CSS files.",
-      "quote": "For commits and scenarios that TIA can't understand, it falls back to running all tests.",
+      "claim": "For commits and scenarios Microsoft's Test Impact Analysis cannot understand, such as HTML or CSS changes outside its managed-code scope, it falls back to running all tests.",
+      "quote": "Safe fallback. For commits and scenarios that TIA can't understand, it falls back to running all tests.",
       "citations": [
         {
-          "title": "Use Test Impact Analysis - Azure Pipelines",
+          "title": "Use Test Impact Analysis - Azure Pipelines | Microsoft Learn",
           "author": "Microsoft",
           "publisher": "Microsoft Learn",
           "date": "2026-05-07",
           "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/test-impact-analysis",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Azure DevOps Test Impact Analysis safe fallback run all tests",
+      "query": "Azure DevOps Test Impact Analysis pipelines",
       "trust": {
-        "score": 80,
-        "basis": "Microsoft's own current product documentation (authority, transparency); corroborated in substance by bazel-diff, Turborepo, GitHub Actions and GitLab fallbacks."
+        "score": 82,
+        "basis": "Platform owner's documentation; corroborated in substance by Turborepo, GitHub Actions, GitLab and Develocity, all independent publishers using different words."
       },
       "independence": "single"
     },
     {
       "id": "azure-tia-unknown-file-type-runs-all",
       "question": "platform-guidelines",
-      "claim": "When Azure TIA meets a changed file of a type it cannot map, it runs all tests, which Microsoft calls good from a safety perspective.",
-      "quote": "When TIA opens a commit and sees an unknown file type, it falls back to running all tests.",
+      "claim": "When Microsoft's Test Impact Analysis sees an unknown file type in a commit, it runs all tests, which Microsoft calls good from a safety perspective.",
+      "quote": "When TIA opens a commit and sees an unknown file type, it falls back to running all tests. While this action is good from a safety perspective, tuning this behavior might be useful in some cases.",
       "citations": [
         {
-          "title": "Use Test Impact Analysis - Azure Pipelines",
+          "title": "Use Test Impact Analysis - Azure Pipelines | Microsoft Learn",
           "author": "Microsoft",
           "publisher": "Microsoft Learn",
           "date": "2026-05-07",
           "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/test-impact-analysis",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Azure DevOps Test Impact Analysis safe fallback run all tests",
+      "query": "Azure DevOps Test Impact Analysis pipelines",
       "trust": {
         "score": 80,
-        "basis": "Microsoft's own current product documentation; a per-file rule stated explicitly."
+        "basis": "Platform owner's documentation; shows every changed path is either mapped or forces a full run."
       },
       "independence": "single"
     },
     {
       "id": "azure-tia-periodic-full-run",
       "question": "platform-guidelines",
-      "claim": "Microsoft recommends configuring Test Impact Analysis to run all tests at a set periodicity, as the means to regulate test selection.",
+      "claim": "Microsoft recommends configuring Test Impact Analysis to run all tests at a configured periodicity, as the means to regulate test selection.",
       "quote": "TIA can be conditioned to run all tests at a configured periodicity. Setting this option is recommended, and is the means to regulate test selection.",
       "citations": [
         {
-          "title": "Use Test Impact Analysis - Azure Pipelines",
+          "title": "Use Test Impact Analysis - Azure Pipelines | Microsoft Learn",
           "author": "Microsoft",
           "publisher": "Microsoft Learn",
           "date": "2026-05-07",
           "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/test-impact-analysis",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Azure DevOps Test Impact Analysis safe fallback run all tests",
+      "query": "Azure DevOps Test Impact Analysis pipelines",
       "trust": {
-        "score": 80,
-        "basis": "Microsoft's own current documentation, worded as a recommendation; corroborated in substance by Launchable, Develocity and Hammant."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "azure-tia-includes-failing-and-new",
-      "question": "platform-guidelines",
-      "claim": "Azure TIA's selection includes, besides impacted tests, the tests that failed previously and the tests newly added.",
-      "quote": "It includes existing impacted tests, previously failing tests, and newly added tests.",
-      "citations": [
-        {
-          "title": "Use Test Impact Analysis - Azure Pipelines",
-          "author": "Microsoft",
-          "publisher": "Microsoft Learn",
-          "date": "2026-05-07",
-          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/test-impact-analysis",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "official documentation",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Azure DevOps Test Impact Analysis safe fallback run all tests",
-      "trust": {
-        "score": 80,
-        "basis": "Microsoft's own current documentation; corroborated in substance by Develocity's always-chosen rule."
+        "score": 82,
+        "basis": "Platform owner's explicit recommendation; leaves the period to the team; corroborated in substance by Develocity, Launchable, AWS and Meta."
       },
       "independence": "single"
     },
     {
       "id": "azure-tia-validate-against-all-tests",
       "question": "platform-guidelines",
-      "claim": "To check that TIA selects the right tests, Microsoft has a team run the selected tests and then all tests, and confirm the full run reports the same failures.",
-      "quote": "Run TIA selected tests and then all tests in sequence.",
+      "claim": "To evaluate its selection, Microsoft advises running the impacted tests and then all tests in sequence and checking that the full run reports the same failures.",
+      "quote": "Run TIA selected tests and then all tests in sequence. In a build pipeline, use two test tasks - one that runs only impacted Tests (T1) and one that runs all tests (T2). If T1 passes, check that T2 passes as well. If there was a failing test in T1, check that T2 reports the same set of failures.",
       "citations": [
         {
-          "title": "Use Test Impact Analysis - Azure Pipelines",
+          "title": "Use Test Impact Analysis - Azure Pipelines | Microsoft Learn",
           "author": "Microsoft",
           "publisher": "Microsoft Learn",
           "date": "2026-05-07",
           "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/test-impact-analysis",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Azure DevOps Test Impact Analysis safe fallback run all tests",
+      "query": "Azure DevOps Test Impact Analysis pipelines",
       "trust": {
-        "score": 78,
-        "basis": "Microsoft's own current documentation; corroborated in substance by Launchable's observation mode."
+        "score": 80,
+        "basis": "Platform owner's documented evaluation procedure; corroborated in substance by Launchable, Develocity and Meta."
       },
       "independence": "single"
     },
     {
       "id": "azure-tia-reports-selection",
       "question": "platform-guidelines",
-      "claim": "Azure TIA reports its selection in the run's test summary and details, so a developer who knows the architecture can validate the selection by hand.",
-      "quote": "TIA is integrated into existing test reporting at both the summary and details levels, including notification emails.",
+      "claim": "Microsoft's Test Impact Analysis is integrated into test reporting at summary and detail level, and a developer can use that reporting to validate the selection manually.",
+      "quote": "Manually validate the selection. A developer who knows how the SUT and tests are architected could manually validate the test selection using the TIA reporting capabilities.",
       "citations": [
         {
-          "title": "Use Test Impact Analysis - Azure Pipelines",
+          "title": "Use Test Impact Analysis - Azure Pipelines | Microsoft Learn",
           "author": "Microsoft",
           "publisher": "Microsoft Learn",
           "date": "2026-05-07",
           "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/test-impact-analysis",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Azure DevOps Test Impact Analysis safe fallback run all tests",
+      "query": "Azure DevOps Test Impact Analysis pipelines",
       "trust": {
-        "score": 56,
-        "basis": "Microsoft's own documentation; it does not say what fields the report carries. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): The quote only says TIA is part of test reporting at the summary and details levels. Manual validation is a different sentence on the same page that the quote leaves out: \"A developer who knows how the SUT and tests are architected could manually validate the test selection using the TIA reporting capabilities.\"; lowered 76->56."
+        "score": 76,
+        "basis": "Platform owner's documentation; supports recording a checkable selection, at the strength of an evaluation option."
       },
       "independence": "single"
     },
     {
       "id": "gha-paths-filter-any-match-runs",
       "question": "platform-guidelines",
-      "claim": "A GitHub Actions paths filter runs the workflow when at least one changed path matches; it selects whole workflows by path pattern, with no knowledge of dependencies.",
-      "quote": "If at least one path matches a pattern in the `paths` filter, the workflow runs.",
+      "claim": "A GitHub Actions paths filter runs the whole workflow when at least one changed path matches; it selects by path pattern, not by dependency.",
+      "quote": "If at least one path matches a pattern in the paths filter, the workflow runs.",
       "citations": [
         {
           "title": "Workflow syntax for GitHub Actions",
@@ -1055,22 +1361,22 @@
           "publisher": "GitHub Docs",
           "date": "n.d.",
           "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "GitHub Actions workflow syntax on push paths paths-ignore filter",
+      "query": "GitHub Actions paths filter skipped workflow required checks pending",
       "trust": {
-        "score": 80,
-        "basis": "GitHub's own current reference documentation; definitional."
+        "score": 82,
+        "basis": "CI owner's current reference describing its own filter."
       },
       "independence": "single"
     },
     {
       "id": "gha-diff-timeout-always-runs",
       "question": "platform-guidelines",
-      "claim": "When GitHub cannot generate the diff in time, or a push holds more than 1,000 commits, a path-filtered workflow always runs.",
+      "claim": "If GitHub cannot generate the diff in time, or a push holds more than 1,000 commits, a path-filtered workflow always runs; but if the diff exceeds 3,000 files and the matching files fall outside the first 3,000, it does not run.",
       "quote": "If generating the diff times out, the workflow will always run.",
       "citations": [
         {
@@ -1079,142 +1385,190 @@
           "publisher": "GitHub Docs",
           "date": "n.d.",
           "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "GitHub Actions workflow syntax on push paths paths-ignore filter",
+      "query": "GitHub Actions paths filter skipped workflow required checks pending",
       "trust": {
-        "score": 80,
-        "basis": "GitHub's own current documentation; corroborated in substance by Turborepo's and GitLab's run-on-unknown behaviour."
+        "score": 82,
+        "basis": "CI owner's current reference; the same page's 3,000-file limit shows a selection can work from an incomplete changed-file list, which bears on select-from-every-changed-file."
       },
       "independence": "single"
     },
     {
-      "id": "gha-skipped-required-check-blocks",
+      "id": "gha-skipped-required-check-pending",
       "question": "platform-guidelines",
-      "claim": "A workflow skipped by a path filter does not report its checks, so a pull request that requires those checks to succeed is blocked from merging.",
-      "quote": "A pull request that requires those checks to be successful will be blocked from merging.",
+      "claim": "A workflow skipped by path filtering leaves its checks Pending, which blocks a pull request that requires them; GitHub advises avoiding requiring workflows that can be skipped.",
+      "quote": "A workflow is skipped by path filtering , branch filtering , or a commit message Associated checks stay in a \"Pending\" state and block merging Avoid requiring workflows that can be skipped.",
       "citations": [
         {
-          "title": "Workflow syntax for GitHub Actions",
+          "title": "Troubleshooting required status checks",
           "author": "GitHub",
           "publisher": "GitHub Docs",
           "date": "n.d.",
-          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
-          "accessed": "2026-11-24"
+          "url": "https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks",
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "GitHub Actions workflow syntax on push paths paths-ignore filter",
+      "query": "GitHub Actions paths filter skipped workflow required checks pending",
       "trust": {
-        "score": 78,
-        "basis": "GitHub's own current documentation; platform-specific consequence."
+        "score": 80,
+        "basis": "CI owner's troubleshooting page (a table row read as text: cause, result, fix); restated on the workflow-syntax page ('A pull request that requires those checks to be successful will be blocked from merging'), same publisher."
       },
       "independence": "single"
     },
     {
       "id": "gitlab-changes-true-without-push",
       "question": "platform-guidelines",
-      "claim": "GitLab's rules:changes evaluates to true, running the job, for new-branch pipelines and for pipelines with no push event (tag, scheduled, manual), unless compare_to names a base.",
-      "quote": "For new branch pipelines or when there is no Git `push` event, `rules: changes` always evaluates to true",
+      "claim": "In GitLab, rules:changes always evaluates to true, and the job runs, for new branch pipelines or when there is no Git push event to diff.",
+      "quote": "For new branch pipelines or when there is no Git push event, rules: changes always evaluates to true and the job always runs.",
       "citations": [
         {
-          "title": "CI/CD YAML syntax reference",
+          "title": "CI/CD YAML syntax reference | GitLab Docs",
           "author": "GitLab",
           "publisher": "GitLab Docs",
           "date": "n.d.",
           "url": "https://docs.gitlab.com/ci/yaml/",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "GitLab rules changes compare_to new branch pipelines always evaluates to true",
+      "query": "GitLab rules changes compare_to no Git push event always true",
       "trust": {
-        "score": 80,
-        "basis": "GitLab's own current reference documentation; corroborated in substance by GitHub Actions' and Turborepo's fallbacks."
+        "score": 82,
+        "basis": "CI owner's current reference describing its fail-safe default."
       },
       "independence": "single"
     },
     {
-      "id": "gitlab-compare-to-base",
+      "id": "gitlab-compare-to-ref",
       "question": "platform-guidelines",
-      "claim": "GitLab has a team name the branch to diff against with compare_to where a pipeline has no natural base.",
-      "quote": "To cover these cases, use `rules: changes: compare_to` to specify the branch to compare against the pipeline ref.",
+      "claim": "GitLab's rules:changes:compare_to names the ref to compare a pipeline's changes against, covering pipelines that otherwise have no diff base.",
+      "quote": "Use rules:changes:compare_to to specify which ref to compare against for changes to the files listed under rules:changes:paths .",
       "citations": [
         {
-          "title": "CI/CD YAML syntax reference",
+          "title": "CI/CD YAML syntax reference | GitLab Docs",
           "author": "GitLab",
           "publisher": "GitLab Docs",
           "date": "n.d.",
           "url": "https://docs.gitlab.com/ci/yaml/",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "GitLab rules changes compare_to new branch pipelines always evaluates to true",
+      "query": "GitLab rules changes compare_to no Git push event always true",
       "trust": {
         "score": 78,
-        "basis": "GitLab's own current documentation; corroborated in kind by Nx's base-SHA recommendation."
+        "basis": "CI owner's current reference; supports naming the base revision explicitly."
       },
       "independence": "single"
     },
     {
-      "id": "gradle-up-to-date-tests",
+      "id": "nx-base-latest-successful-commit",
       "question": "platform-guidelines",
-      "claim": "In a well-defined Gradle build, the test task reruns only when the tests or the production code change, with --rerun to force it.",
-      "quote": "In well-defined builds, you can rely on Gradle to only run tests if the tests themselves or the production code change.",
+      "claim": "Nx directs teams on their own CI provider to set the affected base to the latest successful commit on the main branch, so every change since the last successful CI run is accounted for.",
+      "quote": "On your own CI provider, set the base to the latest successful commit on the main branch, so every change since the last successful CI run is accounted for.",
       "citations": [
         {
-          "title": "Testing in Java & JVM projects (Gradle 9.9.2 User Manual)",
+          "title": "Run Only Tasks Affected by a PR | Nx",
+          "author": "Nrwl",
+          "publisher": "Nx (nx.dev)",
+          "date": "n.d.",
+          "url": "https://nx.dev/docs/features/ci-features/affected",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Nx affected base latest successful commit",
+      "trust": {
+        "score": 80,
+        "basis": "Tool owner's current documentation, phrased as an instruction; matched in substance by Pants' merge-base direction."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "gradle-unmodeled-inputs-need-rerun",
+      "question": "platform-guidelines",
+      "claim": "Gradle runs tests again only when the tests or production code change; when tests rely on something that changes but cannot be modelled in the build, a team must force the rerun.",
+      "quote": "In well-defined builds, you can rely on Gradle to only run tests if the tests themselves or the production code change. However, you may encounter situations where the tests rely on a third-party service or something else that might change but can’t be modeled in the build. You can always use the --rerun built-in task option to force a task to rerun.",
+      "citations": [
+        {
+          "title": "Testing in Java & JVM projects | Gradle User Manual (9.9.3)",
           "author": "Gradle, Inc.",
           "publisher": "Gradle Docs",
           "date": "n.d.",
           "url": "https://docs.gradle.org/current/userguide/java_testing.html",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Gradle test filtering up-to-date check incremental tests",
+      "query": "Develocity predictive test selection documentation",
       "trust": {
-        "score": 76,
-        "basis": "Gradle's own current user manual; the 'well-defined builds' condition is the same accurate-inputs requirement Nx states."
+        "score": 80,
+        "basis": "Build owner's current user manual; shows input-based selection is only as safe as the declared inputs."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "android-test-mapping-presubmit-postsubmit",
+      "question": "platform-guidelines",
+      "claim": "Android's TEST_MAPPING lets developers declare, per source directory, a presubmit test group run when validating changes and a postsubmit group run on builds after changes are merged.",
+      "quote": "For example, presubmit can be the name for a group of tests to run when validating changes. And postsubmit can be the tests used to validate the builds after changes are merged.",
+      "citations": [
+        {
+          "title": "Test mapping | Android Open Source Project",
+          "author": "Google (Android Open Source Project)",
+          "publisher": "source.android.com",
+          "date": "n.d.",
+          "url": "https://source.android.com/docs/core/tests/development/test-mapping",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Taming Google-Scale Continuous Testing milestones affected test targets",
+      "trust": {
+        "score": 78,
+        "basis": "Platform owner's documentation; corroborated in substance by Leong et al.'s description of TAP pre/post-submit (same parent company, different publication)."
       },
       "independence": "single"
     },
     {
       "id": "android-test-mapping-directory-rules",
       "question": "platform-guidelines",
-      "claim": "Android's TEST_MAPPING files map a directory (optionally narrowed by file patterns) to the tests that run in presubmit when files in it change, with separate postsubmit groups.",
-      "quote": "These rules ensure that the tests run in presubmit checks when any files are touched in that directory",
+      "claim": "Android TEST_MAPPING rules select tests by directory: they run in presubmit when any file in the directory or its subdirectories is touched, optionally narrowed by file patterns.",
+      "quote": "These rules ensure that the tests run in presubmit checks when any files are touched in that directory or any of its subdirectories.",
       "citations": [
         {
-          "title": "Test mapping",
-          "author": "Android Open Source Project",
-          "publisher": "Google (source.android.com)",
+          "title": "Test mapping | Android Open Source Project",
+          "author": "Google (Android Open Source Project)",
+          "publisher": "source.android.com",
           "date": "n.d.",
           "url": "https://source.android.com/docs/core/tests/development/test-mapping",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Android TEST_MAPPING presubmit postsubmit file_patterns",
+      "query": "Taming Google-Scale Continuous Testing milestones affected test targets",
       "trust": {
         "score": 76,
-        "basis": "AOSP's own current documentation; platform-specific mechanism."
+        "basis": "Platform owner's documentation of a path-based mapping; describes Android's only change-based selection mechanism."
       },
       "independence": "single"
     },
     {
-      "id": "apple-test-plans-umbrella-full-run",
+      "id": "apple-test-plans-subset-and-full",
       "question": "platform-guidelines",
-      "claim": "Apple's guidance is to run the tests relevant to one target for fast feedback while working, and the complete collection of tests before integrating changes.",
+      "claim": "Apple's Xcode guidance has developers run a subset test plan while developing and the complete umbrella-scheme tests before integrating or submitting; it offers no change-based selection.",
       "quote": "When they are ready to integrate their changes, developers can get better assurance that they have not introduced regressions by running the complete collection of tests in the umbrella scheme.",
       "citations": [
         {
@@ -1223,276 +1577,324 @@
           "publisher": "Apple Developer Documentation",
           "date": "n.d.",
           "url": "https://developer.apple.com/documentation/xcode/organizing-tests-to-improve-feedback",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Xcode test plans run subset of tests",
+      "query": "Develocity predictive test selection documentation",
       "trust": {
-        "score": 72,
-        "basis": "Apple's own documentation (read through its JSON rendition of the same page); about choosing subsets by scheme, not change-based selection."
+        "score": 76,
+        "basis": "Platform owner's current documentation (read from its JSON form at the same path); supports a full run before integrating, not change-based selection."
       },
       "independence": "single"
     },
     {
       "id": "hammant-coverage-builds-the-map",
       "question": "experts-view",
-      "claim": "Test impact analysis builds its map from tests to production code by recording coverage or instrumentation while each test runs.",
-      "quote": "Code coverage or instrumentation, while tests are running is the mechanism by which that intelligence is gleaned.",
+      "claim": "A practitioner's account: test impact analysis builds a map from production sources to the tests that exercise them, gathered from code coverage or instrumentation while tests run.",
+      "quote": "Code coverage or instrumentation, while tests are running is the mechanism by which that intelligence is gleaned (details below). That intelligence ends up as a map of production sources and tests that would exercise them, but begins as a map of which productions sources a test would exercise.",
       "citations": [
         {
           "title": "The Rise of Test Impact Analysis",
           "author": "Paul Hammant",
           "publisher": "martinfowler.com",
-          "date": "2017-08-07",
+          "date": "2017-08-22",
           "url": "https://martinfowler.com/articles/rise-test-impact-analysis.html",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "practitioner article (secondary)",
       "generated_by": "grow-cookbook research agent",
-      "query": "Rise of Test Impact Analysis Hammant",
+      "query": "Azure DevOps Test Impact Analysis pipelines",
       "trust": {
-        "score": 62,
-        "basis": "Secondary: a practitioner article on a respected venue, used for the expert's view no primary states; 2017; consistent with Azure TIA's dynamic dependency collection."
+        "score": 58,
+        "basis": "Secondary source used for practitioner experience no primary states in these words; matched in substance by Azure TIA's dependency maps; dated 2017."
       },
       "independence": "single"
     },
     {
       "id": "hammant-resource-files-unmapped",
       "question": "experts-view",
-      "claim": "Coverage-based mapping cannot tell which tests depend on a non-code resource file, so such changes are a blind spot of the map.",
-      "quote": "The tool cannot automatically determine which tests depend on a given resource file.",
+      "claim": "A practitioner's account: a test impact tool cannot determine which tests depend on a resource file, and can only rerun all tests or those the user names.",
+      "quote": "The tool cannot automatically determine which tests depend on a given resource file, and can only re-run all tests or those explicitly specified by the user.",
       "citations": [
         {
           "title": "The Rise of Test Impact Analysis",
           "author": "Paul Hammant",
           "publisher": "martinfowler.com",
-          "date": "2017-08-07",
+          "date": "2017-08-22",
           "url": "https://martinfowler.com/articles/rise-test-impact-analysis.html",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "practitioner article (secondary)",
       "generated_by": "grow-cookbook research agent",
-      "query": "Rise of Test Impact Analysis Hammant",
+      "query": "Azure DevOps Test Impact Analysis pipelines",
       "trust": {
-        "score": 42,
-        "basis": "Secondary, stated of one tool (Testar); corroborated in substance by Azure TIA's fallback for HTML/CSS and Celik et al.'s missed dependencies. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): \"The tool\" is Testar, one contributor's tool described in the article's appendix. The user has to list resource files for it, otherwise it re-runs all tests. The source does not state this as a limit of coverage-based mapping in general; lowered 62->42."
+        "score": 56,
+        "basis": "Secondary source reporting a practitioner's experience with the Testar coverage-based tool; matched in substance by Gradle's unmodelled-input caveat and Azure TIA's unknown-file fallback."
       },
       "independence": "single"
     },
     {
       "id": "hammant-nightly-all-tests",
       "question": "experts-view",
-      "claim": "Teams that select tests per commit keep a nightly build job that runs all tests.",
-      "quote": "a nightly build job that runs all tests",
+      "claim": "A practitioner's account: teams that run a smaller suite per commit also keep a nightly build that runs all tests.",
+      "quote": "Teams might choose to have CI jobs that use a smaller suite per commit, and then also a nightly build job that runs all tests.",
       "citations": [
         {
           "title": "The Rise of Test Impact Analysis",
           "author": "Paul Hammant",
           "publisher": "martinfowler.com",
-          "date": "2017-08-07",
+          "date": "2017-08-22",
           "url": "https://martinfowler.com/articles/rise-test-impact-analysis.html",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "practitioner article (secondary)",
       "generated_by": "grow-cookbook research agent",
-      "query": "Rise of Test Impact Analysis Hammant",
+      "query": "Azure DevOps Test Impact Analysis pipelines",
       "trust": {
-        "score": 18,
-        "basis": "Secondary, a fragment describing common practice rather than a recommendation; corroborated in substance by Launchable and Azure TIA. Second check 2026-11-24: refuted (quote-found yes, supports-claim no): The source says teams using suites and tags \"might choose\" a smaller suite per commit plus a nightly job, and criticises it right away (\"delays bad news, and defeats the aims of Continuous Integration\"). It does not describe a practice of teams that select tests per commit; lowered 58->18."
+        "score": 56,
+        "basis": "Secondary source for common practice; corroborated in substance by Launchable, Develocity and Azure TIA."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "hammant-update-the-map",
+      "question": "experts-view",
+      "claim": "A practitioner's account: a coverage-built impact map goes stale, so a team must commit to updating it at some frequency, using its CI.",
+      "quote": "You are also going to have to commit to updating the map at some frequency following its initial creation - use your CI infrastructure.",
+      "citations": [
+        {
+          "title": "The Rise of Test Impact Analysis",
+          "author": "Paul Hammant",
+          "publisher": "martinfowler.com",
+          "date": "2017-08-22",
+          "url": "https://martinfowler.com/articles/rise-test-impact-analysis.html",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "practitioner article (secondary)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Azure DevOps Test Impact Analysis pipelines",
+      "trust": {
+        "score": 54,
+        "basis": "Secondary source; the same principle as retraining a learned selector (Meta, Develocity) applied to a coverage map; frequency left open."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "mill-folder-based-selection-not-enough",
+      "question": "experts-view",
+      "claim": "A build-tool author's account: selecting tests by the folders a change touches is not enough, because a change can pass its own tests yet break downstream modules that depend on it, which is found only after merging.",
+      "quote": "However, folder-based selective testing is not enough: it is possible that changing a module would not break its own tests, but it could cause problems with downstream modules that depend on it",
+      "citations": [
+        {
+          "title": "Faster CI with Selective Testing | The Mill Build Tool Engineering Blog",
+          "author": "Li Haoyi",
+          "publisher": "Mill build tool blog (mill-build.org)",
+          "date": "2024-12-24",
+          "url": "https://mill-build.org/blog/3-selective-testing.html",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "practitioner article (secondary)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Nx affected base latest successful commit",
+      "trust": {
+        "score": 60,
+        "basis": "Secondary source by a build-tool author on a common mistake; matched in substance by Bazel rdeps, Pants --changed-dependents and Google TAP's reverse-dependency selection."
       },
       "independence": "single"
     },
     {
       "id": "mill-module-graph-granularity",
       "question": "experts-view",
-      "claim": "Dependency-based selection is only as fine as the module graph it walks, so coarse modules over-test.",
-      "quote": "You are limited by the granularity of your module graph.",
+      "claim": "A build-tool author's account: dependency-based selection is limited by the granularity of the module graph, so a coarse shared module can trigger every downstream end-to-end test.",
+      "quote": "You are limited by the granularity of your module graph",
       "citations": [
         {
-          "title": "Faster CI with Selective Testing",
+          "title": "Faster CI with Selective Testing | The Mill Build Tool Engineering Blog",
           "author": "Li Haoyi",
-          "publisher": "Mill Build Engineering Blog",
+          "publisher": "Mill build tool blog (mill-build.org)",
           "date": "2024-12-24",
           "url": "https://mill-build.org/blog/3-selective-testing.html",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "practitioner article by a build-tool author (secondary)",
+      "source_type": "practitioner article (secondary)",
       "generated_by": "grow-cookbook research agent",
-      "query": "engineering blog test selection monorepo CI full test suite fallback changes to dependencies run all tests",
+      "query": "Nx affected base latest successful commit",
       "trust": {
-        "score": 60,
-        "basis": "Secondary: the Mill build tool author's blog, experienced but promoting his own tool's feature; consistent with Nx's input-accuracy caveat."
+        "score": 58,
+        "basis": "Secondary source; matched in substance by Meta's finding that build-dependency selection can impact tests 'of the order of ten thousands' per change."
       },
       "independence": "single"
     },
     {
-      "id": "mill-thorough-tests-after-merge",
+      "id": "meta-build-deps-overselect",
       "question": "experts-view",
-      "claim": "Where selection uses heuristics, a more thorough run without heuristics after merge catches what slipped through.",
-      "quote": "After merging a pull-request, run a more thorough set of tests without heuristics to catch any bugs that slipped through.",
+      "claim": "Meta's engineers report that many transitive build dependencies are not relevant to regression testing, so selecting every transitively dependent test over-selects.",
+      "quote": "In practice, many transitive dependencies are not, in fact, relevant for regression testing.",
       "citations": [
         {
-          "title": "Faster CI with Selective Testing",
-          "author": "Li Haoyi",
-          "publisher": "Mill Build Engineering Blog",
-          "date": "2024-12-24",
-          "url": "https://mill-build.org/blog/3-selective-testing.html",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "practitioner article by a build-tool author (secondary)",
-      "generated_by": "grow-cookbook research agent",
-      "query": "engineering blog test selection monorepo CI full test suite fallback changes to dependencies run all tests",
-      "trust": {
-        "score": 60,
-        "basis": "Secondary; corroborated in substance by Launchable's post-merge full run and Develocity's remaining-tests mode."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "meta-retrain-model",
-      "question": "experts-view",
-      "claim": "A learned selection model has to be retrained regularly on recent test results, or it drifts from the code it predicts.",
-      "quote": "we can regularly retrain the model using test results from recently submitted code changes.",
-      "citations": [
-        {
-          "title": "Predictive test selection: A more efficient way to ensure reliability of code changes",
+          "title": "Predictive test selection to ensure reliable code changes - Engineering at Meta",
           "author": "Mateusz Machalica, Alex Samylkin, Meredith Porth, Satish Chandra",
           "publisher": "Engineering at Meta",
           "date": "2018-11-21",
           "url": "https://engineering.fb.com/2018/11/21/developer-tools/predictive-test-selection/",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "engineering blog by the system owner",
+      "source_type": "engineering blog (primary, system owner)",
       "generated_by": "grow-cookbook research agent",
-      "query": "Meta Facebook predictive test selection build dependency selection",
+      "query": "predictive test selection Facebook Machalica arXiv",
       "trust": {
-        "score": 64,
-        "basis": "System owner's blog; corroborated in substance by Launchable's statement that its models are regularly re-trained."
+        "score": 68,
+        "basis": "Owner's engineering blog summarising its paper; same publisher as the arXiv paper, so not independent of it; matched in substance by Google TAP's 63K-of-5.5M figure."
       },
       "independence": "single"
     },
     {
-      "id": "tap-all-affected-infeasible-per-change",
+      "id": "meta-blog-retrain-regularly",
       "question": "experts-view",
-      "claim": "At high change rates, running every affected target for every change is infeasible, which pushes teams to batch or prioritise rather than drop safety outright.",
-      "quote": "Google’s code churn rate prohibits the execution of all affected targets (which may run into Millions for some CLs and take hours to run) for each individual change.",
+      "claim": "Meta's engineers state that a learned selector can be kept current by regularly retraining it on the test results of recently submitted changes.",
+      "quote": "This becomes straightforward with our system, however, because we can regularly retrain the model using test results from recently submitted code changes.",
       "citations": [
         {
-          "title": "Taming Google-Scale Continuous Testing (ICSE-SEIP 2017)",
-          "author": "Atif Memon, Zebao Gao, Bao Nguyen, Sanjeev Dhanda, Eric Nickell, Rob Siemborski, John Micco",
-          "publisher": "IEEE/ACM ICSE 2017 Software Engineering in Practice (copy hosted by University of Michigan)",
-          "date": "2017",
-          "url": "https://web.eecs.umich.edu/~xwangsd/courses/w23/readings/googletest.pdf",
-          "accessed": "2026-11-24"
+          "title": "Predictive test selection to ensure reliable code changes - Engineering at Meta",
+          "author": "Mateusz Machalica, Alex Samylkin, Meredith Porth, Satish Chandra",
+          "publisher": "Engineering at Meta",
+          "date": "2018-11-21",
+          "url": "https://engineering.fb.com/2018/11/21/developer-tools/predictive-test-selection/",
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "peer-reviewed industry paper",
+      "source_type": "engineering blog (primary, system owner)",
       "generated_by": "grow-cookbook research agent",
-      "query": "Taming Google-Scale Continuous Testing Memon ICSE 2017",
+      "query": "predictive test selection Facebook Machalica arXiv",
       "trust": {
-        "score": 50,
-        "basis": "Peer-reviewed, system owner's engineers; corroborated in substance by Meta's abstract ('infeasible to run all potentially-impacted tests on each change'). Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): The source only says that Google's churn rate rules out running all affected targets for each change, so TAP postpones them to milestones. Applying this to teams in general, and the phrase \"rather than drop safety outright\", are not in the source; lowered 70->50."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "leong-selection-remains-open",
-      "question": "experts-view",
-      "claim": "Evaluated by replaying Google's historical results, history-based selection algorithms performed worse than earlier reports suggested, and test selection remains largely an open problem.",
-      "quote": "algorithms based on the recent (transition) execution history do not perform as well as expected (given the previously reported results) and that the test selection problem remains largely open.",
-      "citations": [
-        {
-          "title": "Assessing Transition-based Test Selection Algorithms at Google (ICSE-SEIP 2019)",
-          "author": "Claire Leong, Abhayendra Singh, Mike Papadakis, Yves Le Traon, John Micco",
-          "publisher": "IEEE/ACM ICSE 2019 Software Engineering in Practice (copy hosted by co-author's site)",
-          "date": "2019",
-          "url": "https://mpapad.github.io/publications/pdfs/ICSE-SEIP2019.pdf",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "peer-reviewed industry study",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Assessing Transition-based Test Selection Algorithms at Google ICSE SEIP 2019",
-      "trust": {
-        "score": 72,
-        "basis": "Peer-reviewed, Google and University of Luxembourg authors, replay framework disclosed; a caution against over-trusting reported selection results; one company's data."
+        "score": 68,
+        "basis": "Owner's engineering blog; same publisher as the paper; matched in substance by Develocity's per-scan model updates."
       },
       "independence": "single"
     },
     {
       "id": "each-selection-justified-by-diff-prior",
       "question": "best-practices",
-      "claim": "Every included site is justified in the prose by a named path or hunk from the commit range. A site in the list with no stated reason is a fail.",
-      "quote": "Every included site is justified in the prose by a named path or hunk from the commit range. A site in the list with no stated reason is a fail.",
+      "claim": "This MUST hold: Every included site is justified in the prose by a named path or hunk from the commit range. A site in the list with no stated reason is a fail.",
+      "quote": "This MUST hold: Every included site is justified in the prose by a named path or hunk from the commit range. A site in the list with no stated reason is a fail.",
       "citations": [
         {
-          "title": "test-impact-analysis (teams/myagenticteams-qa-team/specialities/testing/commit-impact.md)",
+          "title": "test-impact-analysis (rules.md)",
           "author": "Agentic Developer Cookbook",
           "publisher": "agenticcookbook",
           "date": "n.d.",
-          "url": "git:15f998560f57f3d0604c04af9acee6cc59d0d5a5:teams/myagenticteams-qa-team/specialities/testing/commit-impact.md",
-          "accessed": "2026-11-24"
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-impact-analysis/rules.md",
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
-      "query": "prior rule each-selection-justified-by-diff",
+      "query": "each-selection-justified-by-diff",
       "trust": {
         "score": 0,
-        "basis": "no research source supports it"
+        "basis": "Contradicted at MUST: the sources support recording a reason for each selection only at SHOULD (develocity-records-selection-reason, nx-explain-why-affected, target-determinator-verbose-explains, azure-tia-reports-selection); no source requires it."
       },
       "independence": "uncorroborated"
     },
     {
       "id": "every-changed-path-accounted-for-prior",
       "question": "best-practices",
-      "claim": "Every residue path handed to the analysis is accounted for: either attributed to sites, or named as unattributable with its candidate sites included anyway. A residue path that goes unmentioned is a fail.",
-      "quote": "Every residue path handed to the analysis is accounted for: either attributed to sites, or named as unattributable with its candidate sites included anyway. A residue path that goes unmentioned is a fail.",
+      "claim": "This MUST hold: Every residue path handed to the analysis is accounted for: either attributed to sites, or named as unattributable with its candidate sites included anyway. A residue path that goes unmentioned is a fail.",
+      "quote": "This MUST hold: Every residue path handed to the analysis is accounted for: either attributed to sites, or named as unattributable with its candidate sites included anyway. A residue path that goes unmentioned is a fail.",
       "citations": [
         {
-          "title": "test-impact-analysis (teams/myagenticteams-qa-team/specialities/testing/commit-impact.md)",
+          "title": "test-impact-analysis (rules.md)",
           "author": "Agentic Developer Cookbook",
           "publisher": "agenticcookbook",
           "date": "n.d.",
-          "url": "git:15f998560f57f3d0604c04af9acee6cc59d0d5a5:teams/myagenticteams-qa-team/specialities/testing/commit-impact.md",
-          "accessed": "2026-11-24"
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-impact-analysis/rules.md",
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
-      "query": "prior rule every-changed-path-accounted-for",
+      "query": "every-changed-path-accounted-for",
       "trust": {
         "score": 0,
-        "basis": "no research source supports it"
+        "basis": "Contradicted at MUST: the sources support every changed path being either mapped or forcing a fuller selection only at SHOULD (azure-tia-unknown-file-type-runs-all, bazel-diff-changed-list-correctness-contract, hammant-resource-files-unmapped); no source requires a stated accounting."
       },
       "independence": "uncorroborated"
     },
     {
       "id": "fail-closed-is-stated-prior",
       "question": "best-practices",
-      "claim": "Fail-closed is visible in the output: where the analysis was unsure, the prose says so and the sites are included. An answer that narrows the list on a judgment call it does not state is a fail.",
-      "quote": "Fail-closed is visible in the output: where the analysis was unsure, the prose says so and the sites are included. An answer that narrows the list on a judgment call it does not state is a fail.",
+      "claim": "This MUST hold: Fail-closed is visible in the output: where the analysis was unsure, the prose says so and the sites are included. An answer that narrows the list on a judgment call it does not state is a fail.",
+      "quote": "This MUST hold: Fail-closed is visible in the output: where the analysis was unsure, the prose says so and the sites are included. An answer that narrows the list on a judgment call it does not state is a fail.",
       "citations": [
         {
-          "title": "test-impact-analysis (teams/myagenticteams-qa-team/specialities/testing/commit-impact.md)",
+          "title": "test-impact-analysis (rules.md)",
           "author": "Agentic Developer Cookbook",
           "publisher": "agenticcookbook",
           "date": "n.d.",
-          "url": "git:15f998560f57f3d0604c04af9acee6cc59d0d5a5:teams/myagenticteams-qa-team/specialities/testing/commit-impact.md",
-          "accessed": "2026-11-24"
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-impact-analysis/rules.md",
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
-      "query": "prior rule fail-closed-is-stated",
+      "query": "fail-closed-is-stated",
+      "trust": {
+        "score": 0,
+        "basis": "Contradicted at MUST: the sources support recording that a run fell back, and why each test was or was not selected, only at SHOULD (bazel-diff-fallback-logged, develocity-records-selection-reason); no source requires it."
+      },
+      "independence": "uncorroborated"
+    },
+    {
+      "id": "reasoning-cites-diff-contents-prior",
+      "question": "best-practices",
+      "claim": "This MUST hold: The reasoning cites the diff. A judgment resting only on commit messages, branch names, or file names without their contents is a fail.",
+      "quote": "This MUST hold: The reasoning cites the diff. A judgment resting only on commit messages, branch names, or file names without their contents is a fail.",
+      "citations": [
+        {
+          "title": "test-impact-analysis (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-impact-analysis/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "prior cookbook text",
+      "generated_by": "grow-cookbook research agent",
+      "query": "reasoning-cites-diff-contents",
+      "trust": {
+        "score": 0,
+        "basis": "Contradicted at MUST: the sources support deciding from the code differences and the dependencies they reach at SHOULD (aws-tia-examines-code-differences, mill-folder-based-selection-not-enough) and from content hashes at MAY (bazel-diff-content-hashes); no source requires it."
+      },
+      "independence": "uncorroborated"
+    },
+    {
+      "id": "always-select-new-changed-and-failing-tests-prior",
+      "question": "known-solutions",
+      "claim": "A selection SHOULD always include the tests that were added, changed, failed or flaky within a window the team states and records, whatever the change-based analysis selects.",
+      "quote": "A selection SHOULD always include the tests that were added, changed, failed or flaky within a window the team states and records, whatever the change-based analysis selects.",
+      "citations": [
+        {
+          "title": "test-impact-analysis (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-impact-analysis/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "prior cookbook text",
+      "generated_by": "grow-cookbook research agent",
+      "query": "always-select-new-changed-and-failing-tests",
       "trust": {
         "score": 0,
         "basis": "no research source supports it"
@@ -1500,23 +1902,23 @@
       "independence": "uncorroborated"
     },
     {
-      "id": "reasoning-cites-diff-contents-prior",
-      "question": "best-practices",
-      "claim": "The reasoning cites the diff. A judgment resting only on commit messages, branch names, or file names without their contents is a fail.",
-      "quote": "The reasoning cites the diff. A judgment resting only on commit messages, branch names, or file names without their contents is a fail.",
+      "id": "retrain-a-learned-selector-prior",
+      "question": "known-solutions",
+      "claim": "A team that selects tests with a learned model SHOULD retrain it, on a cadence the team states and records, on the test results of changes submitted since it was last trained.",
+      "quote": "A team that selects tests with a learned model SHOULD retrain it, on a cadence the team states and records, on the test results of changes submitted since it was last trained.",
       "citations": [
         {
-          "title": "test-impact-analysis (teams/myagenticteams-qa-team/specialities/testing/commit-impact.md)",
+          "title": "test-impact-analysis (rules.md)",
           "author": "Agentic Developer Cookbook",
           "publisher": "agenticcookbook",
           "date": "n.d.",
-          "url": "git:15f998560f57f3d0604c04af9acee6cc59d0d5a5:teams/myagenticteams-qa-team/specialities/testing/commit-impact.md",
-          "accessed": "2026-11-24"
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-impact-analysis/rules.md",
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
-      "query": "prior rule reasoning-cites-diff-contents",
+      "query": "retrain-a-learned-selector",
       "trust": {
         "score": 0,
         "basis": "no research source supports it"
@@ -1531,169 +1933,205 @@
       "claims": [
         "azure-tia-safe-fallback",
         "azure-tia-unknown-file-type-runs-all",
-        "bazel-diff-fallback-costs-speed",
-        "rts-safe-selects-all-affected",
         "turborepo-shallow-checkout-all-changed",
         "gha-diff-timeout-always-runs",
-        "gitlab-changes-true-without-push"
+        "gitlab-changes-true-without-push",
+        "develocity-unreachable-runs-all",
+        "bazel-diff-fallback-logged",
+        "rts-safe-selects-all-affected"
       ]
     },
     {
       "rule": "each-selection-justified-by-diff",
-      "verdict": "unsupported",
+      "verdict": "contradicted",
       "claims": [
         "each-selection-justified-by-diff-prior",
         "develocity-records-selection-reason",
         "nx-explain-why-affected",
         "target-determinator-verbose-explains",
-        "azure-tia-includes-failing-and-new",
-        "develocity-pts-always-chooses"
+        "azure-tia-reports-selection"
       ]
     },
     {
       "rule": "every-changed-path-accounted-for",
-      "verdict": "unsupported",
+      "verdict": "contradicted",
       "claims": [
         "every-changed-path-accounted-for-prior",
-        "bazel-diff-changed-list-is-correctness-contract",
-        "azure-tia-unknown-file-type-runs-all"
+        "azure-tia-unknown-file-type-runs-all",
+        "bazel-diff-changed-list-correctness-contract",
+        "hammant-resource-files-unmapped"
       ]
     },
     {
       "rule": "fail-closed-is-stated",
-      "verdict": "unsupported",
+      "verdict": "contradicted",
       "claims": [
         "fail-closed-is-stated-prior",
-        "bazel-diff-fallback-costs-speed",
+        "bazel-diff-fallback-logged",
         "develocity-records-selection-reason"
       ]
     },
     {
       "rule": "reasoning-cites-diff-contents",
-      "verdict": "unsupported",
+      "verdict": "contradicted",
       "claims": [
         "reasoning-cites-diff-contents-prior",
-        "bazel-diff-content-hashes",
-        "nx-selects-by-task-inputs",
-        "android-test-mapping-directory-rules",
-        "gha-paths-filter-any-match-runs"
-      ]
-    },
-    {
-      "rule": "unknown-reach-selects-everything",
-      "verdict": "new",
-      "claims": [
-        "azure-tia-safe-fallback",
-        "azure-tia-unknown-file-type-runs-all",
-        "bazel-diff-fallback-costs-speed",
-        "turborepo-shallow-checkout-all-changed",
-        "gha-diff-timeout-always-runs",
-        "gitlab-changes-true-without-push",
-        "rts-safe-selects-all-affected"
+        "aws-tia-examines-code-differences",
+        "mill-folder-based-selection-not-enough",
+        "bazel-diff-content-hashes"
       ]
     },
     {
       "rule": "shared-inputs-select-everything",
-      "verdict": "new",
+      "verdict": "supported",
       "claims": [
         "nx-lockfile-affects-every-task",
         "pants-lockfile-change-all-users",
         "bazel-diff-hashes-all-inputs",
+        "gradle-unmodeled-inputs-need-rerun",
         "hammant-resource-files-unmapped"
       ]
     },
     {
       "rule": "select-by-dependency-graph-not-paths-alone",
-      "verdict": "new",
+      "verdict": "supported",
       "claims": [
-        "nx-selects-by-task-inputs",
-        "nx-dependson-not-affected",
+        "tap-affected-targets-reverse-dependencies",
+        "meta-build-deps-select-all-possibly-impacted",
         "bazel-rdeps-operator",
         "bazel-tests-operator",
+        "target-determinator-changed-targets",
         "pants-changed-dependents",
-        "turborepo-affected",
-        "tap-affected-targets-reverse-dependencies",
-        "gradle-up-to-date-tests",
+        "nx-selects-by-task-inputs",
+        "nx-dependson-not-affected",
+        "turborepo-affected-package-level",
         "gha-paths-filter-any-match-runs",
+        "android-test-mapping-directory-rules",
+        "mill-folder-based-selection-not-enough",
         "mill-module-graph-granularity",
+        "hammant-coverage-builds-the-map",
         "single-language-rts-unsafe",
         "rtslinux-ekstazi-misses-dependencies",
-        "hammant-coverage-builds-the-map"
+        "meta-build-deps-overselect"
       ]
     },
     {
       "rule": "diff-against-a-known-good-base",
-      "verdict": "new",
+      "verdict": "supported",
       "claims": [
         "nx-base-latest-successful-commit",
-        "gitlab-compare-to-base",
-        "target-determinator-changed-targets",
-        "turborepo-shallow-checkout-all-changed"
-      ]
-    },
-    {
-      "rule": "run-the-full-suite-periodically",
-      "verdict": "new",
-      "claims": [
-        "azure-tia-periodic-full-run",
-        "launchable-full-suite-later-in-pipeline",
-        "launchable-full-suite-nightly",
-        "develocity-remaining-tests-mode",
-        "develocity-pts-trades-comprehensiveness",
-        "mill-thorough-tests-after-merge",
-        "hammant-nightly-all-tests",
-        "tap-milestones-batch-commits",
-        "apple-test-plans-umbrella-full-run",
-        "android-test-mapping-directory-rules"
-      ]
-    },
-    {
-      "rule": "always-select-new-changed-and-failing-tests",
-      "verdict": "new",
-      "claims": [
-        "azure-tia-includes-failing-and-new",
-        "develocity-pts-always-chooses"
-      ]
-    },
-    {
-      "rule": "validate-selection-against-full-runs",
-      "verdict": "new",
-      "claims": [
-        "azure-tia-validate-against-all-tests",
-        "launchable-observation-mode",
-        "leong-selection-remains-open",
-        "meta-retrain-model"
-      ]
-    },
-    {
-      "rule": "record-why-each-test-was-selected",
-      "verdict": "new",
-      "claims": [
-        "develocity-records-selection-reason",
-        "nx-explain-why-affected",
-        "target-determinator-verbose-explains",
-        "azure-tia-reports-selection",
-        "bazel-diff-fallback-costs-speed"
+        "pants-merge-base-for-presubmit",
+        "gitlab-compare-to-ref",
+        "target-determinator-changed-targets"
       ]
     },
     {
       "rule": "select-from-every-changed-file",
-      "verdict": "new",
+      "verdict": "supported",
       "claims": [
-        "bazel-diff-changed-list-is-correctness-contract",
+        "bazel-diff-changed-list-correctness-contract",
+        "gha-diff-timeout-always-runs"
+      ]
+    },
+    {
+      "rule": "decide-change-by-content",
+      "verdict": "supported",
+      "claims": [
         "bazel-diff-content-hashes",
+        "bazel-diff-hashes-all-inputs"
+      ]
+    },
+    {
+      "rule": "always-select-new-changed-and-failing-tests",
+      "verdict": "slot",
+      "slot": "recent-test-window",
+      "claims": [
+        "always-select-new-changed-and-failing-tests-prior",
+        "azure-tia-robust-selection",
+        "develocity-pts-always-chooses"
+      ]
+    },
+    {
+      "rule": "run-the-full-suite-periodically",
+      "verdict": "supported",
+      "claims": [
+        "azure-tia-periodic-full-run",
+        "develocity-remaining-tests-mode",
+        "develocity-pts-trades-comprehensiveness",
+        "launchable-full-suite-later-in-pipeline",
+        "launchable-full-suite-nightly",
+        "aws-full-suite-runs-asynchronously",
+        "meta-stabilization-runs-all-tests",
+        "apple-test-plans-subset-and-full",
+        "hammant-nightly-all-tests"
+      ]
+    },
+    {
+      "rule": "batch-affected-runs",
+      "verdict": "supported",
+      "claims": [
+        "tap-milestones-batch-commits",
+        "tap-all-affected-infeasible-per-change"
+      ]
+    },
+    {
+      "rule": "map-a-separate-postsubmit-group",
+      "verdict": "supported",
+      "claims": [
+        "android-test-mapping-presubmit-postsubmit",
+        "leong-presubmit-and-postsubmit-stages"
+      ]
+    },
+    {
+      "rule": "validate-selection-against-full-runs",
+      "verdict": "supported",
+      "claims": [
+        "azure-tia-validate-against-all-tests",
+        "launchable-observation-mode",
+        "develocity-simulator-compares-actual-results",
+        "meta-learning-test-runs"
+      ]
+    },
+    {
+      "rule": "retrain-a-learned-selector",
+      "verdict": "slot",
+      "slot": "selector-retraining-cadence",
+      "claims": [
+        "retrain-a-learned-selector-prior",
+        "meta-retrain-weekly",
+        "meta-blog-retrain-regularly",
+        "develocity-model-updated-each-scan",
         "launchable-model-inputs",
-        "azure-tia-unknown-file-type-runs-all"
+        "hammant-update-the-map"
+      ]
+    },
+    {
+      "rule": "record-why-each-test-was-selected",
+      "verdict": "supported",
+      "claims": [
+        "develocity-records-selection-reason",
+        "nx-explain-why-affected",
+        "target-determinator-verbose-explains",
+        "azure-tia-reports-selection"
+      ]
+    },
+    {
+      "rule": "log-each-fallback",
+      "verdict": "supported",
+      "claims": [
+        "bazel-diff-fallback-logged",
+        "develocity-records-selection-reason"
       ]
     },
     {
       "rule": "measure-selection-recall-and-savings",
-      "verdict": "new",
+      "verdict": "supported",
       "claims": [
         "meta-predictive-selection-results",
-        "meta-build-deps-overselect",
-        "tap-affected-targets-rarely-fail",
-        "tap-all-affected-infeasible-per-change",
+        "meta-learning-test-runs",
+        "develocity-simulator-compares-actual-results",
+        "launchable-observation-mode",
+        "tap-affected-tests-rarely-fail",
         "ekstazi-time-savings",
         "rtslinux-ekstazi-misses-dependencies",
         "leong-selection-remains-open"
@@ -1701,10 +2139,24 @@
     },
     {
       "rule": "path-skipped-required-checks-resolve",
+      "verdict": "supported",
+      "claims": [
+        "gha-skipped-required-check-pending",
+        "gha-paths-filter-any-match-runs"
+      ]
+    },
+    {
+      "rule": "optimize-execution-before-predictive-selection",
       "verdict": "new",
       "claims": [
-        "gha-skipped-required-check-blocks",
-        "gha-paths-filter-any-match-runs"
+        "aws-optimize-before-predictive-selection"
+      ]
+    },
+    {
+      "rule": "keep-security-tests-out-of-predictive-exclusion",
+      "verdict": "new",
+      "claims": [
+        "aws-no-predictive-exclusion-of-security-tests"
       ]
     }
   ]
