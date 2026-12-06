@@ -2,67 +2,61 @@
 
 ## Findings
 
-- `rules.md`, the MUST rules that cite an advisory claim (criteria 2 and 3, strength rule): four MUST rules cite a claim whose source only suggests or advises, so each rule is stronger than its weakest cited claim. Every instance:
-  - **guideline-defines-scope** (MUST) cites `w3c-scope-at-beginning`, a W3C QA Framework *technique* ("Include the scope section in the beginning of the document"; trust basis "W3C Recommendation technique"). Research treats techniques as suggestions (`w3c-optional-features-own-section`, same kind, is read as "suggests"). The "at its beginning" half of the rule rests on this claim alone.
-  - **scope-holds-no-requirements** (MUST NOT) cites `w3c-scope-no-requirements`, also a W3C technique (trust basis "W3C Recommendation technique"), beside the mandating `iso-scope-no-requirements`.
-  - **examples-are-non-normative** (MUST NOT) cites `mos-examples-informative`, from the W3C Manual of Style, which by research's own record "holds no requirements for W3C publications, so it advises" (`mos-distinguish-informative` trust basis, same source).
-  - **gf-structured-guidance** (MUST) cites `w3c-stick-to-style`, a technique the claim itself reads as advice ("The W3C advises ... it should stick to it"), and `w3c-differentiate-requirements`, a rationale sentence ("It is important ..."), beside the mandating `w3c-consistent-requirement-style`.
-  Fix: either lower each of the four to SHOULD / SHOULD NOT (and move them, in `a-complete-review-must-establish.md`, from the MUST list to the SHOULD list), or keep MUST on the mandating claims only and carry the advisory claims in a separate SHOULD rule so they keep a rule (for guideline-defines-scope: MUST define its scope on `w3c-define-scope`, `iso-scope-mandatory`, and a SHOULD rule placing it at the beginning on `w3c-scope-at-beginning`). The other six MUST rules (`gf-summary-statement`, `conformance-statement`, `normative-keywords-only-where-required`, `keywords-impose-no-method`, `references-marked-normative-or-informative`, `released-versions-immutable`) cite only mandating claims and are right.
-- `rules.md`, unmerged overlaps (criterion 5, merge): rules requiring the same practice are left as separate rules. Every instance:
-  - **gf-roled-parts** and **declare-values-left-to-implementer**: gf-roled-parts defines the `slots` part as one "that declares the values no source fixes, one item per slot written `` - `kebab-name`: … ``" and cites the same values-left-to-the-implementer claims (`w3c-optional-features-own-section`, `w3c-variability-identifier-per-item`, `iso-supplier-values-stated`, `c11-implementation-choices-listed`, `vale-params`), while declare-values-left-to-implementer requires the same declaration. Fix: gf-roled-parts keeps only the role list (with `slots` named in it) on its role claims, and the slot declaration and item form live in declare-values-left-to-implementer alone (or merge them, at SHOULD). This also takes gf-roled-parts back to one requirement (one-requirement-per-rule).
-  - **gf-change-history**, **change-history-entry-per-version** and **change-history-explains-changes**: gf-change-history requires a guideline to "document the changes of each version", which is what the other two require (all three cite `kac-entry-per-version` or the W3C/ISO change claims). Fix: narrow gf-change-history to the layout ("laid out as the team sets in `change-history-format`") so the per-version entry and the account of changes are stated once each, or merge at SHOULD.
-  - **gf-structured-guidance** and **key-rules-identifiable**: a consistent style "that sets them apart from the rest of its text" and each rule "easy to pick out where it stands" are the same practice (requirements distinguishable from the rest). Fix: merge into one rule at the lower strength, SHOULD, citing both rules' claims, and record `key-rules-identifiable` (or the merged-away name) in renames.json.
-  - **mark-normative-and-informative** and **informative-part-says-so**: both require informative content to be marked as such; informative-part-says-so is the narrower carve-out (say so in the first sentence). Fix: merge at SHOULD with the narrower carve-out binding, and record the merged-away name in renames.json.
-- `rules.md` **single-h1**, `how-to-keep-the-rules.md` "Write the title, then the summary", `what-a-reviewer-looks-for.md` Layout bullet 2 (replace routing, criterion 5; rule-specific-and-unambiguous): the replacement for the contradicted `gf-title-heading` is ambiguous, and the informative and reviewer parts still carry the prior rule. single-h1 says the title is "given by the front-matter `title` or written as the file's first line" without saying whether a front-matter `title` plus an H1 is one top-level heading or two; its own claim `mdl-md025-front-matter-title` says the front-matter title *is* the top-level heading and a later H1 is reported. The how-to then says "Let the front-matter `title` and the H1 agree", and the review focus lists "a title heading that disagrees with the front-matter `title`", which is the prior gf-title-heading ("The first H1 heading MUST match the frontmatter `title` field exactly") restated as a check. Fix: write single-h1 so it has one reading of the front-matter-title-plus-H1 case, consistent with `mdl-md025-front-matter-title`, and make the how-to and the review-focus bullet follow it; drop the "disagrees with the front-matter `title`" check, which no current rule states.
-- `what-a-reviewer-looks-for.md` and `a-complete-review-must-establish.md`, checks no rule states (criterion 5, leave out; completeness): the reviewer parts check cookr mechanics that the routing left out (`conv-roled-artifact-complete` and the other cookr-mechanics rules returned to the team) and that no rule in `## Rules` requires. Every instance: review focus "a citation not at its end" (Rules bullet 6; gf-rule-cites-research requires only an explicit link to the claims); review bar "The build bar has exactly one line per named rule and no other line naming anything" (no rule requires a build bar at all); and the title-agreement check named in the finding above. Fix: drop these checks from the reviewer parts, or state each as a rule from research claims; the how-to may still describe cookr's conventions as informative text.
+- `how-to-keep-the-rules.md` "Give the title once, then the summary", against `rules.md` **single-h1** and `rationale.md` "One title, one hierarchy" (all three changed this round; cookbook-compliance, behavioral-requirements): the how-to's method does not keep the rule it describes in this cookbook. single-h1 now says, consistent with `mdl-md025-front-matter-title`, that a front-matter `title` counts as the top-level heading, so the title is the front-matter `title` or a first-line H1 "and never both", and the rationale adds that "a front-matter `title` and an H1 are two titles". The how-to tells the author to "Set the title in the meta `title` and write no H1 of your own in any part file", but `cookr compile` writes both into the doc form: this guideline's own compiled doc has `title: "Guideline Formatting"` in its front matter (line 3) and `# Guideline Formatting` (line 66), and /lint-artifact's FM-11 requires that H1 to match the title. So following the how-to still yields two top-level headings by single-h1's own count, and every compiled cookbook guideline, this one included, breaks single-h1, with nothing in the guideline saying so. Every instance: the how-to bullet above (its method), and the guideline's own compiled form (it does not keep its own SHOULD rule, and no part says why). Fix: make the how-to describe a way that actually keeps single-h1 in this cookbook, or state plainly, as informative text, that cookr's doc form writes both the meta `title` and an H1, so the compiled doc does not keep single-h1, and why (the rule is SHOULD, so a stated reason is how it is not kept); leave single-h1 as written, since it follows its claim. The conflict with cookr's compile output and the lint FM-11 check is the team's tooling to settle, not this rule's.
 
 ## Checked
 
-- Every named rule ends with exactly one citation, `(claim: …)` or `(claims: …)`, with nothing after it; every cited id is a claim in research.json named by some verdict; no rule cites a `-prior` claim (script check over all 51 rules).
-- Every claim of every `supported` and `new` verdict is cited by at least one rule; every supported, new, slot and contradicted verdict's rule is present or mapped in renames.json, and every renames.json target exists in `## Rules`.
-- The refuted claim `json-schema-required` is cited only by gf-frontmatter-complete, which stands at SHOULD.
-- The forty-one SHOULD / SHOULD NOT rules are no stronger than their weakest cited claims.
-- The six contradicted rules are rewritten from their routed claims, none in its prior words: single-h1 (for gf-title-heading), gf-rfc-keywords at SHOULD on RFC 8174 and the W3C styles claims, gf-named-rules at SHOULD, gf-roled-parts with the `slots` role, gf-rule-cites-research at SHOULD; conv-role-values merged into gf-roled-parts.
-- renames.json maps gf-title-heading, conv-named-rules, conv-role-values, conv-roled-parts, conv-research-cited and conformance-and-scope-statement to survivors, each merged at SHOULD or at the survivor's justified strength; artifact.json `rule_aliases` matches it.
-- The nine unsupported rules (no-domain-field, gf-type-field, conv-roled-artifact-complete, conv-no-roles-under-reviewing, conv-four-skills, conv-skill-names, conv-legacy-keeps-working, gf-compliance-section, gf-triggers-field) are absent from `## Rules`, as routed.
-- The three routed slots, `required-meta-fields`, `research-record-layout` and `change-history-format`, are declared in `## Slots` with what each takes, and named by gf-frontmatter-complete, gf-research-folder and gf-change-history, none of which fixes a value.
-- No real split and no open question, so no rule needs to name two sides.
-- `cookr roles check` is ok: 51 rules, no findings; the build bar has one line per named rule; the review bar lists all 10 MUST and 41 SHOULD rules once each.
-- Frontmatter: `summary` is 159 characters and describes the new text (slots, cited rules, labelled informative parts); `tags` add `research` and `slots`; `platforms` is empty, right for a cookbook-authoring guideline; `related` holds the four guidelines the intro links plus recipe-quality template-conformance.
-- The intro has a summary under the title, a conformance statement and a scope statement holding no requirement, and links the neighbouring guidelines rather than restating them.
-- How-to, examples, rationale and references each open by saying they are informative; the examples' rule text is fenced and labelled sample text; the references part marks each reference normative or informative.
-- The rationale gives the sources behind every rule group, and its account of strengths (keywords and evidence link at SHOULD, JSON Schema claim partly refuted) agrees with the research and the second check.
-- Version, `modified` and Change History are left for stage 5's `cookr bump` (not reviewed, per criterion 6).
+- R1.1: guideline-defines-scope is MUST on `w3c-define-scope` and `iso-scope-mandatory` only; the placement moved to the new scope-at-beginning at SHOULD on `w3c-scope-at-beginning`. scope-holds-no-requirements is MUST NOT on `iso-scope-no-requirements` ("shall not contain requirements, permissions or recommendations") alone, and its wording now matches that claim; `w3c-scope-no-requirements` keeps a rule in scope-states-facts at SHOULD ("Write simple, direct statements of fact"). examples-are-non-normative is MUST NOT on `iso-examples-no-requirements` alone, narrowed to examples, and `mos-examples-informative` carries notes and figures in notes-and-figures-non-normative at SHOULD NOT. gf-structured-guidance is SHOULD.
+- R1.2: gf-roled-parts keeps only the role list, naming `## Slots`, on `diataxis-four-forms`, `w3c-label-in-heading` and `w3c-optional-features-own-section`; the item form and declaration live in declare-values-left-to-implementer alone, which picked up `w3c-optional-feature-designation`. gf-change-history is narrowed to the layout in `change-history-format`; the per-version entry and the account of changes are stated once each, and `w3c-process-document-new-features` moved to change-history-explains-changes. key-rules-identifiable is merged into gf-structured-guidance at SHOULD with both rules' claims; mark-normative-and-informative is merged into informative-part-says-so at SHOULD, with the narrower first-sentence carve-out binding. Both merges are in renames.json and in artifact.json `rule_aliases`, which match.
+- R1.3: single-h1 now has one reading of the front-matter-title-plus-H1 case, consistent with `mdl-md025-front-matter-title`. The review focus Layout bullet counts a front-matter `title` as a top-level heading, and the "disagrees with the front-matter `title`" check is gone, so no part restates gf-title-heading. (The how-to's method is raised as the new finding above.)
+- R1.4: the review focus no longer checks "a citation not at its end", the review bar no longer checks the build bar, and the title-agreement check is gone; the how-to describes the build bar and citation placement as cookbook conventions, in its informative voice.
+- Strength: the ten MUST / MUST NOT rules now listed (`gf-summary-statement`, `conformance-statement`, `guideline-defines-scope`, `scope-holds-no-requirements`, `examples-are-non-normative`, `normative-keywords-only-where-required`, `keywords-impose-no-method`, `references-marked-normative-or-informative`, `released-versions-immutable`) cite only mandating claims; each new or merged SHOULD rule is no stronger than its weakest claim.
+- Citations: all 52 rules end with a citation; every cited id is a claim in research.json; no `-prior` claim is cited; every claim of a `supported` or `new` verdict is still cited by some rule (script check).
+- The review bar lists 9 MUST and 43 SHOULD rules, matching the 52 rules once each with the new and merged names; the build bar has a line for scope-at-beginning, scope-states-facts and notes-and-figures-non-normative, and none for the merged-away names; no part names a merged-away rule.
+- The changed reviewer bullets ("A value left to the team declared outside `## Slots`", "A change history not in the layout of the team's `change-history-format` setting", "a scope written as anything but plain statements of fact", "a note or figure made normative") each check a rule in `## Rules`.
+- The changed rationale bullets agree with the research: ISO's scope and example bars as MUST NOT, the W3C techniques and the Manual of Style as advice at SHOULD, and the merges explained.
+- `cookr roles check` is ok: 52 rules, no findings.
+- Frontmatter: `summary` still describes the text after this round's changes and is under 160 characters; tags, platforms and related need no change for a round of merges and splits.
+
+## Rulings
+
+- R1.1: fixed — each of the four MUST rules now cites only mandating claims, and the advisory claims keep rules at SHOULD (scope-at-beginning, scope-states-facts, notes-and-figures-non-normative) or the rule was lowered (gf-structured-guidance).
+- R1.2: fixed — gf-roled-parts holds only the role list, gf-change-history only the layout, and the two duplicate pairs are merged at SHOULD with the narrower carve-out binding, recorded in renames.json and `rule_aliases`.
+- R1.3: fixed — single-h1 has one reading consistent with `mdl-md025-front-matter-title`, and the how-to and review-focus bullets no longer carry gf-title-heading's agreement check; the how-to's method is a new finding of this round.
+- R1.4: fixed — the citation-position, build-bar and title-agreement checks are dropped from the reviewer parts.
 
 ## Lint
 
-/lint-artifact on `cookbook/guidelines/cookbook/authoring/guideline-formatting` (structure only; the settings-based checks of gf-frontmatter-complete, gf-research-folder and gf-change-history were not run against team settings):
+/lint-artifact on `cookbook/guidelines/cookbook/authoring/guideline-formatting` (cookr compile and cookr validate run with the given cookr command):
 
 ```
 [PASS] FM-01: frontmatter present
-[PASS] FM-02/FM-03: id 99eb40d3-98a6-4213-9fee-f8a62694dba4 is a UUID and has an index entry at guidelines/cookbook/authoring/guideline-formatting
-[PASS] FM-04/FM-05/FM-07/FM-08/FM-09/FM-10: type guideline, version 1.0.1, MIT, "2026 Mike Fullerton", ISO dates, summary present
+[PASS] FM-02: id is a valid UUID
+[PASS] FM-03: cookbook/index.json has 99eb40d3... at guidelines/cookbook/authoring/guideline-formatting, rdid adc.guideline.cookbook.authoring.guideline-formatting; no domain field; index drift ok
+[PASS] FM-04: type is guideline
+[PASS] FM-05: version 1.0.1 is valid semver
 [PASS] FM-06: all required fields present
+[PASS] FM-07: license is MIT
+[PASS] FM-08: copyright is "2026 Mike Fullerton"
+[PASS] FM-09: created and modified are 2026-11-21
+[PASS] FM-10: summary is non-empty
 [PASS] FM-11: H1 "Guideline Formatting" matches title
-[PASS] FM-11a: no failure reported for this artifact by cookr validate
-[PASS] FM-12: Change History present, 2 rows, newest first
+[PASS] FM-11a: links resolve; cookr validate reports no unresolved link for this artifact
+[PASS] FM-12: "## Change History" has two rows (1.0.1, 1.0.0)
 [PASS] FM-13: no placeholder text
-[PASS] GF-01: summary directly under the H1
-[PASS] GF-02: structured as named rule bullets under headings
-[PASS] GF-03: all 51 rules carry an RFC 2119 keyword
-[PASS] GF-04: Rules and review-bar parts present
-[PASS] rule research citations: all 51 rules cite claims, and every cited claim id exists in research/research.json
-[PASS] single H1 and no skipped heading levels in the compiled doc
+[PASS] GF-01: a summary paragraph directly follows the H1
+[PASS] GF-02: rules grouped under H3 headings as bulleted named rules
+[PASS] GF-03: rules use RFC 2119 keywords
+[PASS] GF-04: review and build parts present
 
 === LINT SUMMARY ===
 Artifact: guideline-formatting
 Type: guideline
-Pass: 14 | Warn: 0 | Fail: 0
+Pass: 17 | Warn: 0 | Fail: 0
+RESULT: CLEAN
 ```
 
-`cookr validate` fails repo-wide on `unknown-claim` errors in the testing guidelines; none involve this artifact.
-
-RESULT: CLEAN
+cookr validate's overall failure comes from other artifacts (activity-triggers, cookbook-formatting, testing guidelines), none against this one.
 
 lint: clean
 
