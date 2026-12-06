@@ -50,7 +50,8 @@ written by `cookr roles rename`) and then this run's `--renames`
 
 `kept-prior`: the rule cites a prior-cookbook-text claim (old text is never
 evidence, rule 3). `not-replaced`: it cites none of the verdict's research
-claims. `slot-not-named`: the rule's text does not name its slot in
+claims. `split-one-sided`: the rule cites claims of fewer than two sides,
+counting a side only by claims no other side holds. `slot-not-named`: the rule's text does not name its slot in
 backticks, so it may still fix the value itself. Every other rule of the draft is checked too: one citing a prior
 claim (any claim quoting the cookbook's own text, or any verdict's
 `<rule>-prior`) is `kept-prior` on the verdict that claim belongs to, or
@@ -213,7 +214,8 @@ def _status(verdict: dict, claims: dict, rules: dict[str, str] | None, slots: se
         if _MUST.search(text) or not _SHOULD.search(text):
             problems.append("split-not-should")
         sides = [set(s) for s in verdict.get("sides", [])]
-        if sum(1 for s in sides if s & ids) < 2:
+        own = [s - set().union(*(o for j, o in enumerate(sides) if j != i)) for i, s in enumerate(sides)]
+        if sum(1 for s in own if s & ids) < 2:     # a claim on two sides speaks for neither
             problems.append("split-one-sided")
         right = "split"
     return (problems[0] if problems else right), problems, name

@@ -399,3 +399,30 @@ def test_routing_md_prints_each_deduped_question(tmp_path):
     assert "## Deduped questions" in text
     assert ("- Whether to keep a 'return kept' rule as a house convention. (names `return-kept`, routed above)"
             in text)
+
+
+# --- f8: a claim on two sides counts for neither ---
+
+def _overlapping_split(tmp_path) -> Path:
+    folder = artifact(tmp_path, "routing")
+    data = json.loads((folder / "research" / "research.json").read_text(encoding="utf-8"))
+    data["verdicts"].append({"rule": "overlap", "verdict": "split", "question": "Which practice?",
+                             "claims": ["src-a", "src-b", "src-c"],
+                             "sides": [["src-a", "src-b"], ["src-b", "src-c"]]})
+    (folder / "research" / "research.json").write_text(json.dumps(data), encoding="utf-8")
+    return folder
+
+
+KEPT = "- **kept-supported**: A supported practice SHOULD hold. (claim: src-s)"
+
+
+def test_a_split_citing_only_a_claim_on_both_sides_is_one_sided(tmp_path):
+    folder = _overlapping_split(tmp_path)
+    draft = _drafted(tmp_path, KEPT, KEPT + "\n- **overlap**: Teams SHOULD do x or y. (claim: src-b)")
+    assert statuses(owner_list.build(folder, draft, ROUTING / "renames.json"))["overlap"] == "split-one-sided"
+
+
+def test_a_split_citing_each_sides_own_claim_is_split(tmp_path):
+    folder = _overlapping_split(tmp_path)
+    draft = _drafted(tmp_path, KEPT, KEPT + "\n- **overlap**: Teams SHOULD do x or y. (claims: src-a, src-c)")
+    assert statuses(owner_list.build(folder, draft, ROUTING / "renames.json"))["overlap"] == "split"
