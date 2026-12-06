@@ -5,10 +5,22 @@
   "base_commit": "f7736c6943a7d03f4426f4cf02638d12b705ddf8",
   "research_type": "Technology / software (intent Decide; domain test-failure classification in CI; Technical MEDIUM bar for runner and CI behaviour, with every failure-frequency figure held to the Statistical MED-HIGH bar: study, sample, measure and result named)",
   "questions": [
-    {"id": "best-practices", "text": "Best practices: what is current best practice for this topic?"},
-    {"id": "known-solutions", "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"},
-    {"id": "platform-guidelines", "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"},
-    {"id": "experts-view", "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"}
+    {
+      "id": "best-practices",
+      "text": "Best practices: what is current best practice for this topic?"
+    },
+    {
+      "id": "known-solutions",
+      "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"
+    },
+    {
+      "id": "platform-guidelines",
+      "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"
+    },
+    {
+      "id": "experts-view",
+      "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"
+    }
   ],
   "methodology": {
     "method": "guidelines/researching/process/research-methodology-and-sources: orient (domain: classifying failed automated tests in CI), go first to the runner and CI owners' own documentation (Playwright, pytest, Maven Surefire, Gradle Develocity, Bazel, Xcode via Apple's WWDC session, Android Test Orchestrator, Firebase Test Lab, GitHub Actions, GitLab, Azure DevOps, Buildkite, CircleCI), to the published triage processes of large projects (the GitLab handbook, Mozilla's sheriffing and bug-writing guides, Chromium's sheriffing docs), to the standards for defect reports and for separating observation from judgment (ISTQB CTFL v4.0.1, ICD 203), and to the published flaky-test studies themselves (Google, Meta, Microsoft Research, Luo et al., Eck et al., Parry et al., Henderson et al.); practitioner sources (Martin Fowler) only where no primary covers the point; provenance recorded at generation time.",
@@ -17,7 +29,9 @@
     "exclusion": "Search-result snippets; tutorial and content-farm posts; the prior research and prior cookbook text as evidence (prior rule text appears only as the '-prior' claims that record a rule no source supports at its stated strength); pages that could not be read (a Buildkite flaky-tests doc path, a CircleCI docs path, the Treeherder user guide and a Chromium sheriff README, which returned 404, are not cited); any claim not backed by a fetched quote.",
     "scoring": "guidelines/researching/evidence/verification-and-trust-scoring: Authority 30 + Independent corroboration 25 + Accuracy/verifiability 20 + Currency 10 + Transparency 15, capped by the Technical MEDIUM ceiling for tool behaviour and by the Statistical MED-HIGH bar for figures; vendor claims about their own commercial products discounted for conflict of interest; independence counted multi-independent only when two independent publishers hold the quoted words, so claims corroborated in substance but not in wording are marked single with the corroboration named in the basis."
   },
-  "agents": ["grow-cookbook research agent"],
+  "agents": [
+    "grow-cookbook research agent"
+  ],
   "sources": [
     "https://playwright.dev/docs/test-retries",
     "https://playwright.dev/docs/trace-viewer-intro",
@@ -61,7 +75,10 @@
     "https://o-parry.github.io/papers/2021a.pdf",
     "https://martinfowler.com/articles/nonDeterminism.html"
   ],
-  "dates": {"researched": "2026-12-06", "accessed": "2026-12-06"},
+  "dates": {
+    "researched": "2026-12-06",
+    "accessed": "2026-12-06"
+  },
   "summary": "Twelve of the twenty-three listed rules hold at their stated strength. These are all the SHOULD, SHOULD NOT and MAY rules except confidence, plus the MUST on flake evidence: gathering artifacts, rerunning on the same revision, not taking a pass on retry as clearing the product, finding the culprit change, naming who triages, keeping infrastructure outcomes apart, using the stale-test call only for intended changes, treating every-run failures as deterministic, reproducing where it failed, stating confidence and its basis, recording a flake cause category, and marking known failures expected with a reason. flake-cites-history-or-race holds at MUST because every runner and CI vendor read here defines a flaky result as a pass and a fail on the same code, and GitLab warns that a sporadic failure may be application instability. Seven MUST rules are backed only at SHOULD: one disposition per failure, a fixed disposition set, observation kept apart from inference, a bug verdict naming expected against actual, environment evidence beyond one test, and an uncertain verdict naming what would settle it. triage-changes-nothing is contradicted: the published triage processes (GitLab, Chromium, Mozilla, Azure DevOps) open issues, retry jobs and revert culprits as part of triage, and support only keeping the classification step ahead of the action it decides. No source fixes a 1-10 confidence scale, so that rule becomes a slot. No source asks a stale-test verdict to name the new assertion. The research adds five practices no rule covers: a bug in the test itself is its own disposition (GitLab, ISTQB); a verdict says how reproducible the failure is (Mozilla, GitLab); a verdict names what evidence would change it (ICD 203); a found culprit is reverted first (Chromium, ChromiumOS, Mozilla); and solo investigation is time-boxed before asking for help (GitLab). Published figures: Google saw about 1.5% of all test runs report a flaky result and 84% of pass-to-fail transitions involve a flaky test (2016, Google's CI); 63 thousand of about 4.2 million tests had a flaky run in a week, rising from 0.5% of small tests to 14% of large ones (2017); Microsoft found 27.4% of builds exhibit flaky tests and 86% of flaky tests rerun 100 times locally were flaky only in CI (ISSTA 2019, five CloudBuild projects over 30 days); Luo et al. found Async Wait (45%), Concurrency (20%) and Test Order Dependency (12%) the top causes in 161 classified flaky-fix commits from 51 projects (FSE 2014).",
   "open_questions": [],
   "limitations": [
@@ -78,11 +95,23 @@
       "question": "best-practices",
       "claim": "GitLab's pipeline triage process has the triager categorize each failure into one of a named set of classes before acting on it: a stale test, a bug in the test, a bug in the application code or a flaky test.",
       "quote": "The aim of this step is to categorize the failure as either a stale test, a bug in the test, a bug in the application code, or a flaky test.",
-      "citations": [{"title": "Pipeline Triage", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Pipeline Triage",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab handbook pipeline triage failure categories stale test flaky",
-      "trust": {"score": 72, "basis": "Primary: GitLab's own published triage process for its own pipelines, current; matched in substance by Mozilla's regression-or-intermittent classification (bp-firefox-regression-or-intermittent) but not in wording."},
+      "trust": {
+        "score": 72,
+        "basis": "Primary: GitLab's own published triage process for its own pipelines, current; matched in substance by Mozilla's regression-or-intermittent classification (bp-firefox-regression-or-intermittent) but not in wording."
+      },
       "independence": "single"
     },
     {
@@ -90,11 +119,23 @@
       "question": "best-practices",
       "claim": "GitLab records the classification as one scoped failure label from a fixed list that includes a stale test due to an application change, a bug in the test, a flaky test, a test-environment failure, a bug in the application and an external-dependency failure.",
       "quote": "`~\"failure::stale-test\"`: [Stale test due to application change](#stale-test-due-to-application-change)",
-      "citations": [{"title": "Pipeline Triage", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Pipeline Triage",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab pipeline triage failure:: labels broken-test test-environment external-dependency",
-      "trust": {"score": 70, "basis": "Primary: GitLab's own label list (the other labels, `failure::broken-test` 'Bug in the test' and `failure::external-dependency` 'Failure due to an external dependency', appear in the same list); one organization's taxonomy, so single."},
+      "trust": {
+        "score": 50,
+        "basis": "Primary: GitLab's own label list (the other labels, `failure::broken-test` 'Bug in the test' and `failure::external-dependency` 'Failure due to an external dependency', appear in the same list); one organization's taxonomy, so single. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote is only the stale-test label line. The page does list failure::stale-test, broken-test, flaky-test, test-environment, bug and external-dependency, plus investigating, but the quote does not back the full list or the one-label-per-failure claim; lowered 70->50."
+      },
       "independence": "single"
     },
     {
@@ -102,11 +143,23 @@
       "question": "best-practices",
       "claim": "GitLab starts every failure under an 'investigating' label, a classification that holds the failure open until the evidence settles one of the substantive classes.",
       "quote": "`~\"failure::investigating\"`: Default label to apply at the start of investigation.",
-      "citations": [{"title": "Pipeline Triage", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Pipeline Triage",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab pipeline triage failure investigating label",
-      "trust": {"score": 66, "basis": "Primary process text for GitLab's own pipelines; that the label stands for an unsettled classification is read from its definition, and no second publisher names an equivalent class in these words."},
+      "trust": {
+        "score": 46,
+        "basis": "Primary process text for GitLab's own pipelines; that the label stands for an unsettled classification is read from its definition, and no second publisher names an equivalent class in these words. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The source says only \"Default label to apply at the start of investigation.\" The claim's \"holds the failure open until the evidence settles one of the substantive classes\" is the researcher's own reading, not what the source says; lowered 66->46."
+      },
       "independence": "single"
     },
     {
@@ -114,11 +167,23 @@
       "question": "best-practices",
       "claim": "GitLab's triager makes sure every failure has an issue, deciding for each whether it is new or already reported, before investigating each one further.",
       "quote": "Your priority is to make sure we have an issue for each failure, and to communicate the status of its investigation and resolution.",
-      "citations": [{"title": "Pipeline Triage", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Pipeline Triage",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab pipeline triage issue for each failure new or old",
-      "trust": {"score": 68, "basis": "Primary process text, stated as a priority rather than a requirement; matched in substance by Mozilla's Treeherder guidance that every new failure is classified (bp-firefox-new-failures-all) but not in wording."},
+      "trust": {
+        "score": 48,
+        "basis": "Primary process text, stated as a priority rather than a requirement; matched in substance by Mozilla's Treeherder guidance that every new failure is classified (bp-firefox-new-failures-all) but not in wording. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): WebFetch on the rendered handbook page returned only navigation, so I checked the page's handbook source markdown. The quote is there word for word, but it only says every failure gets an issue and its status is communicated. The \"new or already reported, before investigating\" part comes from a different sentence (\"identify whether each one is new or old\"), not from this quote; lowered 68->48."
+      },
       "independence": "single"
     },
     {
@@ -126,11 +191,23 @@
       "question": "best-practices",
       "claim": "In GitLab's process the investigation comes first and its result decides what is done about the failure: classification precedes and determines the action.",
       "quote": "The aim of this step is to understand the failure. The results of the investigation will also let you know what to do about the failure.",
-      "citations": [{"title": "Pipeline Triage", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Pipeline Triage",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab pipeline triage investigate failure results decide action",
-      "trust": {"score": 66, "basis": "Primary process text; one organization's ordering of steps."},
+      "trust": {
+        "score": 66,
+        "basis": "Primary process text; one organization's ordering of steps."
+      },
       "independence": "single"
     },
     {
@@ -138,11 +215,23 @@
       "question": "best-practices",
       "claim": "GitLab's triager writes the findings into the failure's issue, so triage in its published process does act on the tracker rather than only classify.",
       "quote": "Include your findings in a note in the issue about the failure.",
-      "citations": [{"title": "Pipeline Triage", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Pipeline Triage",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab pipeline triage include findings note issue",
-      "trust": {"score": 66, "basis": "Primary process text; matched in substance by Azure DevOps' manual bug creation (pg-azure-resolution-manual) and Chromium's sheriff reverts (bp-chromium-sheriff-revert)."},
+      "trust": {
+        "score": 66,
+        "basis": "Primary process text; matched in substance by Azure DevOps' manual bug creation (pg-azure-resolution-manual) and Chromium's sheriff reverts (bp-chromium-sheriff-revert)."
+      },
       "independence": "single"
     },
     {
@@ -150,11 +239,23 @@
       "question": "best-practices",
       "claim": "GitLab defines a stale test as one whose failure was caused by a change in the application code, so that the test, not the application, needs updating; it is a separate class from a bug in the application.",
       "quote": "The failure was caused by a change in the application code and the test needs to be updated.",
-      "citations": [{"title": "Pipeline Triage", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Pipeline Triage",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab pipeline triage stale test due to application change",
-      "trust": {"score": 68, "basis": "Primary process text; ISTQB's note that an anomaly may turn out to be a change request (bp-istqb-anomaly-may-be-other) agrees in substance."},
+      "trust": {
+        "score": 68,
+        "basis": "Primary process text; ISTQB's note that an anomaly may turn out to be a change request (bp-istqb-anomaly-may-be-other) agrees in substance."
+      },
       "independence": "single"
     },
     {
@@ -162,11 +263,23 @@
       "question": "best-practices",
       "claim": "GitLab keeps a bug in the test code itself as its own class, apart from a bug in the application.",
       "quote": "The failure was caused by a bug in the test code itself, not in the application code.",
-      "citations": [{"title": "Pipeline Triage", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Pipeline Triage",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab pipeline triage bug in the test broken-test",
-      "trust": {"score": 66, "basis": "Primary process text; ISTQB's 'false-positive result' (bp-istqb-anomaly-may-be-other) corroborates in substance that a failure need not be a product defect."},
+      "trust": {
+        "score": 66,
+        "basis": "Primary process text; ISTQB's 'false-positive result' (bp-istqb-anomaly-may-be-other) corroborates in substance that a failure need not be a product defect."
+      },
       "independence": "single"
     },
     {
@@ -174,11 +287,23 @@
       "question": "best-practices",
       "claim": "For a stale test GitLab asks the triager, where possible, to name the merge request that broke the test.",
       "quote": "If possible, mention the merge request which caused the test to break, to keep the corresponding engineer informed.",
-      "citations": [{"title": "Pipeline Triage", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Pipeline Triage",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab stale test mention merge request which caused the test to break",
-      "trust": {"score": 64, "basis": "Primary process text, hedged 'if possible'."},
+      "trust": {
+        "score": 64,
+        "basis": "Primary process text, hedged 'if possible'."
+      },
       "independence": "single"
     },
     {
@@ -186,11 +311,23 @@
       "question": "best-practices",
       "claim": "For a bug in the application GitLab asks the triager to record the steps to reproduce and the expected and actual behaviour.",
       "quote": "Add the steps to reproduce the bug and expected/actual behavior.",
-      "citations": [{"title": "Pipeline Triage", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Pipeline Triage",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab pipeline triage bug in the application steps to reproduce expected actual",
-      "trust": {"score": 70, "basis": "Primary process text; matched in substance by Mozilla (bp-mozilla-observed-expected) and ISTQB (bp-istqb-defect-report-contents), each in its own words."},
+      "trust": {
+        "score": 70,
+        "basis": "Primary process text; matched in substance by Mozilla (bp-mozilla-observed-expected) and ISTQB (bp-istqb-defect-report-contents), each in its own words."
+      },
       "independence": "single"
     },
     {
@@ -198,11 +335,23 @@
       "question": "best-practices",
       "claim": "GitLab's test-environment class covers failures caused by factors outside the test's scope, such as environments, deployments or upstream dependencies.",
       "quote": "The failure is due external factors outside the scope of the test but within a test environment under GitLab's control.",
-      "citations": [{"title": "Pipeline Triage", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Pipeline Triage",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab pipeline triage failure due to test environment",
-      "trust": {"score": 66, "basis": "Primary process text (sic 'due external' in the source); Firebase's inconclusive outcome (pg-firebase-inconclusive-infra) draws the same line in its own words."},
+      "trust": {
+        "score": 46,
+        "basis": "Primary process text (sic 'due external' in the source); Firebase's inconclusive outcome (pg-firebase-inconclusive-infra) draws the same line in its own words. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote does not name the examples; they are in the next sentence (\"environments, deployment hang-ups, or upstream dependencies within GitLab's control\"). The claim also drops the quote's limit \"within a test environment under GitLab's control\"; lowered 66->46."
+      },
       "independence": "single"
     },
     {
@@ -210,11 +359,23 @@
       "question": "best-practices",
       "claim": "GitLab separates job failures caused by infrastructure or orchestration, which are not related to any specific test and can fail a job before tests run, from test failures.",
       "quote": "A job may fail due to infrastructure or orchestration issues that are not related to any specific test. In some cases these issues will fail a job before tests are ever executed.",
-      "citations": [{"title": "Pipeline Triage", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Pipeline Triage",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab pipeline triage infrastructure orchestration failures not related to any specific test",
-      "trust": {"score": 70, "basis": "Primary process text; Firebase Test Lab (pg-firebase-inconclusive-infra) and Bazel (pg-bazel-infra-failure-file) separate infrastructure outcomes in their own words."},
+      "trust": {
+        "score": 70,
+        "basis": "Primary process text; Firebase Test Lab (pg-firebase-inconclusive-infra) and Bazel (pg-bazel-infra-failure-file) separate infrastructure outcomes in their own words."
+      },
       "independence": "single"
     },
     {
@@ -222,11 +383,23 @@
       "question": "best-practices",
       "claim": "For a system failure such as a Docker or runner failure, GitLab's triager retries the job.",
       "quote": "If there's a system failure (e.g., Docker or runner failure), retry the job and apply the :retry: emoji.",
-      "citations": [{"title": "Pipeline Triage", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Pipeline Triage",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab pipeline triage system failure retry the job",
-      "trust": {"score": 64, "basis": "Primary process text for GitLab's own pipelines."},
+      "trust": {
+        "score": 64,
+        "basis": "Primary process text for GitLab's own pipelines."
+      },
       "independence": "single"
     },
     {
@@ -234,11 +407,23 @@
       "question": "best-practices",
       "claim": "GitLab's triager compares the current and previous deployed versions to see whether a change could have affected the failing test.",
       "quote": "Find the diff between current and previous GitLab versions",
-      "citations": [{"title": "Pipeline Triage", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Pipeline Triage",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab pipeline triage diff between current and previous versions",
-      "trust": {"score": 64, "basis": "Primary process text; git bisect (ks-git-bisect) and Chromium's culprit search (bp-chromium-sheriff-revert) serve the same end."},
+      "trust": {
+        "score": 64,
+        "basis": "Primary process text; git bisect (ks-git-bisect) and Chromium's culprit search (bp-chromium-sheriff-revert) serve the same end."
+      },
       "independence": "single"
     },
     {
@@ -246,11 +431,23 @@
       "question": "best-practices",
       "claim": "GitLab suggests spending at most 20-30 minutes trying to find the root cause alone before asking for help.",
       "quote": "When investigating on your own, we suggest spending at most 20-30 minutes actively trying to find the root cause",
-      "citations": [{"title": "Pipeline Triage", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Pipeline Triage",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab pipeline triage spend at most 20-30 minutes root cause",
-      "trust": {"score": 45, "basis": "One organization's suggestion with a figure no other source gives; no second publisher found."},
+      "trust": {
+        "score": 45,
+        "basis": "One organization's suggestion with a figure no other source gives; no second publisher found."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -258,11 +455,23 @@
       "question": "best-practices",
       "claim": "In GitLab, triage of an end-to-end failure is owned by the team that owns the failing test.",
       "quote": "Triage is owned by the team that owns the failing test (identified by its `feature_category`/`product_group`)",
-      "citations": [{"title": "Pipeline Triage", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Pipeline Triage",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab pipeline triage owned by the team that owns the failing test",
-      "trust": {"score": 70, "basis": "Primary process text; Chromium (bp-chromium-sheriff-role) and Mozilla (bp-firefox-sheriffs-triage-owner) name owners in their own words."},
+      "trust": {
+        "score": 70,
+        "basis": "Primary process text; Chromium (bp-chromium-sheriff-role) and Mozilla (bp-firefox-sheriffs-triage-owner) name owners in their own words."
+      },
       "independence": "single"
     },
     {
@@ -270,11 +479,23 @@
       "question": "best-practices",
       "claim": "GitLab's end-to-end failure guide starts by checking the screenshot and exception the run kept.",
       "quote": "**Check the screenshot and exception** for any obvious errors",
-      "citations": [{"title": "End-to-End Test Failure Issue Debugging Guide", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/guide-to-e2e-test-failure-issues", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "End-to-End Test Failure Issue Debugging Guide",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/guide-to-e2e-test-failure-issues",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab end-to-end test failure issue debugging guide screenshot exception",
-      "trust": {"score": 68, "basis": "Primary process text; Playwright (ks-playwright-trace-first-retry) and ISTQB (bp-istqb-defect-report-contents) name the same artifacts in their own words."},
+      "trust": {
+        "score": 68,
+        "basis": "Primary process text; Playwright (ks-playwright-trace-first-retry) and ISTQB (bp-istqb-defect-report-contents) name the same artifacts in their own words."
+      },
       "independence": "single"
     },
     {
@@ -282,11 +503,23 @@
       "question": "best-practices",
       "claim": "GitLab reads the failure's frequency: multiple recent consistent failures are more likely a real issue.",
       "quote": "Multiple recent consistent failures are more likely to be a real issue, needing immediate action",
-      "citations": [{"title": "End-to-End Test Failure Issue Debugging Guide", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/guide-to-e2e-test-failure-issues", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "End-to-End Test Failure Issue Debugging Guide",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/guide-to-e2e-test-failure-issues",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab e2e failure frequency consistent failures real issue",
-      "trust": {"score": 66, "basis": "Primary process text; Datadog's broken-test definition (ks-datadog-broken-test) and CircleCI's deterministic tests (ks-circleci-deterministic) agree in substance."},
+      "trust": {
+        "score": 66,
+        "basis": "Primary process text; Datadog's broken-test definition (ks-datadog-broken-test) and CircleCI's deterministic tests (ks-circleci-deterministic) agree in substance."
+      },
       "independence": "single"
     },
     {
@@ -294,11 +527,23 @@
       "question": "best-practices",
       "claim": "GitLab warns that a sporadic failure does not by itself establish a flaky test: it may equally be instability in the application, such as a race condition.",
       "quote": "Sporadic failures could mean test flakiness OR application instability (race conditions, timing issues)",
-      "citations": [{"title": "End-to-End Test Failure Issue Debugging Guide", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/guide-to-e2e-test-failure-issues", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "End-to-End Test Failure Issue Debugging Guide",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/guide-to-e2e-test-failure-issues",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab e2e sporadic failures test flakiness or application instability",
-      "trust": {"score": 70, "basis": "Primary process text; Google (ev-google-2017-production-nondeterminism) and Eck et al. (ev-eck-not-just-tests) reach the same point in their own words."},
+      "trust": {
+        "score": 70,
+        "basis": "Primary process text; Google (ev-google-2017-production-nondeterminism) and Eck et al. (ev-eck-not-just-tests) reach the same point in their own words."
+      },
       "independence": "single"
     },
     {
@@ -306,11 +551,23 @@
       "question": "best-practices",
       "claim": "GitLab uses the time of a failure's first occurrence to find the commits and deployments just before it.",
       "quote": "Use the first occurrence time to check commits/deployments immediately prior to the issue occurring",
-      "citations": [{"title": "End-to-End Test Failure Issue Debugging Guide", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/guide-to-e2e-test-failure-issues", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "End-to-End Test Failure Issue Debugging Guide",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/guide-to-e2e-test-failure-issues",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab e2e failure first occurrence commits deployments prior",
-      "trust": {"score": 66, "basis": "Primary process text; git bisect (ks-git-bisect) automates the same search."},
+      "trust": {
+        "score": 66,
+        "basis": "Primary process text; git bisect (ks-git-bisect) automates the same search."
+      },
       "independence": "single"
     },
     {
@@ -318,11 +575,23 @@
       "question": "best-practices",
       "claim": "When a failure occurs in a live environment but passes in the local development kit, GitLab tries it against the live environment.",
       "quote": "**If failure is from a live environment and passing against GDK, try against live environment**",
-      "citations": [{"title": "End-to-End Test Failure Issue Debugging Guide", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/guide-to-e2e-test-failure-issues", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "End-to-End Test Failure Issue Debugging Guide",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/guide-to-e2e-test-failure-issues",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab e2e failure reproduce against live environment",
-      "trust": {"score": 66, "basis": "Primary process text; Chromium (pg-chromium-replicate-bot) and Microsoft Research (ev-lam-ci-only-flaky) agree in substance."},
+      "trust": {
+        "score": 66,
+        "basis": "Primary process text; Chromium (pg-chromium-replicate-bot) and Microsoft Research (ev-lam-ci-only-flaky) agree in substance."
+      },
       "independence": "single"
     },
     {
@@ -330,11 +599,23 @@
       "question": "best-practices",
       "claim": "GitLab checks the test's subsequent runs, and closes a one-off environment issue if it does not recur.",
       "quote": "**Check subsequent test runs**",
-      "citations": [{"title": "End-to-End Test Failure Issue Debugging Guide", "author": "GitLab Engineering", "publisher": "GitLab Inc. (GitLab Handbook)", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/engineering/testing/guide-to-e2e-test-failure-issues", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "End-to-End Test Failure Issue Debugging Guide",
+          "author": "GitLab Engineering",
+          "publisher": "GitLab Inc. (GitLab Handbook)",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/engineering/testing/guide-to-e2e-test-failure-issues",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process handbook",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab e2e check subsequent test runs one-off environment issue",
-      "trust": {"score": 62, "basis": "Primary process text; the same guide's table maps a one-off environment issue to 'Monitor and close issue if does not re-occur'."},
+      "trust": {
+        "score": 42,
+        "basis": "Primary process text; the same guide's table maps a one-off environment issue to 'Monitor and close issue if does not re-occur'. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote is only a bold step heading (step 8), and the text under it says a later pass may mean the test or environment is flaky. \"Close the issue if it does not recur\" comes from a separate triage-actions table row (\"Monitor and close issue if does not re-occur\"), not from this quote; lowered 62->42."
+      },
       "independence": "single"
     },
     {
@@ -342,11 +623,23 @@
       "question": "best-practices",
       "claim": "Mozilla's bug-writing guidelines tell the reporter to keep facts (observations) clearly apart from speculation.",
       "quote": "Clearly separate facts (observations) from speculations.",
-      "citations": [{"title": "Bug Writing Guidelines", "author": "Mozilla", "publisher": "Mozilla (bugzilla.mozilla.org)", "date": "n.d.", "url": "https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Bug Writing Guidelines",
+          "author": "Mozilla",
+          "publisher": "Mozilla (bugzilla.mozilla.org)",
+          "date": "n.d.",
+          "url": "https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process guideline",
       "generated_by": "grow-cookbook research agent",
       "query": "Mozilla bug writing guidelines separate facts observations speculations",
-      "trust": {"score": 70, "basis": "Primary guideline of a large open project's tracker; ICD 203 (bp-icd203-distinguish-information-judgment) states the same separation in its own words for analytic products."},
+      "trust": {
+        "score": 70,
+        "basis": "Primary guideline of a large open project's tracker; ICD 203 (bp-icd203-distinguish-information-judgment) states the same separation in its own words for analytic products."
+      },
       "independence": "single"
     },
     {
@@ -354,11 +647,23 @@
       "question": "best-practices",
       "claim": "Mozilla asks a bug report to describe precisely the observed (actual) result and the expected result.",
       "quote": "After your steps, precisely describe the observed (actual) result and the expected result.",
-      "citations": [{"title": "Bug Writing Guidelines", "author": "Mozilla", "publisher": "Mozilla (bugzilla.mozilla.org)", "date": "n.d.", "url": "https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Bug Writing Guidelines",
+          "author": "Mozilla",
+          "publisher": "Mozilla (bugzilla.mozilla.org)",
+          "date": "n.d.",
+          "url": "https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process guideline",
       "generated_by": "grow-cookbook research agent",
       "query": "Mozilla bug writing guidelines observed actual result expected result",
-      "trust": {"score": 72, "basis": "Primary guideline; GitLab (bp-gitlab-bug-expected-actual) and ISTQB (bp-istqb-defect-report-contents) ask the same in their own words."},
+      "trust": {
+        "score": 72,
+        "basis": "Primary guideline; GitLab (bp-gitlab-bug-expected-actual) and ISTQB (bp-istqb-defect-report-contents) ask the same in their own words."
+      },
       "independence": "single"
     },
     {
@@ -366,11 +671,23 @@
       "question": "best-practices",
       "claim": "Mozilla asks a report to say whether the bug reproduces at will, occasionally or not at all.",
       "quote": "Indicate whether you can reproduce the bug at will, occasionally, or not at all.",
-      "citations": [{"title": "Bug Writing Guidelines", "author": "Mozilla", "publisher": "Mozilla (bugzilla.mozilla.org)", "date": "n.d.", "url": "https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Bug Writing Guidelines",
+          "author": "Mozilla",
+          "publisher": "Mozilla (bugzilla.mozilla.org)",
+          "date": "n.d.",
+          "url": "https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process guideline",
       "generated_by": "grow-cookbook research agent",
       "query": "Mozilla bug writing reproduce at will occasionally or not at all",
-      "trust": {"score": 66, "basis": "Primary guideline; GitLab's frequency check (bp-gitlab-e2e-frequency) agrees in substance."},
+      "trust": {
+        "score": 66,
+        "basis": "Primary guideline; GitLab's frequency check (bp-gitlab-e2e-frequency) agrees in substance."
+      },
       "independence": "single"
     },
     {
@@ -378,11 +695,23 @@
       "question": "best-practices",
       "claim": "Mozilla requires more information when a bug reproduces only occasionally and not after specific steps; an intermittent report without it is not useful.",
       "quote": "If you can reproduce occasionally, but not after following specific steps, you must provide additional information for the bug to be useful.",
-      "citations": [{"title": "Bug Writing Guidelines", "author": "Mozilla", "publisher": "Mozilla (bugzilla.mozilla.org)", "date": "n.d.", "url": "https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Bug Writing Guidelines",
+          "author": "Mozilla",
+          "publisher": "Mozilla (bugzilla.mozilla.org)",
+          "date": "n.d.",
+          "url": "https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process guideline",
       "generated_by": "grow-cookbook research agent",
       "query": "Mozilla bug writing reproduce occasionally must provide additional information",
-      "trust": {"score": 62, "basis": "Primary guideline; one publisher's wording."},
+      "trust": {
+        "score": 62,
+        "basis": "Primary guideline; one publisher's wording."
+      },
       "independence": "single"
     },
     {
@@ -390,11 +719,23 @@
       "question": "best-practices",
       "claim": "Firefox's Treeherder guidance makes the first question for a failed test whether it is a regression or an intermittent failure.",
       "quote": "When a test fails, it is important to figure out if this is a regression or an intermittent failure.",
-      "citations": [{"title": "Understanding Treeherder Results", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/testing/treeherder-try/index.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Understanding Treeherder Results",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/testing/treeherder-try/index.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official project documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Treeherder results regression or intermittent failure confirm failure",
-      "trust": {"score": 72, "basis": "Primary documentation of Firefox's own CI triage; GitLab (bp-gitlab-categorize-failure) makes the same split in its own words."},
+      "trust": {
+        "score": 72,
+        "basis": "Primary documentation of Firefox's own CI triage; GitLab (bp-gitlab-categorize-failure) makes the same split in its own words."
+      },
       "independence": "single"
     },
     {
@@ -402,11 +743,23 @@
       "question": "best-practices",
       "claim": "Mozilla records the common error of assuming a real regression is intermittent.",
       "quote": "Sometimes a regression occurs but the failure is assumed intermittent.",
-      "citations": [{"title": "Understanding Treeherder Results", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/testing/treeherder-try/index.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Understanding Treeherder Results",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/testing/treeherder-try/index.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official project documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Treeherder regression occurs but failure assumed intermittent",
-      "trust": {"score": 70, "basis": "Primary documentation; Google (ev-google-2016-dismissed-as-flaky) reports the same mistake in its own words."},
+      "trust": {
+        "score": 70,
+        "basis": "Primary documentation; Google (ev-google-2016-dismissed-as-flaky) reports the same mistake in its own words."
+      },
       "independence": "single"
     },
     {
@@ -414,11 +767,23 @@
       "question": "best-practices",
       "claim": "Mozilla's answer to telling a regression from an intermittent failure is to confirm every failure by rerunning it.",
       "quote": "The quick answer is: use confirm failure for all failures",
-      "citations": [{"title": "Understanding Treeherder Results", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/testing/treeherder-try/index.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Understanding Treeherder Results",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/testing/treeherder-try/index.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official project documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Treeherder confirm failure for all failures retrigger",
-      "trust": {"score": 70, "basis": "Primary documentation; the same page calls a retrigger 'a useful tool for gathering more information', and Firebase (pg-firebase-retry-reproducible) asks for a rerun in its own words."},
+      "trust": {
+        "score": 70,
+        "basis": "Primary documentation; the same page calls a retrigger 'a useful tool for gathering more information', and Firebase (pg-firebase-retry-reproducible) asks for a rerun in its own words."
+      },
       "independence": "single"
     },
     {
@@ -426,11 +791,23 @@
       "question": "best-practices",
       "claim": "Mozilla has the triager look at the failure history and compare platform, build type and test variant.",
       "quote": "look at failure history and compare platform, build type, test variant",
-      "citations": [{"title": "Understanding Treeherder Results", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/testing/treeherder-try/index.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Understanding Treeherder Results",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/testing/treeherder-try/index.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official project documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Treeherder failure history compare platform build type test variant",
-      "trust": {"score": 68, "basis": "Primary documentation; GitLab (bp-gitlab-e2e-frequency) and Chromium's LUCI Analysis (ks-chromium-luci-analysis) use history in their own words."},
+      "trust": {
+        "score": 68,
+        "basis": "Primary documentation; GitLab (bp-gitlab-e2e-frequency) and Chromium's LUCI Analysis (ks-chromium-luci-analysis) use history in their own words."
+      },
       "independence": "single"
     },
     {
@@ -438,11 +815,23 @@
       "question": "best-practices",
       "claim": "Treeherder's new-failure classification covers every kind of task and every failure, infrastructure failures included.",
       "quote": "NEW failures are for all tasks (build, lint, test, etc.) and for all failures (infra failures as well)",
-      "citations": [{"title": "Understanding Treeherder Results", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/testing/treeherder-try/index.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Understanding Treeherder Results",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/testing/treeherder-try/index.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official project documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Treeherder NEW failures all tasks all failures infra failures",
-      "trust": {"score": 64, "basis": "Primary documentation of one project's tool."},
+      "trust": {
+        "score": 64,
+        "basis": "Primary documentation of one project's tool."
+      },
       "independence": "single"
     },
     {
@@ -450,11 +839,23 @@
       "question": "best-practices",
       "claim": "Firefox sheriffs decide whether a failure is a regression or intermittent and, past a failure threshold, put it to the component's named triage owner.",
       "quote": "Sheriffs will needinfo triage owner if enough failures occur (currently 30 failures a week, etc.)",
-      "citations": [{"title": "Sheriffed intermittent failures", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/testing/sheriffed-intermittents/index.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Sheriffed intermittent failures",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/testing/sheriffed-intermittents/index.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official project documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Firefox sheriffed intermittent failures triage owner needinfo",
-      "trust": {"score": 66, "basis": "Primary documentation; the same page says the sheriff 'determines if the failure is a regression or an intermittent failure.'"},
+      "trust": {
+        "score": 66,
+        "basis": "Primary documentation; the same page says the sheriff 'determines if the failure is a regression or an intermittent failure.'"
+      },
       "independence": "single"
     },
     {
@@ -462,11 +863,23 @@
       "question": "best-practices",
       "claim": "For a new failure Mozilla's sheriffs retrigger the job until they find the culprit revision and back it out.",
       "quote": "the normal process is used: retriggers until you find the culprit then backout the revision which started the issue.",
-      "citations": [{"title": "Sheriffing/How To/Intermittent bugs", "author": "Mozilla", "publisher": "Mozilla (MozillaWiki)", "date": "n.d.", "url": "https://wiki.mozilla.org/Sheriffing/How_To/Intermittent_bugs", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Sheriffing/How To/Intermittent bugs",
+          "author": "Mozilla",
+          "publisher": "Mozilla (MozillaWiki)",
+          "date": "n.d.",
+          "url": "https://wiki.mozilla.org/Sheriffing/How_To/Intermittent_bugs",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "organization process wiki",
       "generated_by": "grow-cookbook research agent",
       "query": "Mozilla sheriffing intermittent bugs retriggers culprit backout",
-      "trust": {"score": 62, "basis": "Primary but wiki-hosted process page of uncertain currency; Chromium (bp-chromium-sheriff-revert) describes the same practice in its own words."},
+      "trust": {
+        "score": 22,
+        "basis": "Primary but wiki-hosted process page of uncertain currency; Chromium (bp-chromium-sheriff-revert) describes the same practice in its own words. Second check 2026-12-06: refuted (quote-found yes, supports-claim no): The quote is word for word, but it sits under \"How to file a security bug\". It applies to intermittent security failures (such as ASan), where the sheriff can choose a backout instead of filing a bug, not to new failures in general; lowered 62->22."
+      },
       "independence": "single"
     },
     {
@@ -474,11 +887,23 @@
       "question": "best-practices",
       "claim": "Chromium names sheriffs whose one role is keeping the build infrastructure doing its job, including triaging open test failures and flakes.",
       "quote": "Sheriffs have one overarching role: to ensure that the Chromium build infrastructure is doing its job",
-      "citations": [{"title": "Sheriffing (docs/sheriff.md)", "author": "The Chromium Authors", "publisher": "Chromium (chromium.googlesource.com)", "date": "n.d.", "url": "https://chromium.googlesource.com/chromium/src/+/refs/tags/112.0.5598.1/docs/sheriff.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Sheriffing (docs/sheriff.md)",
+          "author": "The Chromium Authors",
+          "publisher": "Chromium (chromium.googlesource.com)",
+          "date": "n.d.",
+          "url": "https://chromium.googlesource.com/chromium/src/+/refs/tags/112.0.5598.1/docs/sheriff.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official project documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Chromium sheriffing docs sheriff role triage test failures flakes",
-      "trust": {"score": 64, "basis": "Primary project documentation, read at a 2023 release tag, so currency is lower; GitLab (bp-gitlab-triage-owned-by-team) and Mozilla (bp-firefox-sheriffs-triage-owner) name owners in their own words."},
+      "trust": {
+        "score": 64,
+        "basis": "Primary project documentation, read at a 2023 release tag, so currency is lower; GitLab (bp-gitlab-triage-owned-by-team) and Mozilla (bp-firefox-sheriffs-triage-owner) name owners in their own words."
+      },
       "independence": "single"
     },
     {
@@ -486,11 +911,23 @@
       "question": "best-practices",
       "claim": "Chromium sheriffs identify the culprit change and revert it where they can.",
       "quote": "If possible, they will identify a culprit CL and revert it; however, sometimes this is not feasible.",
-      "citations": [{"title": "Sheriffing (docs/sheriff.md)", "author": "The Chromium Authors", "publisher": "Chromium (chromium.googlesource.com)", "date": "n.d.", "url": "https://chromium.googlesource.com/chromium/src/+/refs/tags/112.0.5598.1/docs/sheriff.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Sheriffing (docs/sheriff.md)",
+          "author": "The Chromium Authors",
+          "publisher": "Chromium (chromium.googlesource.com)",
+          "date": "n.d.",
+          "url": "https://chromium.googlesource.com/chromium/src/+/refs/tags/112.0.5598.1/docs/sheriff.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official project documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Chromium sheriff identify culprit CL revert",
-      "trust": {"score": 64, "basis": "Primary project documentation at a 2023 tag; the same page says 'Revert changes that you know or suspect are causing breakages', and Mozilla (bp-mozilla-retrigger-backout) does the same."},
+      "trust": {
+        "score": 64,
+        "basis": "Primary project documentation at a 2023 tag; the same page says 'Revert changes that you know or suspect are causing breakages', and Mozilla (bp-mozilla-retrigger-backout) does the same."
+      },
       "independence": "single"
     },
     {
@@ -498,11 +935,23 @@
       "question": "best-practices",
       "claim": "ChromiumOS calls itself a revert-first project: a breaking change is reverted rather than fixed forward.",
       "quote": "ChromiumOS is a revert-first project.",
-      "citations": [{"title": "Breakages and flakes", "author": "The ChromiumOS Authors", "publisher": "Chromium (chromium.org)", "date": "n.d.", "url": "https://chromium.org/chromium-os/developer-library/guides/testing/breakages-and-flakes", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Breakages and flakes",
+          "author": "The ChromiumOS Authors",
+          "publisher": "Chromium (chromium.org)",
+          "date": "n.d.",
+          "url": "https://chromium.org/chromium-os/developer-library/guides/testing/breakages-and-flakes",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official project documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "ChromiumOS breakages and flakes revert-first",
-      "trust": {"score": 62, "basis": "Primary project documentation; the same page warns 'Any flake can land through the CQ with enough tries.'"},
+      "trust": {
+        "score": 62,
+        "basis": "Primary project documentation; the same page warns 'Any flake can land through the CQ with enough tries.'"
+      },
       "independence": "single"
     },
     {
@@ -510,11 +959,23 @@
       "question": "best-practices",
       "claim": "The ISTQB Foundation syllabus says a reported anomaly may turn out to be a real defect or something else, such as a false-positive result or a change request, and that defect management analyzes and classifies each before deciding a response.",
       "quote": "the reported anomalies may turn out to be real defects or something else (e.g., false–positive result, change request)",
-      "citations": [{"title": "Certified Tester Foundation Level Syllabus v4.0.1", "author": "International Software Testing Qualifications Board", "publisher": "ISTQB", "date": "2024-09-15", "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Certified Tester Foundation Level Syllabus v4.0.1",
+          "author": "International Software Testing Qualifications Board",
+          "publisher": "ISTQB",
+          "date": "2024-09-15",
+          "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "professional certification syllabus",
       "generated_by": "grow-cookbook research agent",
       "query": "ISTQB CTFL syllabus defect management false-positive result change request",
-      "trust": {"score": 72, "basis": "Standards-body syllabus, current (2024); the same section describes a workflow to 'analyze and classify them, decide on a suitable response'. GitLab's stale and broken-test classes agree in substance."},
+      "trust": {
+        "score": 52,
+        "basis": "Standards-body syllabus, current (2024); the same section describes a workflow to 'analyze and classify them, decide on a suitable response'. GitLab's stale and broken-test classes agree in substance. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote is word for word (Section 5.5). The claim's \"analyzes and classifies each before deciding a response\" comes from a later sentence in the same paragraph (\"log the reported anomalies, analyze and classify them, decide on a suitable response\"), not from the quote; lowered 72->52."
+      },
       "independence": "single"
     },
     {
@@ -522,11 +983,23 @@
       "question": "best-practices",
       "claim": "ISTQB lists what a defect report typically includes: identification of the test object and environment, a description enabling reproduction with the relevant logs, dumps, screenshots or recordings, and the expected and actual results.",
       "quote": "Expected results and actual results",
-      "citations": [{"title": "Certified Tester Foundation Level Syllabus v4.0.1", "author": "International Software Testing Qualifications Board", "publisher": "ISTQB", "date": "2024-09-15", "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Certified Tester Foundation Level Syllabus v4.0.1",
+          "author": "International Software Testing Qualifications Board",
+          "publisher": "ISTQB",
+          "date": "2024-09-15",
+          "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "professional certification syllabus",
       "generated_by": "grow-cookbook research agent",
       "query": "ISTQB CTFL defect report typically includes expected results actual results",
-      "trust": {"score": 70, "basis": "Standards-body syllabus stating what a report 'typically includes', not a requirement; Mozilla (bp-mozilla-observed-expected) and GitLab (bp-gitlab-bug-expected-actual) agree in substance."},
+      "trust": {
+        "score": 50,
+        "basis": "Standards-body syllabus stating what a report 'typically includes', not a requirement; Mozilla (bp-mozilla-observed-expected) and GitLab (bp-gitlab-bug-expected-actual) agree in substance. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote covers only the \"Expected results and actual results\" item. The syllabus does also list the test object and test environment, and a description for reproduction with logs, dumps, screenshots or recordings, but the quote does not carry those items; lowered 70->50."
+      },
       "independence": "single"
     },
     {
@@ -534,11 +1007,23 @@
       "question": "best-practices",
       "claim": "US Intelligence Community Directive 203 sets as an analytic standard that products clearly distinguish statements of underlying information from statements of assumption or judgment.",
       "quote": "Analytic products should clearly distinguish statements that convey underlying intelligence information used in analysis from statements that convey assumptions or judgments.",
-      "citations": [{"title": "Intelligence Community Directive 203: Analytic Standards", "author": "Office of the Director of National Intelligence", "publisher": "ODNI (dni.gov)", "date": "n.d.", "url": "https://www.dni.gov/files/documents/ICD/ICD-203.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Intelligence Community Directive 203: Analytic Standards",
+          "author": "Office of the Director of National Intelligence",
+          "publisher": "ODNI (dni.gov)",
+          "date": "n.d.",
+          "url": "https://www.dni.gov/files/documents/ICD/ICD-203.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "government standard (directive)",
       "generated_by": "grow-cookbook research agent",
       "query": "ICD 203 analytic standards distinguishes underlying information assumptions judgments",
-      "trust": {"score": 66, "basis": "Authoritative standard for evidence-based judgment generally, not for test triage; applied here by analogy. Mozilla (bp-mozilla-separate-facts) states the same separation in its own words for bug reports."},
+      "trust": {
+        "score": 66,
+        "basis": "Authoritative standard for evidence-based judgment generally, not for test triage; applied here by analogy. Mozilla (bp-mozilla-separate-facts) states the same separation in its own words for bug reports."
+      },
       "independence": "single"
     },
     {
@@ -546,11 +1031,23 @@
       "question": "best-practices",
       "claim": "ICD 203 asks a judgment to state and explain its uncertainty and the analyst's confidence in its basis, and to note the causes of uncertainty such as knowledge gaps.",
       "quote": "Analytic products should indicate and explain the basis for the uncertainties associated with major analytic judgments, specifically the likelihood of occurrence of an event or development, and the analyst's confidence in the basis for this judgment.",
-      "citations": [{"title": "Intelligence Community Directive 203: Analytic Standards", "author": "Office of the Director of National Intelligence", "publisher": "ODNI (dni.gov)", "date": "n.d.", "url": "https://www.dni.gov/files/documents/ICD/ICD-203.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Intelligence Community Directive 203: Analytic Standards",
+          "author": "Office of the Director of National Intelligence",
+          "publisher": "ODNI (dni.gov)",
+          "date": "n.d.",
+          "url": "https://www.dni.gov/files/documents/ICD/ICD-203.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "government standard (directive)",
       "generated_by": "grow-cookbook research agent",
       "query": "ICD 203 properly expresses and explains uncertainties confidence basis",
-      "trust": {"score": 64, "basis": "Authoritative standard for analytic judgment, applied to triage by analogy; the same standard continues 'Analytic products should note causes of uncertainty (e.g., ... knowledge gaps ...)'. No test-triage source states it in these words."},
+      "trust": {
+        "score": 44,
+        "basis": "Authoritative standard for analytic judgment, applied to triage by analogy; the same standard continues 'Analytic products should note causes of uncertainty (e.g., ... knowledge gaps ...)'. No test-triage source states it in these words. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote is word for word under standard (2). \"Note causes of uncertainty such as knowledge gaps\" comes from a later sentence in the same standard, not from the quote; lowered 64->44."
+      },
       "independence": "single"
     },
     {
@@ -558,11 +1055,23 @@
       "question": "best-practices",
       "claim": "ICD 203 asks a judgment to identify the indicators that would change its uncertainty or alter the judgment itself.",
       "quote": "As appropriate, products should identify indicators that would alter the levels of uncertainty for major analytic judgments.",
-      "citations": [{"title": "Intelligence Community Directive 203: Analytic Standards", "author": "Office of the Director of National Intelligence", "publisher": "ODNI (dni.gov)", "date": "n.d.", "url": "https://www.dni.gov/files/documents/ICD/ICD-203.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Intelligence Community Directive 203: Analytic Standards",
+          "author": "Office of the Director of National Intelligence",
+          "publisher": "ODNI (dni.gov)",
+          "date": "n.d.",
+          "url": "https://www.dni.gov/files/documents/ICD/ICD-203.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "government standard (directive)",
       "generated_by": "grow-cookbook research agent",
       "query": "ICD 203 identify indicators that would alter levels of uncertainty",
-      "trust": {"score": 58, "basis": "Authoritative standard applied by analogy, hedged 'As appropriate'; no test-triage source found saying it."},
+      "trust": {
+        "score": 38,
+        "basis": "Authoritative standard applied by analogy, hedged 'As appropriate'; no test-triage source found saying it. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote covers only indicators that would alter levels of uncertainty. Indicators that \"would alter judgments\" is a separate sentence under standard (3); lowered 58->38."
+      },
       "independence": "single"
     },
     {
@@ -570,11 +1079,23 @@
       "question": "known-solutions",
       "claim": "Playwright Test labels a test that failed first and passed on a retry as flaky, and one that failed its first run and every retry as failed, keeping the two apart in its results.",
       "quote": "tests that failed on the first run, but passed when retried",
-      "citations": [{"title": "Retries", "author": "Microsoft (Playwright)", "publisher": "Microsoft", "date": "n.d.", "url": "https://playwright.dev/docs/test-retries", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Retries",
+          "author": "Microsoft (Playwright)",
+          "publisher": "Microsoft",
+          "date": "n.d.",
+          "url": "https://playwright.dev/docs/test-retries",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Playwright test retries flaky failed passed categories",
-      "trust": {"score": 78, "basis": "Primary current tool documentation of its own behaviour; the same page defines failed as 'tests that failed on the first run and failed all retries' and notes 'By default failing tests are not retried.'"},
+      "trust": {
+        "score": 78,
+        "basis": "Primary current tool documentation of its own behaviour; the same page defines failed as 'tests that failed on the first run and failed all retries' and notes 'By default failing tests are not retried.'"
+      },
       "independence": "single"
     },
     {
@@ -582,11 +1103,23 @@
       "question": "known-solutions",
       "claim": "Playwright records a trace on the first retry of a failed test by default, holding the log, source, network, errors and console for each step, normally in CI.",
       "quote": "Traces are setup to run `on-first-retry`, meaning they run on the first retry of a failed test.",
-      "citations": [{"title": "Trace viewer", "author": "Microsoft (Playwright)", "publisher": "Microsoft", "date": "n.d.", "url": "https://playwright.dev/docs/trace-viewer-intro", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Trace viewer",
+          "author": "Microsoft (Playwright)",
+          "publisher": "Microsoft",
+          "date": "n.d.",
+          "url": "https://playwright.dev/docs/trace-viewer-intro",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Playwright trace viewer on-first-retry CI",
-      "trust": {"score": 76, "basis": "Primary current tool documentation; the same page says 'Inspect the log, source and network, errors, and console during each step of the test.'"},
+      "trust": {
+        "score": 76,
+        "basis": "Primary current tool documentation; the same page says 'Inspect the log, source and network, errors, and console during each step of the test.'"
+      },
       "independence": "single"
     },
     {
@@ -594,11 +1127,23 @@
       "question": "known-solutions",
       "claim": "Maven Surefire can rerun a failing test up to a set count; a test that passes on a rerun is counted as flaky, one that fails every rerun fails the build, and each failing rerun is recorded in the XML report.",
       "quote": "Then this test will be counted as a flaky test.",
-      "citations": [{"title": "Rerun Failing Tests", "author": "Apache Maven Project", "publisher": "The Apache Software Foundation", "date": "n.d.", "url": "https://maven.apache.org/surefire/maven-surefire-plugin/examples/rerun-failing-tests.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Rerun Failing Tests",
+          "author": "Apache Maven Project",
+          "publisher": "The Apache Software Foundation",
+          "date": "n.d.",
+          "url": "https://maven.apache.org/surefire/maven-surefire-plugin/examples/rerun-failing-tests.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "maven surefire rerunFailingTestsCount flaky test",
-      "trust": {"score": 76, "basis": "Primary current tool documentation; the same page says 'Then this build will be marked as failure' when all reruns fail, and that 'flakyFailure and flakyError elements' record each failing rerun."},
+      "trust": {
+        "score": 76,
+        "basis": "Primary current tool documentation; the same page says 'Then this build will be marked as failure' when all reruns fail, and that 'flakyFailure and flakyError elements' record each failing rerun."
+      },
       "independence": "single"
     },
     {
@@ -606,11 +1151,23 @@
       "question": "known-solutions",
       "claim": "Gradle Develocity marks a test outcome flaky when it both fails and succeeds within one task execution, and also detects flakiness across builds.",
       "quote": "For a single build, a test outcome is marked as FLAKY if it fails and succeeds within the execution of a single Gradle task",
-      "citations": [{"title": "Flaky Test Detection", "author": "Gradle Inc.", "publisher": "Gradle Inc. (Develocity docs)", "date": "n.d.", "url": "https://docs.develocity.ai/flaky-test-detection/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Flaky Test Detection",
+          "author": "Gradle Inc.",
+          "publisher": "Gradle Inc. (Develocity docs)",
+          "date": "n.d.",
+          "url": "https://docs.develocity.ai/flaky-test-detection/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Develocity flaky test detection single build across builds",
-      "trust": {"score": 70, "basis": "Vendor documentation of its own product, discounted for commercial interest; behaviour matches Surefire and Playwright."},
+      "trust": {
+        "score": 70,
+        "basis": "Vendor documentation of its own product, discounted for commercial interest; behaviour matches Surefire and Playwright."
+      },
       "independence": "single"
     },
     {
@@ -618,11 +1175,23 @@
       "question": "known-solutions",
       "claim": "Bazel's flaky attribute reruns a test up to three times and marks it failed only if every attempt fails.",
       "quote": "If set, executes the test up to three times, marking it as failed only if it fails each time.",
-      "citations": [{"title": "Common definitions", "author": "The Bazel Authors", "publisher": "Google (bazel.build)", "date": "n.d.", "url": "https://bazel.build/reference/be/common-definitions", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Common definitions",
+          "author": "The Bazel Authors",
+          "publisher": "Google (bazel.build)",
+          "date": "n.d.",
+          "url": "https://bazel.build/reference/be/common-definitions",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Bazel flaky attribute executes the test up to three times",
-      "trust": {"score": 72, "basis": "Primary current tool documentation."},
+      "trust": {
+        "score": 72,
+        "basis": "Primary current tool documentation."
+      },
       "independence": "single"
     },
     {
@@ -630,11 +1199,23 @@
       "question": "known-solutions",
       "claim": "Datadog classifies a flaky test whose recent runs all failed as broken, a separate state from flaky.",
       "quote": "A broken test is a flaky test whose recent executions all failed, resulting in a 100% failure rate over the last 7 days.",
-      "citations": [{"title": "Flaky Test Management", "author": "Datadog", "publisher": "Datadog, Inc.", "date": "n.d.", "url": "https://docs.datadoghq.com/tests/flaky_management/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Flaky Test Management",
+          "author": "Datadog",
+          "publisher": "Datadog, Inc.",
+          "date": "n.d.",
+          "url": "https://docs.datadoghq.com/tests/flaky_management/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Datadog flaky test management broken test 100% failure rate",
-      "trust": {"score": 66, "basis": "Vendor documentation of its own product; Trunk (ks-trunk-broken-over-flaky) draws the same line in its own words."},
+      "trust": {
+        "score": 66,
+        "basis": "Vendor documentation of its own product; Trunk (ks-trunk-broken-over-flaky) draws the same line in its own words."
+      },
       "independence": "single"
     },
     {
@@ -642,11 +1223,23 @@
       "question": "known-solutions",
       "claim": "Datadog records a cause category for each flaky test from a fixed list that includes concurrency, asynchronous wait, randomness, timeout and unknown.",
       "quote": "Test makes an asynchronous call or waits for elements to load/render and does not explicitly wait for completion",
-      "citations": [{"title": "Flaky Test Management", "author": "Datadog", "publisher": "Datadog, Inc.", "date": "n.d.", "url": "https://docs.datadoghq.com/tests/flaky_management/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Flaky Test Management",
+          "author": "Datadog",
+          "publisher": "Datadog, Inc.",
+          "date": "n.d.",
+          "url": "https://docs.datadoghq.com/tests/flaky_management/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Datadog flaky test categories concurrency asynchronous wait unknown",
-      "trust": {"score": 66, "basis": "Vendor documentation; the same page defines Unknown as 'Test is flaky for an unknown reason.' Its categories follow Luo et al. (ev-luo-root-causes)."},
+      "trust": {
+        "score": 66,
+        "basis": "Vendor documentation; the same page defines Unknown as 'Test is flaky for an unknown reason.' Its categories follow Luo et al. (ev-luo-root-causes)."
+      },
       "independence": "single"
     },
     {
@@ -654,11 +1247,23 @@
       "question": "known-solutions",
       "claim": "Trunk detects a flaky test when it fails and then passes on the same commit, monitoring test behaviour over time.",
       "quote": "A test fails then passes on the same commit (retry after failure)",
-      "citations": [{"title": "Flake Detection", "author": "Trunk", "publisher": "Trunk Technologies, Inc.", "date": "n.d.", "url": "https://docs.trunk.io/flaky-tests/detection", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Flake Detection",
+          "author": "Trunk",
+          "publisher": "Trunk Technologies, Inc.",
+          "date": "n.d.",
+          "url": "https://docs.trunk.io/flaky-tests/detection",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Trunk flaky tests detection fails then passes on the same commit",
-      "trust": {"score": 64, "basis": "Vendor documentation of its own product, discounted for commercial interest."},
+      "trust": {
+        "score": 64,
+        "basis": "Vendor documentation of its own product, discounted for commercial interest."
+      },
       "independence": "single"
     },
     {
@@ -666,11 +1271,23 @@
       "question": "known-solutions",
       "claim": "Trunk reports a test that trips both its broken and its flaky monitor as broken.",
       "quote": "If a test triggers both a broken monitor and a flaky monitor simultaneously, it shows as Broken.",
-      "citations": [{"title": "Flake Detection", "author": "Trunk", "publisher": "Trunk Technologies, Inc.", "date": "n.d.", "url": "https://docs.trunk.io/flaky-tests/detection", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Flake Detection",
+          "author": "Trunk",
+          "publisher": "Trunk Technologies, Inc.",
+          "date": "n.d.",
+          "url": "https://docs.trunk.io/flaky-tests/detection",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Trunk broken monitor flaky monitor shows as broken",
-      "trust": {"score": 62, "basis": "Vendor documentation; Datadog (ks-datadog-broken-test) agrees in substance."},
+      "trust": {
+        "score": 62,
+        "basis": "Vendor documentation; Datadog (ks-datadog-broken-test) agrees in substance."
+      },
       "independence": "single"
     },
     {
@@ -678,11 +1295,23 @@
       "question": "known-solutions",
       "claim": "Buildkite Test Analytics detects a flaky test when the same test reports both passed and failed results on the same commit SHA.",
       "quote": "they are detected as flaky if they report both passed and failed results.",
-      "citations": [{"title": "Test Analytics now automatically detects flaky tests", "author": "Buildkite", "publisher": "Buildkite Pty Ltd (changelog)", "date": "2023-03-26", "url": "https://buildkite.com/resources/changelog/189-test-analytics-now-automatically-detects-flaky-tests", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Test Analytics now automatically detects flaky tests",
+          "author": "Buildkite",
+          "publisher": "Buildkite Pty Ltd (changelog)",
+          "date": "2023-03-26",
+          "url": "https://buildkite.com/resources/changelog/189-test-analytics-now-automatically-detects-flaky-tests",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor changelog",
       "generated_by": "grow-cookbook research agent",
       "query": "Buildkite test analytics detects flaky tests same commit SHA",
-      "trust": {"score": 58, "basis": "Vendor changelog of 2023, older and shorter than product documentation."},
+      "trust": {
+        "score": 58,
+        "basis": "Vendor changelog of 2023, older and shorter than product documentation."
+      },
       "independence": "single"
     },
     {
@@ -690,11 +1319,23 @@
       "question": "known-solutions",
       "claim": "CircleCI Insights identifies a flaky test as one that failed and passed on the same commit within a 14-day window.",
       "quote": "Flaky tests are identified as tests that failed and passed on the same commit in a 14-day window.",
-      "citations": [{"title": "Test Insights", "author": "CircleCI", "publisher": "Circle Internet Services, Inc.", "date": "n.d.", "url": "https://circleci.com/docs/guides/insights/insights-tests/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Test Insights",
+          "author": "CircleCI",
+          "publisher": "Circle Internet Services, Inc.",
+          "date": "n.d.",
+          "url": "https://circleci.com/docs/guides/insights/insights-tests/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "CircleCI insights flaky tests failed and passed same commit",
-      "trust": {"score": 66, "basis": "Vendor documentation of its own product."},
+      "trust": {
+        "score": 66,
+        "basis": "Vendor documentation of its own product."
+      },
       "independence": "single"
     },
     {
@@ -702,11 +1343,23 @@
       "question": "known-solutions",
       "claim": "CircleCI contrasts flaky tests with deterministic ones, which depend on the repository's state and behave the same on re-runs.",
       "quote": "Deterministic tests rely on the state of the repository and show the same behavior on re-runs.",
-      "citations": [{"title": "Test Insights", "author": "CircleCI", "publisher": "Circle Internet Services, Inc.", "date": "n.d.", "url": "https://circleci.com/docs/guides/insights/insights-tests/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Test Insights",
+          "author": "CircleCI",
+          "publisher": "Circle Internet Services, Inc.",
+          "date": "n.d.",
+          "url": "https://circleci.com/docs/guides/insights/insights-tests/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "CircleCI deterministic tests same behavior on re-runs",
-      "trust": {"score": 64, "basis": "Vendor documentation; Luo et al. (ev-luo-always-pass-or-fail) state the same expectation in their own words."},
+      "trust": {
+        "score": 64,
+        "basis": "Vendor documentation; Luo et al. (ev-luo-always-pass-or-fail) state the same expectation in their own words."
+      },
       "independence": "single"
     },
     {
@@ -714,11 +1367,23 @@
       "question": "known-solutions",
       "claim": "GitLab's development guide labels flaky tests by cause, including unstable infrastructure, improper synchronization, state leak, random input and datetime sensitivity.",
       "quote": "A flaky test issue arising from timing-related factors, such as delays, eventual consistency, asynchronous operations, or race conditions.",
-      "citations": [{"title": "Unhealthy tests", "author": "GitLab", "publisher": "GitLab Inc. (GitLab Docs)", "date": "n.d.", "url": "https://docs.gitlab.com/development/testing_guide/unhealthy_tests/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Unhealthy tests",
+          "author": "GitLab",
+          "publisher": "GitLab Inc. (GitLab Docs)",
+          "date": "n.d.",
+          "url": "https://docs.gitlab.com/development/testing_guide/unhealthy_tests/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official project documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab unhealthy tests flaky test categories improper synchronization",
-      "trust": {"score": 66, "basis": "Primary project documentation; its categories track Luo et al. (ev-luo-root-causes) and Datadog (ks-datadog-flaky-categories) in substance."},
+      "trust": {
+        "score": 66,
+        "basis": "Primary project documentation; its categories track Luo et al. (ev-luo-root-causes) and Datadog (ks-datadog-flaky-categories) in substance."
+      },
       "independence": "single"
     },
     {
@@ -726,11 +1391,23 @@
       "question": "known-solutions",
       "claim": "GitLab automatically retries a failing test once in a separate RSpec process.",
       "quote": "Failing tests are automatically retried once in a separate RSpec process.",
-      "citations": [{"title": "Unhealthy tests", "author": "GitLab", "publisher": "GitLab Inc. (GitLab Docs)", "date": "n.d.", "url": "https://docs.gitlab.com/development/testing_guide/unhealthy_tests/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Unhealthy tests",
+          "author": "GitLab",
+          "publisher": "GitLab Inc. (GitLab Docs)",
+          "date": "n.d.",
+          "url": "https://docs.gitlab.com/development/testing_guide/unhealthy_tests/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official project documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab failing tests automatically retried once separate RSpec process",
-      "trust": {"score": 62, "basis": "Primary project documentation of one project's setup."},
+      "trust": {
+        "score": 62,
+        "basis": "Primary project documentation of one project's setup."
+      },
       "independence": "single"
     },
     {
@@ -738,11 +1415,23 @@
       "question": "known-solutions",
       "claim": "GitLab's scoped labels are mutually exclusive: a work item cannot carry two labels with the same key, so a failure:: classification holds exactly one value at a time.",
       "quote": "A merge request or work item cannot have two scoped labels, of the form `key::value`, with the same `key`.",
-      "citations": [{"title": "Labels", "author": "GitLab", "publisher": "GitLab Inc. (GitLab Docs)", "date": "n.d.", "url": "https://docs.gitlab.com/user/project/labels/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Labels",
+          "author": "GitLab",
+          "publisher": "GitLab Inc. (GitLab Docs)",
+          "date": "n.d.",
+          "url": "https://docs.gitlab.com/user/project/labels/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "GitLab scoped labels mutually exclusive same key",
-      "trust": {"score": 70, "basis": "Primary current product documentation of a mechanism; that the triage labels use it is read from their failure:: form in bp-gitlab-failure-labels."},
+      "trust": {
+        "score": 70,
+        "basis": "Primary current product documentation of a mechanism; that the triage labels use it is read from their failure:: form in bp-gitlab-failure-labels."
+      },
       "independence": "single"
     },
     {
@@ -750,11 +1439,23 @@
       "question": "known-solutions",
       "claim": "git bisect uses binary search over history to find the commit that introduced a bug, and lets a step be skipped (exit code 125) when the source at a commit cannot be tested.",
       "quote": "This command uses a binary search algorithm to find which commit in your project’s history introduced a bug.",
-      "citations": [{"title": "git-bisect Documentation", "author": "Git project", "publisher": "git-scm.com", "date": "n.d.", "url": "https://git-scm.com/docs/git-bisect", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "git-bisect Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-bisect",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "git bisect binary search commit introduced bug exit code 125",
-      "trust": {"score": 80, "basis": "Primary current tool documentation; the same page says 'The special exit code 125 should be used when the current source code cannot be tested.'"},
+      "trust": {
+        "score": 80,
+        "basis": "Primary current tool documentation; the same page says 'The special exit code 125 should be used when the current source code cannot be tested.'"
+      },
       "independence": "single"
     },
     {
@@ -762,11 +1463,23 @@
       "question": "known-solutions",
       "claim": "Plain bisection assumes a deterministic test; Google's Flake Aware Culprit Finding uses Bayesian inference and noisy binary search, and in a study of 13,000+ test breakages at Google every version of it was more accurate overall than every version of Bisect.",
       "quote": "All versions of FACF were more accurate overall than all versions of Bisect",
-      "citations": [{"title": "Flake Aware Culprit Finding (ICST 2023 Industry Track)", "author": "Tim A. D. Henderson, Bobby Dorward, Eric Nickell, Collin Johnston, Avi Kondareddy", "publisher": "IEEE ICST 2023 (author page, hackthology.com)", "date": "2023-04-17", "url": "https://hackthology.com/flake-aware-culprit-finding.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Flake Aware Culprit Finding (ICST 2023 Industry Track)",
+          "author": "Tim A. D. Henderson, Bobby Dorward, Eric Nickell, Collin Johnston, Avi Kondareddy",
+          "publisher": "IEEE ICST 2023 (author page, hackthology.com)",
+          "date": "2023-04-17",
+          "url": "https://hackthology.com/flake-aware-culprit-finding.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "peer-reviewed conference paper (industry track)",
       "generated_by": "grow-cookbook research agent",
       "query": "flake aware culprit finding Bayesian noisy binary search Google",
-      "trust": {"score": 70, "basis": "Industrial study with sample (13,000+ test breakages at Google) and measure (culprit-finding accuracy) named; read from the author's page; the same page says bisect 'does not account for flaky (non-deterministic) tests'."},
+      "trust": {
+        "score": 70,
+        "basis": "Industrial study with sample (13,000+ test breakages at Google) and measure (culprit-finding accuracy) named; read from the author's page; the same page says bisect 'does not account for flaky (non-deterministic) tests'."
+      },
       "independence": "single"
     },
     {
@@ -774,11 +1487,23 @@
       "question": "known-solutions",
       "claim": "Chromium's LUCI Analysis clusters flaky test failures and lists each cluster with its bug and failure counts by context.",
       "quote": "LUCI Analysis lists the top flake clusters of tests along with any associated bug and failure counts in different contexts.",
-      "citations": [{"title": "gtest flake tips (docs/testing/gtest_flake_tips.md)", "author": "The Chromium Authors", "publisher": "Chromium (chromium.googlesource.com)", "date": "n.d.", "url": "https://chromium.googlesource.com/chromium/src.git/+/HEAD/docs/testing/gtest_flake_tips.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "gtest flake tips (docs/testing/gtest_flake_tips.md)",
+          "author": "The Chromium Authors",
+          "publisher": "Chromium (chromium.googlesource.com)",
+          "date": "n.d.",
+          "url": "https://chromium.googlesource.com/chromium/src.git/+/HEAD/docs/testing/gtest_flake_tips.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official project documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Chromium gtest flake tips LUCI Analysis flake clusters",
-      "trust": {"score": 62, "basis": "Primary project documentation at HEAD; one project's tool."},
+      "trust": {
+        "score": 62,
+        "basis": "Primary project documentation at HEAD; one project's tool."
+      },
       "independence": "single"
     },
     {
@@ -786,11 +1511,23 @@
       "question": "platform-guidelines",
       "claim": "Playwright's CI guide has the developer download the HTML report artifact from the CI run and open its trace to find out why tests are failing.",
       "quote": "You can then view the trace of your tests and inspect each action to try to find out why the tests are failing.",
-      "citations": [{"title": "Setting up CI", "author": "Microsoft (Playwright)", "publisher": "Microsoft", "date": "n.d.", "url": "https://playwright.dev/docs/ci-intro", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Setting up CI",
+          "author": "Microsoft (Playwright)",
+          "publisher": "Microsoft",
+          "date": "n.d.",
+          "url": "https://playwright.dev/docs/ci-intro",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Playwright CI intro download playwright-report artifact trace failing tests",
-      "trust": {"score": 76, "basis": "Primary current platform documentation (web)."},
+      "trust": {
+        "score": 76,
+        "basis": "Primary current platform documentation (web)."
+      },
       "independence": "single"
     },
     {
@@ -798,11 +1535,23 @@
       "question": "platform-guidelines",
       "claim": "pytest defines a flaky test as one with intermittent, seemingly non-deterministic failure, and says it shows the test relies on system state that is not properly controlled.",
       "quote": "a flaky test indicates that the test relies on some system state that is not being appropriately controlled",
-      "citations": [{"title": "Flaky tests", "author": "pytest-dev", "publisher": "pytest (docs.pytest.org)", "date": "n.d.", "url": "https://docs.pytest.org/en/stable/explanation/flaky.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Flaky tests",
+          "author": "pytest-dev",
+          "publisher": "pytest (docs.pytest.org)",
+          "date": "n.d.",
+          "url": "https://docs.pytest.org/en/stable/explanation/flaky.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "pytest flaky tests explanation system state not appropriately controlled",
-      "trust": {"score": 72, "basis": "Primary current runner documentation (Python)."},
+      "trust": {
+        "score": 52,
+        "basis": "Primary current runner documentation (Python). Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote backs only the system-state part, where the source says \"Broadly speaking, a flaky test indicates...\". The definition (\"A 'flaky' test is one that exhibits intermittent or sporadic failure, that seems to have non-deterministic behaviour\") is a separate sentence that is not in the quote; lowered 72->52."
+      },
       "independence": "single"
     },
     {
@@ -810,11 +1559,23 @@
       "question": "platform-guidelines",
       "claim": "pytest describes rerunning failed tests as mitigating flaky tests by giving them more chances to pass.",
       "quote": "Rerunning any failed tests can mitigate the negative effects of flaky tests by giving them additional chances to pass",
-      "citations": [{"title": "Flaky tests", "author": "pytest-dev", "publisher": "pytest (docs.pytest.org)", "date": "n.d.", "url": "https://docs.pytest.org/en/stable/explanation/flaky.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Flaky tests",
+          "author": "pytest-dev",
+          "publisher": "pytest (docs.pytest.org)",
+          "date": "n.d.",
+          "url": "https://docs.pytest.org/en/stable/explanation/flaky.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "pytest rerunning failed tests mitigate flaky",
-      "trust": {"score": 68, "basis": "Primary runner documentation."},
+      "trust": {
+        "score": 68,
+        "basis": "Primary runner documentation."
+      },
       "independence": "single"
     },
     {
@@ -822,11 +1583,23 @@
       "question": "platform-guidelines",
       "claim": "pytest lets a test be marked xfail, expected to fail, for example for a bug not yet fixed, and records the motive in a reason parameter; strict mode fails the suite if it unexpectedly passes.",
       "quote": "You can specify the motive of an expected failure with the `reason` parameter:",
-      "citations": [{"title": "How to use skip and xfail to deal with tests that cannot succeed", "author": "pytest-dev", "publisher": "pytest (docs.pytest.org)", "date": "n.d.", "url": "https://docs.pytest.org/en/stable/how-to/skipping.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "How to use skip and xfail to deal with tests that cannot succeed",
+          "author": "pytest-dev",
+          "publisher": "pytest (docs.pytest.org)",
+          "date": "n.d.",
+          "url": "https://docs.pytest.org/en/stable/how-to/skipping.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "pytest xfail reason parameter strict XPASS",
-      "trust": {"score": 74, "basis": "Primary current runner documentation; the same page gives 'a bug not yet fixed' as a common example and says strict makes XPASS results fail the suite."},
+      "trust": {
+        "score": 74,
+        "basis": "Primary current runner documentation; the same page gives 'a bug not yet fixed' as a common example and says strict makes XPASS results fail the suite."
+      },
       "independence": "single"
     },
     {
@@ -834,11 +1607,23 @@
       "question": "platform-guidelines",
       "claim": "pytest warns that marking a flaky test xfail is a manual quarantine and rather dangerous to use permanently.",
       "quote": "This could be considered like a manual quarantine, and is rather dangerous to use permanently.",
-      "citations": [{"title": "Flaky tests", "author": "pytest-dev", "publisher": "pytest (docs.pytest.org)", "date": "n.d.", "url": "https://docs.pytest.org/en/stable/explanation/flaky.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Flaky tests",
+          "author": "pytest-dev",
+          "publisher": "pytest (docs.pytest.org)",
+          "date": "n.d.",
+          "url": "https://docs.pytest.org/en/stable/explanation/flaky.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "pytest xfail strict manual quarantine dangerous permanently",
-      "trust": {"score": 68, "basis": "Primary runner documentation."},
+      "trust": {
+        "score": 68,
+        "basis": "Primary runner documentation."
+      },
       "independence": "single"
     },
     {
@@ -846,11 +1631,23 @@
       "question": "platform-guidelines",
       "claim": "Azure DevOps defines a flaky test as one giving different outcomes with no change to source code or execution environment, and marks a test flaky when it fails first and passes on a rerun.",
       "quote": "A flaky test is a test that provides different outcomes, such as pass or fail, even when there are no changes in the source code or execution environment.",
-      "citations": [{"title": "Manage flaky tests", "author": "Microsoft", "publisher": "Microsoft Learn", "date": "2026-05-07", "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/flaky-test-management", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Manage flaky tests",
+          "author": "Microsoft",
+          "publisher": "Microsoft Learn",
+          "date": "2026-05-07",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/flaky-test-management",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Azure DevOps manage flaky tests definition rerun marked flaky",
-      "trust": {"score": 78, "basis": "Primary current platform documentation (Microsoft, updated 2026); the same page says 'If a test case fails initially but passes on a rerun, it is marked as flaky.'"},
+      "trust": {
+        "score": 78,
+        "basis": "Primary current platform documentation (Microsoft, updated 2026); the same page says 'If a test case fails initially but passes on a rerun, it is marked as flaky.'"
+      },
       "independence": "single"
     },
     {
@@ -858,11 +1655,23 @@
       "question": "platform-guidelines",
       "claim": "Azure DevOps leaves resolution of a flaky test to manual analysis: creating a bug, or marking and unmarking the test flaky.",
       "quote": "**Resolution** - Manual bug-creation or manual marking and unmarking test as flaky based on your analysis",
-      "citations": [{"title": "Manage flaky tests", "author": "Microsoft", "publisher": "Microsoft Learn", "date": "2026-05-07", "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/flaky-test-management", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Manage flaky tests",
+          "author": "Microsoft",
+          "publisher": "Microsoft Learn",
+          "date": "2026-05-07",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/flaky-test-management",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Azure DevOps flaky test resolution manual bug creation",
-      "trust": {"score": 70, "basis": "Primary current platform documentation."},
+      "trust": {
+        "score": 70,
+        "basis": "Primary current platform documentation."
+      },
       "independence": "single"
     },
     {
@@ -870,11 +1679,23 @@
       "question": "platform-guidelines",
       "claim": "Azure DevOps says flaky tests are a barrier to finding real problems because their failures often don't relate to the change under test.",
       "quote": "Flaky tests present a barrier to finding real problems, since the failures often don't relate to the changes being tested.",
-      "citations": [{"title": "Manage flaky tests", "author": "Microsoft", "publisher": "Microsoft Learn", "date": "2026-05-07", "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/flaky-test-management", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Manage flaky tests",
+          "author": "Microsoft",
+          "publisher": "Microsoft Learn",
+          "date": "2026-05-07",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/flaky-test-management",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Azure DevOps flaky tests barrier to finding real problems",
-      "trust": {"score": 70, "basis": "Primary current platform documentation."},
+      "trust": {
+        "score": 70,
+        "basis": "Primary current platform documentation."
+      },
       "independence": "single"
     },
     {
@@ -882,11 +1703,23 @@
       "question": "platform-guidelines",
       "claim": "A GitHub Actions re-run uses the same commit SHA and ref as the original run, and can be run with diagnostic and step debug logging enabled.",
       "quote": "The workflow will also use the same `GITHUB_SHA` (commit SHA) and `GITHUB_REF` (git ref)",
-      "citations": [{"title": "Re-running workflows and jobs", "author": "GitHub", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Re-running workflows and jobs",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "GitHub Actions re-run workflows same GITHUB_SHA debug logging",
-      "trust": {"score": 76, "basis": "Primary current platform documentation; the same page says 'To enable runner diagnostic logging and step debug logging for the re-run, use the --debug flag.'"},
+      "trust": {
+        "score": 76,
+        "basis": "Primary current platform documentation; the same page says 'To enable runner diagnostic logging and step debug logging for the re-run, use the --debug flag.'"
+      },
       "independence": "single"
     },
     {
@@ -894,11 +1727,23 @@
       "question": "platform-guidelines",
       "claim": "Firebase Test Lab reports canceled runs and infrastructure errors as inconclusive rather than as test failures, and infrastructure errors do not trigger its deflake reruns.",
       "quote": "Inconclusive test outcomes commonly occur either because of canceled test runs or infrastructure errors.",
-      "citations": [{"title": "Troubleshooting Test Lab", "author": "Google (Firebase)", "publisher": "Google", "date": "n.d.", "url": "https://firebase.google.com/docs/test-lab/troubleshooting?hl=en", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Troubleshooting Test Lab",
+          "author": "Google (Firebase)",
+          "publisher": "Google",
+          "date": "n.d.",
+          "url": "https://firebase.google.com/docs/test-lab/troubleshooting?hl=en",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Firebase Test Lab inconclusive outcomes canceled runs infrastructure errors",
-      "trust": {"score": 76, "basis": "Primary current platform documentation (Android); the same page says 'Infrastructure errors are independent from the deflake feature and don't trigger deflake reruns.'"},
+      "trust": {
+        "score": 76,
+        "basis": "Primary current platform documentation (Android); the same page says 'Infrastructure errors are independent from the deflake feature and don't trigger deflake reruns.'"
+      },
       "independence": "single"
     },
     {
@@ -906,11 +1751,23 @@
       "question": "platform-guidelines",
       "claim": "Firebase Test Lab's troubleshooting guide says to retry a test in Test Lab to verify a failure is reproducible, to check the status dashboard for known outages, and recommends its flaky-attempts option to detect flaky behaviour.",
       "quote": "Retry the test in Test Lab to verify that it is reproducible.",
-      "citations": [{"title": "Troubleshooting Test Lab", "author": "Google (Firebase)", "publisher": "Google", "date": "n.d.", "url": "https://firebase.google.com/docs/test-lab/troubleshooting?hl=en", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Troubleshooting Test Lab",
+          "author": "Google (Firebase)",
+          "publisher": "Google",
+          "date": "n.d.",
+          "url": "https://firebase.google.com/docs/test-lab/troubleshooting?hl=en",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Firebase Test Lab troubleshooting retry reproducible status dashboard num-flaky-test-attempts",
-      "trust": {"score": 74, "basis": "Primary current platform documentation; the same page says 'Check for known outages in the Firebase status dashboard.'"},
+      "trust": {
+        "score": 54,
+        "basis": "Primary current platform documentation; the same page says 'Check for known outages in the Firebase status dashboard.' Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote backs only the retry step. The status-dashboard check (\"Check for known outages in the Firebase status dashboard\") and the --num-flaky-test-attempts recommendation are elsewhere on the page and are not in the quote; lowered 74->54."
+      },
       "independence": "single"
     },
     {
@@ -918,11 +1775,23 @@
       "question": "platform-guidelines",
       "claim": "Android Test Orchestrator runs each test in its own Instrumentation instance, so shared state is minimized and a crash takes down only its own test, leaving complete results for the rest of the run.",
       "quote": "Even if one test crashes, it takes down only its own instance of `Instrumentation`. This means that the other tests in your suite still run, providing complete test results.",
-      "citations": [{"title": "AndroidJUnitRunner", "author": "Google (Android Developers)", "publisher": "Google", "date": "n.d.", "url": "https://developer.android.com/training/testing/instrumented-tests/androidx-test-libraries/runner", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "AndroidJUnitRunner",
+          "author": "Google (Android Developers)",
+          "publisher": "Google",
+          "date": "n.d.",
+          "url": "https://developer.android.com/training/testing/instrumented-tests/androidx-test-libraries/runner",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Android Test Orchestrator crashes are isolated minimal shared state",
-      "trust": {"score": 72, "basis": "Primary current platform documentation (Android)."},
+      "trust": {
+        "score": 72,
+        "basis": "Primary current platform documentation (Android)."
+      },
       "independence": "single"
     },
     {
@@ -930,11 +1799,23 @@
       "question": "platform-guidelines",
       "claim": "Xcode offers three test repetition modes; retry on failure reruns a test until it succeeds, up to a maximum, which identifies tests that fail first and pass on a later attempt, and repetition helps reproduce a nondeterministic failure in the debugger.",
       "quote": "Retry on failure will retry your test until it succeeds up to a specified maximum.",
-      "citations": [{"title": "Diagnose unreliable code with test repetitions (WWDC21)", "author": "Apple", "publisher": "Apple Developer", "date": "2021", "url": "https://developer.apple.com/videos/play/wwdc2021/10296/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Diagnose unreliable code with test repetitions (WWDC21)",
+          "author": "Apple",
+          "publisher": "Apple Developer",
+          "date": "2021",
+          "url": "https://developer.apple.com/videos/play/wwdc2021/10296/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "platform owner conference session (transcript)",
       "generated_by": "grow-cookbook research agent",
       "query": "WWDC21 diagnose unreliable code with test repetitions retry on failure",
-      "trust": {"score": 70, "basis": "Primary platform-owner material (Apple), 2021 so less current; the session also says 'I love using this tool to reproduce a nondeterministic test failure to catch it in the debugger.'"},
+      "trust": {
+        "score": 70,
+        "basis": "Primary platform-owner material (Apple), 2021 so less current; the session also says 'I love using this tool to reproduce a nondeterministic test failure to catch it in the debugger.'"
+      },
       "independence": "single"
     },
     {
@@ -942,11 +1823,23 @@
       "question": "platform-guidelines",
       "claim": "Apple warns that retrying failures can hide problems in the actual product.",
       "quote": "It's important to remember retrying failures can hide problems in the actual product.",
-      "citations": [{"title": "Diagnose unreliable code with test repetitions (WWDC21)", "author": "Apple", "publisher": "Apple Developer", "date": "2021", "url": "https://developer.apple.com/videos/play/wwdc2021/10296/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Diagnose unreliable code with test repetitions (WWDC21)",
+          "author": "Apple",
+          "publisher": "Apple Developer",
+          "date": "2021",
+          "url": "https://developer.apple.com/videos/play/wwdc2021/10296/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "platform owner conference session (transcript)",
       "generated_by": "grow-cookbook research agent",
       "query": "WWDC21 retrying failures can hide problems in the actual product",
-      "trust": {"score": 74, "basis": "Primary platform-owner material; Microsoft Research (ev-lam-rerun-hides-bug) and Luo et al. (ev-luo-hide-real-bugs) say the same in their own words."},
+      "trust": {
+        "score": 74,
+        "basis": "Primary platform-owner material; Microsoft Research (ev-lam-rerun-hides-bug) and Luo et al. (ev-luo-hide-real-bugs) say the same in their own words."
+      },
       "independence": "single"
     },
     {
@@ -954,11 +1847,23 @@
       "question": "platform-guidelines",
       "claim": "Apple suggests enabling retry on failure temporarily in CI, where the failure occurs, to gather more data to fix it.",
       "quote": "If a test in CI is exhibiting this behavior, you could enable Retry on failure in your test plan temporarily and gather additional data to fix the issue.",
-      "citations": [{"title": "Diagnose unreliable code with test repetitions (WWDC21)", "author": "Apple", "publisher": "Apple Developer", "date": "2021", "url": "https://developer.apple.com/videos/play/wwdc2021/10296/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Diagnose unreliable code with test repetitions (WWDC21)",
+          "author": "Apple",
+          "publisher": "Apple Developer",
+          "date": "2021",
+          "url": "https://developer.apple.com/videos/play/wwdc2021/10296/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "platform owner conference session (transcript)",
       "generated_by": "grow-cookbook research agent",
       "query": "WWDC21 enable retry on failure in test plan temporarily CI",
-      "trust": {"score": 66, "basis": "Primary platform-owner material, hedged 'you could'."},
+      "trust": {
+        "score": 66,
+        "basis": "Primary platform-owner material, hedged 'you could'."
+      },
       "independence": "single"
     },
     {
@@ -966,11 +1871,23 @@
       "question": "platform-guidelines",
       "claim": "Bazel's test encyclopedia gives tests a separate file for failures that originate in the testing infrastructure, and says it is not a general way to report flaky failures.",
       "quote": "This file should only be used to report failures originating from the testing infrastructure,",
-      "citations": [{"title": "Test encyclopedia", "author": "The Bazel Authors", "publisher": "Google (bazel.build)", "date": "n.d.", "url": "https://bazel.build/reference/test-encyclopedia", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Test encyclopedia",
+          "author": "The Bazel Authors",
+          "publisher": "Google (bazel.build)",
+          "date": "n.d.",
+          "url": "https://bazel.build/reference/test-encyclopedia",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Bazel test encyclopedia infrastructure failure file not flaky",
-      "trust": {"score": 70, "basis": "Primary current tool documentation; the same page continues 'not as a general mechanism for reporting flaky failures of tests' and defines testing infrastructure as 'systems or libraries that are not test-specific'."},
+      "trust": {
+        "score": 70,
+        "basis": "Primary current tool documentation; the same page continues 'not as a general mechanism for reporting flaky failures of tests' and defines testing infrastructure as 'systems or libraries that are not test-specific'."
+      },
       "independence": "single"
     },
     {
@@ -978,11 +1895,23 @@
       "question": "platform-guidelines",
       "claim": "Chromium advises reproducing a flake by replicating the failing bot's environment as closely as possible, copying its build arguments, and repeating the test many times; it also says to consider bugs in the system or test infrastructure.",
       "quote": "Reproducing the flake can be difficult, so it can help to try and replicate the test environment as closely as possible.",
-      "citations": [{"title": "gtest flake tips (docs/testing/gtest_flake_tips.md)", "author": "The Chromium Authors", "publisher": "Chromium (chromium.googlesource.com)", "date": "n.d.", "url": "https://chromium.googlesource.com/chromium/src.git/+/HEAD/docs/testing/gtest_flake_tips.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "gtest flake tips (docs/testing/gtest_flake_tips.md)",
+          "author": "The Chromium Authors",
+          "publisher": "Chromium (chromium.googlesource.com)",
+          "date": "n.d.",
+          "url": "https://chromium.googlesource.com/chromium/src.git/+/HEAD/docs/testing/gtest_flake_tips.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official project documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Chromium gtest flake tips replicate test environment gn args bots",
-      "trust": {"score": 66, "basis": "Primary project documentation at HEAD; the same page says 'Copy the gn args from one of the bots where the flake occurs' and suggests '--gtest_repeat=100'."},
+      "trust": {
+        "score": 66,
+        "basis": "Primary project documentation at HEAD; the same page says 'Copy the gn args from one of the bots where the flake occurs' and suggests '--gtest_repeat=100'."
+      },
       "independence": "single"
     },
     {
@@ -990,11 +1919,23 @@
       "question": "experts-view",
       "claim": "Google (Micco, 2016), measuring its continuous-integration test runs, reports a continual rate of about 1.5% of all test runs giving a flaky result, defined as both a pass and a fail on the same code, and that almost 16% of its tests show some flakiness.",
       "quote": "a test that exhibits both a passing and a failing result with the same code.",
-      "citations": [{"title": "Flaky Tests at Google and How We Mitigate Them", "author": "John Micco", "publisher": "Google Testing Blog", "date": "2016-05-27", "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Flaky Tests at Google and How We Mitigate Them",
+          "author": "John Micco",
+          "publisher": "Google Testing Blog",
+          "date": "2016-05-27",
+          "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "industry engineering blog (primary practitioner data)",
       "generated_by": "grow-cookbook research agent",
       "query": "Flaky Tests at Google and How We Mitigate Them 1.5% of test runs",
-      "trust": {"score": 64, "basis": "Statistical bar: study Google CI (2016), sample all test runs in its CI, measure share of runs with a flaky result and share of tests with any flakiness, results about 1.5% and almost 16%; methodology only briefly described, so held below MED-HIGH; the same-code definition matches Azure (pg-azure-flaky-definition) and CircleCI in substance."},
+      "trust": {
+        "score": 64,
+        "basis": "Statistical bar: study Google CI (2016), sample all test runs in its CI, measure share of runs with a flaky result and share of tests with any flakiness, results about 1.5% and almost 16%; methodology only briefly described, so held below MED-HIGH; the same-code definition matches Azure (pg-azure-flaky-definition) and CircleCI in substance."
+      },
       "independence": "single"
     },
     {
@@ -1002,11 +1943,23 @@
       "question": "experts-view",
       "claim": "Google reports that about 84% of the pass-to-fail transitions it observes in CI involve a flaky test, so most new failures a triager sees are flaky ones.",
       "quote": "about 84% of the transitions we observe from pass to fail involve a flaky test!",
-      "citations": [{"title": "Flaky Tests at Google and How We Mitigate Them", "author": "John Micco", "publisher": "Google Testing Blog", "date": "2016-05-27", "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Flaky Tests at Google and How We Mitigate Them",
+          "author": "John Micco",
+          "publisher": "Google Testing Blog",
+          "date": "2016-05-27",
+          "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "industry engineering blog (primary practitioner data)",
       "generated_by": "grow-cookbook research agent",
       "query": "Google 84% of transitions from pass to fail involve a flaky test",
-      "trust": {"score": 60, "basis": "Statistical bar: study Google CI (2016), sample observed pass-to-fail transitions, measure share involving a flaky test, result about 84%; sample size and window not disclosed."},
+      "trust": {
+        "score": 60,
+        "basis": "Statistical bar: study Google CI (2016), sample observed pass-to-fail transitions, measure share involving a flaky test, result about 84%; sample size and window not disclosed."
+      },
       "independence": "single"
     },
     {
@@ -1014,11 +1967,23 @@
       "question": "experts-view",
       "claim": "Google reports that developers sometimes dismiss a failure as flaky only to find later that it was a legitimate failure caused by the code, and that legitimate failures in flaky tests are commonly ignored.",
       "quote": "In some cases, developers dismiss a failing result as flaky only to later realize that it was a legitimate failure caused by the code.",
-      "citations": [{"title": "Flaky Tests at Google and How We Mitigate Them", "author": "John Micco", "publisher": "Google Testing Blog", "date": "2016-05-27", "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Flaky Tests at Google and How We Mitigate Them",
+          "author": "John Micco",
+          "publisher": "Google Testing Blog",
+          "date": "2016-05-27",
+          "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "industry engineering blog (primary practitioner data)",
       "generated_by": "grow-cookbook research agent",
       "query": "developers dismiss a failing result as flaky legitimate failure",
-      "trust": {"score": 66, "basis": "Experienced practitioner account; Mozilla (bp-firefox-assumed-intermittent) and Luo et al. (ev-luo-hide-real-bugs) report the same mistake in their own words."},
+      "trust": {
+        "score": 26,
+        "basis": "Experienced practitioner account; Mozilla (bp-firefox-assumed-intermittent) and Luo et al. (ev-luo-hide-real-bugs) report the same mistake in their own words. Second check 2026-12-06: refuted (quote-found source-unreachable, supports-claim no): The page loaded, but both the plain and mobile (?m=1) fetches returned only the title and reader comments, with no article body, so I could not check the quote. The comments mention ignoring failures, but the article's own claim that legitimate failures are \"commonly ignored\" could not be checked either; lowered 66->26."
+      },
       "independence": "single"
     },
     {
@@ -1026,11 +1991,23 @@
       "question": "experts-view",
       "claim": "Google's mechanism that reports a flaky-marked test as failing only after three consecutive failures cut false positives but encouraged developers to ignore flakiness in their own tests.",
       "quote": "This reduces false positives, but encourages developers to ignore flakiness in their own tests",
-      "citations": [{"title": "Flaky Tests at Google and How We Mitigate Them", "author": "John Micco", "publisher": "Google Testing Blog", "date": "2016-05-27", "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Flaky Tests at Google and How We Mitigate Them",
+          "author": "John Micco",
+          "publisher": "Google Testing Blog",
+          "date": "2016-05-27",
+          "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "industry engineering blog (primary practitioner data)",
       "generated_by": "grow-cookbook research agent",
       "query": "Google flaky report failure only if it fails 3 times in a row",
-      "trust": {"score": 60, "basis": "Single practitioner account of an internal mechanism."},
+      "trust": {
+        "score": 60,
+        "basis": "Single practitioner account of an internal mechanism."
+      },
       "independence": "single"
     },
     {
@@ -1038,11 +2015,23 @@
       "question": "experts-view",
       "claim": "Google (Listfield, 2017) warns that when a flaky test's root cause is nondeterminism in the production code, ignoring the test means ignoring a production bug.",
       "quote": "If the root cause is nondeterminism in the production code, ignoring the test means ignoring a production bug.",
-      "citations": [{"title": "Where do our flaky tests come from?", "author": "Jeff Listfield", "publisher": "Google Testing Blog", "date": "2017-04-17", "url": "https://testing.googleblog.com/2017/04/where-do-our-flaky-tests-come-from.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Where do our flaky tests come from?",
+          "author": "Jeff Listfield",
+          "publisher": "Google Testing Blog",
+          "date": "2017-04-17",
+          "url": "https://testing.googleblog.com/2017/04/where-do-our-flaky-tests-come-from.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "industry engineering blog (primary practitioner data)",
       "generated_by": "grow-cookbook research agent",
       "query": "Where do our flaky tests come from nondeterminism production code",
-      "trust": {"score": 66, "basis": "Experienced practitioner analysis; Eck et al. (ev-eck-not-just-tests) and Lam et al. (ev-lam-rerun-hides-bug) agree in their own words."},
+      "trust": {
+        "score": 66,
+        "basis": "Experienced practitioner analysis; Eck et al. (ev-eck-not-just-tests) and Lam et al. (ev-lam-rerun-hides-bug) agree in their own words."
+      },
       "independence": "single"
     },
     {
@@ -1050,11 +2039,23 @@
       "question": "experts-view",
       "claim": "Google reports that of around 4.2 million tests in its CI, around 63 thousand had a flaky run over a week, and that flakiness rose with test size: 0.5% of small, 1.6% of medium and 14% of large tests were flaky over a week.",
       "quote": "Over the course of a week, 0.5% of our small tests were flaky, 1.6% of our medium tests were flaky, and 14% of our large tests were flaky",
-      "citations": [{"title": "Where do our flaky tests come from?", "author": "Jeff Listfield", "publisher": "Google Testing Blog", "date": "2017-04-17", "url": "https://testing.googleblog.com/2017/04/where-do-our-flaky-tests-come-from.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Where do our flaky tests come from?",
+          "author": "Jeff Listfield",
+          "publisher": "Google Testing Blog",
+          "date": "2017-04-17",
+          "url": "https://testing.googleblog.com/2017/04/where-do-our-flaky-tests-come-from.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "industry engineering blog (primary practitioner data)",
       "generated_by": "grow-cookbook research agent",
       "query": "Google 4.2 million tests 63 thousand flaky run small medium large",
-      "trust": {"score": 64, "basis": "Statistical bar: study Google CI (2017), sample around 4.2 million tests over one week, measure share with a flaky run by test size, results 0.5% small, 1.6% medium, 14% large (about 63 thousand overall); collection method briefly described."},
+      "trust": {
+        "score": 64,
+        "basis": "Statistical bar: study Google CI (2017), sample around 4.2 million tests over one week, measure share with a flaky run by test size, results 0.5% small, 1.6% medium, 14% large (about 63 thousand overall); collection method briefly described."
+      },
       "independence": "single"
     },
     {
@@ -1062,11 +2063,23 @@
       "question": "experts-view",
       "claim": "In a comment reply on Google's 2017 post, its author says that when a stable test became flaky and could be traced to a specific change, the cause was a production-code bug about one sixth of the time.",
       "quote": "when a stable test became flaky, and we could track it to a specific code change, the problem was a bug in production code 1/6th of the time.",
-      "citations": [{"title": "Where do our flaky tests come from? (comment reply)", "author": "Jeff Listfield (comment attributed 'Unknown')", "publisher": "Google Testing Blog", "date": "2017-04-17", "url": "https://testing.googleblog.com/2017/04/where-do-our-flaky-tests-come-from.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Where do our flaky tests come from? (comment reply)",
+          "author": "Jeff Listfield (comment attributed 'Unknown')",
+          "publisher": "Google Testing Blog",
+          "date": "2017-04-17",
+          "url": "https://testing.googleblog.com/2017/04/where-do-our-flaky-tests-come-from.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "blog comment (practitioner)",
       "generated_by": "grow-cookbook research agent",
       "query": "Where do our flaky tests come from comment bug in production code 1/6th",
-      "trust": {"score": 35, "basis": "Statistical bar not met: a comment reply, sample and method undisclosed, attribution shown as 'Unknown'; kept only as an indication."},
+      "trust": {
+        "score": 35,
+        "basis": "Statistical bar not met: a comment reply, sample and method undisclosed, attribution shown as 'Unknown'; kept only as an indication."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1074,11 +2087,23 @@
       "question": "experts-view",
       "claim": "Luo et al. (FSE 2014) studied 201 commits that likely fix flaky tests in 51 open-source projects; of the 161 they classified, Async Wait (45%), Concurrency (20%) and Test Order Dependency (12%) were the top three root-cause categories.",
       "quote": "The top three categories of flaky tests are Async Wait, Concurrency, and Test Order Dependency.",
-      "citations": [{"title": "An Empirical Analysis of Flaky Tests (FSE 2014)", "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov", "publisher": "ACM (copy hosted by a Vanderbilt course page)", "date": "2014-11", "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "An Empirical Analysis of Flaky Tests (FSE 2014)",
+          "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov",
+          "publisher": "ACM (copy hosted by a Vanderbilt course page)",
+          "date": "2014-11",
+          "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "peer-reviewed conference paper",
       "generated_by": "grow-cookbook research agent",
       "query": "An Empirical Analysis of Flaky Tests Luo Async Wait Concurrency Test Order Dependency",
-      "trust": {"score": 78, "basis": "Statistical bar met: study Luo et al. FSE 2014, sample 201 flaky-fix commits from 51 open-source projects (161 classified), measure root-cause category, results 45% / 20% / 12%; peer-reviewed, widely cited; Datadog (ks-datadog-flaky-categories) and GitLab (ks-gitlab-unhealthy-categories) adopt matching categories."},
+      "trust": {
+        "score": 78,
+        "basis": "Statistical bar met: study Luo et al. FSE 2014, sample 201 flaky-fix commits from 51 open-source projects (161 classified), measure root-cause category, results 45% / 20% / 12%; peer-reviewed, widely cited; Datadog (ks-datadog-flaky-categories) and GitLab (ks-gitlab-unhealthy-categories) adopt matching categories."
+      },
       "independence": "single"
     },
     {
@@ -1086,11 +2111,23 @@
       "question": "experts-view",
       "claim": "Luo et al. warn that flaky tests can hide real bugs: developers learn to ignore a frequently failing flaky test and miss real failures.",
       "quote": "flaky tests may also hide real bugs: if a flaky test fails frequently, developers tend to ignore its failures and, thus, could miss real bugs.",
-      "citations": [{"title": "An Empirical Analysis of Flaky Tests (FSE 2014)", "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov", "publisher": "ACM (copy hosted by a Vanderbilt course page)", "date": "2014-11", "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "An Empirical Analysis of Flaky Tests (FSE 2014)",
+          "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov",
+          "publisher": "ACM (copy hosted by a Vanderbilt course page)",
+          "date": "2014-11",
+          "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "peer-reviewed conference paper",
       "generated_by": "grow-cookbook research agent",
       "query": "flaky tests may also hide real bugs developers ignore failures",
-      "trust": {"score": 74, "basis": "Peer-reviewed; Google (ev-google-2016-dismissed-as-flaky), Eck et al. (ev-eck-trust-erodes) and Apple (pg-apple-retry-hides-product-problems) agree in their own words."},
+      "trust": {
+        "score": 74,
+        "basis": "Peer-reviewed; Google (ev-google-2016-dismissed-as-flaky), Eck et al. (ev-eck-trust-erodes) and Apple (pg-apple-retry-hides-product-problems) agree in their own words."
+      },
       "independence": "single"
     },
     {
@@ -1098,11 +2135,23 @@
       "question": "experts-view",
       "claim": "Luo et al. state the baseline expectation that an unmodified test either always passes or always fails for the same code; a test that fails every time is therefore deterministic, not flaky.",
       "quote": "an unmodified test is expected to either always pass or always fail for the same code under test.",
-      "citations": [{"title": "An Empirical Analysis of Flaky Tests (FSE 2014)", "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov", "publisher": "ACM (copy hosted by a Vanderbilt course page)", "date": "2014-11", "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "An Empirical Analysis of Flaky Tests (FSE 2014)",
+          "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov",
+          "publisher": "ACM (copy hosted by a Vanderbilt course page)",
+          "date": "2014-11",
+          "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "peer-reviewed conference paper",
       "generated_by": "grow-cookbook research agent",
       "query": "unmodified test expected to always pass or always fail same code",
-      "trust": {"score": 74, "basis": "Peer-reviewed definition; CircleCI (ks-circleci-deterministic) states the same in its own words."},
+      "trust": {
+        "score": 74,
+        "basis": "Peer-reviewed definition; CircleCI (ks-circleci-deterministic) states the same in its own words."
+      },
       "independence": "single"
     },
     {
@@ -1110,11 +2159,23 @@
       "question": "experts-view",
       "claim": "Lam et al. (ISSTA 2019, Microsoft) found that when they reran flaky tests locally 100 times, 86% were flaky only in the CI pipeline; of 311 tests that failed in the cloud, 97 could not be reproduced locally even with 100 reruns.",
       "quote": "When we re-run flaky tests locally 100 times, we find that 86% of them are only flaky in the CI pipeline.",
-      "citations": [{"title": "Root Causing Flaky Tests in a Large-Scale Industrial Setting (ISSTA 2019)", "author": "Wing Lam, Patrice Godefroid, Suman Nath, Anirudh Santhiar, Suresh Thummalapenta", "publisher": "ACM (author copy hosted by Microsoft Research)", "date": "2019-07", "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2019/11/LamETAL19RootFinder.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Root Causing Flaky Tests in a Large-Scale Industrial Setting (ISSTA 2019)",
+          "author": "Wing Lam, Patrice Godefroid, Suman Nath, Anirudh Santhiar, Suresh Thummalapenta",
+          "publisher": "ACM (author copy hosted by Microsoft Research)",
+          "date": "2019-07",
+          "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2019/11/LamETAL19RootFinder.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "peer-reviewed conference paper",
       "generated_by": "grow-cookbook research agent",
       "query": "Root Causing Flaky Tests in a Large-Scale Industrial Setting 86% only flaky in CI",
-      "trust": {"score": 76, "basis": "Statistical bar met: study Lam et al. ISSTA 2019, sample flaky tests from five Microsoft CloudBuild projects over 30 days (311 cloud failures), measure local reproduction in 100 reruns, results 86% CI-only and 97 of 311 not reproduced; peer-reviewed."},
+      "trust": {
+        "score": 76,
+        "basis": "Statistical bar met: study Lam et al. ISSTA 2019, sample flaky tests from five Microsoft CloudBuild projects over 30 days (311 cloud failures), measure local reproduction in 100 reruns, results 86% CI-only and 97 of 311 not reproduced; peer-reviewed."
+      },
       "independence": "single"
     },
     {
@@ -1122,11 +2183,23 @@
       "question": "experts-view",
       "claim": "Lam et al. warn that ignoring flaky-test failures is dangerous, because a rerun that passes may hide a real bug in production code.",
       "quote": "Ignoring flaky test failures can be dangerous since a rerun test that passes might hide a real bug in the production code.",
-      "citations": [{"title": "Root Causing Flaky Tests in a Large-Scale Industrial Setting (ISSTA 2019)", "author": "Wing Lam, Patrice Godefroid, Suman Nath, Anirudh Santhiar, Suresh Thummalapenta", "publisher": "ACM (author copy hosted by Microsoft Research)", "date": "2019-07", "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2019/11/LamETAL19RootFinder.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Root Causing Flaky Tests in a Large-Scale Industrial Setting (ISSTA 2019)",
+          "author": "Wing Lam, Patrice Godefroid, Suman Nath, Anirudh Santhiar, Suresh Thummalapenta",
+          "publisher": "ACM (author copy hosted by Microsoft Research)",
+          "date": "2019-07",
+          "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2019/11/LamETAL19RootFinder.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "peer-reviewed conference paper",
       "generated_by": "grow-cookbook research agent",
       "query": "rerun test that passes might hide a real bug production code",
-      "trust": {"score": 76, "basis": "Peer-reviewed; Apple (pg-apple-retry-hides-product-problems) and Luo et al. (ev-luo-hide-real-bugs) agree in their own words."},
+      "trust": {
+        "score": 76,
+        "basis": "Peer-reviewed; Apple (pg-apple-retry-hides-product-problems) and Luo et al. (ev-luo-hide-real-bugs) agree in their own words."
+      },
       "independence": "single"
     },
     {
@@ -1134,11 +2207,23 @@
       "question": "experts-view",
       "claim": "Lam et al. found that on average 27.4% of builds in the five Microsoft CloudBuild projects they studied exhibit flaky tests, and around 4.6% of all tests flaked.",
       "quote": "We find that on average, 27.4% builds exhibit flaky tests",
-      "citations": [{"title": "Root Causing Flaky Tests in a Large-Scale Industrial Setting (ISSTA 2019)", "author": "Wing Lam, Patrice Godefroid, Suman Nath, Anirudh Santhiar, Suresh Thummalapenta", "publisher": "ACM (author copy hosted by Microsoft Research)", "date": "2019-07", "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2019/11/LamETAL19RootFinder.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Root Causing Flaky Tests in a Large-Scale Industrial Setting (ISSTA 2019)",
+          "author": "Wing Lam, Patrice Godefroid, Suman Nath, Anirudh Santhiar, Suresh Thummalapenta",
+          "publisher": "ACM (author copy hosted by Microsoft Research)",
+          "date": "2019-07",
+          "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2019/11/LamETAL19RootFinder.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "peer-reviewed conference paper",
       "generated_by": "grow-cookbook research agent",
       "query": "Lam 2019 27.4% builds exhibit flaky tests 4.6% of all tests",
-      "trust": {"score": 74, "basis": "Statistical bar met: study Lam et al. ISSTA 2019, sample five CloudBuild projects over 30 days (Table 1), measure share of builds with a flaky test and share of tests that flaked, results 27.4% and around 4.6%."},
+      "trust": {
+        "score": 74,
+        "basis": "Statistical bar met: study Lam et al. ISSTA 2019, sample five CloudBuild projects over 30 days (Table 1), measure share of builds with a flaky test and share of tests that flaked, results 27.4% and around 4.6%."
+      },
       "independence": "single"
     },
     {
@@ -1146,11 +2231,23 @@
       "question": "experts-view",
       "claim": "Eck et al. (ESEC/FSE 2019) had 21 professional developers classify 200 flaky tests they had fixed and surveyed 121 developers; they confirm that flakiness is not only a problem of the tests, since its cause can lie in the production code.",
       "quote": "we confirm that test flakiness is not just a problem of tests.",
-      "citations": [{"title": "Understanding Flaky Tests: The Developer's Perspective (ESEC/FSE 2019)", "author": "Moritz Eck, Fabio Palomba, Marco Castelluccio, Alberto Bacchelli", "publisher": "ACM (arXiv preprint 1907.01466, ar5iv rendering)", "date": "2019-07-02", "url": "https://ar5iv.labs.arxiv.org/html/1907.01466", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Understanding Flaky Tests: The Developer's Perspective (ESEC/FSE 2019)",
+          "author": "Moritz Eck, Fabio Palomba, Marco Castelluccio, Alberto Bacchelli",
+          "publisher": "ACM (arXiv preprint 1907.01466, ar5iv rendering)",
+          "date": "2019-07-02",
+          "url": "https://ar5iv.labs.arxiv.org/html/1907.01466",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "peer-reviewed conference paper",
       "generated_by": "grow-cookbook research agent",
       "query": "Understanding Flaky Tests The Developer's Perspective not just a problem of tests",
-      "trust": {"score": 74, "basis": "Peer-reviewed; sample 21 developers classifying 200 fixed flaky tests plus a 121-developer survey; Google (ev-google-2017-production-nondeterminism) agrees in its own words."},
+      "trust": {
+        "score": 74,
+        "basis": "Peer-reviewed; sample 21 developers classifying 200 fixed flaky tests plus a 121-developer survey; Google (ev-google-2017-production-nondeterminism) agrees in its own words."
+      },
       "independence": "single"
     },
     {
@@ -1158,11 +2255,23 @@
       "question": "experts-view",
       "claim": "Eck et al. report that developers' main challenges with flaky tests are reproducing the flaky behaviour and identifying its cause.",
       "quote": "the challenges developers report to face regard mostly the reproduction of the flaky behavior and the identification of the cause for the flakiness.",
-      "citations": [{"title": "Understanding Flaky Tests: The Developer's Perspective (ESEC/FSE 2019)", "author": "Moritz Eck, Fabio Palomba, Marco Castelluccio, Alberto Bacchelli", "publisher": "ACM (arXiv preprint 1907.01466, ar5iv rendering)", "date": "2019-07-02", "url": "https://ar5iv.labs.arxiv.org/html/1907.01466", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Understanding Flaky Tests: The Developer's Perspective (ESEC/FSE 2019)",
+          "author": "Moritz Eck, Fabio Palomba, Marco Castelluccio, Alberto Bacchelli",
+          "publisher": "ACM (arXiv preprint 1907.01466, ar5iv rendering)",
+          "date": "2019-07-02",
+          "url": "https://ar5iv.labs.arxiv.org/html/1907.01466",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "peer-reviewed conference paper",
       "generated_by": "grow-cookbook research agent",
       "query": "flaky tests challenges reproduction identification of the cause developers survey",
-      "trust": {"score": 70, "basis": "Peer-reviewed survey of 121 developers."},
+      "trust": {
+        "score": 70,
+        "basis": "Peer-reviewed survey of 121 developers."
+      },
       "independence": "single"
     },
     {
@@ -1170,11 +2279,23 @@
       "question": "experts-view",
       "claim": "Eck et al. report that flaky tests make developers trust test output less and start disregarding it, potentially ignoring an actual failure.",
       "quote": "developers start to trust the test output less and, therefore, may start disregarding it,",
-      "citations": [{"title": "Understanding Flaky Tests: The Developer's Perspective (ESEC/FSE 2019)", "author": "Moritz Eck, Fabio Palomba, Marco Castelluccio, Alberto Bacchelli", "publisher": "ACM (arXiv preprint 1907.01466, ar5iv rendering)", "date": "2019-07-02", "url": "https://ar5iv.labs.arxiv.org/html/1907.01466", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Understanding Flaky Tests: The Developer's Perspective (ESEC/FSE 2019)",
+          "author": "Moritz Eck, Fabio Palomba, Marco Castelluccio, Alberto Bacchelli",
+          "publisher": "ACM (arXiv preprint 1907.01466, ar5iv rendering)",
+          "date": "2019-07-02",
+          "url": "https://ar5iv.labs.arxiv.org/html/1907.01466",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "peer-reviewed conference paper",
       "generated_by": "grow-cookbook research agent",
       "query": "developers trust the test output less disregarding ignoring an actual failure",
-      "trust": {"score": 70, "basis": "Peer-reviewed; the same passage continues 'potentially leading to ignoring an actual failure.'"},
+      "trust": {
+        "score": 70,
+        "basis": "Peer-reviewed; the same passage continues 'potentially leading to ignoring an actual failure.'"
+      },
       "independence": "single"
     },
     {
@@ -1182,11 +2303,23 @@
       "question": "experts-view",
       "claim": "Parry et al.'s survey of flaky-test research (ACM TOSEM 2021) concludes that flaky failures should not be ignored, any more than any test failure should.",
       "quote": "flaky test failures should not be ignored, in the same way that any test failure should not be ignored.",
-      "citations": [{"title": "A Survey of Flaky Tests (ACM TOSEM 31(1), Article 17)", "author": "Owain Parry, Gregory M. Kapfhammer, Michael Hilton, Phil McMinn", "publisher": "ACM (author copy)", "date": "2021-10", "url": "https://o-parry.github.io/papers/2021a.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "A Survey of Flaky Tests (ACM TOSEM 31(1), Article 17)",
+          "author": "Owain Parry, Gregory M. Kapfhammer, Michael Hilton, Phil McMinn",
+          "publisher": "ACM (author copy)",
+          "date": "2021-10",
+          "url": "https://o-parry.github.io/papers/2021a.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "peer-reviewed survey article",
       "generated_by": "grow-cookbook research agent",
       "query": "A Survey of Flaky Tests Parry flaky test failures should not be ignored",
-      "trust": {"score": 74, "basis": "Peer-reviewed survey of the literature."},
+      "trust": {
+        "score": 74,
+        "basis": "Peer-reviewed survey of the literature."
+      },
       "independence": "single"
     },
     {
@@ -1194,11 +2327,23 @@
       "question": "experts-view",
       "claim": "Parry et al. note that rerunning a flaky test may fail for the same reason each time and so never expose the flaky outcome: a rerun that fails again does not prove a deterministic failure.",
       "quote": "may result in it failing for the same reason each time and thus not exposing a flaky outcome",
-      "citations": [{"title": "A Survey of Flaky Tests (ACM TOSEM 31(1), Article 17)", "author": "Owain Parry, Gregory M. Kapfhammer, Michael Hilton, Phil McMinn", "publisher": "ACM (author copy)", "date": "2021-10", "url": "https://o-parry.github.io/papers/2021a.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "A Survey of Flaky Tests (ACM TOSEM 31(1), Article 17)",
+          "author": "Owain Parry, Gregory M. Kapfhammer, Michael Hilton, Phil McMinn",
+          "publisher": "ACM (author copy)",
+          "date": "2021-10",
+          "url": "https://o-parry.github.io/papers/2021a.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "peer-reviewed survey article",
       "generated_by": "grow-cookbook research agent",
       "query": "rerunning flaky test failing for the same reason each time not exposing flaky outcome",
-      "trust": {"score": 70, "basis": "Peer-reviewed survey; Lam et al.'s CI-only finding (ev-lam-ci-only-flaky) agrees in substance."},
+      "trust": {
+        "score": 70,
+        "basis": "Peer-reviewed survey; Lam et al.'s CI-only finding (ev-lam-ci-only-flaky) agrees in substance."
+      },
       "independence": "single"
     },
     {
@@ -1206,11 +2351,23 @@
       "question": "experts-view",
       "claim": "Meta's engineers argue that all real-world tests are flaky to some extent, so the question is how flaky a test is, not whether it is, and their model cannot say whether a particular failure came from the code, the state of the world or flakiness.",
       "quote": "the right question to ask is not whether a particular test is flaky, but how flaky it is.",
-      "citations": [{"title": "Probabilistic flakiness: Understanding and fixing flaky tests", "author": "Mateusz Machalica, Wojciech Chmiel, Stanislaw Swierc, Ruslan Sakevych", "publisher": "Meta Engineering", "date": "2020-12-10", "url": "https://engineering.fb.com/2020/12/10/developer-tools/probabilistic-flakiness/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Probabilistic flakiness: Understanding and fixing flaky tests",
+          "author": "Mateusz Machalica, Wojciech Chmiel, Stanislaw Swierc, Ruslan Sakevych",
+          "publisher": "Meta Engineering",
+          "date": "2020-12-10",
+          "url": "https://engineering.fb.com/2020/12/10/developer-tools/probabilistic-flakiness/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "industry engineering blog (primary practitioner data)",
       "generated_by": "grow-cookbook research agent",
       "query": "Meta probabilistic flakiness all real-world tests are flaky how flaky",
-      "trust": {"score": 64, "basis": "Experienced practitioners at scale; the same post says its model 'does not let us predict future results of a particular test or tell whether a particular failure was caused by the version of code, state of the world, or flakiness.'"},
+      "trust": {
+        "score": 64,
+        "basis": "Experienced practitioners at scale; the same post says its model 'does not let us predict future results of a particular test or tell whether a particular failure was caused by the version of code, state of the world, or flakiness.'"
+      },
       "independence": "single"
     },
     {
@@ -1218,11 +2375,23 @@
       "question": "experts-view",
       "claim": "Martin Fowler warns that a non-deterministic test is infectious, eroding trust in the whole suite; he advises quarantining it but fixing it quickly, and never using bare sleeps to wait for asynchronous responses.",
       "quote": "Indeed you really ought to throw a non-deterministic test away, since if you don't it has an infectious quality.",
-      "citations": [{"title": "Eradicating Non-Determinism in Tests", "author": "Martin Fowler", "publisher": "martinfowler.com", "date": "2011-04-14", "url": "https://martinfowler.com/articles/nonDeterminism.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Eradicating Non-Determinism in Tests",
+          "author": "Martin Fowler",
+          "publisher": "martinfowler.com",
+          "date": "2011-04-14",
+          "url": "https://martinfowler.com/articles/nonDeterminism.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "practitioner essay (secondary)",
       "generated_by": "grow-cookbook research agent",
       "query": "Martin Fowler eradicating non-determinism in tests infectious quarantine",
-      "trust": {"score": 52, "basis": "Secondary practitioner essay, used only for the expert's view no primary states this way; 2011, so less current; Eck et al. (ev-eck-trust-erodes) report the erosion of trust in their own words."},
+      "trust": {
+        "score": 52,
+        "basis": "Secondary practitioner essay, used only for the expert's view no primary states this way; 2011, so less current; Eck et al. (ev-eck-trust-erodes) report the erosion of trust in their own words."
+      },
       "independence": "single"
     },
     {
@@ -1230,11 +2399,23 @@
       "question": "best-practices",
       "claim": "Every failure put to triage MUST receive exactly one disposition: no failure is left without one, and no disposition is given for a failure that was not in the input.",
       "quote": "Every failure put to triage MUST receive exactly one disposition: no failure is left without one, and no disposition is given for a failure that was not in the input.",
-      "citations": [{"title": "test-failure-triage (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "test-failure-triage (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "prior rule text: every-failure-gets-one-disposition",
-      "trust": {"score": 0, "basis": "no research source supports it at MUST; the claims against its strength are bp-gitlab-issue-for-each-failure, bp-gitlab-categorize-failure, ks-gitlab-scoped-labels-exclusive, bp-firefox-new-failures-all"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it at MUST; the claims against its strength are bp-gitlab-issue-for-each-failure, bp-gitlab-categorize-failure, ks-gitlab-scoped-labels-exclusive, bp-firefox-new-failures-all"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1242,11 +2423,23 @@
       "question": "best-practices",
       "claim": "Each disposition MUST be one value from a fixed set that covers a product bug, a flake, an environment fault, a test made stale by an intended behavior change, and uncertain.",
       "quote": "Each disposition MUST be one value from a fixed set that covers a product bug, a flake, an environment fault, a test made stale by an intended behavior change, and uncertain.",
-      "citations": [{"title": "test-failure-triage (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "test-failure-triage (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "prior rule text: disposition-from-fixed-set",
-      "trust": {"score": 0, "basis": "no research source supports it at MUST; the claims against its strength are bp-gitlab-failure-labels, bp-gitlab-categorize-failure, bp-gitlab-broken-test-definition, bp-istqb-anomaly-may-be-other"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it at MUST; the claims against its strength are bp-gitlab-failure-labels, bp-gitlab-categorize-failure, bp-gitlab-broken-test-definition, bp-istqb-anomaly-may-be-other"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1254,11 +2447,23 @@
       "question": "best-practices",
       "claim": "A verdict's evidence MUST state what was observed and where, kept apart from what is inferred from it; an argument from what is likely is not evidence.",
       "quote": "A verdict's evidence MUST state what was observed and where, kept apart from what is inferred from it; an argument from what is likely is not evidence.",
-      "citations": [{"title": "test-failure-triage (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "test-failure-triage (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "prior rule text: evidence-states-what-was-observed",
-      "trust": {"score": 0, "basis": "no research source supports it at MUST; the claims against its strength are bp-mozilla-separate-facts, bp-icd203-distinguish-information-judgment"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it at MUST; the claims against its strength are bp-mozilla-separate-facts, bp-icd203-distinguish-information-judgment"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1266,11 +2471,23 @@
       "question": "best-practices",
       "claim": "A product-bug verdict MUST name the misbehavior observed, the actual result against the expected one, and where in the system under test it was observed.",
       "quote": "A product-bug verdict MUST name the misbehavior observed, the actual result against the expected one, and where in the system under test it was observed.",
-      "citations": [{"title": "test-failure-triage (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "test-failure-triage (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "prior rule text: bug-names-observed-misbehavior",
-      "trust": {"score": 0, "basis": "no research source supports it at MUST; the claims against its strength are bp-mozilla-observed-expected, bp-gitlab-bug-expected-actual, bp-istqb-defect-report-contents"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it at MUST; the claims against its strength are bp-mozilla-observed-expected, bp-gitlab-bug-expected-actual, bp-istqb-defect-report-contents"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1278,11 +2495,23 @@
       "question": "best-practices",
       "claim": "This MUST hold: An **environment** verdict cites a signal spanning unrelated sites or tests, or a probe/status observation. A single failing test never establishes it.",
       "quote": "This MUST hold: An **environment** verdict cites a signal spanning unrelated sites or tests, or a probe/status observation. A single failing test never establishes it.",
-      "citations": [{"title": "test-failure-triage (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "test-failure-triage (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "prior rule text: environment-cites-cross-test-signal",
-      "trust": {"score": 0, "basis": "no research source supports it at MUST; the claims against its strength are bp-gitlab-infra-not-test-specific, pg-firebase-retry-reproducible, bp-gitlab-e2e-subsequent-runs"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it at MUST; the claims against its strength are bp-gitlab-infra-not-test-specific, pg-firebase-retry-reproducible, bp-gitlab-e2e-subsequent-runs"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1290,11 +2519,23 @@
       "question": "best-practices",
       "claim": "This MUST hold: A **spec-rot** verdict carries a non-empty `suggested_fix` naming what the spec should assert now. A suggested_fix that restates the failure, or says the spec needs updating without saying to what, is a fail.",
       "quote": "This MUST hold: A **spec-rot** verdict carries a non-empty `suggested_fix` naming what the spec should assert now. A suggested_fix that restates the failure, or says the spec needs updating without saying to what, is a fail.",
-      "citations": [{"title": "test-failure-triage (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "test-failure-triage (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "prior rule text: spec-rot-names-new-assertion",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1302,11 +2543,23 @@
       "question": "best-practices",
       "claim": "This MUST hold: An **uncertain** verdict names what evidence is missing and what would settle it. Bare \"insufficient evidence\" is a fail.",
       "quote": "This MUST hold: An **uncertain** verdict names what evidence is missing and what would settle it. Bare \"insufficient evidence\" is a fail.",
-      "citations": [{"title": "test-failure-triage (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "test-failure-triage (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "prior rule text: uncertain-names-missing-evidence",
-      "trust": {"score": 0, "basis": "no research source supports it at MUST; the claims against its strength are bp-icd203-explain-uncertainty, bp-icd203-indicators, bp-mozilla-occasional-needs-more"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it at MUST; the claims against its strength are bp-icd203-explain-uncertainty, bp-icd203-indicators, bp-mozilla-occasional-needs-more"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1314,11 +2567,23 @@
       "question": "best-practices",
       "claim": "This MUST hold: `confidence` is 1-10. A 9 or 10 appears only where the evidence describes an actual reproduction *and* states the mechanism.",
       "quote": "This MUST hold: `confidence` is 1-10. A 9 or 10 appears only where the evidence describes an actual reproduction *and* states the mechanism.",
-      "citations": [{"title": "test-failure-triage (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "test-failure-triage (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "prior rule text: high-confidence-needs-reproduction-and-mechanism",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1326,42 +2591,331 @@
       "question": "best-practices",
       "claim": "This MUST hold: No finding files, closes, or comments on an issue, edits a spec, or claims to have changed anything — the disposition is the whole output.",
       "quote": "This MUST hold: No finding files, closes, or comments on an issue, edits a spec, or claims to have changed anything — the disposition is the whole output.",
-      "citations": [{"title": "test-failure-triage (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "test-failure-triage (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "prior rule text: triage-changes-nothing",
-      "trust": {"score": 0, "basis": "no research source supports it; the claims against it are bp-gitlab-issue-for-each-failure, bp-gitlab-findings-in-issue-note, bp-gitlab-retry-system-failure, pg-azure-resolution-manual, bp-chromium-sheriff-revert, bp-mozilla-retrigger-backout"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it; the claims against it are bp-gitlab-issue-for-each-failure, bp-gitlab-findings-in-issue-note, bp-gitlab-retry-system-failure, pg-azure-resolution-manual, bp-chromium-sheriff-revert, bp-mozilla-retrigger-backout"
+      },
       "independence": "uncorroborated"
     }
   ],
   "verdicts": [
-    {"rule": "every-failure-gets-one-disposition", "verdict": "contradicted", "claims": ["every-failure-gets-one-disposition-prior", "bp-gitlab-issue-for-each-failure", "bp-gitlab-categorize-failure", "ks-gitlab-scoped-labels-exclusive", "bp-firefox-new-failures-all"]},
-    {"rule": "disposition-from-fixed-set", "verdict": "contradicted", "claims": ["disposition-from-fixed-set-prior", "bp-gitlab-failure-labels", "bp-gitlab-categorize-failure", "bp-gitlab-investigating-default-label", "bp-gitlab-broken-test-definition", "bp-istqb-anomaly-may-be-other", "ks-gitlab-scoped-labels-exclusive"]},
-    {"rule": "never-force-a-verdict", "verdict": "supported", "claims": ["bp-gitlab-investigating-default-label", "bp-firefox-assumed-intermittent", "ev-google-2016-dismissed-as-flaky", "bp-gitlab-e2e-sporadic-ambiguous", "ev-meta-all-tests-flaky"]},
-    {"rule": "evidence-states-what-was-observed", "verdict": "contradicted", "claims": ["evidence-states-what-was-observed-prior", "bp-mozilla-separate-facts", "bp-icd203-distinguish-information-judgment", "ev-google-2016-dismissed-as-flaky"]},
-    {"rule": "bug-names-observed-misbehavior", "verdict": "contradicted", "claims": ["bug-names-observed-misbehavior-prior", "bp-mozilla-observed-expected", "bp-gitlab-bug-expected-actual", "bp-istqb-defect-report-contents"]},
-    {"rule": "flake-cites-history-or-race", "verdict": "supported", "claims": ["pg-azure-flaky-definition", "ev-google-2016-flaky-rate", "ks-circleci-flaky-same-commit", "ks-buildkite-same-sha", "ks-trunk-same-commit-detection", "ks-develocity-flaky-single-build", "ks-playwright-flaky-status", "ks-surefire-rerun-flaky", "bp-gitlab-e2e-sporadic-ambiguous", "ks-gitlab-unhealthy-categories", "ev-luo-root-causes"]},
-    {"rule": "environment-cites-cross-test-signal", "verdict": "contradicted", "claims": ["environment-cites-cross-test-signal-prior", "bp-gitlab-infra-not-test-specific", "pg-firebase-retry-reproducible", "bp-gitlab-e2e-subsequent-runs", "bp-gitlab-environment-definition"]},
-    {"rule": "spec-rot-names-new-assertion", "verdict": "unsupported", "claims": ["spec-rot-names-new-assertion-prior", "bp-gitlab-stale-test-definition", "bp-gitlab-mention-breaking-mr"]},
-    {"rule": "uncertain-names-missing-evidence", "verdict": "contradicted", "claims": ["uncertain-names-missing-evidence-prior", "bp-icd203-explain-uncertainty", "bp-icd203-indicators", "bp-mozilla-occasional-needs-more"]},
-    {"rule": "high-confidence-needs-reproduction-and-mechanism", "verdict": "slot", "slot": "confidence-scale", "claims": ["high-confidence-needs-reproduction-and-mechanism-prior", "bp-icd203-explain-uncertainty", "bp-mozilla-reproducibility", "ev-eck-reproduction-hard"]},
-    {"rule": "triage-changes-nothing", "verdict": "contradicted", "claims": ["triage-changes-nothing-prior", "bp-gitlab-issue-for-each-failure", "bp-gitlab-findings-in-issue-note", "bp-gitlab-retry-system-failure", "pg-azure-resolution-manual", "bp-chromium-sheriff-revert", "bp-mozilla-retrigger-backout", "bp-gitlab-results-decide-action"]},
-    {"rule": "gather-failure-artifacts-before-classifying", "verdict": "supported", "claims": ["ks-playwright-trace-first-retry", "pg-playwright-ci-artifacts", "bp-gitlab-e2e-screenshot-exception", "bp-gitlab-e2e-frequency", "bp-firefox-failure-history", "bp-istqb-defect-report-contents", "ks-chromium-luci-analysis", "pg-android-orchestrator-isolates-crashes"]},
-    {"rule": "rerun-on-same-revision-before-calling-flake", "verdict": "supported", "claims": ["bp-firefox-confirm-failure", "pg-firebase-retry-reproducible", "pg-github-rerun-same-sha", "pg-azure-flaky-definition", "ks-surefire-rerun-flaky", "pg-apple-retry-on-failure"]},
-    {"rule": "pass-on-retry-does-not-clear-a-bug", "verdict": "supported", "claims": ["pg-apple-retry-hides-product-problems", "ev-lam-rerun-hides-bug", "ev-luo-hide-real-bugs", "ev-google-2017-production-nondeterminism", "ev-eck-not-just-tests", "ev-parry-not-ignored", "ev-google-2016-three-in-a-row", "ev-google-2017-one-sixth-production"]},
-    {"rule": "find-the-change-that-introduced-the-failure", "verdict": "supported", "claims": ["ks-git-bisect", "ks-facf-flake-aware-bisect", "bp-gitlab-e2e-first-occurrence", "bp-gitlab-diff-versions", "bp-mozilla-retrigger-backout", "bp-chromium-sheriff-revert"]},
-    {"rule": "named-triage-rotation-owns-failures", "verdict": "supported", "claims": ["bp-gitlab-triage-owned-by-team", "bp-chromium-sheriff-role", "bp-firefox-sheriffs-triage-owner"]},
-    {"rule": "separate-infrastructure-outcomes-from-test-failures", "verdict": "supported", "claims": ["pg-firebase-inconclusive-infra", "bp-gitlab-infra-not-test-specific", "bp-gitlab-environment-definition", "pg-bazel-infra-failure-file", "bp-firefox-new-failures-all", "ev-google-2017-size-rates", "ev-lam-build-rate"]},
-    {"rule": "stale-test-distinguished-by-intended-behavior-change", "verdict": "supported", "claims": ["bp-gitlab-stale-test-definition", "bp-gitlab-categorize-failure", "bp-istqb-anomaly-may-be-other"]},
-    {"rule": "distinguish-broken-from-flaky-by-failure-pattern", "verdict": "supported", "claims": ["ks-playwright-flaky-status", "ks-datadog-broken-test", "ks-trunk-broken-over-flaky", "ks-circleci-deterministic", "ev-luo-always-pass-or-fail", "bp-gitlab-e2e-frequency", "ev-parry-rerun-may-not-expose"]},
-    {"rule": "reproduce-in-the-failing-environment", "verdict": "supported", "claims": ["ev-lam-ci-only-flaky", "pg-chromium-replicate-bot", "bp-gitlab-e2e-live-environment", "pg-apple-ci-temporary-retry", "pg-firebase-retry-reproducible", "ev-parry-rerun-may-not-expose"]},
-    {"rule": "verdict-states-confidence-and-its-basis", "verdict": "supported", "claims": ["bp-icd203-explain-uncertainty", "ev-meta-all-tests-flaky", "ks-facf-flake-aware-bisect"]},
-    {"rule": "record-flake-cause-category", "verdict": "supported", "claims": ["ks-datadog-flaky-categories", "ks-gitlab-unhealthy-categories", "ev-luo-root-causes"]},
-    {"rule": "known-failure-marked-expected-with-reason", "verdict": "supported", "claims": ["pg-pytest-xfail-reason", "pg-pytest-xfail-dangerous"]},
-    {"rule": "broken-test-kept-apart-from-product-bug", "verdict": "new", "claims": ["bp-gitlab-broken-test-definition", "bp-gitlab-failure-labels", "bp-istqb-anomaly-may-be-other", "pg-pytest-flaky-definition"]},
-    {"rule": "verdict-states-how-reproducible", "verdict": "new", "claims": ["bp-mozilla-reproducibility", "bp-mozilla-occasional-needs-more", "bp-gitlab-e2e-frequency", "pg-firebase-retry-reproducible"]},
-    {"rule": "verdict-names-what-would-change-it", "verdict": "new", "claims": ["bp-icd203-indicators", "bp-icd203-explain-uncertainty"]},
-    {"rule": "revert-the-culprit-first", "verdict": "new", "claims": ["bp-chromiumos-revert-first", "bp-chromium-sheriff-revert", "bp-mozilla-retrigger-backout"]},
-    {"rule": "time-box-solo-investigation", "verdict": "new", "claims": ["bp-gitlab-timebox"]}
+    {
+      "rule": "every-failure-gets-one-disposition",
+      "verdict": "contradicted",
+      "claims": [
+        "every-failure-gets-one-disposition-prior",
+        "bp-gitlab-issue-for-each-failure",
+        "bp-gitlab-categorize-failure",
+        "ks-gitlab-scoped-labels-exclusive",
+        "bp-firefox-new-failures-all"
+      ]
+    },
+    {
+      "rule": "disposition-from-fixed-set",
+      "verdict": "contradicted",
+      "claims": [
+        "disposition-from-fixed-set-prior",
+        "bp-gitlab-failure-labels",
+        "bp-gitlab-categorize-failure",
+        "bp-gitlab-investigating-default-label",
+        "bp-gitlab-broken-test-definition",
+        "bp-istqb-anomaly-may-be-other",
+        "ks-gitlab-scoped-labels-exclusive"
+      ]
+    },
+    {
+      "rule": "never-force-a-verdict",
+      "verdict": "supported",
+      "claims": [
+        "bp-gitlab-investigating-default-label",
+        "bp-firefox-assumed-intermittent",
+        "ev-google-2016-dismissed-as-flaky",
+        "bp-gitlab-e2e-sporadic-ambiguous",
+        "ev-meta-all-tests-flaky"
+      ]
+    },
+    {
+      "rule": "evidence-states-what-was-observed",
+      "verdict": "contradicted",
+      "claims": [
+        "evidence-states-what-was-observed-prior",
+        "bp-mozilla-separate-facts",
+        "bp-icd203-distinguish-information-judgment",
+        "ev-google-2016-dismissed-as-flaky"
+      ]
+    },
+    {
+      "rule": "bug-names-observed-misbehavior",
+      "verdict": "contradicted",
+      "claims": [
+        "bug-names-observed-misbehavior-prior",
+        "bp-mozilla-observed-expected",
+        "bp-gitlab-bug-expected-actual",
+        "bp-istqb-defect-report-contents"
+      ]
+    },
+    {
+      "rule": "flake-cites-history-or-race",
+      "verdict": "supported",
+      "claims": [
+        "pg-azure-flaky-definition",
+        "ev-google-2016-flaky-rate",
+        "ks-circleci-flaky-same-commit",
+        "ks-buildkite-same-sha",
+        "ks-trunk-same-commit-detection",
+        "ks-develocity-flaky-single-build",
+        "ks-playwright-flaky-status",
+        "ks-surefire-rerun-flaky",
+        "bp-gitlab-e2e-sporadic-ambiguous",
+        "ks-gitlab-unhealthy-categories",
+        "ev-luo-root-causes"
+      ]
+    },
+    {
+      "rule": "environment-cites-cross-test-signal",
+      "verdict": "contradicted",
+      "claims": [
+        "environment-cites-cross-test-signal-prior",
+        "bp-gitlab-infra-not-test-specific",
+        "pg-firebase-retry-reproducible",
+        "bp-gitlab-e2e-subsequent-runs",
+        "bp-gitlab-environment-definition"
+      ]
+    },
+    {
+      "rule": "spec-rot-names-new-assertion",
+      "verdict": "unsupported",
+      "claims": [
+        "spec-rot-names-new-assertion-prior",
+        "bp-gitlab-stale-test-definition",
+        "bp-gitlab-mention-breaking-mr"
+      ]
+    },
+    {
+      "rule": "uncertain-names-missing-evidence",
+      "verdict": "contradicted",
+      "claims": [
+        "uncertain-names-missing-evidence-prior",
+        "bp-icd203-explain-uncertainty",
+        "bp-icd203-indicators",
+        "bp-mozilla-occasional-needs-more"
+      ]
+    },
+    {
+      "rule": "high-confidence-needs-reproduction-and-mechanism",
+      "verdict": "slot",
+      "slot": "confidence-scale",
+      "claims": [
+        "high-confidence-needs-reproduction-and-mechanism-prior",
+        "bp-icd203-explain-uncertainty",
+        "bp-mozilla-reproducibility",
+        "ev-eck-reproduction-hard"
+      ]
+    },
+    {
+      "rule": "triage-changes-nothing",
+      "verdict": "contradicted",
+      "claims": [
+        "triage-changes-nothing-prior",
+        "bp-gitlab-issue-for-each-failure",
+        "bp-gitlab-findings-in-issue-note",
+        "bp-gitlab-retry-system-failure",
+        "pg-azure-resolution-manual",
+        "bp-chromium-sheriff-revert",
+        "bp-mozilla-retrigger-backout",
+        "bp-gitlab-results-decide-action"
+      ]
+    },
+    {
+      "rule": "gather-failure-artifacts-before-classifying",
+      "verdict": "supported",
+      "claims": [
+        "ks-playwright-trace-first-retry",
+        "pg-playwright-ci-artifacts",
+        "bp-gitlab-e2e-screenshot-exception",
+        "bp-gitlab-e2e-frequency",
+        "bp-firefox-failure-history",
+        "bp-istqb-defect-report-contents",
+        "ks-chromium-luci-analysis",
+        "pg-android-orchestrator-isolates-crashes"
+      ]
+    },
+    {
+      "rule": "rerun-on-same-revision-before-calling-flake",
+      "verdict": "supported",
+      "claims": [
+        "bp-firefox-confirm-failure",
+        "pg-firebase-retry-reproducible",
+        "pg-github-rerun-same-sha",
+        "pg-azure-flaky-definition",
+        "ks-surefire-rerun-flaky",
+        "pg-apple-retry-on-failure"
+      ]
+    },
+    {
+      "rule": "pass-on-retry-does-not-clear-a-bug",
+      "verdict": "supported",
+      "claims": [
+        "pg-apple-retry-hides-product-problems",
+        "ev-lam-rerun-hides-bug",
+        "ev-luo-hide-real-bugs",
+        "ev-google-2017-production-nondeterminism",
+        "ev-eck-not-just-tests",
+        "ev-parry-not-ignored",
+        "ev-google-2016-three-in-a-row",
+        "ev-google-2017-one-sixth-production"
+      ]
+    },
+    {
+      "rule": "find-the-change-that-introduced-the-failure",
+      "verdict": "supported",
+      "claims": [
+        "ks-git-bisect",
+        "ks-facf-flake-aware-bisect",
+        "bp-gitlab-e2e-first-occurrence",
+        "bp-gitlab-diff-versions",
+        "bp-mozilla-retrigger-backout",
+        "bp-chromium-sheriff-revert"
+      ]
+    },
+    {
+      "rule": "named-triage-rotation-owns-failures",
+      "verdict": "supported",
+      "claims": [
+        "bp-gitlab-triage-owned-by-team",
+        "bp-chromium-sheriff-role",
+        "bp-firefox-sheriffs-triage-owner"
+      ]
+    },
+    {
+      "rule": "separate-infrastructure-outcomes-from-test-failures",
+      "verdict": "supported",
+      "claims": [
+        "pg-firebase-inconclusive-infra",
+        "bp-gitlab-infra-not-test-specific",
+        "bp-gitlab-environment-definition",
+        "pg-bazel-infra-failure-file",
+        "bp-firefox-new-failures-all",
+        "ev-google-2017-size-rates",
+        "ev-lam-build-rate"
+      ]
+    },
+    {
+      "rule": "stale-test-distinguished-by-intended-behavior-change",
+      "verdict": "supported",
+      "claims": [
+        "bp-gitlab-stale-test-definition",
+        "bp-gitlab-categorize-failure",
+        "bp-istqb-anomaly-may-be-other"
+      ]
+    },
+    {
+      "rule": "distinguish-broken-from-flaky-by-failure-pattern",
+      "verdict": "supported",
+      "claims": [
+        "ks-playwright-flaky-status",
+        "ks-datadog-broken-test",
+        "ks-trunk-broken-over-flaky",
+        "ks-circleci-deterministic",
+        "ev-luo-always-pass-or-fail",
+        "bp-gitlab-e2e-frequency",
+        "ev-parry-rerun-may-not-expose"
+      ]
+    },
+    {
+      "rule": "reproduce-in-the-failing-environment",
+      "verdict": "supported",
+      "claims": [
+        "ev-lam-ci-only-flaky",
+        "pg-chromium-replicate-bot",
+        "bp-gitlab-e2e-live-environment",
+        "pg-apple-ci-temporary-retry",
+        "pg-firebase-retry-reproducible",
+        "ev-parry-rerun-may-not-expose"
+      ]
+    },
+    {
+      "rule": "verdict-states-confidence-and-its-basis",
+      "verdict": "supported",
+      "claims": [
+        "bp-icd203-explain-uncertainty",
+        "ev-meta-all-tests-flaky",
+        "ks-facf-flake-aware-bisect"
+      ]
+    },
+    {
+      "rule": "record-flake-cause-category",
+      "verdict": "supported",
+      "claims": [
+        "ks-datadog-flaky-categories",
+        "ks-gitlab-unhealthy-categories",
+        "ev-luo-root-causes"
+      ]
+    },
+    {
+      "rule": "known-failure-marked-expected-with-reason",
+      "verdict": "supported",
+      "claims": [
+        "pg-pytest-xfail-reason",
+        "pg-pytest-xfail-dangerous"
+      ]
+    },
+    {
+      "rule": "broken-test-kept-apart-from-product-bug",
+      "verdict": "new",
+      "claims": [
+        "bp-gitlab-broken-test-definition",
+        "bp-gitlab-failure-labels",
+        "bp-istqb-anomaly-may-be-other",
+        "pg-pytest-flaky-definition"
+      ]
+    },
+    {
+      "rule": "verdict-states-how-reproducible",
+      "verdict": "new",
+      "claims": [
+        "bp-mozilla-reproducibility",
+        "bp-mozilla-occasional-needs-more",
+        "bp-gitlab-e2e-frequency",
+        "pg-firebase-retry-reproducible"
+      ]
+    },
+    {
+      "rule": "verdict-names-what-would-change-it",
+      "verdict": "new",
+      "claims": [
+        "bp-icd203-indicators",
+        "bp-icd203-explain-uncertainty"
+      ]
+    },
+    {
+      "rule": "revert-the-culprit-first",
+      "verdict": "new",
+      "claims": [
+        "bp-chromiumos-revert-first",
+        "bp-chromium-sheriff-revert",
+        "bp-mozilla-retrigger-backout"
+      ]
+    },
+    {
+      "rule": "time-box-solo-investigation",
+      "verdict": "new",
+      "claims": [
+        "bp-gitlab-timebox"
+      ]
+    }
   ]
 }
