@@ -5,10 +5,22 @@
   "base_commit": "f7736c6943a7d03f4426f4cf02638d12b705ddf8",
   "research_type": "How-to / troubleshooting (Product / how-to LOW-MEDIUM bar, broad independent consensus; no escalation). Metric claims take the Statistical MED-HIGH bar.",
   "questions": [
-    {"id": "best-practices", "text": "Best practices: what is current best practice for this topic?"},
-    {"id": "known-solutions", "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"},
-    {"id": "platform-guidelines", "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"},
-    {"id": "experts-view", "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"}
+    {
+      "id": "best-practices",
+      "text": "Best practices: what is current best practice for this topic?"
+    },
+    {
+      "id": "known-solutions",
+      "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"
+    },
+    {
+      "id": "platform-guidelines",
+      "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"
+    },
+    {
+      "id": "experts-view",
+      "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"
+    }
   ],
   "research_questions": [
     "Best practice: how should a delivery team map and track its dependencies on other teams, vendors, tasks and decisions: internal versus external, each with a type, an owner, a status and a need-by date?",
@@ -24,7 +36,9 @@
     "exclusion": "Search-result snippets and search-tool summaries; pages that could not be fetched (pmi.org learning library 403, scrum.org blog 403, the AXELOS PRINCE2 7 blog rendered no text, iso.org not reachable); exam-prep study guides and vendor marketing templates; the topic's previous research and rule text, which are never evidence; any claim without a fetched quote.",
     "scoring": "guidelines/researching/evidence/verification-and-trust-scoring: Authority 30 + Independent corroboration 25 + Accuracy/verifiability 20 + Currency 10 + Transparency 15, capped by the domain bar (Product / how-to LOW-MEDIUM; Statistical MED-HIGH for metric claims), applying cite-the-claim-not-the-document, independence-before-corroboration, domain-stratified-trust, suppress-unsupported-confidence and provenance-at-generation-time."
   },
-  "agents": ["grow-cookbook research agent"],
+  "agents": [
+    "grow-cookbook research agent"
+  ],
   "sources": [
     "https://www.essex.ac.uk/staff/strategic-project-delivery/dependency-management",
     "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf",
@@ -56,7 +70,10 @@
     "https://learn.microsoft.com/en-us/archive/blogs/ericgu/taking-on-dependencies",
     "https://arxiv.org/html/2504.21437v3"
   ],
-  "dates": {"researched": "2026-12-06", "accessed": "2026-12-06"},
+  "dates": {
+    "researched": "2026-12-06",
+    "accessed": "2026-12-06"
+  },
   "summary": "Twenty-three of the 25 rules hold at their stated strength. Institutional guidance (University of Essex, APM / INCOSE UK quoting PRINCE2 and MSP) and Atlassian's practice articles agree that a team identifies dependencies in planning with others, classifies them internal or external, gives each an agreed owner the other side confirms, a need-by date agreed with the source, and keeps tracking and reviewing them for their whole life, logging at-risk ones as risks. The trackers (GitHub, Linear, Jira, Azure Boards) all show blocked or off-track dependencies visibly, with links between blocked and blocking work and a health set of On track / At risk / Off track. Kanban, Scrum, SAFe and PRINCE2 each name where an unresolved impediment goes: unblocking as active management, the Scrum Master, SAFe's ART Sync, and PRINCE2's exception to the next level when a tolerance is forecast to be exceeded. LeSS, DORA and Team Topologies favour removing dependencies by team design, and LeSS favours just talking to the other team or sending a scout. The two must-hold rules (every dependency has a type and status; blocked or at-risk dependencies are linked to affected work) are contradicted on strength: sources recommend both, none requires them, so both are written at SHOULD. Research adds three new rules (escalate when a dependency is forecast to miss its need-by date, frame each dependency as a dated deliverable and test assumed ones, plan for a dependency arriving late) and four slots no source fixes: the dependency type vocabulary, the status vocabulary, the review cadence and the escalation threshold.",
   "open_questions": [],
   "limitations": [
@@ -76,13 +93,30 @@
       "claim": "Dependencies are identified during planning together with the stakeholders, partners and other projects who know of hidden ones, including inbound dependencies other projects raise.",
       "quote": "During project planning, review each task to identify whether it requires output or information from any other task in the project. | Consult with all team members, including stakeholders, partners, customers, and business members. Each person brings experience and awareness of hidden dependencies that could delay the project. | workshops with other projects | inbound dependencies raised by other projects",
       "citations": [
-        {"title": "Project dependencies: Types & ways to manage them effectively", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/agile/project-management/project-management-dependencies", "accessed": "2026-12-06"},
-        {"title": "Dependency management", "author": "University of Essex Strategic Projects Office", "publisher": "University of Essex", "date": "n.d.", "url": "https://www.essex.ac.uk/staff/strategic-project-delivery/dependency-management", "accessed": "2026-12-06"}
+        {
+          "title": "Project dependencies: Types & ways to manage them effectively",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/agile/project-management/project-management-dependencies",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Dependency management",
+          "author": "University of Essex Strategic Projects Office",
+          "publisher": "University of Essex",
+          "date": "n.d.",
+          "url": "https://www.essex.ac.uk/staff/strategic-project-delivery/dependency-management",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "vendor practice article; institutional project-delivery guidance",
       "generated_by": "grow-cookbook research agent",
       "query": "identify project dependencies during planning stakeholders hidden dependencies; university strategic projects office dependency management",
-      "trust": {"score": 78, "basis": "Two independent publishers (Atlassian, University of Essex) each tell a team to identify dependencies in planning with others; Essex adds inbound ones; Atlassian's article is secondary practice writing, Essex institutional guidance; meets the how-to bar by independent agreement."},
+      "trust": {
+        "score": 78,
+        "basis": "Two independent publishers (Atlassian, University of Essex) each tell a team to identify dependencies in planning with others; Essex adds inbound ones; Atlassian's article is secondary practice writing, Essex institutional guidance; meets the how-to bar by independent agreement."
+      },
       "independence": "multi-independent"
     },
     {
@@ -91,14 +125,38 @@
       "claim": "Delivery dependencies are classified by whether they are under the team's control: internal ones inside the project and external ones beyond it, such as another project's product or a decision from above, with some guidance adding an intermediate class between projects of one organisation.",
       "quote": "Internal dependency – This is a dependency between two activities within a project, under the control of the PM | External dependency – This is a dependency beyond the control of the PM. Examples include delivery of a product from another project and a decision from programme management (e.g. funding). | In order to accurately map them out you need to consider whether they’re internal or external, as well as mandatory or discretionary. | dependencies between workstreams within a project (intra-project)",
       "citations": [
-        {"title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)", "author": "APM / INCOSE UK Systems Thinking Specific Interest Group", "publisher": "Association for Project Management", "date": "2017-04", "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf", "accessed": "2026-12-06"},
-        {"title": "How to Properly Map Out Project Dependencies For Better Management", "author": "Jen Bunnell", "publisher": "IEEE Computer Society", "date": "2023-11-14", "url": "https://www.computer.org/publications/tech-news/trends/mapping-project-dependencies/", "accessed": "2026-12-06"},
-        {"title": "Dependency management", "author": "University of Essex Strategic Projects Office", "publisher": "University of Essex", "date": "n.d.", "url": "https://www.essex.ac.uk/staff/strategic-project-delivery/dependency-management", "accessed": "2026-12-06"}
+        {
+          "title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)",
+          "author": "APM / INCOSE UK Systems Thinking Specific Interest Group",
+          "publisher": "Association for Project Management",
+          "date": "2017-04",
+          "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "How to Properly Map Out Project Dependencies For Better Management",
+          "author": "Jen Bunnell",
+          "publisher": "IEEE Computer Society",
+          "date": "2023-11-14",
+          "url": "https://www.computer.org/publications/tech-news/trends/mapping-project-dependencies/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Dependency management",
+          "author": "University of Essex Strategic Projects Office",
+          "publisher": "University of Essex",
+          "date": "n.d.",
+          "url": "https://www.essex.ac.uk/staff/strategic-project-delivery/dependency-management",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "professional-body guidance quoting PRINCE2; professional-society article; institutional guidance",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 internal external dependency definition; internal vs external project dependencies mapping",
-      "trust": {"score": 78, "basis": "Three independent publishers (APM / INCOSE UK SIG quoting PRINCE2, IEEE Computer Society, University of Essex) state the internal / external split; PRINCE2 itself reached only through APM's quotation and the SIG disclaims a formal APM position; meets the how-to bar."},
+      "trust": {
+        "score": 58,
+        "basis": "Three independent publishers (APM / INCOSE UK SIG quoting PRINCE2, IEEE Computer Society, University of Essex) state the internal / external split; PRINCE2 itself reached only through APM's quotation and the SIG disclaims a formal APM position; meets the how-to bar. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quoted Essex segment is \"intra-project\" (between workstreams within one project), not an intermediate class between projects of one organisation. Essex's \"dependencies between projects within a programme (intra-programme)\" would support it but is not quoted. The internal and external parts are supported; lowered 78->58."
+      },
       "independence": "multi-independent"
     },
     {
@@ -107,13 +165,30 @@
       "claim": "A delivery dependency can be on another team completing a component, an approval, an external vendor or a decision from programme management.",
       "quote": "A dependency may involve waiting for another team to complete a component, receiving legal approval, or relying on an external vendor. | Examples include delivery of a product from another project and a decision from programme management (e.g. funding).",
       "citations": [
-        {"title": "How to create a RAID log to keep projects organized and on track", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/agile/project-management/raid-log", "accessed": "2026-12-06"},
-        {"title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)", "author": "APM / INCOSE UK Systems Thinking Specific Interest Group", "publisher": "Association for Project Management", "date": "2017-04", "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf", "accessed": "2026-12-06"}
+        {
+          "title": "How to create a RAID log to keep projects organized and on track",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/agile/project-management/raid-log",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)",
+          "author": "APM / INCOSE UK Systems Thinking Specific Interest Group",
+          "publisher": "Association for Project Management",
+          "date": "2017-04",
+          "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "vendor practice article; professional-body guidance",
       "generated_by": "grow-cookbook research agent",
       "query": "RAID log dependencies waiting for another team vendor approval",
-      "trust": {"score": 74, "basis": "Two independent publishers (Atlassian, APM / INCOSE UK SIG) give the same kinds of delivery dependency; definitional, so the how-to bar is met by agreement."},
+      "trust": {
+        "score": 74,
+        "basis": "Two independent publishers (Atlassian, APM / INCOSE UK SIG) give the same kinds of delivery dependency; definitional, so the how-to bar is met by agreement."
+      },
       "independence": "multi-independent"
     },
     {
@@ -122,12 +197,22 @@
       "claim": "Each dependency is documented with its type, source, specification and timeline.",
       "quote": "Evaluate and document the interdependencies the project will have (e.g. type (inward/outward), source, specification, timeline)",
       "citations": [
-        {"title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)", "author": "APM / INCOSE UK Systems Thinking Specific Interest Group", "publisher": "Association for Project Management", "date": "2017-04", "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf", "accessed": "2026-12-06"}
+        {
+          "title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)",
+          "author": "APM / INCOSE UK Systems Thinking Specific Interest Group",
+          "publisher": "Association for Project Management",
+          "date": "2017-04",
+          "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "professional-body guidance",
       "generated_by": "grow-cookbook research agent",
       "query": "APM interdependency management guidance document type source timeline",
-      "trust": {"score": 62, "basis": "Single professional-body source, a recommended step (not a requirement); the SIG disclaims a formal APM position; corroborated in part by the RAID example's status column (raid-entry-owner-due-date-status)."},
+      "trust": {
+        "score": 62,
+        "basis": "Single professional-body source, a recommended step (not a requirement); the SIG disclaims a formal APM position; corroborated in part by the RAID example's status column (raid-entry-owner-due-date-status)."
+      },
       "independence": "single"
     },
     {
@@ -136,12 +221,22 @@
       "claim": "A dependency is stated as a deliverable from a named source by a date the team needs it, which distinguishes it from an assumption or constraint.",
       "quote": "Identification of the interdependencies can easily be confused with assumptions and constraints. It should be possible to frame an interdependency in terms of the following statement, “We are dependent on X to deliver Y on date Z in order for us to deliver AA”.",
       "citations": [
-        {"title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)", "author": "APM / INCOSE UK Systems Thinking Specific Interest Group", "publisher": "Association for Project Management", "date": "2017-04", "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf", "accessed": "2026-12-06"}
+        {
+          "title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)",
+          "author": "APM / INCOSE UK Systems Thinking Specific Interest Group",
+          "publisher": "Association for Project Management",
+          "date": "2017-04",
+          "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "professional-body guidance",
       "generated_by": "grow-cookbook research agent",
       "query": "interdependency statement dependent on X to deliver Y on date Z",
-      "trust": {"score": 64, "basis": "Single professional-body source; the due-date part is corroborated by the RAID log's due date column (raid-entry-owner-due-date-status)."},
+      "trust": {
+        "score": 64,
+        "basis": "Single professional-body source; the due-date part is corroborated by the RAID log's due date column (raid-entry-owner-due-date-status)."
+      },
       "independence": "single"
     },
     {
@@ -150,12 +245,22 @@
       "claim": "The date a dependency is needed is agreed with its source to confirm it is achievable, resources included.",
       "quote": "Align and agree timelines through specifying when required and aligning with source of the interdependency to confirm achievability (including resource)",
       "citations": [
-        {"title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)", "author": "APM / INCOSE UK Systems Thinking Specific Interest Group", "publisher": "Association for Project Management", "date": "2017-04", "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf", "accessed": "2026-12-06"}
+        {
+          "title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)",
+          "author": "APM / INCOSE UK Systems Thinking Specific Interest Group",
+          "publisher": "Association for Project Management",
+          "date": "2017-04",
+          "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "professional-body guidance",
       "generated_by": "grow-cookbook research agent",
       "query": "APM interdependency management align and agree timelines with source",
-      "trust": {"score": 62, "basis": "Single professional-body source, stated as a recommended step; no independent publisher found that says the same."},
+      "trust": {
+        "score": 62,
+        "basis": "Single professional-body source, stated as a recommended step; no independent publisher found that says the same."
+      },
       "independence": "single"
     },
     {
@@ -164,14 +269,38 @@
       "claim": "Each dependency has an agreed owner responsible for its management actions and for tracking its progress.",
       "quote": "agreed ownership of management actions | Assigning responsibility is one of the most important elements of a RAID log. Each entry needs a designated owner who will track its progress. | Signoff dependency agreement to include commitments, responsibility and accountability.",
       "citations": [
-        {"title": "Dependency management", "author": "University of Essex Strategic Projects Office", "publisher": "University of Essex", "date": "n.d.", "url": "https://www.essex.ac.uk/staff/strategic-project-delivery/dependency-management", "accessed": "2026-12-06"},
-        {"title": "How to create a RAID log to keep projects organized and on track", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/agile/project-management/raid-log", "accessed": "2026-12-06"},
-        {"title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)", "author": "APM / INCOSE UK Systems Thinking Specific Interest Group", "publisher": "Association for Project Management", "date": "2017-04", "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf", "accessed": "2026-12-06"}
+        {
+          "title": "Dependency management",
+          "author": "University of Essex Strategic Projects Office",
+          "publisher": "University of Essex",
+          "date": "n.d.",
+          "url": "https://www.essex.ac.uk/staff/strategic-project-delivery/dependency-management",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "How to create a RAID log to keep projects organized and on track",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/agile/project-management/raid-log",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)",
+          "author": "APM / INCOSE UK Systems Thinking Specific Interest Group",
+          "publisher": "Association for Project Management",
+          "date": "2017-04",
+          "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "institutional guidance; vendor practice article; professional-body guidance",
       "generated_by": "grow-cookbook research agent",
       "query": "dependency management agreed ownership; RAID log assign owner each entry",
-      "trust": {"score": 80, "basis": "Three independent publishers (University of Essex, Atlassian, APM / INCOSE UK SIG) each call for a named, agreed owner; recommendation strength (should / needs); meets the how-to bar."},
+      "trust": {
+        "score": 80,
+        "basis": "Three independent publishers (University of Essex, Atlassian, APM / INCOSE UK SIG) each call for a named, agreed owner; recommendation strength (should / needs); meets the how-to bar."
+      },
       "independence": "multi-independent"
     },
     {
@@ -180,13 +309,30 @@
       "claim": "A dependency is communicated to the owner of the project or team it depends on, who confirms it and tracks it in their own log, as a signed-off agreement between both sides.",
       "quote": "The dependency should then be communicated with the owner of the project/programme to ensure the receiving project/programme confirms the dependency and tracks it in their dependency log. | Signoff dependency agreement to include commitments, responsibility and accountability.",
       "citations": [
-        {"title": "Dependency management", "author": "University of Essex Strategic Projects Office", "publisher": "University of Essex", "date": "n.d.", "url": "https://www.essex.ac.uk/staff/strategic-project-delivery/dependency-management", "accessed": "2026-12-06"},
-        {"title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)", "author": "APM / INCOSE UK Systems Thinking Specific Interest Group", "publisher": "Association for Project Management", "date": "2017-04", "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf", "accessed": "2026-12-06"}
+        {
+          "title": "Dependency management",
+          "author": "University of Essex Strategic Projects Office",
+          "publisher": "University of Essex",
+          "date": "n.d.",
+          "url": "https://www.essex.ac.uk/staff/strategic-project-delivery/dependency-management",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)",
+          "author": "APM / INCOSE UK Systems Thinking Specific Interest Group",
+          "publisher": "Association for Project Management",
+          "date": "2017-04",
+          "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "institutional guidance; professional-body guidance",
       "generated_by": "grow-cookbook research agent",
       "query": "dependency communicated to owner receiving project confirms dependency log",
-      "trust": {"score": 72, "basis": "Two independent publishers (University of Essex, APM / INCOSE UK SIG) call for the other side's confirmation or sign-off; Essex at should strength; meets the how-to bar."},
+      "trust": {
+        "score": 72,
+        "basis": "Two independent publishers (University of Essex, APM / INCOSE UK SIG) call for the other side's confirmation or sign-off; Essex at should strength; meets the how-to bar."
+      },
       "independence": "multi-independent"
     },
     {
@@ -195,14 +341,38 @@
       "claim": "Dependencies are monitored and managed for their whole life, throughout the project lifecycle.",
       "quote": "Monitor and control throughout life of the interdependency. | Dependencies need to be managed throughout the Project lifecycle | After identifying the dependencies in your project, it’s crucial to manage them throughout the",
       "citations": [
-        {"title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)", "author": "APM / INCOSE UK Systems Thinking Specific Interest Group", "publisher": "Association for Project Management", "date": "2017-04", "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf", "accessed": "2026-12-06"},
-        {"title": "Dependency management", "author": "University of Essex Strategic Projects Office", "publisher": "University of Essex", "date": "n.d.", "url": "https://www.essex.ac.uk/staff/strategic-project-delivery/dependency-management", "accessed": "2026-12-06"},
-        {"title": "Project dependencies: Types & ways to manage them effectively", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/agile/project-management/project-management-dependencies", "accessed": "2026-12-06"}
+        {
+          "title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)",
+          "author": "APM / INCOSE UK Systems Thinking Specific Interest Group",
+          "publisher": "Association for Project Management",
+          "date": "2017-04",
+          "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Dependency management",
+          "author": "University of Essex Strategic Projects Office",
+          "publisher": "University of Essex",
+          "date": "n.d.",
+          "url": "https://www.essex.ac.uk/staff/strategic-project-delivery/dependency-management",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Project dependencies: Types & ways to manage them effectively",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/agile/project-management/project-management-dependencies",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "professional-body guidance; institutional guidance; vendor practice article",
       "generated_by": "grow-cookbook research agent",
       "query": "manage dependencies throughout project lifecycle monitor and control",
-      "trust": {"score": 80, "basis": "Three independent publishers state the whole-life tracking practice; recommendation strength; meets the how-to bar."},
+      "trust": {
+        "score": 80,
+        "basis": "Three independent publishers state the whole-life tracking practice; recommendation strength; meets the how-to bar."
+      },
       "independence": "multi-independent"
     },
     {
@@ -211,14 +381,38 @@
       "claim": "Dependencies are reviewed at regular points such as status meetings, steering reviews, sprint planning and reviews, and again when a change is proposed.",
       "quote": "Dependencies require continual management and should be reviewed at regular points. | Review the entries during project status meetings, steering committee discussions, or sprint planning sessions. | Regular review : Check dependency status during sprint planning and reviews",
       "citations": [
-        {"title": "Dependency management", "author": "University of Essex Strategic Projects Office", "publisher": "University of Essex", "date": "n.d.", "url": "https://www.essex.ac.uk/staff/strategic-project-delivery/dependency-management", "accessed": "2026-12-06"},
-        {"title": "How to create a RAID log to keep projects organized and on track", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/agile/project-management/raid-log", "accessed": "2026-12-06"},
-        {"title": "Track dependencies in Delivery Plans", "author": "Microsoft", "publisher": "Microsoft Learn", "date": "n.d.", "url": "https://learn.microsoft.com/en-us/azure/devops/boards/plans/track-dependencies", "accessed": "2026-12-06"}
+        {
+          "title": "Dependency management",
+          "author": "University of Essex Strategic Projects Office",
+          "publisher": "University of Essex",
+          "date": "n.d.",
+          "url": "https://www.essex.ac.uk/staff/strategic-project-delivery/dependency-management",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "How to create a RAID log to keep projects organized and on track",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/agile/project-management/raid-log",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Track dependencies in Delivery Plans",
+          "author": "Microsoft",
+          "publisher": "Microsoft Learn",
+          "date": "n.d.",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/boards/plans/track-dependencies",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "institutional guidance; vendor practice article; tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "review dependencies regularly status meetings sprint planning; Azure Boards track dependencies delivery plans best practices",
-      "trust": {"score": 82, "basis": "Three independent publishers (University of Essex, Atlassian, Microsoft) recommend regular review at named points; none fixes a cadence; meets the how-to bar."},
+      "trust": {
+        "score": 62,
+        "basis": "Three independent publishers (University of Essex, Atlassian, Microsoft) recommend regular review at named points; none fixes a cadence; meets the how-to bar. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote supports regular review at status meetings, steering, sprint planning and reviews, but not review \"when a change is proposed\". Essex says that in the next sentence (\"If a formal change control is submitted, the dependencies should be reviewed…\"), which is not quoted; lowered 82->62."
+      },
       "independence": "multi-independent"
     },
     {
@@ -227,12 +421,22 @@
       "claim": "Dependencies are included in the team's standard status reports, and changes to them are pushed to the people affected.",
       "quote": "Communication is the key to successful dependency management. Team members need to know when they can begin working on their tasks, who is responsible for dependent tasks, and when things change. Consider a tiered approach to communication, such as including dependencies in your standard project dashboard reports and push-style notices when things change.",
       "citations": [
-        {"title": "Project dependencies: Types & ways to manage them effectively", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/agile/project-management/project-management-dependencies", "accessed": "2026-12-06"}
+        {
+          "title": "Project dependencies: Types & ways to manage them effectively",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/agile/project-management/project-management-dependencies",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "vendor practice article",
       "generated_by": "grow-cookbook research agent",
       "query": "communicate dependency changes status reports project dependencies management",
-      "trust": {"score": 58, "basis": "Single secondary source (a tracker vendor's practice article, advisory 'consider'); Essex's change-control review (dependencies reviewed in the change impact assessment) agrees in part but does not speak to reporting; below multi-source consensus."},
+      "trust": {
+        "score": 58,
+        "basis": "Single secondary source (a tracker vendor's practice article, advisory 'consider'); Essex's change-control review (dependencies reviewed in the change impact assessment) agrees in part but does not speak to reporting; below multi-source consensus."
+      },
       "independence": "single"
     },
     {
@@ -241,13 +445,30 @@
       "claim": "A dependency assessed as a risk is registered on the risk log and acknowledged as a source of risk with a management plan such as mitigation or contingency.",
       "quote": "All dependencies should be registered on the risk log if they are assessed as a risk to the project / programme. | These dependencies should remain under constant review and acknowledged as a source of risk with an associated management plan (e.g. mitigation or contingency).",
       "citations": [
-        {"title": "Dependency management", "author": "University of Essex Strategic Projects Office", "publisher": "University of Essex", "date": "n.d.", "url": "https://www.essex.ac.uk/staff/strategic-project-delivery/dependency-management", "accessed": "2026-12-06"},
-        {"title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)", "author": "APM / INCOSE UK Systems Thinking Specific Interest Group", "publisher": "Association for Project Management", "date": "2017-04", "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf", "accessed": "2026-12-06"}
+        {
+          "title": "Dependency management",
+          "author": "University of Essex Strategic Projects Office",
+          "publisher": "University of Essex",
+          "date": "n.d.",
+          "url": "https://www.essex.ac.uk/staff/strategic-project-delivery/dependency-management",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)",
+          "author": "APM / INCOSE UK Systems Thinking Specific Interest Group",
+          "publisher": "Association for Project Management",
+          "date": "2017-04",
+          "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "institutional guidance; professional-body guidance",
       "generated_by": "grow-cookbook research agent",
       "query": "dependencies registered on risk log assessed as risk; interdependency source of risk mitigation contingency",
-      "trust": {"score": 78, "basis": "Two independent publishers (University of Essex, APM / INCOSE UK SIG) both at should strength; meets the how-to bar."},
+      "trust": {
+        "score": 78,
+        "basis": "Two independent publishers (University of Essex, APM / INCOSE UK SIG) both at should strength; meets the how-to bar."
+      },
       "independence": "multi-independent"
     },
     {
@@ -256,13 +477,30 @@
       "claim": "A threat to a dependency, such as lateness, is fed into risk management and reviewed for its effect on milestones and on the deliverables that wait on it.",
       "quote": "an interdependency management process that a programme might use to understand the impacts of any “threat”, such as an interdependency being late or off-spec, and links in to the programme’s risk management process. | (eg schedule implications to programme milestones) | good dependency management will inform Project progress and help predict knock-on effects of deliverables/products not being delivered when planned.",
       "citations": [
-        {"title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)", "author": "APM / INCOSE UK Systems Thinking Specific Interest Group", "publisher": "Association for Project Management", "date": "2017-04", "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf", "accessed": "2026-12-06"},
-        {"title": "Dependency management", "author": "University of Essex Strategic Projects Office", "publisher": "University of Essex", "date": "n.d.", "url": "https://www.essex.ac.uk/staff/strategic-project-delivery/dependency-management", "accessed": "2026-12-06"}
+        {
+          "title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)",
+          "author": "APM / INCOSE UK Systems Thinking Specific Interest Group",
+          "publisher": "Association for Project Management",
+          "date": "2017-04",
+          "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Dependency management",
+          "author": "University of Essex Strategic Projects Office",
+          "publisher": "University of Essex",
+          "date": "n.d.",
+          "url": "https://www.essex.ac.uk/staff/strategic-project-delivery/dependency-management",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "professional-body guidance; institutional guidance",
       "generated_by": "grow-cookbook research agent",
       "query": "interdependency threat late off-spec programme milestones risk register",
-      "trust": {"score": 70, "basis": "Two independent publishers; APM's milestone review appears in an example process figure rather than a stated rule, so accuracy is reduced; meets the how-to bar."},
+      "trust": {
+        "score": 70,
+        "basis": "Two independent publishers; APM's milestone review appears in an example process figure rather than a stated rule, so accuracy is reduced; meets the how-to bar."
+      },
       "independence": "multi-independent"
     },
     {
@@ -271,13 +509,30 @@
       "claim": "Teams and architecture are organised to minimise the dependencies between teams, so that each team can complete its work without waiting on another.",
       "quote": "Teams are able to complete work without needing fine-grained communication and coordination with people outside the team. | This requires both a technical architecture and an organizational structure that minimizes dependencies and communication overhead. | Nothing kills productivity faster than one team waiting on another team.",
       "citations": [
-        {"title": "Capabilities: Loosely coupled teams", "author": "DORA", "publisher": "DORA (dora.dev)", "date": "n.d.", "url": "https://dora.dev/capabilities/loosely-coupled-teams/", "accessed": "2026-12-06"},
-        {"title": "Key concepts", "author": "Team Topologies", "publisher": "Team Topologies", "date": "n.d.", "url": "https://teamtopologies.com/key-concepts", "accessed": "2026-12-06"}
+        {
+          "title": "Capabilities: Loosely coupled teams",
+          "author": "DORA",
+          "publisher": "DORA (dora.dev)",
+          "date": "n.d.",
+          "url": "https://dora.dev/capabilities/loosely-coupled-teams/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Key concepts",
+          "author": "Team Topologies",
+          "publisher": "Team Topologies",
+          "date": "n.d.",
+          "url": "https://teamtopologies.com/key-concepts",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "research programme capability guide; practitioner framework site",
       "generated_by": "grow-cookbook research agent",
       "query": "loosely coupled teams minimize dependencies DORA; team topologies team dependencies",
-      "trust": {"score": 78, "basis": "Two independent publishers (DORA, Team Topologies), further corroborated by LeSS (less-minimise-dependencies-feature-teams); DORA rests on its survey research but this page does not give the study's sample, so the claim is scored as how-to, not statistical."},
+      "trust": {
+        "score": 78,
+        "basis": "Two independent publishers (DORA, Team Topologies), further corroborated by LeSS (less-minimise-dependencies-feature-teams); DORA rests on its survey research but this page does not give the study's sample, so the claim is scored as how-to, not statistical."
+      },
       "independence": "multi-independent"
     },
     {
@@ -286,12 +541,22 @@
       "claim": "In extreme circumstances a project is re-scoped to remove a difficult dependency, for example by bringing its delivery within the project's control, and solution trading can move a dependency inside the project scope.",
       "quote": "In extreme circumstances, the programme or project may be re-scoped to remove (difficult) interdependencies to reduce risk, e.g. bring the delivery of the interdependency within the control of the project.",
       "citations": [
-        {"title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)", "author": "APM / INCOSE UK Systems Thinking Specific Interest Group", "publisher": "Association for Project Management", "date": "2017-04", "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf", "accessed": "2026-12-06"}
+        {
+          "title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)",
+          "author": "APM / INCOSE UK Systems Thinking Specific Interest Group",
+          "publisher": "Association for Project Management",
+          "date": "2017-04",
+          "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "professional-body guidance",
       "generated_by": "grow-cookbook research agent",
       "query": "re-scope project remove difficult interdependencies",
-      "trust": {"score": 62, "basis": "Single professional-body source, permissive ('may'), matching the rule's MAY; the SIG disclaims a formal APM position."},
+      "trust": {
+        "score": 62,
+        "basis": "Single professional-body source, permissive ('may'), matching the rule's MAY; the SIG disclaims a formal APM position."
+      },
       "independence": "single"
     },
     {
@@ -300,12 +565,22 @@
       "claim": "A RAID log tracks dependencies alongside risks, assumptions and issues, each entry with a description, an owner, a due date and a status, one example status being Blocked.",
       "quote": "A RAID log is a project management tool that tracks risks, assumptions, issues, and dependencies in one place. | Each category is tracked in its own column, with entries assigned to an owner and given a due date and a status.",
       "citations": [
-        {"title": "How to create a RAID log to keep projects organized and on track", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/agile/project-management/raid-log", "accessed": "2026-12-06"}
+        {
+          "title": "How to create a RAID log to keep projects organized and on track",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/agile/project-management/raid-log",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "vendor practice article",
       "generated_by": "grow-cookbook research agent",
       "query": "RAID log dependencies owner due date status",
-      "trust": {"score": 62, "basis": "Single secondary source (a tracker vendor's practice article); describes a widely used tool; the owner, date and status fields are corroborated separately (dependency-has-agreed-owner, dependency-statement-with-need-by-date, tracker-health-on-track-at-risk-off-track)."},
+      "trust": {
+        "score": 42,
+        "basis": "Single secondary source (a tracker vendor's practice article); describes a widely used tool; the owner, date and status fields are corroborated separately (dependency-has-agreed-owner, dependency-statement-with-need-by-date, tracker-health-on-track-at-risk-off-track). Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): Both quoted sentences are verbatim on the Atlassian page, but they cover only owner, due date and status. The claim's \"description\" column and the \"Blocked\" example status appear only in the page's example table (Dependency / \"waiting for design team…\" / Alex / March 22 / Blocked), which is outside the recorded quote; lowered 62->42."
+      },
       "independence": "single"
     },
     {
@@ -314,12 +589,22 @@
       "claim": "GitHub Issues records blocked-by and blocking links between issues and marks blocked issues with a Blocked icon on project boards and the Issues page.",
       "quote": "Issue dependencies let you define issues that are blocked by, or blocking, other work. | Blocked issues are marked with a \"Blocked\" icon on your project boards or repository's Issues page, so you can easily identify bottlenecks.",
       "citations": [
-        {"title": "Creating issue dependencies", "author": "GitHub", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies", "accessed": "2026-12-06"}
+        {
+          "title": "Creating issue dependencies",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "GitHub issue dependencies blocked by documentation",
-      "trust": {"score": 76, "basis": "Primary, current vendor documentation describing its own feature; single publisher, but the feature pattern is corroborated by Linear, Jira and Azure Boards."},
+      "trust": {
+        "score": 76,
+        "basis": "Primary, current vendor documentation describing its own feature; single publisher, but the feature pattern is corroborated by Linear, Jira and Azure Boards."
+      },
       "independence": "single"
     },
     {
@@ -328,12 +613,22 @@
       "claim": "GitHub's own project guidance recommends clearly defining which issues are blocked by, or blocking, other issues.",
       "quote": "To ensure efficient progress, clearly define which issues are blocked by, or blocking, other issues.",
       "citations": [
-        {"title": "Best practices for Projects", "author": "GitHub", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects", "accessed": "2026-12-06"}
+        {
+          "title": "Best practices for Projects",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "GitHub Projects best practices blocked by blocking",
-      "trust": {"score": 72, "basis": "Primary vendor best-practice guidance, recommendation strength; single publisher."},
+      "trust": {
+        "score": 72,
+        "basis": "Primary vendor best-practice guidance, recommendation strength; single publisher."
+      },
       "independence": "single"
     },
     {
@@ -342,12 +637,22 @@
       "claim": "Linear marks issues as blocked by or blocking other issues, shows them with an orange or red flag, and moves the relation under Related once the blocker is resolved.",
       "quote": "If other issues are blocking the current issue, they’ll show up in the issue sidebar with an orange flag under Blocked by . | If the issue is blocking other work, the blocked issues show up in the issue sidebar with a red flag under Blocks . | Once the blocking issue has been resolved, the relationship moves under Related .",
       "citations": [
-        {"title": "Issue properties", "author": "Linear", "publisher": "Linear Docs", "date": "n.d.", "url": "https://linear.app/docs/issue-property", "accessed": "2026-12-06"}
+        {
+          "title": "Issue properties",
+          "author": "Linear",
+          "publisher": "Linear Docs",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/issue-property",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Linear docs issue relations blocked by blocking",
-      "trust": {"score": 76, "basis": "Primary, current vendor documentation of its own feature; single publisher; pattern corroborated by GitHub, Jira and Azure Boards."},
+      "trust": {
+        "score": 76,
+        "basis": "Primary, current vendor documentation of its own feature; single publisher; pattern corroborated by GitHub, Jira and Azure Boards."
+      },
       "independence": "single"
     },
     {
@@ -356,12 +661,22 @@
       "claim": "Jira lets a team flag blocked work: the flag's only value is Impediment, the card shows in yellow, flagged items are visible to the whole space, and a comment can give the reason.",
       "quote": "You can flag a work item to indicate that it's important or blocked. | The flag for a work item is stored in a custom checkbox field called \"Flagged\", which has only one value: Impediment . | You can also add a comment when you're adding a flag to or removing a flag from a work item. You may want to do this to indicate your reason for adding or removing the flag. | Flagged work items are visible to all members of a space .",
       "citations": [
-        {"title": "Flag a work item", "author": "Atlassian", "publisher": "Atlassian Support", "date": "n.d.", "url": "https://support.atlassian.com/jira-software-cloud/docs/flag-an-issue/", "accessed": "2026-12-06"}
+        {
+          "title": "Flag a work item",
+          "author": "Atlassian",
+          "publisher": "Atlassian Support",
+          "date": "n.d.",
+          "url": "https://support.atlassian.com/jira-software-cloud/docs/flag-an-issue/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Jira flag an issue impediment",
-      "trust": {"score": 76, "basis": "Primary, current vendor documentation of its own feature; the reason comment is optional ('may want to'); single publisher."},
+      "trust": {
+        "score": 76,
+        "basis": "Primary, current vendor documentation of its own feature; the reason comment is optional ('may want to'); single publisher."
+      },
       "independence": "single"
     },
     {
@@ -370,13 +685,30 @@
       "claim": "Jira's plans and Program board show dependencies between work items and turn the dependency arrow or chain icon red when a dependency is off track.",
       "quote": "If the arrow turns red, this indicates that the dependency is off-track. | The Program board lets you create, view, and edit dependencies while planning upcoming work. When a work item is part of a dependency, a chain icon appears in the bottom corner of the card.",
       "citations": [
-        {"title": "What is the dependencies view in your plan?", "author": "Atlassian", "publisher": "Atlassian Support", "date": "n.d.", "url": "https://support.atlassian.com/jira-software-cloud/docs/what-is-the-dependencies-report-in-advanced-roadmaps/", "accessed": "2026-12-06"},
-        {"title": "View and manage dependencies on the Program board", "author": "Atlassian", "publisher": "Atlassian Support", "date": "n.d.", "url": "https://support.atlassian.com/jira-software-cloud/docs/view-and-manage-dependencies-on-the-program-board/", "accessed": "2026-12-06"}
+        {
+          "title": "What is the dependencies view in your plan?",
+          "author": "Atlassian",
+          "publisher": "Atlassian Support",
+          "date": "n.d.",
+          "url": "https://support.atlassian.com/jira-software-cloud/docs/what-is-the-dependencies-report-in-advanced-roadmaps/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "View and manage dependencies on the Program board",
+          "author": "Atlassian",
+          "publisher": "Atlassian Support",
+          "date": "n.d.",
+          "url": "https://support.atlassian.com/jira-software-cloud/docs/view-and-manage-dependencies-on-the-program-board/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Jira plans dependencies off track program board",
-      "trust": {"score": 74, "basis": "Primary, current vendor documentation; both pages from one publisher, so single; premium-tier feature."},
+      "trust": {
+        "score": 54,
+        "basis": "Primary, current vendor documentation; both pages from one publisher, so single; premium-tier feature. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote only says a chain icon appears on Program board cards. The claim that the chain icon turns red comes from the next sentence on the same page (\"If the dependency falls off-track, the icon turns red.\"), which the quote leaves out; lowered 74->54."
+      },
       "independence": "single"
     },
     {
@@ -385,12 +717,22 @@
       "claim": "Azure Boards Delivery Plans link dependent work with predecessor / successor links across teams, mark scheduling conflicts red, and recommend addressing red indicators promptly.",
       "quote": "Delivery Plans provide visual dependency tracking for work items linked with Predecessor/Successor relationships. | Dependency conflicts occur when a successor work item is scheduled to complete before its predecessor. These conflicts appear with red indicators in the Dependencies dialog. | Proactive management : Address red dependency indicators promptly to avoid delays",
       "citations": [
-        {"title": "Track dependencies in Delivery Plans", "author": "Microsoft", "publisher": "Microsoft Learn", "date": "n.d.", "url": "https://learn.microsoft.com/en-us/azure/devops/boards/plans/track-dependencies", "accessed": "2026-12-06"}
+        {
+          "title": "Track dependencies in Delivery Plans",
+          "author": "Microsoft",
+          "publisher": "Microsoft Learn",
+          "date": "n.d.",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/boards/plans/track-dependencies",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Azure Boards track dependencies delivery plans predecessor successor",
-      "trust": {"score": 76, "basis": "Primary, current vendor documentation; single publisher; pattern corroborated by Jira and Linear."},
+      "trust": {
+        "score": 56,
+        "basis": "Primary, current vendor documentation; single publisher; pattern corroborated by Jira and Linear. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote supports predecessor/successor links, red conflict indicators and \"address promptly\", but nothing in it says \"across teams\". The page does say it elsewhere (\"manage cross-team dependencies\", \"expand both team rows to see dependency lines across teams\"), outside the quote; lowered 76->56."
+      },
       "independence": "single"
     },
     {
@@ -399,12 +741,22 @@
       "claim": "Linear's project dependencies draw blocking relationships on the timeline and show a violated dependency in red.",
       "quote": "Project dependencies provide a visual depiction of blocking relationships on timeline views. | The blue line depicts a dependency that has not been violated. | The red line is a dependency that has been violated.",
       "citations": [
-        {"title": "Project dependencies", "author": "Linear", "publisher": "Linear Docs", "date": "n.d.", "url": "https://linear.app/docs/project-dependencies", "accessed": "2026-12-06"}
+        {
+          "title": "Project dependencies",
+          "author": "Linear",
+          "publisher": "Linear Docs",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/project-dependencies",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "linear.app docs project dependencies blocked by blocking",
-      "trust": {"score": 74, "basis": "Primary, current vendor documentation; single publisher."},
+      "trust": {
+        "score": 74,
+        "basis": "Primary, current vendor documentation; single publisher."
+      },
       "independence": "single"
     },
     {
@@ -413,13 +765,30 @@
       "claim": "Trackers give project-level status updates a health value from a short set such as On track, At risk and Off track.",
       "quote": "You can set a status, such as \"On track\" or \"At risk\", to allow people to quickly determine the current state of the project. | Select a health indicator— On track, At risk, or Off track —to represent the current state of the Initiative or Project.",
       "citations": [
-        {"title": "Sharing project updates", "author": "GitHub", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/sharing-project-updates", "accessed": "2026-12-06"},
-        {"title": "Initiative and Project updates", "author": "Linear", "publisher": "Linear Docs", "date": "n.d.", "url": "https://linear.app/docs/initiative-and-project-updates", "accessed": "2026-12-06"}
+        {
+          "title": "Sharing project updates",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/sharing-project-updates",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Initiative and Project updates",
+          "author": "Linear",
+          "publisher": "Linear Docs",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/initiative-and-project-updates",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "GitHub project status update on track at risk; Linear project health on track at risk off track",
-      "trust": {"score": 78, "basis": "Two independent vendors' primary documentation agree on the health set; it applies to projects, so its use for a single dependency is an inference."},
+      "trust": {
+        "score": 78,
+        "basis": "Two independent vendors' primary documentation agree on the health set; it applies to projects, so its use for a single dependency is an inference."
+      },
       "independence": "multi-independent"
     },
     {
@@ -428,14 +797,38 @@
       "claim": "Tools and practice articles use different status vocabularies for tracked items (a RAID log's Monitoring / In review / In progress / Blocked, a health set, Jira's single Impediment flag), so no one vocabulary is standard.",
       "quote": "Monitoring | In review | In progress | Blocked | You can set a status, such as \"On track\" or \"At risk\" | which has only one value: Impediment",
       "citations": [
-        {"title": "How to create a RAID log to keep projects organized and on track", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/agile/project-management/raid-log", "accessed": "2026-12-06"},
-        {"title": "Sharing project updates", "author": "GitHub", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/sharing-project-updates", "accessed": "2026-12-06"},
-        {"title": "Flag a work item", "author": "Atlassian", "publisher": "Atlassian Support", "date": "n.d.", "url": "https://support.atlassian.com/jira-software-cloud/docs/flag-an-issue/", "accessed": "2026-12-06"}
+        {
+          "title": "How to create a RAID log to keep projects organized and on track",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/agile/project-management/raid-log",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Sharing project updates",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/sharing-project-updates",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Flag a work item",
+          "author": "Atlassian",
+          "publisher": "Atlassian Support",
+          "date": "n.d.",
+          "url": "https://support.atlassian.com/jira-software-cloud/docs/flag-an-issue/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "vendor practice article; tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "RAID log example status values; project status values on track at risk; Jira flagged impediment",
-      "trust": {"score": 72, "basis": "Two independent publishers (Atlassian, GitHub) each show a different status set; the claim is about absence of a standard, read from what the sources offer."},
+      "trust": {
+        "score": 72,
+        "basis": "Two independent publishers (Atlassian, GitHub) each show a different status set; the claim is about absence of a standard, read from what the sources offer."
+      },
       "independence": "multi-independent"
     },
     {
@@ -444,14 +837,38 @@
       "claim": "Sources classify dependencies by different type schemes (internal / intra / external, inward / outward, mandatory / discretionary, finish-to-start and the other sequencing types), so no one type vocabulary is standard.",
       "quote": "Internal dependencies that are inside a programme | Intra dependencies on other programmes or projects | External dependencies outside the programme environment | type (inward/outward) | as well as mandatory or discretionary | Types include finish-to-start, start-to-start, finish-to-finish, and start-to-finish relationships.",
       "citations": [
-        {"title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)", "author": "APM / INCOSE UK Systems Thinking Specific Interest Group", "publisher": "Association for Project Management", "date": "2017-04", "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf", "accessed": "2026-12-06"},
-        {"title": "How to Properly Map Out Project Dependencies For Better Management", "author": "Jen Bunnell", "publisher": "IEEE Computer Society", "date": "2023-11-14", "url": "https://www.computer.org/publications/tech-news/trends/mapping-project-dependencies/", "accessed": "2026-12-06"},
-        {"title": "Project dependencies: Types & ways to manage them effectively", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/agile/project-management/project-management-dependencies", "accessed": "2026-12-06"}
+        {
+          "title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)",
+          "author": "APM / INCOSE UK Systems Thinking Specific Interest Group",
+          "publisher": "Association for Project Management",
+          "date": "2017-04",
+          "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "How to Properly Map Out Project Dependencies For Better Management",
+          "author": "Jen Bunnell",
+          "publisher": "IEEE Computer Society",
+          "date": "2023-11-14",
+          "url": "https://www.computer.org/publications/tech-news/trends/mapping-project-dependencies/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Project dependencies: Types & ways to manage them effectively",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/agile/project-management/project-management-dependencies",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "professional-body guidance; professional-society article; vendor practice article",
       "generated_by": "grow-cookbook research agent",
       "query": "types of project dependencies internal external mandatory discretionary finish-to-start",
-      "trust": {"score": 74, "basis": "Three independent publishers each give a different type scheme; the claim is about absence of a standard, read from what the sources offer."},
+      "trust": {
+        "score": 74,
+        "basis": "Three independent publishers each give a different type scheme; the claim is about absence of a standard, read from what the sources offer."
+      },
       "independence": "multi-independent"
     },
     {
@@ -460,13 +877,30 @@
       "claim": "Linear reminds owners to post updates on a configurable cadence and marks a project whose update is overdue, turning its health icon grey when it stays overdue; a RAID log not updated regularly must have its outdated statuses reconciled before it is useful again.",
       "quote": "Once enabled, you can customize the frequency of reminders, choosing whether they are sent daily or at a set interval (e.g., weekly or biweekly). | If an update schedule is configured for a project, its health icon will reflect when an update has been missed. Projects that remain overdue for an extended period will have their icon turn grey to indicate inactivity. | If not updated regularly, the team may have to revisit old entries, clarify missing information, and reconcile outdated statuses before the log becomes useful again.",
       "citations": [
-        {"title": "Initiative and Project updates", "author": "Linear", "publisher": "Linear Docs", "date": "n.d.", "url": "https://linear.app/docs/initiative-and-project-updates", "accessed": "2026-12-06"},
-        {"title": "How to create a RAID log to keep projects organized and on track", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/agile/project-management/raid-log", "accessed": "2026-12-06"}
+        {
+          "title": "Initiative and Project updates",
+          "author": "Linear",
+          "publisher": "Linear Docs",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/initiative-and-project-updates",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "How to create a RAID log to keep projects organized and on track",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/agile/project-management/raid-log",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation; vendor practice article",
       "generated_by": "grow-cookbook research agent",
       "query": "Linear project update reminders missed update; RAID log not updated regularly",
-      "trust": {"score": 74, "basis": "Two independent publishers (Linear, Atlassian) treat an overdue update as a stale record; Linear's is a product feature at project level, Atlassian's a practice article."},
+      "trust": {
+        "score": 74,
+        "basis": "Two independent publishers (Linear, Atlassian) treat an overdue update as a stale record; Linear's is a product feature at project level, Atlassian's a practice article."
+      },
       "independence": "multi-independent"
     },
     {
@@ -475,12 +909,22 @@
       "claim": "Teams mark blocked work with a red note giving a brief reason, count the days it stays blocked, and keep resolved blockers rather than throwing them away.",
       "quote": "A common technique used by teams is to add a red Post-it note with a brief reason to the blocked work ticket. | After you resolve these blockers, DON’T THROW THE BLOCKER POST-ITS AWAY! | Make sure each blocker has enough text to remind the team of the cause of the blocker | Capturing the blocked time is important for prioritization of the most impactful blockers. The easiest method for the team is to add a tick mark during each day’s stand-up to count total days blocked.",
       "citations": [
-        {"title": "Using Blocker Clustering, Defect Clustering, and Prioritization for Process Improvement", "author": "Troy Magennis and Klaus Leopold", "publisher": "InfoQ", "date": "2015-06-08", "url": "https://www.infoq.com/articles/blockers-defects-process-improvement/", "accessed": "2026-12-06"}
+        {
+          "title": "Using Blocker Clustering, Defect Clustering, and Prioritization for Process Improvement",
+          "author": "Troy Magennis and Klaus Leopold",
+          "publisher": "InfoQ",
+          "date": "2015-06-08",
+          "url": "https://www.infoq.com/articles/blockers-defects-process-improvement/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "practitioner article",
       "generated_by": "grow-cookbook research agent",
       "query": "blocker clustering red post-it days blocked kanban",
-      "trust": {"score": 60, "basis": "Single secondary practitioner source by recognised Kanban practitioners; no primary source covers blocker records; the reason part is corroborated by Jira's flag comment (jira-flag-impediment)."},
+      "trust": {
+        "score": 60,
+        "basis": "Single secondary practitioner source by recognised Kanban practitioners; no primary source covers blocker records; the reason part is corroborated by Jira's flag comment (jira-flag-impediment)."
+      },
       "independence": "single"
     },
     {
@@ -489,12 +933,22 @@
       "claim": "Resolved blockers are clustered by internal and external causes, then by commonality, and their blocked days tallied to find which kinds recur and cost most.",
       "quote": "The next step for the team is to cluster the blockers by internal and external causes and then group them by some form of commonality. It’s important to tally the total days blocked in each group you’ve formed.",
       "citations": [
-        {"title": "Using Blocker Clustering, Defect Clustering, and Prioritization for Process Improvement", "author": "Troy Magennis and Klaus Leopold", "publisher": "InfoQ", "date": "2015-06-08", "url": "https://www.infoq.com/articles/blockers-defects-process-improvement/", "accessed": "2026-12-06"}
+        {
+          "title": "Using Blocker Clustering, Defect Clustering, and Prioritization for Process Improvement",
+          "author": "Troy Magennis and Klaus Leopold",
+          "publisher": "InfoQ",
+          "date": "2015-06-08",
+          "url": "https://www.infoq.com/articles/blockers-defects-process-improvement/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "practitioner article",
       "generated_by": "grow-cookbook research agent",
       "query": "blocker clustering internal external causes",
-      "trust": {"score": 58, "basis": "Single secondary practitioner source; matches the rule's permissive MAY."},
+      "trust": {
+        "score": 58,
+        "basis": "Single secondary practitioner source; matches the rule's permissive MAY."
+      },
       "independence": "single"
     },
     {
@@ -503,12 +957,22 @@
       "claim": "SAFe's PI Planning identifies cross-team dependencies and produces an ART planning board that reflects feature delivery dates and dependencies.",
       "quote": "identify dependencies, and plan work based on available capacity | an ART planning board that reflects feature delivery dates and dependencies",
       "citations": [
-        {"title": "PI Planning", "author": "Scaled Agile, Inc.", "publisher": "Scaled Agile Framework", "date": "n.d.", "url": "https://framework.scaledagile.com/pi-planning/", "accessed": "2026-12-06"}
+        {
+          "title": "PI Planning",
+          "author": "Scaled Agile, Inc.",
+          "publisher": "Scaled Agile Framework",
+          "date": "n.d.",
+          "url": "https://framework.scaledagile.com/pi-planning/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "method owner's framework guidance",
       "generated_by": "grow-cookbook research agent",
       "query": "SAFe PI planning program board dependencies ART sync escalation",
-      "trust": {"score": 64, "basis": "Primary method-owner source, but the page refuses direct download and is partly behind a login; the quoted fragments come from WebFetch's extraction of the public text, so verifiability is reduced; single."},
+      "trust": {
+        "score": 64,
+        "basis": "Primary method-owner source, but the page refuses direct download and is partly behind a login; the quoted fragments come from WebFetch's extraction of the public text, so verifiability is reduced; single."
+      },
       "independence": "single"
     },
     {
@@ -517,12 +981,22 @@
       "claim": "SAFe's ART Sync is the escalation point for cross-team impediments that teams cannot resolve locally.",
       "quote": "The ART sync serves as the primary escalation point for cross-team impediments. | It serves as an escalation point for operational impediments that teams cannot resolve locally,",
       "citations": [
-        {"title": "ART Sync", "author": "Scaled Agile, Inc.", "publisher": "Scaled Agile Framework", "date": "n.d.", "url": "https://framework.scaledagile.com/art-sync/", "accessed": "2026-12-06"}
+        {
+          "title": "ART Sync",
+          "author": "Scaled Agile, Inc.",
+          "publisher": "Scaled Agile Framework",
+          "date": "n.d.",
+          "url": "https://framework.scaledagile.com/art-sync/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "method owner's framework guidance",
       "generated_by": "grow-cookbook research agent",
       "query": "SAFe ART sync escalation point impediments",
-      "trust": {"score": 64, "basis": "Primary method-owner source read through WebFetch (direct download refused); single; corroborated in kind by the Scrum Guide and PRINCE2's exception path."},
+      "trust": {
+        "score": 64,
+        "basis": "Primary method-owner source read through WebFetch (direct download refused); single; corroborated in kind by the Scrum Guide and PRINCE2's exception path."
+      },
       "independence": "single"
     },
     {
@@ -531,12 +1005,22 @@
       "claim": "In Scrum, the Daily Scrum identifies impediments and the Scrum Master causes their removal.",
       "quote": "Causing the removal of impediments to the Scrum Team’s progress; | Daily Scrums improve communications, identify impediments, promote quick decision-making, and consequently eliminate the need for other meetings.",
       "citations": [
-        {"title": "The 2020 Scrum Guide", "author": "Ken Schwaber and Jeff Sutherland", "publisher": "scrumguides.org", "date": "2020-11", "url": "https://scrumguides.org/scrum-guide.html", "accessed": "2026-12-06"}
+        {
+          "title": "The 2020 Scrum Guide",
+          "author": "Ken Schwaber and Jeff Sutherland",
+          "publisher": "scrumguides.org",
+          "date": "2020-11",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "method owner's guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Scrum Guide 2020 impediments Scrum Master",
-      "trust": {"score": 74, "basis": "Primary method-owner text, current edition; single; speaks to impediments generally, not to dependencies by name."},
+      "trust": {
+        "score": 74,
+        "basis": "Primary method-owner text, current edition; single; speaks to impediments generally, not to dependencies by name."
+      },
       "independence": "single"
     },
     {
@@ -545,12 +1029,22 @@
       "claim": "The Kanban Guide makes unblocking blocked work and keeping items from ageing part of actively managing the workflow, with active items reviewed continuously, at regular intervals, or both.",
       "quote": "Ensuring work items do not age unnecessarily, using the SLE as a reference. Unblocking blocked work. A common practice is for Kanban system members to review the active items regularly. This review can occur continuously, at regular intervals, or through a combination of both.",
       "citations": [
-        {"title": "The Kanban Guide (May 2025)", "author": "Orderly Disruption Limited and Daniel S. Vacanti, Inc.", "publisher": "Kanban Guides", "date": "2025-05-01", "url": "https://kanbanguides.org/the-kanban-guide/2025.5/", "accessed": "2026-12-06"}
+        {
+          "title": "The Kanban Guide (May 2025)",
+          "author": "Orderly Disruption Limited and Daniel S. Vacanti, Inc.",
+          "publisher": "Kanban Guides",
+          "date": "2025-05-01",
+          "url": "https://kanbanguides.org/the-kanban-guide/2025.5/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "method owner's guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Kanban Guide unblocking blocked work review active items",
-      "trust": {"score": 74, "basis": "Primary method-owner text, current edition; single; leaves the review cadence open."},
+      "trust": {
+        "score": 74,
+        "basis": "Primary method-owner text, current edition; single; leaves the review cadence open."
+      },
       "independence": "single"
     },
     {
@@ -559,13 +1053,30 @@
       "claim": "In PRINCE2 an exception arises when a target is forecast to deviate beyond its agreed tolerance, and it is then escalated to the next management level.",
       "quote": "An exception occurs when it’s forecast that the project will deviate beyond agreed tolerance levels. | The project manager escalates issues when it’s clear that any project target will exceed its tolerance. | If an issue that exceeds the tolerance arises, the lower level must notify the level above.",
       "citations": [
-        {"title": "Progress", "author": "Frank Turley", "publisher": "prince2.wiki", "date": "n.d.", "url": "https://prince2.wiki/practices/progress/", "accessed": "2026-12-06"},
-        {"title": "Manage by exception", "author": "Frank Turley", "publisher": "prince2.wiki", "date": "n.d.", "url": "https://prince2.wiki/principles/manage-by-exception/", "accessed": "2026-12-06"}
+        {
+          "title": "Progress",
+          "author": "Frank Turley",
+          "publisher": "prince2.wiki",
+          "date": "n.d.",
+          "url": "https://prince2.wiki/practices/progress/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Manage by exception",
+          "author": "Frank Turley",
+          "publisher": "prince2.wiki",
+          "date": "n.d.",
+          "url": "https://prince2.wiki/principles/manage-by-exception/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "secondary reference summarising a method (PRINCE2)",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 7 progress practice exception escalation tolerance",
-      "trust": {"score": 56, "basis": "Secondary: the PRINCE2 manual (AXELOS / PeopleCert) was not reachable, so this rests on prince2.wiki's summary, both pages by one author (single); a summary of a widely published method."},
+      "trust": {
+        "score": 56,
+        "basis": "Secondary: the PRINCE2 manual (AXELOS / PeopleCert) was not reachable, so this rests on prince2.wiki's summary, both pages by one author (single); a summary of a widely published method."
+      },
       "independence": "single"
     },
     {
@@ -574,12 +1085,22 @@
       "claim": "PRINCE2 sets the tolerance that triggers escalation per project and per level, giving only examples, not a fixed value.",
       "quote": "Tolerances define the acceptable range of deviation from the plan’s target. For example, a project scheduled to take 6 months might have a ±1 month tolerance. | The project board sets the tolerances for each stage.",
       "citations": [
-        {"title": "Progress", "author": "Frank Turley", "publisher": "prince2.wiki", "date": "n.d.", "url": "https://prince2.wiki/practices/progress/", "accessed": "2026-12-06"}
+        {
+          "title": "Progress",
+          "author": "Frank Turley",
+          "publisher": "prince2.wiki",
+          "date": "n.d.",
+          "url": "https://prince2.wiki/practices/progress/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "secondary reference summarising a method (PRINCE2)",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 tolerances time cost escalate project board",
-      "trust": {"score": 54, "basis": "Secondary summary of PRINCE2, single; the manual itself was not reachable."},
+      "trust": {
+        "score": 54,
+        "basis": "Secondary summary of PRINCE2, single; the manual itself was not reachable."
+      },
       "independence": "single"
     },
     {
@@ -588,12 +1109,22 @@
       "claim": "LeSS recommends coordinating directly with the other team, by just talking to it, or by sending a scout to monitor the interface and report back.",
       "quote": "When there is a need for coordination then “just talk” by going to the other team, picking up the phone or, in the worst case, dropping them an email. | A simple coordination method is for teams to explore their environment and send scouts to other teams or other interfaces. The scout monitors the interface and reports back to his team.",
       "citations": [
-        {"title": "Coordination & Integration", "author": "The LeSS Company", "publisher": "less.works", "date": "n.d.", "url": "https://less.works/less/framework/coordination-and-integration", "accessed": "2026-12-06"}
+        {
+          "title": "Coordination & Integration",
+          "author": "The LeSS Company",
+          "publisher": "less.works",
+          "date": "n.d.",
+          "url": "https://less.works/less/framework/coordination-and-integration",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "method owner's framework guidance",
       "generated_by": "grow-cookbook research agent",
       "query": "LeSS coordination just talk scouts",
-      "trust": {"score": 70, "basis": "Primary method-owner guidance; single publisher; scouting a dependency is independently echoed in gunnerson-plan-for-late-dependency."},
+      "trust": {
+        "score": 70,
+        "basis": "Primary method-owner guidance; single publisher; scouting a dependency is independently echoed in gunnerson-plan-for-late-dependency."
+      },
       "independence": "single"
     },
     {
@@ -602,13 +1133,30 @@
       "claim": "LeSS organises feature teams to minimise dependencies between teams, and treats a felt need for a Scrum of Scrums as a sign of unnecessary dependency.",
       "quote": "minimizes dependencies between teams to increase flexibility | dependencies between teams leads to additional planning | A caution: The desire to hold a Scrum of Scrums can be a sign of unnecessary dependency or coordination problems caused by single-function groups and component teams, or by teams not able or willing to identify and do shared work.",
       "citations": [
-        {"title": "Feature Teams", "author": "The LeSS Company", "publisher": "less.works", "date": "n.d.", "url": "https://less.works/less/structure/feature-teams", "accessed": "2026-12-06"},
-        {"title": "Coordination & Integration", "author": "The LeSS Company", "publisher": "less.works", "date": "n.d.", "url": "https://less.works/less/framework/coordination-and-integration", "accessed": "2026-12-06"}
+        {
+          "title": "Feature Teams",
+          "author": "The LeSS Company",
+          "publisher": "less.works",
+          "date": "n.d.",
+          "url": "https://less.works/less/structure/feature-teams",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Coordination & Integration",
+          "author": "The LeSS Company",
+          "publisher": "less.works",
+          "date": "n.d.",
+          "url": "https://less.works/less/framework/coordination-and-integration",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "method owner's framework guidance",
       "generated_by": "grow-cookbook research agent",
       "query": "LeSS feature teams minimize dependencies between teams",
-      "trust": {"score": 70, "basis": "Primary method-owner guidance; both pages one publisher (single); corroborated by DORA and Team Topologies (reduce-dependencies-by-team-design)."},
+      "trust": {
+        "score": 70,
+        "basis": "Primary method-owner guidance; both pages one publisher (single); corroborated by DORA and Team Topologies (reduce-dependencies-by-team-design)."
+      },
       "independence": "single"
     },
     {
@@ -617,12 +1165,22 @@
       "claim": "The common difficulties with dependencies are identifying them, agreeing ownership, and specifying what each is and its need-by date early in the lifecycle.",
       "quote": "The difficulties are: | Identifying the interdependency | Agreeing ownership | Depending on position in lifecycle, it can often be difficult to specify exactly what it is and need by date",
       "citations": [
-        {"title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)", "author": "APM / INCOSE UK Systems Thinking Specific Interest Group", "publisher": "Association for Project Management", "date": "2017-04", "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf", "accessed": "2026-12-06"}
+        {
+          "title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)",
+          "author": "APM / INCOSE UK Systems Thinking Specific Interest Group",
+          "publisher": "Association for Project Management",
+          "date": "2017-04",
+          "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "professional-body guidance",
       "generated_by": "grow-cookbook research agent",
       "query": "interdependency management difficulties agreeing ownership need by date",
-      "trust": {"score": 60, "basis": "Single professional-body source naming practitioners' difficulties; consistent with the late-discovery and ownership points elsewhere but not independently stated in the same words."},
+      "trust": {
+        "score": 60,
+        "basis": "Single professional-body source naming practitioners' difficulties; consistent with the late-discovery and ownership points elsewhere but not independently stated in the same words."
+      },
       "independence": "single"
     },
     {
@@ -631,12 +1189,22 @@
       "claim": "A dependency obvious to some is invisible to others, so a team never assumes everyone knows a dependency's importance.",
       "quote": "A dependency may be obvious to some and not to others, especially if they lack direct involvement with tasks that require the information or output. Regardless of the task's size or output, never assume that everyone knows its importance.",
       "citations": [
-        {"title": "Project dependencies: Types & ways to manage them effectively", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/agile/project-management/project-management-dependencies", "accessed": "2026-12-06"}
+        {
+          "title": "Project dependencies: Types & ways to manage them effectively",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/agile/project-management/project-management-dependencies",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "vendor practice article",
       "generated_by": "grow-cookbook research agent",
       "query": "project dependencies impact never assume everyone knows",
-      "trust": {"score": 56, "basis": "Single secondary vendor article; plausible practitioner advice, not independently corroborated in these words."},
+      "trust": {
+        "score": 56,
+        "basis": "Single secondary vendor article; plausible practitioner advice, not independently corroborated in these words."
+      },
       "independence": "single"
     },
     {
@@ -645,12 +1213,22 @@
       "claim": "A team should plan as if what the other group delivers will be late, broken or incomplete, avoid relying on it until it can be evaluated, and scout it through intermediate drops; most teams wrongly assume the opposite.",
       "quote": "Whether you are doing agile or waterfall (and whether the team you are dependent on is doing agile or waterfall), you should assume that what the other group delivers will be late, broken, and lacking important functionality. | my experience is that the vast majority of teams assume the exact opposite perspective | First, if at all possible, don't take a dependency on anything until it's in a form that you can evaluate for utility and quality.",
       "citations": [
-        {"title": "Taking on dependencies", "author": "Eric Gunnerson", "publisher": "Microsoft Learn (archived MSDN blogs)", "date": "2008-07-08", "url": "https://learn.microsoft.com/en-us/archive/blogs/ericgu/taking-on-dependencies", "accessed": "2026-12-06"}
+        {
+          "title": "Taking on dependencies",
+          "author": "Eric Gunnerson",
+          "publisher": "Microsoft Learn (archived MSDN blogs)",
+          "date": "2008-07-08",
+          "url": "https://learn.microsoft.com/en-us/archive/blogs/ericgu/taking-on-dependencies",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "practitioner blog (archived)",
       "generated_by": "grow-cookbook research agent",
       "query": "cross-team dependencies discovered late common mistakes dependency management agile",
-      "trust": {"score": 46, "basis": "Single practitioner opinion from 2008, experience-based, not corroborated in these words; low on currency and corroboration, so kept as SHOULD advice only."},
+      "trust": {
+        "score": 26,
+        "basis": "Single practitioner opinion from 2008, experience-based, not corroborated in these words; low on currency and corroboration, so kept as SHOULD advice only. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote supports assuming late, broken or incomplete delivery, not depending on it until it can be evaluated, and most teams assuming the opposite. The claim's \"scout it through intermediate drops\" is on the same post (\"monitoring the component's process in intermediate drops… 'scouting' the component\") but not in the quote; lowered 46->26."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -659,12 +1237,22 @@
       "claim": "In a teaching model each team dependency halves the chance of on-time delivery, so a few dependencies make delay likely.",
       "quote": "It often shocks organizations to learn mathematically that each team dependency HALVES the chances of an on-time completion of component or delivery.",
       "citations": [
-        {"title": "Troy Magennis - Solving the Hairy Problem of Team Dependencies", "author": "Hans Samios", "publisher": "Hans Samios' Personal Lean-Agile Knowledge Base", "date": "n.d.", "url": "https://www.hanssamios.com/dokuwiki/troy_magennis_-_solving_the_hairy_problem_of_team_dependencies", "accessed": "2026-12-06"}
+        {
+          "title": "Troy Magennis - Solving the Hairy Problem of Team Dependencies",
+          "author": "Hans Samios",
+          "publisher": "Hans Samios' Personal Lean-Agile Knowledge Base",
+          "date": "n.d.",
+          "url": "https://www.hanssamios.com/dokuwiki/troy_magennis_-_solving_the_hairy_problem_of_team_dependencies",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "personal wiki summary of a conference talk",
       "generated_by": "grow-cookbook research agent",
       "query": "Magennis team dependencies halves chance on-time",
-      "trust": {"score": 32, "basis": "Statistical bar: a teaching model that assumes each dependency is a coin flip, with no study, sample or measure, reported second-hand in a personal wiki; used only as illustration for reducing dependencies, never as a figure."},
+      "trust": {
+        "score": 32,
+        "basis": "Statistical bar: a teaching model that assumes each dependency is a coin flip, with no study, sample or measure, reported second-hand in a personal wiki; used only as illustration for reducing dependencies, never as a figure."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -673,12 +1261,22 @@
       "claim": "An interview study found dependencies on support functions and external entities, more than those between software teams, to be the main sources of delay.",
       "quote": "Based on 17 semi-structured interviews conducted at two Nordic fintech companies, our preliminary findings indicate that dependencies between software teams and support functions, as well as between software teams and external entities, are the primary sources of delays and bottlenecks.",
       "citations": [
-        {"title": "Identifying Critical Dependencies in Large-Scale Continuous Software Engineering", "author": "Anastasiia Tkalich, Eriks Klotins and Nils Brede Moe", "publisher": "arXiv (EASE 2025)", "date": "2025-05-08", "url": "https://arxiv.org/html/2504.21437v3", "accessed": "2026-12-06"}
+        {
+          "title": "Identifying Critical Dependencies in Large-Scale Continuous Software Engineering",
+          "author": "Anastasiia Tkalich, Eriks Klotins and Nils Brede Moe",
+          "publisher": "arXiv (EASE 2025)",
+          "date": "2025-05-08",
+          "url": "https://arxiv.org/html/2504.21437v3",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "academic preprint (qualitative interview study)",
       "generated_by": "grow-cookbook research agent",
       "query": "cross-team dependencies discovered late common mistakes dependency management agile",
-      "trust": {"score": 52, "basis": "Statistical bar: named study, sample (17 interviews, 9 teams, two fintech companies), qualitative coding, preliminary results; authors note limited external validity; single."},
+      "trust": {
+        "score": 52,
+        "basis": "Statistical bar: named study, sample (17 interviews, 9 teams, two fintech companies), qualitative coding, preliminary results; authors note limited external validity; single."
+      },
       "independence": "single"
     },
     {
@@ -687,13 +1285,30 @@
       "claim": "A dependency is easily confused with an assumption; an assumed delivery by another party is given an owner who verifies it, and tested until it is defined as a dependency.",
       "quote": "The assumption should then be tested to see if the statement is valid and increase detail to define the interdependency. | For example, if a team assumes a vendor will deliver a feature by a certain date, assigning an owner to verify that assumption reduces uncertainty later in the project.",
       "citations": [
-        {"title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)", "author": "APM / INCOSE UK Systems Thinking Specific Interest Group", "publisher": "Association for Project Management", "date": "2017-04", "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf", "accessed": "2026-12-06"},
-        {"title": "How to create a RAID log to keep projects organized and on track", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/agile/project-management/raid-log", "accessed": "2026-12-06"}
+        {
+          "title": "Fusion Point Guidance – Interdependency Management (Issue 1.0)",
+          "author": "APM / INCOSE UK Systems Thinking Specific Interest Group",
+          "publisher": "Association for Project Management",
+          "date": "2017-04",
+          "url": "https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "How to create a RAID log to keep projects organized and on track",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/agile/project-management/raid-log",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "professional-body guidance; vendor practice article",
       "generated_by": "grow-cookbook research agent",
       "query": "dependency versus assumption tested; RAID log assumption vendor deliver owner verify",
-      "trust": {"score": 68, "basis": "Two independent publishers (APM / INCOSE UK SIG, Atlassian) both say to test or verify an assumed delivery; recommendation strength."},
+      "trust": {
+        "score": 48,
+        "basis": "Two independent publishers (APM / INCOSE UK SIG, Atlassian) both say to test or verify an assumed delivery; recommendation strength. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote supports giving an assumed vendor delivery an owner and testing it until it is defined as an interdependency. The claim's first element, that a dependency is \"easily confused with an assumption\", is in the APM PDF (\"can easily be confused with assumptions and constraints\") but not in this quote; lowered 68->48."
+      },
       "independence": "multi-independent"
     },
     {
@@ -702,12 +1317,22 @@
       "claim": "A dependency record MUST keep this true: Every dependency has a type and status (claim: dependency-has-type-and-status-prior)",
       "quote": "**dependency-has-type-and-status**: A dependency record MUST keep this true: Every dependency has a type and status (claim: dependency-has-type-and-status-prior)",
       "citations": [
-        {"title": "dependency-tracking (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/dependency-tracking/rules.md", "accessed": "2026-12-06"}
+        {
+          "title": "dependency-tracking (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/dependency-tracking/rules.md",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "prior rule text at base commit f7736c6943a7d03f4426f4cf02638d12b705ddf8",
-      "trust": {"score": 0, "basis": "contradicted on strength: the sources recommend recording a type and a status (document-dependency-type-source-timeline, raid-entry-owner-due-date-status, internal-and-external-dependency-classes) but none requires it, so they support SHOULD, not MUST."},
+      "trust": {
+        "score": 0,
+        "basis": "contradicted on strength: the sources recommend recording a type and a status (document-dependency-type-source-timeline, raid-entry-owner-due-date-status, internal-and-external-dependency-classes) but none requires it, so they support SHOULD, not MUST."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -716,47 +1341,297 @@
       "claim": "A dependency record MUST keep this true: blocked or at-risk dependencies are linked to affected milestones or todos (claim: blocked-dependency-linked-to-affected-work-prior)",
       "quote": "**blocked-dependency-linked-to-affected-work**: A dependency record MUST keep this true: blocked or at-risk dependencies are linked to affected milestones or todos (claim: blocked-dependency-linked-to-affected-work-prior)",
       "citations": [
-        {"title": "dependency-tracking (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/dependency-tracking/rules.md", "accessed": "2026-12-06"}
+        {
+          "title": "dependency-tracking (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/dependency-tracking/rules.md",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "prior rule text at base commit f7736c6943a7d03f4426f4cf02638d12b705ddf8",
-      "trust": {"score": 0, "basis": "contradicted on strength: the sources recommend linking blocked work to what it blocks and reviewing threats against milestones (github-projects-define-blockers, github-issue-dependencies-blocked-icon, linear-blocked-by-flags, azure-delivery-plans-dependency-conflicts, threats-reviewed-against-milestones) but none requires it, so they support SHOULD, not MUST."},
+      "trust": {
+        "score": 0,
+        "basis": "contradicted on strength: the sources recommend linking blocked work to what it blocks and reviewing threats against milestones (github-projects-define-blockers, github-issue-dependencies-blocked-icon, linear-blocked-by-flags, azure-delivery-plans-dependency-conflicts, threats-reviewed-against-milestones) but none requires it, so they support SHOULD, not MUST."
+      },
       "independence": "uncorroborated"
     }
   ],
   "verdicts": [
-    {"rule": "identify-dependencies-during-planning", "verdict": "supported", "claims": ["identify-dependencies-in-planning-with-others", "safe-pi-planning-identifies-dependencies"]},
-    {"rule": "map-internal-and-external-dependencies", "verdict": "supported", "claims": ["internal-and-external-dependency-classes", "dependency-examples-team-approval-vendor", "support-functions-and-external-entities-main-delay"]},
-    {"rule": "dependency-has-type-and-status", "verdict": "contradicted", "claims": ["dependency-has-type-and-status-prior", "document-dependency-type-source-timeline", "raid-entry-owner-due-date-status", "internal-and-external-dependency-classes"]},
-    {"rule": "dependency-owner-agreed-on-both-sides", "verdict": "supported", "claims": ["dependency-has-agreed-owner", "raid-entry-owner-due-date-status", "apm-common-difficulties"]},
-    {"rule": "dependency-confirmed-by-other-side", "verdict": "supported", "claims": ["other-side-confirms-dependency"]},
-    {"rule": "dependency-has-need-by-date", "verdict": "supported", "claims": ["dependency-statement-with-need-by-date", "raid-entry-owner-due-date-status", "apm-common-difficulties"]},
-    {"rule": "need-by-date-agreed-with-source", "verdict": "supported", "claims": ["agree-need-by-date-with-source"]},
-    {"rule": "dependency-status-values", "verdict": "supported", "claims": ["tracker-health-on-track-at-risk-off-track", "raid-entry-owner-due-date-status", "jira-flag-impediment", "linear-blocked-by-flags", "github-issue-dependencies-blocked-icon"]},
-    {"rule": "track-dependency-availability-and-status", "verdict": "supported", "claims": ["manage-dependencies-throughout-lifecycle", "raid-entry-owner-due-date-status", "tracker-health-on-track-at-risk-off-track"]},
-    {"rule": "review-dependencies-at-regular-points", "verdict": "supported", "claims": ["review-dependencies-regularly", "kanban-guide-unblock-and-review"]},
-    {"rule": "stale-status-is-a-signal", "verdict": "supported", "claims": ["linear-update-reminders-and-staleness"]},
-    {"rule": "include-dependencies-in-status-reports", "verdict": "supported", "claims": ["communicate-dependency-changes"]},
-    {"rule": "report-dependency-changes", "verdict": "supported", "claims": ["communicate-dependency-changes"]},
-    {"rule": "flag-at-risk-or-blocked-dependencies", "verdict": "supported", "claims": ["github-issue-dependencies-blocked-icon", "linear-blocked-by-flags", "jira-flag-impediment", "jira-plans-off-track-dependencies", "azure-delivery-plans-dependency-conflicts", "leopold-red-blocker-sticker-days-blocked"]},
-    {"rule": "blocked-dependency-linked-to-affected-work", "verdict": "contradicted", "claims": ["blocked-dependency-linked-to-affected-work-prior", "github-projects-define-blockers", "github-issue-dependencies-blocked-icon", "linear-blocked-by-flags", "azure-delivery-plans-dependency-conflicts", "threats-reviewed-against-milestones"]},
-    {"rule": "record-blocker-reason", "verdict": "supported", "claims": ["leopold-red-blocker-sticker-days-blocked", "jira-flag-impediment"]},
-    {"rule": "count-days-dependency-blocked", "verdict": "supported", "claims": ["leopold-red-blocker-sticker-days-blocked"]},
-    {"rule": "keep-resolved-dependency-blockers", "verdict": "supported", "claims": ["leopold-red-blocker-sticker-days-blocked"]},
-    {"rule": "analyse-resolved-blockers", "verdict": "supported", "claims": ["cluster-blockers-internal-external"]},
-    {"rule": "at-risk-dependency-logged-as-risk", "verdict": "supported", "claims": ["at-risk-dependency-entered-as-risk"]},
-    {"rule": "at-risk-dependency-reviewed-against-milestones", "verdict": "supported", "claims": ["threats-reviewed-against-milestones"]},
-    {"rule": "escalate-unresolved-blocked-dependency", "verdict": "supported", "claims": ["safe-art-sync-escalation-point", "prince2-manage-by-exception", "scrum-guide-impediments", "kanban-guide-unblock-and-review"]},
-    {"rule": "coordinate-directly-with-the-other-team", "verdict": "supported", "claims": ["less-just-talk-and-scouts", "gunnerson-plan-for-late-dependency"]},
-    {"rule": "reduce-dependencies-before-tracking", "verdict": "supported", "claims": ["reduce-dependencies-by-team-design", "less-minimise-dependencies-feature-teams", "each-dependency-halves-on-time-chance"]},
-    {"rule": "rescope-to-remove-difficult-dependency", "verdict": "supported", "claims": ["rescope-to-remove-dependencies"]},
-    {"rule": "escalate-when-forecast-to-miss-need-by-date", "verdict": "new", "claims": ["prince2-manage-by-exception", "azure-delivery-plans-dependency-conflicts", "jira-plans-off-track-dependencies", "linear-project-dependency-violated"]},
-    {"rule": "test-assumed-dependency", "verdict": "new", "claims": ["test-assumed-dependency", "dependency-statement-with-need-by-date", "never-assume-everyone-knows"]},
-    {"rule": "plan-for-late-dependency-delivery", "verdict": "new", "claims": ["gunnerson-plan-for-late-dependency"]},
-    {"rule": "dependency-type-vocabulary", "verdict": "slot", "slot": "dependency-type-vocabulary", "claims": ["dependency-type-taxonomies-vary", "internal-and-external-dependency-classes"]},
-    {"rule": "dependency-status-vocabulary", "verdict": "slot", "slot": "dependency-status-vocabulary", "claims": ["status-vocabularies-vary", "tracker-health-on-track-at-risk-off-track"]},
-    {"rule": "dependency-review-cadence", "verdict": "slot", "slot": "dependency-review-cadence", "claims": ["review-dependencies-regularly", "kanban-guide-unblock-and-review", "linear-update-reminders-and-staleness"]},
-    {"rule": "blocked-dependency-escalation-threshold", "verdict": "slot", "slot": "blocked-dependency-escalation-threshold", "claims": ["prince2-tolerances-set-per-project", "safe-art-sync-escalation-point"]}
+    {
+      "rule": "identify-dependencies-during-planning",
+      "verdict": "supported",
+      "claims": [
+        "identify-dependencies-in-planning-with-others",
+        "safe-pi-planning-identifies-dependencies"
+      ]
+    },
+    {
+      "rule": "map-internal-and-external-dependencies",
+      "verdict": "supported",
+      "claims": [
+        "internal-and-external-dependency-classes",
+        "dependency-examples-team-approval-vendor",
+        "support-functions-and-external-entities-main-delay"
+      ]
+    },
+    {
+      "rule": "dependency-has-type-and-status",
+      "verdict": "contradicted",
+      "claims": [
+        "dependency-has-type-and-status-prior",
+        "document-dependency-type-source-timeline",
+        "raid-entry-owner-due-date-status",
+        "internal-and-external-dependency-classes"
+      ]
+    },
+    {
+      "rule": "dependency-owner-agreed-on-both-sides",
+      "verdict": "supported",
+      "claims": [
+        "dependency-has-agreed-owner",
+        "raid-entry-owner-due-date-status",
+        "apm-common-difficulties"
+      ]
+    },
+    {
+      "rule": "dependency-confirmed-by-other-side",
+      "verdict": "supported",
+      "claims": [
+        "other-side-confirms-dependency"
+      ]
+    },
+    {
+      "rule": "dependency-has-need-by-date",
+      "verdict": "supported",
+      "claims": [
+        "dependency-statement-with-need-by-date",
+        "raid-entry-owner-due-date-status",
+        "apm-common-difficulties"
+      ]
+    },
+    {
+      "rule": "need-by-date-agreed-with-source",
+      "verdict": "supported",
+      "claims": [
+        "agree-need-by-date-with-source"
+      ]
+    },
+    {
+      "rule": "dependency-status-values",
+      "verdict": "supported",
+      "claims": [
+        "tracker-health-on-track-at-risk-off-track",
+        "raid-entry-owner-due-date-status",
+        "jira-flag-impediment",
+        "linear-blocked-by-flags",
+        "github-issue-dependencies-blocked-icon"
+      ]
+    },
+    {
+      "rule": "track-dependency-availability-and-status",
+      "verdict": "supported",
+      "claims": [
+        "manage-dependencies-throughout-lifecycle",
+        "raid-entry-owner-due-date-status",
+        "tracker-health-on-track-at-risk-off-track"
+      ]
+    },
+    {
+      "rule": "review-dependencies-at-regular-points",
+      "verdict": "supported",
+      "claims": [
+        "review-dependencies-regularly",
+        "kanban-guide-unblock-and-review"
+      ]
+    },
+    {
+      "rule": "stale-status-is-a-signal",
+      "verdict": "supported",
+      "claims": [
+        "linear-update-reminders-and-staleness"
+      ]
+    },
+    {
+      "rule": "include-dependencies-in-status-reports",
+      "verdict": "supported",
+      "claims": [
+        "communicate-dependency-changes"
+      ]
+    },
+    {
+      "rule": "report-dependency-changes",
+      "verdict": "supported",
+      "claims": [
+        "communicate-dependency-changes"
+      ]
+    },
+    {
+      "rule": "flag-at-risk-or-blocked-dependencies",
+      "verdict": "supported",
+      "claims": [
+        "github-issue-dependencies-blocked-icon",
+        "linear-blocked-by-flags",
+        "jira-flag-impediment",
+        "jira-plans-off-track-dependencies",
+        "azure-delivery-plans-dependency-conflicts",
+        "leopold-red-blocker-sticker-days-blocked"
+      ]
+    },
+    {
+      "rule": "blocked-dependency-linked-to-affected-work",
+      "verdict": "contradicted",
+      "claims": [
+        "blocked-dependency-linked-to-affected-work-prior",
+        "github-projects-define-blockers",
+        "github-issue-dependencies-blocked-icon",
+        "linear-blocked-by-flags",
+        "azure-delivery-plans-dependency-conflicts",
+        "threats-reviewed-against-milestones"
+      ]
+    },
+    {
+      "rule": "record-blocker-reason",
+      "verdict": "supported",
+      "claims": [
+        "leopold-red-blocker-sticker-days-blocked",
+        "jira-flag-impediment"
+      ]
+    },
+    {
+      "rule": "count-days-dependency-blocked",
+      "verdict": "supported",
+      "claims": [
+        "leopold-red-blocker-sticker-days-blocked"
+      ]
+    },
+    {
+      "rule": "keep-resolved-dependency-blockers",
+      "verdict": "supported",
+      "claims": [
+        "leopold-red-blocker-sticker-days-blocked"
+      ]
+    },
+    {
+      "rule": "analyse-resolved-blockers",
+      "verdict": "supported",
+      "claims": [
+        "cluster-blockers-internal-external"
+      ]
+    },
+    {
+      "rule": "at-risk-dependency-logged-as-risk",
+      "verdict": "supported",
+      "claims": [
+        "at-risk-dependency-entered-as-risk"
+      ]
+    },
+    {
+      "rule": "at-risk-dependency-reviewed-against-milestones",
+      "verdict": "supported",
+      "claims": [
+        "threats-reviewed-against-milestones"
+      ]
+    },
+    {
+      "rule": "escalate-unresolved-blocked-dependency",
+      "verdict": "supported",
+      "claims": [
+        "safe-art-sync-escalation-point",
+        "prince2-manage-by-exception",
+        "scrum-guide-impediments",
+        "kanban-guide-unblock-and-review"
+      ]
+    },
+    {
+      "rule": "coordinate-directly-with-the-other-team",
+      "verdict": "supported",
+      "claims": [
+        "less-just-talk-and-scouts",
+        "gunnerson-plan-for-late-dependency"
+      ]
+    },
+    {
+      "rule": "reduce-dependencies-before-tracking",
+      "verdict": "supported",
+      "claims": [
+        "reduce-dependencies-by-team-design",
+        "less-minimise-dependencies-feature-teams",
+        "each-dependency-halves-on-time-chance"
+      ]
+    },
+    {
+      "rule": "rescope-to-remove-difficult-dependency",
+      "verdict": "supported",
+      "claims": [
+        "rescope-to-remove-dependencies"
+      ]
+    },
+    {
+      "rule": "escalate-when-forecast-to-miss-need-by-date",
+      "verdict": "new",
+      "claims": [
+        "prince2-manage-by-exception",
+        "azure-delivery-plans-dependency-conflicts",
+        "jira-plans-off-track-dependencies",
+        "linear-project-dependency-violated"
+      ]
+    },
+    {
+      "rule": "test-assumed-dependency",
+      "verdict": "new",
+      "claims": [
+        "test-assumed-dependency",
+        "dependency-statement-with-need-by-date",
+        "never-assume-everyone-knows"
+      ]
+    },
+    {
+      "rule": "plan-for-late-dependency-delivery",
+      "verdict": "new",
+      "claims": [
+        "gunnerson-plan-for-late-dependency"
+      ]
+    },
+    {
+      "rule": "dependency-type-vocabulary",
+      "verdict": "slot",
+      "slot": "dependency-type-vocabulary",
+      "claims": [
+        "dependency-type-taxonomies-vary",
+        "internal-and-external-dependency-classes"
+      ]
+    },
+    {
+      "rule": "dependency-status-vocabulary",
+      "verdict": "slot",
+      "slot": "dependency-status-vocabulary",
+      "claims": [
+        "status-vocabularies-vary",
+        "tracker-health-on-track-at-risk-off-track"
+      ]
+    },
+    {
+      "rule": "dependency-review-cadence",
+      "verdict": "slot",
+      "slot": "dependency-review-cadence",
+      "claims": [
+        "review-dependencies-regularly",
+        "kanban-guide-unblock-and-review",
+        "linear-update-reminders-and-staleness"
+      ]
+    },
+    {
+      "rule": "blocked-dependency-escalation-threshold",
+      "verdict": "slot",
+      "slot": "blocked-dependency-escalation-threshold",
+      "claims": [
+        "prince2-tolerances-set-per-project",
+        "safe-art-sync-escalation-point"
+      ]
+    }
   ]
 }

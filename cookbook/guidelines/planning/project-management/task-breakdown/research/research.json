@@ -1658,8 +1658,8 @@
       "generated_by": "grow-cookbook research agent",
       "query": "why pre-assigning tasks in Scrum is a bad idea",
       "trust": {
-        "score": 60,
-        "basis": "Secondary: a trainer's blog on the method body's site, not the Scrum Guide itself; read through WebFetch only (a raw fetch was refused)."
+        "score": 40,
+        "basis": "Secondary: a trainer's blog on the method body's site, not the Scrum Guide itself; read through WebFetch only (a raw fetch was refused). Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote supports only the first half of the claim, that pre-assigning undermines self-management and adaptability. The second half, \"let team members pull work when ready\", is not in the quote. It appears elsewhere on the page as \"Let team members pull work when ready, ensuring a steady flow and focusing on high-priority items.\" It is a trainer's blog post (Paul Grew) on Scrum.org, not the Scrum Guide; lowered 60->40."
       },
       "independence": "single"
     },
@@ -1809,41 +1809,313 @@
     }
   ],
   "verdicts": [
-    {"rule": "break-down-assign-and-prioritize-tasks", "verdict": "supported", "claims": ["refinement-breaks-down-and-sizes", "decompose-to-one-day-or-less", "github-break-large-issues", "github-sub-issues-break-down-work", "linear-break-up-large-estimates"]},
-    {"rule": "work-has-a-responsible-owner", "verdict": "supported", "claims": ["nasa-ram-assigns-responsibility", "prince2-work-package-assigns-products", "asana-work-package-owner"]},
-    {"rule": "breakdown-covers-all-scope", "verdict": "supported", "claims": ["wbs-hundred-percent-rule", "nasa-wbs-defines-all-work", "nasa-wbs-includes-project-management"]},
-    {"rule": "work-package-activities-add-up", "verdict": "supported", "claims": ["wbs-activities-add-up"]},
-    {"rule": "split-into-vertical-slices", "verdict": "supported", "claims": ["split-vertically-not-by-layer", "safe-story-vertical-slice", "wbs-outcomes-not-actions"]},
-    {"rule": "doers-size-their-tasks", "verdict": "supported", "claims": ["developers-size-the-work", "doers-estimate-their-tasks", "decompose-to-one-day-or-less", "developers-own-the-sprint-backlog"]},
-    {"rule": "task-sized-hours-to-a-few-days", "verdict": "supported", "claims": ["decompose-to-one-day-or-less", "small-tasks-hours-to-days", "not-small-enough-is-the-pitfall", "dora-small-batches"]},
-    {"rule": "split-large-estimates", "verdict": "supported", "claims": ["linear-break-up-large-estimates", "small-tasks-hours-to-days", "not-small-enough-is-the-pitfall"]},
-    {"rule": "split-unestimable-tasks", "verdict": "supported", "claims": ["large-chunky-tasks-hide-design", "linear-break-up-large-estimates"]},
-    {"rule": "story-fits-one-iteration", "verdict": "supported", "claims": ["stories-small-enough-for-an-iteration", "pbi-done-within-one-sprint", "stories-few-person-weeks"]},
-    {"rule": "work-package-within-eighty-hours", "verdict": "supported", "claims": ["wbs-eighty-hour-heuristic", "asana-eight-eighty-rule"]},
-    {"rule": "work-package-within-one-reporting-period", "verdict": "supported", "claims": ["wbs-reporting-period-heuristic"]},
-    {"rule": "tasks-specific-and-actionable", "verdict": "supported", "claims": ["task-specific-enough-to-understand", "linear-issue-clear-for-assignee"]},
-    {"rule": "task-states-its-outcome", "verdict": "supported", "claims": ["linear-task-defined-outcome"]},
-    {"rule": "task-serves-its-story", "verdict": "supported", "claims": ["smart-task-relevant"]},
-    {"rule": "task-title-states-the-task", "verdict": "supported", "claims": ["task-title-states-the-task"]},
-    {"rule": "task-names-visible-action", "verdict": "supported", "claims": ["next-action-physical-and-visible"]},
-    {"rule": "task-has-done-test", "verdict": "supported", "claims": ["task-has-a-done-test", "kanban-define-started-and-finished", "scrum-definition-of-done"]},
-    {"rule": "done-test-is-pass-fail", "verdict": "supported", "claims": ["acceptance-criteria-pass-fail", "acceptance-criteria-measurable-not-vague"]},
-    {"rule": "task-has-time-expectation", "verdict": "supported", "claims": ["smart-task-time-boxed"]},
-    {"rule": "started-task-has-one-owner", "verdict": "supported", "claims": ["single-accountable-owner", "assign-when-work-begins", "github-assignees"]},
-    {"rule": "backlog-is-kept-ordered", "verdict": "supported", "claims": ["backlog-is-ordered", "linear-priority-levels", "github-priority-field"]},
-    {"rule": "task-has-assignee-and-priority", "verdict": "contradicted", "claims": ["task-has-assignee-and-priority-prior", "assign-when-work-begins", "pre-assigning-undermines-self-management", "linear-priority-optional", "single-accountable-owner", "backlog-is-ordered"]},
-    {"rule": "link-tasks-to-milestones", "verdict": "supported", "claims": ["github-milestones-track-goal", "github-milestones-group-issues", "nasa-tasks-and-milestones-from-wbs", "linear-issue-in-one-project", "sprint-goal-links-the-work"]},
-    {"rule": "task-milestone-must-exist", "verdict": "unsupported", "claims": ["task-milestone-must-exist-prior"]},
-    {"rule": "identify-blocked-tasks-and-blockers", "verdict": "supported", "claims": ["daily-scrum-identifies-impediments", "kanban-review-active-items", "linear-relations-remove-blockers"]},
-    {"rule": "mark-blocked-tasks", "verdict": "supported", "claims": ["github-blocked-icon", "jira-flag-marks-blocked", "linear-relations-remove-blockers"]},
-    {"rule": "remove-identified-blockers", "verdict": "supported", "claims": ["kanban-unblock-blocked-work", "scrum-master-removes-impediments", "linear-relations-remove-blockers"]},
-    {"rule": "blocker-links-the-blocking-item", "verdict": "supported", "claims": ["trackers-record-blocked-by-links", "github-define-blocked-by", "jira-blocked-by-link", "linear-relations-remove-blockers"]},
-    {"rule": "blocker-states-reason", "verdict": "supported", "claims": ["jira-flag-with-reason", "blocker-note-states-reason"]},
-    {"rule": "blocker-records-dates", "verdict": "supported", "claims": ["blocker-note-records-dates"]},
-    {"rule": "keep-resolved-blockers", "verdict": "supported", "claims": ["keep-resolved-blockers-for-clustering"]},
-    {"rule": "blocked-task-references-blocker", "verdict": "contradicted", "claims": ["blocked-task-references-blocker-prior", "github-define-blocked-by", "jira-flag-with-reason", "blocker-note-states-reason"]},
-    {"rule": "tasks-do-not-overlap", "verdict": "new", "claims": ["wbs-no-overlap", "task-specific-enough-to-understand"]},
-    {"rule": "defer-assignment-until-work-starts", "verdict": "new", "claims": ["assign-when-work-begins", "pre-assigning-undermines-self-management"]},
-    {"rule": "blocker-names-whom-or-what-it-waits-on", "verdict": "new", "claims": ["waiting-for-names-whom", "trackers-record-blocked-by-links", "blocker-note-states-reason"]}
+    {
+      "rule": "break-down-assign-and-prioritize-tasks",
+      "verdict": "supported",
+      "claims": [
+        "refinement-breaks-down-and-sizes",
+        "decompose-to-one-day-or-less",
+        "github-break-large-issues",
+        "github-sub-issues-break-down-work",
+        "linear-break-up-large-estimates"
+      ]
+    },
+    {
+      "rule": "work-has-a-responsible-owner",
+      "verdict": "supported",
+      "claims": [
+        "nasa-ram-assigns-responsibility",
+        "prince2-work-package-assigns-products",
+        "asana-work-package-owner"
+      ]
+    },
+    {
+      "rule": "breakdown-covers-all-scope",
+      "verdict": "supported",
+      "claims": [
+        "wbs-hundred-percent-rule",
+        "nasa-wbs-defines-all-work",
+        "nasa-wbs-includes-project-management"
+      ]
+    },
+    {
+      "rule": "work-package-activities-add-up",
+      "verdict": "supported",
+      "claims": [
+        "wbs-activities-add-up"
+      ]
+    },
+    {
+      "rule": "split-into-vertical-slices",
+      "verdict": "supported",
+      "claims": [
+        "split-vertically-not-by-layer",
+        "safe-story-vertical-slice",
+        "wbs-outcomes-not-actions"
+      ]
+    },
+    {
+      "rule": "doers-size-their-tasks",
+      "verdict": "supported",
+      "claims": [
+        "developers-size-the-work",
+        "doers-estimate-their-tasks",
+        "decompose-to-one-day-or-less",
+        "developers-own-the-sprint-backlog"
+      ]
+    },
+    {
+      "rule": "task-sized-hours-to-a-few-days",
+      "verdict": "supported",
+      "claims": [
+        "decompose-to-one-day-or-less",
+        "small-tasks-hours-to-days",
+        "not-small-enough-is-the-pitfall",
+        "dora-small-batches"
+      ]
+    },
+    {
+      "rule": "split-large-estimates",
+      "verdict": "supported",
+      "claims": [
+        "linear-break-up-large-estimates",
+        "small-tasks-hours-to-days",
+        "not-small-enough-is-the-pitfall"
+      ]
+    },
+    {
+      "rule": "split-unestimable-tasks",
+      "verdict": "supported",
+      "claims": [
+        "large-chunky-tasks-hide-design",
+        "linear-break-up-large-estimates"
+      ]
+    },
+    {
+      "rule": "story-fits-one-iteration",
+      "verdict": "supported",
+      "claims": [
+        "stories-small-enough-for-an-iteration",
+        "pbi-done-within-one-sprint",
+        "stories-few-person-weeks"
+      ]
+    },
+    {
+      "rule": "work-package-within-eighty-hours",
+      "verdict": "supported",
+      "claims": [
+        "wbs-eighty-hour-heuristic",
+        "asana-eight-eighty-rule"
+      ]
+    },
+    {
+      "rule": "work-package-within-one-reporting-period",
+      "verdict": "supported",
+      "claims": [
+        "wbs-reporting-period-heuristic"
+      ]
+    },
+    {
+      "rule": "tasks-specific-and-actionable",
+      "verdict": "supported",
+      "claims": [
+        "task-specific-enough-to-understand",
+        "linear-issue-clear-for-assignee"
+      ]
+    },
+    {
+      "rule": "task-states-its-outcome",
+      "verdict": "supported",
+      "claims": [
+        "linear-task-defined-outcome"
+      ]
+    },
+    {
+      "rule": "task-serves-its-story",
+      "verdict": "supported",
+      "claims": [
+        "smart-task-relevant"
+      ]
+    },
+    {
+      "rule": "task-title-states-the-task",
+      "verdict": "supported",
+      "claims": [
+        "task-title-states-the-task"
+      ]
+    },
+    {
+      "rule": "task-names-visible-action",
+      "verdict": "supported",
+      "claims": [
+        "next-action-physical-and-visible"
+      ]
+    },
+    {
+      "rule": "task-has-done-test",
+      "verdict": "supported",
+      "claims": [
+        "task-has-a-done-test",
+        "kanban-define-started-and-finished",
+        "scrum-definition-of-done"
+      ]
+    },
+    {
+      "rule": "done-test-is-pass-fail",
+      "verdict": "supported",
+      "claims": [
+        "acceptance-criteria-pass-fail",
+        "acceptance-criteria-measurable-not-vague"
+      ]
+    },
+    {
+      "rule": "task-has-time-expectation",
+      "verdict": "supported",
+      "claims": [
+        "smart-task-time-boxed"
+      ]
+    },
+    {
+      "rule": "started-task-has-one-owner",
+      "verdict": "supported",
+      "claims": [
+        "single-accountable-owner",
+        "assign-when-work-begins",
+        "github-assignees"
+      ]
+    },
+    {
+      "rule": "backlog-is-kept-ordered",
+      "verdict": "supported",
+      "claims": [
+        "backlog-is-ordered",
+        "linear-priority-levels",
+        "github-priority-field"
+      ]
+    },
+    {
+      "rule": "task-has-assignee-and-priority",
+      "verdict": "contradicted",
+      "claims": [
+        "task-has-assignee-and-priority-prior",
+        "assign-when-work-begins",
+        "pre-assigning-undermines-self-management",
+        "linear-priority-optional",
+        "single-accountable-owner",
+        "backlog-is-ordered"
+      ]
+    },
+    {
+      "rule": "link-tasks-to-milestones",
+      "verdict": "supported",
+      "claims": [
+        "github-milestones-track-goal",
+        "github-milestones-group-issues",
+        "nasa-tasks-and-milestones-from-wbs",
+        "linear-issue-in-one-project",
+        "sprint-goal-links-the-work"
+      ]
+    },
+    {
+      "rule": "task-milestone-must-exist",
+      "verdict": "unsupported",
+      "claims": [
+        "task-milestone-must-exist-prior"
+      ]
+    },
+    {
+      "rule": "identify-blocked-tasks-and-blockers",
+      "verdict": "supported",
+      "claims": [
+        "daily-scrum-identifies-impediments",
+        "kanban-review-active-items",
+        "linear-relations-remove-blockers"
+      ]
+    },
+    {
+      "rule": "mark-blocked-tasks",
+      "verdict": "supported",
+      "claims": [
+        "github-blocked-icon",
+        "jira-flag-marks-blocked",
+        "linear-relations-remove-blockers"
+      ]
+    },
+    {
+      "rule": "remove-identified-blockers",
+      "verdict": "supported",
+      "claims": [
+        "kanban-unblock-blocked-work",
+        "scrum-master-removes-impediments",
+        "linear-relations-remove-blockers"
+      ]
+    },
+    {
+      "rule": "blocker-links-the-blocking-item",
+      "verdict": "supported",
+      "claims": [
+        "trackers-record-blocked-by-links",
+        "github-define-blocked-by",
+        "jira-blocked-by-link",
+        "linear-relations-remove-blockers"
+      ]
+    },
+    {
+      "rule": "blocker-states-reason",
+      "verdict": "supported",
+      "claims": [
+        "jira-flag-with-reason",
+        "blocker-note-states-reason"
+      ]
+    },
+    {
+      "rule": "blocker-records-dates",
+      "verdict": "supported",
+      "claims": [
+        "blocker-note-records-dates"
+      ]
+    },
+    {
+      "rule": "keep-resolved-blockers",
+      "verdict": "supported",
+      "claims": [
+        "keep-resolved-blockers-for-clustering"
+      ]
+    },
+    {
+      "rule": "blocked-task-references-blocker",
+      "verdict": "contradicted",
+      "claims": [
+        "blocked-task-references-blocker-prior",
+        "github-define-blocked-by",
+        "jira-flag-with-reason",
+        "blocker-note-states-reason"
+      ]
+    },
+    {
+      "rule": "tasks-do-not-overlap",
+      "verdict": "new",
+      "claims": [
+        "wbs-no-overlap",
+        "task-specific-enough-to-understand"
+      ]
+    },
+    {
+      "rule": "defer-assignment-until-work-starts",
+      "verdict": "new",
+      "claims": [
+        "assign-when-work-begins",
+        "pre-assigning-undermines-self-management"
+      ]
+    },
+    {
+      "rule": "blocker-names-whom-or-what-it-waits-on",
+      "verdict": "new",
+      "claims": [
+        "waiting-for-names-whom",
+        "trackers-record-blocked-by-links",
+        "blocker-note-states-reason"
+      ]
+    }
   ]
 }
