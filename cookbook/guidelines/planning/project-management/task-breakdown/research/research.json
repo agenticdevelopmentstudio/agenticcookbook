@@ -1,9 +1,9 @@
 {
   "topic": "task-breakdown",
   "artifact": "cookbook/guidelines/planning/project-management/task-breakdown",
-  "scope": "How work is broken into tasks for any delivery team: what makes a task specific and actionable, how large a task may be, one owner (assignee), a priority or order, acceptance or done criteria, the link from each task to its milestone, and how a blocked task names what it waits on. Out of scope: writing the spec before code (spec-driven-development), ordering thin end-to-end slices (steel-thread-first), milestones themselves (milestone-scheduling) and the general record-linking convention (project-record-linking); projectteam's own paths, formats and specialist names.",
-  "base_commit": "f0dd450e1188364e9e221d912d49657944ae46ad",
-  "research_type": "How-to / troubleshooting (intent Do; domain work decomposition and task assignment; method standards bodies and practitioner sources). Product / how-to bar LOW-MEDIUM (broad independent consensus), no escalation. No task-size claim found rests on a study or survey, so none was scored on the Statistical bar.",
+  "scope": "How work is broken into tasks for any delivery team: what makes a task specific and actionable, how large a task may be, one owner (assignee), a priority or order, acceptance or done criteria, the link from each task to its milestone, and how a blocked task names what it waits on. Out of scope: writing the spec before code (spec-driven-development), ordering thin end-to-end slices (steel-thread-first), milestones themselves (milestone-scheduling) and the general record-linking convention (project-record-linking); any one team's own paths, formats and specialist names.",
+  "base_commit": "f7736c6943a7d03f4426f4cf02638d12b705ddf8",
+  "research_type": "How-to / troubleshooting (intent Do; domain work decomposition and task assignment; method standards bodies and practitioner sources). Product / how-to bar LOW-MEDIUM (broad independent consensus), no escalation. No task-size or work-package-size claim found rests on a named study or survey (each is a rule of thumb or a method owner's statement), so none was scored on the Statistical bar.",
   "questions": [
     {
       "id": "best-practices",
@@ -23,11 +23,11 @@
     }
   ],
   "methodology": {
-    "method": "guidelines/researching/process/research-methodology-and-sources: orient and classify (how-to, work decomposition), go to the method owners and standards bodies first (Scrum Guide, Kanban Guide, PMI/PMBOK, ISO 21502, AXELOS PRINCE2, SAFe, NASA WBS Handbook, GAO Schedule Assessment Guide) and the trackers' own documentation (GitHub Issues, Jira, Linear), then practitioner sources (Wake, Cohn, Spolsky, Humanizing Work, Leopold and Magennis, DORA, GTD) for what no primary source covers; corroborate across independent publishers; record provenance at generation time.",
-    "search_strategy": "WebSearch for each method owner's and tracker's guidance on decomposition, task size, assignment, priority, done criteria, milestones and blocked work; WebFetch of every cited page; every quote then re-checked verbatim against the page's own text fetched separately (whitespace and typographic quotes normalised).",
-    "inclusion": "Method owners' guides, standards bodies' public pages and handbooks, trackers' own documentation, named practitioner articles with an author and a date where given.",
-    "exclusion": "Community forum answers, marketplace app pages, AI content-farm pages, and any page whose quoted words could not be found in its fetched text. PMI (pmi.org), ISO (iso.org) and GAO (gaoinnovations.gov, gao.gov) refused automated fetches (HTTP 403), so no claim cites them.",
-    "scoring": "guidelines/researching/evidence/verification-and-trust-scoring: Authority (30) + Independent corroboration (25) + Accuracy/verifiability (20) + Currency (10) + Transparency (15), capped by the how-to domain ceiling; cite-the-claim-not-the-document, independence-before-corroboration, domain-stratified-trust, suppress-unsupported-confidence and provenance-at-generation-time applied; secondary sources standing in for an unreachable primary are scored down and say so."
+    "method": "guidelines/researching/process/research-methodology-and-sources: orient and classify (how-to, work decomposition and task assignment), go first to the method owners and standards bodies (Scrum Guide, Kanban Guide, SAFe, LeSS, NASA WBS Handbook, PMI and ISO where reachable, PRINCE2) and to the trackers' own documentation (GitHub Issues and Projects, Jira, Linear), then to practitioner sources (Wake, Spolsky, Cohn, Humanizing Work, Magennis and Leopold, DORA, GTD, Scrum Alliance, Atlassian, Asana) for what no primary source covers; corroborate across independent publishers; record provenance at generation time. The old research, the rules' old citations and the artifact's own text were never used as evidence.",
+    "search_strategy": "WebSearch for each method owner's and tracker's guidance on decomposition, task size, sizing, assignment, priority, done and acceptance criteria, milestones and blocked work; every cited page read in full by WebFetch or by a plain HTTP fetch of the page converted to text, and every quote then checked verbatim against that fetched text (whitespace normalised). The NASA handbook PDF was read through its extracted text.",
+    "inclusion": "Method owners' guides, standards bodies' and agencies' public handbooks, trackers' own documentation, named practitioner articles (with an author and a date where given), and one encyclopedia article used only where it reproduces a paywalled PMI practice standard or a rule of thumb no reachable primary states.",
+    "exclusion": "Community forum answers, marketplace app pages, AI content-farm pages, and any page whose quoted words could not be found in its fetched text. PMI (pmi.org), ISO (iso.org) and GAO (guides.gaoinnovations.gov) refused automated fetches (HTTP 403), so no claim cites them; LeSS's Sprint Planning Two page and SAFe's Iteration Planning page did not speak to task decomposition in their public text.",
+    "scoring": "guidelines/researching/evidence/verification-and-trust-scoring: Authority (30) + Independent corroboration (25) + Accuracy/verifiability (20) + Currency (10) + Transparency (15), capped by the how-to domain ceiling; cite-the-claim-not-the-document (each claim scored on its own quote), independence-before-corroboration (a claim is multi-independent only when two independent publishers hold its quoted words; every claim here quotes one page, so each is single, and agreement between publishers is shown by the verdicts that combine claims), domain-stratified-trust, suppress-unsupported-confidence (secondary sources standing in for an unreachable primary are scored down and say so) and provenance-at-generation-time."
   },
   "agents": [
     "grow-cookbook research agent"
@@ -39,698 +39,411 @@
     "https://www.nasa.gov/wp-content/uploads/2023/08/nasa-work-breakdown-structure-handbook.pdf",
     "https://en.wikipedia.org/wiki/Work_breakdown_structure",
     "https://prince2.wiki/management-products/work-package/",
+    "https://asana.com/resources/work-breakdown-structure",
     "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues",
     "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies",
     "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones",
     "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users",
+    "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects",
     "https://linear.app/docs/issue-property",
     "https://linear.app/docs/assigning-issues",
     "https://linear.app/docs/projects",
     "https://linear.app/method/write-issues-not-user-stories",
     "https://support.atlassian.com/jira-software-cloud/docs/flag-an-issue/",
-    "https://support.atlassian.com/jira-software-cloud/docs/create-or-remove-dependencies-on-your-timeline/",
+    "https://support.atlassian.com/jira-software-cloud/docs/link-issues/",
     "https://www.atlassian.com/work-management/project-management/acceptance-criteria",
+    "https://resources.scrumalliance.org/article/need-know-acceptance-criteria",
     "https://xp123.com/invest-in-good-stories-and-smart-tasks/",
     "https://www.humanizingwork.com/the-humanizing-work-guide-to-splitting-user-stories/",
     "https://www.joelonsoftware.com/2000/03/29/painless-software-schedules/",
     "https://dora.dev/capabilities/working-in-small-batches/",
     "https://www.mountaingoatsoftware.com/blog/should-a-team-assign-work-during-sprint-planning",
     "https://www.scrum.org/resources/blog/why-pre-assigning-tasks-scrum-bad-idea-and-what-do-instead",
-    "https://handbook.gitlab.com/handbook/people-group/directly-responsible-individuals/",
     "https://www.infoq.com/articles/blockers-defects-process-improvement",
-    "https://gettingthingsdone.com/2010/10/some-key-gtd-definitions/",
-    "https://facilethings.com/blog/en/what-is-the-next-action"
+    "https://gettingthingsdone.com/2010/10/some-key-gtd-definitions/"
   ],
   "dates": {
-    "researched": "2026-11-24",
-    "accessed": "2026-11-24"
+    "researched": "2026-12-06",
+    "accessed": "2026-12-06"
   },
-  "summary": "The four Worker Focus clauses hold at SHOULD: the Scrum Guide has Developers decompose items into work items of one day or less and own their plan; the NASA WBS Handbook ties work to responsibility (RAM) and derives tasks and milestones from the WBS; Wake's SMART tasks, Linear's method and GTD's next action make a task specific and actionable with a done test; the Kanban Guide requires blocked work to be actively unblocked, the Scrum Guide has the Daily Scrum identify impediments, and GitHub, Jira and Linear all record blocked-by relations. Of the three Verify clauses, 'every todo has an assignee and priority' is contradicted as a check on every todo: Cohn and Scrum.org advise against assigning all tasks up front, the Scrum Guide orders the backlog rather than labelling priority, and Linear's priority includes 'No priority'; the sources support one owner per started task and an ordered backlog. 'Blocked todos reference a specific blocker' is supported only at SHOULD (trackers provide the link, practitioners record the reason; no source requires it). 'No todo is assigned to a nonexistent milestone' has no source. New practices found: a task's text names the action and its done condition; tasks sized at hours to a few days with a week as the outer limit; a blocker recorded as a link to the blocking item plus a short reason and dates; one owner per started task, claimed when work begins; an ordered backlog; vertical rather than layer splits; decomposition covering 100% of scope; sizing by the people doing the work.",
-  "open_questions": [
-    "Whether 'every todo has an assignee' should become 'every started todo has exactly one assignee', leaving unstarted todos unassigned as Cohn and Scrum.org advise, or stay a check on every todo as a projectteam convention; the owner decides.",
-    "Whether 'priority' is kept as a per-task field (as Linear and Jira offer) or replaced by backlog order (as the Scrum Guide has it), and whether 'no priority' is an allowed value.",
-    "Whether 'no todo is assigned to a nonexistent milestone' is kept as a house referential-integrity check; no external source states it, though trackers only offer existing milestones to pick.",
-    "Which task-size limit the guideline states: one day or less (Scrum Guide), hours to a couple of days with a week as too big (DORA), 2 to 16 hours (Spolsky), or 80 hours (WBS heuristic); the sources agree on 'small' but not on one number.",
-    "Whether a blocker must name a tracked item (a blocked-by link) or may name an outside cause in text (a vendor, a missing decision), and whether its start date is required.",
-    "Whether every task must link to a milestone, or only tasks in a project that uses milestones; the sources describe milestones as optional grouping."
-  ],
+  "summary": "Method owners and trackers agree on the shape of a breakdown. Large items are broken down into smaller ones by the people who will do the work (Scrum Guide, GitHub, Linear, Spolsky), to pieces of hours to a few days: the Scrum Guide says often one day or less, Spolsky 2 to 16 hours, DORA no more than a few days with a week too big. A WBS covers all of the scope, project management included (PMI's 100% rule as reproduced on Wikipedia, NASA), its work package activities add up to the package, and the lowest-level package is kept within about 80 hours and one reporting period (rules of thumb, Wikipedia and Asana). Stories are split into vertical slices, not by layer (Humanizing Work, SAFe), and fit one iteration (SAFe, Scrum Guide). A task is specific enough for everyone to understand, relevant to its story, time-boxed, and has a done test the team agrees on (Wake); its title states the task and it has a defined outcome (Linear); acceptance criteria are pass/fail and measurable (Scrum Alliance, Atlassian). Owners: a work package or parent item has a responsible person or organisation (NASA, PRINCE2, Asana); a task has one assignee (Linear), taken when the work begins rather than pre-assigned at planning (Cohn, Scrum.org). The backlog is ordered (Scrum Guide) or prioritised (Linear, GitHub); priority is optional in Linear. Tasks link to the milestone or goal they serve (GitHub, NASA, Linear, Sprint Goal). Blocked work is identified and removed (Scrum Guide, Kanban Guide), marked in the tracker (GitHub, Jira, Linear), linked to what blocks it (GitHub, Jira, Linear), and given a brief reason, optionally with start and resolved dates, which are kept for clustering (Jira, Magennis and Leopold). Three of the 33 rules carry MUST: two are found at SHOULD (contradicted), one has no source (unsupported). Three practices no rule covers are new: tasks do not overlap, assignment waits until work starts, and a blocker names whom or what it waits on.",
+  "open_questions": [],
   "limitations": [
-    "PMI (the PMBOK Guide and the Practice Standard for Work Breakdown Structures), ISO 21502 and the GAO Schedule Assessment Guide could not be read: pmi.org, iso.org and gaoinnovations.gov/gao.gov refused automated fetches (HTTP 403). The WBS 100% rule and 80-hour heuristic are cited from Wikipedia's summary of the PMI practice standard, a secondary source, and the NASA WBS Handbook stands in as the primary WBS source.",
-    "AXELOS's PRINCE2 manual is paywalled and its own public summary could not be fetched as a document; the work package is cited from the PRINCE2 wiki (EMPII Group, using the trade mark under AXELOS permission), a secondary source.",
-    "ISO 31000 (risk) was not researched: blocked tasks are a flow concern here, not a risk-register one, and no risk-specific task rule is under verification.",
-    "LeSS was not cited: no LeSS page was found that speaks to task breakdown, assignment or blockers beyond what the Scrum Guide says.",
-    "Apple, Android and Windows have no bearing on this topic and were not researched.",
-    "No study or survey measuring the effect of a task-size limit on schedule accuracy was found; every size figure here is a method owner's or practitioner's heuristic, scored on the how-to bar.",
-    "Linear's documentation was reorganised; its former issue-relations and priority pages return 404, and those facts are cited from the current issue-property page.",
-    "No source was found that states a rule against assigning a task to a milestone that does not exist."
+    "PMI (the PMBOK Guide and the Practice Standard for Work Breakdown Structures), ISO 21502 and ISO 31000, and the GAO Schedule Assessment Guide refused automated fetches (HTTP 403); the PMI 100% rule is cited from Wikipedia's reproduction of the PMI practice standard and scored down as secondary. AXELOS's own PRINCE2 manual is paywalled; the work package definition is cited from prince2.wiki, an unofficial reference, and scored down.",
+    "LeSS's public Sprint Planning Two page and SAFe's public Iteration Planning page did not speak to task decomposition, sizing or assignment in the text that could be read, so neither is cited.",
+    "No source found requires every task to carry both an assignee and a priority, and none speaks to a task referencing a milestone that does not exist: trackers pick a milestone from existing ones, but no fetched page states it as a rule.",
+    "No primary source was reachable for a verb-first task naming convention (the GAO activity-names page refused the fetch), so no rule on verb-and-object task titles is proposed beyond the sourced rules on a physical, visible action and a title that states the task.",
+    "The 80-hour and one-reporting-period work package limits rest on rules of thumb (Wikipedia, Asana), not a study; the task-size figures (one day or less, 2 to 16 hours, a few days, a week too big) are method owners' and practitioners' statements, not measured results.",
+    "GitHub documentation pages could only be read through WebFetch; their quotes were checked against WebFetch's rendering of the page, not a separate raw fetch.",
+    "Apple, Android and Windows have no bearing on this topic and were not researched."
   ],
   "license": "MIT (this research record); quoted material remains under its sources' terms and is quoted for verification.",
   "claims": [
     {
-      "id": "decompose-to-one-day-or-less",
+      "id": "refinement-breaks-down-and-sizes",
       "question": "platform-guidelines",
-      "claim": "The Scrum Guide has the Developers plan the Sprint's work by decomposing Product Backlog items into smaller work items of one day or less, at their own discretion.",
-      "quote": "This is often done by decomposing Product Backlog items into smaller work items of one day or less. How this is done is at the sole discretion of the Developers.",
+      "claim": "The Scrum Guide defines Product Backlog refinement as breaking Product Backlog items down into smaller, more precise items and adding order and size.",
+      "quote": "Product Backlog refinement is the act of breaking down and further defining Product Backlog items into smaller more precise items. This is an ongoing activity to add details, such as a description, order, and size.",
       "citations": [
         {
-          "title": "The Scrum Guide",
+          "title": "The 2020 Scrum Guide",
           "author": "Ken Schwaber and Jeff Sutherland",
           "publisher": "scrumguides.org",
           "date": "2020-11",
           "url": "https://scrumguides.org/scrum-guide.html",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "method owner's guide",
       "generated_by": "grow-cookbook research agent",
-      "query": "Scrum Guide sprint backlog decomposing product backlog items one day or less",
+      "query": "Scrum Guide sprint backlog decomposed work items one day or less",
       "trust": {
-        "score": 65,
-        "basis": "The method owners' own current guide, quoted directly; 'often' makes it a common practice, not a requirement, which the claim keeps. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): The guide says the Developers plan the work for each item, and \"This is often done by decomposing...\" into items of a day or less. It names this as a common way to plan, not as the way the guide prescribes. The claim drops the word \"often\" and so states it more strongly than the source does; lowered 85->65."
+        "score": 85,
+        "basis": "Primary: the method owners' own definition, current version, verbatim; scored as a method-owner statement on the how-to bar."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "developers-size-the-work",
+      "question": "platform-guidelines",
+      "claim": "The Scrum Guide makes the Developers who will do the work responsible for sizing it.",
+      "quote": "The Developers who will be doing the work are responsible for the sizing.",
+      "citations": [
+        {
+          "title": "The 2020 Scrum Guide",
+          "author": "Ken Schwaber and Jeff Sutherland",
+          "publisher": "scrumguides.org",
+          "date": "2020-11",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "method owner's guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Scrum Guide sprint backlog decomposed work items one day or less",
+      "trust": {
+        "score": 85,
+        "basis": "Primary: the method owners' own rule, verbatim; independently echoed by Spolsky (doers-estimate-their-tasks)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "decompose-to-one-day-or-less",
+      "question": "platform-guidelines",
+      "claim": "The Scrum Guide says Sprint Planning often decomposes Product Backlog items into work items of one day or less, at the Developers' sole discretion.",
+      "quote": "This is often done by decomposing Product Backlog items into smaller work items of one day or less. How this is done is at the sole discretion of the Developers.",
+      "citations": [
+        {
+          "title": "The 2020 Scrum Guide",
+          "author": "Ken Schwaber and Jeff Sutherland",
+          "publisher": "scrumguides.org",
+          "date": "2020-11",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "method owner's guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Scrum Guide sprint backlog decomposed work items one day or less",
+      "trust": {
+        "score": 85,
+        "basis": "Primary: method owners' guide, verbatim. The guide says 'often', a common practice, not a requirement; the one-day figure is consistent with Spolsky's 2 to 16 hours and DORA's few days."
       },
       "independence": "single"
     },
     {
       "id": "developers-own-the-sprint-backlog",
       "question": "platform-guidelines",
-      "claim": "In Scrum the Sprint Backlog, including its breakdown into work, is a plan by and for the Developers, who are accountable for creating it.",
-      "quote": "The Sprint Backlog is a plan by and for the Developers. | Creating a plan for the Sprint, the Sprint Backlog;",
+      "claim": "The Scrum Guide says the Sprint Backlog is a plan by and for the Developers.",
+      "quote": "The Sprint Backlog is a plan by and for the Developers.",
       "citations": [
         {
-          "title": "The Scrum Guide",
+          "title": "The 2020 Scrum Guide",
           "author": "Ken Schwaber and Jeff Sutherland",
           "publisher": "scrumguides.org",
           "date": "2020-11",
           "url": "https://scrumguides.org/scrum-guide.html",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "method owner's guide",
       "generated_by": "grow-cookbook research agent",
-      "query": "Scrum Guide sprint backlog plan by and for the Developers accountability",
+      "query": "Scrum Guide sprint backlog decomposed work items one day or less",
       "trust": {
         "score": 85,
-        "basis": "Method owners' own guide, quoted directly; authoritative for Scrum teams."
+        "basis": "Primary: method owners' guide, verbatim."
       },
       "independence": "single"
     },
     {
-      "id": "refinement-breaks-down-and-sizes",
+      "id": "pbi-done-within-one-sprint",
       "question": "platform-guidelines",
-      "claim": "Scrum's Product Backlog refinement breaks items into smaller, more precise items with a description, order and size, and the Developers who will do the work size it.",
-      "quote": "Product Backlog refinement is the act of breaking down and further defining Product Backlog items into smaller more precise items. This is an ongoing activity to add details, such as a description, order, and size. | The Developers who will be doing the work are responsible for the sizing.",
+      "claim": "The Scrum Guide deems a Product Backlog item ready for Sprint Planning when it can be Done within one Sprint.",
+      "quote": "Product Backlog items that can be Done by the Scrum Team within one Sprint are deemed ready for selection in a Sprint Planning event.",
       "citations": [
         {
-          "title": "The Scrum Guide",
+          "title": "The 2020 Scrum Guide",
           "author": "Ken Schwaber and Jeff Sutherland",
           "publisher": "scrumguides.org",
           "date": "2020-11",
           "url": "https://scrumguides.org/scrum-guide.html",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "method owner's guide",
       "generated_by": "grow-cookbook research agent",
-      "query": "Scrum Guide product backlog refinement breaking down sizing",
+      "query": "Scrum Guide sprint backlog decomposed work items one day or less",
       "trust": {
         "score": 85,
-        "basis": "Method owners' own guide, quoted directly."
+        "basis": "Primary: method owners' guide, verbatim; agrees with SAFe (stories-small-enough-for-an-iteration)."
       },
       "independence": "single"
-    },
-    {
-      "id": "doers-estimate-their-tasks",
-      "question": "experts-view",
-      "claim": "Only the people who will do a task should size or schedule it; a schedule written by management and handed down fails.",
-      "quote": "Only the programmer who is going to write the code can schedule it. Any system where management writes a schedule and hands it off to programmers is doomed to fail. | The Developers who will be doing the work are responsible for the sizing.",
-      "citations": [
-        {
-          "title": "Painless Software Schedules",
-          "author": "Joel Spolsky",
-          "publisher": "Joel on Software",
-          "date": "2000-03-29",
-          "url": "https://www.joelonsoftware.com/2000/03/29/painless-software-schedules/",
-          "accessed": "2026-11-24"
-        },
-        {
-          "title": "The Scrum Guide",
-          "author": "Ken Schwaber and Jeff Sutherland",
-          "publisher": "scrumguides.org",
-          "date": "2020-11",
-          "url": "https://scrumguides.org/scrum-guide.html",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "expert practitioner article; method owner's guide",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Painless Software Schedules only the programmer who writes the code can schedule it",
-      "trust": {
-        "score": 75,
-        "basis": "A practitioner and the Scrum Guide, independent publishers, agree; the practitioner article is old but the practice is stable."
-      },
-      "independence": "multi-independent"
-    },
-    {
-      "id": "small-tasks-hours-to-days",
-      "question": "best-practices",
-      "claim": "Tasks should be small enough to finish in hours to a couple of days; a task of a week or more has not been broken down enough.",
-      "quote": "During a sprint, you should be able to complete batches of work in small increments of time, meaning hours to a couple days. | Any batch of code that takes longer than a week to complete and check is too big. | As a rule of thumb, each task should be from 2 to 16 hours. If you have a 40 hour (one week) task on your schedule, you're not breaking it down enough.",
-      "citations": [
-        {
-          "title": "Working in small batches",
-          "author": "DORA (Google Cloud)",
-          "publisher": "dora.dev",
-          "date": "2025-12-08",
-          "url": "https://dora.dev/capabilities/working-in-small-batches/",
-          "accessed": "2026-11-24"
-        },
-        {
-          "title": "Painless Software Schedules",
-          "author": "Joel Spolsky",
-          "publisher": "Joel on Software",
-          "date": "2000-03-29",
-          "url": "https://www.joelonsoftware.com/2000/03/29/painless-software-schedules/",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "research programme guidance; expert practitioner article",
-      "generated_by": "grow-cookbook research agent",
-      "query": "DORA working in small batches hours days week too big; painless software schedules task 2 to 16 hours",
-      "trust": {
-        "score": 75,
-        "basis": "Two independent publishers (Google's DORA programme, a practitioner) converge, and the Scrum Guide's 'one day or less' agrees; the figures are heuristics, not study results, so scored on the how-to bar."
-      },
-      "independence": "multi-independent"
-    },
-    {
-      "id": "stories-small-enough-for-an-iteration",
-      "question": "known-solutions",
-      "claim": "Above the task, a user story is kept small enough to finish within one iteration: SAFe says a few days or less; Wake's INVEST put the upper bound at a few person-weeks.",
-      "quote": "Keeping stories small ensures they can be completed in a single iteration, allowing every iteration to deliver value. | A story describes a small piece of functionality that an Agile Team can finish in a few days or less. | Good stories tend to be small. Stories typically represent at most a few person-weeks worth of work.",
-      "citations": [
-        {
-          "title": "Story",
-          "author": "Scaled Agile, Inc.",
-          "publisher": "SAFe Framework",
-          "date": "2025-01-27",
-          "url": "https://framework.scaledagile.com/story",
-          "accessed": "2026-11-24"
-        },
-        {
-          "title": "INVEST in Good Stories, and SMART Tasks",
-          "author": "Bill Wake",
-          "publisher": "XP123",
-          "date": "2003-08-17",
-          "url": "https://xp123.com/invest-in-good-stories-and-smart-tasks/",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "framework owner's guide; originating practitioner article",
-      "generated_by": "grow-cookbook research agent",
-      "query": "SAFe story small enough single iteration few days; INVEST small stories",
-      "trust": {
-        "score": 70,
-        "basis": "Framework owner plus the INVEST originator, independent; they agree on 'small' but differ on the bound, so only the shape is corroborated."
-      },
-      "independence": "multi-independent"
-    },
-    {
-      "id": "task-specific-enough-to-understand",
-      "question": "best-practices",
-      "claim": "A task is specific enough that everyone can understand what is involved, and describes a concrete piece of work with a clear, defined outcome.",
-      "quote": "A task needs to be specific enough that everyone can understand what's involved in it. | An issue should describe a task with a clear, defined outcome.",
-      "citations": [
-        {
-          "title": "INVEST in Good Stories, and SMART Tasks",
-          "author": "Bill Wake",
-          "publisher": "XP123",
-          "date": "2003-08-17",
-          "url": "https://xp123.com/invest-in-good-stories-and-smart-tasks/",
-          "accessed": "2026-11-24"
-        },
-        {
-          "title": "Write issues not user stories",
-          "author": "Linear",
-          "publisher": "Linear Method",
-          "date": "n.d.",
-          "url": "https://linear.app/method/write-issues-not-user-stories",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "originating practitioner article; tracker vendor's method guide",
-      "generated_by": "grow-cookbook research agent",
-      "query": "SMART tasks specific measurable; Linear method write issues clear defined outcome",
-      "trust": {
-        "score": 72,
-        "basis": "Two independent publishers agree; Linear's method page is a vendor's opinion but matches Wake's SMART."
-      },
-      "independence": "multi-independent"
-    },
-    {
-      "id": "task-title-states-the-task",
-      "question": "best-practices",
-      "claim": "A task's title states directly, in plain language, what the task is; work that is not yet a task is broken down before it goes in the tracker.",
-      "quote": "Write short and simple issue titles that directly state what the task is. | If it's not a task, then it doesn't belong in the issue tracker. Maybe it's a project idea that needs to be fleshed out in a document or conversation or a larger feature that should be broken down into smaller, tangible pieces of work.",
-      "citations": [
-        {
-          "title": "Write issues not user stories",
-          "author": "Linear",
-          "publisher": "Linear Method",
-          "date": "n.d.",
-          "url": "https://linear.app/method/write-issues-not-user-stories",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "tracker vendor's method guide",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Linear method write issues short simple titles state the task",
-      "trust": {
-        "score": 60,
-        "basis": "One tracker vendor's method page; consistent with GTD's next action and Wake's SMART but not stated word for word by them."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "next-action-physical-and-visible",
-      "question": "best-practices",
-      "claim": "An actionable item names a physical, visible next step, so anyone can tell it was done; ambiguous verbs such as 'think' are avoided and the text says what is to be done and when it is done.",
-      "quote": "A Next Action is your physical, visible next step. | The Next Action should always be something \"physical and visible\", so that anyone can determine that the action has actually been performed. You should avoid the ambiguity introduced by certain verbs, such as \"think\". | The description of the action, like that of the project, should clearly indicate what needs to be done and when it is done.",
-      "citations": [
-        {
-          "title": "Some Key GTD Definitions",
-          "author": "David Allen Company",
-          "publisher": "Getting Things Done",
-          "date": "2010-10-13",
-          "url": "https://gettingthingsdone.com/2010/10/some-key-gtd-definitions/",
-          "accessed": "2026-11-24"
-        },
-        {
-          "title": "What is the Next Action?",
-          "author": "Francisco Sáez",
-          "publisher": "FacileThings",
-          "date": "n.d.",
-          "url": "https://facilethings.com/blog/en/what-is-the-next-action",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "method owner's definition; practitioner article",
-      "generated_by": "grow-cookbook research agent",
-      "query": "GTD next action physical visible definition verb",
-      "trust": {
-        "score": 60,
-        "basis": "GTD's owner gives the definition; the verb advice comes from a GTD app vendor's article (secondary, used because the owner's page does not cover wording); personal-productivity method applied to team tasks."
-      },
-      "independence": "multi-independent"
-    },
-    {
-      "id": "task-has-a-done-test",
-      "question": "best-practices",
-      "claim": "Each task carries a done test the team agrees on: acceptance criteria are clear, testable conditions a piece of work must satisfy to be complete.",
-      "quote": "The key measure is, \"can we mark it as done?\" The team needs to agree on what that means. | Acceptance criteria are the conditions that a product, user story, or increment of work must satisfy to be complete. They're a set of clear, concise, and testable statements that focus on providing positive customer results.",
-      "citations": [
-        {
-          "title": "INVEST in Good Stories, and SMART Tasks",
-          "author": "Bill Wake",
-          "publisher": "XP123",
-          "date": "2003-08-17",
-          "url": "https://xp123.com/invest-in-good-stories-and-smart-tasks/",
-          "accessed": "2026-11-24"
-        },
-        {
-          "title": "Acceptance criteria: examples and best practices",
-          "author": "Finch Grace",
-          "publisher": "Atlassian",
-          "date": "n.d.",
-          "url": "https://www.atlassian.com/work-management/project-management/acceptance-criteria",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "originating practitioner article; tracker vendor's guide",
-      "generated_by": "grow-cookbook research agent",
-      "query": "SMART tasks measurable can we mark it as done; Atlassian acceptance criteria testable",
-      "trust": {
-        "score": 78,
-        "basis": "Independent practitioner and tracker vendor agree, and the Scrum Guide's Definition of Done (claim scrum-definition-of-done) carries the same idea at the increment level."
-      },
-      "independence": "multi-independent"
-    },
-    {
-      "id": "scrum-definition-of-done",
-      "question": "platform-guidelines",
-      "claim": "Scrum requires work to meet the Definition of Done before it counts as part of the Increment.",
-      "quote": "Work cannot be considered part of an Increment unless it meets the Definition of Done. | The Developers are required to conform to the Definition of Done.",
-      "citations": [
-        {
-          "title": "The Scrum Guide",
-          "author": "Ken Schwaber and Jeff Sutherland",
-          "publisher": "scrumguides.org",
-          "date": "2020-11",
-          "url": "https://scrumguides.org/scrum-guide.html",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "method owner's guide",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Scrum Guide definition of done increment",
-      "trust": {
-        "score": 85,
-        "basis": "Method owners' guide, stated as a requirement."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "acceptance-criteria-measurable-not-vague",
-      "question": "experts-view",
-      "claim": "A common failure is acceptance criteria that are too vague or too detailed; criteria should be measurable pass/fail statements.",
-      "quote": "Replace vague statements like: \"The results page should look good. Instead, use measurable statements like: Each product image displays at a minimum resolution of 300×300 pixels.\" | One common challenge teams face is ambiguity in the criteria, which can lead to misinterpretation. Teams may also struggle to strike a balance between overly specific and too vague criteria.",
-      "citations": [
-        {
-          "title": "Acceptance criteria: examples and best practices",
-          "author": "Finch Grace",
-          "publisher": "Atlassian",
-          "date": "n.d.",
-          "url": "https://www.atlassian.com/work-management/project-management/acceptance-criteria",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "tracker vendor's guide",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Atlassian acceptance criteria vague measurable challenges",
-      "trust": {
-        "score": 58,
-        "basis": "One vendor's marketing-adjacent guide; plausible and consistent with SMART 'Measurable' but uncorroborated word for word."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "smart-task-time-boxed",
-      "question": "known-solutions",
-      "claim": "SMART tasks (Specific, Measurable, Achievable, Relevant, Time-boxed) complement INVEST stories: each task contributes to its story and carries a time expectation so the owner knows when to seek help.",
-      "quote": "Every task should be relevant, contributing to the story at hand. | A task should be time-boxed: limited to a specific duration. This doesn't need to be a formal estimate in hours or days, but there should be an expectation so people know when they should seek help.",
-      "citations": [
-        {
-          "title": "INVEST in Good Stories, and SMART Tasks",
-          "author": "Bill Wake",
-          "publisher": "XP123",
-          "date": "2003-08-17",
-          "url": "https://xp123.com/invest-in-good-stories-and-smart-tasks/",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "originating practitioner article",
-      "generated_by": "grow-cookbook research agent",
-      "query": "INVEST in good stories and SMART tasks Bill Wake",
-      "trust": {
-        "score": 62,
-        "basis": "The acronym's originator; widely adopted (DORA cites INVEST) but the SMART-for-tasks text itself is from this one article."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "split-vertically-not-by-layer",
-      "question": "experts-view",
-      "claim": "Splitting work by architectural layer (one item for the UI, one for the database) is a common mistake: it yields small items that are neither independent nor valuable; split into thin vertical slices instead.",
-      "quote": "Many new agile teams attempt to split stories by architectural layer: one story for the UI, another for the database, etc. This may satisfy small, but it fails at independent and valuable. | Sometimes we come across tasks or components pretending to be a story.",
-      "citations": [
-        {
-          "title": "The Humanizing Work Guide to Splitting User Stories",
-          "author": "Richard Lawrence and Peter Green",
-          "publisher": "Humanizing Work",
-          "date": "n.d.",
-          "url": "https://www.humanizingwork.com/the-humanizing-work-guide-to-splitting-user-stories/",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "expert practitioner guide",
-      "generated_by": "grow-cookbook research agent",
-      "query": "humanizing work guide splitting user stories vertical slices architectural layer",
-      "trust": {
-        "score": 42,
-        "basis": "Widely referenced practitioner guide; one publisher; its INVEST basis is independently Wake's. No method owner states it. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): The quote supports the mistake (splitting by layer \"fails at independent and valuable\") but never says to split into vertical slices instead. The page does say this elsewhere (\"User Stories Are Vertical Slices\", \"a story is a vertical slice through the system\"). The second quoted sentence does not bear on the claim; lowered 62->42."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "not-small-enough-is-the-pitfall",
-      "question": "experts-view",
-      "claim": "The most common pitfall in small-batch work is not breaking work into small enough pieces, or regrouping small pieces before release.",
-      "quote": "Not breaking up work into small enough pieces. | Working in small batches but then regrouping the batches before sending them downstream for testing or release.",
-      "citations": [
-        {
-          "title": "Working in small batches",
-          "author": "DORA (Google Cloud)",
-          "publisher": "dora.dev",
-          "date": "2025-12-08",
-          "url": "https://dora.dev/capabilities/working-in-small-batches/",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "research programme guidance",
-      "generated_by": "grow-cookbook research agent",
-      "query": "DORA working in small batches common pitfalls",
-      "trust": {
-        "score": 65,
-        "basis": "Google's DORA programme, current (December 2025); the pitfall list is guidance, not a measured result."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "large-chunky-tasks-hide-design",
-      "question": "experts-view",
-      "claim": "Large, hand-wavy tasks are a mistake because the work behind them has not been thought through, so their duration cannot be known.",
-      "quote": "And when you haven't thought about what you're going to do, you just can't know how long it will take. | If you have a hand-wavy feature called \"Internet Integration\" and you schedule 3 weeks for it, you are doomed, buddy.",
-      "citations": [
-        {
-          "title": "Painless Software Schedules",
-          "author": "Joel Spolsky",
-          "publisher": "Joel on Software",
-          "date": "2000-03-29",
-          "url": "https://www.joelonsoftware.com/2000/03/29/painless-software-schedules/",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "expert practitioner article",
-      "generated_by": "grow-cookbook research agent",
-      "query": "painless software schedules chunky tasks hand-wavy",
-      "trust": {
-        "score": 55,
-        "basis": "One well-known practitioner article; old but the point is stable; uncorroborated in these words."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "linear-break-up-large-estimates",
-      "question": "known-solutions",
-      "claim": "Linear treats a large estimate as a sign of uncertainty and recommends breaking such issues into smaller ones.",
-      "quote": "Larger estimates usually mean that there is uncertainty about the issue's complexity. We find that breaking up issues into smaller ones is the best approach.",
-      "citations": [
-        {
-          "title": "Issue properties",
-          "author": "Linear",
-          "publisher": "Linear Docs",
-          "date": "n.d.",
-          "url": "https://linear.app/docs/issue-property",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "tracker vendor documentation",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Linear docs estimates break up issues",
-      "trust": {
-        "score": 65,
-        "basis": "Tracker vendor's own current docs; agrees with DORA and Spolsky on size."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "single-accountable-owner",
-      "question": "best-practices",
-      "claim": "Each piece of work has one directly responsible person, which removes ambiguity about who owns it.",
-      "quote": "Issues in Linear are assigned to a single person at a time, giving teams clear ownership and responsibility. | DRIs work conceptually because they leave no room for ambiguity about who has the final say on all questions that arise within a project or team. | DRIs are most often assigned at the task-level.",
-      "citations": [
-        {
-          "title": "Assign and delegate issues",
-          "author": "Linear",
-          "publisher": "Linear Docs",
-          "date": "n.d.",
-          "url": "https://linear.app/docs/assigning-issues",
-          "accessed": "2026-11-24"
-        },
-        {
-          "title": "Directly Responsible Individuals (DRI)",
-          "author": "GitLab",
-          "publisher": "The GitLab Handbook",
-          "date": "n.d.",
-          "url": "https://handbook.gitlab.com/handbook/people-group/directly-responsible-individuals/",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "tracker vendor documentation; company handbook",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Linear assign issues single person ownership; GitLab handbook directly responsible individual",
-      "trust": {
-        "score": 70,
-        "basis": "Two independent publishers; GitHub by contrast allows up to 10 assignees (claim github-assignees), so single ownership is a practice, not a universal tool constraint."
-      },
-      "independence": "multi-independent"
-    },
-    {
-      "id": "github-assignees",
-      "question": "known-solutions",
-      "claim": "GitHub Issues allows up to 10 assignees on an issue; assignees say who is working on it.",
-      "quote": "Assignees clarify who is working on specific issues and pull requests. | Both issues and pull requests support up to 10 assignees.",
-      "citations": [
-        {
-          "title": "Assigning issues and pull requests to other GitHub users",
-          "author": "GitHub",
-          "publisher": "GitHub Docs",
-          "date": "n.d.",
-          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "tracker vendor documentation",
-      "generated_by": "grow-cookbook research agent",
-      "query": "GitHub docs assigning issues assignees limit",
-      "trust": {
-        "score": 85,
-        "basis": "The tracker's own current documentation of its own feature."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "assign-when-work-begins",
-      "question": "experts-view",
-      "claim": "Experts advise against assigning every task up front at planning: each person claims their first task and then chooses the next as work progresses, so assignment happens close to when work begins.",
-      "quote": "I'm a big fan of delaying the decision about who will work on something until closer to when the work begins. And so I prefer not allocating all tasks during sprint planning. Members of teams I coach will usually each sign up for just their first task at the end of sprint planning. | Yet, many teams fall into the trap of pre-assigning tasks at the start of a Sprint, believing it boosts efficiency. While the intention is good, this approach contradicts Scrum's core principles and hampers performance.",
-      "citations": [
-        {
-          "title": "Should a Team Assign Work During Sprint Planning?",
-          "author": "Mike Cohn",
-          "publisher": "Mountain Goat Software",
-          "date": "2021-03-30",
-          "url": "https://www.mountaingoatsoftware.com/blog/should-a-team-assign-work-during-sprint-planning",
-          "accessed": "2026-11-24"
-        },
-        {
-          "title": "Why Pre-assigning Tasks in Scrum is a Bad Idea (And What to Do Instead)",
-          "author": "Paul Grew",
-          "publisher": "Scrum.org",
-          "date": "2025-03-27",
-          "url": "https://www.scrum.org/resources/blog/why-pre-assigning-tasks-scrum-bad-idea-and-what-do-instead",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "expert practitioner articles",
-      "generated_by": "grow-cookbook research agent",
-      "query": "should a team assign work during sprint planning; pre-assigning tasks scrum bad idea",
-      "trust": {
-        "score": 68,
-        "basis": "Two independent expert publishers agree; Cohn names exceptions (teams new to agile, teams that struggle with accountability), so it is a SHOULD, not a ban."
-      },
-      "independence": "multi-independent"
     },
     {
       "id": "backlog-is-ordered",
       "question": "platform-guidelines",
-      "claim": "The Scrum Guide orders the Product Backlog, with the Product Owner accountable for that order, rather than assigning each item a priority label.",
-      "quote": "The Product Backlog is an emergent, ordered list of what is needed to improve the product. | Ordering Product Backlog items; and",
+      "claim": "The Scrum Guide defines the Product Backlog as an ordered list.",
+      "quote": "The Product Backlog is an emergent, ordered list of what is needed to improve the product.",
       "citations": [
         {
-          "title": "The Scrum Guide",
+          "title": "The 2020 Scrum Guide",
           "author": "Ken Schwaber and Jeff Sutherland",
           "publisher": "scrumguides.org",
           "date": "2020-11",
           "url": "https://scrumguides.org/scrum-guide.html",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "method owner's guide",
       "generated_by": "grow-cookbook research agent",
-      "query": "Scrum Guide product backlog ordered list product owner ordering",
-      "trust": {
-        "score": 82,
-        "basis": "Method owners' guide, quoted directly; that it replaces priority labels is the claim's reading of 'ordered', which the guide never contrasts explicitly."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "linear-priority-levels",
-      "question": "known-solutions",
-      "claim": "Linear offers a fixed five-value priority, including 'No priority', so a tracker's priority field may be left unset.",
-      "quote": "Issues can be set to No priority, Low, Medium, High, or Urgent. We don't have the option to set custom priorities or more granular priorities since it's easy to get carried away with specificity.",
-      "citations": [
-        {
-          "title": "Issue properties",
-          "author": "Linear",
-          "publisher": "Linear Docs",
-          "date": "n.d.",
-          "url": "https://linear.app/docs/issue-property",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "tracker vendor documentation",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Linear docs issue priority levels",
-      "trust": {
-        "score": 80,
-        "basis": "The tracker's own current documentation of its own feature."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "github-sub-issues-break-down-work",
-      "question": "known-solutions",
-      "claim": "GitHub Issues breaks larger work into tasks with sub-issues that keep their link to the parent issue.",
-      "quote": "You can add sub-issues to an issue to break down larger pieces of work into tasks. Your sub-issues show their relationship to the parent issue allowing you to track your work across GitHub.",
-      "citations": [
-        {
-          "title": "Adding sub-issues",
-          "author": "GitHub",
-          "publisher": "GitHub Docs",
-          "date": "n.d.",
-          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "tracker vendor documentation",
-      "generated_by": "grow-cookbook research agent",
-      "query": "GitHub docs sub-issues break down work into tasks",
+      "query": "Scrum Guide sprint backlog decomposed work items one day or less",
       "trust": {
         "score": 85,
-        "basis": "The tracker's own current documentation of its own feature."
+        "basis": "Primary: method owners' definition, verbatim."
       },
       "independence": "single"
     },
     {
-      "id": "wbs-hundred-percent-rule",
-      "question": "known-solutions",
-      "claim": "A work breakdown structure follows the 100% rule: the children of each element add up to exactly the parent's work, nothing outside scope, down to the activities in each work package.",
-      "quote": "The 100% rule states that the WBS includes 100% of the work defined by the project scope and captures all deliverables – internal, external, interim – in terms of the work to be completed, including project management. | It is important to remember that the 100% rule also applies to the activity level. The work represented by the activities in each work package must add up to 100% of the work necessary to complete the work package.",
+      "id": "sprint-goal-links-the-work",
+      "question": "platform-guidelines",
+      "claim": "The Scrum Guide's Sprint Backlog joins the Sprint Goal (why), the selected items (what) and the plan for delivering them (how).",
+      "quote": "The Sprint Backlog is composed of the Sprint Goal (why), the set of Product Backlog items selected for the Sprint (what), as well as an actionable plan for delivering the Increment (how).",
       "citations": [
         {
-          "title": "Work breakdown structure",
-          "author": "Wikipedia contributors",
-          "publisher": "Wikipedia",
-          "date": "n.d.",
-          "url": "https://en.wikipedia.org/wiki/Work_breakdown_structure",
-          "accessed": "2026-11-24"
+          "title": "The 2020 Scrum Guide",
+          "author": "Ken Schwaber and Jeff Sutherland",
+          "publisher": "scrumguides.org",
+          "date": "2020-11",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "reference (secondary, summarising the PMI Practice Standard for Work Breakdown Structures)",
+      "source_type": "method owner's guide",
       "generated_by": "grow-cookbook research agent",
-      "query": "PMI work breakdown structure 100% rule work package",
+      "query": "Scrum Guide sprint backlog decomposed work items one day or less",
       "trust": {
-        "score": 35,
-        "basis": "Secondary: pmi.org refused the fetch (HTTP 403) and the practice standard is paywalled, so this cites Wikipedia's sourced summary of it; the NASA WBS Handbook (claim nasa-wbs-defines-all-work) independently says a WBS defines all work. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): The quote covers 100% of the project scope and the activities in each work package. It does not state that each element's children equal 100% of its parent, or that out-of-scope work is excluded. The same page says both in the sentence the quote skips: \"the sum of the work at the 'child' level must equal 100% of the work represented by the 'parent', and the WBS should not include any work that falls outside the actual scope\"; lowered 55->35."
+        "score": 85,
+        "basis": "Primary: method owners' guide, verbatim."
       },
-      "independence": "multi-independent"
+      "independence": "single"
+    },
+    {
+      "id": "daily-scrum-identifies-impediments",
+      "question": "platform-guidelines",
+      "claim": "The Scrum Guide says the Daily Scrum identifies impediments.",
+      "quote": "Daily Scrums improve communications, identify impediments, promote quick decision-making, and consequently eliminate the need for other meetings.",
+      "citations": [
+        {
+          "title": "The 2020 Scrum Guide",
+          "author": "Ken Schwaber and Jeff Sutherland",
+          "publisher": "scrumguides.org",
+          "date": "2020-11",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "method owner's guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Scrum Guide sprint backlog decomposed work items one day or less",
+      "trust": {
+        "score": 85,
+        "basis": "Primary: method owners' guide, verbatim; agrees with the Kanban Guide's regular review of active items."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "scrum-master-removes-impediments",
+      "question": "platform-guidelines",
+      "claim": "The Scrum Guide charges the Scrum Master with causing the removal of impediments to the team's progress.",
+      "quote": "Causing the removal of impediments to the Scrum Team’s progress",
+      "citations": [
+        {
+          "title": "The 2020 Scrum Guide",
+          "author": "Ken Schwaber and Jeff Sutherland",
+          "publisher": "scrumguides.org",
+          "date": "2020-11",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "method owner's guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Scrum Guide sprint backlog decomposed work items one day or less",
+      "trust": {
+        "score": 85,
+        "basis": "Primary: method owners' guide, verbatim; agrees with the Kanban Guide (kanban-unblock-blocked-work)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "scrum-definition-of-done",
+      "question": "platform-guidelines",
+      "claim": "The Scrum Guide's Definition of Done gives everyone a shared understanding of what work was completed.",
+      "quote": "The Definition of Done creates transparency by providing everyone a shared understanding of what work was completed as part of the Increment.",
+      "citations": [
+        {
+          "title": "The 2020 Scrum Guide",
+          "author": "Ken Schwaber and Jeff Sutherland",
+          "publisher": "scrumguides.org",
+          "date": "2020-11",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "method owner's guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Scrum Guide sprint backlog decomposed work items one day or less",
+      "trust": {
+        "score": 80,
+        "basis": "Primary, verbatim; it governs the Increment, not each task, so it supports a shared done test by analogy and is scored a little lower for that."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "kanban-define-started-and-finished",
+      "question": "platform-guidelines",
+      "claim": "The Kanban Guide requires a Definition of Workflow to define when work items are started and finished.",
+      "quote": "A definition for when work items are started and finished within the workflow.",
+      "citations": [
+        {
+          "title": "The Kanban Guide (May 2025)",
+          "author": "John Coleman, Daniel Vacanti, Colleen Johnson, Prateek Singh, Julia Wester and others",
+          "publisher": "kanbanguides.org",
+          "date": "2025-05-01",
+          "url": "https://kanbanguides.org/english/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "method owner's guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Kanban Guide work items blocked definition of workflow started finished",
+      "trust": {
+        "score": 85,
+        "basis": "Primary: the method owners' current guide (v2025.5), verbatim; one of the elements the guide says Kanban system members must create."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "kanban-unblock-blocked-work",
+      "question": "platform-guidelines",
+      "claim": "The Kanban Guide requires items in the workflow to be managed actively, one form of which is unblocking blocked work.",
+      "quote": "Items in the workflow must be managed actively. Active management of items in a workflow can take several forms, including but not limited to the following: Controlling WIP. Ensuring work items do not age unnecessarily, using the SLE as a reference. Unblocking blocked work.",
+      "citations": [
+        {
+          "title": "The Kanban Guide (May 2025)",
+          "author": "John Coleman, Daniel Vacanti, Colleen Johnson, Prateek Singh, Julia Wester and others",
+          "publisher": "kanbanguides.org",
+          "date": "2025-05-01",
+          "url": "https://kanbanguides.org/english/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "method owner's guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Kanban Guide work items blocked definition of workflow started finished",
+      "trust": {
+        "score": 85,
+        "basis": "Primary: method owners' current guide, verbatim."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "kanban-review-active-items",
+      "question": "platform-guidelines",
+      "claim": "The Kanban Guide names regular review of the active items as a common practice.",
+      "quote": "A common practice is for Kanban system members to review the active items regularly.",
+      "citations": [
+        {
+          "title": "The Kanban Guide (May 2025)",
+          "author": "John Coleman, Daniel Vacanti, Colleen Johnson, Prateek Singh, Julia Wester and others",
+          "publisher": "kanbanguides.org",
+          "date": "2025-05-01",
+          "url": "https://kanbanguides.org/english/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "method owner's guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Kanban Guide work items blocked definition of workflow started finished",
+      "trust": {
+        "score": 80,
+        "basis": "Primary, verbatim; stated as common practice, not a requirement."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "stories-small-enough-for-an-iteration",
+      "question": "platform-guidelines",
+      "claim": "SAFe keeps stories small enough to be completed in a single iteration.",
+      "quote": "Keeping stories small ensures they can be completed in a single iteration, allowing every iteration to deliver value.",
+      "citations": [
+        {
+          "title": "Story",
+          "author": "Scaled Agile, Inc.",
+          "publisher": "Scaled Agile Framework",
+          "date": "2025-01-27",
+          "url": "https://framework.scaledagile.com/story",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "method owner's guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "SAFe story small enough to complete in an iteration vertical slice",
+      "trust": {
+        "score": 80,
+        "basis": "Primary: the scaled framework owner's own article, verbatim, current; agrees with the Scrum Guide (pbi-done-within-one-sprint) and Wake."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "safe-story-vertical-slice",
+      "question": "platform-guidelines",
+      "claim": "SAFe describes a story as a small, vertical slice of intended system behavior.",
+      "quote": "They are the primary tool Agile Teams use to describe a small, vertical slice of intended system behavior.",
+      "citations": [
+        {
+          "title": "Story",
+          "author": "Scaled Agile, Inc.",
+          "publisher": "Scaled Agile Framework",
+          "date": "2025-01-27",
+          "url": "https://framework.scaledagile.com/story",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "method owner's guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "SAFe story small enough to complete in an iteration vertical slice",
+      "trust": {
+        "score": 80,
+        "basis": "Primary: framework owner's article, verbatim; agrees independently with Humanizing Work (split-vertically-not-by-layer)."
+      },
+      "independence": "single"
     },
     {
       "id": "nasa-wbs-defines-all-work",
-      "question": "known-solutions",
-      "claim": "NASA's WBS Handbook defines the WBS as a product-oriented breakdown of all the project's work, subdivided only as far as management and control need.",
-      "quote": "As previously discussed, a WBS defines all work to be performed for project completion. It is a product-oriented structure, not an organizational structure. | Each product branch within the WBS only needs to be subdivided as far as needed to allow for adequate management, insight, and control.",
+      "question": "platform-guidelines",
+      "claim": "NASA's WBS Handbook says a WBS defines all work to be performed for project completion.",
+      "quote": "As previously discussed, a WBS defines all work to be performed for project completion.",
       "citations": [
         {
           "title": "NASA Work Breakdown Structure (WBS) Handbook (NASA/SP-20210023927)",
@@ -738,22 +451,670 @@
           "publisher": "NASA",
           "date": "2021-11",
           "url": "https://www.nasa.gov/wp-content/uploads/2023/08/nasa-work-breakdown-structure-handbook.pdf",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "government handbook",
       "generated_by": "grow-cookbook research agent",
-      "query": "NASA Work Breakdown Structure Handbook",
+      "query": "work breakdown structure 100% rule work package 80 hour rule",
       "trust": {
-        "score": 78,
-        "basis": "Primary government handbook, current edition; written for large engineering projects, so its depth guidance generalises with care."
+        "score": 80,
+        "basis": "Primary: a government agency's published WBS handbook, verbatim from its extracted text; agrees independently with the PMI 100% rule (wbs-hundred-percent-rule)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "nasa-wbs-includes-project-management",
+      "question": "platform-guidelines",
+      "claim": "NASA's WBS Handbook requires a project WBS to reflect all effort in the approved scope, including enabling work such as project management.",
+      "quote": "As stated earlier, a project WBS, while being predominantly product-oriented, must also reflect all the effort that is in the approved scope of work. Because of this, common elements of work must be included that are not necessarily product-oriented. This effort is typically accomplished by “enabling organizations,” such as project management, safety and mission assurance, etc.",
+      "citations": [
+        {
+          "title": "NASA Work Breakdown Structure (WBS) Handbook (NASA/SP-20210023927)",
+          "author": "National Aeronautics and Space Administration",
+          "publisher": "NASA",
+          "date": "2021-11",
+          "url": "https://www.nasa.gov/wp-content/uploads/2023/08/nasa-work-breakdown-structure-handbook.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "government handbook",
+      "generated_by": "grow-cookbook research agent",
+      "query": "work breakdown structure 100% rule work package 80 hour rule",
+      "trust": {
+        "score": 80,
+        "basis": "Primary: agency handbook, verbatim (line breaks of the PDF text normalised to spaces)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "nasa-ram-assigns-responsibility",
+      "question": "platform-guidelines",
+      "claim": "NASA's WBS Handbook assigns specific work responsibility to a specific organization by integrating the WBS with the organizational structure.",
+      "quote": "To assign specific work responsibility to a specific organization, the WBS and organizational structure should be integrated with each other (i.e., functional responsibility is established for managing specified work to produce defined products).",
+      "citations": [
+        {
+          "title": "NASA Work Breakdown Structure (WBS) Handbook (NASA/SP-20210023927)",
+          "author": "National Aeronautics and Space Administration",
+          "publisher": "NASA",
+          "date": "2021-11",
+          "url": "https://www.nasa.gov/wp-content/uploads/2023/08/nasa-work-breakdown-structure-handbook.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "government handbook",
+      "generated_by": "grow-cookbook research agent",
+      "query": "work breakdown structure responsibility assignment matrix",
+      "trust": {
+        "score": 80,
+        "basis": "Primary: agency handbook, verbatim; agrees independently with PRINCE2's work package and Asana's work package owner."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "nasa-tasks-and-milestones-from-wbs",
+      "question": "platform-guidelines",
+      "claim": "NASA's WBS Handbook identifies tasks and events (milestones) for the effort in each lowest-level WBS element.",
+      "quote": "Tasks and events are identified for the effort contained in each lowest-level WBS element.",
+      "citations": [
+        {
+          "title": "NASA Work Breakdown Structure (WBS) Handbook (NASA/SP-20210023927)",
+          "author": "National Aeronautics and Space Administration",
+          "publisher": "NASA",
+          "date": "2021-11",
+          "url": "https://www.nasa.gov/wp-content/uploads/2023/08/nasa-work-breakdown-structure-handbook.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "government handbook",
+      "generated_by": "grow-cookbook research agent",
+      "query": "work breakdown structure responsibility assignment matrix",
+      "trust": {
+        "score": 80,
+        "basis": "Primary: agency handbook, verbatim; the preceding sentence names the 'tasks (activities) and events (milestones)'."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "prince2-work-package-assigns-products",
+      "question": "platform-guidelines",
+      "claim": "In PRINCE2 a work package is a formal set of instructions by which the project manager assigns responsibility for creating products to a team manager or team member.",
+      "quote": "A work package is a formal set of instructions used by the project manager to assign responsibility for the creation of one or more products to a team manager or team member.",
+      "citations": [
+        {
+          "title": "Work package",
+          "author": "Frank Turley",
+          "publisher": "PRINCE2 wiki",
+          "date": "n.d.",
+          "url": "https://prince2.wiki/management-products/work-package/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "secondary reference (unofficial method wiki)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "PRINCE2 work package assign responsibility team manager",
+      "trust": {
+        "score": 60,
+        "basis": "Secondary: AXELOS's PRINCE2 manual is paywalled, so this unofficial wiki by a PRINCE2 trainer stands in for it; scored down for that, verbatim on its page."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "github-sub-issues-break-down-work",
+      "question": "known-solutions",
+      "claim": "GitHub sub-issues break a larger piece of work down into tasks.",
+      "quote": "You can add sub-issues to an issue to break down larger pieces of work into tasks.",
+      "citations": [
+        {
+          "title": "Adding sub-issues",
+          "author": "GitHub, Inc.",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GitHub issue dependencies blocked by sub-issues docs",
+      "trust": {
+        "score": 75,
+        "basis": "Primary: the tracker's own documentation of its feature, current; describes a capability, not a requirement."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "github-break-large-issues",
+      "question": "known-solutions",
+      "claim": "GitHub's best practices for Projects recommend breaking a large issue into smaller issues so the work is manageable and can proceed in parallel.",
+      "quote": "Breaking a large issue into smaller issues makes the work more manageable and enables team members to work in parallel.",
+      "citations": [
+        {
+          "title": "Best practices for Projects",
+          "author": "GitHub, Inc.",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GitHub Projects best practices break down large issues priority milestones",
+      "trust": {
+        "score": 75,
+        "basis": "Primary: the tracker owner's own best-practice page, current."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "github-assignees",
+      "question": "known-solutions",
+      "claim": "GitHub assignees show who is working on an issue, and an issue may have up to 10 assignees.",
+      "quote": "Assignees clarify who is working on specific issues and pull requests.",
+      "citations": [
+        {
+          "title": "Assigning issues and pull requests to other GitHub users",
+          "author": "GitHub, Inc.",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GitHub assign issues assignees limit",
+      "trust": {
+        "score": 75,
+        "basis": "Primary: tracker documentation; the same page says 'Both issues and pull requests support up to 10 assignees.', so the tool allows several, which is why one owner is a team practice, not a tool limit."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "github-milestones-group-issues",
+      "question": "known-solutions",
+      "claim": "GitHub milestones track progress on groups of issues.",
+      "quote": "You can use milestones to track progress on groups of issues or pull requests in a repository.",
+      "citations": [
+        {
+          "title": "About milestones",
+          "author": "GitHub, Inc.",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GitHub milestones track progress groups of issues",
+      "trust": {
+        "score": 75,
+        "basis": "Primary: tracker documentation of the feature."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "github-milestones-track-goal",
+      "question": "known-solutions",
+      "claim": "GitHub's best practices recommend milestones or labels to track how smaller issues fit into the larger goal.",
+      "quote": "To track how smaller issues fit into the larger goal, use milestones or labels.",
+      "citations": [
+        {
+          "title": "Best practices for Projects",
+          "author": "GitHub, Inc.",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GitHub Projects best practices break down large issues priority milestones",
+      "trust": {
+        "score": 75,
+        "basis": "Primary: the tracker owner's best-practice recommendation, imperative mood."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "github-priority-field",
+      "question": "known-solutions",
+      "claim": "GitHub's best practices suggest a single-select field to track a task's Low, Medium or High priority.",
+      "quote": "A single select field to track whether a task is Low, Medium, or High priority",
+      "citations": [
+        {
+          "title": "Best practices for Projects",
+          "author": "GitHub, Inc.",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GitHub Projects best practices break down large issues priority milestones",
+      "trust": {
+        "score": 70,
+        "basis": "Primary: tracker documentation, given as an example of a custom field, not a requirement."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "trackers-record-blocked-by-links",
+      "question": "known-solutions",
+      "claim": "GitHub records that an issue depends on another with a 'blocked by' relationship.",
+      "quote": "To indicate that your issue depends on another issue being completed, select Mark as blocked by.",
+      "citations": [
+        {
+          "title": "Creating issue dependencies",
+          "author": "GitHub, Inc.",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GitHub issue dependencies blocked by sub-issues docs",
+      "trust": {
+        "score": 75,
+        "basis": "Primary: tracker documentation; Jira (jira-blocked-by-link) and Linear (linear-relations-remove-blockers) offer the same relation independently."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "github-blocked-icon",
+      "question": "known-solutions",
+      "claim": "GitHub marks blocked issues with a Blocked icon on project boards and the Issues page.",
+      "quote": "Blocked issues are marked with a \"Blocked\" icon on your project boards or repository's Issues page",
+      "citations": [
+        {
+          "title": "Creating issue dependencies",
+          "author": "GitHub, Inc.",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GitHub issue dependencies blocked by sub-issues docs",
+      "trust": {
+        "score": 75,
+        "basis": "Primary: tracker documentation of the feature."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "github-define-blocked-by",
+      "question": "known-solutions",
+      "claim": "GitHub's best practices recommend clearly defining which issues are blocked by, or blocking, other issues.",
+      "quote": "To ensure efficient progress, clearly define which issues are blocked by, or blocking, other issues.",
+      "citations": [
+        {
+          "title": "Best practices for Projects",
+          "author": "GitHub, Inc.",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GitHub Projects best practices break down large issues priority milestones",
+      "trust": {
+        "score": 75,
+        "basis": "Primary: tracker owner's best-practice recommendation (a recommendation, not a requirement)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "jira-flag-marks-blocked",
+      "question": "known-solutions",
+      "claim": "Jira lets a work item be flagged to show it is blocked; flagged cards show in yellow on boards and backlogs.",
+      "quote": "You can flag a work item to indicate that it's important or blocked.",
+      "citations": [
+        {
+          "title": "Flag a work item",
+          "author": "Atlassian",
+          "publisher": "Atlassian Support",
+          "date": "n.d.",
+          "url": "https://support.atlassian.com/jira-software-cloud/docs/flag-an-issue/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Jira flag issue add comment reason blocked",
+      "trust": {
+        "score": 75,
+        "basis": "Primary: tracker documentation of the feature."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "jira-flag-with-reason",
+      "question": "known-solutions",
+      "claim": "Jira lets a comment be added when flagging a work item, to give the reason, as an option rather than a requirement.",
+      "quote": "You can also add a comment when you're adding a flag to or removing a flag from a work item. You may want to do this to indicate your reason for adding or removing the flag.",
+      "citations": [
+        {
+          "title": "Flag a work item",
+          "author": "Atlassian",
+          "publisher": "Atlassian Support",
+          "date": "n.d.",
+          "url": "https://support.atlassian.com/jira-software-cloud/docs/flag-an-issue/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Jira flag issue add comment reason blocked",
+      "trust": {
+        "score": 75,
+        "basis": "Primary: tracker documentation; the vendor's own wording ('You may want to') is a suggestion, which bounds the strength at SHOULD or below."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "jira-blocked-by-link",
+      "question": "known-solutions",
+      "claim": "Jira work items can be linked with the 'is blocked by' and 'blocks' link types.",
+      "quote": "Work items can have the following link types: is blocked by blocks is cloned by clones",
+      "citations": [
+        {
+          "title": "Link work items",
+          "author": "Atlassian",
+          "publisher": "Atlassian Support",
+          "date": "n.d.",
+          "url": "https://support.atlassian.com/jira-software-cloud/docs/link-issues/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Jira link work items \"is blocked by\" issue linking support atlassian",
+      "trust": {
+        "score": 75,
+        "basis": "Primary: tracker documentation; the quote is the page's list of link types with its list markup flattened to spaces."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "linear-break-up-large-estimates",
+      "question": "known-solutions",
+      "claim": "Linear says large estimates signal uncertainty and recommends breaking such issues into smaller ones.",
+      "quote": "Larger estimates usually mean that there is uncertainty about the issue’s complexity. We find that breaking up issues into smaller ones is the best approach.",
+      "citations": [
+        {
+          "title": "Issue properties",
+          "author": "Linear Orbit, Inc.",
+          "publisher": "Linear Docs",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/issue-property",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Linear docs estimates too large break up issues",
+      "trust": {
+        "score": 75,
+        "basis": "Primary: tracker owner's documentation, current; agrees independently with Spolsky (large-chunky-tasks-hide-design)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "linear-priority-levels",
+      "question": "known-solutions",
+      "claim": "Linear issues can be set to No priority, Low, Medium, High or Urgent.",
+      "quote": "Issues can be set to No priority, Low, Medium, High, or Urgent.",
+      "citations": [
+        {
+          "title": "Issue properties",
+          "author": "Linear Orbit, Inc.",
+          "publisher": "Linear Docs",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/issue-property",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Linear docs estimates too large break up issues",
+      "trust": {
+        "score": 75,
+        "basis": "Primary: tracker documentation of the feature (spacing around the page's bold markup normalised)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "linear-priority-optional",
+      "question": "known-solutions",
+      "claim": "Linear makes priority an optional property of an issue.",
+      "quote": "Priority is an optional property for Linear issues to signify to your team the urgency of the issue.",
+      "citations": [
+        {
+          "title": "Issue properties",
+          "author": "Linear Orbit, Inc.",
+          "publisher": "Linear Docs",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/issue-property",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Linear docs estimates too large break up issues",
+      "trust": {
+        "score": 75,
+        "basis": "Primary: tracker documentation, verbatim."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "single-accountable-owner",
+      "question": "known-solutions",
+      "claim": "Linear assigns each issue to a single person at a time, for clear ownership and responsibility.",
+      "quote": "Issues in Linear are assigned to a single person at a time, giving teams clear ownership and responsibility.",
+      "citations": [
+        {
+          "title": "Assign and delegate issues",
+          "author": "Linear Orbit, Inc.",
+          "publisher": "Linear Docs",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/assigning-issues",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Linear docs assign issue single assignee ownership",
+      "trust": {
+        "score": 75,
+        "basis": "Primary: tracker documentation, which states the reason (clear ownership), so it speaks to the practice and not only the feature."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "linear-issue-in-one-project",
+      "question": "known-solutions",
+      "claim": "In Linear a project groups issues toward a clear outcome or completion date, and an issue belongs to one project at a time.",
+      "quote": "A project is a grouping of issues that have a clear outcome or planned completion date, such as a new feature launch.",
+      "citations": [
+        {
+          "title": "Projects",
+          "author": "Linear Orbit, Inc.",
+          "publisher": "Linear Docs",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/projects",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Linear docs projects issues one project milestones",
+      "trust": {
+        "score": 75,
+        "basis": "Primary: tracker documentation; the same page says 'Issues can only be associated with one project at a time.'"
+      },
+      "independence": "single"
+    },
+    {
+      "id": "linear-relations-remove-blockers",
+      "question": "known-solutions",
+      "claim": "Linear's relations mark issues as blocked or blocking, to help the team identify and remove blockers.",
+      "quote": "Tag issues with relations and dependencies to help your team identify and remove blockers and work on the most important issues. You can mark issues as blocked, blocking, related, and duplicate.",
+      "citations": [
+        {
+          "title": "Issue properties",
+          "author": "Linear Orbit, Inc.",
+          "publisher": "Linear Docs",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/issue-property",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Linear docs issue relations blocked by blocking",
+      "trust": {
+        "score": 75,
+        "basis": "Primary: tracker documentation (the separate issue-relations page now returns 404; the text is on the issue-properties page)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "task-title-states-the-task",
+      "question": "best-practices",
+      "claim": "Linear's method says issue titles should be short, simple and directly state what the task is.",
+      "quote": "Write short and simple issue titles that directly state what the task is.",
+      "citations": [
+        {
+          "title": "Write issues not user stories",
+          "author": "Linear Orbit, Inc.",
+          "publisher": "Linear Method",
+          "date": "n.d.",
+          "url": "https://linear.app/method/write-issues-not-user-stories",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "vendor practice guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Linear method write issues not user stories issue title",
+      "trust": {
+        "score": 65,
+        "basis": "A tracker vendor's published method (a practice opinion, not product documentation), undated; corroborated in spirit by Wake's 'specific' task."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "linear-task-defined-outcome",
+      "question": "best-practices",
+      "claim": "Linear's method says an issue should describe a task with a clear, defined outcome.",
+      "quote": "An issue should describe a task with a clear, defined outcome.",
+      "citations": [
+        {
+          "title": "Write issues not user stories",
+          "author": "Linear Orbit, Inc.",
+          "publisher": "Linear Method",
+          "date": "n.d.",
+          "url": "https://linear.app/method/write-issues-not-user-stories",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "vendor practice guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Linear method write issues not user stories issue title",
+      "trust": {
+        "score": 65,
+        "basis": "Vendor's published method, verbatim, undated."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "linear-issue-clear-for-assignee",
+      "question": "best-practices",
+      "claim": "Linear's method says an issue must be clear enough for the assignee to perform it and give teammates enough context.",
+      "quote": "It needs to be clear enough so that the assignee can perform it and also give enough context so that teammates who need to know understand what work is being done.",
+      "citations": [
+        {
+          "title": "Write issues not user stories",
+          "author": "Linear Orbit, Inc.",
+          "publisher": "Linear Method",
+          "date": "n.d.",
+          "url": "https://linear.app/method/write-issues-not-user-stories",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "vendor practice guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Linear method write issues not user stories issue title",
+      "trust": {
+        "score": 65,
+        "basis": "Vendor's published method, verbatim; agrees independently with Wake (task-specific-enough-to-understand)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "wbs-hundred-percent-rule",
+      "question": "best-practices",
+      "claim": "The WBS 100% rule: the WBS includes all of the work in the project scope, project management included.",
+      "quote": "The 100% rule states that the WBS includes 100% of the work defined by the project scope and captures all deliverables – internal, external, interim – in terms of the work to be completed, including project management.",
+      "citations": [
+        {
+          "title": "Work breakdown structure",
+          "author": "Wikipedia contributors",
+          "publisher": "Wikipedia",
+          "date": "n.d.",
+          "url": "https://en.wikipedia.org/wiki/Work_breakdown_structure",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "secondary reference (encyclopedia reproducing a standard)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "work breakdown structure 100% rule work package 80 hour rule",
+      "trust": {
+        "score": 65,
+        "basis": "Secondary: Wikipedia quotes the PMI Practice Standard for Work Breakdown Structures (2nd ed., p. 8), which pmi.org refused to serve (403); scored down for that, raised by NASA's independent agreement (nasa-wbs-defines-all-work)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "wbs-activities-add-up",
+      "question": "best-practices",
+      "claim": "The 100% rule also applies at the activity level: the activities in a work package add up to all the work needed to complete it.",
+      "quote": "It is important to remember that the 100% rule also applies to the activity level. The work represented by the activities in each work package must add up to 100% of the work necessary to complete the work package.",
+      "citations": [
+        {
+          "title": "Work breakdown structure",
+          "author": "Wikipedia contributors",
+          "publisher": "Wikipedia",
+          "date": "n.d.",
+          "url": "https://en.wikipedia.org/wiki/Work_breakdown_structure",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "secondary reference (encyclopedia reproducing a standard)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "work breakdown structure 100% rule work package 80 hour rule",
+      "trust": {
+        "score": 60,
+        "basis": "Secondary: Wikipedia's quotation of the PMI practice standard, which could not be fetched; no second reachable source states the activity-level form."
       },
       "independence": "single"
     },
     {
       "id": "wbs-outcomes-not-actions",
-      "question": "known-solutions",
-      "claim": "WBS practice defines elements by outcomes or deliverables rather than actions, which keeps the breakdown at 100% of scope.",
+      "question": "best-practices",
+      "claim": "WBS elements are best defined as outcomes or results, not actions.",
       "quote": "The best way to adhere to the 100% rule is to define WBS elements in terms of outcomes or results, not actions.",
       "citations": [
         {
@@ -762,23 +1123,23 @@
           "publisher": "Wikipedia",
           "date": "n.d.",
           "url": "https://en.wikipedia.org/wiki/Work_breakdown_structure",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "reference (secondary)",
+      "source_type": "secondary reference",
       "generated_by": "grow-cookbook research agent",
-      "query": "work breakdown structure plan outcomes not actions",
+      "query": "work breakdown structure 100% rule work package 80 hour rule",
       "trust": {
-        "score": 50,
-        "basis": "Secondary reference standing in for the unreachable PMI standard; NASA's 'product-oriented' (claim nasa-wbs-defines-all-work) points the same way."
+        "score": 60,
+        "basis": "Secondary encyclopedia text; agrees with NASA's product-oriented WBS."
       },
       "independence": "single"
     },
     {
-      "id": "wbs-eighty-hour-heuristic",
-      "question": "known-solutions",
-      "claim": "WBS size heuristics cap a lowest-level work package at about 80 hours of effort and at one reporting period.",
-      "quote": "The first is the \"80-hour rule\" which means that no single activity or group of activities at the lowest level of detail of the WBS to produce a single deliverable should be more than 80 hours of effort. The second rule of thumb is that no activity or group of activities at the lowest level of detail of the WBS should be longer than a single reporting period.",
+      "id": "wbs-no-overlap",
+      "question": "best-practices",
+      "claim": "WBS elements must not overlap in scope, since overlap leads to duplicated work and confusion over responsibility.",
+      "quote": "In addition to the 100% rule, there must be no overlap in scope definition between different elements of a work breakdown structure. This ambiguity could result in duplicated work or miscommunications about responsibility and authority.",
       "citations": [
         {
           "title": "Work breakdown structure",
@@ -786,326 +1147,262 @@
           "publisher": "Wikipedia",
           "date": "n.d.",
           "url": "https://en.wikipedia.org/wiki/Work_breakdown_structure",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "reference (secondary)",
+      "source_type": "secondary reference",
       "generated_by": "grow-cookbook research agent",
-      "query": "work breakdown structure level of detail 80 hour rule",
+      "query": "work breakdown structure 100% rule work package 80 hour rule",
       "trust": {
-        "score": 42,
-        "basis": "Secondary reference, a rule of thumb with no study behind it; a work-package bound, much coarser than a task."
+        "score": 60,
+        "basis": "Secondary encyclopedia text; agrees independently with Wake's 'keep other tasks from overlapping' (task-specific-enough-to-understand)."
       },
       "independence": "single"
     },
     {
-      "id": "prince2-work-package-assigns-products",
+      "id": "wbs-eighty-hour-heuristic",
       "question": "known-solutions",
-      "claim": "PRINCE2 hands work to a team as a work package: a formal set of instructions that assigns responsibility for products and carries a description of the work, product descriptions, tolerances and quality criteria.",
-      "quote": "A work package is a formal set of instructions used by the project manager to assign responsibility for the creation of one or more products to a team manager or team member.",
+      "claim": "The WBS '80-hour rule' of thumb: no lowest-level activity or group of activities producing one deliverable should exceed 80 hours of effort.",
+      "quote": "The first is the \"80-hour rule\" which means that no single activity or group of activities at the lowest level of detail of the WBS to produce a single deliverable should be more than 80 hours of effort.",
       "citations": [
         {
-          "title": "Work Package",
-          "author": "EMPII Group",
-          "publisher": "PRINCE2 wiki",
+          "title": "Work breakdown structure",
+          "author": "Wikipedia contributors",
+          "publisher": "Wikipedia",
           "date": "n.d.",
-          "url": "https://prince2.wiki/management-products/work-package/",
-          "accessed": "2026-11-24"
+          "url": "https://en.wikipedia.org/wiki/Work_breakdown_structure",
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "reference (secondary, PRINCE2 trade mark used under AXELOS permission)",
+      "source_type": "secondary reference",
       "generated_by": "grow-cookbook research agent",
-      "query": "PRINCE2 work package definition",
+      "query": "work breakdown structure 100% rule work package 80 hour rule",
+      "trust": {
+        "score": 55,
+        "basis": "Secondary, a stated rule of thumb (the page also lists an 'if it makes sense' heuristic); agrees independently with Asana's 8/80 rule."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "wbs-reporting-period-heuristic",
+      "question": "known-solutions",
+      "claim": "A second WBS rule of thumb: no lowest-level activity or group of activities should be longer than one reporting period.",
+      "quote": "The second rule of thumb is that no activity or group of activities at the lowest level of detail of the WBS should be longer than a single reporting period.",
+      "citations": [
+        {
+          "title": "Work breakdown structure",
+          "author": "Wikipedia contributors",
+          "publisher": "Wikipedia",
+          "date": "n.d.",
+          "url": "https://en.wikipedia.org/wiki/Work_breakdown_structure",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "secondary reference",
+      "generated_by": "grow-cookbook research agent",
+      "query": "work breakdown structure 100% rule work package 80 hour rule",
       "trust": {
         "score": 50,
-        "basis": "Secondary: AXELOS's manual is paywalled and no owner summary could be fetched; the wiki uses the trade mark under AXELOS permission but is not AXELOS's text."
+        "basis": "Secondary, a stated rule of thumb, with no second reachable source."
       },
       "independence": "single"
     },
     {
-      "id": "nasa-ram-assigns-responsibility",
+      "id": "asana-eight-eighty-rule",
       "question": "known-solutions",
-      "claim": "NASA assigns responsibility for work by integrating the WBS with the organisation in a Responsibility Assignment Matrix, at whatever WBS level the work is managed.",
-      "quote": "To assign specific work responsibility to a specific organization, the WBS and organizational structure should be integrated with each other (i.e., functional responsibility is established for managing specified work to produce defined products). This integration process results in a Responsibility Assignment Matrix (RAM)",
+      "claim": "Asana's WBS guide gives the 8/80 rule: a work package generally takes 8 to 80 hours, and one over 80 hours is broken down.",
+      "quote": "Each work package should generally take between 8 and 80 hours to complete. Break down work packages that take more than 80 hours.",
       "citations": [
         {
-          "title": "NASA Work Breakdown Structure (WBS) Handbook (NASA/SP-20210023927)",
-          "author": "National Aeronautics and Space Administration",
-          "publisher": "NASA",
-          "date": "2021-11",
-          "url": "https://www.nasa.gov/wp-content/uploads/2023/08/nasa-work-breakdown-structure-handbook.pdf",
-          "accessed": "2026-11-24"
+          "title": "Work Breakdown Structure (WBS): Levels, Steps and Examples",
+          "author": "Asana",
+          "publisher": "Asana Resources",
+          "date": "n.d.",
+          "url": "https://asana.com/resources/work-breakdown-structure",
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "government handbook",
+      "source_type": "vendor practice guide",
       "generated_by": "grow-cookbook research agent",
-      "query": "NASA WBS handbook responsibility assignment matrix",
+      "query": "work breakdown structure 100% rule work package 80 hour rule",
       "trust": {
-        "score": 72,
-        "basis": "Primary government handbook; it assigns organisations to WBS elements, not individuals to tasks."
+        "score": 55,
+        "basis": "Secondary: a tool vendor's guide, undated, stated as 'generally'; independent of Wikipedia's wording."
       },
       "independence": "single"
     },
     {
-      "id": "nasa-tasks-and-milestones-from-wbs",
+      "id": "asana-work-package-owner",
       "question": "known-solutions",
-      "claim": "In WBS practice, tasks and milestones are both derived from the lowest-level WBS elements, so each task traces to the work and the schedule events it serves.",
-      "quote": "As WBS elements are established and work content is clearly defined in the WBS Dictionary, it is then possible for the project team to determine the tasks (activities) and events (milestones) that are required to successfully complete the project objectives and products. Tasks and events are identified for the effort contained in each lowest-level WBS element.",
+      "claim": "Asana's WBS guide says each work package should have, at a minimum, an owner, a due date and a status.",
+      "quote": "At a minimum, each work package should have an owner, a due date, and a status.",
       "citations": [
         {
-          "title": "NASA Work Breakdown Structure (WBS) Handbook (NASA/SP-20210023927)",
-          "author": "National Aeronautics and Space Administration",
-          "publisher": "NASA",
-          "date": "2021-11",
-          "url": "https://www.nasa.gov/wp-content/uploads/2023/08/nasa-work-breakdown-structure-handbook.pdf",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "government handbook",
-      "generated_by": "grow-cookbook research agent",
-      "query": "NASA WBS handbook schedule management tasks milestones",
-      "trust": {
-        "score": 70,
-        "basis": "Primary government handbook; ties tasks and milestones through the WBS rather than task-to-milestone directly."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "github-milestones-group-issues",
-      "question": "known-solutions",
-      "claim": "GitHub milestones group issues to track their progress; an issue is associated with a milestone chosen from the repository's existing milestones.",
-      "quote": "You can use milestones to track progress on groups of issues or pull requests in a repository. | When you create a milestone, you can associate it with issues and pull requests.",
-      "citations": [
-        {
-          "title": "About milestones",
-          "author": "GitHub",
-          "publisher": "GitHub Docs",
+          "title": "Work Breakdown Structure (WBS): Levels, Steps and Examples",
+          "author": "Asana",
+          "publisher": "Asana Resources",
           "date": "n.d.",
-          "url": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones",
-          "accessed": "2026-11-24"
+          "url": "https://asana.com/resources/work-breakdown-structure",
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "tracker vendor documentation",
+      "source_type": "vendor practice guide",
       "generated_by": "grow-cookbook research agent",
-      "query": "GitHub docs about milestones associate issues",
+      "query": "work breakdown structure 100% rule work package 80 hour rule",
       "trust": {
-        "score": 80,
-        "basis": "The tracker's own current documentation; the 'chosen from existing milestones' part is the UI flow, not a stated rule."
+        "score": 55,
+        "basis": "Secondary vendor guide, undated; agrees independently with NASA and PRINCE2 on a responsible owner."
       },
       "independence": "single"
     },
     {
-      "id": "linear-issue-in-one-project",
-      "question": "known-solutions",
-      "claim": "Linear links each issue to at most one project at a time, and projects carry milestones with target dates.",
-      "quote": "Issues can only be associated with one project at a time. | You can reorder the milestones from here, set their target dates and edit their names.",
+      "id": "task-specific-enough-to-understand",
+      "question": "best-practices",
+      "claim": "Wake's SMART tasks: a task is specific enough that everyone can understand what it involves, which also keeps tasks from overlapping.",
+      "quote": "A task needs to be specific enough that everyone can understand what’s involved in it. This helps keep other tasks from overlapping, and helps people understand whether the tasks add up to the full story.",
       "citations": [
         {
-          "title": "Projects",
-          "author": "Linear",
-          "publisher": "Linear Docs",
-          "date": "n.d.",
-          "url": "https://linear.app/docs/projects",
-          "accessed": "2026-11-24"
+          "title": "INVEST in Good Stories, and SMART Tasks",
+          "author": "Bill Wake",
+          "publisher": "XP123",
+          "date": "2003-08-17",
+          "url": "https://xp123.com/invest-in-good-stories-and-smart-tasks/",
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "tracker vendor documentation",
+      "source_type": "practitioner article",
       "generated_by": "grow-cookbook research agent",
-      "query": "Linear docs projects milestones issues one project",
-      "trust": {
-        "score": 75,
-        "basis": "The tracker's own current documentation of its own feature."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "sprint-goal-links-the-work",
-      "question": "platform-guidelines",
-      "claim": "In Scrum, the work selected for a Sprint is tied to a single Sprint Goal, the nearest Scrum equivalent of a milestone.",
-      "quote": "The Sprint Goal is the single objective for the Sprint. Although the Sprint Goal is a commitment by the Developers, it provides flexibility in terms of the exact work needed to achieve it.",
-      "citations": [
-        {
-          "title": "The Scrum Guide",
-          "author": "Ken Schwaber and Jeff Sutherland",
-          "publisher": "scrumguides.org",
-          "date": "2020-11",
-          "url": "https://scrumguides.org/scrum-guide.html",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "method owner's guide",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Scrum Guide sprint goal single objective",
-      "trust": {
-        "score": 75,
-        "basis": "Method owners' guide, quoted directly; treating the Sprint Goal as a milestone analogue is this research's reading."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "kanban-unblock-blocked-work",
-      "question": "platform-guidelines",
-      "claim": "The Kanban Guide requires items in the workflow to be managed actively, which includes unblocking blocked work, and commonly reviewing active items regularly.",
-      "quote": "Items in the workflow must be managed actively. Active management of items in a workflow can take several forms, including but not limited to the following: Controlling WIP. Ensuring work items do not age unnecessarily, using the SLE as a reference. Unblocking blocked work. A common practice is for Kanban system members to review the active items regularly.",
-      "citations": [
-        {
-          "title": "The Kanban Guide",
-          "author": "John Coleman and Daniel Vacanti",
-          "publisher": "kanbanguides.org",
-          "date": "2025-05-01",
-          "url": "https://kanbanguides.org/english/",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "method owner's guide",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Kanban Guide actively managing items unblocking blocked work",
-      "trust": {
-        "score": 85,
-        "basis": "The method's own current guide (May 2025); 'must' applies to active management, with unblocking one listed form."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "kanban-define-started-and-finished",
-      "question": "platform-guidelines",
-      "claim": "The Kanban Guide requires a team to define its work items and when each is started and finished.",
-      "quote": "A definition of the individual units of value that are moving through the workflow. These units of value are referred to as work items (or items). A definition for when work items are started and finished within the workflow.",
-      "citations": [
-        {
-          "title": "The Kanban Guide",
-          "author": "John Coleman and Daniel Vacanti",
-          "publisher": "kanbanguides.org",
-          "date": "2025-05-01",
-          "url": "https://kanbanguides.org/english/",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "method owner's guide",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Kanban Guide definition of workflow work items started finished",
-      "trust": {
-        "score": 85,
-        "basis": "The method's own current guide; listed among the elements the DoW must contain."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "daily-scrum-identifies-impediments",
-      "question": "platform-guidelines",
-      "claim": "Scrum surfaces blockers in the Daily Scrum and makes the Scrum Master accountable for causing their removal.",
-      "quote": "Daily Scrums improve communications, identify impediments, promote quick decision-making, and consequently eliminate the need for other meetings. | Causing the removal of impediments to the Scrum Team's progress; and",
-      "citations": [
-        {
-          "title": "The Scrum Guide",
-          "author": "Ken Schwaber and Jeff Sutherland",
-          "publisher": "scrumguides.org",
-          "date": "2020-11",
-          "url": "https://scrumguides.org/scrum-guide.html",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "method owner's guide",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Scrum Guide impediments daily scrum scrum master",
-      "trust": {
-        "score": 85,
-        "basis": "Method owners' guide, quoted directly."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "trackers-record-blocked-by-links",
-      "question": "known-solutions",
-      "claim": "GitHub, Jira and Linear each record a blocker as a 'blocked by' / 'blocks' link from the blocked item to the item it waits on, and mark blocked items visibly.",
-      "quote": "Issue dependencies let you define issues that are blocked by, or blocking, other work. | Blocked issues are marked with a \"Blocked\" icon on your project boards or repository's Issues page | If there's a dependency between two work items, one must be finished before the next can begin. | Select either blocks or is blocked by, then select the work item to link. | If other issues are blocking the current issue, they'll show up in the issue sidebar with an orange flag under Blocked by.",
-      "citations": [
-        {
-          "title": "Creating issue dependencies",
-          "author": "GitHub",
-          "publisher": "GitHub Docs",
-          "date": "n.d.",
-          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies",
-          "accessed": "2026-11-24"
-        },
-        {
-          "title": "Create or remove dependencies on your timeline",
-          "author": "Atlassian",
-          "publisher": "Atlassian Support (Jira Cloud)",
-          "date": "n.d.",
-          "url": "https://support.atlassian.com/jira-software-cloud/docs/create-or-remove-dependencies-on-your-timeline/",
-          "accessed": "2026-11-24"
-        },
-        {
-          "title": "Issue properties",
-          "author": "Linear",
-          "publisher": "Linear Docs",
-          "date": "n.d.",
-          "url": "https://linear.app/docs/issue-property",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "tracker vendor documentation",
-      "generated_by": "grow-cookbook research agent",
-      "query": "GitHub issue dependencies blocked by; Jira blocks is blocked by; Linear blocked by relation",
+      "query": "INVEST in good stories and SMART tasks Bill Wake",
       "trust": {
         "score": 65,
-        "basis": "Three independent trackers' own current documentation converge on the same relation. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): The quote shows the \"blocks / is blocked by\" link in all three trackers, and visible marking only in GitHub (a \"Blocked\" icon) and Linear (an orange flag). The quoted Jira timeline text shows only how to make the link, not that blocked items are marked, so the claim that \"each\" marks blocked items visibly is not supported for Jira; lowered 85->65."
-      },
-      "independence": "multi-independent"
-    },
-    {
-      "id": "jira-flag-with-reason",
-      "question": "known-solutions",
-      "claim": "Jira marks a blocked item with a flag (stored as 'Impediment') and lets the user add a comment giving the reason when flagging or unflagging it.",
-      "quote": "You can flag a work item to indicate that it's important or blocked. | You can also add a comment when you're adding a flag to or removing a flag from a work item. You may want to do this to indicate your reason for adding or removing the flag. | The flag for a work item is stored in a custom checkbox field called \"Flagged\", which has only one value: Impediment.",
-      "citations": [
-        {
-          "title": "Flag a work item",
-          "author": "Atlassian",
-          "publisher": "Atlassian Support (Jira Cloud)",
-          "date": "n.d.",
-          "url": "https://support.atlassian.com/jira-software-cloud/docs/flag-an-issue/",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "tracker vendor documentation",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Jira Cloud flag a work item impediment",
-      "trust": {
-        "score": 78,
-        "basis": "The tracker's own current documentation; the reason comment is optional ('may want to')."
+        "basis": "Secondary: the originating practitioner of INVEST/SMART tasks, widely adopted; no method owner covers task wording, so it stands as the source; older but the practice is stable."
       },
       "independence": "single"
     },
     {
-      "id": "blocker-note-states-reason-and-dates",
-      "question": "experts-view",
-      "claim": "Practitioners record each blocker on the blocked item with a brief reason that names its cause, and its start and resolved dates or days blocked, then keep resolved blockers to cluster them for improvement.",
-      "quote": "A common technique used by teams is to add a red Post-it note with a brief reason to the blocked work ticket. | Make sure each blocker has enough text to remind the team of the cause of the blocker | Some teams record the start date on the bottom left of the Post-it and the resolved date on the bottom right. | After you resolve these blockers, DON'T THROW THE BLOCKER POST-ITS AWAY!",
+      "id": "task-has-a-done-test",
+      "question": "best-practices",
+      "claim": "Wake's SMART tasks: a task is measurable by whether it can be marked done, by a meaning the team agrees on.",
+      "quote": "The key measure is, “can we mark it as done?” The team needs to agree on what that means, but it should include “does what it is intended to,” “tests are included,” and “the code has been refactored.”",
       "citations": [
         {
-          "title": "Using Blocker Clustering, Defect Clustering, and Prioritization for Process Improvement",
-          "author": "Klaus Leopold and Troy Magennis",
-          "publisher": "InfoQ",
-          "date": "2015-06-08",
-          "url": "https://www.infoq.com/articles/blockers-defects-process-improvement",
-          "accessed": "2026-11-24"
+          "title": "INVEST in Good Stories, and SMART Tasks",
+          "author": "Bill Wake",
+          "publisher": "XP123",
+          "date": "2003-08-17",
+          "url": "https://xp123.com/invest-in-good-stories-and-smart-tasks/",
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "expert practitioner article",
+      "source_type": "practitioner article",
       "generated_by": "grow-cookbook research agent",
-      "query": "blocker clustering Klaus Leopold record blocker reason date",
+      "query": "INVEST in good stories and SMART tasks Bill Wake",
       "trust": {
-        "score": 62,
-        "basis": "Named Kanban experts in an edited outlet; the reason practice is echoed by Jira's flag comment (claim jira-flag-with-reason), but the dates practice is 'some teams'."
+        "score": 65,
+        "basis": "Secondary practitioner source; agrees with the Kanban Guide's finished point and the Scrum Guide's shared Definition of Done."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "smart-task-relevant",
+      "question": "best-practices",
+      "claim": "Wake's SMART tasks: every task is relevant, contributing to the story at hand.",
+      "quote": "Every task should be relevant, contributing to the story at hand.",
+      "citations": [
+        {
+          "title": "INVEST in Good Stories, and SMART Tasks",
+          "author": "Bill Wake",
+          "publisher": "XP123",
+          "date": "2003-08-17",
+          "url": "https://xp123.com/invest-in-good-stories-and-smart-tasks/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "practitioner article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "INVEST in good stories and SMART tasks Bill Wake",
+      "trust": {
+        "score": 60,
+        "basis": "Secondary practitioner source, single."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "smart-task-time-boxed",
+      "question": "best-practices",
+      "claim": "Wake's SMART tasks: a task is time-boxed, not necessarily by a formal estimate, so people know when to seek help.",
+      "quote": "A task should be time-boxed : limited to a specific duration. This doesn’t need to be a formal estimate in hours or days, but there should be an expectation so people know when they should seek help.",
+      "citations": [
+        {
+          "title": "INVEST in Good Stories, and SMART Tasks",
+          "author": "Bill Wake",
+          "publisher": "XP123",
+          "date": "2003-08-17",
+          "url": "https://xp123.com/invest-in-good-stories-and-smart-tasks/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "practitioner article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "INVEST in good stories and SMART tasks Bill Wake",
+      "trust": {
+        "score": 60,
+        "basis": "Secondary practitioner source, single (the space before the colon follows the page's emphasis markup)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "stories-few-person-weeks",
+      "question": "best-practices",
+      "claim": "Wake: good stories are small, at most a few person-weeks of work and for some teams a few person-days.",
+      "quote": "Stories typically represent at most a few person-weeks worth of work. (Some teams restrict them to a few person-days of work.)",
+      "citations": [
+        {
+          "title": "INVEST in Good Stories, and SMART Tasks",
+          "author": "Bill Wake",
+          "publisher": "XP123",
+          "date": "2003-08-17",
+          "url": "https://xp123.com/invest-in-good-stories-and-smart-tasks/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "practitioner article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "INVEST in good stories and SMART tasks Bill Wake",
+      "trust": {
+        "score": 60,
+        "basis": "Secondary practitioner source; consistent with SAFe and the Scrum Guide on fitting one iteration."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "next-action-physical-and-visible",
+      "question": "best-practices",
+      "claim": "GTD defines a next action as a physical, visible next step.",
+      "quote": "A Next Action is your physical, visible next step.",
+      "citations": [
+        {
+          "title": "Some Key GTD Definitions",
+          "author": "David Allen Company",
+          "publisher": "Getting Things Done",
+          "date": "2010-10-13",
+          "url": "https://gettingthingsdone.com/2010/10/some-key-gtd-definitions/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "method owner's definition (personal productivity)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GTD next action physical visible definition waiting for",
+      "trust": {
+        "score": 60,
+        "basis": "The GTD method owner's own definition, verbatim; from personal productivity rather than team delivery, so scored as transferable practice."
       },
       "independence": "single"
     },
     {
       "id": "waiting-for-names-whom",
-      "question": "known-solutions",
-      "claim": "GTD keeps items that wait on someone or something else on a separate Waiting For list, naming what they wait on.",
+      "question": "best-practices",
+      "claim": "GTD's Waiting For list holds items you are waiting on from someone or something else.",
       "quote": "Waiting For holds those items that you are waiting on from someone or something else.",
       "citations": [
         {
@@ -1114,31 +1411,343 @@
           "publisher": "Getting Things Done",
           "date": "2010-10-13",
           "url": "https://gettingthingsdone.com/2010/10/some-key-gtd-definitions/",
-          "accessed": "2026-11-24"
+          "accessed": "2026-12-06"
         }
       ],
-      "source_type": "method owner's definition",
+      "source_type": "method owner's definition (personal productivity)",
       "generated_by": "grow-cookbook research agent",
-      "query": "GTD key definitions waiting for",
+      "query": "GTD next action physical visible definition waiting for",
       "trust": {
-        "score": 35,
-        "basis": "Method owner's own page, but a personal-productivity method; shows a blocker can be a person or outside thing, not only a tracked item. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): The source says only that Waiting For holds items \"you are waiting on from someone or something else\" and gives examples (call backs, email replies, orders). It never says an entry should name the person or thing being waited on; lowered 55->35."
+        "score": 55,
+        "basis": "Method owner's definition, verbatim; personal productivity, transferable to a blocked task's record."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "acceptance-criteria-pass-fail",
+      "question": "best-practices",
+      "claim": "Scrum Alliance: acceptance criteria are pass/fail conditions, met or not met, often expressed as a set of statements.",
+      "quote": "Also shortened to the acronym AC, these conditions are pass/fail. Acceptance criteria are either met or not met; they're never only partially fulfilled.",
+      "citations": [
+        {
+          "title": "Everything You Need to Know About Acceptance Criteria",
+          "author": "Scrum Alliance",
+          "publisher": "Scrum Alliance Resources",
+          "date": "n.d.",
+          "url": "https://resources.scrumalliance.org/article/need-know-acceptance-criteria",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "certification body article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "acceptance criteria pass/fail clear testable statements agile user story",
+      "trust": {
+        "score": 65,
+        "basis": "Secondary: a Scrum certification body's article (it notes acceptance criteria are not part of the Scrum Guide); agrees independently with Atlassian (acceptance-criteria-measurable-not-vague)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "acceptance-criteria-measurable-not-vague",
+      "question": "best-practices",
+      "claim": "Atlassian advises quantifying acceptance criteria into a definitive pass/fail threshold, replacing vague statements with measurable ones.",
+      "quote": "Where possible, quantify expectations to create a definitive pass/fail threshold.",
+      "citations": [
+        {
+          "title": "What is Acceptance Criteria? Definition, Examples, & Tips",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/work-management/project-management/acceptance-criteria",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "vendor practice guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "acceptance criteria pass/fail clear testable statements agile user story",
+      "trust": {
+        "score": 60,
+        "basis": "Secondary: a tracker vendor's practice guide, undated (read through its CDN copy of the same page); agrees with Scrum Alliance."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "doers-estimate-their-tasks",
+      "question": "experts-view",
+      "claim": "Spolsky: only the programmer who will write the code can schedule it; schedules written by management and handed down fail.",
+      "quote": "Only the programmer who is going to write the code can schedule it. Any system where management writes a schedule and hands it off to programmers is doomed to fail.",
+      "citations": [
+        {
+          "title": "Painless Software Schedules",
+          "author": "Joel Spolsky",
+          "publisher": "Joel on Software",
+          "date": "2000-03-29",
+          "url": "https://www.joelonsoftware.com/2000/03/29/painless-software-schedules/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "practitioner article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Painless software schedules only the programmer who is going to write the code can schedule it",
+      "trust": {
+        "score": 65,
+        "basis": "Secondary: a widely cited practitioner essay, old but stable; agrees independently with the Scrum Guide (developers-size-the-work)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "small-tasks-hours-to-days",
+      "question": "experts-view",
+      "claim": "Spolsky: as a rule of thumb each task is 2 to 16 hours; a one-week task has not been broken down enough.",
+      "quote": "As a rule of thumb, each task should be from 2 to 16 hours. If you have a 40 hour (one week) task on your schedule, you’re not breaking it down enough.",
+      "citations": [
+        {
+          "title": "Painless Software Schedules",
+          "author": "Joel Spolsky",
+          "publisher": "Joel on Software",
+          "date": "2000-03-29",
+          "url": "https://www.joelonsoftware.com/2000/03/29/painless-software-schedules/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "practitioner article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Painless software schedules only the programmer who is going to write the code can schedule it",
+      "trust": {
+        "score": 60,
+        "basis": "Secondary practitioner rule of thumb, no study; agrees with the Scrum Guide's 'one day or less' and DORA's 'longer than a week ... is too big'."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "large-chunky-tasks-hide-design",
+      "question": "experts-view",
+      "claim": "Spolsky: a big chunky task means the work has not been thought through, so its duration cannot be known.",
+      "quote": "If you are sloppy, and pick big “chunky” tasks (“implement grammar correction”), then you haven’t really thought about what you are going to do. And when you haven’t thought about what you’re going to do, you just can’t know how long it will take.",
+      "citations": [
+        {
+          "title": "Painless Software Schedules",
+          "author": "Joel Spolsky",
+          "publisher": "Joel on Software",
+          "date": "2000-03-29",
+          "url": "https://www.joelonsoftware.com/2000/03/29/painless-software-schedules/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "practitioner article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Painless software schedules only the programmer who is going to write the code can schedule it",
+      "trust": {
+        "score": 60,
+        "basis": "Secondary practitioner essay; agrees independently with Linear (linear-break-up-large-estimates)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "not-small-enough-is-the-pitfall",
+      "question": "experts-view",
+      "claim": "DORA names not breaking work small enough as a pitfall: features should take no more than a few days, and a batch over a week is too big.",
+      "quote": "We recommend that you commit code independent of the status of the feature and that individual features take no more than a few days to develop. Any batch of code that takes longer than a week to complete and check is too big.",
+      "citations": [
+        {
+          "title": "Capabilities: Working in small batches",
+          "author": "DORA (Google Cloud)",
+          "publisher": "dora.dev",
+          "date": "2025-12-08",
+          "url": "https://dora.dev/capabilities/working-in-small-batches/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "research program guidance",
+      "generated_by": "grow-cookbook research agent",
+      "query": "DORA working in small batches decompose work hours days",
+      "trust": {
+        "score": 70,
+        "basis": "A research program's capability guidance, current; the figures are stated recommendations, not reported study results, so scored on the how-to bar."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "dora-small-batches",
+      "question": "experts-view",
+      "claim": "DORA: work sliced into batches that can be completed in hours can typically be tested and deployed in under an hour.",
+      "quote": "When you slice work into small batches that can be completed in hours, you can typically test and deploy those batches to production in less than an hour.",
+      "citations": [
+        {
+          "title": "Capabilities: Working in small batches",
+          "author": "DORA (Google Cloud)",
+          "publisher": "dora.dev",
+          "date": "2025-12-08",
+          "url": "https://dora.dev/capabilities/working-in-small-batches/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "research program guidance",
+      "generated_by": "grow-cookbook research agent",
+      "query": "DORA working in small batches decompose work hours days",
+      "trust": {
+        "score": 70,
+        "basis": "Research program guidance, current, verbatim."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "split-vertically-not-by-layer",
+      "question": "experts-view",
+      "claim": "Humanizing Work: splitting stories by architectural layer is a common mistake that fails at independent and valuable.",
+      "quote": "Many new agile teams attempt to split stories by architectural layer: one story for the UI, another for the database, etc. This may satisfy small, but it fails at independent and valuable.",
+      "citations": [
+        {
+          "title": "The Humanizing Work Guide to Splitting User Stories",
+          "author": "Richard Lawrence and Peter Green",
+          "publisher": "Humanizing Work",
+          "date": "n.d.",
+          "url": "https://www.humanizingwork.com/the-humanizing-work-guide-to-splitting-user-stories/",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "practitioner article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "story splitting vertical slices not by architectural layer",
+      "trust": {
+        "score": 65,
+        "basis": "Secondary: established practitioners' guide (authorship from the page's own attribution, undated); agrees independently with SAFe (safe-story-vertical-slice)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "assign-when-work-begins",
+      "question": "experts-view",
+      "claim": "Cohn prefers delaying who works on a task until close to when the work begins, rather than allocating all tasks at sprint planning.",
+      "quote": "I’m a big fan of delaying the decision about who will work on something until closer to when the work begins. And so I prefer not allocating all tasks during sprint planning.",
+      "citations": [
+        {
+          "title": "Should a Team Assign Work During Sprint Planning?",
+          "author": "Mike Cohn",
+          "publisher": "Mountain Goat Software",
+          "date": "2024-07-15",
+          "url": "https://www.mountaingoatsoftware.com/blog/should-a-team-assign-work-during-sprint-planning",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "practitioner article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "should a team assign tasks during sprint planning",
+      "trust": {
+        "score": 65,
+        "basis": "Secondary: a recognised agile practitioner's stated preference (he names cases where assigning upfront helps); agrees independently with Scrum.org (pre-assigning-undermines-self-management)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pre-assigning-undermines-self-management",
+      "question": "experts-view",
+      "claim": "Scrum.org: pre-assigning tasks undermines self-management and adaptability; let team members pull work when ready.",
+      "quote": "Pre-assigning tasks undermines self-management, reduces adaptability, and shifts focus away from the Sprint Goal.",
+      "citations": [
+        {
+          "title": "Why Pre-assigning Tasks in Scrum is a Bad Idea (And What to Do Instead)",
+          "author": "Paul Grew",
+          "publisher": "Scrum.org",
+          "date": "2025-03-27",
+          "url": "https://www.scrum.org/resources/blog/why-pre-assigning-tasks-scrum-bad-idea-and-what-do-instead",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "practitioner article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "why pre-assigning tasks in Scrum is a bad idea",
+      "trust": {
+        "score": 60,
+        "basis": "Secondary: a trainer's blog on the method body's site, not the Scrum Guide itself; read through WebFetch only (a raw fetch was refused)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "blocker-note-states-reason",
+      "question": "experts-view",
+      "claim": "Magennis and Leopold: a common technique is to put a brief reason on the blocked work ticket.",
+      "quote": "A common technique used by teams is to add a red Post-it note with a brief reason to the blocked work ticket.",
+      "citations": [
+        {
+          "title": "Using Blocker Clustering, Defect Clustering, and Prioritization for Process Improvement",
+          "author": "Troy Magennis and Klaus Leopold",
+          "publisher": "InfoQ",
+          "date": "2015-06-08",
+          "url": "https://www.infoq.com/articles/blockers-defects-process-improvement",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "practitioner article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "blocker clustering kanban blocked work reason process improvement",
+      "trust": {
+        "score": 60,
+        "basis": "Secondary: named flow practitioners in an edited outlet; describes a common technique, which agrees with Jira's optional reason comment."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "blocker-note-records-dates",
+      "question": "experts-view",
+      "claim": "Magennis and Leopold: some teams record the date a block started and the date it was resolved.",
+      "quote": "Some teams record the start date on the bottom left of the Post-it and the resolved date on the bottom right.",
+      "citations": [
+        {
+          "title": "Using Blocker Clustering, Defect Clustering, and Prioritization for Process Improvement",
+          "author": "Troy Magennis and Klaus Leopold",
+          "publisher": "InfoQ",
+          "date": "2015-06-08",
+          "url": "https://www.infoq.com/articles/blockers-defects-process-improvement",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "practitioner article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "blocker clustering kanban blocked work reason process improvement",
+      "trust": {
+        "score": 55,
+        "basis": "Secondary practitioner source, describing what 'some teams' do (an option)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "keep-resolved-blockers-for-clustering",
+      "question": "experts-view",
+      "claim": "Magennis and Leopold: keep resolved blocker notes rather than throwing them away, then cluster them by cause to improve the process.",
+      "quote": "After you resolve these blockers, DON’T THROW THE BLOCKER POST-ITS AWAY!",
+      "citations": [
+        {
+          "title": "Using Blocker Clustering, Defect Clustering, and Prioritization for Process Improvement",
+          "author": "Troy Magennis and Klaus Leopold",
+          "publisher": "InfoQ",
+          "date": "2015-06-08",
+          "url": "https://www.infoq.com/articles/blockers-defects-process-improvement",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "practitioner article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "blocker clustering kanban blocked work reason process improvement",
+      "trust": {
+        "score": 55,
+        "basis": "Secondary practitioner source, single; the article goes on: 'The next step for the team is to cluster the blockers by internal and external causes and then group them by some form of commonality.'"
       },
       "independence": "single"
     },
     {
       "id": "task-has-assignee-and-priority-prior",
       "question": "best-practices",
-      "claim": "Every todo has an assignee and priority",
-      "quote": "Every todo has an assignee and priority",
+      "claim": "Each todo MUST pass this check: Every todo has an assignee and priority",
+      "quote": "**task-has-assignee-and-priority**: Each todo MUST pass this check: Every todo has an assignee and priority (claim: task-has-assignee-and-priority-prior)",
       "citations": [
         {
-          "title": "task-breakdown (teams/projectteam/specialities/project/todos.md)",
+          "title": "task-breakdown (rules.md)",
           "author": "Agentic Developer Cookbook",
           "publisher": "agenticcookbook",
           "date": "n.d.",
-          "url": "git:736232c055d56077e7e1bc03e7e1accf7173a87f:teams/projectteam/specialities/project/todos.md",
-          "accessed": "2026-11-24"
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/task-breakdown/rules.md",
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "prior cookbook text",
@@ -1146,47 +1755,23 @@
       "query": "research brief rule under verification",
       "trust": {
         "score": 0,
-        "basis": "contradicted by claims assign-when-work-begins, developers-own-the-sprint-backlog, backlog-is-ordered, linear-priority-levels"
-      },
-      "independence": "uncorroborated"
-    },
-    {
-      "id": "blocked-task-references-blocker-prior",
-      "question": "best-practices",
-      "claim": "blocked todos reference a specific blocker",
-      "quote": "blocked todos reference a specific blocker",
-      "citations": [
-        {
-          "title": "task-breakdown (teams/projectteam/specialities/project/todos.md)",
-          "author": "Agentic Developer Cookbook",
-          "publisher": "agenticcookbook",
-          "date": "n.d.",
-          "url": "git:736232c055d56077e7e1bc03e7e1accf7173a87f:teams/projectteam/specialities/project/todos.md",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "prior cookbook text",
-      "generated_by": "grow-cookbook research agent",
-      "query": "research brief rule under verification",
-      "trust": {
-        "score": 0,
-        "basis": "no research source supports it"
+        "basis": "Contradicted at MUST by assign-when-work-begins, pre-assigning-undermines-self-management and linear-priority-optional; the sources support SHOULD for one owner once work starts (single-accountable-owner) and for an ordered or prioritised backlog (backlog-is-ordered)."
       },
       "independence": "uncorroborated"
     },
     {
       "id": "task-milestone-must-exist-prior",
       "question": "best-practices",
-      "claim": "no todo is assigned to a nonexistent milestone",
-      "quote": "no todo is assigned to a nonexistent milestone",
+      "claim": "A todo's milestone MUST pass this check: no todo is assigned to a nonexistent milestone",
+      "quote": "**task-milestone-must-exist**: A todo's milestone MUST pass this check: no todo is assigned to a nonexistent milestone (claim: task-milestone-must-exist-prior)",
       "citations": [
         {
-          "title": "task-breakdown (teams/projectteam/specialities/project/todos.md)",
+          "title": "task-breakdown (rules.md)",
           "author": "Agentic Developer Cookbook",
           "publisher": "agenticcookbook",
           "date": "n.d.",
-          "url": "git:736232c055d56077e7e1bc03e7e1accf7173a87f:teams/projectteam/specialities/project/todos.md",
-          "accessed": "2026-11-24"
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/task-breakdown/rules.md",
+          "accessed": "2026-12-06"
         }
       ],
       "source_type": "prior cookbook text",
@@ -1197,163 +1782,68 @@
         "basis": "no research source supports it"
       },
       "independence": "uncorroborated"
+    },
+    {
+      "id": "blocked-task-references-blocker-prior",
+      "question": "best-practices",
+      "claim": "A blocked todo MUST pass this check: blocked todos reference a specific blocker",
+      "quote": "**blocked-task-references-blocker**: A blocked todo MUST pass this check: blocked todos reference a specific blocker (claim: blocked-task-references-blocker-prior)",
+      "citations": [
+        {
+          "title": "task-breakdown (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/task-breakdown/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "source_type": "prior cookbook text",
+      "generated_by": "grow-cookbook research agent",
+      "query": "research brief rule under verification",
+      "trust": {
+        "score": 0,
+        "basis": "Contradicted at MUST: github-define-blocked-by recommends and jira-flag-with-reason and blocker-note-states-reason offer naming the blocker as an option, so the sources support SHOULD."
+      },
+      "independence": "uncorroborated"
     }
   ],
   "verdicts": [
-    {
-      "rule": "break-down-assign-and-prioritize-tasks",
-      "verdict": "supported",
-      "claims": [
-        "refinement-breaks-down-and-sizes",
-        "decompose-to-one-day-or-less",
-        "github-sub-issues-break-down-work",
-        "nasa-ram-assigns-responsibility",
-        "single-accountable-owner",
-        "backlog-is-ordered",
-        "prince2-work-package-assigns-products"
-      ]
-    },
-    {
-      "rule": "tasks-specific-and-actionable",
-      "verdict": "supported",
-      "claims": [
-        "task-specific-enough-to-understand",
-        "task-title-states-the-task",
-        "next-action-physical-and-visible",
-        "smart-task-time-boxed"
-      ]
-    },
-    {
-      "rule": "link-tasks-to-milestones",
-      "verdict": "supported",
-      "claims": [
-        "nasa-tasks-and-milestones-from-wbs",
-        "github-milestones-group-issues",
-        "linear-issue-in-one-project",
-        "sprint-goal-links-the-work"
-      ]
-    },
-    {
-      "rule": "identify-blocked-tasks-and-blockers",
-      "verdict": "supported",
-      "claims": [
-        "kanban-unblock-blocked-work",
-        "daily-scrum-identifies-impediments",
-        "trackers-record-blocked-by-links",
-        "jira-flag-with-reason"
-      ]
-    },
-    {
-      "rule": "task-has-assignee-and-priority",
-      "verdict": "contradicted",
-      "claims": [
-        "task-has-assignee-and-priority-prior",
-        "assign-when-work-begins",
-        "developers-own-the-sprint-backlog",
-        "backlog-is-ordered",
-        "linear-priority-levels"
-      ]
-    },
-    {
-      "rule": "blocked-task-references-blocker",
-      "verdict": "unsupported",
-      "claims": [
-        "blocked-task-references-blocker-prior",
-        "trackers-record-blocked-by-links",
-        "jira-flag-with-reason",
-        "blocker-note-states-reason-and-dates"
-      ]
-    },
-    {
-      "rule": "task-milestone-must-exist",
-      "verdict": "unsupported",
-      "claims": [
-        "task-milestone-must-exist-prior",
-        "github-milestones-group-issues"
-      ]
-    },
-    {
-      "rule": "task-text-names-action-and-done-test",
-      "verdict": "new",
-      "claims": [
-        "next-action-physical-and-visible",
-        "task-title-states-the-task",
-        "task-has-a-done-test",
-        "scrum-definition-of-done",
-        "kanban-define-started-and-finished",
-        "acceptance-criteria-measurable-not-vague"
-      ]
-    },
-    {
-      "rule": "task-sized-hours-to-a-few-days",
-      "verdict": "new",
-      "claims": [
-        "small-tasks-hours-to-days",
-        "decompose-to-one-day-or-less",
-        "linear-break-up-large-estimates",
-        "not-small-enough-is-the-pitfall",
-        "large-chunky-tasks-hide-design",
-        "stories-small-enough-for-an-iteration",
-        "wbs-eighty-hour-heuristic"
-      ]
-    },
-    {
-      "rule": "blocker-links-the-blocking-item",
-      "verdict": "new",
-      "claims": [
-        "trackers-record-blocked-by-links",
-        "waiting-for-names-whom"
-      ]
-    },
-    {
-      "rule": "blocker-states-reason-and-since",
-      "verdict": "new",
-      "claims": [
-        "blocker-note-states-reason-and-dates",
-        "jira-flag-with-reason"
-      ]
-    },
-    {
-      "rule": "started-task-has-one-owner",
-      "verdict": "new",
-      "claims": [
-        "single-accountable-owner",
-        "assign-when-work-begins",
-        "github-assignees"
-      ]
-    },
-    {
-      "rule": "backlog-is-kept-ordered",
-      "verdict": "new",
-      "claims": [
-        "backlog-is-ordered",
-        "linear-priority-levels"
-      ]
-    },
-    {
-      "rule": "split-into-vertical-slices",
-      "verdict": "new",
-      "claims": [
-        "split-vertically-not-by-layer",
-        "wbs-outcomes-not-actions"
-      ]
-    },
-    {
-      "rule": "breakdown-covers-all-scope",
-      "verdict": "new",
-      "claims": [
-        "wbs-hundred-percent-rule",
-        "nasa-wbs-defines-all-work"
-      ]
-    },
-    {
-      "rule": "doers-size-their-tasks",
-      "verdict": "new",
-      "claims": [
-        "doers-estimate-their-tasks",
-        "refinement-breaks-down-and-sizes",
-        "developers-own-the-sprint-backlog"
-      ]
-    }
+    {"rule": "break-down-assign-and-prioritize-tasks", "verdict": "supported", "claims": ["refinement-breaks-down-and-sizes", "decompose-to-one-day-or-less", "github-break-large-issues", "github-sub-issues-break-down-work", "linear-break-up-large-estimates"]},
+    {"rule": "work-has-a-responsible-owner", "verdict": "supported", "claims": ["nasa-ram-assigns-responsibility", "prince2-work-package-assigns-products", "asana-work-package-owner"]},
+    {"rule": "breakdown-covers-all-scope", "verdict": "supported", "claims": ["wbs-hundred-percent-rule", "nasa-wbs-defines-all-work", "nasa-wbs-includes-project-management"]},
+    {"rule": "work-package-activities-add-up", "verdict": "supported", "claims": ["wbs-activities-add-up"]},
+    {"rule": "split-into-vertical-slices", "verdict": "supported", "claims": ["split-vertically-not-by-layer", "safe-story-vertical-slice", "wbs-outcomes-not-actions"]},
+    {"rule": "doers-size-their-tasks", "verdict": "supported", "claims": ["developers-size-the-work", "doers-estimate-their-tasks", "decompose-to-one-day-or-less", "developers-own-the-sprint-backlog"]},
+    {"rule": "task-sized-hours-to-a-few-days", "verdict": "supported", "claims": ["decompose-to-one-day-or-less", "small-tasks-hours-to-days", "not-small-enough-is-the-pitfall", "dora-small-batches"]},
+    {"rule": "split-large-estimates", "verdict": "supported", "claims": ["linear-break-up-large-estimates", "small-tasks-hours-to-days", "not-small-enough-is-the-pitfall"]},
+    {"rule": "split-unestimable-tasks", "verdict": "supported", "claims": ["large-chunky-tasks-hide-design", "linear-break-up-large-estimates"]},
+    {"rule": "story-fits-one-iteration", "verdict": "supported", "claims": ["stories-small-enough-for-an-iteration", "pbi-done-within-one-sprint", "stories-few-person-weeks"]},
+    {"rule": "work-package-within-eighty-hours", "verdict": "supported", "claims": ["wbs-eighty-hour-heuristic", "asana-eight-eighty-rule"]},
+    {"rule": "work-package-within-one-reporting-period", "verdict": "supported", "claims": ["wbs-reporting-period-heuristic"]},
+    {"rule": "tasks-specific-and-actionable", "verdict": "supported", "claims": ["task-specific-enough-to-understand", "linear-issue-clear-for-assignee"]},
+    {"rule": "task-states-its-outcome", "verdict": "supported", "claims": ["linear-task-defined-outcome"]},
+    {"rule": "task-serves-its-story", "verdict": "supported", "claims": ["smart-task-relevant"]},
+    {"rule": "task-title-states-the-task", "verdict": "supported", "claims": ["task-title-states-the-task"]},
+    {"rule": "task-names-visible-action", "verdict": "supported", "claims": ["next-action-physical-and-visible"]},
+    {"rule": "task-has-done-test", "verdict": "supported", "claims": ["task-has-a-done-test", "kanban-define-started-and-finished", "scrum-definition-of-done"]},
+    {"rule": "done-test-is-pass-fail", "verdict": "supported", "claims": ["acceptance-criteria-pass-fail", "acceptance-criteria-measurable-not-vague"]},
+    {"rule": "task-has-time-expectation", "verdict": "supported", "claims": ["smart-task-time-boxed"]},
+    {"rule": "started-task-has-one-owner", "verdict": "supported", "claims": ["single-accountable-owner", "assign-when-work-begins", "github-assignees"]},
+    {"rule": "backlog-is-kept-ordered", "verdict": "supported", "claims": ["backlog-is-ordered", "linear-priority-levels", "github-priority-field"]},
+    {"rule": "task-has-assignee-and-priority", "verdict": "contradicted", "claims": ["task-has-assignee-and-priority-prior", "assign-when-work-begins", "pre-assigning-undermines-self-management", "linear-priority-optional", "single-accountable-owner", "backlog-is-ordered"]},
+    {"rule": "link-tasks-to-milestones", "verdict": "supported", "claims": ["github-milestones-track-goal", "github-milestones-group-issues", "nasa-tasks-and-milestones-from-wbs", "linear-issue-in-one-project", "sprint-goal-links-the-work"]},
+    {"rule": "task-milestone-must-exist", "verdict": "unsupported", "claims": ["task-milestone-must-exist-prior"]},
+    {"rule": "identify-blocked-tasks-and-blockers", "verdict": "supported", "claims": ["daily-scrum-identifies-impediments", "kanban-review-active-items", "linear-relations-remove-blockers"]},
+    {"rule": "mark-blocked-tasks", "verdict": "supported", "claims": ["github-blocked-icon", "jira-flag-marks-blocked", "linear-relations-remove-blockers"]},
+    {"rule": "remove-identified-blockers", "verdict": "supported", "claims": ["kanban-unblock-blocked-work", "scrum-master-removes-impediments", "linear-relations-remove-blockers"]},
+    {"rule": "blocker-links-the-blocking-item", "verdict": "supported", "claims": ["trackers-record-blocked-by-links", "github-define-blocked-by", "jira-blocked-by-link", "linear-relations-remove-blockers"]},
+    {"rule": "blocker-states-reason", "verdict": "supported", "claims": ["jira-flag-with-reason", "blocker-note-states-reason"]},
+    {"rule": "blocker-records-dates", "verdict": "supported", "claims": ["blocker-note-records-dates"]},
+    {"rule": "keep-resolved-blockers", "verdict": "supported", "claims": ["keep-resolved-blockers-for-clustering"]},
+    {"rule": "blocked-task-references-blocker", "verdict": "contradicted", "claims": ["blocked-task-references-blocker-prior", "github-define-blocked-by", "jira-flag-with-reason", "blocker-note-states-reason"]},
+    {"rule": "tasks-do-not-overlap", "verdict": "new", "claims": ["wbs-no-overlap", "task-specific-enough-to-understand"]},
+    {"rule": "defer-assignment-until-work-starts", "verdict": "new", "claims": ["assign-when-work-begins", "pre-assigning-undermines-self-management"]},
+    {"rule": "blocker-names-whom-or-what-it-waits-on", "verdict": "new", "claims": ["waiting-for-names-whom", "trackers-record-blocked-by-links", "blocker-note-states-reason"]}
   ]
 }
