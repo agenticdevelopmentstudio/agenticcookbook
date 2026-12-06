@@ -1,59 +1,32 @@
 {
   "topic": "milestone-scheduling",
   "artifact": "cookbook/guidelines/planning/project-management/milestone-scheduling",
-  "scope": "How a delivery team defines milestones, sequences the work between them, sets target dates, keeps the schedule current, checks its dependency chains for cycles and finds the critical path, and accounts for every at-risk or blocked milestone. General practice for any delivery team; projectteam's own paths, formats and specialist names are excluded, as are delivery dependencies on other teams (dependency-tracking), tasks and their blockers (task-breakdown) and the general record-linking convention (project-record-linking). Apple, Android and Windows have no bearing on this topic.",
-  "base_commit": "f0dd450e1188364e9e221d912d49657944ae46ad",
-  "research_type": "How-to / troubleshooting (intent Do; domain project scheduling; method standards bodies and practitioner sources). Product / how-to LOW-MEDIUM bar, no escalation; no metric claim is made, so the Statistical bar is not invoked.",
+  "scope": "How a delivery team defines milestones, sequences the work between them, sets target dates, keeps the schedule current, checks its dependency chains for cycles and finds the critical path, and accounts for every at-risk or blocked milestone. General practice for any delivery team. Out of scope: delivery dependencies on other teams and vendors (dependency-tracking), tasks and their blockers (task-breakdown), the general linking convention between records (project-record-linking), and roadmap-file library use (use-roadmaplib).",
+  "base_commit": "f7736c6943a7d03f4426f4cf02638d12b705ddf8",
+  "research_type": "How-to / troubleshooting (intent Do; domain project scheduling; method standards bodies, government scheduling guides, method owners, tracker documentation and practitioner sources). Product / how-to bar LOW-MEDIUM (broad independent consensus), no escalation. No metric claim found rests on a named study with a disclosed sample and measure, so none was scored on the Statistical bar; GAO's and NASA's cadence examples are guidance, not survey results.",
   "questions": [
-    {
-      "id": "best-practices",
-      "text": "Best practices: what is current best practice for this topic?"
-    },
-    {
-      "id": "known-solutions",
-      "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"
-    },
-    {
-      "id": "platform-guidelines",
-      "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"
-    },
-    {
-      "id": "experts-view",
-      "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"
-    }
-  ],
-  "research_questions": [
-    "Best practice: how should a team set milestones, sequence the work between them, set target dates and keep the schedule current?",
-    "Known solutions: how do milestone plans, roadmaps, Gantt charts, critical path method and rolling-wave planning compare for a software team, and which do GitHub milestones, Jira and Linear cycles support?",
-    "Platform guidelines: what do the PMBOK Guide's schedule guidance, ISO 21502 and the Scrum and Kanban Guides say about milestones, dates and forecasting?",
-    "The expert's view: what do delivery leads say teams get wrong with schedules (dates without dependencies, no buffer, milestones blocked with no reason recorded), and what to do instead?",
-    "Milestone cycle detection: find how scheduling practice and tools detect cycles in a dependency chain and find the critical path, and state how a milestone plan is checked so its chains hold no cycle.",
-    "Blocked milestone accounting: find how practitioners tie a milestone's status to the risks and issues that explain it, and state the rule that every blocked or at-risk milestone names the issue or risk that blocks it."
+    {"id": "best-practices", "text": "Best practices: what is current best practice for this topic?"},
+    {"id": "known-solutions", "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"},
+    {"id": "platform-guidelines", "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"},
+    {"id": "experts-view", "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"}
   ],
   "methodology": {
-    "method": "guidelines/researching/process/research-methodology-and-sources: orient and classify (project scheduling; how-to), go to the authoritative sources for the domain (a government audit standard for schedules, the method owners' guides, the issue trackers' own documentation, the runtime library docs for graph checks), chain citations, corroborate across independent publishers, record provenance at generation time.",
-    "search_strategy": "WebSearch for each research question against standards bodies (GAO, ISO, PMI, APM, AXELOS/PeopleCert), method owners (Scrum Guide, Kanban Guide, Scaled Agile), the trackers (GitHub Docs, Atlassian Support, Linear Docs), scheduling tools and libraries (Microsoft Project, Python graphlib, NetworkX) and named practitioners (Construx/McConnell, Spolsky, Basecamp Shape Up); WebFetch of every cited page; the GAO guide and the Construx white paper read in full as text extracted from their PDFs with pdftotext, and every quote from them taken from that text.",
-    "inclusion": "Primary sources first: GAO-16-89G, the Scrum Guide, the Kanban Guide, Scaled Agile's own framework pages, PeopleCert's PRINCE2 7 article, APM's own pages, the trackers' and tools' own documentation. Named-expert secondary sources (McConnell, Spolsky, Singer) only for the expert's-view and comparison questions no primary source covers.",
-    "exclusion": "Search-result snippets, training-provider and exam-prep summaries of PRINCE2 and PMBOK, template vendors' blog posts (Miro, Lucid, Aha!, Smartsheet), community forum answers, pages that refused the fetch (PMI, ISO OBP, gaoinnovations.gov HTML, ANSI previews, GovS 002 download) and any quote not found in the fetched page.",
-    "scoring": "guidelines/researching/evidence/verification-and-trust-scoring: Authority 30 + Independent corroboration 25 + Accuracy/verifiability 20 + Currency 10 + Transparency 15, capped by the Product / how-to LOW-MEDIUM domain bar (broad independent consensus); a vendor's documentation of its own product is scored as authoritative for that product only."
+    "method": "guidelines/researching/process/research-methodology-and-sources: orient and classify (how-to, project scheduling); go to the authoritative sources first: the US GAO Schedule Assessment Guide (GAO-16-89G) and the NASA Schedule Management Handbook (NASA/SP-2010-3403) as two independent government scheduling standards, the method owners (Scrum Guide, Kanban Guide, PRINCE2 via PeopleCert, SAFe), and the trackers' own documentation (GitHub, Linear, Jira, Microsoft Project), the Python standard library for the cycle-check algorithm; then practitioner and reference sources (McConnell, Spolsky, Singer, APM, Wikipedia) only for what no primary source covers. PDFs were fetched and read in full as extracted text; quotes are verbatim.",
+    "search_strategy": "Topic-only web searches (e.g. 'NASA Schedule Management Handbook pdf critical path circular logic milestones', 'PRINCE2 highlight report exception report tolerance schedule forecast issues risks', 'ISO 21502:2020 project management guidance schedule control milestones clause summary'), then direct fetches of the method owners' and trackers' documentation pages on milestones, dependencies, status updates and cycles. Citations chained from the GAO guide to NASA's handbook as an independent corroborating standard.",
+    "inclusion": "Sources that state a scheduling practice or describe a tool's milestone, dependency, status or cycle behaviour in their own words, fetched and read on 2026-12-06.",
+    "exclusion": "Pages that refused the fetch (PMI, iso.org); study guides and flashcards; anything not fetched; the artifact's earlier research and rule text, which are never evidence."
   },
-  "agents": [
-    "grow-cookbook research agent"
-  ],
+  "agents": ["grow-cookbook research agent"],
   "sources": [
     "https://www.gao.gov/assets/d1689G.pdf",
-    "https://www.scrumguides.org/scrum-guide.html",
+    "https://www.nasa.gov/pdf/420297main_NASA-SP-2010-3403.pdf",
+    "https://scrumguides.org/scrum-guide.html",
     "https://kanbanguides.org/english/",
-    "https://framework.scaledagile.com/PI-planning",
-    "https://framework.scaledagile.com/roadmap",
-    "https://www.peoplecert.org/news-and-announcements/prince2-7-issues",
-    "https://apm.org.uk/resources/what-is-project-management/what-is-scheduling-in-project-management/",
-    "https://committee.iso.org/sites/tc258/home/projects/published/iso-21502.html",
     "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones",
-    "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-roadmap-layout",
+    "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies",
     "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects",
     "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/sharing-project-updates",
-    "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies",
+    "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-roadmap-layout",
     "https://linear.app/docs/project-milestones",
     "https://linear.app/docs/project-dependencies",
     "https://linear.app/docs/initiative-and-project-updates",
@@ -64,32 +37,30 @@
     "https://support.atlassian.com/jira/kb/how-to-identify-cyclic-issue-links-or-loops-in-jira/",
     "https://support.microsoft.com/en-us/article/49988375-7b43-4e55-abeb-d21e6ed9bff8",
     "https://docs.python.org/3/library/graphlib.html",
-    "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.dag.dag_longest_path.html",
-    "https://www.construx.com/wp-content/uploads/2019/02/CxWhitePaper_ConeOfUncertainty.pdf",
+    "https://en.wikipedia.org/wiki/Topological_sorting",
+    "https://en.wikipedia.org/wiki/Critical_path_method",
+    "https://en.wikipedia.org/wiki/Critical_chain_project_management",
+    "https://apm.org.uk/resources/what-is-project-management/what-is-scheduling-in-project-management/",
+    "https://www.peoplecert.org/news-and-announcements/prince2-7-issues",
+    "http://prince2.wiki/practices/progress/",
+    "https://framework.scaledagile.com/roadmap",
+    "https://basecamp.com/shapeup/1.2-chapter-03",
     "https://www.joelonsoftware.com/2007/10/26/evidence-based-scheduling/",
-    "https://basecamp.com/shapeup/1.2-chapter-03"
+    "https://www.construx.com/wp-content/uploads/2019/02/CxWhitePaper_ConeOfUncertainty.pdf",
+    "https://normy.normoff.gov.sk/norma/133199/nahlad"
   ],
-  "dates": {
-    "researched": "2026-11-24",
-    "accessed": "2026-11-24"
-  },
-  "summary": "Three of the five rules hold at their stated strength: defining and sequencing milestones with target dates, dependency chains and status (GAO-16-89G Best Practice 2, GitHub milestones, Linear milestones and project dependencies, Jira plan dependencies, SAFe's planning board); identifying at-risk and blocked milestones (GitHub and Linear status updates, Jira off-track warnings and flags, the Kanban and Scrum Guides on impediments); and chains having no cycles, which is a logical necessity: GAO says an activity cannot have its successor also be its predecessor, Microsoft Project cannot calculate dates across a circular dependency, and a topological order exists if and only if the graph is acyclic (Python graphlib, which reports the cycle). Two rules are unsupported at the must-hold strength their Verify wording carries: 'every milestone has a status and target date' and 'no milestone is blocked without a corresponding issue or concern' are supported only as SHOULD (GAO's schedule narrative should report key milestone status and explain date changes; Linear and GitHub make milestone dates optional; Jira's flag comment and Linear's update text are optional). The research adds eleven practices no rule covers: milestones as zero-duration key events, logic links over fixed dates, a topological-sort cycle check, the critical path as the longest path, statusing against a status date, explicit schedule contingency, a baseline with variance, a narrative explaining every date change, naming the risk behind an at-risk milestone, forecasting dates from history as ranges, and (MAY) fixing the date while flexing scope, or committing the near term while forecasting the rest.",
-  "open_questions": [
-    "Whether the two unsupported Verify rules (milestone-has-status-and-target-date, blocked-milestone-has-issue-or-concern) are kept as must-hold checks by house policy or restated at the SHOULD strength the sources support; the owner decides.",
-    "Whether 'target date' in milestone-has-status-and-target-date means a fixed committed date or a forecast computed from logic: GAO says baseline and status schedules should not carry hard date constraints, so a policy that every milestone carries a fixed date conflicts with logic-driven scheduling unless the date is a baseline target.",
-    "Whether the at-risk case joins the blocked case in one rule (every blocked or at-risk milestone names its issue or risk) or stays a separate rule; the brief's research question asks for both, the listed rule names only blocked.",
-    "Which status vocabulary the cookbook names: Linear uses On track / At risk / Off track, GitHub Projects uses On track / At risk among others, Jira uses a Flagged = Impediment field; the owner decides whether to fix a vocabulary or leave it to the tracker.",
-    "Whether the cookbook names a schedule update cadence; GAO ties cadence to duration, complexity and risk and gives only an example (track weekly when reporting monthly), so any fixed cadence is a policy choice.",
-    "Whether 'fix the date, flex the scope' (Shape Up, Scrum's fixed-length Sprint) is stated as an option beside critical-path scheduling or left out; the sources present it as a method choice, not a universal practice."
-  ],
+  "dates": {"researched": "2026-12-06", "accessed": "2026-12-06"},
+  "summary": "Two independent government scheduling standards, GAO's Schedule Assessment Guide and NASA's Schedule Management Handbook, agree on the core of the topic: milestones are zero-duration key events; work is sequenced by predecessor and successor logic, not fixed dates; hard date constraints stay out of the baseline; the critical path is the longest logic-linked path; contingency is explicit, separate from activity estimates and distinct from float; status is taken against a status date; and the current schedule is compared with a baseline so variance and its cause are known. GAO requires (must) that missing logic and unavoidable hard constraints be justified, and states that circular logic cannot exist in a valid network; Microsoft Project refuses to calculate a circular schedule, Python's graphlib and Kahn's algorithm detect a cycle by failing a topological sort and report it, and Jira's own knowledge base detects cyclic links after the fact from an export, so the cycle check is a team-chosen method (slot cycle-check-method). The trackers (GitHub, Linear, Jira) track milestone progress, record blocked-by links, mark violated dependencies and carry status updates with an On track / At risk health and a message; none requires a reason on a blocked item (Jira says you may want to add one) and Linear makes a milestone's date optional, so the two MUST checks the topic carried are supported at SHOULD. GAO only says managers should consider tracking more often than reporting, so that rule is supported at MAY. Forecasting from history as an elapsed time with a probability (Kanban SLE, evidence-based scheduling), not committing before uncertainty narrows (McConnell), committing near and forecasting far (SAFe) and fixing time while flexing scope (Shape Up, Scrum, Linear cycles) are supported at their stated strengths. Six new practices are found: milestone completion criteria, float is not contingency, contingency under change control, variance root cause and impact, re-forecasting work left before the status date, and rolling-wave detail for the near term.",
+  "open_questions": [],
   "limitations": [
-    "PMI's own pages (the PMBOK Guide, the Practice Standard for Scheduling, PMI Learning Library papers on critical path and rolling-wave planning) returned HTTP 403 to every fetch, and the ANSI preview of the Practice Standard for Scheduling did too; no PMI wording is quoted, and the PMBOK Guide's schedule guidance is not established here.",
-    "ISO 21502:2020 is paywalled and its iso.org page and OBP preview refused the fetch; only ISO TC 258's public scope summary was read, which says nothing about schedules or milestones, so no ISO 21502 claim on scheduling is made. ISO 31000 was not reached.",
-    "No AXELOS/PeopleCert primary text on PRINCE2 7's Plans or Progress practices (tolerances, exception reports, highlight reports) could be fetched; the AXELOS progress blog returned only its page title. PRINCE2 is represented only by PeopleCert's article on the Issues practice.",
-    "LeSS was not researched; no LeSS page on milestones or dates was reached in the time available.",
-    "The UK GovS 002 project delivery standard download refused the fetch; no UK government text is quoted.",
-    "Linear's issue-relations page returned 404; Linear's blocking behaviour is cited from its project-dependencies page only. No tracker page was found saying whether GitHub, Linear or Jira refuse to create a cyclic dependency at entry time; Jira's own KB treats cycles as something to detect afterwards.",
+    "PMI's pages (the PMBOK Guide, the Practice Standard for Scheduling, PMI Learning Library papers) returned HTTP 403; no PMI wording is quoted and the PMBOK Guide's schedule guidance is not established here. GAO's and NASA's guides stand in as the primary scheduling standards.",
+    "ISO 21502:2020 is paywalled; iso.org's online browsing platform returned HTTP 403. The Slovak national adoption's public preview (STN ISO 21502) was read but holds only the front matter and table of contents, which shows a schedule management practice (7.6) with subclauses on estimating durations, developing the schedule and controlling the schedule, but none of its text; no ISO 21502 claim is made. ISO 31000 was not reached.",
+    "No AXELOS or PeopleCert primary text on PRINCE2 7's Plans or Progress practices could be read; the Progress practice is cited from prince2.wiki, a secondary training source, and the Issues practice from a PeopleCert article by a PRINCE2 7 co-author.",
+    "LeSS was not researched; no LeSS page on milestones or dates was reached.",
+    "No tracker page was found stating whether GitHub or Linear refuse to create a cyclic dependency at entry time; Linear's dependency page and GitHub's issue-dependency page say nothing about cycles. Jira's knowledge base treats cyclic links as something to detect afterwards from an export, and only for links of one type.",
+    "The NASA handbook read is the January 2010 edition (NASA/SP-2010-3403); the 2020 Revision 1 PDF exceeded the fetch size limit and could not be read.",
     "The Construx cone-of-uncertainty figures (4x to 0.25x) rest on research the white paper does not name, sample or measure; they are not used as a claim, only McConnell's qualitative advice on commitments is.",
+    "WebFetch returned HTML pages through a summarizing reader; quotes from those pages are the reader's verbatim extracts, and a few long sentences were returned as fragments. PDF quotes come from the full extracted text.",
     "Apple, Android and Windows platform guidelines have no bearing on milestone scheduling and were not researched."
   ],
   "license": "MIT (this research record); quoted material remains under its sources' terms and is quoted for verification.",
@@ -97,1436 +68,1053 @@
     {
       "id": "milestones-are-zero-duration-key-events",
       "question": "best-practices",
-      "claim": "A milestone is a point in time with no duration that marks a key event or stage; every schedule includes start and finish milestones.",
-      "quote": "Milestones are points in time that have no duration but that denote the achievement or realization of key events and accomplishments such as program events or contract start dates. | Two important milestones that every schedule should include are the project’s start and its finish. | Project milestones represent different stages in a project's lifecycle.",
+      "claim": "A milestone is a point in time with no duration that marks the achievement of a key project event.",
+      "quote": "GAO: \"Milestones are points in time that have no duration but that denote the achievement or realization of key events and accomplishments such as program events or contract start dates.\" NASA: \"Milestone – A milestone is an important project event that has no duration and consumes no resources.\"",
       "citations": [
-        {
-          "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
-          "author": "U.S. Government Accountability Office",
-          "publisher": "U.S. Government Accountability Office",
-          "date": "2015-12",
-          "url": "https://www.gao.gov/assets/d1689G.pdf",
-          "accessed": "2026-11-24"
-        },
-        {
-          "title": "Project milestones",
-          "author": "Linear",
-          "publisher": "Linear Docs",
-          "date": "n.d.",
-          "url": "https://linear.app/docs/project-milestones",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"},
+        {"title": "NASA Schedule Management Handbook (NASA/SP-2010-3403)", "author": "National Aeronautics and Space Administration", "publisher": "National Aeronautics and Space Administration", "date": "2010-01", "url": "https://www.nasa.gov/pdf/420297main_NASA-SP-2010-3403.pdf", "accessed": "2026-12-06"}
       ],
-      "source_type": "government audit standard; vendor documentation",
+      "source_type": "government scheduling standard",
       "generated_by": "grow-cookbook research agent",
-      "query": "GAO Schedule Assessment Guide best practices project schedules GAO-16-89G; Linear docs project milestones",
-      "trust": {
-        "score": 82,
-        "basis": "GAO's schedule guide is a primary government standard for schedule quality; Linear independently treats milestones as stages; definitional, stable; LOW-MEDIUM bar met by two independent publishers."
-      },
+      "query": "GAO schedule assessment guide milestones no duration; NASA Schedule Management Handbook pdf critical path circular logic milestones",
+      "trust": {"score": 85, "basis": "Two independent government scheduling standards (GAO, NASA) define the milestone in the same terms, quoted from the full text; definitional claim at the how-to bar."},
       "independence": "multi-independent"
+    },
+    {
+      "id": "start-and-finish-milestones",
+      "question": "best-practices",
+      "claim": "Every schedule should include a start milestone and a finish milestone, with no work before the start and all scope done before the finish.",
+      "quote": "Two important milestones that every schedule should include are the project’s start and its finish. No work should begin before the start milestone, and all project scope must be completed before the finish milestone.",
+      "citations": [
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GAO schedule assessment guide start and finish milestones",
+      "trust": {"score": 70, "basis": "GAO's best-practice guide states it at should strength; single publisher, but a primary scheduling standard; NASA's handbook was not found to state it."},
+      "independence": "single"
+    },
+    {
+      "id": "milestone-has-clear-completion-conditions",
+      "question": "best-practices",
+      "claim": "A milestone should have clear conditions for its completion.",
+      "quote": "A milestone should have clear conditions for completion.",
+      "citations": [
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GAO schedule assessment guide milestone completion criteria",
+      "trust": {"score": 70, "basis": "Stated directly at should strength in GAO's best-practice guide; single publisher."},
+      "independence": "single"
+    },
+    {
+      "id": "too-many-milestones-mask-work",
+      "question": "best-practices",
+      "claim": "Too many milestones make the activity sequences most likely to delay a milestone hard to identify.",
+      "quote": "That is, when too many milestones are introduced into a schedule, the activity sequences that are most likely to delay milestone achievement may become increasingly difficult to identify.",
+      "citations": [
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GAO schedule assessment guide too many milestones",
+      "trust": {"score": 65, "basis": "GAO states the harm and asks in its checklist 'Are there too many milestones in relation to detail activities?'; single publisher; no count is fixed."},
+      "independence": "single"
+    },
+    {
+      "id": "work-as-milestones-cannot-forecast",
+      "question": "best-practices",
+      "claim": "Work represented as milestones defeats forecasting: recorded progress can no longer forecast key event dates.",
+      "quote": "If work is represented by milestones, actual progress recorded in the schedule cannot be used to forecast the dates of key events.",
+      "citations": [
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GAO schedule assessment guide work represented by milestones",
+      "trust": {"score": 70, "basis": "Direct statement in GAO's guide; the zero-duration definition NASA shares implies the same; single publisher for this sentence."},
+      "independence": "single"
     },
     {
       "id": "standard-milestones-documented-with-criteria",
       "question": "best-practices",
-      "claim": "Organizations that standardize milestones document each with a description, completion criteria, a work-breakdown reference and the decision authority.",
+      "claim": "An organization using a standard set of milestones can document each with a description, completion criteria, a WBS reference and the decision authority.",
       "quote": "The standard program milestones are documented along with a description, completion criteria, WBS reference or crosswalk, and the decision authority.",
       "citations": [
-        {
-          "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
-          "author": "U.S. Government Accountability Office",
-          "publisher": "U.S. Government Accountability Office",
-          "date": "2015-12",
-          "url": "https://www.gao.gov/assets/d1689G.pdf",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"}
       ],
-      "source_type": "government audit standard",
+      "source_type": "government scheduling standard",
       "generated_by": "grow-cookbook research agent",
-      "query": "GAO Schedule Assessment Guide best practices project schedules GAO-16-89G",
-      "trust": {
-        "score": 42,
-        "basis": "Primary GAO source, but the sentence is a footnoted example (FAA practice), not one of GAO's stated best practices; single source. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): GAO gives this as a footnoted example (\"For example, Federal Aviation Administration (FAA) service organizations employ standard program milestones...\"). It describes one agency's practice, not a general statement about organizations that standardize milestones; lowered 62->42."
-      },
+      "query": "GAO schedule assessment guide standard program milestones completion criteria decision authority",
+      "trust": {"score": 60, "basis": "GAO gives it as an example (FAA's practice), not a requirement, which supports a permissive (MAY) practice only; single publisher."},
       "independence": "single"
     },
     {
       "id": "sequence-with-logic",
       "question": "best-practices",
-      "claim": "Schedule activities and milestones should be sequenced and joined by logic links so that critical dates can be met and progress measured, and the logic should be verified as complete and defensible.",
-      "quote": "Best Practice 2: The schedule should be planned so that critical program dates can be met. To do this, activities must be logically sequenced and linked—that is, listed in the order in which they are to be carried out and joined with logic. | verify that the project schedule is built on complete and defensible logic",
+      "claim": "Every activity and milestone except the start and finish milestones should have at least one predecessor and one successor.",
+      "quote": "GAO: \"As a general rule, every activity within the schedule should have at least one predecessor and at least one successor. The two natural exceptions to this rule are the program start milestone, which has no predecessor, and the program finish milestone, which has no successor.\" NASA: \"Critical Path Method (CPM) scheduling guidelines call for logic networks to be structured so that all detailed tasks and milestones have accurate predecessor and successor relationships assigned.\"",
       "citations": [
-        {
-          "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
-          "author": "U.S. Government Accountability Office",
-          "publisher": "U.S. Government Accountability Office",
-          "date": "2015-12",
-          "url": "https://www.gao.gov/assets/d1689G.pdf",
-          "accessed": "2026-11-24"
-        },
-        {
-          "title": "What is scheduling in project management?",
-          "author": "Association for Project Management",
-          "publisher": "Association for Project Management",
-          "date": "n.d.",
-          "url": "https://apm.org.uk/resources/what-is-project-management/what-is-scheduling-in-project-management/",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"},
+        {"title": "NASA Schedule Management Handbook (NASA/SP-2010-3403)", "author": "National Aeronautics and Space Administration", "publisher": "National Aeronautics and Space Administration", "date": "2010-01", "url": "https://www.nasa.gov/pdf/420297main_NASA-SP-2010-3403.pdf", "accessed": "2026-12-06"}
       ],
-      "source_type": "government audit standard; professional body guidance",
+      "source_type": "government scheduling standard",
       "generated_by": "grow-cookbook research agent",
-      "query": "GAO Schedule Assessment Guide best practices project schedules GAO-16-89G; APM Association for Project Management scheduling milestones critical path guide",
-      "trust": {
-        "score": 66,
-        "basis": "Two independent primary authorities (US GAO, UK APM chartered body) state the practice; stable domain. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): GAO holds the Best Practice 2 fragment and APM holds \"verify that the project schedule is built on complete and defensible logic\". Neither fragment says logic sequencing lets \"progress be measured\", so that part of the claim has no quoted support; lowered 86->66."
-      },
+      "query": "GAO schedule assessment guide predecessor successor logic; NASA schedule handbook logic network predecessor successor",
+      "trust": {"score": 85, "basis": "Two independent government scheduling standards state the same rule from the full text."},
       "independence": "multi-independent"
+    },
+    {
+      "id": "milestone-dates-calculated-from-logic",
+      "question": "best-practices",
+      "claim": "Milestone dates in a summary schedule are calculated through the network logic between planned activities, not set by hand.",
+      "quote": "The dates of these milestones are automatically calculated through the established network logic between planned activities.",
+      "citations": [
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GAO schedule assessment guide summary schedule milestones calculated network logic",
+      "trust": {"score": 65, "basis": "Descriptive statement in GAO's guide about how summary milestone dates arise; single publisher."},
+      "independence": "single"
     },
     {
       "id": "missing-logic-justified",
       "question": "best-practices",
-      "claim": "Every activity should have at least one predecessor and one successor, except the start and finish milestones; any activity missing logic must be justified in the schedule documentation.",
-      "quote": "As a general rule, every activity within the schedule should have at least one predecessor and at least one successor. | However, any activity that is missing predecessor or successor logic must be clearly justified in the schedule documentation.",
+      "claim": "Any activity missing predecessor or successor logic must be clearly justified in the schedule documentation.",
+      "quote": "However, any activity that is missing predecessor or successor logic must be clearly justified in the schedule documentation.",
       "citations": [
-        {
-          "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
-          "author": "U.S. Government Accountability Office",
-          "publisher": "U.S. Government Accountability Office",
-          "date": "2015-12",
-          "url": "https://www.gao.gov/assets/d1689G.pdf",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"}
       ],
-      "source_type": "government audit standard",
+      "source_type": "government scheduling standard",
       "generated_by": "grow-cookbook research agent",
-      "query": "\"circular logic\" schedule network \"loop\" scheduling best practice GAO",
-      "trust": {
-        "score": 74,
-        "basis": "Primary GAO standard, explicit wording; single publisher."
-      },
+      "query": "GAO schedule assessment guide missing predecessor successor logic justified",
+      "trust": {"score": 70, "basis": "GAO states it at must strength, twice (body text and checklist 'is clearly justified in the schedule documentation'); single publisher."},
       "independence": "single"
     },
     {
       "id": "avoid-hard-date-constraints",
       "question": "best-practices",
-      "claim": "Baseline schedules and official status updates should not carry hard date constraints; an unavoidable one must be justified by an event outside the schedule.",
-      "quote": "Working versions of schedules may include hard constraints to assess available float and available resources, but the baseline schedule and official status updates should not contain hard constraints. If a hard constraint cannot be avoided, it must be used judiciously and must be fully justified by referring to some controlling event outside the schedule in the schedule’s basis document.",
+      "claim": "The baseline schedule and official status updates should not contain hard date constraints; fixing milestone dates by constraint is not conducive to sound schedule analysis.",
+      "quote": "GAO: \"Working versions of schedules may include hard constraints to assess available float and available resources, but the baseline schedule and official status updates should not contain hard constraints.\" NASA: \"the P/S must either incorporate appropriate schedule lag values between each milestone, or assign date constraints to each milestone included in the schedule. Both of these practices are not conducive to sound schedule analysis.\"",
       "citations": [
-        {
-          "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
-          "author": "U.S. Government Accountability Office",
-          "publisher": "U.S. Government Accountability Office",
-          "date": "2015-12",
-          "url": "https://www.gao.gov/assets/d1689G.pdf",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"},
+        {"title": "NASA Schedule Management Handbook (NASA/SP-2010-3403)", "author": "National Aeronautics and Space Administration", "publisher": "National Aeronautics and Space Administration", "date": "2010-01", "url": "https://www.nasa.gov/pdf/420297main_NASA-SP-2010-3403.pdf", "accessed": "2026-12-06"}
       ],
-      "source_type": "government audit standard",
+      "source_type": "government scheduling standard",
       "generated_by": "grow-cookbook research agent",
-      "query": "GAO Schedule Assessment Guide best practices project schedules GAO-16-89G",
-      "trust": {
-        "score": 74,
-        "basis": "Primary GAO standard, explicit wording; single publisher."
-      },
+      "query": "GAO schedule assessment guide hard constraint baseline; NASA schedule handbook date constraints milestones",
+      "trust": {"score": 80, "basis": "GAO states the rule at should strength; NASA independently finds date-constrained milestones unsound for analysis; both quoted from the full text."},
+      "independence": "multi-independent"
+    },
+    {
+      "id": "justify-unavoidable-hard-constraint",
+      "question": "best-practices",
+      "claim": "A hard constraint that cannot be avoided must be fully justified in the schedule's basis document by a controlling event outside the schedule.",
+      "quote": "If a hard constraint cannot be avoided, it must be used judiciously and must be fully justified by referring to some controlling event outside the schedule in the schedule’s basis document.",
+      "citations": [
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GAO schedule assessment guide hard constraint justified basis document",
+      "trust": {"score": 70, "basis": "GAO states it at must strength; single publisher."},
+      "independence": "single"
+    },
+    {
+      "id": "hard-constraints-defeat-cpm",
+      "question": "best-practices",
+      "claim": "Fixing activity dates with hard constraints convolutes the critical path calculation and reduces the credibility of every later date.",
+      "quote": "However, using hard constraints simply to fix activity dates at certain points in time immediately convolutes critical path calculations. It also reduces the credibility of any schedule date on activities that logically occur after the hard constraint.",
+      "citations": [
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GAO schedule assessment guide hard constraints critical path calculations",
+      "trust": {"score": 70, "basis": "Direct statement in GAO's guide; consistent with NASA's finding on date-constrained milestones; single publisher for this sentence."},
+      "independence": "single"
+    },
+    {
+      "id": "assess-network-for-circular-logic",
+      "question": "best-practices",
+      "claim": "A schedule network should be assessed for circular logic, which cannot validly exist: an activity cannot have its successor also be its predecessor.",
+      "quote": "Networks should be assessed for circular logic—that is, logic that forces two activities to be dependent on each other. Circular logic creates an endless loop of work: an activity cannot have its successor also be its predecessor.",
+      "citations": [
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GAO schedule assessment guide circular logic",
+      "trust": {"score": 75, "basis": "GAO states both the check (should be assessed) and the prohibition (cannot); the impossibility is corroborated by Microsoft Project's and graphlib's own behaviour (claims ms-project-refuses-circular-dependency, topological-order-iff-acyclic)."},
       "independence": "single"
     },
     {
       "id": "critical-path-is-longest-path",
       "question": "best-practices",
-      "claim": "A schedule should identify its critical path, the longest-duration path through the logic-linked activities, which sets the earliest completion date.",
-      "quote": "Best Practice 6: The schedule should identify the program’s critical path—the path of longest duration through the sequence of activities. | The program’s critical path determines the program’s earliest completion date | determines the overall duration of the identified work based on estimates and logical dependencies.",
+      "claim": "The schedule should identify its critical path, the longest-duration path of logic-linked activities, which sets the earliest completion date.",
+      "quote": "GAO: \"The schedule should identify the program’s critical path—the path of longest duration through the sequence of activities.\" and \"The program’s critical path determines the program’s earliest completion date\" NASA: \"In scheduling terms, the critical path is the sequence of activities that are tied together with network logic that have the longest overall duration from time now until project completion.\"",
       "citations": [
-        {
-          "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
-          "author": "U.S. Government Accountability Office",
-          "publisher": "U.S. Government Accountability Office",
-          "date": "2015-12",
-          "url": "https://www.gao.gov/assets/d1689G.pdf",
-          "accessed": "2026-11-24"
-        },
-        {
-          "title": "What is scheduling in project management?",
-          "author": "Association for Project Management",
-          "publisher": "Association for Project Management",
-          "date": "n.d.",
-          "url": "https://apm.org.uk/resources/what-is-project-management/what-is-scheduling-in-project-management/",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"},
+        {"title": "NASA Schedule Management Handbook (NASA/SP-2010-3403)", "author": "National Aeronautics and Space Administration", "publisher": "National Aeronautics and Space Administration", "date": "2010-01", "url": "https://www.nasa.gov/pdf/420297main_NASA-SP-2010-3403.pdf", "accessed": "2026-12-06"}
       ],
-      "source_type": "government audit standard; professional body guidance",
+      "source_type": "government scheduling standard",
       "generated_by": "grow-cookbook research agent",
-      "query": "GAO Schedule Assessment Guide best practices; APM scheduling milestones critical path",
-      "trust": {
-        "score": 86,
-        "basis": "Two independent primary authorities; the critical-path method is long-settled practice."
-      },
+      "query": "GAO schedule assessment guide critical path longest duration; NASA schedule handbook critical path longest overall duration",
+      "trust": {"score": 85, "basis": "Two independent government standards define it identically; GAO states identification at should strength."},
       "independence": "multi-independent"
-    },
-    {
-      "id": "assess-network-for-circular-logic",
-      "question": "best-practices",
-      "claim": "A schedule network should be checked for circular logic, because a loop makes an activity its own predecessor and cannot be scheduled.",
-      "quote": "Networks should be assessed for circular logic—that is, logic that forces two activities to be dependent on each other. Circular logic creates an endless loop of work: an activity cannot have its successor also be its predecessor.",
-      "citations": [
-        {
-          "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
-          "author": "U.S. Government Accountability Office",
-          "publisher": "U.S. Government Accountability Office",
-          "date": "2015-12",
-          "url": "https://www.gao.gov/assets/d1689G.pdf",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "government audit standard",
-      "generated_by": "grow-cookbook research agent",
-      "query": "\"circular logic\" schedule network \"loop\" scheduling best practice GAO",
-      "trust": {
-        "score": 80,
-        "basis": "Primary GAO standard; the impossibility is corroborated in substance by Microsoft Project and Python graphlib (claims ms-project-refuses-circular-dependency, topological-order-iff-acyclic), counted there rather than here because the words differ."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "status-date-separates-actual-from-remaining",
-      "question": "best-practices",
-      "claim": "Schedule status is taken against a status date that divides actual work from remaining work; past dates are actuals and future dates are forecasts.",
-      "quote": "A status date (or data date) denotes the date of the latest update to the schedule and thus defines the demarcation between actual work performed and remaining work. | No dates in the past should be estimated; no dates in the future are actual dates.",
-      "citations": [
-        {
-          "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
-          "author": "U.S. Government Accountability Office",
-          "publisher": "U.S. Government Accountability Office",
-          "date": "2015-12",
-          "url": "https://www.gao.gov/assets/d1689G.pdf",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "government audit standard",
-      "generated_by": "grow-cookbook research agent",
-      "query": "GAO Schedule Assessment Guide best practices project schedules GAO-16-89G",
-      "trust": {
-        "score": 74,
-        "basis": "Primary GAO standard, explicit wording; single publisher."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "update-regularly-track-finer-than-report",
-      "question": "best-practices",
-      "claim": "Schedule updates should be regular, at a cadence set by the project's duration, complexity and risk, and progress should be tracked more often than it is reported.",
-      "quote": "Updates should be regular and fully supported by team members and program management. | The time between status updates depends on the program’s duration, complexity, and risk, as well as the detail in the IMS. | Program managers should consider tracking progress in the schedule more frequently than the reporting period.",
-      "citations": [
-        {
-          "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
-          "author": "U.S. Government Accountability Office",
-          "publisher": "U.S. Government Accountability Office",
-          "date": "2015-12",
-          "url": "https://www.gao.gov/assets/d1689G.pdf",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "government audit standard",
-      "generated_by": "grow-cookbook research agent",
-      "query": "GAO Schedule Assessment Guide best practices project schedules GAO-16-89G",
-      "trust": {
-        "score": 72,
-        "basis": "Primary GAO standard; the cadence itself is left to the project, so only the principle is claimed; single publisher."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "status-reveals-late-work",
-      "question": "best-practices",
-      "claim": "Regular statusing tells the team which activities are complete, in progress or late, the current critical path, and highlights actual and potential problems.",
-      "quote": "knowledge of whether activities are complete, in progress, or late and the effect of variances on remaining effort; | the current status of total float and critical path activities; and | the creation of trend reports and analyses to highlight actual and potential problems.",
-      "citations": [
-        {
-          "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
-          "author": "U.S. Government Accountability Office",
-          "publisher": "U.S. Government Accountability Office",
-          "date": "2015-12",
-          "url": "https://www.gao.gov/assets/d1689G.pdf",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "government audit standard",
-      "generated_by": "grow-cookbook research agent",
-      "query": "GAO Schedule Assessment Guide best practices project schedules GAO-16-89G",
-      "trust": {
-        "score": 72,
-        "basis": "Primary GAO standard; single publisher."
-      },
-      "independence": "single"
     },
     {
       "id": "schedule-contingency-is-explicit",
       "question": "best-practices",
-      "claim": "A schedule should hold explicit buffer (contingency) for known risks and uncertainty, rather than none.",
-      "quote": "A baseline schedule includes margin or a reserve of extra time, referred to as schedule contingency, to account for known and quantified risks and uncertainty. | Ideally, you have a bunch of buffer for this. | It is derived from the critical path that protects critical chains of activities with buffers.",
+      "claim": "Schedule contingency (margin) should be held as separate, clearly identified contingency activities that management can monitor.",
+      "quote": "GAO: \"Rather, risk margin should be introduced as separate schedule contingency activities to facilitate proper monitoring by management\" NASA: \"It is a recommended practice that schedule margin, based on risks, duration uncertainty, and historical norms, be clearly identifiable when included within the IMS.\" and \"The preferred technique for including schedule margin in the IMS is to insert additional tasks that are specifically identified as “Schedule Margin.”\"",
       "citations": [
-        {
-          "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
-          "author": "U.S. Government Accountability Office",
-          "publisher": "U.S. Government Accountability Office",
-          "date": "2015-12",
-          "url": "https://www.gao.gov/assets/d1689G.pdf",
-          "accessed": "2026-11-24"
-        },
-        {
-          "title": "Evidence Based Scheduling",
-          "author": "Joel Spolsky",
-          "publisher": "Joel on Software",
-          "date": "2007-10-26",
-          "url": "https://www.joelonsoftware.com/2007/10/26/evidence-based-scheduling/",
-          "accessed": "2026-11-24"
-        },
-        {
-          "title": "What is scheduling in project management?",
-          "author": "Association for Project Management",
-          "publisher": "Association for Project Management",
-          "date": "n.d.",
-          "url": "https://apm.org.uk/resources/what-is-project-management/what-is-scheduling-in-project-management/",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"},
+        {"title": "NASA Schedule Management Handbook (NASA/SP-2010-3403)", "author": "National Aeronautics and Space Administration", "publisher": "National Aeronautics and Space Administration", "date": "2010-01", "url": "https://www.nasa.gov/pdf/420297main_NASA-SP-2010-3403.pdf", "accessed": "2026-12-06"}
       ],
-      "source_type": "government audit standard; expert practitioner article; professional body guidance",
+      "source_type": "government scheduling standard",
       "generated_by": "grow-cookbook research agent",
-      "query": "GAO Schedule Assessment Guide best practices; Joel Spolsky evidence based scheduling; APM scheduling critical chain",
-      "trust": {
-        "score": 84,
-        "basis": "Three independent publishers (government standard, professional body, named practitioner) agree on explicit buffer; stable practice."
-      },
+      "query": "GAO schedule contingency activities; NASA schedule margin planning",
+      "trust": {"score": 85, "basis": "Two independent government standards recommend explicit, separately identified margin activities."},
       "independence": "multi-independent"
     },
     {
       "id": "risk-margin-not-padding",
       "question": "best-practices",
-      "claim": "Durations should be estimated at most-likely conditions without padding; risk margin belongs in separate contingency activities that management can monitor.",
-      "quote": "Most likely conditions for estimated durations imply that duration estimates do not contain padding or margin for risk. Rather, risk margin should be introduced as separate schedule contingency activities to facilitate proper monitoring by management",
+      "claim": "Activity durations should be estimated for most likely conditions, with no padding or margin for risk inside them.",
+      "quote": "Activity durations should be estimated under most likely or “normal” conditions, not under optimal, “success-oriented” conditions or with padded durations. Most likely conditions for estimated durations imply that duration estimates do not contain padding or margin for risk.",
       "citations": [
-        {
-          "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
-          "author": "U.S. Government Accountability Office",
-          "publisher": "U.S. Government Accountability Office",
-          "date": "2015-12",
-          "url": "https://www.gao.gov/assets/d1689G.pdf",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"}
       ],
-      "source_type": "government audit standard",
+      "source_type": "government scheduling standard",
       "generated_by": "grow-cookbook research agent",
-      "query": "GAO Schedule Assessment Guide best practices project schedules GAO-16-89G",
-      "trust": {
-        "score": 72,
-        "basis": "Primary GAO standard; single publisher."
-      },
+      "query": "GAO schedule assessment guide padding most likely durations",
+      "trust": {"score": 70, "basis": "GAO states it at should strength; single publisher (critical chain practice also strips padding into buffers, per claim critical-chain-uses-buffers)."},
       "independence": "single"
     },
     {
       "id": "schedule-risk-analysis-sizes-contingency",
       "question": "best-practices",
-      "claim": "A schedule risk analysis, starting from the risk register and a sound critical-path schedule, sizes the contingency needed for a level of confidence and identifies the high-priority risks.",
-      "quote": "Data about program schedule risks are incorporated into a statistical simulation to predict the level of confidence in meeting a program’s completion date; to determine the contingency, or reserve of time, needed for a level of confidence; and to identify high-priority risks. | Risk events that can be listed and defined should be included in a program’s risk register",
+      "claim": "A schedule risk analysis simulates the schedule's risks to give the contingency needed for a chosen confidence level and to identify the high-priority risks.",
+      "quote": "Data about program schedule risks are incorporated into a statistical simulation to predict the level of confidence in meeting a program’s completion date; to determine the contingency, or reserve of time, needed for a level of confidence; and to identify high-priority risks.",
       "citations": [
-        {
-          "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
-          "author": "U.S. Government Accountability Office",
-          "publisher": "U.S. Government Accountability Office",
-          "date": "2015-12",
-          "url": "https://www.gao.gov/assets/d1689G.pdf",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"}
       ],
-      "source_type": "government audit standard",
+      "source_type": "government scheduling standard",
       "generated_by": "grow-cookbook research agent",
-      "query": "GAO Schedule Assessment Guide best practices project schedules GAO-16-89G",
-      "trust": {
-        "score": 50,
-        "basis": "Primary GAO standard; heavier than most software teams run; single publisher. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): The quote supports sizing contingency for a confidence level and identifying high-priority risks. It does not say the analysis starts from the risk register and a sound CPM schedule; GAO says \"A schedule risk analysis starts with a good critical path method schedule\" in the preceding sentence, outside the quote; lowered 70->50."
-      },
+      "query": "GAO schedule risk analysis contingency reserve of time confidence",
+      "trust": {"score": 70, "basis": "GAO describes the method and says contingency 'should be calculated by performing a schedule risk analysis'; NASA lists it as one of several sizing methods (claim margin-sizing-methods-vary), so the option is supported, the requirement is not uniform."},
+      "independence": "single"
+    },
+    {
+      "id": "margin-sizing-methods-vary",
+      "question": "best-practices",
+      "claim": "Schedule margin can be sized by expert judgment, rules of thumb, a percentage of duration, the expected value of risk impacts, or a probabilistic schedule risk assessment.",
+      "quote": "Factors that may contribute to determining the amount of schedule margin are: a) expert judgment, b) rules of thumb, c) % of overall project (or activity) duration, d) calculated by expected value of risk impacts, or e) through insight gained from a probabilistic schedule risk assessment.",
+      "citations": [
+        {"title": "NASA Schedule Management Handbook (NASA/SP-2010-3403)", "author": "National Aeronautics and Space Administration", "publisher": "National Aeronautics and Space Administration", "date": "2010-01", "url": "https://www.nasa.gov/pdf/420297main_NASA-SP-2010-3403.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "NASA schedule handbook schedule margin planning",
+      "trust": {"score": 70, "basis": "Primary government handbook, quoted from full text; single publisher."},
+      "independence": "single"
+    },
+    {
+      "id": "float-is-not-contingency",
+      "question": "best-practices",
+      "claim": "Total float, calculated from network logic, is not schedule contingency and should not be counted as margin.",
+      "quote": "GAO: \"Notice that contingency is not the same as total float.\" NASA: \"For clarification, it should be understood that schedule float (slack), which is a calculated value based on network logic, should not be considered as schedule margin.\"",
+      "citations": [
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"},
+        {"title": "NASA Schedule Management Handbook (NASA/SP-2010-3403)", "author": "National Aeronautics and Space Administration", "publisher": "National Aeronautics and Space Administration", "date": "2010-01", "url": "https://www.nasa.gov/pdf/420297main_NASA-SP-2010-3403.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GAO contingency total float; NASA schedule float slack not schedule margin",
+      "trust": {"score": 85, "basis": "Two independent government standards; NASA at should-not strength."},
+      "independence": "multi-independent"
+    },
+    {
+      "id": "contingency-under-change-control",
+      "question": "best-practices",
+      "claim": "Allocating schedule contingency should follow a formal change process so its use is tracked, transparent and traceable.",
+      "quote": "When contingency needs to be allocated, a formal change process should be followed. Subjecting schedule contingency to the program’s change control process ensures that variances can be tracked and monitored and that the use of contingency is transparent and traceable.",
+      "citations": [
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GAO schedule contingency change control",
+      "trust": {"score": 70, "basis": "GAO at should strength; NASA consistent ('Schedule margin is owned and controlled by the Program/Project Manager') but does not state the change process; single publisher."},
+      "independence": "single"
+    },
+    {
+      "id": "status-date-separates-actual-from-remaining",
+      "question": "best-practices",
+      "claim": "Each update is taken against a status date that divides actual work from remaining work, with all incomplete work updated to that one date.",
+      "quote": "GAO: \"A status date (or data date) denotes the date of the latest update to the schedule and thus defines the demarcation between actual work performed and remaining work.\" and \"No dates in the past should be estimated; no dates in the future are actual dates.\" NASA: \"To ensure accurate project analyses, it is important that all incomplete tasks/milestones in the schedule be updated to a single status date, including tasks/milestones that should have started or completed, but haven’t.\"",
+      "citations": [
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"},
+        {"title": "NASA Schedule Management Handbook (NASA/SP-2010-3403)", "author": "National Aeronautics and Space Administration", "publisher": "National Aeronautics and Space Administration", "date": "2010-01", "url": "https://www.nasa.gov/pdf/420297main_NASA-SP-2010-3403.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GAO status date data date demarcation; NASA schedule handbook single status date",
+      "trust": {"score": 85, "basis": "Two independent government standards, both from full text."},
+      "independence": "multi-independent"
+    },
+    {
+      "id": "status-date-not-view-date",
+      "question": "best-practices",
+      "claim": "Neither the date the schedule is viewed nor its latest save date should stand in for the status date.",
+      "quote": "Neither the date on which someone is viewing the schedule nor the latest save date should be used as a substitute for a valid status date (see case study 16).",
+      "citations": [
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GAO status date viewing date save date",
+      "trust": {"score": 70, "basis": "GAO at should-not strength, with a case study of the failure (a file name used as status date); single publisher."},
+      "independence": "single"
+    },
+    {
+      "id": "reforecast-work-left-before-status-date",
+      "question": "best-practices",
+      "claim": "No incomplete task or milestone should be left un-progressed before the status date; it is shown actually started, completed, or re-forecast to a new date.",
+      "quote": "NASA: \"Do not leave any task or milestone un-progressed and time phased to the left of the current status date. Reflect tasks as actually started and in-progress (with proper completion forecast), actually completed, or re-forecasted to a more accurate start and/or completion date.\" GAO: \"No dates in the past should be estimated; no dates in the future are actual dates.\"",
+      "citations": [
+        {"title": "NASA Schedule Management Handbook (NASA/SP-2010-3403)", "author": "National Aeronautics and Space Administration", "publisher": "National Aeronautics and Space Administration", "date": "2010-01", "url": "https://www.nasa.gov/pdf/420297main_NASA-SP-2010-3403.pdf", "accessed": "2026-12-06"},
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "NASA schedule handbook un-progressed status date; GAO no dates in the past should be estimated",
+      "trust": {"score": 80, "basis": "NASA states it as an instruction (and elsewhere as 'imperative'); GAO independently at should strength."},
+      "independence": "multi-independent"
+    },
+    {
+      "id": "update-cadence-by-duration-complexity-risk",
+      "question": "best-practices",
+      "claim": "The schedule is updated regularly, at an interval set by the project's duration, complexity and risk; neither standard fixes one interval.",
+      "quote": "GAO: \"The time between status updates depends on the program’s duration, complexity, and risk, as well as the detail in the IMS. Updating the schedule too often will misuse team members’ time and will provide little value to management, but updating too infrequently makes it difficult to respond to actual events.\" NASA: \"Typically, early in a multi-year project, a monthly update is adequate, but if the necessary resources and processes are in place, then weekly or bi-weekly may be the preferable interval.\"",
+      "citations": [
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"},
+        {"title": "NASA Schedule Management Handbook (NASA/SP-2010-3403)", "author": "National Aeronautics and Space Administration", "publisher": "National Aeronautics and Space Administration", "date": "2010-01", "url": "https://www.nasa.gov/pdf/420297main_NASA-SP-2010-3403.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GAO time between status updates; NASA schedule handbook monthly weekly update",
+      "trust": {"score": 80, "basis": "Two independent government standards agree the cadence is regular and project-dependent; neither fixes a single value."},
+      "independence": "multi-independent"
+    },
+    {
+      "id": "consider-tracking-finer-than-reporting",
+      "question": "best-practices",
+      "claim": "Program managers should consider tracking progress in the schedule more often than they report it.",
+      "quote": "Program managers should consider tracking progress in the schedule more frequently than the reporting period. For example, if the reporting period is monthly, schedule progress should be updated weekly.",
+      "citations": [
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GAO tracking progress more frequently than the reporting period",
+      "trust": {"score": 65, "basis": "GAO's wording is 'should consider', an option to weigh, which supports MAY, not SHOULD; single publisher."},
+      "independence": "single"
+    },
+    {
+      "id": "regular-updates-reveal-late-work",
+      "question": "best-practices",
+      "claim": "Regular schedule updates show which activities are complete, in progress or late, and the effect of variances on remaining work.",
+      "quote": "The benefits of updating the schedule on a regular basis include • knowledge of whether activities are complete, in progress, or late and the effect of variances on remaining effort;",
+      "citations": [
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GAO benefits of updating the schedule on a regular basis",
+      "trust": {"score": 65, "basis": "GAO, single publisher; the trackers' late and off-track signals (claims jira-timeline-warnings, linear-project-dependencies) show the same practice in tools."},
       "independence": "single"
     },
     {
       "id": "baseline-and-variance",
       "question": "best-practices",
-      "claim": "A baseline schedule is kept under change control and the current forecast is monitored against it to reveal milestone variance and its downstream effect.",
-      "quote": "The baseline schedule is designated the target schedule and is subjected to a configuration management control process. | The schedule should be continually monitored so as to reveal when forecasted completion dates differ from baseline dates and whether schedule variances affect downstream work.",
+      "claim": "The current schedule should be compared routinely against a controlled baseline to reveal where forecast dates differ from baseline dates and whether the variance affects downstream work.",
+      "quote": "GAO: \"Program performance is measured, monitored, and reported against the baseline schedule. The schedule should be continually monitored so as to reveal when forecasted completion dates differ from baseline dates and whether schedule variances affect downstream work.\" NASA: \"It is very important to routinely conduct comparisons between the baseline and current schedule to identify and monitor significant variances\"",
       "citations": [
-        {
-          "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
-          "author": "U.S. Government Accountability Office",
-          "publisher": "U.S. Government Accountability Office",
-          "date": "2015-12",
-          "url": "https://www.gao.gov/assets/d1689G.pdf",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"},
+        {"title": "NASA Schedule Management Handbook (NASA/SP-2010-3403)", "author": "National Aeronautics and Space Administration", "publisher": "National Aeronautics and Space Administration", "date": "2010-01", "url": "https://www.nasa.gov/pdf/420297main_NASA-SP-2010-3403.pdf", "accessed": "2026-12-06"}
       ],
-      "source_type": "government audit standard",
+      "source_type": "government scheduling standard",
       "generated_by": "grow-cookbook research agent",
-      "query": "GAO Schedule Assessment Guide best practices project schedules GAO-16-89G",
-      "trust": {
-        "score": 72,
-        "basis": "Primary GAO standard; single publisher."
-      },
+      "query": "GAO maintaining a baseline schedule variance downstream; NASA baseline vs current comparison",
+      "trust": {"score": 85, "basis": "Two independent government standards, both from full text."},
+      "independence": "multi-independent"
+    },
+    {
+      "id": "variance-root-cause-and-impact",
+      "question": "best-practices",
+      "claim": "A significant schedule variance should be analysed for its root cause and its impact on completion so corrective action can be planned.",
+      "quote": "It is very important to routinely conduct comparisons between the baseline and current schedule to identify and monitor significant variances, understand why the variances occurred (i.e., the root cause), and what the impacts are to project completion so that appropriate corrective action can be planned.",
+      "citations": [
+        {"title": "NASA Schedule Management Handbook (NASA/SP-2010-3403)", "author": "National Aeronautics and Space Administration", "publisher": "National Aeronautics and Space Administration", "date": "2010-01", "url": "https://www.nasa.gov/pdf/420297main_NASA-SP-2010-3403.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "NASA schedule handbook baseline vs current root cause variance",
+      "trust": {"score": 70, "basis": "NASA states it as 'very important'; GAO's narrative requirement to explain date changes (claim schedule-narrative-explains-changes) is consistent; single publisher for the root-cause wording."},
       "independence": "single"
     },
     {
       "id": "schedule-narrative-explains-changes",
       "question": "best-practices",
-      "claim": "Each status update should carry a narrative giving the status of key milestone dates and explaining any change in them.",
-      "quote": "all changes made to the schedule during statusing should be documented, and salient changes should be justified along with their likely effect on future activities. | the status of key milestone dates, including the program finish date; | explanations for any changes in key dates;",
+      "claim": "Every change made during statusing should be documented and salient ones justified with their effect on later work, and the update's narrative should give the status of key milestone dates, including the finish, and explain any change to them.",
+      "quote": "Regardless of whether a change triggers schedule change control, all changes made to the schedule during statusing should be documented, and salient changes should be justified along with their likely effect on future activities. [...] the status of key milestone dates, including the program finish date; the status of key hand-offs or giver/receiver dates; explanations for any changes in key dates;",
       "citations": [
-        {
-          "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
-          "author": "U.S. Government Accountability Office",
-          "publisher": "U.S. Government Accountability Office",
-          "date": "2015-12",
-          "url": "https://www.gao.gov/assets/d1689G.pdf",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"}
       ],
-      "source_type": "government audit standard",
+      "source_type": "government scheduling standard",
       "generated_by": "grow-cookbook research agent",
-      "query": "GAO Schedule Assessment Guide schedule narrative",
-      "trust": {
-        "score": 74,
-        "basis": "Primary GAO standard, stated as a minimum content list (at SHOULD strength); single publisher."
-      },
+      "query": "GAO schedule narrative changes key milestone dates",
+      "trust": {"score": 70, "basis": "GAO at should strength ('should contain, at a minimum'); Linear's update guidance (claim linear-project-health-updates) independently has updates cover delays and target-date changes."},
+      "independence": "single"
+    },
+    {
+      "id": "single-schedule-dataset",
+      "question": "best-practices",
+      "claim": "All levels of schedule reporting should come from one schedule dataset, not separate sources.",
+      "quote": "It is important to note that all levels of schedule reporting should be provided from a single IMS dataset and not from separate schedule sources.",
+      "citations": [
+        {"title": "NASA Schedule Management Handbook (NASA/SP-2010-3403)", "author": "National Aeronautics and Space Administration", "publisher": "National Aeronautics and Space Administration", "date": "2010-01", "url": "https://www.nasa.gov/pdf/420297main_NASA-SP-2010-3403.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "NASA schedule handbook single IMS dataset reporting",
+      "trust": {"score": 70, "basis": "NASA at should strength; GitHub's single-source-of-truth guidance (claim github-define-blocked-by-and-one-target-date) independently agrees."},
       "independence": "single"
     },
     {
       "id": "github-milestones-due-date-progress",
       "question": "known-solutions",
-      "claim": "GitHub milestones group a repository's issues and pull requests and show a due date and a completion percentage.",
-      "quote": "You can use milestones to track progress on groups of issues or pull requests in a repository. | The milestone's due date | The milestone's completion percentage",
+      "claim": "GitHub milestones group issues and pull requests and show a due date, a completion percentage and the open and closed items.",
+      "quote": "track progress on groups of issues or pull requests in a repository. [...] The milestone's due date [...] The milestone's completion percentage [...] The number of open and closed issues and pull requests associated with the milestone",
       "citations": [
-        {
-          "title": "About milestones",
-          "author": "GitHub",
-          "publisher": "GitHub Docs",
-          "date": "n.d.",
-          "url": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones",
-          "accessed": "2026-11-24"
-        }
+        {"title": "About milestones", "author": "GitHub", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones", "accessed": "2026-12-06"}
       ],
-      "source_type": "vendor documentation",
+      "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "GitHub Docs about milestones due date progress",
-      "trust": {
-        "score": 85,
-        "basis": "GitHub's own current documentation of its own feature; authoritative for that product."
-      },
+      "query": "GitHub about milestones due date completion percentage",
+      "trust": {"score": 75, "basis": "The vendor's current documentation of its own feature; authoritative for what the tool does."},
       "independence": "single"
     },
     {
       "id": "github-projects-roadmap-dates",
       "question": "known-solutions",
-      "claim": "GitHub Projects' roadmap layout places items on a timeline from date and iteration fields and can mark milestones.",
-      "quote": "Roadmaps use your custom date and iteration fields to position your issues, pull requests, and draft issues on a timeline, | the milestones associated with items in your project.",
+      "claim": "GitHub Projects' roadmap layout places items on a timeline by chosen start and target date fields and shows milestone markers.",
+      "quote": "You can use the roadmap layout to view your project's items on a timeline. [...] Select a date or iteration field for \"Start date\" and \"Target date.\" [...] show your iterations, the dates of items in your project, and the milestones associated with items in your project",
       "citations": [
-        {
-          "title": "Customizing the roadmap layout",
-          "author": "GitHub",
-          "publisher": "GitHub Docs",
-          "date": "n.d.",
-          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-roadmap-layout",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Customizing the roadmap layout", "author": "GitHub", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-roadmap-layout", "accessed": "2026-12-06"}
       ],
-      "source_type": "vendor documentation",
+      "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "GitHub Projects roadmap layout dates iteration field docs",
-      "trust": {
-        "score": 85,
-        "basis": "GitHub's own current documentation of its own feature."
-      },
+      "query": "GitHub projects roadmap layout start date target date milestones",
+      "trust": {"score": 75, "basis": "The vendor's current documentation of its own feature."},
       "independence": "single"
     },
     {
       "id": "github-issue-dependencies",
       "question": "known-solutions",
-      "claim": "GitHub issue dependencies record which issue blocks which, and a blocked issue is marked as blocked by naming the issue it depends on.",
-      "quote": "Issue dependencies let you define issues that are blocked by, or blocking, other work. | To indicate that your issue depends on another issue being completed, select Mark as blocked by.",
+      "claim": "GitHub records blocked-by and blocking links between issues and marks blocked issues so bottlenecks can be found.",
+      "quote": "Issue dependencies let you define issues that are blocked by, or blocking, other work. [...] Blocked issues are marked with a \"Blocked\" icon on your project boards or repository's Issues page, so you can easily identify bottlenecks.",
       "citations": [
-        {
-          "title": "Creating issue dependencies",
-          "author": "GitHub",
-          "publisher": "GitHub Docs",
-          "date": "n.d.",
-          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Creating issue dependencies", "author": "GitHub", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies", "accessed": "2026-12-06"}
       ],
-      "source_type": "vendor documentation",
+      "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "GitHub docs creating issue dependencies blocked by blocking",
-      "trust": {
-        "score": 85,
-        "basis": "GitHub's own current documentation of its own feature."
-      },
+      "query": "GitHub creating issue dependencies blocked by",
+      "trust": {"score": 75, "basis": "The vendor's current documentation of its own feature; the page says nothing about cycles."},
       "independence": "single"
     },
     {
       "id": "github-status-updates",
       "question": "known-solutions",
-      "claim": "GitHub Projects status updates record a status such as On track or At risk, start and target dates, and a message.",
-      "quote": "You can post updates to your projects that share the current status, start date, and target date of the project itself. | Your status update can also contain a message that supports formatting with Markdown.",
+      "claim": "GitHub project status updates carry a status such as On track or At risk, start and target dates, and a message.",
+      "quote": "You can set a status, such as \"On track\" or \"At risk\" [...] You can also set start dates and target dates. [...] Your status update can also contain a message that supports formatting with Markdown.",
       "citations": [
-        {
-          "title": "Sharing project updates",
-          "author": "GitHub",
-          "publisher": "GitHub Docs",
-          "date": "n.d.",
-          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/sharing-project-updates",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Sharing project updates", "author": "GitHub", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/sharing-project-updates", "accessed": "2026-12-06"}
       ],
-      "source_type": "vendor documentation",
+      "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "GitHub Projects sharing project updates status",
-      "trust": {
-        "score": 65,
-        "basis": "GitHub's own current documentation of its own feature. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): The quote supports status, start and target dates, and a Markdown message, but not the example values \"On track\" or \"At risk\". The page does say: You can set a status, such as \"On track\" or \"At risk\". That sentence is not in the quote; lowered 85->65."
-      },
+      "query": "GitHub sharing project updates status on track at risk",
+      "trust": {"score": 75, "basis": "The vendor's current documentation; the message is optional ('can also contain'), so it supports naming a reason as a permitted practice, not a required one."},
       "independence": "single"
     },
     {
       "id": "linear-milestones-optional-date",
       "question": "known-solutions",
-      "claim": "Linear project milestones divide a project into stages with completion percentages; a target date on a milestone is optional.",
-      "quote": "Project milestones help you divide and organize work inside projects. | While assigning a date to a milestone is optional, you can add one at any time after the milestone has been created. | We show a completion percentage for each milestone to highlight the progress of the linked issues.",
+      "claim": "Linear project milestones mark stages of a project and track progress; giving a milestone a date is optional.",
+      "quote": "Project milestones represent different stages in a project’s lifecycle. [...] While assigning a date to a milestone is optional, you can add one at any time after the milestone has been created. [...] Progress starts counting the moment an issue moves to a started status, and increases further once it's completed.",
       "citations": [
-        {
-          "title": "Project milestones",
-          "author": "Linear",
-          "publisher": "Linear Docs",
-          "date": "n.d.",
-          "url": "https://linear.app/docs/project-milestones",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Project milestones", "author": "Linear", "publisher": "Linear Docs", "date": "n.d.", "url": "https://linear.app/docs/project-milestones", "accessed": "2026-12-06"}
       ],
-      "source_type": "vendor documentation",
+      "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Linear docs project milestones",
-      "trust": {
-        "score": 85,
-        "basis": "Linear's own current documentation of its own feature."
-      },
+      "query": "Linear project milestones target date",
+      "trust": {"score": 75, "basis": "The vendor's current documentation of its own feature."},
       "independence": "single"
     },
     {
       "id": "linear-project-dependencies",
       "question": "known-solutions",
-      "claim": "Linear project dependencies are end-to-start blocking links drawn on the timeline, and a dependency whose dates conflict is shown as violated.",
-      "quote": "Project dependencies provide a visual depiction of blocking relationships on timeline views. | Currently we only support a end -> start dependency. | The red line is a dependency that has been violated.",
+      "claim": "Linear records end-to-start blocking dependencies between projects on its timeline and marks a violated dependency in red.",
+      "quote": "Project dependencies provide a visual depiction of blocking relationships on timeline views. [...] Currently we only support a end -> start dependency. [...] The red line is a dependency that has been violated.",
       "citations": [
-        {
-          "title": "Project dependencies",
-          "author": "Linear",
-          "publisher": "Linear Docs",
-          "date": "n.d.",
-          "url": "https://linear.app/docs/project-dependencies",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Project dependencies", "author": "Linear", "publisher": "Linear Docs", "date": "n.d.", "url": "https://linear.app/docs/project-dependencies", "accessed": "2026-12-06"}
       ],
-      "source_type": "vendor documentation",
+      "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Linear docs project dependencies",
-      "trust": {
-        "score": 85,
-        "basis": "Linear's own current documentation of its own feature."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "linear-cycles-not-releases",
-      "question": "known-solutions",
-      "claim": "Linear cycles are time-boxed periods of work that are not tied to releases, so a cycle is not a milestone.",
-      "quote": "Cycles are time-boxed periods where a team works on completing a pre-defined set of work. | Unlike sprints, cycles are not tied to releases.",
-      "citations": [
-        {
-          "title": "Cycles",
-          "author": "Linear",
-          "publisher": "Linear Docs",
-          "date": "n.d.",
-          "url": "https://linear.app/docs/use-cycles",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "vendor documentation",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Linear docs cycles",
-      "trust": {
-        "score": 65,
-        "basis": "Linear's own current documentation of its own feature. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): Linear says cycles are time-boxed and \"Unlike sprints, cycles are not tied to releases\". The conclusion \"so a cycle is not a milestone\" is the author's inference; Linear does not say it; lowered 85->65."
-      },
+      "query": "Linear project dependencies blocking timeline",
+      "trust": {"score": 75, "basis": "The vendor's current documentation; the page says nothing about cycles."},
       "independence": "single"
     },
     {
       "id": "linear-project-health-updates",
       "question": "known-solutions",
-      "claim": "Linear project updates carry a health indicator (On track, At risk, Off track) and a description of status, challenges and next steps, with reminders on a chosen cadence.",
-      "quote": "Select a health indicator—On track, At risk, or Off track—to represent the current state of the Initiative or Project. | a rich text description for deeper insights into status, challenges, and next steps. | These settings allow you to choose how often reminders are sent, such as weekly or biweekly",
+      "claim": "Linear project updates carry a health of On track, At risk or Off track and cover progress, delays and target-date changes.",
+      "quote": "Select a health indicator—On track, At risk, or Off track—to represent the current state of the Initiative or Project. [...] Project updates include a concise overview of project progress since the last update. It covers information such as project delays, changes in the target date, assignment of new leads",
       "citations": [
-        {
-          "title": "Updates",
-          "author": "Linear",
-          "publisher": "Linear Docs",
-          "date": "n.d.",
-          "url": "https://linear.app/docs/initiative-and-project-updates",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Initiative and project updates", "author": "Linear", "publisher": "Linear Docs", "date": "n.d.", "url": "https://linear.app/docs/initiative-and-project-updates", "accessed": "2026-12-06"}
       ],
-      "source_type": "vendor documentation",
+      "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Linear docs project updates health on track at risk",
-      "trust": {
-        "score": 85,
-        "basis": "Linear's own current documentation of its own feature."
-      },
+      "query": "Linear project updates health on track at risk off track",
+      "trust": {"score": 75, "basis": "The vendor's current documentation of its own feature and its intended use."},
+      "independence": "single"
+    },
+    {
+      "id": "linear-update-reminders",
+      "question": "known-solutions",
+      "claim": "Linear can remind project leads to post updates at a regular cadence the team sets and marks projects overdue for an update.",
+      "quote": "set optional reminders to remind project leads to post an update at a regular cadence [...] in-progress projects that are overdue for updates will reflect this for easier monitoring.",
+      "citations": [
+        {"title": "Initiative and project updates", "author": "Linear", "publisher": "Linear Docs", "date": "n.d.", "url": "https://linear.app/docs/initiative-and-project-updates", "accessed": "2026-12-06"}
+      ],
+      "source_type": "official tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Linear project update reminders cadence",
+      "trust": {"score": 75, "basis": "The vendor's current documentation; the cadence is the workspace's setting, not fixed by Linear."},
+      "independence": "single"
+    },
+    {
+      "id": "linear-cycles-not-releases",
+      "question": "known-solutions",
+      "claim": "Linear cycles are repeating time boxes of one to eight weeks, not tied to releases, with unfinished issues rolling over.",
+      "quote": "Cycles can last anywhere from 1-8 weeks. [...] Cycles follow a repeating schedule rather than being configured one by one. [...] Unlike sprints, cycles are not tied to releases. [...] This rollover behavior applies to unfinished issues already assigned to the closing cycle.",
+      "citations": [
+        {"title": "Use cycles", "author": "Linear", "publisher": "Linear Docs", "date": "n.d.", "url": "https://linear.app/docs/use-cycles", "accessed": "2026-12-06"}
+      ],
+      "source_type": "official tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Linear use cycles not tied to releases",
+      "trust": {"score": 75, "basis": "The vendor's current documentation of its own feature."},
       "independence": "single"
     },
     {
       "id": "jira-plan-dependencies",
       "question": "known-solutions",
-      "claim": "Jira plans treat dependencies as finish-before-start links and turn a dependency red when the lead-in item puts the dependent item at risk.",
-      "quote": "Dependencies in your plan indicate work items that are reliant on others being completed first. | Dependencies in your plan turn red to indicate when the lead-in work item is putting the second work item at risk.",
+      "claim": "Jira plans treat dependencies as blocks links and turn a dependency red (off-track) when the lead-in item puts the dependent at risk.",
+      "quote": "Dependencies in your plan indicate work items that are reliant on others being completed first. [...] Dependencies in your plan turn red to indicate when the lead-in work item is putting the second work item at risk. This is referred to as being off-track, and helps identify potential scheduling problems with your plan.",
       "citations": [
-        {
-          "title": "What are dependencies in your plan?",
-          "author": "Atlassian",
-          "publisher": "Atlassian Support",
-          "date": "n.d.",
-          "url": "https://support.atlassian.com/jira-software-cloud/docs/what-are-dependencies-in-advanced-roadmaps",
-          "accessed": "2026-11-24"
-        }
+        {"title": "What are dependencies in your plan?", "author": "Atlassian", "publisher": "Atlassian Support", "date": "n.d.", "url": "https://support.atlassian.com/jira-software-cloud/docs/what-are-dependencies-in-advanced-roadmaps", "accessed": "2026-12-06"}
       ],
-      "source_type": "vendor documentation",
+      "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Jira plans dependencies view cross-project dependency report",
-      "trust": {
-        "score": 85,
-        "basis": "Atlassian's own current documentation of its own feature (Premium/Enterprise plans)."
-      },
+      "query": "Jira plans dependencies off track",
+      "trust": {"score": 75, "basis": "The vendor's current documentation of its own feature."},
       "independence": "single"
     },
     {
-      "id": "jira-off-track-warnings",
+      "id": "jira-timeline-warnings",
       "question": "known-solutions",
-      "claim": "Jira plans warn of scheduling errors, including off-track dependencies and open work that has passed its end date.",
-      "quote": "your plan warns you of any scheduling errors which are referred to as off-track dependencies. | Open work item has passed its inferred/assigned end date",
+      "claim": "Jira plans warn when a work item ends after its due date or an open item has passed its end date.",
+      "quote": "Work item starts or ends after its due date [...] Open work item has passed its inferred/assigned end date",
       "citations": [
-        {
-          "title": "Troubleshoot warnings on your timeline in your plan",
-          "author": "Atlassian",
-          "publisher": "Atlassian Support",
-          "date": "n.d.",
-          "url": "https://support.atlassian.com/jira-software-cloud/docs/troubleshoot-warnings-on-your-timeline-in-advanced-roadmaps",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Troubleshoot warnings on your timeline in your plan", "author": "Atlassian", "publisher": "Atlassian Support", "date": "n.d.", "url": "https://support.atlassian.com/jira-software-cloud/docs/troubleshoot-warnings-on-your-timeline-in-advanced-roadmaps", "accessed": "2026-12-06"}
       ],
-      "source_type": "vendor documentation",
+      "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Jira plans timeline dependencies offtrack dependency warnings support atlassian",
-      "trust": {
-        "score": 83,
-        "basis": "Atlassian's own current documentation of its own feature."
-      },
+      "query": "Jira plan timeline warnings",
+      "trust": {"score": 75, "basis": "The vendor's current documentation (section headings quoted)."},
       "independence": "single"
     },
     {
       "id": "jira-flag-impediment",
       "question": "known-solutions",
-      "claim": "Jira lets a work item be flagged as blocked (Flagged = Impediment) and optionally takes a comment when the flag is added or removed.",
-      "quote": "You can flag a work item to indicate that it's important or blocked. | You can also add a comment when you're adding a flag to or removing a flag from a work item.",
+      "claim": "Jira flags a blocked work item as an impediment and lets the user add a comment giving the reason, which it suggests but does not require.",
+      "quote": "You can flag a work item to indicate that it's important or blocked. [...] You can also add a comment when you're adding a flag to or removing a flag from a work item. You may want to do this to indicate your reason for adding or removing the flag.",
       "citations": [
-        {
-          "title": "Flag a work item",
-          "author": "Atlassian",
-          "publisher": "Atlassian Support",
-          "date": "n.d.",
-          "url": "https://support.atlassian.com/jira-software-cloud/docs/flag-an-issue/",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Flag a work item", "author": "Atlassian", "publisher": "Atlassian Support", "date": "n.d.", "url": "https://support.atlassian.com/jira-software-cloud/docs/flag-an-issue/", "accessed": "2026-12-06"}
       ],
-      "source_type": "vendor documentation",
+      "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Jira flag impediment issue atlassian support",
-      "trust": {
-        "score": 85,
-        "basis": "Atlassian's own current documentation of its own feature."
-      },
+      "query": "Jira flag an issue impediment comment",
+      "trust": {"score": 75, "basis": "The vendor's current documentation; 'may want to' supports recording a reason as recommended practice, not a requirement."},
       "independence": "single"
     },
     {
       "id": "jira-cyclic-links-detected-after",
       "question": "known-solutions",
-      "claim": "Jira does not prevent cyclic issue links; Atlassian's guidance is to detect loops afterwards by exporting links and scanning them, since loops can break apps that compute over links.",
-      "quote": "having a cyclic link or loop may cause malfunctions in the app and in Jira. | Scan and parse the file, printing the cyclic links identified. | this article only detects loops of the same Issue Link Type.",
+      "claim": "Jira does not say it prevents cyclic issue links; its knowledge base detects them afterwards by scanning an exported CSV of links and printing each cycle found, so the link can be removed.",
+      "quote": "The command below can be used to scan and parse the CSV file and print whenever it spots a cyclic link: [...] Browse one Issue of each identified cycle in Jira's UI and remove the link to break the endless loop condition",
       "citations": [
-        {
-          "title": "How to identify cyclic Issue links or loops in Jira",
-          "author": "Atlassian",
-          "publisher": "Atlassian Support",
-          "date": "2025-09-25",
-          "url": "https://support.atlassian.com/jira/kb/how-to-identify-cyclic-issue-links-or-loops-in-jira/",
-          "accessed": "2026-11-24"
-        }
+        {"title": "How to identify cyclic Issue links or loops in Jira", "author": "Atlassian", "publisher": "Atlassian Support", "date": "2025-09-25", "url": "https://support.atlassian.com/jira/kb/how-to-identify-cyclic-issue-links-or-loops-in-jira/", "accessed": "2026-12-06"}
       ],
-      "source_type": "vendor knowledge-base article",
+      "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Jira plans circular dependency detected warning loop dependencies atlassian",
-      "trust": {
-        "score": 70,
-        "basis": "Atlassian's own KB, current (2025); 'does not prevent' is inferred from the KB's detect-afterwards procedure, not stated, so scored below the feature docs."
-      },
+      "query": "Jira identify cyclic issue links loops",
+      "trust": {"score": 70, "basis": "The vendor's own knowledge-base article; it covers links of one type only."},
       "independence": "single"
     },
     {
       "id": "ms-project-refuses-circular-dependency",
       "question": "known-solutions",
-      "claim": "Microsoft Project cannot compute dates across a circular dependency and by default cancels the action that would create one.",
-      "quote": "Microsoft Project cannot calculate start and finish dates for tasks that have circular dependencies. | Project will cancel the action you have taken and will not create a circular dependency.",
+      "claim": "Microsoft Project cannot calculate dates for tasks in a circular dependency; its Planning Wizard offers to cancel the link, and shows 'Circular' while one exists.",
+      "quote": "Microsoft Project cannot calculate start and finish dates for tasks that have circular dependencies. [...] Project will cancel the action you have taken and will not create a circular dependency. [...] The message \"Circular\" appears in the status bar to indicate that a circular dependency exists.",
       "citations": [
-        {
-          "title": "Planning Wizard",
-          "author": "Microsoft",
-          "publisher": "Microsoft Support",
-          "date": "n.d.",
-          "url": "https://support.microsoft.com/en-us/article/49988375-7b43-4e55-abeb-d21e6ed9bff8",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Planning Wizard", "author": "Microsoft", "publisher": "Microsoft Support", "date": "n.d.", "url": "https://support.microsoft.com/en-us/article/49988375-7b43-4e55-abeb-d21e6ed9bff8", "accessed": "2026-12-06"}
       ],
-      "source_type": "vendor documentation",
+      "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Microsoft Project circular relationship error tasks linked loop support",
-      "trust": {
-        "score": 64,
-        "basis": "Microsoft's own documentation of its scheduling engine; independent of GAO and Python. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): The Planning Wizard offers a choice. One option cancels the action; the other, \"Continue the operation\", creates the circular dependency and stops calculation. The page never says cancelling is the default; lowered 84->64."
-      },
+      "query": "Microsoft Project circular dependency planning wizard",
+      "trust": {"score": 75, "basis": "The vendor's current documentation of its own tool's behaviour."},
       "independence": "single"
     },
     {
       "id": "topological-order-iff-acyclic",
       "question": "known-solutions",
-      "claim": "A dependency graph can be put in a complete topological order only if it has no cycles; Python's graphlib raises CycleError and reports one cycle when it does.",
-      "quote": "A complete topological ordering is possible if and only if the graph has no directed cycles, that is, if it is a directed acyclic graph. | In the reported list, the first and the last node will be the same, to make it clear that it is cyclic.",
+      "claim": "A complete topological order exists only when the dependency graph has no cycle; Python's graphlib raises CycleError carrying the cycle as a list of nodes.",
+      "quote": "A complete topological ordering is possible if and only if the graph has no directed cycles, that is, if it is a directed acyclic graph. [...] The detected cycle can be accessed via the second element in the args attribute of the exception instance and consists in a list of nodes, such that each node is, in the graph, an immediate predecessor of the next node in the list.",
       "citations": [
-        {
-          "title": "graphlib — Functionality to operate with graph-like structures",
-          "author": "Python Software Foundation",
-          "publisher": "Python documentation",
-          "date": "n.d.",
-          "url": "https://docs.python.org/3/library/graphlib.html",
-          "accessed": "2026-11-24"
-        }
+        {"title": "graphlib — Functionality to operate with graph-like structures", "author": "Python Software Foundation", "publisher": "Python documentation", "date": "n.d.", "url": "https://docs.python.org/3/library/graphlib.html", "accessed": "2026-12-06"}
       ],
       "source_type": "official runtime documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "Python graphlib TopologicalSorter CycleError documentation",
-      "trust": {
-        "score": 88,
-        "basis": "Official Python standard-library documentation; the iff statement is a mathematical fact; current."
-      },
+      "query": "python graphlib TopologicalSorter CycleError",
+      "trust": {"score": 85, "basis": "The runtime's own documentation of a standard algorithm; the graph-theory fact is corroborated by claim topological-sort-detects-cycles."},
       "independence": "single"
     },
     {
-      "id": "critical-path-is-dag-longest-path",
+      "id": "topological-sort-detects-cycles",
       "question": "known-solutions",
-      "claim": "Once the chains are acyclic, the critical path is the longest path through the dependency DAG, which graph libraries compute directly.",
-      "quote": "the path of longest duration through the sequence of activities. | Returns the longest path in a directed acyclic graph (DAG).",
+      "claim": "Kahn's topological sort fails exactly when the graph has a cycle, and topological sorting is the basis of scheduling jobs by dependency and of linear-time critical path algorithms.",
+      "quote": "Otherwise, the graph must have at least one cycle and therefore a topological sort is impossible. [...] The canonical application of topological sorting is in scheduling a sequence of jobs or tasks based on their dependencies. [...] Topological sorting forms the basis of linear-time algorithms for finding the critical path of the project",
       "citations": [
-        {
-          "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
-          "author": "U.S. Government Accountability Office",
-          "publisher": "U.S. Government Accountability Office",
-          "date": "2015-12",
-          "url": "https://www.gao.gov/assets/d1689G.pdf",
-          "accessed": "2026-11-24"
-        },
-        {
-          "title": "dag_longest_path",
-          "author": "NetworkX Developers",
-          "publisher": "NetworkX documentation",
-          "date": "n.d.",
-          "url": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.dag.dag_longest_path.html",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Topological sorting", "author": "Wikipedia contributors", "publisher": "Wikipedia", "date": "n.d.", "url": "https://en.wikipedia.org/wiki/Topological_sorting", "accessed": "2026-12-06"}
       ],
-      "source_type": "government audit standard; library documentation",
+      "source_type": "reference encyclopedia (secondary)",
       "generated_by": "grow-cookbook research agent",
-      "query": "NetworkX dag_longest_path is_directed_acyclic_graph documentation",
-      "trust": {
-        "score": 80,
-        "basis": "Two independent publishers hold the two halves of the claim (GAO defines the critical path as the longest path; NetworkX computes a DAG's longest path); the join is a direct reading of both."
-      },
-      "independence": "multi-independent"
-    },
-    {
-      "id": "evidence-based-scheduling",
-      "question": "known-solutions",
-      "claim": "Evidence-based scheduling simulates many futures from historical estimate accuracy (Monte Carlo) to give a probability for each ship date instead of one date.",
-      "quote": "you’re going to use the Monte Carlo method to simulate many possible futures. | you get a confidence distribution curve, showing the probability that you will ship on any given date.",
-      "citations": [
-        {
-          "title": "Evidence Based Scheduling",
-          "author": "Joel Spolsky",
-          "publisher": "Joel on Software",
-          "date": "2007-10-26",
-          "url": "https://www.joelonsoftware.com/2007/10/26/evidence-based-scheduling/",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "expert practitioner article",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Joel Spolsky evidence based scheduling",
-      "trust": {
-        "score": 42,
-        "basis": "Named practitioner's own description of his method; secondary (no standard covers it); 2007 but the technique is stable; single source. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): The quote supports Monte Carlo simulation of many futures and a probability for each ship date. It does not say the simulation draws on historical estimate accuracy (velocity history) or replaces a single date. The source says both nearby (\"fake history with a wide range of velocities\"; \"Rather than just adding up estimates to get a single ship date\"); lowered 62->42."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "fixed-time-variable-scope",
-      "question": "known-solutions",
-      "claim": "Shape Up fixes the time budget (appetite) and varies scope to meet it, the reverse of estimating a date from a fixed scope.",
-      "quote": "This principle, called \"fixed time, variable scope,\" is key to successfully defining and shipping projects. | An appetite is completely different from an estimate.",
-      "citations": [
-        {
-          "title": "Shape Up, Chapter 3: Set Boundaries",
-          "author": "Ryan Singer",
-          "publisher": "37signals (Basecamp)",
-          "date": "n.d.",
-          "url": "https://basecamp.com/shapeup/1.2-chapter-03",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "method owner's published book",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Shape Up basecamp fixed time variable scope appetite circuit breaker",
-      "trust": {
-        "score": 66,
-        "basis": "Method owner's own text, so primary for Shape Up; one company's method; single source."
-      },
+      "query": "topological sorting Kahn algorithm cycle critical path",
+      "trust": {"score": 60, "basis": "Secondary reference, used only for the algorithmic link to scheduling that no primary scheduling source states; textbook-standard content."},
       "independence": "single"
     },
     {
       "id": "critical-path-vs-critical-chain",
       "question": "known-solutions",
-      "claim": "Critical path scheduling centres on activities and their logic; critical chain scheduling centres on resources and protects chains with buffers.",
-      "quote": "The critical path approach places emphasis on the activities in a project | The critical chain approach attempts to keep resources at a constant utilisation",
+      "claim": "Critical chain is a resource-based alternative to critical path scheduling, which centres on the activities.",
+      "quote": "APM: \"The critical path approach places emphasis on the activities in a project\" and \"The critical chain is resource based approach to scheduling, useful when time is critical.\" Wikipedia: \"Critical chain is an alternative to critical path analysis.\"",
       "citations": [
-        {
-          "title": "What is scheduling in project management?",
-          "author": "Association for Project Management",
-          "publisher": "Association for Project Management",
-          "date": "n.d.",
-          "url": "https://apm.org.uk/resources/what-is-project-management/what-is-scheduling-in-project-management/",
-          "accessed": "2026-11-24"
-        }
+        {"title": "What is scheduling in project management?", "author": "Association for Project Management", "publisher": "Association for Project Management", "date": "n.d.", "url": "https://apm.org.uk/resources/what-is-project-management/what-is-scheduling-in-project-management/", "accessed": "2026-12-06"},
+        {"title": "Critical chain project management", "author": "Wikipedia contributors", "publisher": "Wikipedia", "date": "n.d.", "url": "https://en.wikipedia.org/wiki/Critical_chain_project_management", "accessed": "2026-12-06"}
       ],
-      "source_type": "professional body guidance",
+      "source_type": "professional body guidance; reference encyclopedia (secondary)",
       "generated_by": "grow-cookbook research agent",
-      "query": "APM Association for Project Management scheduling milestones critical path guide",
-      "trust": {
-        "score": 50,
-        "basis": "APM is a chartered professional body, primary for UK practice; single source. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): The quote covers the activity focus of critical path and the resource-utilisation focus of critical chain, but not the claim's \"protects chains with buffers\". APM's text \"protects critical chains of activities with buffers\" is on the same page but not in this claim's quote; lowered 70->50."
-      },
+      "query": "critical path vs critical chain scheduling",
+      "trust": {"score": 70, "basis": "APM, a chartered professional body, and an independent reference agree; neither source says critical chain keeps resources at a constant utilisation."},
+      "independence": "multi-independent"
+    },
+    {
+      "id": "critical-chain-uses-buffers",
+      "question": "known-solutions",
+      "claim": "Critical chain aggregates time taken out of task estimates into project and feeding buffers, and equals the critical path when resources are unlimited.",
+      "quote": "Other software implementations go through the duration estimate of every task and remove a fixed percentage to be aggregated into the buffers. [...] If resources are always available in unlimited quantities, then a project's critical chain is identical to its critical path method.",
+      "citations": [
+        {"title": "Critical chain project management", "author": "Wikipedia contributors", "publisher": "Wikipedia", "date": "n.d.", "url": "https://en.wikipedia.org/wiki/Critical_chain_project_management", "accessed": "2026-12-06"}
+      ],
+      "source_type": "reference encyclopedia (secondary)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "critical chain project management buffers",
+      "trust": {"score": 55, "basis": "Secondary reference only; Goldratt's book was not read."},
+      "independence": "single"
+    },
+    {
+      "id": "cpm-needs-activities-durations-dependencies",
+      "question": "known-solutions",
+      "claim": "The critical path method needs the activities, their durations and the dependencies between them, and calculates the longest path to the end of the project.",
+      "quote": "A list of all activities required to complete the project [...] The time (duration) that each activity will take to complete [...] The dependencies between the activities [...] CPM calculates the longest path of planned activities to logical end points or to the end of the project",
+      "citations": [
+        {"title": "Critical path method", "author": "Wikipedia contributors", "publisher": "Wikipedia", "date": "n.d.", "url": "https://en.wikipedia.org/wiki/Critical_path_method", "accessed": "2026-12-06"}
+      ],
+      "source_type": "reference encyclopedia (secondary)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "critical path method longest path activities durations dependencies",
+      "trust": {"score": 60, "basis": "Secondary reference, consistent with GAO and NASA (claim critical-path-is-longest-path)."},
+      "independence": "single"
+    },
+    {
+      "id": "rolling-wave-near-term-detail",
+      "question": "known-solutions",
+      "claim": "Rolling-wave planning schedules the near term in discrete detail and later work at a summary level, refining it as it approaches.",
+      "quote": "GAO: \"Near-term effort will be planned in greater detail than long-term effort.\" NASA: \"When using the rolling wave method, near-term tasks are planned to a lower, discrete level of detail. Near-term typically implies 6 months to a year from the current date.\"",
+      "citations": [
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"},
+        {"title": "NASA Schedule Management Handbook (NASA/SP-2010-3403)", "author": "National Aeronautics and Space Administration", "publisher": "National Aeronautics and Space Administration", "date": "2010-01", "url": "https://www.nasa.gov/pdf/420297main_NASA-SP-2010-3403.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GAO rolling wave planning near-term detail; NASA rolling wave method",
+      "trust": {"score": 75, "basis": "Two independent government standards describe the method; both present it as a technique in use, not a requirement, and give horizons as typical values."},
+      "independence": "multi-independent"
+    },
+    {
+      "id": "fixed-time-variable-scope",
+      "question": "known-solutions",
+      "claim": "Shape Up fixes the time a piece of work gets (the appetite) and varies its scope to fit.",
+      "quote": "We call this the appetite. You can think of the appetite as a time budget for a standard team size. [...] This principle, called \"fixed time, variable scope,\" is key to successfully defining and shipping projects.",
+      "citations": [
+        {"title": "Set Boundaries (Shape Up, chapter 3)", "author": "Ryan Singer", "publisher": "Basecamp", "date": "n.d.", "url": "https://basecamp.com/shapeup/1.2-chapter-03", "accessed": "2026-12-06"}
+      ],
+      "source_type": "method owner's book",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Shape Up appetite fixed time variable scope",
+      "trust": {"score": 65, "basis": "The method's own book; Scrum's fixed-length Sprints and Linear's cycles (claims scrum-sprint-fixed-length, linear-cycles-not-releases) show the same time-box pattern independently."},
       "independence": "single"
     },
     {
       "id": "github-define-blocked-by-and-one-target-date",
       "question": "platform-guidelines",
-      "claim": "GitHub's own guidance for Projects is to state explicitly which issues block which, track a target ship date in one place, and use milestones to show how issues roll up to a goal.",
-      "quote": "To ensure efficient progress, clearly define which issues are blocked by, or blocking, other issues. | For example, track a target ship date in a single location instead of spread across multiple fields. | To track how smaller issues fit into the larger goal, use milestones or labels.",
+      "claim": "GitHub's own best practice is to define which issues are blocked by or blocking others and to keep a target ship date in one place rather than spread across fields.",
+      "quote": "To ensure efficient progress, clearly define which issues are blocked by, or blocking, other issues. [...] To prevent information from getting out of sync, maintain a single source of truth. For example, track a target ship date in a single location instead of spread across multiple fields.",
       "citations": [
-        {
-          "title": "Best practices for Projects",
-          "author": "GitHub",
-          "publisher": "GitHub Docs",
-          "date": "n.d.",
-          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Best practices for Projects", "author": "GitHub", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects", "accessed": "2026-12-06"}
       ],
-      "source_type": "vendor guidance",
+      "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
-      "query": "GitHub Projects best practices iteration milestones",
-      "trust": {
-        "score": 72,
-        "basis": "Platform owner's own best-practice guidance, phrased as advice; single source."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "scrum-forecasting-practices",
-      "question": "platform-guidelines",
-      "claim": "The Scrum Guide recognises burn-downs, burn-ups and cumulative flows for forecasting progress but says they do not replace empiricism.",
-      "quote": "Various practices exist to forecast progress, like burn-downs, burn-ups, or cumulative flows. | While proven useful, these do not replace the importance of empiricism.",
-      "citations": [
-        {
-          "title": "The 2020 Scrum Guide",
-          "author": "Ken Schwaber and Jeff Sutherland",
-          "publisher": "scrumguides.org",
-          "date": "2020-11",
-          "url": "https://www.scrumguides.org/scrum-guide.html",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "method owner's guide",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Scrum Guide 2020 forecast progress burn-downs cumulative flow",
-      "trust": {
-        "score": 88,
-        "basis": "The Scrum Guide is the canonical primary source for Scrum; current edition."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "scrum-product-goal-target",
-      "question": "platform-guidelines",
-      "claim": "Scrum plans against a Product Goal rather than dated milestones, and progress toward it is reviewed at each Sprint Review.",
-      "quote": "The Product Goal describes a future state of the product which can serve as a target for the Scrum Team to plan against. | The Scrum Team presents the results of their work to key stakeholders and progress toward the Product Goal is discussed.",
-      "citations": [
-        {
-          "title": "The 2020 Scrum Guide",
-          "author": "Ken Schwaber and Jeff Sutherland",
-          "publisher": "scrumguides.org",
-          "date": "2020-11",
-          "url": "https://www.scrumguides.org/scrum-guide.html",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "method owner's guide",
-      "generated_by": "grow-cookbook research agent",
-      "query": "Scrum Guide 2020 Product Goal Sprint Review",
-      "trust": {
-        "score": 65,
-        "basis": "Canonical primary source; 'rather than dated milestones' reflects that the Guide speaks of a Product Goal, not milestones. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): The Scrum Guide holds both fragments. It does not contrast the Product Goal with dated milestones, so \"rather than dated milestones\" is the author's own framing; lowered 85->65."
-      },
+      "query": "GitHub best practices for projects single source of truth target ship date",
+      "trust": {"score": 75, "basis": "The platform owner's own best-practice guidance, in the imperative; NASA's single-dataset guidance (claim single-schedule-dataset) independently agrees on one source."},
       "independence": "single"
     },
     {
       "id": "scrum-sprint-fixed-length",
       "question": "platform-guidelines",
-      "claim": "Scrum Sprints are fixed-length events of one month or less.",
+      "claim": "The Scrum Guide makes Sprints fixed-length events of one month or less.",
       "quote": "They are fixed length events of one month or less to create consistency.",
       "citations": [
-        {
-          "title": "The 2020 Scrum Guide",
-          "author": "Ken Schwaber and Jeff Sutherland",
-          "publisher": "scrumguides.org",
-          "date": "2020-11",
-          "url": "https://www.scrumguides.org/scrum-guide.html",
-          "accessed": "2026-11-24"
-        }
+        {"title": "The Scrum Guide", "author": "Ken Schwaber and Jeff Sutherland", "publisher": "scrumguides.org", "date": "2020-11", "url": "https://scrumguides.org/scrum-guide.html", "accessed": "2026-12-06"}
       ],
       "source_type": "method owner's guide",
       "generated_by": "grow-cookbook research agent",
-      "query": "Scrum Guide 2020 Sprint fixed length",
-      "trust": {
-        "score": 88,
-        "basis": "Canonical primary source, explicit wording."
-      },
+      "query": "Scrum Guide sprint fixed length",
+      "trust": {"score": 85, "basis": "The method owners' current guide, quoted directly."},
+      "independence": "single"
+    },
+    {
+      "id": "scrum-product-goal-target",
+      "question": "platform-guidelines",
+      "claim": "The Scrum Guide's Product Goal is a target the team plans against.",
+      "quote": "The Product Goal describes a future state of the product which can serve as a target for the Scrum Team to plan against.",
+      "citations": [
+        {"title": "The Scrum Guide", "author": "Ken Schwaber and Jeff Sutherland", "publisher": "scrumguides.org", "date": "2020-11", "url": "https://scrumguides.org/scrum-guide.html", "accessed": "2026-12-06"}
+      ],
+      "source_type": "method owner's guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Scrum Guide product goal target to plan against",
+      "trust": {"score": 85, "basis": "The method owners' current guide, quoted directly."},
+      "independence": "single"
+    },
+    {
+      "id": "scrum-forecasting-practices",
+      "question": "platform-guidelines",
+      "claim": "The Scrum Guide accepts burn-downs, burn-ups and cumulative flows for forecasting but says they do not replace empiricism.",
+      "quote": "While proven useful, these do not replace the importance of empiricism.",
+      "citations": [
+        {"title": "The Scrum Guide", "author": "Ken Schwaber and Jeff Sutherland", "publisher": "scrumguides.org", "date": "2020-11", "url": "https://scrumguides.org/scrum-guide.html", "accessed": "2026-12-06"}
+      ],
+      "source_type": "method owner's guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Scrum Guide burn-downs burn-ups cumulative flows forecasting empiricism",
+      "trust": {"score": 85, "basis": "The method owners' current guide, quoted directly; the preceding sentence names burn-downs, burn-ups and cumulative flows."},
       "independence": "single"
     },
     {
       "id": "scrum-impediments",
       "question": "platform-guidelines",
-      "claim": "Scrum surfaces impediments daily and makes their removal an accountability of the Scrum Master.",
-      "quote": "Daily Scrums improve communications, identify impediments, | Causing the removal of impediments to the Scrum Team’s progress; and,",
+      "claim": "In Scrum, the Daily Scrum identifies impediments and the Scrum Master causes their removal.",
+      "quote": "Daily Scrums improve communications, identify impediments, promote quick decision-making, [...] Causing the removal of impediments to the Scrum Team’s progress; and,",
       "citations": [
-        {
-          "title": "The 2020 Scrum Guide",
-          "author": "Ken Schwaber and Jeff Sutherland",
-          "publisher": "scrumguides.org",
-          "date": "2020-11",
-          "url": "https://www.scrumguides.org/scrum-guide.html",
-          "accessed": "2026-11-24"
-        }
+        {"title": "The Scrum Guide", "author": "Ken Schwaber and Jeff Sutherland", "publisher": "scrumguides.org", "date": "2020-11", "url": "https://scrumguides.org/scrum-guide.html", "accessed": "2026-12-06"}
       ],
       "source_type": "method owner's guide",
       "generated_by": "grow-cookbook research agent",
-      "query": "Scrum Guide 2020 impediments Daily Scrum Scrum Master",
-      "trust": {
-        "score": 85,
-        "basis": "Canonical primary source, explicit wording."
-      },
+      "query": "Scrum Guide impediments daily scrum scrum master",
+      "trust": {"score": 85, "basis": "The method owners' current guide; corroborated in practice by the Kanban Guide (claim kanban-unblock-and-review)."},
       "independence": "single"
     },
     {
       "id": "kanban-sle-forecast",
       "question": "platform-guidelines",
-      "claim": "The Kanban Guide forecasts delivery with a service level expectation: an elapsed time with a probability, based on historical cycle time.",
-      "quote": "The SLE itself has two parts: a period of elapsed time and a probability associated with that period | The SLE should be based on historical cycle time and, once calculated, should be visualized on the DoW.",
+      "claim": "The Kanban Guide requires a service level expectation: a forecast of how long an item should take, given as an elapsed time with a probability and based on historical cycle time.",
+      "quote": "A service level expectation (SLE), which is a forecast of how long it should take a work item [...] The SLE itself has two parts: a period of elapsed time and a probability associated with that period [...] The SLE should be based on historical cycle time and, once calculated, should be visualized on the DoW.",
       "citations": [
-        {
-          "title": "The Kanban Guide",
-          "author": "kanbanguides.org",
-          "publisher": "kanbanguides.org",
-          "date": "2025-05",
-          "url": "https://kanbanguides.org/english/",
-          "accessed": "2026-11-24"
-        }
+        {"title": "The Kanban Guide", "author": "John Coleman, Daniel Vacanti, Colleen Johnson, Prateek Singh, Julia Wester and contributors", "publisher": "kanbanguides.org (Orderly Disruption Limited and Daniel S. Vacanti, Inc.)", "date": "2025-05-01", "url": "https://kanbanguides.org/english/", "accessed": "2026-12-06"}
       ],
       "source_type": "method owner's guide",
       "generated_by": "grow-cookbook research agent",
-      "query": "Kanban Guide service level expectation forecast kanbanguides.org",
-      "trust": {
-        "score": 85,
-        "basis": "The Kanban Guide is the method owners' canonical text, current (v2025.5)."
-      },
+      "query": "Kanban Guide service level expectation forecast",
+      "trust": {"score": 85, "basis": "The method owners' current guide; the SLE is one of the elements Kanban system members 'must' include in their Definition of Workflow; history-based forecasting corroborated independently by claim evidence-based-scheduling."},
       "independence": "single"
     },
     {
-      "id": "kanban-unblock-and-age",
+      "id": "kanban-unblock-and-review",
       "question": "platform-guidelines",
-      "claim": "Kanban's active management of work includes keeping items from ageing past the SLE and unblocking blocked work.",
-      "quote": "Ensuring work items do not age unnecessarily, using the SLE as a reference. | Unblocking blocked work.",
+      "claim": "The Kanban Guide has members actively manage work in progress, including unblocking blocked work, commonly by reviewing active items regularly.",
+      "quote": "Unblocking blocked work. [...] A common practice is for Kanban system members to review the active items regularly.",
       "citations": [
-        {
-          "title": "The Kanban Guide",
-          "author": "kanbanguides.org",
-          "publisher": "kanbanguides.org",
-          "date": "2025-05",
-          "url": "https://kanbanguides.org/english/",
-          "accessed": "2026-11-24"
-        }
+        {"title": "The Kanban Guide", "author": "John Coleman, Daniel Vacanti, Colleen Johnson, Prateek Singh, Julia Wester and contributors", "publisher": "kanbanguides.org (Orderly Disruption Limited and Daniel S. Vacanti, Inc.)", "date": "2025-05-01", "url": "https://kanbanguides.org/english/", "accessed": "2026-12-06"}
       ],
       "source_type": "method owner's guide",
       "generated_by": "grow-cookbook research agent",
-      "query": "Kanban Guide service level expectation forecast kanbanguides.org",
-      "trust": {
-        "score": 84,
-        "basis": "Canonical method text, current."
-      },
+      "query": "Kanban Guide unblocking blocked work active management",
+      "trust": {"score": 85, "basis": "The method owners' current guide; Scrum's impediment practice (claim scrum-impediments) is independent corroboration."},
       "independence": "single"
     },
     {
       "id": "prince2-issue-includes-concern",
       "question": "platform-guidelines",
-      "claim": "PRINCE2 7 defines an issue as anything that could affect the project, covering problems and concerns as well as opportunities.",
-      "quote": "In PRINCE2 7, the broad definition of issues is \"anything that could affect the project\". | issues can be either a problem, a concern, a business opportunity",
+      "claim": "PRINCE2 7 defines an issue broadly as anything that could affect the project, including a problem or a concern.",
+      "quote": "In PRINCE2 7, the broad definition of issues is 'anything that could affect the project'. [...] issues can be either a problem, a concern, a business opportunity, a request for change, or something off-specification.",
       "citations": [
-        {
-          "title": "PRINCE2 7 Issues: not every issue equals a change",
-          "author": "Brad Bigelow",
-          "publisher": "PeopleCert",
-          "date": "n.d.",
-          "url": "https://www.peoplecert.org/news-and-announcements/prince2-7-issues",
-          "accessed": "2026-11-24"
-        }
+        {"title": "PRINCE2 7 Issues: not every issue equals a change", "author": "Brad Bigelow", "publisher": "PeopleCert", "date": "n.d.", "url": "https://www.peoplecert.org/news-and-announcements/prince2-7-issues", "accessed": "2026-12-06"}
       ],
-      "source_type": "method owner's public article",
+      "source_type": "method owner's publication",
       "generated_by": "grow-cookbook research agent",
-      "query": "PeopleCert PRINCE2 7 issues risks progress practice overview official",
-      "trust": {
-        "score": 68,
-        "basis": "PRINCE2 7 manual is paywalled; this is the owner's (PeopleCert) public article, used as its public summary; single source."
-      },
+      "query": "PRINCE2 7 issues practice definition concern",
+      "trust": {"score": 65, "basis": "Published by PRINCE2's owner (PeopleCert) and written by a PRINCE2 7 co-author, but an article, not the manual."},
       "independence": "single"
     },
     {
-      "id": "safe-planning-board-milestones",
+      "id": "prince2-highlight-reports-issues",
       "question": "platform-guidelines",
-      "claim": "SAFe's PI planning produces a planning board of delivery dates and dependencies, and SAFe treats milestones as the way to monitor progress and risk.",
-      "quote": "an ART planning board that reflects feature delivery dates and dependencies | Milestones are crucial to monitor product development and related risks.",
+      "claim": "In PRINCE2 the project manager's highlight reports summarize progress and any issues, and an exception is raised when deviation beyond tolerance is forecast.",
+      "quote": "Highlight reports that summarize progress and any issues. [...] An exception occurs when it’s forecast that the project will deviate beyond agreed tolerance levels.",
       "citations": [
-        {
-          "title": "PI Planning",
-          "author": "Scaled Agile, Inc.",
-          "publisher": "SAFe Framework",
-          "date": "2026-03-15",
-          "url": "https://framework.scaledagile.com/PI-planning",
-          "accessed": "2026-11-24"
-        },
-        {
-          "title": "Roadmap",
-          "author": "Scaled Agile, Inc.",
-          "publisher": "SAFe Framework",
-          "date": "2025-02-25",
-          "url": "https://framework.scaledagile.com/roadmap",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Progress (PRINCE2 practice)", "author": "Frank Turley", "publisher": "prince2.wiki (EMPII Group)", "date": "n.d.", "url": "http://prince2.wiki/practices/progress/", "accessed": "2026-12-06"}
       ],
-      "source_type": "method owner's framework documentation",
+      "source_type": "training wiki (secondary)",
       "generated_by": "grow-cookbook research agent",
-      "query": "scaledagileframework.com PI planning program board milestones dependencies",
-      "trust": {
-        "score": 76,
-        "basis": "Method owner's own current pages; two pages from one publisher, so single."
-      },
+      "query": "PRINCE2 highlight report exception report tolerance schedule forecast issues risks",
+      "trust": {"score": 45, "basis": "Secondary training source, used because no AXELOS/PeopleCert primary text on the Progress practice could be read."},
       "independence": "single"
     },
     {
       "id": "safe-roadmap-commit-near-forecast-far",
       "question": "platform-guidelines",
-      "claim": "SAFe's PI roadmap commits the next increment and only forecasts the two after it.",
-      "quote": "The first represents the committed work, and the following two PIs are a forecast.",
+      "claim": "SAFe's roadmap commits the next increment and presents the following increments as a forecast, with milestones visible so teams can track progress.",
+      "quote": "The first represents the committed work, and the following two PIs are a forecast. [...] Roadmaps make deliverables, milestones, and investments visible. [...] For example, milestones allow teams to track their progress and adjust as needed.",
       "citations": [
-        {
-          "title": "Roadmap",
-          "author": "Scaled Agile, Inc.",
-          "publisher": "SAFe Framework",
-          "date": "2025-02-25",
-          "url": "https://framework.scaledagile.com/roadmap",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Roadmap", "author": "Scaled Agile, Inc.", "publisher": "Scaled Agile Framework", "date": "n.d.", "url": "https://framework.scaledagile.com/roadmap", "accessed": "2026-12-06"}
       ],
-      "source_type": "method owner's framework documentation",
+      "source_type": "method owner's guide",
       "generated_by": "grow-cookbook research agent",
-      "query": "scaledagileframework.com milestones fixed-date learning milestones PI milestones",
-      "trust": {
-        "score": 72,
-        "basis": "Method owner's own current page; single source; a rolling-wave pattern PMI also names but could not be fetched."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "hard-constraints-defeat-cpm",
-      "question": "experts-view",
-      "claim": "Pinning dates with hard constraints instead of logic is a common error: it corrupts the critical path and the credibility of every date after it.",
-      "quote": "However, using hard constraints simply to fix activity dates at certain points in time immediately convolutes critical path calculations. It also reduces the credibility of any schedule date on activities that logically occur after the hard constraint.",
-      "citations": [
-        {
-          "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
-          "author": "U.S. Government Accountability Office",
-          "publisher": "U.S. Government Accountability Office",
-          "date": "2015-12",
-          "url": "https://www.gao.gov/assets/d1689G.pdf",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "government audit standard",
-      "generated_by": "grow-cookbook research agent",
-      "query": "GAO Schedule Assessment Guide best practices project schedules GAO-16-89G",
-      "trust": {
-        "score": 54,
-        "basis": "GAO's auditors' finding from assessing real programme schedules; primary; single publisher. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): GAO says that using hard constraints to fix dates \"immediately convolutes critical path calculations\" and defeats CPM. Neither the quote nor the passage around it calls this a \"common error\"; lowered 74->54."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "too-many-milestones-mask-work",
-      "question": "experts-view",
-      "claim": "Too many milestones hide the work that drives them, and work represented as milestones cannot forecast key dates.",
-      "quote": "when too many milestones are introduced into a schedule, the activity sequences that are most likely to delay milestone achievement may become increasingly difficult to identify. If work is represented by milestones, actual progress recorded in the schedule cannot be used to forecast the dates of key events.",
-      "citations": [
-        {
-          "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
-          "author": "U.S. Government Accountability Office",
-          "publisher": "U.S. Government Accountability Office",
-          "date": "2015-12",
-          "url": "https://www.gao.gov/assets/d1689G.pdf",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "government audit standard",
-      "generated_by": "grow-cookbook research agent",
-      "query": "GAO Schedule Assessment Guide best practices project schedules GAO-16-89G",
-      "trust": {
-        "score": 72,
-        "basis": "Primary GAO standard; single publisher."
-      },
-      "independence": "single"
-    },
-    {
-      "id": "status-date-not-view-date",
-      "question": "experts-view",
-      "claim": "A common error is treating today's date or the last save date as the schedule's status date.",
-      "quote": "Neither the date on which someone is viewing the schedule nor the latest save date should be used as a substitute for a valid status date",
-      "citations": [
-        {
-          "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
-          "author": "U.S. Government Accountability Office",
-          "publisher": "U.S. Government Accountability Office",
-          "date": "2015-12",
-          "url": "https://www.gao.gov/assets/d1689G.pdf",
-          "accessed": "2026-11-24"
-        }
-      ],
-      "source_type": "government audit standard",
-      "generated_by": "grow-cookbook research agent",
-      "query": "GAO Schedule Assessment Guide best practices project schedules GAO-16-89G",
-      "trust": {
-        "score": 50,
-        "basis": "Primary GAO standard backed by a case study; single publisher. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): GAO says the viewing date or the latest save date \"should not be used as a substitute for a valid status date\" and gives one case study. It does not call this a \"common error\"; lowered 70->50."
-      },
+      "query": "SAFe roadmap committed forecast PIs milestones",
+      "trust": {"score": 75, "basis": "The framework owner's current article, quoted directly."},
       "independence": "single"
     },
     {
       "id": "commit-after-cone-narrows",
       "question": "experts-view",
-      "claim": "Committing to dates early, before decisions have narrowed estimate uncertainty, sabotages projects; commit once the uncertainty has been reduced.",
-      "quote": "Organizations should avoid making commitments until the Cone has been reduced, because until then the commitments will not be supportable. | Software organizations inadvertantly sabotage their own projects by making commitments too early in the Cone of Uncertainty. | The Cone narrows only as you make decisions that eliminate variability.",
+      "claim": "Teams should not commit to dates until decisions have narrowed the uncertainty in the estimate; the cone narrows only through decisions that remove variability.",
+      "quote": "Organizations should avoid making commitments until the Cone has been reduced, because until then the commitments will not be supportable. [...] The Cone narrows only as you make decisions that eliminate variability.",
       "citations": [
-        {
-          "title": "Software Development's Cone of Uncertainty (Best Practices White Paper)",
-          "author": "Steve McConnell",
-          "publisher": "Construx Software",
-          "date": "2010-01",
-          "url": "https://www.construx.com/wp-content/uploads/2019/02/CxWhitePaper_ConeOfUncertainty.pdf",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Software Development's Cone of Uncertainty (Best Practices White Paper)", "author": "Steve McConnell", "publisher": "Construx Software", "date": "2010-01", "url": "https://www.construx.com/wp-content/uploads/2019/02/CxWhitePaper_ConeOfUncertainty.pdf", "accessed": "2026-12-06"}
       ],
-      "source_type": "expert practitioner white paper",
+      "source_type": "practitioner white paper (secondary)",
       "generated_by": "grow-cookbook research agent",
-      "query": "Construx McConnell cone of uncertainty estimate target commitment",
-      "trust": {
-        "score": 64,
-        "basis": "Recognised estimation expert's own white paper; qualitative advice only (its figures are not used); secondary source for a question no standard reached here answers; single."
-      },
+      "query": "cone of uncertainty commitments white paper",
+      "trust": {"score": 60, "basis": "A recognized estimation expert's white paper; qualitative advice only, its numeric cone not used; SAFe's commit-near, forecast-far (claim safe-roadmap-commit-near-forecast-far) is consistent."},
+      "independence": "single"
+    },
+    {
+      "id": "early-commitments-sabotage-projects",
+      "question": "experts-view",
+      "claim": "A common mistake is committing too early in the cone of uncertainty, which undermines predictability and increases risk.",
+      "quote": "Software organizations inadvertantly sabotage their own projects by making commitments too early in the Cone of Uncertainty. [...] Commitments made too early in a project undermine predictability, increase risk,",
+      "citations": [
+        {"title": "Software Development's Cone of Uncertainty (Best Practices White Paper)", "author": "Steve McConnell", "publisher": "Construx Software", "date": "2010-01", "url": "https://www.construx.com/wp-content/uploads/2019/02/CxWhitePaper_ConeOfUncertainty.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "practitioner white paper (secondary)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "cone of uncertainty commitments white paper",
+      "trust": {"score": 55, "basis": "Expert opinion, single publisher; the source's own spelling 'inadvertantly' is kept."},
+      "independence": "single"
+    },
+    {
+      "id": "evidence-based-scheduling",
+      "question": "experts-view",
+      "claim": "Evidence-based scheduling uses each developer's history of estimate versus actual in a Monte Carlo simulation to give ship dates as a probability distribution rather than one date.",
+      "quote": "When you divide estimate by actual, you get velocity: how fast the task was done relative to estimate. [...] you’re going to use the Monte Carlo method to simulate many possible futures. [...] What you get is not just one ship date: you get a confidence distribution curve",
+      "citations": [
+        {"title": "Evidence Based Scheduling", "author": "Joel Spolsky", "publisher": "Joel on Software", "date": "2007-10-26", "url": "https://www.joelonsoftware.com/2007/10/26/evidence-based-scheduling/", "accessed": "2026-12-06"}
+      ],
+      "source_type": "practitioner article (secondary)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "evidence based scheduling Monte Carlo ship date",
+      "trust": {"score": 55, "basis": "A practitioner's article, independent of the Kanban Guide, which reaches the same history-and-probability forecast (claim kanban-sle-forecast)."},
       "independence": "single"
     },
     {
       "id": "schedules-are-halfhearted",
       "question": "experts-view",
-      "claim": "In a practitioner's experience most software schedules are not believed because they are not kept as working tools.",
-      "quote": "Most of the schedules you do see are halfhearted attempts. | nobody believes the schedule is realistic.",
+      "claim": "Software teams commonly treat schedules halfheartedly.",
+      "quote": "Software developers don’t really like to make schedules. [...] Most of the schedules you do see are halfhearted attempts.",
       "citations": [
-        {
-          "title": "Evidence Based Scheduling",
-          "author": "Joel Spolsky",
-          "publisher": "Joel on Software",
-          "date": "2007-10-26",
-          "url": "https://www.joelonsoftware.com/2007/10/26/evidence-based-scheduling/",
-          "accessed": "2026-11-24"
-        }
+        {"title": "Evidence Based Scheduling", "author": "Joel Spolsky", "publisher": "Joel on Software", "date": "2007-10-26", "url": "https://www.joelonsoftware.com/2007/10/26/evidence-based-scheduling/", "accessed": "2026-12-06"}
       ],
-      "source_type": "expert practitioner article",
+      "source_type": "practitioner article (secondary)",
       "generated_by": "grow-cookbook research agent",
-      "query": "Joel Spolsky evidence based scheduling",
-      "trust": {
-        "score": 25,
-        "basis": "One practitioner's anecdote, not generalisable evidence; scored low per the anecdote-generalised pattern; kept as the expert's framing of the problem only. Second check 2026-11-24: refuted (quote-found yes, supports-claim partly): Spolsky says most schedules are halfhearted and stored on a file share and forgotten. Separately, he says developers won't make schedules because \"nobody believes the schedule is realistic\". He does not say schedules go unbelieved because they are not kept as working tools; the claim's causal link is not in the source; lowered 45->25."
-      },
+      "query": "evidence based scheduling Monte Carlo ship date",
+      "trust": {"score": 40, "basis": "One practitioner's observation, not a study; anecdote-level."},
       "independence": "single"
+    },
+    {
+      "id": "constrained-dates-look-like-calendars",
+      "question": "experts-view",
+      "claim": "A common failure is fixing milestone dates by constraint: the schedule becomes a calendar, and senior management may not see that key dates are artificially fixed and already behind.",
+      "quote": "Schedules with constrained dates can portray an artificial or unrealistic view of the program and begin to look more like calendars than schedules. [...] Senior management may not be aware that key milestone dates in the summary schedules are artificially fixed and behind schedule in working-level detailed schedules.",
+      "citations": [
+        {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "author": "U.S. Government Accountability Office", "publisher": "U.S. Government Accountability Office", "date": "2015-12", "url": "https://www.gao.gov/assets/d1689G.pdf", "accessed": "2026-12-06"}
+      ],
+      "source_type": "government scheduling standard",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GAO constrained dates calendars than schedules",
+      "trust": {"score": 70, "basis": "GAO's audit experience across federal programs; NASA independently finds date-constrained milestones unsound (claim avoid-hard-date-constraints)."},
+      "independence": "single"
+    },
+    {
+      "id": "estimates-versus-appetites",
+      "question": "experts-view",
+      "claim": "Deriving a date from a fixed design differs from setting a time budget and shaping the design to fit it.",
+      "quote": "Estimates start with a design and end with a number. Appetites start with a number and end with a design.",
+      "citations": [
+        {"title": "Set Boundaries (Shape Up, chapter 3)", "author": "Ryan Singer", "publisher": "Basecamp", "date": "n.d.", "url": "https://basecamp.com/shapeup/1.2-chapter-03", "accessed": "2026-12-06"}
+      ],
+      "source_type": "method owner's book",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Shape Up appetite fixed time variable scope",
+      "trust": {"score": 55, "basis": "One method author's framing; single publisher."},
+      "independence": "single"
+    },
+    {
+      "id": "check-chains-by-topological-sort-prior",
+      "question": "known-solutions",
+      "claim": "A milestone plan's dependency chains SHOULD be checked for cycles by a topological sort of the dependency links exported from the tracker, a sort that completes only when the links hold no cycle.",
+      "quote": "**check-chains-by-topological-sort**: A milestone plan's dependency chains SHOULD be checked for cycles by a topological sort of the dependency links exported from the tracker, a sort that completes only when the links hold no cycle. (claims: topological-order-iff-acyclic, assess-network-for-circular-logic, jira-cyclic-links-detected-after, ms-project-refuses-circular-dependency)",
+      "citations": [
+        {"title": "milestone-scheduling (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/milestone-scheduling/rules.md", "accessed": "2026-12-06"}
+      ],
+      "source_type": "prior cookbook text",
+      "generated_by": "grow-cookbook research agent",
+      "query": "research brief rule under verification",
+      "trust": {"score": 0, "basis": "no research source supports it"},
+      "independence": "uncorroborated"
+    },
+    {
+      "id": "track-more-often-than-reported-prior",
+      "question": "best-practices",
+      "claim": "Progress SHOULD be tracked in the schedule more often than it is reported.",
+      "quote": "**track-more-often-than-reported**: Progress SHOULD be tracked in the schedule more often than it is reported. (claim: update-regularly-track-finer-than-report)",
+      "citations": [
+        {"title": "milestone-scheduling (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/milestone-scheduling/rules.md", "accessed": "2026-12-06"}
+      ],
+      "source_type": "prior cookbook text",
+      "generated_by": "grow-cookbook research agent",
+      "query": "research brief rule under verification",
+      "trust": {"score": 0, "basis": "contradicted in strength by claim consider-tracking-finer-than-reporting, which supports MAY ('should consider')"},
+      "independence": "uncorroborated"
     },
     {
       "id": "milestone-has-status-and-target-date-prior",
       "question": "best-practices",
-      "claim": "Every milestone has a status and target date",
-      "quote": "Every milestone has a status and target date",
+      "claim": "Each milestone MUST pass this check: Every milestone has a status and target date.",
+      "quote": "**milestone-has-status-and-target-date**: Each milestone MUST pass this check: Every milestone has a status and target date (claim: milestone-has-status-and-target-date-prior)",
       "citations": [
-        {
-          "title": "milestone-scheduling (teams/projectteam/specialities/project/schedule.md)",
-          "author": "Agentic Developer Cookbook",
-          "publisher": "agenticcookbook",
-          "date": "n.d.",
-          "url": "git:736232c055d56077e7e1bc03e7e1accf7173a87f:teams/projectteam/specialities/project/schedule.md",
-          "accessed": "2026-11-24"
-        }
+        {"title": "milestone-scheduling (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/milestone-scheduling/rules.md", "accessed": "2026-12-06"}
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
-      "query": "prior rule under verification: milestone-has-status-and-target-date",
-      "trust": {
-        "score": 0,
-        "basis": "no research source supports it"
-      },
+      "query": "research brief rule under verification",
+      "trust": {"score": 0, "basis": "contradicted in strength by claims linear-milestones-optional-date, schedule-narrative-explains-changes, github-status-updates, linear-project-health-updates, which support SHOULD"},
       "independence": "uncorroborated"
     },
     {
       "id": "blocked-milestone-has-issue-or-concern-prior",
       "question": "best-practices",
-      "claim": "no milestone is blocked without a corresponding issue or concern",
-      "quote": "no milestone is blocked without a corresponding issue or concern",
+      "claim": "A blocked milestone MUST pass this check: no milestone is blocked without a corresponding issue or concern.",
+      "quote": "**blocked-milestone-has-issue-or-concern**: A blocked milestone MUST pass this check: no milestone is blocked without a corresponding issue or concern (claim: blocked-milestone-has-issue-or-concern-prior)",
       "citations": [
-        {
-          "title": "milestone-scheduling (teams/projectteam/specialities/project/schedule.md)",
-          "author": "Agentic Developer Cookbook",
-          "publisher": "agenticcookbook",
-          "date": "n.d.",
-          "url": "git:736232c055d56077e7e1bc03e7e1accf7173a87f:teams/projectteam/specialities/project/schedule.md",
-          "accessed": "2026-11-24"
-        }
+        {"title": "milestone-scheduling (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/milestone-scheduling/rules.md", "accessed": "2026-12-06"}
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
-      "query": "prior rule under verification: blocked-milestone-has-issue-or-concern",
-      "trust": {
-        "score": 0,
-        "basis": "no research source supports it"
-      },
+      "query": "research brief rule under verification",
+      "trust": {"score": 0, "basis": "contradicted in strength by claims github-define-blocked-by-and-one-target-date, jira-flag-impediment, github-issue-dependencies, prince2-issue-includes-concern, which support SHOULD"},
       "independence": "uncorroborated"
     }
   ],
   "verdicts": [
-    {
-      "rule": "define-and-sequence-milestones",
-      "verdict": "supported",
-      "claims": [
-        "sequence-with-logic",
-        "milestones-are-zero-duration-key-events",
-        "github-milestones-due-date-progress",
-        "github-projects-roadmap-dates",
-        "github-define-blocked-by-and-one-target-date",
-        "linear-milestones-optional-date",
-        "linear-project-dependencies",
-        "jira-plan-dependencies",
-        "safe-planning-board-milestones"
-      ]
-    },
-    {
-      "rule": "identify-at-risk-or-blocked-milestones",
-      "verdict": "supported",
-      "claims": [
-        "status-reveals-late-work",
-        "jira-off-track-warnings",
-        "jira-flag-impediment",
-        "linear-project-health-updates",
-        "github-status-updates",
-        "github-issue-dependencies",
-        "kanban-unblock-and-age",
-        "scrum-impediments"
-      ]
-    },
-    {
-      "rule": "milestone-has-status-and-target-date",
-      "verdict": "unsupported",
-      "claims": [
-        "milestone-has-status-and-target-date-prior",
-        "schedule-narrative-explains-changes",
-        "baseline-and-variance",
-        "github-status-updates",
-        "linear-milestones-optional-date",
-        "github-milestones-due-date-progress"
-      ]
-    },
-    {
-      "rule": "milestone-chains-have-no-cycles",
-      "verdict": "supported",
-      "claims": [
-        "assess-network-for-circular-logic",
-        "ms-project-refuses-circular-dependency",
-        "topological-order-iff-acyclic",
-        "jira-cyclic-links-detected-after"
-      ]
-    },
-    {
-      "rule": "blocked-milestone-has-issue-or-concern",
-      "verdict": "unsupported",
-      "claims": [
-        "blocked-milestone-has-issue-or-concern-prior",
-        "github-issue-dependencies",
-        "jira-flag-impediment",
-        "prince2-issue-includes-concern",
-        "schedule-narrative-explains-changes",
-        "linear-project-health-updates"
-      ]
-    },
-    {
-      "rule": "milestone-marks-a-key-event",
-      "verdict": "new",
-      "claims": [
-        "milestones-are-zero-duration-key-events",
-        "standard-milestones-documented-with-criteria",
-        "too-many-milestones-mask-work"
-      ]
-    },
-    {
-      "rule": "link-milestones-by-logic-not-fixed-dates",
-      "verdict": "new",
-      "claims": [
-        "sequence-with-logic",
-        "missing-logic-justified",
-        "avoid-hard-date-constraints",
-        "hard-constraints-defeat-cpm"
-      ]
-    },
-    {
-      "rule": "check-chains-by-topological-sort",
-      "verdict": "new",
-      "claims": [
-        "topological-order-iff-acyclic",
-        "assess-network-for-circular-logic",
-        "ms-project-refuses-circular-dependency",
-        "jira-cyclic-links-detected-after"
-      ]
-    },
-    {
-      "rule": "identify-the-critical-path",
-      "verdict": "new",
-      "claims": [
-        "critical-path-is-longest-path",
-        "critical-path-is-dag-longest-path",
-        "critical-path-vs-critical-chain"
-      ]
-    },
-    {
-      "rule": "status-against-a-status-date",
-      "verdict": "new",
-      "claims": [
-        "status-date-separates-actual-from-remaining",
-        "update-regularly-track-finer-than-report",
-        "status-date-not-view-date",
-        "linear-project-health-updates"
-      ]
-    },
-    {
-      "rule": "hold-explicit-schedule-contingency",
-      "verdict": "new",
-      "claims": [
-        "schedule-contingency-is-explicit",
-        "risk-margin-not-padding",
-        "schedule-risk-analysis-sizes-contingency",
-        "critical-path-vs-critical-chain"
-      ]
-    },
-    {
-      "rule": "keep-a-baseline-and-report-variance",
-      "verdict": "new",
-      "claims": [
-        "baseline-and-variance"
-      ]
-    },
-    {
-      "rule": "explain-every-milestone-date-change",
-      "verdict": "new",
-      "claims": [
-        "schedule-narrative-explains-changes",
-        "avoid-hard-date-constraints"
-      ]
-    },
-    {
-      "rule": "at-risk-milestone-names-its-risk",
-      "verdict": "new",
-      "claims": [
-        "linear-project-health-updates",
-        "github-status-updates",
-        "prince2-issue-includes-concern",
-        "schedule-risk-analysis-sizes-contingency",
-        "schedule-narrative-explains-changes"
-      ]
-    },
-    {
-      "rule": "forecast-dates-from-history-as-ranges",
-      "verdict": "new",
-      "claims": [
-        "kanban-sle-forecast",
-        "scrum-forecasting-practices",
-        "evidence-based-scheduling",
-        "commit-after-cone-narrows",
-        "schedules-are-halfhearted"
-      ]
-    },
-    {
-      "rule": "fix-the-date-flex-the-scope",
-      "verdict": "new",
-      "claims": [
-        "fixed-time-variable-scope",
-        "scrum-sprint-fixed-length",
-        "scrum-product-goal-target",
-        "linear-cycles-not-releases"
-      ]
-    },
-    {
-      "rule": "commit-near-term-forecast-later",
-      "verdict": "new",
-      "claims": [
-        "safe-roadmap-commit-near-forecast-far",
-        "commit-after-cone-narrows"
-      ]
-    }
+    {"rule": "define-and-sequence-milestones", "verdict": "supported", "claims": ["sequence-with-logic", "milestones-are-zero-duration-key-events", "github-milestones-due-date-progress", "github-projects-roadmap-dates", "linear-milestones-optional-date", "linear-project-dependencies", "jira-plan-dependencies", "safe-roadmap-commit-near-forecast-far"]},
+    {"rule": "track-milestone-progress", "verdict": "supported", "claims": ["github-milestones-due-date-progress", "linear-milestones-optional-date", "safe-roadmap-commit-near-forecast-far"]},
+    {"rule": "milestone-marks-a-key-event", "verdict": "supported", "claims": ["milestones-are-zero-duration-key-events"]},
+    {"rule": "schedule-has-start-and-finish-milestones", "verdict": "supported", "claims": ["start-and-finish-milestones", "sequence-with-logic"]},
+    {"rule": "work-is-not-a-milestone", "verdict": "supported", "claims": ["work-as-milestones-cannot-forecast", "milestones-are-zero-duration-key-events"]},
+    {"rule": "keep-milestones-few", "verdict": "supported", "claims": ["too-many-milestones-mask-work"]},
+    {"rule": "document-standard-milestones", "verdict": "supported", "claims": ["standard-milestones-documented-with-criteria"]},
+    {"rule": "one-place-for-the-target-date", "verdict": "supported", "claims": ["github-define-blocked-by-and-one-target-date", "single-schedule-dataset"]},
+    {"rule": "link-milestones-by-logic-not-fixed-dates", "verdict": "supported", "claims": ["sequence-with-logic", "milestone-dates-calculated-from-logic", "missing-logic-justified", "hard-constraints-defeat-cpm", "avoid-hard-date-constraints", "linear-project-dependencies", "jira-plan-dependencies", "github-define-blocked-by-and-one-target-date"]},
+    {"rule": "justify-missing-logic", "verdict": "supported", "claims": ["missing-logic-justified"]},
+    {"rule": "no-hard-constraints-in-the-baseline", "verdict": "supported", "claims": ["avoid-hard-date-constraints", "hard-constraints-defeat-cpm", "constrained-dates-look-like-calendars"]},
+    {"rule": "justify-unavoidable-hard-constraints", "verdict": "supported", "claims": ["justify-unavoidable-hard-constraint"]},
+    {"rule": "milestone-chains-have-no-cycles", "verdict": "supported", "claims": ["assess-network-for-circular-logic", "ms-project-refuses-circular-dependency", "topological-order-iff-acyclic"]},
+    {"rule": "check-chains-by-topological-sort", "verdict": "slot", "slot": "cycle-check-method", "claims": ["assess-network-for-circular-logic", "topological-order-iff-acyclic", "topological-sort-detects-cycles", "jira-cyclic-links-detected-after", "ms-project-refuses-circular-dependency", "check-chains-by-topological-sort-prior"]},
+    {"rule": "report-the-cycle-found", "verdict": "supported", "claims": ["topological-order-iff-acyclic", "jira-cyclic-links-detected-after", "ms-project-refuses-circular-dependency"]},
+    {"rule": "identify-the-critical-path", "verdict": "supported", "claims": ["critical-path-is-longest-path", "cpm-needs-activities-durations-dependencies", "topological-sort-detects-cycles"]},
+    {"rule": "critical-chain-is-an-option", "verdict": "supported", "claims": ["critical-path-vs-critical-chain", "critical-chain-uses-buffers"]},
+    {"rule": "hold-explicit-schedule-contingency", "verdict": "supported", "claims": ["schedule-contingency-is-explicit", "risk-margin-not-padding"]},
+    {"rule": "estimate-without-padding", "verdict": "supported", "claims": ["risk-margin-not-padding"]},
+    {"rule": "size-contingency-by-risk-analysis", "verdict": "supported", "claims": ["schedule-risk-analysis-sizes-contingency", "margin-sizing-methods-vary"]},
+    {"rule": "status-against-a-status-date", "verdict": "supported", "claims": ["status-date-separates-actual-from-remaining"]},
+    {"rule": "status-date-is-not-view-or-save-date", "verdict": "supported", "claims": ["status-date-not-view-date"]},
+    {"rule": "update-on-a-regular-cadence", "verdict": "supported", "claims": ["update-cadence-by-duration-complexity-risk", "linear-update-reminders", "kanban-unblock-and-review", "schedules-are-halfhearted"]},
+    {"rule": "track-more-often-than-reported", "verdict": "contradicted", "claims": ["track-more-often-than-reported-prior", "consider-tracking-finer-than-reporting"]},
+    {"rule": "milestone-has-status-and-target-date", "verdict": "contradicted", "claims": ["milestone-has-status-and-target-date-prior", "linear-milestones-optional-date", "schedule-narrative-explains-changes", "github-status-updates", "linear-project-health-updates"]},
+    {"rule": "keep-a-baseline-and-report-variance", "verdict": "supported", "claims": ["baseline-and-variance"]},
+    {"rule": "explain-every-milestone-date-change", "verdict": "supported", "claims": ["schedule-narrative-explains-changes", "linear-project-health-updates"]},
+    {"rule": "document-schedule-changes", "verdict": "supported", "claims": ["schedule-narrative-explains-changes"]},
+    {"rule": "identify-at-risk-or-blocked-milestones", "verdict": "supported", "claims": ["regular-updates-reveal-late-work", "jira-plan-dependencies", "jira-timeline-warnings", "jira-flag-impediment", "github-issue-dependencies", "linear-project-dependencies", "linear-project-health-updates", "github-status-updates"]},
+    {"rule": "act-on-blocked-milestones", "verdict": "supported", "claims": ["kanban-unblock-and-review", "scrum-impediments"]},
+    {"rule": "at-risk-milestone-names-its-risk", "verdict": "supported", "claims": ["schedule-narrative-explains-changes", "variance-root-cause-and-impact", "linear-project-health-updates", "github-status-updates", "prince2-highlight-reports-issues"]},
+    {"rule": "blocked-milestone-has-issue-or-concern", "verdict": "contradicted", "claims": ["blocked-milestone-has-issue-or-concern-prior", "github-define-blocked-by-and-one-target-date", "jira-flag-impediment", "github-issue-dependencies", "prince2-issue-includes-concern"]},
+    {"rule": "forecast-dates-from-history-as-ranges", "verdict": "supported", "claims": ["kanban-sle-forecast", "evidence-based-scheduling"]},
+    {"rule": "forecast-charts-do-not-replace-empiricism", "verdict": "supported", "claims": ["scrum-forecasting-practices"]},
+    {"rule": "commit-after-uncertainty-narrows", "verdict": "supported", "claims": ["commit-after-cone-narrows", "early-commitments-sabotage-projects"]},
+    {"rule": "commit-near-term-forecast-later", "verdict": "supported", "claims": ["safe-roadmap-commit-near-forecast-far"]},
+    {"rule": "fix-the-date-flex-the-scope", "verdict": "supported", "claims": ["fixed-time-variable-scope", "estimates-versus-appetites", "scrum-sprint-fixed-length", "scrum-product-goal-target", "linear-cycles-not-releases"]},
+    {"rule": "milestone-has-completion-criteria", "verdict": "new", "claims": ["milestone-has-clear-completion-conditions"]},
+    {"rule": "float-is-not-contingency", "verdict": "new", "claims": ["float-is-not-contingency"]},
+    {"rule": "contingency-under-change-control", "verdict": "new", "claims": ["contingency-under-change-control"]},
+    {"rule": "find-variance-cause-and-impact", "verdict": "new", "claims": ["variance-root-cause-and-impact"]},
+    {"rule": "reforecast-work-left-before-the-status-date", "verdict": "new", "claims": ["reforecast-work-left-before-status-date"]},
+    {"rule": "plan-near-term-in-detail", "verdict": "new", "claims": ["rolling-wave-near-term-detail"]}
   ]
 }

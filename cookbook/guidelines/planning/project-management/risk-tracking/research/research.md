@@ -1,205 +1,46 @@
 # Research: risk-tracking
 
-Researched 2026-11-24 at base commit `f0dd450`. Machine-readable record: `research.json`.
+How a delivery team identifies, records, reviews, responds to and closes project risks and open concerns: the risk register (or RAID log) and its fields, the owner and raiser of each risk, its review cadence, the response options and how one is chosen, and when a risk becomes an issue. Researched 2026-12-06 against cookbook base commit `f7736c6943a7d03f4426f4cf02638d12b705ddf8`. Every source was fetched afresh; the old research was not used as evidence.
 
-**Summary.** All five listed rules hold at SHOULD strength. ISO 31000, PRINCE2 and the Orange Book all have a team identify risks early and from anyone. They record each risk in a register whose entries carry an author (the raiser), a status and a reference to the product the risk concerns. They evaluate each risk to decide whether it needs action now or is kept under watch, and they review the register on a planned basis so nothing goes stale.
-
-The topic is missing these rules:
-
-- a single named owner for each risk, with an actionee for the response
-- a set review cadence: stage boundaries, or a fixed interval such as monthly
-- response triage across avoid, reduce, transfer, share, accept, contingent plans and escalation, chosen by weighing cost against tolerance
-- escalation of risks that exceed tolerance
-- a risk description written as cause, event and effect
-- simple scoring
-- keeping risks in the team's tracker
-- the hand-over to issue-tracking once a risk has happened
-
-None of the trackers (GitHub, Jira, Linear) ships a dedicated risk record. Teams build one from custom issue types and fields, or use a project health flag.
-
-Apple, Android and Windows have no bearing on this topic.
-
-**Verdicts and the strength the sources support.**
-
-- **risk-identification-and-attention-flagging**: supported at SHOULD (`iso-identify-risks-whatever-their-source`, `prince2-capture-risks-when-identified`, `scrum-daily-identifies-impediments`, `linear-health-at-risk`, `orange-book-timely-escalation`, `nao-escalation-criteria-immediate-action`). ISO 31000 and PRINCE2 use "should" and "recommends".
-- **distinguish-immediate-action-from-monitoring**: supported at SHOULD (`iso-evaluation-decides-action`, `prince2-reduce-is-action-now`, `prince2-contingent-plans-wait`, `pmbok8-contingent-responses-on-trigger`, `prince2-proximity-field`, `nao-escalation-criteria-immediate-action`). Act-now and plan-but-wait are named, distinct options in PRINCE2 and PMBOK 8, and ISO 31000's evaluation step makes that decision.
-- **link-concerns-to-related-elements**: supported at SHOULD for what the risk record itself carries, namely the product it refers to (`prince2-risk-refers-to-product`, `orange-book-register-holds-owners-and-links`, `prince2-register-formats`). How the link is made belongs to project-record-linking.
-- **concern-has-status-and-raiser**: supported at SHOULD, as a check the register passes (`prince2-risk-author-field`, `prince2-risk-status-field`, `prince2-register-records-status-and-history`, `prince2-status-shows-action-taken`, `ilx-current-status`). PRINCE2 introduces both fields with "the following should be recorded". The raiser field rests on PRINCE2 alone, while status is corroborated.
-- **no-concern-open-without-review**: supported at SHOULD (`iso-monitoring-planned-with-responsibilities`, `iso-untreatable-risk-kept-under-review`, `orange-book-regularly-reviewed`, `orange-book-continuous-monitoring`, `nao-registers-up-to-date`, `prince2-review-register-at-progress-reviews`, `ilx-static-records`, `kanban-review-active-items-age`, `linear-overdue-updates-flagged`, `pmbok8-monitoring-never-stops`).
-- **risk-has-single-named-owner**: new, SHOULD (`prince2-single-risk-owner`, `prince2-owner-and-actionee-agreed`, `roam-single-owner`, `atlassian-risk-register-components`, `nao-lack-of-ownership`, `nao-clarity-of-ownership-complex-risks`, `ilx-lack-of-accountability`, `orange-book-first-line-ownership`).
-- **risk-response-has-an-actionee**: new, SHOULD (`prince2-risk-actionee`, `iso-treatment-plan-names-responsible-and-timing`, `ilx-owner-and-actionee`, `pmbok8-unassigned-response-is-a-wish`).
-- **risk-review-cadence**: new, SHOULD, with the interval left to the team (`prince2-risk-timing-set-in-approach`, `prince2-review-register-at-progress-reviews`, `iso-monitoring-planned-with-responsibilities`, `orange-book-risk-in-normal-management-flow`, `atlassian-regular-risk-meeting`, `nao-monthly-review-example`, `ilx-static-records`, `kanban-review-active-items-age`). No source sets one interval as a standard.
-- **risk-response-triage**: new, SHOULD (`iso-treatment-options`, `iso-select-treatment-by-cost-benefit`, `prince2-reduce-is-action-now`, `prince2-contingent-plans-wait`, `prince2-accept-not-beyond-tolerance`, `pmbok8-threat-responses-include-escalation`, `roam-four-categories`).
-- **escalate-risks-beyond-tolerance**: new, SHOULD (`orange-book-timely-escalation`, `nao-escalation-criteria-immediate-action`, `prince2-escalate-when-tolerance-threatened`, `prince2-accept-not-beyond-tolerance`, `nao-monthly-review-example`).
-- **risk-becomes-issue-when-it-happens**: new, SHOULD (`prince2-issue-is-event-that-happened`, `atlassian-raid-issues-need-immediate-attention`, `pmbok8-issue-already-happened`, `orange-book-contingency-if-risks-crystallise`). This rule hands the risk to issue-tracking and rules nothing about issue severity.
-- **describe-risk-as-cause-event-effect**: new, SHOULD (`prince2-risk-description-cause-event-effect`, `ilx-vague-or-duplicated-risks`).
-- **keep-risk-scoring-simple**: new, MAY. It rests on a vendor guide and a training provider's opinion, with no study behind it (`atlassian-probability-times-impact`, `ilx-overly-complex-scoring`).
-- **track-risks-in-the-team-tracker**: new, MAY. PRINCE2 lists a tool entry as one format among several, and the trackers offer custom types and fields rather than a risk record (`prince2-register-formats`, `github-custom-issue-types`, `github-custom-issue-fields`, `linear-health-at-risk`, `iso-record-and-report-outcomes`, `scrum-controls-risk-by-iteration`).
-
-**Open questions.**
-
-- **Review cadence:** which one the rule names. PRINCE2 ties formal review to stage ends and progress reviews, the NAO example is monthly, and the Kanban Guide allows continuous or fixed-interval review.
-- **Response vocabulary:** which one the cookbook adopts. The candidates are ISO 31000's treatment options, PRINCE2's response types, PMBOK 8's responses (which include escalate), and the ROAM categories.
-- **Opportunities:** whether positive risks are in scope.
-- **Actionee:** whether the rule requires a separate actionee beside the owner.
-- **Tracker mapping:** which one the cookbook recommends. The options are a custom Risk issue type with fields, a RAID log, or a project health flag.
-
-**Limitations.**
-
-- **Third-party copies:** ISO 31000 was read from a copy hosted by a university, and PRINCE2 2017 from a copy on a university mirror; neither came from its publisher.
-- **PMBOK 8:** the core text is paywalled. It is covered only by PMI's errata and a secondary Substack summary.
-- **Not fetched or not cited:**
-  - ISO 21502 was not fetched.
-  - The SAFe site, axelos.com and Jira Align's documentation could not be fetched, so ROAM is cited from the Open Practice Library.
-  - LeSS was not cited.
-- **No metric found:** no study measures how review cadence affects register outcomes, so no claim takes the Statistical bar.
+All thirty listed rules are supported at their stated strength (twenty-six at SHOULD, four at MAY). Six practices no rule covers get `new` verdicts at SHOULD. Three values no source fixes become slots: `risk-review-interval`, `risk-response-vocabulary` and `risk-tolerance-threshold`. There are no splits.
 
 ## Best practices
 
-- **Identify every risk:** identify all risks to the objectives, whether or not their sources are under the team's control. (claim: `iso-identify-risks-whatever-their-source`)
-  > The organization should identify risks, whether or not their sources are under its control.
-- **Evaluate each risk to decide on action:** compare each risk against the agreed criteria. The outcome is to do nothing further, treat it, analyse it further, keep existing controls, or reconsider objectives. This is the decision between acting now and watching. (claim: `iso-evaluation-decides-action`)
-  > Risk evaluation involves comparing the results of the risk analysis with the established risk criteria to determine where additional action is required.
-- **Treatment options:** avoid the risk, take it on for an opportunity, remove its source, change its likelihood or consequences, share it, or retain it by informed decision. (claim: `iso-treatment-options`)
-  > Options for treating risk may involve one or more of the following: — avoiding the risk by deciding not to start or continue with the activity that gives rise to the risk; — taking or increasing the risk in order to pursue an opportunity; — removing the risk source; — changing the likelihood; — changing the consequences; — sharing the risk (e.g. through contracts, buying insurance); — retaining the risk by informed decision.
-- **Choose a treatment by weighing cost:** weigh what a treatment gains against its cost, effort and disadvantages. (claim: `iso-select-treatment-by-cost-benefit`)
-  > Selecting the most appropriate risk treatment option(s) involves balancing the potential benefits derived in relation to the achievement of the objectives against costs, effort or disadvantages of implementation.
-- **Keep untreatable risks open:** a risk that no treatment adequately reduces stays recorded and under ongoing review. (claim: `iso-untreatable-risk-kept-under-review`)
-  > If there are no treatment options available or if treatment options do not sufficiently modify the risk, the risk should be recorded and kept under ongoing review.
-- **Plan the reviews:** monitoring and periodic review are planned, with responsibilities clearly defined. (claim: `iso-monitoring-planned-with-responsibilities`)
-  > Ongoing monitoring and periodic review of the risk management process and its outcomes should be a planned part of the risk management process, with responsibilities clearly defined.
-- **Record and report outcomes:** document and report the outcomes of risk management. (claim: `iso-record-and-report-outcomes`)
-  > The risk management process and its outcomes should be documented and reported through appropriate mechanisms.
-- **Name who acts, and when:** a treatment plan names who is accountable and responsible for it, and when its actions start and finish. (claim: `iso-treatment-plan-names-responsible-and-timing`)
-  > those who are accountable and responsible for approving and implementing the plan;
-- **Review regularly, because risks change:** the Orange Book has the recorded outcome of each risk evaluation reviewed and revised regularly. (claim: `orange-book-regularly-reviewed`)
-  > It should be regularly reviewed and revised based on the dynamic nature and level of the risks faced.
-- **Monitor continuously:** continuous monitoring shows how the risk profile is changing. (claim: `orange-book-continuous-monitoring`)
-  > Ongoing and continuous monitoring should support understanding of whether and how the risk profile is changing
-- **Make risk part of normal management:** consider risk regularly in the normal flow of management information. (claim: `orange-book-risk-in-normal-management-flow`)
-  > Risk should be considered regularly as part of the normal flow of management information about the organisation’s activities
-- **Escalate on agreed criteria:** escalate risks in good time against agreed criteria. (claim: `orange-book-timely-escalation`)
-  > including the timely escalation of risks, as necessary, based on agreed criteria.
-- **Prepare for a risk that happens:** have contingency and incident arrangements ready for when a risk crystallises, the point at which it is no longer a risk but an event. (claim: `orange-book-contingency-if-risks-crystallise`)
-  > contingency, containment, crisis, incident and continuity management arrangements should be developed and communicated to support resilience and recovery if risks crystallise.
-- **Management owns its risks:** management in the first line holds primary ownership of its risks. (claim: `orange-book-first-line-ownership`)
-  > Under the ‘first line role’, management have primary ownership, responsibility and accountability for identifying, assessing and managing risks.
-- **The register links risks to what they concern:** risk registers already hold each risk's owners and its links to the business processes it concerns. (claim: `orange-book-register-holds-owners-and-links`)
-  > Existing risk and control information (including owners and links to business processes etc) should already have been captured in risk registers and other documents and this should be useful when planning assurance work
+- **Escalate in good time against agreed criteria.** HM Treasury's Orange Book wants risk information to support "the timely escalation of risks, as necessary, based on agreed criteria" (`orange-book-timely-escalation`), with clear processes and "agreed triggers" for bringing significant issues up quickly, because risks can crystallise fast (`orange-book-agreed-triggers`).
+- **Review and revise regularly; monitor continuously.** The outcome of risk evaluation is recorded and "regularly reviewed and revised" as the risk changes (`orange-book-regularly-reviewed`), and monitoring is "ongoing and continuous" so the team sees how the risk profile moves (`orange-book-continuous-monitoring`). The Kanban Guide asks that every item in a workflow be "managed actively" (`kanban-items-managed-actively`).
+- **Choose a treatment by weighing benefit against cost.** The Orange Book repeats ISO 31000's balance of benefit against "costs, efforts or disadvantages" (`orange-book-treatment-cost-benefit`).
+- **Record owners and links.** Registers capture each risk's owner and its "links to business processes" (`orange-book-register-holds-owners-and-links`); the management doing the work has primary ownership of its risks (`orange-book-first-line-ownership`).
+- **Build risk into the normal flow of decisions**, from inception through delivery (`orange-book-risk-integral-to-decisions`), and prepare contingency arrangements for when risks crystallise (`orange-book-contingency-if-risks-crystallise`).
+- **Look for new risks continually.** The Scrum Guide's daily meeting exists partly to "identify impediments" (`scrum-daily-identifies-impediments`), and Scrum controls risk through short iterations (`scrum-controls-risk-by-iteration`).
+- **Review on a rhythm the team chooses.** Kanban teams review active items "continuously, at regular intervals, or through a combination of both" (`kanban-review-active-items`). Atlassian advises reviewing the register at every status meeting (`atlassian-review-register-every-status-meeting`) and a separate, regular risk meeting as well (`atlassian-regular-risk-meeting`).
+- **Keep the register current and transparent.** Risks evolve, so the register must be kept current (`atlassian-register-kept-current`); an up-to-date register gives stakeholders a transparent record (`atlassian-register-transparent-record`).
 
 ## Known solutions
 
-**The PRINCE2 risk register** is the most fully specified register.
-
-- **Who raises a risk, and when:** anyone may raise a risk, and it goes in the register as soon as it is identified. (claim: `prince2-capture-risks-when-identified`)
-  > Any member of the project, corporate or programme management, the customer, or other stakeholder may raise an issue or risk. PRINCE2 recommends that risks are captured in the risk register as soon as they are identified.
-- **Status and history:** the register keeps each risk's status and history. (claim: `prince2-register-records-status-and-history`)
-  > A risk register provides a record of identified risks relating to the project, including their status and history.
-- **Author:** each entry records its author, the person who raised it. (claim: `prince2-risk-author-field`)
-  > Risk author The person who raised the risk
-- **Status values:** an entry's status is active or closed. (claim: `prince2-risk-status-field`)
-  > Risk status Typically described in terms of whether the risk is active or closed
-- **Status shows action:** the register's quality criteria require the status to show whether action has been taken. (claim: `prince2-status-shows-action-taken`)
-  > The status indicates whether action has been taken.
-- **Identity and product:** each risk is uniquely identified and names the product it refers to. (claim: `prince2-risk-refers-to-product`)
-  > Risks are uniquely identified, including information about which product they refer to.
-- **Description:** describe a risk as its cause, the event, and the effect. (claim: `prince2-risk-description-cause-event-effect`)
-  > Risk description Describes the risk in terms of the cause, event (threat or opportunity) and effect (in words of the impact)
-- **Proximity:** record how soon the event is expected. (claim: `prince2-proximity-field`)
-  > Proximity This would typically state how close to the present time the risk event is anticipated to happen (e.g. imminent, within the management stage, within the project, beyond the project).
-- **One owner:** each risk has exactly one owner. (claim: `prince2-single-risk-owner`)
-  > Risk owner The person responsible for managing the risk (there should be only one risk owner per risk)
-- **Who the owner should be:** the owner is the person most able to manage the risk, and no one holds too many. (claim: `prince2-owner-and-actionee-agreed`)
-  > The risk owner should be the person most capable of managing the risk. Allocating too many risks to any one individual should be avoided.
-- **Actionee:** an actionee carries out the response and may or may not be the owner. (claim: `prince2-risk-actionee`)
-  > Risk actionee The person(s) who will implement the action(s) described in the risk response. This may or may not be the same person as the risk owner.
-- **Reduce acts now:** reducing a risk means acting now. (claim: `prince2-reduce-is-action-now`)
-  > This option involves definite action now to change the probability and/or the impact of the risk.
-- **Contingent plans wait:** a contingent plan is prepared now and acted on later. (claim: `prince2-contingent-plans-wait`)
-  > This option involves preparing plans now, but not taking action now.
-- **Acceptance has a limit:** do not accept a risk once its exposure is beyond tolerance. (claim: `prince2-accept-not-beyond-tolerance`)
-  > This option would not be appropriate if the risk exposure exceeded the risk tolerance threshold for the organizational activity in question.
-- **Escalate at progress reviews:** escalate when tolerances are threatened. (claim: `prince2-escalate-when-tolerance-threatened`)
-  > escalate issues and risks (section 17.4.7) if tolerances are threatened
-- **Review at progress reviews:** each progress review checks the register for new or revised risks. (claim: `prince2-review-register-at-progress-reviews`)
-  > check the risk register for any new or revised risks and assess their impact on the business case, stage plan or project plan
-- **Review timing is set up front:** the risk management approach sets when formal risk management happens, for example at stage ends. (claim: `prince2-risk-timing-set-in-approach`)
-  > Timing of risk management activities States when formal risk management activities are to be undertaken (e.g. at the end of management stages)
-- **Formats, including a RAID-style log:** the register can be a tool entry or part of an integrated register of risks, actions, decisions, assumptions, issues and lessons. (claim: `prince2-register-formats`)
-  > a part of an integrated project register for all risks, actions, decisions, assumptions, issues, lessons, etc.
-- **Issue versus risk:** an issue is an event that has happened, which is where a risk stops and issue-tracking takes over. (claim: `prince2-issue-is-event-that-happened`)
-  > A relevant event that has happened, was not planned, and requires management action.
-
-**PMBOK 8** has two points on responses.
-
-- **Contingent responses wait for a trigger:** contingent responses run only when a trigger condition occurs. (claim: `pmbok8-contingent-responses-on-trigger`)
-  > Contingent response strategies. These risk strategies are intentionally designed for implementation only if one or more specific trigger conditions occur.
-- **Escalation is a response:** a secondary summary of PMBOK 8 lists escalation among the threat responses. (claim: `pmbok8-threat-responses-include-escalation`)
-  > For threats: You can use mitigation, avoidance, transference, acceptance, or escalation.
-
-**ROAM**, used in SAFe program planning, sorts risks into four categories and prefers a single owner.
-
-- **Four categories:** resolved, owned, accepted and mitigated. (claim: `roam-four-categories`)
-  > ROAM Boards are a simple visualization for categorizing project or program risks into four categories:
-- **A single owner:** one owner keeps track of the work. (claim: `roam-single-owner`)
-  > A single owner is preferred to limit the chance that no one keeps track of the work.
+- **Trackers can hold the register.** GitHub lets an organisation create its own issue types (`github-custom-issue-types`) and structured issue fields such as priority or impact (`github-custom-issue-fields`); Jira lets a team customise work types to match its method (`jira-work-types-customizable`); Atlassian recommends building the RAID log in Jira so the team works from real activity (`atlassian-raid-in-jira`). This supports `track-risks-in-the-team-tracker` at MAY: the tool is a choice, not a requirement.
+- **Linear's health and staleness signals.** A project or initiative carries a health indicator of on track, at risk or off track (`linear-health-at-risk`), an in-progress project overdue for its update is flagged (`linear-overdue-updates-flagged`), and the full history of updates is kept (`linear-update-history`). These back the MAY rules `flag-project-at-risk` and `flag-overdue-risk-reviews`.
+- **RAID log.** Risks, assumptions, issues and dependencies sit in their own columns, each entry with an owner, a due date and a status (`atlassian-raid-columns`); each entry has a designated owner (`atlassian-raid-owner-per-entry`); new risks are documented as they occur and the log is reviewed at status meetings or sprint planning (`atlassian-raid-document-as-they-occur`). Issues differ from risks because they "require immediate attention" (`atlassian-raid-issues-need-immediate-attention`).
+- **Risk register.** Atlassian's register gives each risk an ID and name (`atlassian-risk-register-components`), a knowledgeable owner for the risk and its response plan (`atlassian-risk-ownership`), and a score of probability multiplied by impact (`atlassian-probability-times-impact`).
+- **ROAM board.** Risks are sorted into resolved, owned, accepted and mitigated (`roam-four-categories`); a single owner is preferred (`roam-single-owner`); related cards are grouped and duplicates removed (`roam-eliminate-duplicates`); the reason for accepting a risk, or how it is mitigated, is recorded (`roam-record-acceptance-reason`); the board is kept up weekly or fortnightly (`roam-weekly-or-biweekly`). A resolved risk is one the participants agree is no longer a concern (`ptc-resolved-no-longer-a-concern`).
+- **Comparison.** The register and the RAID log carry the same core fields (identifier, description, owner, status); the RAID log adds the neighbouring record kinds, and ROAM replaces a response field with four end states. None of them fixes a review interval or a single response vocabulary, which is why both are slots.
 
 ## Platform guidelines
 
-The platforms for this topic are the method owners and the trackers. Apple, Android and Windows have no bearing on it.
+Apple, Android and Windows publish nothing on project risk registers and have no bearing on this topic. The platforms here are the standards and method owners (ISO 31000, PRINCE2, PMI's PMBOK Guide) and the trackers above.
 
-- **Scrum: risk is controlled by iterating:** the Scrum Guide controls risk through iteration and short Sprints, and prescribes no risk register. (claim: `scrum-controls-risk-by-iteration`)
-  > Scrum employs an iterative, incremental approach to optimize predictability and to control risk.
-- **Scrum: impediments surface daily:** the Daily Scrum surfaces impediments every day. (claim: `scrum-daily-identifies-impediments`)
-  > Daily Scrums improve communications, identify impediments, promote quick decision-making, and consequently eliminate the need for other meetings.
-- **Kanban: no item ages unreviewed:** team members review active items regularly, either continuously or at set intervals, so work does not age unnecessarily. (claim: `kanban-review-active-items-age`)
-  > A common practice is for Kanban system members to review the active items regularly. This review can occur continuously, at regular intervals, or through a combination of both.
-- **Linear: risk is a project health flag:** Linear marks risk at project level through an update's health indicator and has no per-risk record. (claim: `linear-health-at-risk`)
-  > Select a health indicator— On track, At risk, or Off track —to represent the current state of the Initiative or Project.
-- **Linear: reminders go to one owner:** update reminders go only to the project lead or initiative owner. (claim: `linear-update-reminders-to-owner`)
-  > Reminders are sent for active Initiatives and Projects with statuses in the In Progress category, and only to the Initiative owner or project lead.
-- **Linear: stale status is visible:** projects that are overdue for an update are marked as such. (claim: `linear-overdue-updates-flagged`)
-  > When project update reminders are enabled, in-progress projects that are overdue for updates will reflect this for easier monitoring.
-- **GitHub: no built-in risk type:** GitHub ships no risk type, but an organisation can define its own issue types, up to 25. (claim: `github-custom-issue-types`)
-  > The default types are task, bug, and feature.
-- **GitHub: custom fields:** issue fields add structured metadata such as impact or priority, so a risk issue can carry them. (claim: `github-custom-issue-fields`)
-  > Issue fields let you add structured metadata to issues across your repositories. Instead of relying on labels or free-text workarounds, you can create fields like priority, effort, impact, or any custom category your team needs.
-- **Atlassian (Jira): register components:** a risk register has a knowledgeable owner for each risk, who keeps the entry current. (claim: `atlassian-risk-register-components`)
-  > Risk ownership : Assign a knowledgeable owner responsible for the overall risk, including the response plan.
-- **Atlassian (Jira): regular risk meetings:** review the register in project reviews and also in a separate, regular risk meeting. (claim: `atlassian-regular-risk-meeting`)
-  > The project review meeting should include reviewing the risk register, but having a separate and regular risk register meeting is good practice.
-- **Atlassian (Jira): scoring:** a risk's score is its probability multiplied by its impact. (claim: `atlassian-probability-times-impact`)
-  > Finally, calculate the risk score by multiplying the probability by the impact.
-- **Atlassian (Jira): RAID log:** a RAID log separates risks, which are hypothetical, from issues, which are already affecting the project and need immediate attention. (claim: `atlassian-raid-issues-need-immediate-attention`)
-  > Unlike risks, issues require immediate attention because they are already impacting the project.
+- **ISO 31000:2018.** Identify risks "whether or not their sources are under its control" (`iso-identify-risks-whatever-their-source`). Evaluate each against agreed criteria to decide where action is required (`iso-evaluation-decides-action`). Treat from a defined set of options: avoid, take on for an opportunity, remove the source, change likelihood or consequences, share, or retain by informed decision (`iso-treatment-options`), chosen by balancing benefit against cost (`iso-select-treatment-by-cost-benefit`). A risk no treatment sufficiently modifies is recorded and "kept under ongoing review" (`iso-untreatable-risk-kept-under-review`). The treatment plan names its rationale, who is responsible and when actions are done (`iso-treatment-plan-names-responsible-and-timing`). Monitoring and review are planned, "with responsibilities clearly defined" (`iso-monitoring-planned-with-responsibilities`), and outcomes are documented "through appropriate mechanisms" (`iso-record-and-report-outcomes`).
+- **PRINCE2 2017, recording.** Anyone may raise a risk at any time, and PRINCE2 recommends capturing it "as soon as they are identified" (`prince2-capture-risks-when-identified`, `prince2-entries-made-when-identified`). The register keeps status and history (`prince2-register-records-status-and-history`). Its fields include a unique identifier (`prince2-risk-identifier-unique`), the author who raised it (`prince2-risk-author-field`), a cause-event-effect description (`prince2-risk-description-cause-event-effect`), proximity (`prince2-proximity-field`), response categories for threats and for opportunities (`prince2-response-categories`), an active-or-closed status (`prince2-risk-status-field`), one owner (`prince2-single-risk-owner`) and an actionee (`prince2-risk-actionee`). Each risk names the product it refers to, and its status shows whether action has been taken (`prince2-risk-refers-to-product`). The owner is the person most capable of managing the risk, and no one should hold too many (`prince2-owner-and-actionee-agreed`). The register can be a tool entry or part of an integrated log of risks, actions, decisions, assumptions and issues (`prince2-register-formats`).
+- **PRINCE2 2017, responding and reviewing.** Reduce is "definite action now" (`prince2-reduce-is-action-now`); a contingent plan is prepared now but not acted on now (`prince2-contingent-plans-wait`); accepting is wrong when exposure exceeds tolerance (`prince2-accept-not-beyond-tolerance`). The risk approach sets when formal risk activities happen, such as at stage ends (`prince2-risk-timing-set-in-approach`), and each progress review checks the register for new or revised risks (`prince2-review-register-at-progress-reviews`). Risks that cannot be resolved within tolerance are escalated as early as possible (`prince2-escalate-when-tolerance-threatened`), and escalation "should not be seen as failure" (`prince2-escalation-not-failure`). Tolerance and proactive-response thresholds are set by the project board, shown only as example numbers (`prince2-probability-impact-grid-example`). An issue is "a relevant event that has happened" and needs management action (`prince2-issue-is-event-that-happened`).
+- **PMBOK Guide, Eighth Edition.** PMI's public errata define contingent responses as strategies implemented "only if one or more specific trigger conditions occur" (`pmbok8-contingent-responses-on-trigger`). The core text is paywalled; a secondary summary reports its threat responses as mitigate, avoid, transfer, accept or escalate, with a parallel set for opportunities (`pmbok8-threat-responses-include-escalation`).
+- **On closing a risk that has happened.** `risk-becomes-issue-when-it-happens` is supported at SHOULD: PRINCE2 defines an issue as an event that has happened and needs action (`prince2-issue-is-event-that-happened`), Atlassian and PMBOK 8 agree it needs immediate attention (`atlassian-raid-issues-need-immediate-attention`, `pmbok8-issue-already-happened`), the Orange Book prepares contingency for when risks crystallise (`orange-book-contingency-if-risks-crystallise`), and the risk record's status is either active or closed (`prince2-risk-status-field`). No source states the closing step in so many words; this is listed under limitations.
 
 ## The expert's view
 
-- **Missing ownership:** practitioners name the lack of accountability, and so of ownership, as a reason risks go unmanaged. (claim: `nao-lack-of-ownership`)
-  > Leaders and practitioners suggested that one of the reasons is the lack of accountability for risks, resulting in a lack of ownership to take actions.
-- **Ownership of risks that span teams:** ownership must be clearest for complex risks that cross parts of the organisation or involve delivery partners. (claim: `nao-clarity-of-ownership-complex-risks`)
-  > It is particularly important to have clarity of ownership for complex risks that involve different aspects of the organisation or other delivery partners.
-- **Stale registers:** keep the register up to date and focused on the risks that matter most. (claim: `nao-registers-up-to-date`)
-  > Risk registers are central to reporting and communicating risks in government – they need to be up to date and reflect the risks of most importance to the organisation.
-- **Unclear escalation:** clear criteria tell people when a risk is above tolerance and needs immediate action. (claim: `nao-escalation-criteria-immediate-action`)
-  > Having clear criteria for escalating risks improves transparency and makes it easier for individuals to know when to escalate risks that are above tolerance and require immediate action.
-- **A cadence in use:** one government body updates its central register monthly after a review with each workstream lead. This is an example from one organisation, not a standard. (claim: `nao-monthly-review-example`)
-  > The central risk register is updated monthly following risk reviews with each workstream lead where ongoing risks are discussed, and risks which exceed tolerance levels are flagged for escalation with senior leaders.
-- **Owner versus actionee:** the owner is accountable for the risk being managed, and the actionee carries out the response. (claim: `ilx-owner-and-actionee`)
-  > Owner and actionee: The owner is accountable for ensuring the risk is managed; the actionee is responsible for carrying out the agreed response
-- **What status should show:** whether the response actions are complete, ongoing or pending, and whether the risk exposure has changed. (claim: `ilx-current-status`)
-  > Current status: Shows whether the response actions are complete, ongoing, or pending, and whether the risk exposure has changed
-- **Static records:** build reviews into stage boundaries, board meetings or team reviews. (claim: `ilx-static-records`)
-  > Static records: Reviews should be built into stage boundaries, project board meetings, or team reviews
-- **Nobody responsible:** each risk needs someone responsible for managing and escalating it. (claim: `ilx-lack-of-accountability`)
-  > Lack of accountability: Each risk must have someone responsible for its management and escalation
-- **Vague or duplicated entries:** make each risk specific and distinct. (claim: `ilx-vague-or-duplicated-risks`)
-  > Vague or duplicated risks: Ambiguous entries make it hard to assess ownership or action, so, risks should be specific and distinct, not repeated in slightly different forms
-- **Over-complex scoring:** keep scoring simple, or the register stops being kept up. (claim: `ilx-overly-complex-scoring`)
-  > Overly complex scoring systems: If the scoring model requires excessive interpretation, it’s less likely to be maintained consistently, so keep it simple to encourage engagement
-- **Unassigned responses:** a response that nobody is assigned to, or that has no resources, is not a response. (claim: `pmbok8-unassigned-response-is-a-wish`)
-  > A response that exists in a document but never gets assigned or resourced is not a response. It is just a wish.
-- **Issues logged as risks:** an issue has already happened, so it leaves the risk register for issue handling. (claim: `pmbok8-issue-already-happened`)
-  > An issue is something that has already happened.
-- **Monitoring that stops:** keep tracking existing risks, look for new ones, and check whether responses worked. (claim: `pmbok8-monitoring-never-stops`)
-  > Monitoring never stops. You track existing risks and hunt for new ones.
+- **Keep the register up to date and focused.** The UK National Audit Office finds registers "need to be up to date and reflect the risks of most importance" (`nao-registers-up-to-date`) and should be "living documents" (`nao-living-documents`). A log not updated regularly has to be reconstructed before it is useful again (`atlassian-raid-stale-log`), and logging every small task buries the items that matter (`atlassian-raid-information-overload`). Separate risks, which name a specific event, from mere worries (`pmbok8-separate-risks-from-concerns`). This gives the new rule `keep-register-to-significant-risks`.
+- **Ownership is the most common gap.** Have "clear ownership and accountability for risks" (`nao-clear-ownership`); practitioners name lack of accountability as a reason actions are not taken (`nao-lack-of-ownership`); clarity matters most for complex risks spanning parts of the organisation or partners (`nao-clarity-of-ownership-complex-risks`); each risk "must have someone responsible for its management and escalation" (`ilx-lack-of-accountability`). The owner is accountable, the actionee carries out the response (`ilx-owner-and-actionee`).
+- **Owning is not responding.** "Owned" is not a final state, since ownership implies no plan or action (`ptc-owned-not-final`), and a response that is never assigned or resourced "is just a wish" (`pmbok8-unassigned-response-is-a-wish`). This gives the new rule `owned-risk-still-needs-a-response`.
+- **Escalate against clear criteria, early.** Have "clear criteria for escalating risks that fall outside of appetite or tolerance" (`nao-escalation-criteria`). One audited programme updates its register monthly after reviews with each workstream lead and flags risks over tolerance for escalation (`nao-monthly-review-example`). Risks affecting several teams are escalated to the program level (`ptc-escalate-multi-team-risks`). With PRINCE2's no-blame framing, this gives the new rule `escalate-early-without-blame`.
+- **What people get wrong in the register.** Vague or duplicated entries (`ilx-vague-or-duplicated-risks`); scoring that needs too much interpretation (`ilx-overly-complex-scoring`; PMBOK 8 likewise says not every project needs quantitative analysis, `pmbok8-quantitative-not-always-needed`); static records, when reviews should be built into stage boundaries, board meetings or team reviews (`ilx-static-records`); a status that does not show whether response actions are complete, ongoing or pending (`ilx-current-status`); ignoring opportunities (`ilx-ignoring-opportunities`), which with PRINCE2's opportunity categories and ISO's opportunity option gives the new rule `record-opportunities-as-well-as-threats`; and hiding the register instead of keeping it "visible, shared, and actively discussed" (`ilx-register-visible-and-discussed`), which gives the new rule `keep-register-visible-and-shared`.
+- **Keep looking, not just at planning.** More risks surface once work starts, so ROAMing should be "a continuous practice" (`ptc-continuous-roam`), and in PMBOK 8 "monitoring never stops" (`pmbok8-monitoring-never-stops`).
+- **Record why a risk is accepted.** The Open Practice Library's reason for acceptance (`roam-record-acceptance-reason`) and ISO's rationale in the treatment plan (`iso-treatment-plan-names-responsible-and-timing`) give the new rule `record-why-a-risk-is-accepted`.
+- **Values the team sets (slots).** How often to review: stage ends (`prince2-risk-timing-set-in-approach`), monthly (`nao-monthly-review-example`), weekly or fortnightly (`roam-weekly-or-biweekly`), continuously or at intervals (`kanban-review-active-items`) or every status meeting (`atlassian-review-register-every-status-meeting`), so `risk-review-interval` is a slot. Which response names to use: ISO's options (`iso-treatment-options`), PRINCE2's categories (`prince2-response-categories`), PMBOK 8's set (`pmbok8-threat-responses-include-escalation`) or ROAM (`roam-four-categories`), so `risk-response-vocabulary` is a slot. What exposure triggers escalation: set locally by the project board or organisation (`prince2-probability-impact-grid-example`, `nao-escalation-criteria`, `orange-book-timely-escalation`), so `risk-tolerance-threshold` is a slot. The listed rules carry no fixed value for any of these, so no prior claim is needed.
