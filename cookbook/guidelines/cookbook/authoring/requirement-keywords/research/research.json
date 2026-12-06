@@ -5,10 +5,22 @@
   "base_commit": "b4b0dac67452d9cbce20f757133c7d0043293b2a",
   "research_type": "How-to / troubleshooting (intent Do; domain technical writing; method practitioner and standards sources). Bar: How-to / troubleshooting, no escalation (owner ruling Q13).",
   "questions": [
-    {"id": "best-practices", "text": "Best practices: what is current best practice for this topic?"},
-    {"id": "known-solutions", "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"},
-    {"id": "platform-guidelines", "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"},
-    {"id": "experts-view", "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"}
+    {
+      "id": "best-practices",
+      "text": "Best practices: what is current best practice for this topic?"
+    },
+    {
+      "id": "known-solutions",
+      "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"
+    },
+    {
+      "id": "platform-guidelines",
+      "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"
+    },
+    {
+      "id": "experts-view",
+      "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"
+    }
   ],
   "methodology": {
     "method": "cookbook/guidelines/researching/process/research-methodology-and-sources: the domain was classified first (technical writing / standards drafting, plus linter tooling); the authoritative sources from the catalogue's Primary / official tier (RFC/IETF, W3C) and its technical Domain tier (official tool docs) were gone to first: RFC 2119, RFC 8174, RFC 7322, RFC 9325, the W3C QA Framework: Specification Guidelines and W3C Manual of Style, WHATWG Infra, ISO/IEC Directives Part 2 (Annex H), Bikeshed's own documentation, and the vendor documentation of ESLint, Vale, Spectral, markdownlint, markdownlint-cli2, OASIS SARIF 2.1.0 and GitHub code scanning. Citations were chained backward from the W3C QA Framework and the W3C spec-prod 2023 'RFC2119 Styling' thread (Atkins, Sperberg-McQueen, fantasai, Caceres, Durst) and from RFC 8174 to the IESG boilerplate page and the idnits boilerplate warning. Expert opinion (mailing-list posts) is used only for the expert's view and for what no primary source covers, and says so in its trust basis.",
@@ -17,7 +29,9 @@
     "exclusion": "Search-result snippets, AI summaries and third-party blog paraphrases of a primary source; the artifact's own present research and rules, which are claims to check and never sources.",
     "scoring": "cookbook/guidelines/researching/evidence/verification-and-trust-scoring: Authority 30 + Independent corroboration 25 + Accuracy/verifiability 20 + Currency 10 + Transparency 15, with the technical domain bar (official current docs) and the how-to bar (broad independent consensus); cite-the-claim-not-the-document, independence-before-corroboration, domain-stratified-trust, suppress-unsupported-confidence and provenance-at-generation-time applied."
   },
-  "agents": ["grow-cookbook research agent"],
+  "agents": [
+    "grow-cookbook research agent"
+  ],
   "sources": [
     "https://www.rfc-editor.org/rfc/rfc2119.txt",
     "https://www.rfc-editor.org/rfc/rfc8174.txt",
@@ -46,7 +60,10 @@
     "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0021.html",
     "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0022.html"
   ],
-  "dates": {"researched": "2026-12-06", "accessed": "2026-12-06"},
+  "dates": {
+    "researched": "2026-12-06",
+    "accessed": "2026-12-06"
+  },
   "summary": "The keyword meanings hold as defined: RFC 2119 makes MUST and MUST NOT absolute, SHOULD and SHOULD NOT recommendations whose implications must be weighed before deviating, and MAY truly optional, and ISO/IEC Directives Part 2 Annex H defines its shall/should/may forms the same way. No source requires keywords for normative text (RFC 8174: normative text does not require them; the W3C QA Framework accepts imperative and descriptive styles if the reader is told which are used), so the three rules that make keyword use a MUST, and the keywordless imperative, are contradicted and are written at SHOULD. Keyword case is a declared convention rather than a fixed value: RFC 8174 gives meaning only to the all-capitals form, while WHATWG Infra and Bikeshed declare lowercase keywords meaningful, and RFC 7322 accepts either as long as the document states its interpretation; the uppercase-only rule becomes the slot keyword-case-convention, with UPPERCASE returned as the cookbook's setting, while reading by the declared convention is supported. The linters agree on severity mechanics: ESLint, Vale, Spectral, markdownlint-cli2 and GitHub code scanning all fail a run by default only on error-level findings, warnings never change the exit code unless a threshold is configured, and SARIF defines error as a serious problem, warning as a problem and note as a minor problem or an opportunity to improve; mapping MUST to the error level and SHOULD to the warning level is supported at SHOULD. No source requires an approval gate or a documented reason for every skipped SHOULD (RFC 9325 only expects documentation of compelling reasons), so approve-on-zero-fail and follow-must-address-should-checks are contradicted and written at SHOULD. Two practices no rule covers were found: labelling normative and informative content, and the non-keyword verbs (can, might, encouraged) available to informative text.",
   "open_questions": [],
   "limitations": [
@@ -65,11 +82,23 @@
       "question": "best-practices",
       "claim": "MUST, and its synonyms REQUIRED and SHALL, marks an absolute requirement of the specification.",
       "quote": "This word, or the terms \"REQUIRED\" or \"SHALL\", mean that the definition is an absolute requirement of the specification.",
-      "citations": [{"title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119, BCP 14)", "author": "S. Bradner", "publisher": "IETF (RFC Editor)", "date": "1997-03", "url": "https://www.rfc-editor.org/rfc/rfc2119.txt", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119, BCP 14)",
+          "author": "S. Bradner",
+          "publisher": "IETF (RFC Editor)",
+          "date": "1997-03",
+          "url": "https://www.rfc-editor.org/rfc/rfc2119.txt",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF Best Current Practice)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 2119 key words requirement levels definitions",
-      "trust": {"score": 88, "basis": "The defining standard (BCP 14) for the keywords, quoted verbatim; still current together with RFC 8174; ISO Annex H defines its requirement form the same way (iso-requirement-no-deviation)."},
+      "trust": {
+        "score": 88,
+        "basis": "The defining standard (BCP 14) for the keywords, quoted verbatim; still current together with RFC 8174; ISO Annex H defines its requirement form the same way (iso-requirement-no-deviation)."
+      },
       "independence": "single"
     },
     {
@@ -77,11 +106,23 @@
       "question": "best-practices",
       "claim": "MUST NOT, and its synonym SHALL NOT, marks an absolute prohibition of the specification; it is a defined two-word phrase.",
       "quote": "This phrase, or the phrase \"SHALL NOT\", mean that the definition is an absolute prohibition of the specification.",
-      "citations": [{"title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119, BCP 14)", "author": "S. Bradner", "publisher": "IETF (RFC Editor)", "date": "1997-03", "url": "https://www.rfc-editor.org/rfc/rfc2119.txt", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119, BCP 14)",
+          "author": "S. Bradner",
+          "publisher": "IETF (RFC Editor)",
+          "date": "1997-03",
+          "url": "https://www.rfc-editor.org/rfc/rfc2119.txt",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF Best Current Practice)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 2119 key words requirement levels definitions",
-      "trust": {"score": 88, "basis": "The defining standard, verbatim; current as BCP 14."},
+      "trust": {
+        "score": 88,
+        "basis": "The defining standard, verbatim; current as BCP 14."
+      },
       "independence": "single"
     },
     {
@@ -89,11 +130,23 @@
       "question": "best-practices",
       "claim": "SHOULD (RECOMMENDED) allows valid reasons to ignore an item in particular circumstances, but its full implications must be understood and carefully weighed before choosing a different course.",
       "quote": "This word, or the adjective \"RECOMMENDED\", mean that there may exist valid reasons in particular circumstances to ignore a particular item, but the full implications must be understood and carefully weighed before choosing a different course.",
-      "citations": [{"title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119, BCP 14)", "author": "S. Bradner", "publisher": "IETF (RFC Editor)", "date": "1997-03", "url": "https://www.rfc-editor.org/rfc/rfc2119.txt", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119, BCP 14)",
+          "author": "S. Bradner",
+          "publisher": "IETF (RFC Editor)",
+          "date": "1997-03",
+          "url": "https://www.rfc-editor.org/rfc/rfc2119.txt",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF Best Current Practice)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 2119 key words requirement levels definitions",
-      "trust": {"score": 88, "basis": "The defining standard, verbatim; ISO Annex H's recommendation form agrees (iso-recommendation-preferred)."},
+      "trust": {
+        "score": 88,
+        "basis": "The defining standard, verbatim; ISO Annex H's recommendation form agrees (iso-recommendation-preferred)."
+      },
       "independence": "single"
     },
     {
@@ -101,11 +154,23 @@
       "question": "best-practices",
       "claim": "SHOULD NOT (NOT RECOMMENDED) allows a behaviour to be acceptable or useful in particular circumstances, but its full implications should be understood and weighed before implementing it.",
       "quote": "This phrase, or the phrase \"NOT RECOMMENDED\" mean that there may exist valid reasons in particular circumstances when the particular behavior is acceptable or even useful, but the full implications should be understood and the case carefully weighed before implementing any behavior described with this label.",
-      "citations": [{"title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119, BCP 14)", "author": "S. Bradner", "publisher": "IETF (RFC Editor)", "date": "1997-03", "url": "https://www.rfc-editor.org/rfc/rfc2119.txt", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119, BCP 14)",
+          "author": "S. Bradner",
+          "publisher": "IETF (RFC Editor)",
+          "date": "1997-03",
+          "url": "https://www.rfc-editor.org/rfc/rfc2119.txt",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF Best Current Practice)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 2119 key words requirement levels definitions",
-      "trust": {"score": 88, "basis": "The defining standard, verbatim; ISO Annex H's negative recommendation ('deprecated but not prohibited') agrees."},
+      "trust": {
+        "score": 88,
+        "basis": "The defining standard, verbatim; ISO Annex H's negative recommendation ('deprecated but not prohibited') agrees."
+      },
       "independence": "single"
     },
     {
@@ -113,11 +178,23 @@
       "question": "best-practices",
       "claim": "MAY (OPTIONAL) marks an item as truly optional.",
       "quote": "This word, or the adjective \"OPTIONAL\", mean that an item is truly optional.",
-      "citations": [{"title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119, BCP 14)", "author": "S. Bradner", "publisher": "IETF (RFC Editor)", "date": "1997-03", "url": "https://www.rfc-editor.org/rfc/rfc2119.txt", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119, BCP 14)",
+          "author": "S. Bradner",
+          "publisher": "IETF (RFC Editor)",
+          "date": "1997-03",
+          "url": "https://www.rfc-editor.org/rfc/rfc2119.txt",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF Best Current Practice)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 2119 key words requirement levels definitions",
-      "trust": {"score": 88, "basis": "The defining standard, verbatim; ISO Annex H's permission form agrees (iso-permission)."},
+      "trust": {
+        "score": 88,
+        "basis": "The defining standard, verbatim; ISO Annex H's permission form agrees (iso-permission)."
+      },
       "independence": "single"
     },
     {
@@ -125,11 +202,23 @@
       "question": "best-practices",
       "claim": "A document that follows RFC 2119 should state, near its beginning, the phrase that invokes the keywords' defined meaning.",
       "quote": "Authors who follow these guidelines should incorporate this phrase near the beginning of their document:",
-      "citations": [{"title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119, BCP 14)", "author": "S. Bradner", "publisher": "IETF (RFC Editor)", "date": "1997-03", "url": "https://www.rfc-editor.org/rfc/rfc2119.txt", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119, BCP 14)",
+          "author": "S. Bradner",
+          "publisher": "IETF (RFC Editor)",
+          "date": "1997-03",
+          "url": "https://www.rfc-editor.org/rfc/rfc2119.txt",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF Best Current Practice)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 2119 key words requirement levels definitions",
-      "trust": {"score": 86, "basis": "The defining standard, verbatim; the same sentence is kept by RFC 8174's new text (same publisher, so not counted as independent); RFC 7322 and Bikeshed carry the practice independently."},
+      "trust": {
+        "score": 86,
+        "basis": "The defining standard, verbatim; the same sentence is kept by RFC 8174's new text (same publisher, so not counted as independent); RFC 7322 and Bikeshed carry the practice independently."
+      },
       "independence": "single"
     },
     {
@@ -137,11 +226,23 @@
       "question": "best-practices",
       "claim": "The keywords are to be used with care and sparingly, only where actually required for interoperation or to limit behaviour with potential for harm.",
       "quote": "Imperatives of the type defined in this memo must be used with care and sparingly. In particular, they MUST only be used where it is actually required for interoperation or to limit behavior which has potential for causing harm (e.g., limiting retransmisssions)",
-      "citations": [{"title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119, BCP 14)", "author": "S. Bradner", "publisher": "IETF (RFC Editor)", "date": "1997-03", "url": "https://www.rfc-editor.org/rfc/rfc2119.txt", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Key words for use in RFCs to Indicate Requirement Levels (RFC 2119, BCP 14)",
+          "author": "S. Bradner",
+          "publisher": "IETF (RFC Editor)",
+          "date": "1997-03",
+          "url": "https://www.rfc-editor.org/rfc/rfc2119.txt",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF Best Current Practice)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 2119 guidance in the use of these imperatives sparingly",
-      "trust": {"score": 85, "basis": "The defining standard, verbatim (including its original spelling 'retransmisssions'); the W3C Manual of Style repeats the interoperation limit in its own words."},
+      "trust": {
+        "score": 85,
+        "basis": "The defining standard, verbatim (including its original spelling 'retransmisssions'); the W3C Manual of Style repeats the interoperation limit in its own words."
+      },
       "independence": "single"
     },
     {
@@ -149,11 +250,23 @@
       "question": "best-practices",
       "claim": "Specifications state conformance requirements in several styles (RFC 2119 keywords, imperative voice, descriptive assertions) and should tell readers which styles are used.",
       "quote": "Specifications use different styles to convey conformance requirements: RFC 2119 [RFC2119] keywords, imperative voice, descriptive assertions, etc. Tell the readers what styles are used, especially when the specification uses different styles for different parts of the specification.",
-      "citations": [{"title": "QA Framework: Specification Guidelines (Requirement 7)", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines (Requirement 7)",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (W3C Recommendation)",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA Framework specification guidelines consistent style conformance requirements RFC 2119",
-      "trust": {"score": 80, "basis": "A W3C Recommendation and a Requirement within it (mandatory for conforming specifications); dated 2005 but not superseded; RFC 8174 independently agrees that normative text need not use the keywords."},
+      "trust": {
+        "score": 80,
+        "basis": "A W3C Recommendation and a Requirement within it (mandatory for conforming specifications); dated 2005 but not superseded; RFC 8174 independently agrees that normative text need not use the keywords."
+      },
       "independence": "single"
     },
     {
@@ -161,11 +274,23 @@
       "question": "best-practices",
       "claim": "RFC 2119 keywords are a technique (not a requirement) that makes conformance requirements easy to spot.",
       "quote": "Using RFC 2119 [RFC2119] key words (MUST, SHOULD, MAY, …) makes it easy to spot conformance requirements.",
-      "citations": [{"title": "QA Framework: Specification Guidelines (Requirement 7, Techniques)", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines (Requirement 7, Techniques)",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (W3C Recommendation, informative technique)",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA Framework specification guidelines consistent style conformance requirements RFC 2119",
-      "trust": {"score": 78, "basis": "W3C Recommendation, but in its Techniques, which recommend rather than require; Sperberg-McQueen independently reports the same benefit."},
+      "trust": {
+        "score": 78,
+        "basis": "W3C Recommendation, but in its Techniques, which recommend rather than require; Sperberg-McQueen independently reports the same benefit."
+      },
       "independence": "single"
     },
     {
@@ -173,11 +298,23 @@
       "question": "best-practices",
       "claim": "A good keyword requirement has the form subject, one keyword, operation, where the operation is a verb naming something the class of product does.",
       "quote": "A good conformance requirement using RFC Keyword is of the form: subject rfc_keyword operation, where subject is one of the classes of products, rfc_keyword one of MUST, SHOULD, MAY, and operation a verb describing one of the operations the classes of products can do (e.g. “send a message,” “process a request”).",
-      "citations": [{"title": "QA Framework: Specification Guidelines (Requirement 7, Techniques)", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines (Requirement 7, Techniques)",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (W3C Recommendation, informative technique)",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA Framework conformance requirement form subject keyword operation",
-      "trust": {"score": 72, "basis": "W3C Recommendation technique, a recommendation; the only source found for the requirement's grammatical form, so uncorroborated; the active form is implied by 'a verb describing one of the operations', not stated against the passive."},
+      "trust": {
+        "score": 72,
+        "basis": "W3C Recommendation technique, a recommendation; the only source found for the requirement's grammatical form, so uncorroborated; the active form is implied by 'a verb describing one of the operations', not stated against the passive."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -185,11 +322,23 @@
       "question": "best-practices",
       "claim": "Once a style for stating requirements is chosen, a specification should keep to it.",
       "quote": "Whatever descriptive style is chosen, stick to it.",
-      "citations": [{"title": "QA Framework: Specification Guidelines (Requirement 7, Techniques)", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines (Requirement 7, Techniques)",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (W3C Recommendation, informative technique)",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA Framework specification guidelines consistent style conformance requirements RFC 2119",
-      "trust": {"score": 72, "basis": "W3C Recommendation technique; ISO's own rule against mixing 'must' with 'shall' points the same way in different words."},
+      "trust": {
+        "score": 72,
+        "basis": "W3C Recommendation technique; ISO's own rule against mixing 'must' with 'shall' points the same way in different words."
+      },
       "independence": "single"
     },
     {
@@ -197,11 +346,23 @@
       "question": "best-practices",
       "claim": "Language that looks normative, such as RFC 2119 keywords, should be avoided in informative sections.",
       "quote": "Avoid using language that looks normative (e.g., with RFC 2119 key words) in informative sections.",
-      "citations": [{"title": "QA Framework: Specification Guidelines (Requirement 7, Techniques)", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines (Requirement 7, Techniques)",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (W3C Recommendation, informative technique)",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA Framework informative sections normative language RFC 2119",
-      "trust": {"score": 80, "basis": "W3C Recommendation; independently held by WHATWG Infra and the W3C Manual of Style in their own words."},
+      "trust": {
+        "score": 80,
+        "basis": "W3C Recommendation; independently held by WHATWG Infra and the W3C Manual of Style in their own words."
+      },
       "independence": "single"
     },
     {
@@ -209,11 +370,23 @@
       "question": "best-practices",
       "claim": "Content should be determined to be normative or informative and labelled as such.",
       "quote": "Determine if the content is normative or informative and explicitly label it as either “normative” or “informative.”",
-      "citations": [{"title": "QA Framework: Specification Guidelines (Good Practice 2, Techniques)", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines (Good Practice 2, Techniques)",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (W3C Recommendation, Good Practice)",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA Framework distinguish normative from informative content",
-      "trust": {"score": 76, "basis": "W3C Recommendation, a Good Practice (SHOULD-level by its own conformance clause); the W3C Manual of Style, WHATWG Infra and Bikeshed each declare how informative content is marked."},
+      "trust": {
+        "score": 76,
+        "basis": "W3C Recommendation, a Good Practice (SHOULD-level by its own conformance clause); the W3C Manual of Style, WHATWG Infra and Bikeshed each declare how informative content is marked."
+      },
       "independence": "single"
     },
     {
@@ -221,11 +394,23 @@
       "question": "best-practices",
       "claim": "The W3C QA Framework writes its Requirements in the imperative and declares them mandatory, equivalent to MUST statements: an imperative with no keyword can carry MUST force when the document says so.",
       "quote": "The Requirements are written in the imperative voice and denote mandatory conformance requirements. They are equivalent to the familiar MUST statements in the RFC2119 style.",
-      "citations": [{"title": "QA Framework: Specification Guidelines (Conformance)", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines (Conformance)",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (W3C Recommendation, conformance clause)",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA Framework conformance clause requirements good practices RFC2119",
-      "trust": {"score": 76, "basis": "W3C Recommendation stating its own convention; Tab Atkins independently says keywordless 'is' statements and algorithm steps are MUST-equivalent."},
+      "trust": {
+        "score": 76,
+        "basis": "W3C Recommendation stating its own convention; Tab Atkins independently says keywordless 'is' statements and algorithm steps are MUST-equivalent."
+      },
       "independence": "single"
     },
     {
@@ -233,11 +418,23 @@
       "question": "best-practices",
       "claim": "The same framework maps its Good Practices, which do not affect conformance, to SHOULD: a document can tie classes of its own rules to keyword levels.",
       "quote": "Good Practices use the same imperative voice, but are optional. They are equivalent to SHOULD or RECOMMENDED statements in the RFC2119 style.",
-      "citations": [{"title": "QA Framework: Specification Guidelines (Conformance)", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines (Conformance)",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (W3C Recommendation, conformance clause)",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA Framework conformance clause requirements good practices RFC2119",
-      "trust": {"score": 74, "basis": "W3C Recommendation stating its own convention; one source for a two-tier mapping, corroborated in substance by HTTP/1.1's two conformance levels cited in the same document (same publisher)."},
+      "trust": {
+        "score": 74,
+        "basis": "W3C Recommendation stating its own convention; one source for a two-tier mapping, corroborated in substance by HTTP/1.1's two conformance levels cited in the same document (same publisher)."
+      },
       "independence": "single"
     },
     {
@@ -245,11 +442,23 @@
       "question": "best-practices",
       "claim": "Conformance can be reported at two levels: meeting every MUST, or meeting every MUST and every SHOULD.",
       "quote": "For instance, HTTP 1.1 [HTTP11] defines two types of conformance, one where all the MUST are respected, and one where all the MUST and the SHOULD are implemented.",
-      "citations": [{"title": "QA Framework: Specification Guidelines (Requirement 8, Examples)", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines (Requirement 8, Examples)",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (W3C Recommendation, informative example)",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA Framework indicate mandatory recommended optional conformance requirements",
-      "trust": {"score": 68, "basis": "An informative example in a W3C Recommendation describing HTTP/1.1 (RFC 2616, now obsolete); the HTTP text itself was not fetched, so the claim rests on the W3C report of it."},
+      "trust": {
+        "score": 68,
+        "basis": "An informative example in a W3C Recommendation describing HTTP/1.1 (RFC 2616, now obsolete); the HTTP text itself was not fetched, so the claim rests on the W3C report of it."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -257,11 +466,23 @@
       "question": "best-practices",
       "claim": "A BCP expects those who do not conform to its recommendations to provide documentation of compelling reasons; documentation of a deviation is expected, not required by the keyword definitions.",
       "quote": "Designers of new application protocols developed through the Internet Standards Process [RFC2026] are expected at minimum to conform to the best practices recommended here, unless they provide documentation of compelling reasons that would prevent such conformance",
-      "citations": [{"title": "Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS) (RFC 9325, BCP 195)", "author": "Y. Sheffer, P. Saint-Andre, T. Fossati", "publisher": "IETF (RFC Editor)", "date": "2022-11", "url": "https://www.rfc-editor.org/rfc/rfc9325.txt", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS) (RFC 9325, BCP 195)",
+          "author": "Y. Sheffer, P. Saint-Andre, T. Fossati",
+          "publisher": "IETF (RFC Editor)",
+          "date": "2022-11",
+          "url": "https://www.rfc-editor.org/rfc/rfc9325.txt",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF Best Current Practice)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC best current practice deviate documented compelling reasons recommendations",
-      "trust": {"score": 66, "basis": "A current IETF BCP, verbatim, but its applicability statement is about TLS, not keyword use in general; it shows documenting a deviation is expected (\"are expected\"), not required; single source."},
+      "trust": {
+        "score": 46,
+        "basis": "A current IETF BCP, verbatim, but its applicability statement is about TLS, not keyword use in general; it shows documenting a deviation is expected (\"are expected\"), not required; single source. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): Section 5 (Applicability Statement) sets this expectation only for \"designers of new application protocols developed through the Internet Standards Process\", not for everyone who departs from the BCP's recommendations. Its example is deployment on constrained devices. The source says nothing about documentation being \"not required by the keyword definitions\"; that part of the claim is unsupported; lowered 66->46."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -269,11 +490,23 @@
       "question": "best-practices",
       "claim": "Documents are encouraged to limit themselves to the core keywords must, must not, should and may (no SHALL, REQUIRED or OPTIONAL).",
       "quote": "Documents using this standard are encouraged to limit themselves to \"must\", \"must not\", \"should\", and \"may\", and to use these in their lowercase form as that is generally considered to be more readable.",
-      "citations": [{"title": "Infra Standard (2.1 Conformance)", "author": "WHATWG", "publisher": "WHATWG", "date": "2026-11-15", "url": "https://infra.spec.whatwg.org/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Infra Standard (2.1 Conformance)",
+          "author": "WHATWG",
+          "publisher": "WHATWG",
+          "date": "2026-11-15",
+          "url": "https://infra.spec.whatwg.org/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (WHATWG Living Standard)",
       "generated_by": "grow-cookbook research agent",
       "query": "WHATWG Infra conformance keywords lowercase willful violation RFC 8174",
-      "trust": {"score": 78, "basis": "A current living standard, verbatim, phrased as encouragement (SHOULD-level); Tab Atkins independently endorses the subset; its lowercase preference is the opposite of RFC 8174 and is handled as a declared convention."},
+      "trust": {
+        "score": 78,
+        "basis": "A current living standard, verbatim, phrased as encouragement (SHOULD-level); Tab Atkins independently endorses the subset; its lowercase preference is the opposite of RFC 8174 and is handled as a declared convention."
+      },
       "independence": "single"
     },
     {
@@ -281,11 +514,23 @@
       "question": "platform-guidelines",
       "claim": "Under BCP 14 as RFC 8174 states it, the keywords have their defined meanings only when written in all capitals.",
       "quote": "The words have the meanings specified herein only when they are in all capitals.",
-      "citations": [{"title": "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words (RFC 8174, BCP 14)", "author": "B. Leiba", "publisher": "IETF (RFC Editor)", "date": "2017-05", "url": "https://www.rfc-editor.org/rfc/rfc8174.txt", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words (RFC 8174, BCP 14)",
+          "author": "B. Leiba",
+          "publisher": "IETF (RFC Editor)",
+          "date": "2017-05",
+          "url": "https://www.rfc-editor.org/rfc/rfc8174.txt",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF Best Current Practice)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 8174 uppercase lowercase key words meaning",
-      "trust": {"score": 88, "basis": "The current BCP 14 text, verbatim; the IESG page and the W3C Manual of Style hold the uppercase convention independently in their own words."},
+      "trust": {
+        "score": 88,
+        "basis": "The current BCP 14 text, verbatim; the IESG page and the W3C Manual of Style hold the uppercase convention independently in their own words."
+      },
       "independence": "single"
     },
     {
@@ -293,11 +538,23 @@
       "question": "platform-guidelines",
       "claim": "Under BCP 14, the same words not capitalized have their normal English meanings and state no BCP 14 requirement.",
       "quote": "When these words are not capitalized, they have their normal English meanings and are not affected by this document.",
-      "citations": [{"title": "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words (RFC 8174, BCP 14)", "author": "B. Leiba", "publisher": "IETF (RFC Editor)", "date": "2017-05", "url": "https://www.rfc-editor.org/rfc/rfc8174.txt", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words (RFC 8174, BCP 14)",
+          "author": "B. Leiba",
+          "publisher": "IETF (RFC Editor)",
+          "date": "2017-05",
+          "url": "https://www.rfc-editor.org/rfc/rfc8174.txt",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF Best Current Practice)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 8174 uppercase lowercase key words meaning",
-      "trust": {"score": 88, "basis": "The current BCP 14 text, verbatim."},
+      "trust": {
+        "score": 88,
+        "basis": "The current BCP 14 text, verbatim."
+      },
       "independence": "single"
     },
     {
@@ -305,11 +562,23 @@
       "question": "platform-guidelines",
       "claim": "Using the keywords is not required: normative text does not need them and much normative text does not use them.",
       "quote": "These words can be used as defined here, but using them is not required. Specifically, normative text does not require the use of these key words. They are used for clarity and consistency when that is what's wanted, but a lot of normative text does not use them and is still normative.",
-      "citations": [{"title": "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words (RFC 8174, BCP 14)", "author": "B. Leiba", "publisher": "IETF (RFC Editor)", "date": "2017-05", "url": "https://www.rfc-editor.org/rfc/rfc8174.txt", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words (RFC 8174, BCP 14)",
+          "author": "B. Leiba",
+          "publisher": "IETF (RFC Editor)",
+          "date": "2017-05",
+          "url": "https://www.rfc-editor.org/rfc/rfc8174.txt",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF Best Current Practice)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 8174 uppercase lowercase key words meaning",
-      "trust": {"score": 88, "basis": "The current BCP 14 text, verbatim; the W3C QA Framework independently accepts imperative and descriptive styles."},
+      "trust": {
+        "score": 88,
+        "basis": "The current BCP 14 text, verbatim; the W3C QA Framework independently accepts imperative and descriptive styles."
+      },
       "independence": "single"
     },
     {
@@ -317,11 +586,23 @@
       "question": "platform-guidelines",
       "claim": "The BCP 14 boilerplate names the keywords and says they carry their defined meaning when, and only when, they appear in all capitals.",
       "quote": "The key words \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\", \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\", \"NOT RECOMMENDED\", \"MAY\", and \"OPTIONAL\" in this document are to be interpreted as described in BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all capitals, as shown here.",
-      "citations": [{"title": "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words (RFC 8174, BCP 14)", "author": "B. Leiba", "publisher": "IETF (RFC Editor)", "date": "2017-05", "url": "https://www.rfc-editor.org/rfc/rfc8174.txt", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words (RFC 8174, BCP 14)",
+          "author": "B. Leiba",
+          "publisher": "IETF (RFC Editor)",
+          "date": "2017-05",
+          "url": "https://www.rfc-editor.org/rfc/rfc8174.txt",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF Best Current Practice)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 8174 BCP 14 boilerplate text",
-      "trust": {"score": 88, "basis": "The current BCP 14 boilerplate, verbatim."},
+      "trust": {
+        "score": 88,
+        "basis": "The current BCP 14 boilerplate, verbatim."
+      },
       "independence": "single"
     },
     {
@@ -329,11 +610,23 @@
       "question": "platform-guidelines",
       "claim": "The RFC Editor requires a document that uses the capitalized keywords to cite RFC 2119 if it uses that interpretation, or else to specify its own interpretation.",
       "quote": "If this interpretation is used, RFC 2119 must be cited (as specified in RFC 2119) and included as a normative reference. Otherwise, the correct interpretation must be specified in the document.",
-      "citations": [{"title": "RFC Style Guide (RFC 7322), 4.8.2 Requirements Language Section", "author": "H. Flanagan, S. Ginoza", "publisher": "IAB (RFC Editor)", "date": "2014-09", "url": "https://www.rfc-editor.org/rfc/rfc7322.txt", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "RFC Style Guide (RFC 7322), 4.8.2 Requirements Language Section",
+          "author": "H. Flanagan, S. Ginoza",
+          "publisher": "IAB (RFC Editor)",
+          "date": "2014-09",
+          "url": "https://www.rfc-editor.org/rfc/rfc7322.txt",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official style guide (RFC Editor)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC style guide requirements language section RFC 2119",
-      "trust": {"score": 85, "basis": "The RFC Editor's own style guide, verbatim; its lowercase 'must' is defined in that guide as a change the RFC Editor applies automatically; independent support from Bikeshed's generated conformance text and the IESG boilerplate page."},
+      "trust": {
+        "score": 85,
+        "basis": "The RFC Editor's own style guide, verbatim; its lowercase 'must' is defined in that guide as a change the RFC Editor applies automatically; independent support from Bikeshed's generated conformance text and the IESG boilerplate page."
+      },
       "independence": "single"
     },
     {
@@ -341,11 +634,23 @@
       "question": "platform-guidelines",
       "claim": "WHATWG Infra declares that its keywords keep their meaning in lowercase, calling this a willful violation of RFC 8174.",
       "quote": "This is a willful violation of RFC 8174, motivated by legibility and a desire to preserve long-standing practice in many non-IETF-published pre-RFC 8174 documents.",
-      "citations": [{"title": "Infra Standard (2.1 Conformance)", "author": "WHATWG", "publisher": "WHATWG", "date": "2026-11-15", "url": "https://infra.spec.whatwg.org/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Infra Standard (2.1 Conformance)",
+          "author": "WHATWG",
+          "publisher": "WHATWG",
+          "date": "2026-11-15",
+          "url": "https://infra.spec.whatwg.org/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (WHATWG Living Standard)",
       "generated_by": "grow-cookbook research agent",
       "query": "WHATWG Infra conformance keywords lowercase willful violation RFC 8174",
-      "trust": {"score": 82, "basis": "A current living standard, verbatim; Bikeshed's generated conformance text independently declares lowercase keywords."},
+      "trust": {
+        "score": 82,
+        "basis": "A current living standard, verbatim; Bikeshed's generated conformance text independently declares lowercase keywords."
+      },
       "independence": "single"
     },
     {
@@ -353,11 +658,23 @@
       "question": "platform-guidelines",
       "claim": "Under Infra, keywords in either case cannot appear in non-normative content.",
       "quote": "These keywords have equivalent meaning when written in lowercase and cannot appear in non-normative content.",
-      "citations": [{"title": "Infra Standard (2.1 Conformance)", "author": "WHATWG", "publisher": "WHATWG", "date": "2026-11-15", "url": "https://infra.spec.whatwg.org/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Infra Standard (2.1 Conformance)",
+          "author": "WHATWG",
+          "publisher": "WHATWG",
+          "date": "2026-11-15",
+          "url": "https://infra.spec.whatwg.org/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (WHATWG Living Standard)",
       "generated_by": "grow-cookbook research agent",
       "query": "WHATWG Infra conformance keywords lowercase willful violation RFC 8174",
-      "trust": {"score": 82, "basis": "A current living standard, verbatim; the W3C Manual of Style and the W3C QA Framework independently say the same in their own words."},
+      "trust": {
+        "score": 82,
+        "basis": "A current living standard, verbatim; the W3C Manual of Style and the W3C QA Framework independently say the same in their own words."
+      },
       "independence": "single"
     },
     {
@@ -365,11 +682,23 @@
       "question": "platform-guidelines",
       "claim": "Infra treats assertions, diagrams, examples, notes and sections marked non-normative as non-normative, and everything else as normative.",
       "quote": "All assertions, diagrams, examples, and notes are non-normative, as are all sections explicitly marked non-normative. Everything else is normative.",
-      "citations": [{"title": "Infra Standard (2.1 Conformance)", "author": "WHATWG", "publisher": "WHATWG", "date": "2026-11-15", "url": "https://infra.spec.whatwg.org/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Infra Standard (2.1 Conformance)",
+          "author": "WHATWG",
+          "publisher": "WHATWG",
+          "date": "2026-11-15",
+          "url": "https://infra.spec.whatwg.org/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (WHATWG Living Standard)",
       "generated_by": "grow-cookbook research agent",
       "query": "WHATWG Infra conformance non-normative examples notes",
-      "trust": {"score": 80, "basis": "A current living standard, verbatim; Bikeshed's conformance text states the same partition independently."},
+      "trust": {
+        "score": 80,
+        "basis": "A current living standard, verbatim; Bikeshed's conformance text states the same partition independently."
+      },
       "independence": "single"
     },
     {
@@ -377,11 +706,23 @@
       "question": "platform-guidelines",
       "claim": "An algorithm introduced only as 'To X:' carries an implied must, with no keyword written.",
       "quote": "Modifying the above example, if the algorithm was introduced only with \"To eat an orange:\", it would still have the same meaning, as \"must\" is implied.",
-      "citations": [{"title": "Infra Standard (3. Algorithms)", "author": "WHATWG", "publisher": "WHATWG", "date": "2026-11-15", "url": "https://infra.spec.whatwg.org/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Infra Standard (3. Algorithms)",
+          "author": "WHATWG",
+          "publisher": "WHATWG",
+          "date": "2026-11-15",
+          "url": "https://infra.spec.whatwg.org/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (WHATWG Living Standard)",
       "generated_by": "grow-cookbook research agent",
       "query": "WHATWG Infra algorithms must implied",
-      "trust": {"score": 78, "basis": "A current living standard, verbatim; Tab Atkins independently names 'To X: <list steps>' as MUST-equivalent."},
+      "trust": {
+        "score": 78,
+        "basis": "A current living standard, verbatim; Tab Atkins independently names 'To X: <list steps>' as MUST-equivalent."
+      },
       "independence": "single"
     },
     {
@@ -389,11 +730,23 @@
       "question": "platform-guidelines",
       "claim": "Non-normative content can use words such as encouraged, discouraged, can, could and might instead of the keywords.",
       "quote": "For non-normative content \"strongly encouraged\", \"strongly discouraged\", \"encouraged\", \"discouraged\", \"can\", \"cannot\", \"could\", \"could not\", \"might\", and \"might not\" can be used instead.",
-      "citations": [{"title": "Infra Standard (2.1 Conformance)", "author": "WHATWG", "publisher": "WHATWG", "date": "2026-11-15", "url": "https://infra.spec.whatwg.org/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Infra Standard (2.1 Conformance)",
+          "author": "WHATWG",
+          "publisher": "WHATWG",
+          "date": "2026-11-15",
+          "url": "https://infra.spec.whatwg.org/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (WHATWG Living Standard)",
       "generated_by": "grow-cookbook research agent",
       "query": "WHATWG Infra non-normative content alternative words can might",
-      "trust": {"score": 76, "basis": "A current living standard, verbatim, permissive ('can be used'); ISO Annex H independently reserves 'can' for possibility; the IESG page warns such rewording can reduce clarity."},
+      "trust": {
+        "score": 76,
+        "basis": "A current living standard, verbatim, permissive ('can be used'); ISO Annex H independently reserves 'can' for possibility; the IESG page warns such rewording can reduce clarity."
+      },
       "independence": "single"
     },
     {
@@ -401,11 +754,23 @@
       "question": "platform-guidelines",
       "claim": "Bikeshed's generated conformance text invokes RFC 2119 and declares that the keywords do not appear in all uppercase in the document.",
       "quote": "However, for readability, these words do not appear in all uppercase letters in this specification.",
-      "citations": [{"title": "Bikeshed Documentation (Conformance)", "author": "Tab Atkins-Bittner", "publisher": "Speced (Bikeshed project)", "date": "2026-12-01", "url": "https://speced.github.io/bikeshed/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Bikeshed Documentation (Conformance)",
+          "author": "Tab Atkins-Bittner",
+          "publisher": "Speced (Bikeshed project)",
+          "date": "2026-12-01",
+          "url": "https://speced.github.io/bikeshed/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official tool documentation (spec-generation tool)",
       "generated_by": "grow-cookbook research agent",
       "query": "Bikeshed conformance boilerplate RFC 2119 uppercase readability",
-      "trust": {"score": 74, "basis": "The tool's own living documentation, whose conformance section is the boilerplate Bikeshed generates; independent of WHATWG Infra though sharing an editor (Atkins), so counted single."},
+      "trust": {
+        "score": 74,
+        "basis": "The tool's own living documentation, whose conformance section is the boilerplate Bikeshed generates; independent of WHATWG Infra though sharing an editor (Atkins), so counted single."
+      },
       "independence": "single"
     },
     {
@@ -413,11 +778,23 @@
       "question": "platform-guidelines",
       "claim": "Bikeshed's conformance text makes all text normative except sections marked non-normative, examples and notes.",
       "quote": "All of the text of this specification is normative except sections explicitly marked as non-normative, examples, and notes.",
-      "citations": [{"title": "Bikeshed Documentation (Conformance)", "author": "Tab Atkins-Bittner", "publisher": "Speced (Bikeshed project)", "date": "2026-12-01", "url": "https://speced.github.io/bikeshed/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Bikeshed Documentation (Conformance)",
+          "author": "Tab Atkins-Bittner",
+          "publisher": "Speced (Bikeshed project)",
+          "date": "2026-12-01",
+          "url": "https://speced.github.io/bikeshed/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official tool documentation (spec-generation tool)",
       "generated_by": "grow-cookbook research agent",
       "query": "Bikeshed conformance boilerplate RFC 2119 uppercase readability",
-      "trust": {"score": 74, "basis": "The tool's own documentation, verbatim; WHATWG Infra states the same partition."},
+      "trust": {
+        "score": 74,
+        "basis": "The tool's own documentation, verbatim; WHATWG Infra states the same partition."
+      },
       "independence": "single"
     },
     {
@@ -425,11 +802,23 @@
       "question": "platform-guidelines",
       "claim": "The W3C Manual of Style asks that keywords used in the RFC sense be uppercase, in an em element styled with the rfc2119 class.",
       "quote": "When these key words are used in the RFC sense, make them UPPERCASE, enclose them in the em element, and style them with CSS class of rfc2119 to make the UPPERCASE readable.",
-      "citations": [{"title": "W3C Manual of Style (RFC 2119 Key Words)", "author": "W3C", "publisher": "W3C", "date": "n.d.", "url": "https://www.w3.org/guide/manual-of-style/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "W3C Manual of Style (RFC 2119 Key Words)",
+          "author": "W3C",
+          "publisher": "W3C",
+          "date": "n.d.",
+          "url": "https://www.w3.org/guide/manual-of-style/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official style guide (W3C)",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C manual of style RFC 2119 key words em class rfc2119",
-      "trust": {"score": 70, "basis": "W3C's own editorial guide, verbatim, undated; its formatting requirement is disputed by a W3C spec editor (atkins-drop-formatting-requirement)."},
+      "trust": {
+        "score": 70,
+        "basis": "W3C's own editorial guide, verbatim, undated; its formatting requirement is disputed by a W3C spec editor (atkins-drop-formatting-requirement)."
+      },
       "independence": "single"
     },
     {
@@ -437,11 +826,23 @@
       "question": "platform-guidelines",
       "claim": "The W3C Manual of Style says informative sections are labelled as such and use no RFC 2119 keywords.",
       "quote": "If some sections are informative, say so at the start of each section, and do not use RFC 2119 keywords in those sections",
-      "citations": [{"title": "W3C Manual of Style (Normative & Informative sections)", "author": "W3C", "publisher": "W3C", "date": "n.d.", "url": "https://www.w3.org/guide/manual-of-style/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "W3C Manual of Style (Normative & Informative sections)",
+          "author": "W3C",
+          "publisher": "W3C",
+          "date": "n.d.",
+          "url": "https://www.w3.org/guide/manual-of-style/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official style guide (W3C)",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C manual of style normative informative sections RFC 2119 keywords",
-      "trust": {"score": 76, "basis": "W3C's own editorial guide, verbatim; WHATWG Infra independently forbids keywords in non-normative content."},
+      "trust": {
+        "score": 76,
+        "basis": "W3C's own editorial guide, verbatim; WHATWG Infra independently forbids keywords in non-normative content."
+      },
       "independence": "single"
     },
     {
@@ -449,11 +850,23 @@
       "question": "platform-guidelines",
       "claim": "Figures, examples and notes are always informative and are never made normative.",
       "quote": "Figures, examples and notes are assumed to always be informative.",
-      "citations": [{"title": "W3C Manual of Style (Normative & Informative sections)", "author": "W3C", "publisher": "W3C", "date": "n.d.", "url": "https://www.w3.org/guide/manual-of-style/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "W3C Manual of Style (Normative & Informative sections)",
+          "author": "W3C",
+          "publisher": "W3C",
+          "date": "n.d.",
+          "url": "https://www.w3.org/guide/manual-of-style/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official style guide (W3C)",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C manual of style normative informative sections RFC 2119 keywords",
-      "trust": {"score": 76, "basis": "W3C's own editorial guide, verbatim; WHATWG Infra and Bikeshed independently make examples and notes non-normative."},
+      "trust": {
+        "score": 76,
+        "basis": "W3C's own editorial guide, verbatim; WHATWG Infra and Bikeshed independently make examples and notes non-normative."
+      },
       "independence": "single"
     },
     {
@@ -461,11 +874,23 @@
       "question": "platform-guidelines",
       "claim": "ISO/IEC's requirement form (shall) marks requirements strictly to be followed to conform, from which no deviation is permitted.",
       "quote": "The verbal forms shown in Table H.1 shall be used to indicate requirements strictly to be followed in order to conform to the document and from which no deviation is permitted.",
-      "citations": [{"title": "ISO/IEC Directives, Part 2, 2004, Annex H (normative): Verbal forms for the expression of provisions", "author": "ISO/IEC", "publisher": "ISO/IEC (archived copy on mhonarc.org IETF list archive)", "date": "2004", "url": "https://www.mhonarc.org/archive/html/ietf/2011-09/pdfBUKoWRBJxm.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ISO/IEC Directives, Part 2, 2004, Annex H (normative): Verbal forms for the expression of provisions",
+          "author": "ISO/IEC",
+          "publisher": "ISO/IEC (archived copy on mhonarc.org IETF list archive)",
+          "date": "2004",
+          "url": "https://www.mhonarc.org/archive/html/ietf/2011-09/pdfBUKoWRBJxm.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (ISO/IEC Directives, archived edition)",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO/IEC Directives Part 2 verbal forms shall should may can",
-      "trust": {"score": 66, "basis": "Primary ISO/IEC text but the 2004 edition from an unofficial archive (iso.org returned 403), capped below the technical bar for currency and provenance; agrees in substance with RFC 2119's MUST."},
+      "trust": {
+        "score": 66,
+        "basis": "Primary ISO/IEC text but the 2004 edition from an unofficial archive (iso.org returned 403), capped below the technical bar for currency and provenance; agrees in substance with RFC 2119's MUST."
+      },
       "independence": "single"
     },
     {
@@ -473,11 +898,23 @@
       "question": "platform-guidelines",
       "claim": "ISO/IEC's recommendation form (should) marks a preferred but not required course, and in the negative a course deprecated but not prohibited.",
       "quote": "The verbal forms shown in Table H.2 shall be used to indicate that among several possibilities one is recommended as particularly suitable, without mentioning or excluding others, or that a certain course of action is preferred but not necessarily required, or that (in the negative form) a certain possibility or course of action is deprecated but not prohibited.",
-      "citations": [{"title": "ISO/IEC Directives, Part 2, 2004, Annex H (normative): Verbal forms for the expression of provisions", "author": "ISO/IEC", "publisher": "ISO/IEC (archived copy on mhonarc.org IETF list archive)", "date": "2004", "url": "https://www.mhonarc.org/archive/html/ietf/2011-09/pdfBUKoWRBJxm.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ISO/IEC Directives, Part 2, 2004, Annex H (normative): Verbal forms for the expression of provisions",
+          "author": "ISO/IEC",
+          "publisher": "ISO/IEC (archived copy on mhonarc.org IETF list archive)",
+          "date": "2004",
+          "url": "https://www.mhonarc.org/archive/html/ietf/2011-09/pdfBUKoWRBJxm.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (ISO/IEC Directives, archived edition)",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO/IEC Directives Part 2 verbal forms shall should may can",
-      "trust": {"score": 66, "basis": "Primary ISO/IEC text, archived 2004 edition (current edition unreachable); agrees with RFC 2119's SHOULD and SHOULD NOT."},
+      "trust": {
+        "score": 66,
+        "basis": "Primary ISO/IEC text, archived 2004 edition (current edition unreachable); agrees with RFC 2119's SHOULD and SHOULD NOT."
+      },
       "independence": "single"
     },
     {
@@ -485,11 +922,23 @@
       "question": "platform-guidelines",
       "claim": "ISO/IEC's permission form (may) marks a course of action permissible within the limits of the document.",
       "quote": "The verbal forms shown in Table H.3 shall be used to indicate a course of action permissible within the limits of the document.",
-      "citations": [{"title": "ISO/IEC Directives, Part 2, 2004, Annex H (normative): Verbal forms for the expression of provisions", "author": "ISO/IEC", "publisher": "ISO/IEC (archived copy on mhonarc.org IETF list archive)", "date": "2004", "url": "https://www.mhonarc.org/archive/html/ietf/2011-09/pdfBUKoWRBJxm.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ISO/IEC Directives, Part 2, 2004, Annex H (normative): Verbal forms for the expression of provisions",
+          "author": "ISO/IEC",
+          "publisher": "ISO/IEC (archived copy on mhonarc.org IETF list archive)",
+          "date": "2004",
+          "url": "https://www.mhonarc.org/archive/html/ietf/2011-09/pdfBUKoWRBJxm.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (ISO/IEC Directives, archived edition)",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO/IEC Directives Part 2 verbal forms shall should may can",
-      "trust": {"score": 66, "basis": "Primary ISO/IEC text, archived 2004 edition; agrees with RFC 2119's MAY."},
+      "trust": {
+        "score": 66,
+        "basis": "Primary ISO/IEC text, archived 2004 edition; agrees with RFC 2119's MAY."
+      },
       "independence": "single"
     },
     {
@@ -497,11 +946,23 @@
       "question": "platform-guidelines",
       "claim": "ISO/IEC forbids using 'must' as an alternative for 'shall': its keyword set is not mixed with another verb for the same requirement.",
       "quote": "Do not use “must” as an alternative for “shall”. (This will avoid any confusion between the requirements of a document and external statutory obligations.)",
-      "citations": [{"title": "ISO/IEC Directives, Part 2, 2004, Annex H (normative): Verbal forms for the expression of provisions", "author": "ISO/IEC", "publisher": "ISO/IEC (archived copy on mhonarc.org IETF list archive)", "date": "2004", "url": "https://www.mhonarc.org/archive/html/ietf/2011-09/pdfBUKoWRBJxm.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ISO/IEC Directives, Part 2, 2004, Annex H (normative): Verbal forms for the expression of provisions",
+          "author": "ISO/IEC",
+          "publisher": "ISO/IEC (archived copy on mhonarc.org IETF list archive)",
+          "date": "2004",
+          "url": "https://www.mhonarc.org/archive/html/ietf/2011-09/pdfBUKoWRBJxm.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (ISO/IEC Directives, archived edition)",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO/IEC Directives Part 2 do not use must as an alternative for shall",
-      "trust": {"score": 64, "basis": "Primary ISO/IEC text, archived 2004 edition; the only source naming the must/shall mix; the W3C QA Framework's 'stick to it' agrees in substance."},
+      "trust": {
+        "score": 64,
+        "basis": "Primary ISO/IEC text, archived 2004 edition; the only source naming the must/shall mix; the W3C QA Framework's 'stick to it' agrees in substance."
+      },
       "independence": "single"
     },
     {
@@ -509,11 +970,23 @@
       "question": "platform-guidelines",
       "claim": "ISO/IEC forbids expressing a prohibition with 'may not'; a prohibition uses the negative requirement form.",
       "quote": "Do not use “may not” instead of “shall not” to express a prohibition.",
-      "citations": [{"title": "ISO/IEC Directives, Part 2, 2004, Annex H (normative): Verbal forms for the expression of provisions", "author": "ISO/IEC", "publisher": "ISO/IEC (archived copy on mhonarc.org IETF list archive)", "date": "2004", "url": "https://www.mhonarc.org/archive/html/ietf/2011-09/pdfBUKoWRBJxm.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ISO/IEC Directives, Part 2, 2004, Annex H (normative): Verbal forms for the expression of provisions",
+          "author": "ISO/IEC",
+          "publisher": "ISO/IEC (archived copy on mhonarc.org IETF list archive)",
+          "date": "2004",
+          "url": "https://www.mhonarc.org/archive/html/ietf/2011-09/pdfBUKoWRBJxm.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (ISO/IEC Directives, archived edition)",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO/IEC Directives Part 2 may not shall not prohibition",
-      "trust": {"score": 64, "basis": "Primary ISO/IEC text, archived 2004 edition; RFC 2119 independently defines MUST NOT, not MAY NOT, as the prohibition."},
+      "trust": {
+        "score": 64,
+        "basis": "Primary ISO/IEC text, archived 2004 edition; RFC 2119 independently defines MUST NOT, not MAY NOT, as the prohibition."
+      },
       "independence": "single"
     },
     {
@@ -521,11 +994,23 @@
       "question": "platform-guidelines",
       "claim": "ISO/IEC separates 'may' (permission given by the document) from 'can' (ability or possibility), so 'can' serves text that grants nothing.",
       "quote": "“May” signifies permission expressed by the document, whereas “can” refers to the ability of a user of the document or to a possibility open to him/her.",
-      "citations": [{"title": "ISO/IEC Directives, Part 2, 2004, Annex H (normative): Verbal forms for the expression of provisions", "author": "ISO/IEC", "publisher": "ISO/IEC (archived copy on mhonarc.org IETF list archive)", "date": "2004", "url": "https://www.mhonarc.org/archive/html/ietf/2011-09/pdfBUKoWRBJxm.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ISO/IEC Directives, Part 2, 2004, Annex H (normative): Verbal forms for the expression of provisions",
+          "author": "ISO/IEC",
+          "publisher": "ISO/IEC (archived copy on mhonarc.org IETF list archive)",
+          "date": "2004",
+          "url": "https://www.mhonarc.org/archive/html/ietf/2011-09/pdfBUKoWRBJxm.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (ISO/IEC Directives, archived edition)",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO/IEC Directives Part 2 verbal forms shall should may can",
-      "trust": {"score": 64, "basis": "Primary ISO/IEC text, archived 2004 edition; WHATWG Infra independently lists 'can' for non-normative content."},
+      "trust": {
+        "score": 64,
+        "basis": "Primary ISO/IEC text, archived 2004 edition; WHATWG Infra independently lists 'can' for non-normative content."
+      },
       "independence": "single"
     },
     {
@@ -533,11 +1018,23 @@
       "question": "known-solutions",
       "claim": "ESLint gives each rule a severity of off, warn or error; a warning does not affect the exit code and an error makes the exit code 1.",
       "quote": "\"warn\" or 1 - turn the rule on as a warning (doesn’t affect exit code). \"error\" or 2 - turn the rule on as an error (exit code is 1 when triggered).",
-      "citations": [{"title": "Configure Rules", "author": "OpenJS Foundation and ESLint contributors", "publisher": "ESLint", "date": "n.d.", "url": "https://eslint.org/docs/latest/use/configure/rules", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Configure Rules",
+          "author": "OpenJS Foundation and ESLint contributors",
+          "publisher": "ESLint",
+          "date": "n.d.",
+          "url": "https://eslint.org/docs/latest/use/configure/rules",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "ESLint rule severity warn error exit code",
-      "trust": {"score": 82, "basis": "The vendor's current documentation, verbatim; Vale, Spectral, markdownlint-cli2 and GitHub code scanning each independently fail only on error-level findings by default."},
+      "trust": {
+        "score": 82,
+        "basis": "The vendor's current documentation, verbatim; Vale, Spectral, markdownlint-cli2 and GitHub code scanning each independently fail only on error-level findings by default."
+      },
       "independence": "single"
     },
     {
@@ -545,11 +1042,23 @@
       "question": "known-solutions",
       "claim": "Rules are set to error to enforce compliance in CI, pre-commit checks and pull-request merging, because an error makes the run exit non-zero.",
       "quote": "Rules are typically set to \"error\" to enforce compliance with the rule during continuous integration testing, pre-commit checks, and pull request merging because doing so causes ESLint to exit with a non-zero exit code.",
-      "citations": [{"title": "Configure Rules", "author": "OpenJS Foundation and ESLint contributors", "publisher": "ESLint", "date": "n.d.", "url": "https://eslint.org/docs/latest/use/configure/rules", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Configure Rules",
+          "author": "OpenJS Foundation and ESLint contributors",
+          "publisher": "ESLint",
+          "date": "n.d.",
+          "url": "https://eslint.org/docs/latest/use/configure/rules",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "ESLint rule severity warn error exit code",
-      "trust": {"score": 80, "basis": "The vendor's current documentation, verbatim; describes common practice ('typically'), not a requirement; GitHub code scanning independently fails a pull-request check on error by default."},
+      "trust": {
+        "score": 80,
+        "basis": "The vendor's current documentation, verbatim; describes common practice ('typically'), not a requirement; GitHub code scanning independently fails a pull-request check on error by default."
+      },
       "independence": "single"
     },
     {
@@ -557,11 +1066,23 @@
       "question": "known-solutions",
       "claim": "Warn suits a rule that reports without enforcing, including a rule that cannot be certain a problem exists and may need manual review.",
       "quote": "If you don’t want to enforce compliance with a rule but would still like ESLint to report the rule’s violations, set the severity to \"warn\".",
-      "citations": [{"title": "Configure Rules", "author": "OpenJS Foundation and ESLint contributors", "publisher": "ESLint", "date": "n.d.", "url": "https://eslint.org/docs/latest/use/configure/rules", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Configure Rules",
+          "author": "OpenJS Foundation and ESLint contributors",
+          "publisher": "ESLint",
+          "date": "n.d.",
+          "url": "https://eslint.org/docs/latest/use/configure/rules",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "ESLint rule severity warn error exit code",
-      "trust": {"score": 78, "basis": "The vendor's current documentation, verbatim; the same paragraph names 'when a rule might have false positives and need manual review'; single vendor."},
+      "trust": {
+        "score": 78,
+        "basis": "The vendor's current documentation, verbatim; the same paragraph names 'when a rule might have false positives and need manual review'; single vendor."
+      },
       "independence": "single"
     },
     {
@@ -569,11 +1090,23 @@
       "question": "known-solutions",
       "claim": "ESLint exits successfully on warnings alone unless a warning threshold is set, so blocking on warnings is an opt-in setting.",
       "quote": "Normally, if ESLint runs and finds no errors (only warnings), it exits with a success exit status. However, if --max-warnings is specified and the total warning count is greater than the specified threshold, ESLint exits with an error status.",
-      "citations": [{"title": "Command Line Interface Reference", "author": "OpenJS Foundation and ESLint contributors", "publisher": "ESLint", "date": "n.d.", "url": "https://eslint.org/docs/latest/use/command-line-interface", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Command Line Interface Reference",
+          "author": "OpenJS Foundation and ESLint contributors",
+          "publisher": "ESLint",
+          "date": "n.d.",
+          "url": "https://eslint.org/docs/latest/use/command-line-interface",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "ESLint max-warnings exit code",
-      "trust": {"score": 80, "basis": "The vendor's current documentation, verbatim; Spectral's --fail-severity and GitHub's configurable threshold are the same pattern."},
+      "trust": {
+        "score": 80,
+        "basis": "The vendor's current documentation, verbatim; Spectral's --fail-severity and GitHub's configurable threshold are the same pattern."
+      },
       "independence": "single"
     },
     {
@@ -581,11 +1114,23 @@
       "question": "known-solutions",
       "claim": "A Vale rule's level is suggestion, warning or error, and only errors set a non-zero exit code.",
       "quote": "suggestion, warning, or error. Only errors set a non-zero exit code.",
-      "citations": [{"title": "Styles", "author": "Vale project", "publisher": "Vale (vale.sh)", "date": "n.d.", "url": "https://docs.vale.sh/topics/styles", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Styles",
+          "author": "Vale project",
+          "publisher": "Vale (vale.sh)",
+          "date": "n.d.",
+          "url": "https://docs.vale.sh/topics/styles",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Vale styles level suggestion warning error exit code",
-      "trust": {"score": 80, "basis": "The vendor's current documentation (the level row of the rule header table), verbatim."},
+      "trust": {
+        "score": 80,
+        "basis": "The vendor's current documentation (the level row of the rule header table), verbatim."
+      },
       "independence": "single"
     },
     {
@@ -593,11 +1138,23 @@
       "question": "known-solutions",
       "claim": "A Vale run exits 0 when no error-level alert is found; warnings and suggestions do not change the exit code.",
       "quote": "The run completed and didn't find any alerts at the error level. Warnings and suggestions do not change the code.",
-      "citations": [{"title": "CLI", "author": "Vale project", "publisher": "Vale (vale.sh)", "date": "n.d.", "url": "https://docs.vale.sh/topics/cli", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "CLI",
+          "author": "Vale project",
+          "publisher": "Vale (vale.sh)",
+          "date": "n.d.",
+          "url": "https://docs.vale.sh/topics/cli",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Vale CLI exit codes no-exit",
-      "trust": {"score": 80, "basis": "The vendor's current documentation, verbatim; ESLint, Spectral and markdownlint-cli2 behave the same."},
+      "trust": {
+        "score": 80,
+        "basis": "The vendor's current documentation, verbatim; ESLint, Spectral and markdownlint-cli2 behave the same."
+      },
       "independence": "single"
     },
     {
@@ -605,11 +1162,23 @@
       "question": "known-solutions",
       "claim": "Each Vale rule runs at the level it declares by default, and configuration can adjust the level of a single rule or a whole style.",
       "quote": "every rule in it runs at the level the rule declares. The configuration can then adjust a single rule or a whole style without touching the files",
-      "citations": [{"title": "Styles", "author": "Vale project", "publisher": "Vale (vale.sh)", "date": "n.d.", "url": "https://docs.vale.sh/topics/styles", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Styles",
+          "author": "Vale project",
+          "publisher": "Vale (vale.sh)",
+          "date": "n.d.",
+          "url": "https://docs.vale.sh/topics/styles",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Vale styles level suggestion warning error exit code",
-      "trust": {"score": 78, "basis": "The vendor's current documentation, verbatim; markdownlint and SARIF have the same default-plus-override pattern."},
+      "trust": {
+        "score": 78,
+        "basis": "The vendor's current documentation, verbatim; markdownlint and SARIF have the same default-plus-override pattern."
+      },
       "independence": "single"
     },
     {
@@ -617,11 +1186,23 @@
       "question": "known-solutions",
       "claim": "Spectral orders its severities error, warn, info, hint, and by default only errors cause a failure status code.",
       "quote": "By default, all results are shown regardless of severity, but since v5.0, only the presence of errors causes a failure status code of 1.",
-      "citations": [{"title": "Spectral CLI guide (docs/guides/2-cli.md)", "author": "Stoplight", "publisher": "Stoplight (stoplightio/spectral on GitHub)", "date": "n.d.", "url": "https://raw.githubusercontent.com/stoplightio/spectral/develop/docs/guides/2-cli.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Spectral CLI guide (docs/guides/2-cli.md)",
+          "author": "Stoplight",
+          "publisher": "Stoplight (stoplightio/spectral on GitHub)",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/stoplightio/spectral/develop/docs/guides/2-cli.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official tool documentation (repository docs)",
       "generated_by": "grow-cookbook research agent",
       "query": "Spectral CLI --fail-severity severity error warn info hint",
-      "trust": {"score": 76, "basis": "The project's own guide on its development branch, verbatim; ESLint, Vale and markdownlint-cli2 agree."},
+      "trust": {
+        "score": 76,
+        "basis": "The project's own guide on its development branch, verbatim; ESLint, Vale and markdownlint-cli2 agree."
+      },
       "independence": "single"
     },
     {
@@ -629,11 +1210,23 @@
       "question": "known-solutions",
       "claim": "Spectral's failure threshold is configurable, so a team can make warnings fail a run.",
       "quote": "Using `--fail-severity=warn` causes a failure status code for errors or warnings.",
-      "citations": [{"title": "Spectral CLI guide (docs/guides/2-cli.md)", "author": "Stoplight", "publisher": "Stoplight (stoplightio/spectral on GitHub)", "date": "n.d.", "url": "https://raw.githubusercontent.com/stoplightio/spectral/develop/docs/guides/2-cli.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Spectral CLI guide (docs/guides/2-cli.md)",
+          "author": "Stoplight",
+          "publisher": "Stoplight (stoplightio/spectral on GitHub)",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/stoplightio/spectral/develop/docs/guides/2-cli.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official tool documentation (repository docs)",
       "generated_by": "grow-cookbook research agent",
       "query": "Spectral CLI --fail-severity severity error warn info hint",
-      "trust": {"score": 76, "basis": "The project's own guide, verbatim; ESLint's --max-warnings and GitHub's threshold setting are the same pattern."},
+      "trust": {
+        "score": 76,
+        "basis": "The project's own guide, verbatim; ESLint's --max-warnings and GitHub's threshold setting are the same pattern."
+      },
       "independence": "single"
     },
     {
@@ -641,11 +1234,23 @@
       "question": "known-solutions",
       "claim": "markdownlint lets each rule report its violations as errors or as warnings, set per rule in configuration.",
       "quote": "The values `true` or `\"error\"` enable a rule in its default configuration and report violations as errors. The value `\"warning\"` enables a rule in its default configuration and reports violations as warnings.",
-      "citations": [{"title": "markdownlint README (options.config), version 0.40.0", "author": "David Anson", "publisher": "markdownlint (npm package, via unpkg)", "date": "n.d.", "url": "https://unpkg.com/markdownlint@0.40.0/README.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "markdownlint README (options.config), version 0.40.0",
+          "author": "David Anson",
+          "publisher": "markdownlint (npm package, via unpkg)",
+          "date": "n.d.",
+          "url": "https://unpkg.com/markdownlint@0.40.0/README.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official tool documentation (package README)",
       "generated_by": "grow-cookbook research agent",
       "query": "markdownlint rule severity warning error configuration",
-      "trust": {"score": 76, "basis": "The package's own README for a pinned version, verbatim; ESLint and Vale offer the same per-rule severity."},
+      "trust": {
+        "score": 76,
+        "basis": "The package's own README for a pinned version, verbatim; ESLint and Vale offer the same per-rule severity."
+      },
       "independence": "single"
     },
     {
@@ -653,11 +1258,23 @@
       "question": "known-solutions",
       "claim": "markdownlint-cli2 exits 0 when there are no errors even if there are warnings.",
       "quote": "`0`: Linting was successful and there were no errors (there may be warnings)",
-      "citations": [{"title": "markdownlint-cli2 README (Exit Codes), version 0.23.2", "author": "David Anson", "publisher": "markdownlint-cli2 (npm package, via unpkg)", "date": "n.d.", "url": "https://unpkg.com/markdownlint-cli2@0.23.2/README.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "markdownlint-cli2 README (Exit Codes), version 0.23.2",
+          "author": "David Anson",
+          "publisher": "markdownlint-cli2 (npm package, via unpkg)",
+          "date": "n.d.",
+          "url": "https://unpkg.com/markdownlint-cli2@0.23.2/README.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official tool documentation (package README)",
       "generated_by": "grow-cookbook research agent",
       "query": "markdownlint-cli2 exit codes warnings errors",
-      "trust": {"score": 76, "basis": "The package's own README, verbatim; ESLint, Vale and Spectral agree."},
+      "trust": {
+        "score": 76,
+        "basis": "The package's own README, verbatim; ESLint, Vale and Spectral agree."
+      },
       "independence": "single"
     },
     {
@@ -665,11 +1282,23 @@
       "question": "known-solutions",
       "claim": "SARIF's error level means a rule was evaluated and a serious problem was found.",
       "quote": "\"error\": The rule specified by ruleId was evaluated and a serious problem was found.",
-      "citations": [{"title": "Static Analysis Results Interchange Format (SARIF) Version 2.1.0 Plus Errata 01, 3.27.10 level property", "author": "OASIS Static Analysis Results Interchange Format (SARIF) TC", "publisher": "OASIS", "date": "2023-08-28", "url": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Static Analysis Results Interchange Format (SARIF) Version 2.1.0 Plus Errata 01, 3.27.10 level property",
+          "author": "OASIS Static Analysis Results Interchange Format (SARIF) TC",
+          "publisher": "OASIS",
+          "date": "2023-08-28",
+          "url": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (OASIS Standard)",
       "generated_by": "grow-cookbook research agent",
       "query": "SARIF 2.1.0 result level error warning note none",
-      "trust": {"score": 84, "basis": "The interchange standard static-analysis tools report through, verbatim; current."},
+      "trust": {
+        "score": 84,
+        "basis": "The interchange standard static-analysis tools report through, verbatim; current."
+      },
       "independence": "single"
     },
     {
@@ -677,11 +1306,23 @@
       "question": "known-solutions",
       "claim": "SARIF's warning level means a rule was evaluated and a problem, not marked serious, was found.",
       "quote": "\"warning\": The rule specified by ruleId was evaluated and a problem was found.",
-      "citations": [{"title": "Static Analysis Results Interchange Format (SARIF) Version 2.1.0 Plus Errata 01, 3.27.10 level property", "author": "OASIS Static Analysis Results Interchange Format (SARIF) TC", "publisher": "OASIS", "date": "2023-08-28", "url": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Static Analysis Results Interchange Format (SARIF) Version 2.1.0 Plus Errata 01, 3.27.10 level property",
+          "author": "OASIS Static Analysis Results Interchange Format (SARIF) TC",
+          "publisher": "OASIS",
+          "date": "2023-08-28",
+          "url": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (OASIS Standard)",
       "generated_by": "grow-cookbook research agent",
       "query": "SARIF 2.1.0 result level error warning note none",
-      "trust": {"score": 84, "basis": "The interchange standard, verbatim; current."},
+      "trust": {
+        "score": 84,
+        "basis": "The interchange standard, verbatim; current."
+      },
       "independence": "single"
     },
     {
@@ -689,11 +1330,23 @@
       "question": "known-solutions",
       "claim": "SARIF's note level means a rule was evaluated and a minor problem or an opportunity to improve was found.",
       "quote": "\"note\": The rule specified by ruleId was evaluated and a minor problem or an opportunity to improve the code was found.",
-      "citations": [{"title": "Static Analysis Results Interchange Format (SARIF) Version 2.1.0 Plus Errata 01, 3.27.10 level property", "author": "OASIS Static Analysis Results Interchange Format (SARIF) TC", "publisher": "OASIS", "date": "2023-08-28", "url": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Static Analysis Results Interchange Format (SARIF) Version 2.1.0 Plus Errata 01, 3.27.10 level property",
+          "author": "OASIS Static Analysis Results Interchange Format (SARIF) TC",
+          "publisher": "OASIS",
+          "date": "2023-08-28",
+          "url": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (OASIS Standard)",
       "generated_by": "grow-cookbook research agent",
       "query": "SARIF 2.1.0 result level error warning note none",
-      "trust": {"score": 84, "basis": "The interchange standard, verbatim; current."},
+      "trust": {
+        "score": 84,
+        "basis": "The interchange standard, verbatim; current."
+      },
       "independence": "single"
     },
     {
@@ -701,11 +1354,23 @@
       "question": "known-solutions",
       "claim": "SARIF records when a rule's default level was overridden, such as a warning reconfigured to an error, so the level is a per-rule setting an auditor can confirm.",
       "quote": "This is useful in compliance scenarios where, for example, an auditor might want to confirm that a particular rule was reconfigured from a warning to an error.",
-      "citations": [{"title": "Static Analysis Results Interchange Format (SARIF) Version 2.1.0 Plus Errata 01, 3.51.1 configurationOverride object", "author": "OASIS Static Analysis Results Interchange Format (SARIF) TC", "publisher": "OASIS", "date": "2023-08-28", "url": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Static Analysis Results Interchange Format (SARIF) Version 2.1.0 Plus Errata 01, 3.51.1 configurationOverride object",
+          "author": "OASIS Static Analysis Results Interchange Format (SARIF) TC",
+          "publisher": "OASIS",
+          "date": "2023-08-28",
+          "url": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (OASIS Standard, note)",
       "generated_by": "grow-cookbook research agent",
       "query": "SARIF configurationOverride defaultConfiguration level",
-      "trust": {"score": 78, "basis": "The interchange standard, verbatim, in a NOTE (informative); Vale and markdownlint show the same per-rule override."},
+      "trust": {
+        "score": 78,
+        "basis": "The interchange standard, verbatim, in a NOTE (informative); Vale and markdownlint show the same per-rule override."
+      },
       "independence": "single"
     },
     {
@@ -713,11 +1378,23 @@
       "question": "known-solutions",
       "claim": "GitHub code scanning fails a pull-request check by default on error-level findings (or critical/high security severity); lower severities are treated as warnings or notes and the check succeeds.",
       "quote": "If the code scanning results check finds any problems with a severity of error, critical, or high, the check fails and the error is reported in the check results. If all the results found by code scanning have lower severities, the alerts are treated as warnings or notes and the check succeeds.",
-      "citations": [{"title": "Triaging code scanning alerts in pull requests", "author": "GitHub", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/triaging-code-scanning-alerts-in-pull-requests", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Triaging code scanning alerts in pull requests",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/triaging-code-scanning-alerts-in-pull-requests",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official platform documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "GitHub code scanning check failure severity error warning note",
-      "trust": {"score": 82, "basis": "The platform owner's current documentation, verbatim; a merge-gating system, independent of the linters that agree with it."},
+      "trust": {
+        "score": 82,
+        "basis": "The platform owner's current documentation, verbatim; a merge-gating system, independent of the linters that agree with it."
+      },
       "independence": "single"
     },
     {
@@ -725,11 +1402,23 @@
       "question": "known-solutions",
       "claim": "Which severities fail the pull-request check is a repository setting that overrides the default.",
       "quote": "You can override the default behavior in your repository settings, by specifying the level of severities and security severities that will cause a pull request check failure.",
-      "citations": [{"title": "Triaging code scanning alerts in pull requests", "author": "GitHub", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/triaging-code-scanning-alerts-in-pull-requests", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Triaging code scanning alerts in pull requests",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/triaging-code-scanning-alerts-in-pull-requests",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official platform documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "GitHub code scanning check failure severity error warning note",
-      "trust": {"score": 80, "basis": "The platform owner's current documentation, verbatim; Spectral and ESLint offer the same override."},
+      "trust": {
+        "score": 80,
+        "basis": "The platform owner's current documentation, verbatim; Spectral and ESLint offer the same override."
+      },
       "independence": "single"
     },
     {
@@ -737,11 +1426,23 @@
       "question": "known-solutions",
       "claim": "The IETF's draft checker idnits warns when a document appears to use RFC 2119 keywords but lacks the recommended boilerplate.",
       "quote": "The document seems to lack the recommended RFC 2119 boilerplate, even if it appears to use RFC 2119 keywords",
-      "citations": [{"title": "Re: Which is the right \"RFC2119\" Boilerplate? (quoting idnits output)", "author": "Barry Leiba (reply quoting Stewart Bryant)", "publisher": "IETF discussion list (mhonarc.org archive)", "date": "2017-06-27", "url": "https://www.mhonarc.org/archive/html/ietf/2017-06/msg00292.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Re: Which is the right \"RFC2119\" Boilerplate? (quoting idnits output)",
+          "author": "Barry Leiba (reply quoting Stewart Bryant)",
+          "publisher": "IETF discussion list (mhonarc.org archive)",
+          "date": "2017-06-27",
+          "url": "https://www.mhonarc.org/archive/html/ietf/2017-06/msg00292.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "mailing-list post reproducing tool output (secondary)",
       "generated_by": "grow-cookbook research agent",
       "query": "idnits RFC 2119 boilerplate missing warning",
-      "trust": {"score": 58, "basis": "Secondary: the tool's verbatim output pasted in a 2017 IETF list post, used because no idnits documentation page states the check; current idnits behaviour unverified; RFC 7322 independently requires the statement idnits checks for."},
+      "trust": {
+        "score": 58,
+        "basis": "Secondary: the tool's verbatim output pasted in a 2017 IETF list post, used because no idnits documentation page states the check; current idnits behaviour unverified; RFC 7322 independently requires the statement idnits checks for."
+      },
       "independence": "single"
     },
     {
@@ -749,11 +1450,23 @@
       "question": "experts-view",
       "claim": "A spec editor holds that statements that something 'is' X, and 'To X:' algorithm steps, are MUST-equivalent though they carry no keyword, so keyword formatting alone misses many requirements.",
       "quote": "they'll be missing a ton anyway where we say something \"is\" X, or \"To X: <list steps>\", which are also MUST-equivalent.",
-      "citations": [{"title": "Re: RFC2119 Styling", "author": "Tab Atkins Jr.", "publisher": "W3C spec-prod mailing list archive", "date": "2023-05-30", "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0017.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Re: RFC2119 Styling",
+          "author": "Tab Atkins Jr.",
+          "publisher": "W3C spec-prod mailing list archive",
+          "date": "2023-05-30",
+          "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0017.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "expert opinion (spec editor, public mailing list)",
       "generated_by": "grow-cookbook research agent",
       "query": "spec-prod RFC2119 styling keywords lowercase uppercase",
-      "trust": {"score": 60, "basis": "Expert opinion of a long-time CSSWG/WHATWG editor and Bikeshed's author, verbatim; corroborated in substance by WHATWG Infra (infra-must-implied-in-algorithm) and RFC 8174."},
+      "trust": {
+        "score": 60,
+        "basis": "Expert opinion of a long-time CSSWG/WHATWG editor and Bikeshed's author, verbatim; corroborated in substance by WHATWG Infra (infra-must-implied-in-algorithm) and RFC 8174."
+      },
       "independence": "single"
     },
     {
@@ -761,11 +1474,23 @@
       "question": "experts-view",
       "claim": "A spec editor recommends dropping the W3C Manual of Style's em/rfc2119 formatting requirement for keywords.",
       "quote": "So I strongly recommend that we amend the Manual Of Style to drop the formatting requirement.",
-      "citations": [{"title": "Re: RFC2119 Styling", "author": "Tab Atkins Jr.", "publisher": "W3C spec-prod mailing list archive", "date": "2023-05-30", "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0017.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Re: RFC2119 Styling",
+          "author": "Tab Atkins Jr.",
+          "publisher": "W3C spec-prod mailing list archive",
+          "date": "2023-05-30",
+          "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0017.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "expert opinion (spec editor, public mailing list)",
       "generated_by": "grow-cookbook research agent",
       "query": "spec-prod RFC2119 styling keywords lowercase uppercase",
-      "trust": {"score": 52, "basis": "One expert's recommendation, verbatim; Sperberg-McQueen in the same thread would keep the Manual of Style as it is, so the formatting question is contested."},
+      "trust": {
+        "score": 52,
+        "basis": "One expert's recommendation, verbatim; Sperberg-McQueen in the same thread would keep the Manual of Style as it is, so the formatting question is contested."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -773,11 +1498,23 @@
       "question": "experts-view",
       "claim": "A spec editor endorses Infra's subset of the 2119 keywords and its alternate non-keyword wording.",
       "quote": "its subsetting of the 2119 keywords is good, and it contains good suggestions for alternate wording that avoids tripping over the keywords.",
-      "citations": [{"title": "Re: RFC2119 Styling", "author": "Tab Atkins Jr.", "publisher": "W3C spec-prod mailing list archive", "date": "2023-05-30", "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0017.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Re: RFC2119 Styling",
+          "author": "Tab Atkins Jr.",
+          "publisher": "W3C spec-prod mailing list archive",
+          "date": "2023-05-30",
+          "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0017.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "expert opinion (spec editor, public mailing list)",
       "generated_by": "grow-cookbook research agent",
       "query": "spec-prod RFC2119 styling keywords lowercase uppercase",
-      "trust": {"score": 55, "basis": "Expert opinion, verbatim; the editor co-edits WHATWG standards, so not independent of Infra itself."},
+      "trust": {
+        "score": 55,
+        "basis": "Expert opinion, verbatim; the editor co-edits WHATWG standards, so not independent of Infra itself."
+      },
       "independence": "single"
     },
     {
@@ -785,11 +1522,23 @@
       "question": "experts-view",
       "claim": "A spec editor finds it very confusing when a keyword word carries meaning in one place and not another, especially when only styling marks the difference.",
       "quote": "I feel it's *very* confusing if a \"must\" has semantic meaning in one place but not another (and it's especially bad if that is only expressed via visible styling).",
-      "citations": [{"title": "Re: RFC2119 Styling", "author": "Tab Atkins Jr.", "publisher": "W3C spec-prod mailing list archive", "date": "2023-05-31", "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0022.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Re: RFC2119 Styling",
+          "author": "Tab Atkins Jr.",
+          "publisher": "W3C spec-prod mailing list archive",
+          "date": "2023-05-31",
+          "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0022.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "expert opinion (spec editor, public mailing list)",
       "generated_by": "grow-cookbook research agent",
       "query": "spec-prod RFC2119 styling keywords lowercase uppercase",
-      "trust": {"score": 55, "basis": "Expert opinion, verbatim; the IESG page records the same confusion over whether 'should' means 'SHOULD'."},
+      "trust": {
+        "score": 55,
+        "basis": "Expert opinion, verbatim; the IESG page records the same confusion over whether 'should' means 'SHOULD'."
+      },
       "independence": "single"
     },
     {
@@ -797,11 +1546,23 @@
       "question": "experts-view",
       "claim": "Bikeshed's author planned to lint keyword words not explicitly marked as keywords, suggesting the author mark them up or reword.",
       "quote": "My plan for Bikeshed is to introduce a very minimal shorthand for explicitly stating that you mean the 2119 keyword, and then lint for any usages that aren't marked up as such, suggesting you either mark them up or reword.",
-      "citations": [{"title": "Re: RFC2119 Styling", "author": "Tab Atkins Jr.", "publisher": "W3C spec-prod mailing list archive", "date": "2023-05-31", "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0022.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Re: RFC2119 Styling",
+          "author": "Tab Atkins Jr.",
+          "publisher": "W3C spec-prod mailing list archive",
+          "date": "2023-05-31",
+          "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0022.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "expert opinion (tool maintainer, public mailing list)",
       "generated_by": "grow-cookbook research agent",
       "query": "spec-prod RFC2119 styling keywords lowercase uppercase",
-      "trust": {"score": 55, "basis": "A tool maintainer's stated plan, verbatim; whether it shipped was not verified; fantasai and Sperberg-McQueen independently describe the ordinary-sense uses it would catch."},
+      "trust": {
+        "score": 55,
+        "basis": "A tool maintainer's stated plan, verbatim; whether it shipped was not verified; fantasai and Sperberg-McQueen independently describe the ordinary-sense uses it would catch."
+      },
       "independence": "single"
     },
     {
@@ -809,11 +1570,23 @@
       "question": "experts-view",
       "claim": "A former W3C editor reports that reading every instance of the keywords as normative does not work in practice: there is always some ordinary-sense 'must' or 'may'.",
       "quote": "The idea that all instances of the keywords should be read using RFC 2119 is an attractive one, but it does not often seem to work in practice.",
-      "citations": [{"title": "Re: RFC2119 Styling", "author": "C. M. Sperberg-McQueen", "publisher": "W3C spec-prod mailing list archive", "date": "2023-05-30", "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0018.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Re: RFC2119 Styling",
+          "author": "C. M. Sperberg-McQueen",
+          "publisher": "W3C spec-prod mailing list archive",
+          "date": "2023-05-30",
+          "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0018.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "expert opinion (spec editor, public mailing list)",
       "generated_by": "grow-cookbook research agent",
       "query": "spec-prod RFC2119 styling keywords lowercase uppercase",
-      "trust": {"score": 58, "basis": "Expert opinion from a long-time W3C editor (XML, XSD), verbatim; fantasai's reply concedes such instances occur and calls them editorial errors."},
+      "trust": {
+        "score": 58,
+        "basis": "Expert opinion from a long-time W3C editor (XML, XSD), verbatim; fantasai's reply concedes such instances occur and calls them editorial errors."
+      },
       "independence": "single"
     },
     {
@@ -821,11 +1594,23 @@
       "question": "experts-view",
       "claim": "Marking keywords distinctly helps a working group focus on what is and is not a conformance requirement.",
       "quote": "it does help focus WG attention on the question of what is and what is not a requirement for conformance.",
-      "citations": [{"title": "Re: RFC2119 Styling", "author": "C. M. Sperberg-McQueen", "publisher": "W3C spec-prod mailing list archive", "date": "2023-05-30", "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0018.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Re: RFC2119 Styling",
+          "author": "C. M. Sperberg-McQueen",
+          "publisher": "W3C spec-prod mailing list archive",
+          "date": "2023-05-30",
+          "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0018.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "expert opinion (spec editor, public mailing list)",
       "generated_by": "grow-cookbook research agent",
       "query": "spec-prod RFC2119 styling keywords lowercase uppercase",
-      "trust": {"score": 56, "basis": "Expert opinion, verbatim; the W3C QA Framework independently says keywords make requirements easy to spot."},
+      "trust": {
+        "score": 56,
+        "basis": "Expert opinion, verbatim; the W3C QA Framework independently says keywords make requirements easy to spot."
+      },
       "independence": "single"
     },
     {
@@ -833,11 +1618,23 @@
       "question": "experts-view",
       "claim": "ISO/IEC standards manage without uppercase conformance verbs because they take great care never to use those verbs in non-standard senses.",
       "quote": "ISO/IEC standards appear to get by just fine without uppercasing the verbs relevant to conformance -- partly because they do go to great lengths to ensure that the relevant verbs are not used in non-standard senses.",
-      "citations": [{"title": "Re: RFC2119 Styling", "author": "C. M. Sperberg-McQueen", "publisher": "W3C spec-prod mailing list archive", "date": "2023-05-30", "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0018.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Re: RFC2119 Styling",
+          "author": "C. M. Sperberg-McQueen",
+          "publisher": "W3C spec-prod mailing list archive",
+          "date": "2023-05-30",
+          "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0018.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "expert opinion (spec editor, public mailing list)",
       "generated_by": "grow-cookbook research agent",
       "query": "spec-prod RFC2119 styling keywords lowercase uppercase",
-      "trust": {"score": 56, "basis": "Expert opinion, verbatim; Durst independently adds that 'shall' rarely appears in ordinary prose."},
+      "trust": {
+        "score": 56,
+        "basis": "Expert opinion, verbatim; Durst independently adds that 'shall' rarely appears in ordinary prose."
+      },
       "independence": "single"
     },
     {
@@ -845,11 +1642,23 @@
       "question": "experts-view",
       "claim": "ISO's lowercase forms work partly because 'shall', used in place of MUST, rarely appears in ordinary prose.",
       "quote": "Part of this may be due to the fact that ISO uses \"shall\" in place of MUST. \"shall\" doesn't otherwise easily appear in prose.",
-      "citations": [{"title": "Re: RFC2119 Styling", "author": "Martin J. Dürst", "publisher": "W3C spec-prod mailing list archive", "date": "2023-05-31", "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0021.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Re: RFC2119 Styling",
+          "author": "Martin J. Dürst",
+          "publisher": "W3C spec-prod mailing list archive",
+          "date": "2023-05-31",
+          "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0021.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "expert opinion (standards contributor, public mailing list)",
       "generated_by": "grow-cookbook research agent",
       "query": "spec-prod RFC2119 styling keywords lowercase uppercase",
-      "trust": {"score": 50, "basis": "Expert opinion of a long-time W3C/IETF contributor, verbatim, hedged ('may be'); corroborates Sperberg-McQueen's point in different words."},
+      "trust": {
+        "score": 50,
+        "basis": "Expert opinion of a long-time W3C/IETF contributor, verbatim, hedged ('may be'); corroborates Sperberg-McQueen's point in different words."
+      },
       "independence": "single"
     },
     {
@@ -857,11 +1666,23 @@
       "question": "experts-view",
       "claim": "Spec groups that treat every keyword word as normative count an ordinary-sense use as an editorial error and reword it.",
       "quote": "Afaict, the CSSWG, WHATWG, and at least some other groups consider such instances to be editorial errors, and will make an effort to reword these occurrences.",
-      "citations": [{"title": "Re: RFC2119 Styling", "author": "fantasai", "publisher": "W3C spec-prod mailing list archive", "date": "2023-05-30", "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0019.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Re: RFC2119 Styling",
+          "author": "fantasai",
+          "publisher": "W3C spec-prod mailing list archive",
+          "date": "2023-05-30",
+          "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0019.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "expert opinion (CSSWG editor, public mailing list)",
       "generated_by": "grow-cookbook research agent",
       "query": "spec-prod RFC2119 styling keywords lowercase uppercase",
-      "trust": {"score": 56, "basis": "Expert opinion of a CSSWG editor, verbatim, hedged ('Afaict'); Tab Atkins independently confirms the practice."},
+      "trust": {
+        "score": 56,
+        "basis": "Expert opinion of a CSSWG editor, verbatim, hedged ('Afaict'); Tab Atkins independently confirms the practice."
+      },
       "independence": "single"
     },
     {
@@ -869,11 +1690,23 @@
       "question": "experts-view",
       "claim": "A spec editor avoids lowercase keyword words in non-normative text, while finding the rewording laborious at times.",
       "quote": "I personally try to avoid lowercase RFC2119s in non-normative text, but also find it laborious to do word gymnastic to avoid using them sometimes.",
-      "citations": [{"title": "Re: RFC2119 Styling", "author": "Marcos Caceres", "publisher": "W3C spec-prod mailing list archive", "date": "2023-05-31", "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0020.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Re: RFC2119 Styling",
+          "author": "Marcos Caceres",
+          "publisher": "W3C spec-prod mailing list archive",
+          "date": "2023-05-31",
+          "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0020.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "expert opinion (spec editor, public mailing list)",
       "generated_by": "grow-cookbook research agent",
       "query": "spec-prod RFC2119 styling keywords lowercase uppercase",
-      "trust": {"score": 52, "basis": "Expert opinion of a W3C spec editor, verbatim; the W3C Manual of Style and Infra hold the practice as guidance."},
+      "trust": {
+        "score": 52,
+        "basis": "Expert opinion of a W3C spec editor, verbatim; the W3C Manual of Style and Infra hold the practice as guidance."
+      },
       "independence": "single"
     },
     {
@@ -881,11 +1714,23 @@
       "question": "experts-view",
       "claim": "IETF participants disagree on whether a lowercase 'should' means SHOULD, and the disagreement costs time in document review.",
       "quote": "Some IETF participants claim that \"should\" means \"SHOULD\", whether or not it is printed in ALL CAPS, while other participants disagree.",
-      "citations": [{"title": "Draft2119BoilerplateSuggestions", "author": "IESG", "publisher": "IETF Community Wiki", "date": "2013-03-29", "url": "https://wiki.ietf.org/group/iesg/archive/draft2119boilerplatesuggestions", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Draft2119BoilerplateSuggestions",
+          "author": "IESG",
+          "publisher": "IETF Community Wiki",
+          "date": "2013-03-29",
+          "url": "https://wiki.ietf.org/group/iesg/archive/draft2119boilerplatesuggestions",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standards body guidance (IESG, archived wiki)",
       "generated_by": "grow-cookbook research agent",
       "query": "IESG RFC 2119 boilerplate lowercase suggestions",
-      "trust": {"score": 62, "basis": "The IESG's own archived guidance, verbatim; predates and was superseded by RFC 8174, which settled the question; Atkins and Sperberg-McQueen describe the same confusion."},
+      "trust": {
+        "score": 62,
+        "basis": "The IESG's own archived guidance, verbatim; predates and was superseded by RFC 8174, which settled the question; Atkins and Sperberg-McQueen describe the same confusion."
+      },
       "independence": "single"
     },
     {
@@ -893,11 +1738,23 @@
       "question": "experts-view",
       "claim": "Replacing the keywords with alternatives such as 'need to' or 'ought to' can reduce clarity rather than add it.",
       "quote": "But such rewriting can reduce clarity, rather than provide it.",
-      "citations": [{"title": "Draft2119BoilerplateSuggestions", "author": "IESG", "publisher": "IETF Community Wiki", "date": "2013-03-29", "url": "https://wiki.ietf.org/group/iesg/archive/draft2119boilerplatesuggestions", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Draft2119BoilerplateSuggestions",
+          "author": "IESG",
+          "publisher": "IETF Community Wiki",
+          "date": "2013-03-29",
+          "url": "https://wiki.ietf.org/group/iesg/archive/draft2119boilerplatesuggestions",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standards body guidance (IESG, archived wiki)",
       "generated_by": "grow-cookbook research agent",
       "query": "IESG RFC 2119 boilerplate lowercase suggestions",
-      "trust": {"score": 58, "basis": "The IESG's archived guidance, verbatim; Caceres independently calls the rewording laborious."},
+      "trust": {
+        "score": 58,
+        "basis": "The IESG's archived guidance, verbatim; Caceres independently calls the rewording laborious."
+      },
       "independence": "single"
     },
     {
@@ -905,11 +1762,23 @@
       "question": "experts-view",
       "claim": "A document whose lowercase keyword words carry their ordinary meaning should say so explicitly in its keyword boilerplate.",
       "quote": "The IESG asks that authors make it explicitly clear that they are doing this by altering the RFC2119 boilerplate text as follows:",
-      "citations": [{"title": "Draft2119BoilerplateSuggestions", "author": "IESG", "publisher": "IETF Community Wiki", "date": "2013-03-29", "url": "https://wiki.ietf.org/group/iesg/archive/draft2119boilerplatesuggestions", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Draft2119BoilerplateSuggestions",
+          "author": "IESG",
+          "publisher": "IETF Community Wiki",
+          "date": "2013-03-29",
+          "url": "https://wiki.ietf.org/group/iesg/archive/draft2119boilerplatesuggestions",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standards body guidance (IESG, archived wiki)",
       "generated_by": "grow-cookbook research agent",
       "query": "IESG RFC 2119 boilerplate lowercase suggestions",
-      "trust": {"score": 62, "basis": "The IESG's archived guidance, verbatim; RFC 8174's boilerplate later made it standard."},
+      "trust": {
+        "score": 62,
+        "basis": "The IESG's archived guidance, verbatim; RFC 8174's boilerplate later made it standard."
+      },
       "independence": "single"
     },
     {
@@ -917,11 +1786,23 @@
       "question": "platform-guidelines",
       "claim": "The W3C QA Framework itself declares that its keywords in bold lowercase have normative implications: case is a convention a document declares.",
       "quote": "Occurrences of these words in bold lowercase have normative implications.",
-      "citations": [{"title": "QA Framework: Specification Guidelines (Conformance)", "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson", "publisher": "W3C", "date": "2005-08-17", "url": "https://www.w3.org/TR/qaframe-spec/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "QA Framework: Specification Guidelines (Conformance)",
+          "author": "K. Dubost, L. Rosenthal, D. Hazaël-Massieux, L. Henderson",
+          "publisher": "W3C",
+          "date": "2005-08-17",
+          "url": "https://www.w3.org/TR/qaframe-spec/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (W3C Recommendation, conformance clause)",
       "generated_by": "grow-cookbook research agent",
       "query": "W3C QA Framework conformance clause requirements good practices RFC2119",
-      "trust": {"score": 72, "basis": "A W3C Recommendation stating its own convention (2005, before RFC 8174); with Infra and Bikeshed it shows declared non-uppercase conventions in use."},
+      "trust": {
+        "score": 72,
+        "basis": "A W3C Recommendation stating its own convention (2005, before RFC 8174); with Infra and Bikeshed it shows declared non-uppercase conventions in use."
+      },
       "independence": "single"
     },
     {
@@ -929,11 +1810,23 @@
       "question": "best-practices",
       "claim": "Requirements within the guideline MUST use RFC 2119 keywords (MUST, MUST NOT, SHOULD, SHOULD NOT, MAY) to indicate obligation levels.",
       "quote": "Requirements within the guideline MUST use RFC 2119 keywords (MUST, MUST NOT, SHOULD, SHOULD NOT, MAY) to indicate obligation levels.",
-      "citations": [{"title": "requirement-keywords (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/requirement-keywords/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "requirement-keywords (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/requirement-keywords/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "prior rule gf-rfc-keywords at base commit",
-      "trust": {"score": 0, "basis": "Contradicted below its strength by rfc8174-keywords-not-required, qa-consistent-style-tell-readers and qa-keywords-easy-to-spot: keywords are recommended, not required."},
+      "trust": {
+        "score": 0,
+        "basis": "Contradicted below its strength by rfc8174-keywords-not-required, qa-consistent-style-tell-readers and qa-keywords-easy-to-spot: keywords are recommended, not required."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -941,11 +1834,23 @@
       "question": "platform-guidelines",
       "claim": "Keywords MUST be written in UPPERCASE when used normatively; bold adds no meaning, so a bold lowercase keyword states no requirement.",
       "quote": "Keywords MUST be written in UPPERCASE when used normatively; bold adds no meaning, so a bold lowercase keyword states no requirement.",
-      "citations": [{"title": "requirement-keywords (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/requirement-keywords/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "requirement-keywords (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/requirement-keywords/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "prior rule gf-rfc-keywords-uppercase at base commit",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -953,11 +1858,23 @@
       "question": "best-practices",
       "claim": "An artifact MUST follow this convention: Use RFC 2119 keywords for all behavioral requirements: MUST, MUST NOT, SHOULD, SHOULD NOT and MAY.",
       "quote": "An artifact MUST follow this convention: Use RFC 2119 keywords for all behavioral requirements: MUST, MUST NOT, SHOULD, SHOULD NOT and MAY.",
-      "citations": [{"title": "requirement-keywords (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/requirement-keywords/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "requirement-keywords (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/requirement-keywords/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "prior rule use-rfc-2119-keywords-for-behavioral-requirements at base commit",
-      "trust": {"score": 0, "basis": "Contradicted below its strength by rfc8174-keywords-not-required, qa-consistent-style-tell-readers and qa-keywords-easy-to-spot."},
+      "trust": {
+        "score": 0,
+        "basis": "Contradicted below its strength by rfc8174-keywords-not-required, qa-consistent-style-tell-readers and qa-keywords-easy-to-spot."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -965,11 +1882,23 @@
       "question": "best-practices",
       "claim": "**Use RFC 2119 keywords** for requirements — MUST, MUST NOT, SHOULD, SHOULD NOT, MAY.",
       "quote": "**Use RFC 2119 keywords** for requirements — MUST, MUST NOT, SHOULD, SHOULD NOT, MAY.",
-      "citations": [{"title": "requirement-keywords (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/requirement-keywords/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "requirement-keywords (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/requirement-keywords/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "prior rule rule-uses-rfc-2119-keywords at base commit",
-      "trust": {"score": 0, "basis": "A keywordless imperative, read as mandatory (qa-requirements-imperative-mandatory); contradicted below that strength by rfc8174-keywords-not-required and qa-keywords-easy-to-spot."},
+      "trust": {
+        "score": 0,
+        "basis": "A keywordless imperative, read as mandatory (qa-requirements-imperative-mandatory); contradicted below that strength by rfc8174-keywords-not-required and qa-keywords-easy-to-spot."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -977,11 +1906,23 @@
       "question": "best-practices",
       "claim": "A builder or reviewer MUST follow every MUST check, and MUST address every SHOULD check unless there is a documented reason to skip it.",
       "quote": "A builder or reviewer MUST follow every MUST check, and MUST address every SHOULD check unless there is a documented reason to skip it.",
-      "citations": [{"title": "requirement-keywords (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/requirement-keywords/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "requirement-keywords (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/requirement-keywords/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "prior rule follow-must-address-should-checks at base commit",
-      "trust": {"score": 0, "basis": "The MUST half is supported by rfc2119-must-absolute; the documented-reason half is contradicted below MUST by rfc2119-should-weigh-before-deviating (weighing required, documentation not) and rfc9325-document-compelling-reasons (documentation expected)."},
+      "trust": {
+        "score": 0,
+        "basis": "The MUST half is supported by rfc2119-must-absolute; the documented-reason half is contradicted below MUST by rfc2119-should-weigh-before-deviating (weighing required, documentation not) and rfc9325-document-compelling-reasons (documentation expected)."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -989,37 +1930,271 @@
       "question": "known-solutions",
       "claim": "`/approve-artifact` MUST run `/lint-artifact` on a cookbook artifact and stamp the frontmatter with approval metadata only when it passes with zero FAIL findings; when it fails, it MUST report the issues and MUST NOT approve.",
       "quote": "`/approve-artifact` MUST run `/lint-artifact` on a cookbook artifact and stamp the frontmatter with approval metadata only when it passes with zero FAIL findings; when it fails, it MUST report the issues and MUST NOT approve.",
-      "citations": [{"title": "requirement-keywords (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/requirement-keywords/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "requirement-keywords (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/requirement-keywords/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "prior rule approve-on-zero-fail at base commit",
-      "trust": {"score": 0, "basis": "Contradicted below its strength by eslint-error-for-merge-enforcement, github-code-scanning-error-fails-check, vale-only-errors-exit-nonzero and spectral-only-errors-fail: gating on error-level findings is the common, configurable default, not a requirement."},
+      "trust": {
+        "score": 0,
+        "basis": "Contradicted below its strength by eslint-error-for-merge-enforcement, github-code-scanning-error-fails-check, vale-only-errors-exit-nonzero and spectral-only-errors-fail: gating on error-level findings is the common, configurable default, not a requirement."
+      },
       "independence": "uncorroborated"
     }
   ],
   "verdicts": [
-    {"rule": "gf-rfc-keywords", "verdict": "contradicted", "claims": ["gf-rfc-keywords-prior", "rfc8174-keywords-not-required", "qa-consistent-style-tell-readers", "qa-keywords-easy-to-spot", "atkins-is-statements-must-equivalent"]},
-    {"rule": "gf-rfc-keywords-uppercase", "verdict": "slot", "slot": "keyword-case-convention", "claims": ["gf-rfc-keywords-uppercase-prior", "rfc8174-uppercase-only-meaning", "rfc8174-lowercase-normal-meaning", "rfc7322-cite-or-specify-interpretation", "infra-lowercase-willful-violation", "bikeshed-lowercase-conformance-text", "qa-bold-lowercase-normative", "iesg-declare-lowercase-convention"]},
-    {"rule": "use-rfc-2119-keywords-for-behavioral-requirements", "verdict": "contradicted", "claims": ["use-rfc-2119-keywords-for-behavioral-requirements-prior", "rfc8174-keywords-not-required", "qa-consistent-style-tell-readers", "qa-keywords-easy-to-spot"]},
-    {"rule": "rule-uses-rfc-2119-keywords", "verdict": "contradicted", "claims": ["rule-uses-rfc-2119-keywords-prior", "qa-requirements-imperative-mandatory", "rfc8174-keywords-not-required", "qa-keywords-easy-to-spot"]},
-    {"rule": "must-is-absolute-requirement", "verdict": "supported", "claims": ["rfc2119-must-absolute", "rfc2119-must-not-absolute-prohibition", "iso-requirement-no-deviation"]},
-    {"rule": "should-is-recommendation", "verdict": "supported", "claims": ["rfc2119-should-weigh-before-deviating", "rfc2119-should-not-weigh-before-implementing", "iso-recommendation-preferred"]},
-    {"rule": "may-is-optional-behavior", "verdict": "supported", "claims": ["rfc2119-may-truly-optional", "iso-permission"]},
-    {"rule": "follow-must-address-should-checks", "verdict": "contradicted", "claims": ["follow-must-address-should-checks-prior", "rfc2119-must-absolute", "rfc2119-should-weigh-before-deviating", "rfc9325-document-compelling-reasons", "qa-conformance-levels"]},
-    {"rule": "approve-on-zero-fail", "verdict": "contradicted", "claims": ["approve-on-zero-fail-prior", "eslint-error-for-merge-enforcement", "github-code-scanning-error-fails-check", "vale-only-errors-exit-nonzero", "spectral-only-errors-fail"]},
-    {"rule": "keywords-meaningful-only-in-uppercase", "verdict": "supported", "claims": ["rfc8174-uppercase-only-meaning", "rfc8174-lowercase-normal-meaning", "infra-lowercase-willful-violation", "rfc7322-cite-or-specify-interpretation", "iesg-should-means-should-disagreement"]},
-    {"rule": "lowercase-keyword-in-rule-text-flagged", "verdict": "supported", "claims": ["sperberg-mcqueen-all-instances-fails", "fantasai-ordinary-sense-editorial-error", "atkins-lint-unmarked-keywords", "eslint-warn-for-manual-review", "atkins-all-uses-2119-confusing"]},
-    {"rule": "state-the-keyword-interpretation", "verdict": "supported", "claims": ["rfc2119-incorporate-phrase", "rfc8174-boilerplate", "rfc7322-cite-or-specify-interpretation", "bikeshed-lowercase-conformance-text", "idnits-boilerplate-warning"]},
-    {"rule": "state-how-keywordless-text-is-read", "verdict": "supported", "claims": ["qa-consistent-style-tell-readers", "rfc8174-keywords-not-required", "atkins-is-statements-must-equivalent", "infra-must-implied-in-algorithm", "infra-non-normative-by-default"]},
-    {"rule": "no-keywords-in-non-normative-text", "verdict": "supported", "claims": ["mos-no-keywords-in-informative", "infra-keywords-not-in-non-normative", "qa-avoid-normative-language-in-informative", "caceres-avoid-lowercase-in-non-normative", "atkins-lint-unmarked-keywords"]},
-    {"rule": "keyword-sets-finding-severity", "verdict": "supported", "claims": ["sarif-level-error", "sarif-level-warning", "sarif-level-note", "eslint-severity-levels", "eslint-error-for-merge-enforcement", "qa-requirements-imperative-mandatory", "qa-good-practices-should", "vale-rule-levels", "vale-level-configurable", "markdownlint-error-warning-config", "sarif-configuration-override"]},
-    {"rule": "warn-findings-do-not-block", "verdict": "supported", "claims": ["eslint-severity-levels", "eslint-max-warnings", "vale-only-errors-exit-nonzero", "spectral-only-errors-fail", "spectral-fail-severity", "markdownlint-cli2-exit-codes", "github-code-scanning-error-fails-check", "github-threshold-configurable"]},
-    {"rule": "one-keyword-per-requirement", "verdict": "supported", "claims": ["qa-subject-keyword-operation"]},
-    {"rule": "use-core-keyword-subset", "verdict": "supported", "claims": ["infra-limit-to-core-keywords", "atkins-infra-subset-good", "rfc2119-must-absolute"]},
-    {"rule": "no-mixed-case-negation-or-may-not", "verdict": "supported", "claims": ["iso-no-may-not", "rfc2119-must-not-absolute-prohibition", "rfc8174-uppercase-only-meaning"]},
-    {"rule": "one-keyword-set-never-mixed", "verdict": "supported", "claims": ["iso-no-must-for-shall", "qa-whatever-style-stick-to-it", "sperberg-mcqueen-iso-without-uppercase", "duerst-shall-rare-in-prose"]},
-    {"rule": "keywords-only-where-required", "verdict": "supported", "claims": ["rfc2119-use-sparingly", "qa-keywords-easy-to-spot", "sperberg-mcqueen-focuses-attention", "mos-uppercase-em-rfc2119", "atkins-drop-formatting-requirement"]},
-    {"rule": "label-normative-and-informative-content", "verdict": "new", "claims": ["qa-label-normative-informative", "mos-examples-notes-informative", "infra-non-normative-by-default", "bikeshed-normative-except-marked"]},
-    {"rule": "non-keyword-verbs-in-informative-text", "verdict": "new", "claims": ["infra-non-normative-alternatives", "iso-can-vs-may", "iesg-rewording-reduces-clarity"]}
+    {
+      "rule": "gf-rfc-keywords",
+      "verdict": "contradicted",
+      "claims": [
+        "gf-rfc-keywords-prior",
+        "rfc8174-keywords-not-required",
+        "qa-consistent-style-tell-readers",
+        "qa-keywords-easy-to-spot",
+        "atkins-is-statements-must-equivalent"
+      ]
+    },
+    {
+      "rule": "gf-rfc-keywords-uppercase",
+      "verdict": "slot",
+      "slot": "keyword-case-convention",
+      "claims": [
+        "gf-rfc-keywords-uppercase-prior",
+        "rfc8174-uppercase-only-meaning",
+        "rfc8174-lowercase-normal-meaning",
+        "rfc7322-cite-or-specify-interpretation",
+        "infra-lowercase-willful-violation",
+        "bikeshed-lowercase-conformance-text",
+        "qa-bold-lowercase-normative",
+        "iesg-declare-lowercase-convention"
+      ]
+    },
+    {
+      "rule": "use-rfc-2119-keywords-for-behavioral-requirements",
+      "verdict": "contradicted",
+      "claims": [
+        "use-rfc-2119-keywords-for-behavioral-requirements-prior",
+        "rfc8174-keywords-not-required",
+        "qa-consistent-style-tell-readers",
+        "qa-keywords-easy-to-spot"
+      ]
+    },
+    {
+      "rule": "rule-uses-rfc-2119-keywords",
+      "verdict": "contradicted",
+      "claims": [
+        "rule-uses-rfc-2119-keywords-prior",
+        "qa-requirements-imperative-mandatory",
+        "rfc8174-keywords-not-required",
+        "qa-keywords-easy-to-spot"
+      ]
+    },
+    {
+      "rule": "must-is-absolute-requirement",
+      "verdict": "supported",
+      "claims": [
+        "rfc2119-must-absolute",
+        "rfc2119-must-not-absolute-prohibition",
+        "iso-requirement-no-deviation"
+      ]
+    },
+    {
+      "rule": "should-is-recommendation",
+      "verdict": "supported",
+      "claims": [
+        "rfc2119-should-weigh-before-deviating",
+        "rfc2119-should-not-weigh-before-implementing",
+        "iso-recommendation-preferred"
+      ]
+    },
+    {
+      "rule": "may-is-optional-behavior",
+      "verdict": "supported",
+      "claims": [
+        "rfc2119-may-truly-optional",
+        "iso-permission"
+      ]
+    },
+    {
+      "rule": "follow-must-address-should-checks",
+      "verdict": "contradicted",
+      "claims": [
+        "follow-must-address-should-checks-prior",
+        "rfc2119-must-absolute",
+        "rfc2119-should-weigh-before-deviating",
+        "rfc9325-document-compelling-reasons",
+        "qa-conformance-levels"
+      ]
+    },
+    {
+      "rule": "approve-on-zero-fail",
+      "verdict": "contradicted",
+      "claims": [
+        "approve-on-zero-fail-prior",
+        "eslint-error-for-merge-enforcement",
+        "github-code-scanning-error-fails-check",
+        "vale-only-errors-exit-nonzero",
+        "spectral-only-errors-fail"
+      ]
+    },
+    {
+      "rule": "keywords-meaningful-only-in-uppercase",
+      "verdict": "supported",
+      "claims": [
+        "rfc8174-uppercase-only-meaning",
+        "rfc8174-lowercase-normal-meaning",
+        "infra-lowercase-willful-violation",
+        "rfc7322-cite-or-specify-interpretation",
+        "iesg-should-means-should-disagreement"
+      ]
+    },
+    {
+      "rule": "lowercase-keyword-in-rule-text-flagged",
+      "verdict": "supported",
+      "claims": [
+        "sperberg-mcqueen-all-instances-fails",
+        "fantasai-ordinary-sense-editorial-error",
+        "atkins-lint-unmarked-keywords",
+        "eslint-warn-for-manual-review",
+        "atkins-all-uses-2119-confusing"
+      ]
+    },
+    {
+      "rule": "state-the-keyword-interpretation",
+      "verdict": "supported",
+      "claims": [
+        "rfc2119-incorporate-phrase",
+        "rfc8174-boilerplate",
+        "rfc7322-cite-or-specify-interpretation",
+        "bikeshed-lowercase-conformance-text",
+        "idnits-boilerplate-warning"
+      ]
+    },
+    {
+      "rule": "state-how-keywordless-text-is-read",
+      "verdict": "supported",
+      "claims": [
+        "qa-consistent-style-tell-readers",
+        "rfc8174-keywords-not-required",
+        "atkins-is-statements-must-equivalent",
+        "infra-must-implied-in-algorithm",
+        "infra-non-normative-by-default"
+      ]
+    },
+    {
+      "rule": "no-keywords-in-non-normative-text",
+      "verdict": "supported",
+      "claims": [
+        "mos-no-keywords-in-informative",
+        "infra-keywords-not-in-non-normative",
+        "qa-avoid-normative-language-in-informative",
+        "caceres-avoid-lowercase-in-non-normative",
+        "atkins-lint-unmarked-keywords"
+      ]
+    },
+    {
+      "rule": "keyword-sets-finding-severity",
+      "verdict": "supported",
+      "claims": [
+        "sarif-level-error",
+        "sarif-level-warning",
+        "sarif-level-note",
+        "eslint-severity-levels",
+        "eslint-error-for-merge-enforcement",
+        "qa-requirements-imperative-mandatory",
+        "qa-good-practices-should",
+        "vale-rule-levels",
+        "vale-level-configurable",
+        "markdownlint-error-warning-config",
+        "sarif-configuration-override"
+      ]
+    },
+    {
+      "rule": "warn-findings-do-not-block",
+      "verdict": "supported",
+      "claims": [
+        "eslint-severity-levels",
+        "eslint-max-warnings",
+        "vale-only-errors-exit-nonzero",
+        "spectral-only-errors-fail",
+        "spectral-fail-severity",
+        "markdownlint-cli2-exit-codes",
+        "github-code-scanning-error-fails-check",
+        "github-threshold-configurable"
+      ]
+    },
+    {
+      "rule": "one-keyword-per-requirement",
+      "verdict": "supported",
+      "claims": [
+        "qa-subject-keyword-operation"
+      ]
+    },
+    {
+      "rule": "use-core-keyword-subset",
+      "verdict": "supported",
+      "claims": [
+        "infra-limit-to-core-keywords",
+        "atkins-infra-subset-good",
+        "rfc2119-must-absolute"
+      ]
+    },
+    {
+      "rule": "no-mixed-case-negation-or-may-not",
+      "verdict": "supported",
+      "claims": [
+        "iso-no-may-not",
+        "rfc2119-must-not-absolute-prohibition",
+        "rfc8174-uppercase-only-meaning"
+      ]
+    },
+    {
+      "rule": "one-keyword-set-never-mixed",
+      "verdict": "supported",
+      "claims": [
+        "iso-no-must-for-shall",
+        "qa-whatever-style-stick-to-it",
+        "sperberg-mcqueen-iso-without-uppercase",
+        "duerst-shall-rare-in-prose"
+      ]
+    },
+    {
+      "rule": "keywords-only-where-required",
+      "verdict": "supported",
+      "claims": [
+        "rfc2119-use-sparingly",
+        "qa-keywords-easy-to-spot",
+        "sperberg-mcqueen-focuses-attention",
+        "mos-uppercase-em-rfc2119",
+        "atkins-drop-formatting-requirement"
+      ]
+    },
+    {
+      "rule": "label-normative-and-informative-content",
+      "verdict": "new",
+      "claims": [
+        "qa-label-normative-informative",
+        "mos-examples-notes-informative",
+        "infra-non-normative-by-default",
+        "bikeshed-normative-except-marked"
+      ]
+    },
+    {
+      "rule": "non-keyword-verbs-in-informative-text",
+      "verdict": "new",
+      "claims": [
+        "infra-non-normative-alternatives",
+        "iso-can-vs-may",
+        "iesg-rewording-reduces-clarity"
+      ]
+    }
   ]
 }
