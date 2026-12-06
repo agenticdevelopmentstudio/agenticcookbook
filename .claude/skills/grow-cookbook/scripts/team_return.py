@@ -6,8 +6,14 @@
 `<area-dir>` is the area's grow-cookbook folder, `<workspace>/areas/<area>`
 (beside its area-plan.md); the workspace is the folder that holds `areas/`
 and `worklist.json`. The area's topics are the worklist batch named for the
-area. For each topic whose survivor folder (`<repo>/cookbook/<survivor>`) is
-integrated, the file lists, from its `research/research.json`:
+area. A topic counts once it has reached stage 5: its topic folder,
+`<area-dir>/topics/<topic>/`, has an integrate.md with an `integrated:` line,
+or `review_findings.status` of it says `next: integrate` or `next: owner` (its
+review is over, so its draft is final). A topic still in research, writing or
+review, or with no topic folder, has had nothing leave, and is not listed, nor
+is one whose survivor folder (`<repo>/cookbook/<survivor>`) lacks artifact.json
+or `research/research.json`. For each topic that counts, the file lists, from
+its `research/research.json`:
 
 - every `unsupported` verdict whose rule, by its name or through the folder's
   `rule_aliases` (artifact.json, written by `cookr roles rename`), is no
@@ -38,6 +44,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))      # run with -I too
 
+import review_findings  # noqa: E402
 from owner_list import _RULE, PRIOR_SOURCE, recorded_aliases, resolve  # noqa: E402
 
 FILE = "team-return.md"
@@ -93,6 +100,17 @@ def _prior(verdict: dict, claims: dict[str, dict]) -> dict | None:
     return named if named and named.get("source_type") == PRIOR_SOURCE else None
 
 
+def reached_integration(tdir: Path) -> bool:
+    """Whether the topic folder shows the topic at stage 5 or past it."""
+    if not tdir.is_dir():
+        return False
+    done = tdir / "integrate.md"
+    if done.is_file() and any(line.startswith("integrated:") and line[len("integrated:"):].strip()
+                              for line in done.read_text(encoding="utf-8").splitlines()):
+        return True
+    return review_findings.status(tdir)["next"] in ("integrate", "owner")
+
+
 def _url(claim: dict) -> str:
     for c in claim.get("citations", []):
         if isinstance(c, dict) and isinstance(c.get("url"), str) and c["url"].strip():
@@ -139,12 +157,14 @@ def build(area_dir: Path, repo: Path) -> dict:
         if not isinstance(survivor, str):
             continue
         folder = repo / "cookbook" / survivor
+        name = t.get("topic") or Path(survivor).name
+        if not reached_integration(area_dir / "topics" / name):
+            continue                     # still in research, writing or review: nothing has left yet
         if not (folder / "artifact.json").is_file() or not (folder / "research" / "research.json").is_file():
-            continue                     # not integrated, or not researched: nothing has left
+            continue                     # not researched: nothing has left
         entries = returned(folder)
         if entries:
-            topics.append({"topic": t.get("topic") or Path(survivor).name, "artifact": survivor,
-                           "returned": entries})
+            topics.append({"topic": name, "artifact": survivor, "returned": entries})
     return {"area": area, "topics": sorted(topics, key=lambda t: (t["topic"], t["artifact"]))}
 
 

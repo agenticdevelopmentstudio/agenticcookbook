@@ -139,8 +139,8 @@ goes to the owner.
    - If it still fails, stop and report the output verbatim.
 
    Once it passes, write the area's team-return file with `team_return.py`
-   (the line is in SKILL.md). `A/team-return.md` lists, per researched
-   topic of the area, every `unsupported` prior rule that has left its
+   (the line is in SKILL.md). `A/team-return.md` lists, per topic of the
+   area that has reached this stage (its review over, or integrated), every `unsupported` prior rule that has left its
    folder (by name or through its `rule_aliases`, rule 3) and every `slot`
    verdict's prior value (rule 4), each with the prior quote word for word
    and its citation url. It names no team: it records provenance only, for

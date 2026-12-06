@@ -36,6 +36,17 @@ def topic(repo: Path, name: str, rules: dict[str, str], claims: list[dict], verd
     return survivor
 
 
+PASS = "## Findings\n\n- none\n\n## Lint\n\nlint: clean\n\nverdict: pass\n"
+
+
+def reviewed(area_dir: Path, name: str) -> Path:
+    """A topic folder whose review passed: the topic is at stage 5."""
+    tdir = area_dir / "topics" / name
+    tdir.mkdir(parents=True, exist_ok=True)
+    (tdir / "review-1.md").write_text(PASS, encoding="utf-8")
+    return tdir
+
+
 def area(tmp: Path) -> tuple[Path, Path]:
     """A repo with two topics in one area; returns (repo, area-dir)."""
     repo = tmp / "repo"
@@ -62,6 +73,8 @@ def area(tmp: Path) -> tuple[Path, Path]:
         aliases={"old-reviewer-name": "name-the-reviewer"})
     ws = tmp / "ws"
     (ws / "areas" / AREA).mkdir(parents=True)
+    for name in ("review-cadence", "decision-records"):
+        reviewed(ws / "areas" / AREA, name)
     (ws / "worklist.json").write_text(json.dumps({"batches": [
         {"name": "other/area", "topics": []},
         {"name": AREA, "topics": [{"topic": "review-cadence", "survivor": cadence},
@@ -154,3 +167,34 @@ def test_an_area_where_nothing_left_says_so(tmp_path, capsys):
     code, out = run(capsys, repo, area_dir)
     assert code == 0 and out["returned"] == 0
     assert team_return.NONE in (area_dir / "team-return.md").read_text(encoding="utf-8")
+
+
+# --- f3: only a topic at stage 5 or integrated has had anything leave ---
+
+def test_a_sibling_still_in_review_or_research_is_not_listed(tmp_path, capsys):
+    repo, area_dir = area(tmp_path)
+    tdir = area_dir / "topics" / "decision-records"
+    (tdir / "review-1.md").unlink()                              # no review yet: at stage 2 or 3
+    _, out = run(capsys, repo, area_dir, "--json")
+    assert [t["topic"] for t in out["topics"]] == ["review-cadence"]
+    (tdir / "review-1.md").write_text(PASS.replace("verdict: pass", "verdict: fail"), encoding="utf-8")
+    _, out = run(capsys, repo, area_dir, "--json")                # a failed round: back to stage 3
+    assert [t["topic"] for t in out["topics"]] == ["review-cadence"]
+
+
+def test_a_topic_with_no_topic_folder_is_not_listed(tmp_path, capsys):
+    repo, area_dir = area(tmp_path)
+    import shutil
+    shutil.rmtree(area_dir / "topics" / "review-cadence")
+    _, out = run(capsys, repo, area_dir, "--json")
+    assert [t["topic"] for t in out["topics"]] == ["decision-records"]
+
+
+def test_an_integrated_topic_is_listed_whatever_its_reviews(tmp_path, capsys):
+    repo, area_dir = area(tmp_path)
+    tdir = area_dir / "topics" / "decision-records"
+    (tdir / "review-1.md").unlink()
+    (tdir / "integrate.md").write_text("# Integrate: decision-records\n\nintegrated: 2026-12-06\n",
+                                       encoding="utf-8")
+    _, out = run(capsys, repo, area_dir, "--json")
+    assert [t["topic"] for t in out["topics"]] == ["decision-records", "review-cadence"]
