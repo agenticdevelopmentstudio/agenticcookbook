@@ -33,7 +33,9 @@ case-insensitive, at word boundaries) is dropped into `deduped` with the rule
 it names, never silently lost.
 
 With `--draft` (stage 3 onward), each routed verdict gets a status from the
-draft's `## Rules` and `## Slots`; names resolve through `--renames`
+draft's `## Rules` and `## Slots`; a verdict's rule name resolves through the
+artifact's recorded aliases (artifact.json `rule_aliases`, `{old: current}`,
+written by `cookr roles rename`) and then this run's `--renames`
 (renames.json, `{old: new}`):
 
 | verdict | right | problems |
@@ -131,12 +133,27 @@ def cited(body: str) -> set[str]:
     return {c.strip() for group in _CITED.findall(body) for c in group.split(",") if c.strip()}
 
 
-def resolve(name: str, renames: dict[str, str]) -> str:
-    """The name a verdict's rule is written under now.
+def resolve(name: str, renames: dict[str, str], aliases: dict[str, str] | None = None) -> str:
+    """The name a verdict's rule is written under now: a name this run renames
+    resolves through renames.json; any other goes through the artifact's
+    recorded aliases to the rule's published name, and then through renames.json,
+    which renames published names."""
+    if name in renames:
+        return renames[name]
+    current = (aliases or {}).get(name, name)
+    return renames.get(current, current)
 
-    Seam for rule aliases (phase 2's paused alias task): today only the topic's
-    renames.json resolves a name; the artifact's recorded aliases join here."""
-    return renames.get(name, name)
+
+def recorded_aliases(folder: Path) -> dict[str, str]:
+    """The artifact's `rule_aliases` ({} when it has no artifact.json or none):
+    its string entries only; `cookr validate` reports a malformed one."""
+    manifest = folder / "artifact.json"
+    if not manifest.is_file():
+        return {}
+    found = json.loads(manifest.read_text(encoding="utf-8")).get("rule_aliases")
+    if not isinstance(found, dict):
+        return {}
+    return {k: v for k, v in found.items() if isinstance(k, str) and isinstance(v, str)}
 
 
 def _publisher(claim: dict) -> str:
@@ -152,9 +169,9 @@ def _names_rule(question: str, rule: str) -> bool:
 
 
 def _status(verdict: dict, claims: dict, rules: dict[str, str] | None, slots: set[str],
-            renames: dict[str, str]) -> tuple[str, list[str], str | None]:
+            renames: dict[str, str], aliases: dict[str, str]) -> tuple[str, list[str], str | None]:
     """(status, every problem, the name it is written under) for one routed verdict."""
-    kind, name = verdict["verdict"], resolve(verdict["rule"], renames)
+    kind, name = verdict["verdict"], resolve(verdict["rule"], renames, aliases)
     if rules is None:
         return "not-written", [], None
     body = rules.get(name)
@@ -196,6 +213,7 @@ def build(folder: Path, draft: Path | None = None, renames: Path | None = None) 
     rules = _bodies(text) if text is not None else None
     slots = draft_slots(text) if text is not None else set()
     names = json.loads(renames.read_text(encoding="utf-8")) if renames and renames.is_file() else {}
+    aliases = recorded_aliases(folder)
     splits, problems = [], []
     settled: dict[str, list] = {"replaced": [], "returned": [], "slotted": []}
     routing = {"contradicted": "replaced", "unsupported": "returned", "slot": "slotted"}
@@ -203,7 +221,7 @@ def build(folder: Path, draft: Path | None = None, renames: Path | None = None) 
         kind = verdict.get("verdict")
         if kind not in (*routing, "split"):
             continue
-        status, found, written = _status(verdict, claims, rules, slots, names)
+        status, found, written = _status(verdict, claims, rules, slots, names, aliases)
         named = verdict.get("claims", [])
         prior = next((claims[c] for c in named if is_prior(claims.get(c))), None)
         entry = {"rule": verdict["rule"], "status": status}

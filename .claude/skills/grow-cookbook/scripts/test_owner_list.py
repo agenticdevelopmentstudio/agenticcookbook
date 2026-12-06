@@ -72,6 +72,28 @@ def test_without_renames_a_renamed_rule_is_dropped(tmp_path):
     assert statuses(routed(tmp_path, renames=None))["replace-renamed"] == "dropped"
 
 
+def test_a_rule_renamed_by_cookr_resolves_through_the_artifacts_aliases(tmp_path):
+    folder = artifact(tmp_path, "routing")
+    (folder / "artifact.json").write_text(json.dumps(
+        {"format": 2, "rule_aliases": {"replace-renamed": "logs-are-structured"}}), encoding="utf-8")
+    result = owner_list.build(folder, ROUTING / "draft.md", None)
+    [entry] = [e for e in result["settled"]["replaced"] if e["rule"] == "replace-renamed"]
+    assert entry["status"] == "replaced" and entry["written_as"] == "logs-are-structured"
+
+
+def test_resolve_takes_renames_first_then_aliases_then_renames_of_the_published_name():
+    assert owner_list.resolve("a", {"a": "b"}, {"a": "c"}) == "b"
+    assert owner_list.resolve("old", {}, {"old": "published"}) == "published"
+    assert owner_list.resolve("old", {"published": "draft"}, {"old": "published"}) == "draft"
+    assert owner_list.resolve("plain", {}) == "plain"
+
+
+def test_a_malformed_rule_aliases_key_is_read_as_none(tmp_path):
+    (tmp_path / "artifact.json").write_text(json.dumps({"rule_aliases": ["x"]}), encoding="utf-8")
+    assert owner_list.recorded_aliases(tmp_path) == {}
+    assert owner_list.recorded_aliases(tmp_path / "missing") == {}
+
+
 def test_without_a_draft_every_status_is_not_written(tmp_path):
     result = routed(tmp_path, draft=None)
     assert set(statuses(result).values()) == {"not-written"}

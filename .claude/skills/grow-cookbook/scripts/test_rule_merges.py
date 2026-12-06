@@ -29,7 +29,7 @@ def rules_md(rules: dict[str, str], header: bool = False) -> str:
 
 def run(tmp: Path, capsys, base: dict, draft: dict, renames: dict | None):
     git(tmp, "init", "-q")
-    (tmp / ART).mkdir(parents=True)
+    (tmp / ART).mkdir(parents=True, exist_ok=True)
     (tmp / ART / "rules.md").write_text(rules_md(base), encoding="utf-8")
     git(tmp, "add", ".")
     git(tmp, "commit", "-q", "-m", "base")
@@ -78,6 +78,15 @@ def test_merge_by_keeping_a_name_checks_strength(tmp_path, capsys):
     assert out["merges"] == [{"survivor": "a", "from": ["a", "b"],
                               "strength": "MUST", "lowest": "MAY"}]
     assert out["problems"][0]["kind"] == "merged-above-lower-strength"
+
+
+def test_a_merge_recorded_only_as_aliases_is_checked(tmp_path, capsys):
+    (tmp_path / ART).mkdir(parents=True)
+    (tmp_path / ART / "artifact.json").write_text(
+        json.dumps({"format": 2, "rule_aliases": {"a": "ab", "b": "ab"}}), encoding="utf-8")
+    code, out = run(tmp_path, capsys, BASE, {"ab": "Teams MUST do a and b."}, None)
+    assert code == 1
+    assert out["merges"] == [{"survivor": "ab", "from": ["a", "b"], "strength": "MUST", "lowest": "SHOULD"}]
 
 
 def test_strength_levels():

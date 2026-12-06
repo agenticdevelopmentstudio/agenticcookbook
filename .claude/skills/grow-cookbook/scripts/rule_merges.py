@@ -4,9 +4,11 @@
     python3 rule_merges.py <repo> <artifact> --base <rev> --draft <draft.md> [--renames <renames.json>]
 
 The base rules are `<artifact>/rules.md` at `<rev>` (`git show`, run in <repo>).
-`renames.json` maps `{old-name: new-name}`. Each base rule maps to a survivor:
-its rename if it has one, else its own name when the draft still has that
-rule; a base rule mapping to nothing is not a merge and is ignored. A survivor
+`renames.json` maps `{old-name: new-name}`. Each base rule maps to a survivor
+by `owner_list.resolve`: its rename if it has one, else the name the
+artifact's recorded aliases (`<artifact>/artifact.json` `rule_aliases`, written
+by `cookr roles rename --file renames.json`) give it, else its own name; one
+whose survivor the draft lacks is not a merge and is ignored. A survivor
 that two or more base rules map to is a merge. Rule strength is its strongest
 upper-case RFC 2119 keyword (MUST/SHALL/REQUIRED 3, SHOULD/RECOMMENDED 2,
 MAY/OPTIONAL 1, none 0). Problems:
@@ -29,7 +31,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))      # run with -I too
 
-from owner_list import draft_rules  # noqa: E402
+from owner_list import draft_rules, recorded_aliases, resolve  # noqa: E402
 
 LABELS = {3: "MUST", 2: "SHOULD", 1: "MAY", 0: "none"}
 _STRENGTHS = (
@@ -53,12 +55,13 @@ def base_rules(repo: Path, artifact: str, rev: str) -> dict[str, str]:
     return draft_rules("## Rules\n" + done.stdout)
 
 
-def build(base: dict[str, str], draft: dict[str, str], renames: dict[str, str]) -> dict:
+def build(base: dict[str, str], draft: dict[str, str], renames: dict[str, str],
+          aliases: dict[str, str] | None = None) -> dict:
     problems = [{"kind": "merge-target-missing", "old": old, "survivor": new}
                 for old, new in sorted(renames.items()) if new not in draft]
     groups: dict[str, list[str]] = {}
     for name in base:
-        survivor = renames.get(name, name)
+        survivor = resolve(name, renames, aliases)
         if survivor in draft:
             groups.setdefault(survivor, []).append(name)
     merges = []
@@ -88,7 +91,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.renames and args.renames.is_file():
         renames = json.loads(args.renames.read_text(encoding="utf-8"))
     draft = draft_rules(args.draft.read_text(encoding="utf-8"))
-    result = build(base_rules(args.repo, args.artifact, args.base), draft, renames)
+    aliases = recorded_aliases(args.repo / args.artifact)
+    result = build(base_rules(args.repo, args.artifact, args.base), draft, renames, aliases)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 1 if result["problems"] else 0
 
