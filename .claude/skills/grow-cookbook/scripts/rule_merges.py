@@ -3,7 +3,11 @@
 
     python3 rule_merges.py <repo> <artifact> --base <rev> --draft <draft.md> [--renames <renames.json>]
 
-The base rules are `<artifact>/rules.md` at `<rev>` (`git show`, run in <repo>).
+The base rules are the named rules of the artifact at `<rev>` (`git show`, run
+in <repo>): those of the parts its `artifact.json` gives the role `rules`, or of
+every part when none has that role (a topic written before roles keeps its
+rules in parts named for them). A folder with no `artifact.json` at `<rev>` (a
+new topic) has no base rules, so nothing in it is a merge.
 `renames.json` maps `{old-name: new-name}`. Each base rule maps to a survivor
 by `owner_list.resolve`: its rename if it has one, else the name the
 artifact's recorded aliases (`<artifact>/artifact.json` `rule_aliases`, written
@@ -15,7 +19,9 @@ MAY/OPTIONAL 1, none 0). Problems:
 
 - `merged-above-lower-strength`: the survivor is stronger than the weakest
   rule merged into it;
-- `merge-target-missing`: a rename's new name is no rule of the draft.
+- `merge-target-missing`: a rename's new name is no rule of the draft;
+- `base-unreadable`: `<rev>` is no commit, or the artifact's `artifact.json`
+  at `<rev>` is no JSON object.
 
 Prints JSON {"merges": [...], "problems": [...]}; exit 1 when there are problems.
 """
@@ -46,13 +52,42 @@ def strength(text: str) -> int:
     return max((level for pattern, level in _STRENGTHS if pattern.search(text)), default=0)
 
 
-def base_rules(repo: Path, artifact: str, rev: str) -> dict[str, str]:
-    """The named rules of `<artifact>/rules.md` at rev; the part file has no `## Rules` heading."""
-    spec = f"{rev}:{artifact.rstrip('/')}/rules.md"
+class Unreadable(Exception):
+    """The base cannot be read: said once, as a `base-unreadable` problem."""
+
+
+def _show(repo: Path, spec: str) -> str | None:
+    """`git show <spec>` in repo; None when the path is not there."""
     done = subprocess.run(["git", "show", spec], cwd=repo, capture_output=True, text=True)
-    if done.returncode != 0:
-        raise SystemExit(f"rule_merges: git show {spec} failed: {done.stderr.strip()}")
-    return draft_rules("## Rules\n" + done.stdout)
+    return done.stdout if done.returncode == 0 else None
+
+
+def base_rules(repo: Path, artifact: str, rev: str) -> dict[str, str]:
+    """The named rules of the artifact at rev: its `rules` parts, or every part
+    when none has that role; {} when the folder has no artifact.json at rev.
+    A part file has no `## Rules` heading."""
+    known = subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{rev}^{{commit}}"],
+                           cwd=repo, capture_output=True, text=True)
+    if known.returncode != 0:
+        raise Unreadable(f"{rev} is no commit of {repo}")
+    folder = artifact.rstrip("/")
+    manifest = _show(repo, f"{rev}:{folder}/artifact.json")
+    if manifest is None:
+        return {}                        # a new topic: no base rules
+    try:
+        doc = json.loads(manifest)
+    except ValueError as e:
+        raise Unreadable(f"{rev}:{folder}/artifact.json is no JSON: {e}") from e
+    if not isinstance(doc, dict):
+        raise Unreadable(f"{rev}:{folder}/artifact.json is no JSON object")
+    parts = [p for p in doc.get("parts", []) if isinstance(p, dict) and isinstance(p.get("part"), str)]
+    chosen = [p["part"] for p in parts if p.get("role") == "rules"] or [p["part"] for p in parts]
+    rules: dict[str, str] = {}
+    for part in chosen:
+        text = _show(repo, f"{rev}:{folder}/{part}.md")
+        if text is not None:
+            rules |= draft_rules("## Rules\n" + text)
+    return rules
 
 
 def build(base: dict[str, str], draft: dict[str, str], renames: dict[str, str],
@@ -92,7 +127,13 @@ def main(argv: list[str] | None = None) -> int:
         renames = json.loads(args.renames.read_text(encoding="utf-8"))
     draft = draft_rules(args.draft.read_text(encoding="utf-8"))
     aliases = recorded_aliases(args.repo / args.artifact)
-    result = build(base_rules(args.repo, args.artifact, args.base), draft, renames, aliases)
+    try:
+        base = base_rules(args.repo, args.artifact, args.base)
+    except Unreadable as e:
+        print(json.dumps({"merges": [], "problems": [{"kind": "base-unreadable", "detail": str(e)}]},
+                         indent=2, ensure_ascii=False))
+        return 1
+    result = build(base, draft, renames, aliases)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 1 if result["problems"] else 0
 

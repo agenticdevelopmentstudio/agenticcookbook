@@ -212,8 +212,9 @@ verdict's rule name through the artifact's `rule_aliases` and then
 | `slot` | `slotted`: the rule cites no prior claim and `## Slots` declares the slot | `kept-prior`, `undeclared-slot`, `dropped` |
 | `split` | `split`: the rule is at SHOULD (no MUST), citing claims of both sides | `split-not-should`, `split-one-sided`, `dropped` |
 
-`rule_merges.py` reads the base rules (`git show <base>:<artifact>/rules.md`)
-and maps each to its survivor through `renames.json` and the aliases. For a
+`rule_merges.py` reads the base rules (`git show <base>:<artifact>/…`: the
+parts whose role is `rules`, or every part of a topic written before roles; a
+new topic has none) and maps each to its survivor through `renames.json` and the aliases. For a
 survivor two or more base rules map to, its strongest keyword ranks no
 higher than the weakest of theirs (MUST 3, SHOULD 2, MAY 1):
 `merged-above-lower-strength` when it does, `merge-target-missing` for a
