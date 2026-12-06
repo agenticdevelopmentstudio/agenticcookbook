@@ -5,10 +5,22 @@
   "base_commit": "f7736c6943a7d03f4426f4cf02638d12b705ddf8",
   "research_type": "How-to / troubleshooting (domain project risk management; Product / how-to / definitional LOW-MEDIUM bar; no statistical claims made)",
   "questions": [
-    {"id": "best-practices", "text": "Best practices: what is current best practice for this topic?"},
-    {"id": "known-solutions", "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"},
-    {"id": "platform-guidelines", "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"},
-    {"id": "experts-view", "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"}
+    {
+      "id": "best-practices",
+      "text": "Best practices: what is current best practice for this topic?"
+    },
+    {
+      "id": "known-solutions",
+      "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"
+    },
+    {
+      "id": "platform-guidelines",
+      "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"
+    },
+    {
+      "id": "experts-view",
+      "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"
+    }
   ],
   "methodology": {
     "method": "guidelines/researching/process/research-methodology-and-sources: orient on the domain, go first to the standards bodies and method owners (ISO 31000, PRINCE2, PMI's PMBOK Guide, HM Treasury's Orange Book, the Scrum and Kanban Guides) and to the trackers' own documentation (GitHub, Linear, Jira, Atlassian's guides), corroborate across independent publishers, use practitioner sources only where no primary covers the point, and record provenance at generation time. The old research was not used as evidence; every claim was sourced afresh.",
@@ -17,7 +29,9 @@
     "exclusion": "Search-result snippets, community forum posts, pages that could not be fetched or showed no relevant public text (iso.org, axelos.com, PMI's paywalled PMBOK core text, the SAFe framework's ROAM material, Jira Align documentation), and any claim not backed by a fetched quote.",
     "scoring": "guidelines/researching/evidence/verification-and-trust-scoring: Authority 30 + Independent corroboration 25 + Accuracy 20 + Currency 10 + Transparency 15, capped by the How-to / Product LOW-MEDIUM bar; secondary sources and copies hosted by third parties score lower."
   },
-  "agents": ["grow-cookbook research agent"],
+  "agents": [
+    "grow-cookbook research agent"
+  ],
   "sources": [
     "https://fenix.tecnico.ulisboa.pt/downloadFile/1970943312401590/Norma_ISO_31000_EN.pdf",
     "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
@@ -37,7 +51,10 @@
     "https://openpracticelibrary.com/practice/roam-boards/",
     "https://www.ptc.com/en/blogs/alm/roam-risk-management"
   ],
-  "dates": {"researched": "2026-12-06", "accessed": "2026-12-06"},
+  "dates": {
+    "researched": "2026-12-06",
+    "accessed": "2026-12-06"
+  },
   "summary": "All thirty listed rules hold at their stated strength. ISO 31000, PRINCE2 2017 and the Orange Book agree that risks are identified whatever their source and recorded as soon as identified, in a register whose entries carry a unique identifier, an author, a cause-event-effect description, a proximity, a status and its history, a single owner and an actionee; that each risk is evaluated to decide between action now and a contingent plan held for a trigger; that the response is chosen from a defined set by weighing benefit against cost; that review is planned with clear responsibility and kept going for every open risk; and that risks are escalated early against agreed criteria and tolerance. PRINCE2, Atlassian and PMBOK 8 treat an event that has happened as an issue needing action now. The trackers (GitHub issue types and fields, Jira work types, Linear health and staleness signals) and the RAID and ROAM patterns let a team hold the register where it works. Three values no source fixes become slots: the review interval, the response vocabulary and the tolerance threshold. Six practices no rule covers are new: record opportunities as well as threats, escalate early without blame, treat an owned risk as still needing a response, record why a risk is accepted, keep the register to significant risks, and keep it visible and shared.",
   "open_questions": [],
   "limitations": [
@@ -56,11 +73,23 @@
       "question": "best-practices",
       "claim": "Risk management information should support escalating risks in good time against criteria agreed beforehand.",
       "quote": "including the timely escalation of risks, as necessary, based on agreed criteria.",
-      "citations": [{"title": "The Orange Book: Management of Risk – Principles and Concepts", "author": "HM Treasury", "publisher": "GOV.UK", "date": "2023-05", "url": "https://assets.publishing.service.gov.uk/media/6453acadc33b460012f5e6b8/HMT_Orange_Book_May_2023.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The Orange Book: Management of Risk – Principles and Concepts",
+          "author": "HM Treasury",
+          "publisher": "GOV.UK",
+          "date": "2023-05",
+          "url": "https://assets.publishing.service.gov.uk/media/6453acadc33b460012f5e6b8/HMT_Orange_Book_May_2023.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "government standard",
       "generated_by": "grow-cookbook research agent",
       "query": "Orange Book management of risk principles and concepts risk owner escalation",
-      "trust": {"score": 80, "basis": "HM Treasury's own risk-management standard for UK government, read from GOV.UK (authority, transparency); 2023 edition; corroborated by the NAO's call for clear escalation criteria and PRINCE2's escalation guidance."},
+      "trust": {
+        "score": 80,
+        "basis": "HM Treasury's own risk-management standard for UK government, read from GOV.UK (authority, transparency); 2023 edition; corroborated by the NAO's call for clear escalation criteria and PRINCE2's escalation guidance."
+      },
       "independence": "multi-independent"
     },
     {
@@ -68,11 +97,23 @@
       "question": "best-practices",
       "claim": "Because risks can crystallise quickly, there should be clear processes and agreed triggers for bringing significant issues to the attention of those above.",
       "quote": "Risks can crystallise quickly; the board and Audit and Risk Assurance Committee should ensure that there are clear processes for bringing significant issues to its attention more rapidly when required, with agreed triggers for doing so as a part of risk reporting",
-      "citations": [{"title": "The Orange Book: Management of Risk – Principles and Concepts", "author": "HM Treasury", "publisher": "GOV.UK", "date": "2023-05", "url": "https://assets.publishing.service.gov.uk/media/6453acadc33b460012f5e6b8/HMT_Orange_Book_May_2023.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The Orange Book: Management of Risk – Principles and Concepts",
+          "author": "HM Treasury",
+          "publisher": "GOV.UK",
+          "date": "2023-05",
+          "url": "https://assets.publishing.service.gov.uk/media/6453acadc33b460012f5e6b8/HMT_Orange_Book_May_2023.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "government standard",
       "generated_by": "grow-cookbook research agent",
       "query": "Orange Book management of risk principles and concepts risk owner escalation",
-      "trust": {"score": 78, "basis": "HM Treasury standard read from GOV.UK; corroborated by the NAO's escalation criteria; framed for boards, applied here to a delivery team by analogy."},
+      "trust": {
+        "score": 78,
+        "basis": "HM Treasury standard read from GOV.UK; corroborated by the NAO's escalation criteria; framed for boards, applied here to a delivery team by analogy."
+      },
       "independence": "multi-independent"
     },
     {
@@ -80,11 +121,23 @@
       "question": "best-practices",
       "claim": "The outcome of risk evaluation should be recorded and regularly reviewed and revised as the risk changes.",
       "quote": "The outcome of risk evaluation should be recorded, communicated and validated at appropriate levels of the organisation. It should be regularly reviewed and revised based on the dynamic nature and level of the risks faced.",
-      "citations": [{"title": "The Orange Book: Management of Risk – Principles and Concepts, D8", "author": "HM Treasury", "publisher": "GOV.UK", "date": "2023-05", "url": "https://assets.publishing.service.gov.uk/media/6453acadc33b460012f5e6b8/HMT_Orange_Book_May_2023.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The Orange Book: Management of Risk – Principles and Concepts, D8",
+          "author": "HM Treasury",
+          "publisher": "GOV.UK",
+          "date": "2023-05",
+          "url": "https://assets.publishing.service.gov.uk/media/6453acadc33b460012f5e6b8/HMT_Orange_Book_May_2023.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "government standard",
       "generated_by": "grow-cookbook research agent",
       "query": "Orange Book management of risk principles and concepts risk owner escalation",
-      "trust": {"score": 80, "basis": "HM Treasury standard read from GOV.UK; corroborated by ISO 31000 clause 6.6 and PMBOK 8's continuous monitoring."},
+      "trust": {
+        "score": 80,
+        "basis": "HM Treasury standard read from GOV.UK; corroborated by ISO 31000 clause 6.6 and PMBOK 8's continuous monitoring."
+      },
       "independence": "multi-independent"
     },
     {
@@ -92,11 +145,23 @@
       "question": "best-practices",
       "claim": "Monitoring should be ongoing and continuous, so the team sees whether and how the risk profile is changing.",
       "quote": "Ongoing and continuous monitoring should support understanding of whether and how the risk profile is changing",
-      "citations": [{"title": "The Orange Book: Management of Risk – Principles and Concepts, D10", "author": "HM Treasury", "publisher": "GOV.UK", "date": "2023-05", "url": "https://assets.publishing.service.gov.uk/media/6453acadc33b460012f5e6b8/HMT_Orange_Book_May_2023.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The Orange Book: Management of Risk – Principles and Concepts, D10",
+          "author": "HM Treasury",
+          "publisher": "GOV.UK",
+          "date": "2023-05",
+          "url": "https://assets.publishing.service.gov.uk/media/6453acadc33b460012f5e6b8/HMT_Orange_Book_May_2023.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "government standard",
       "generated_by": "grow-cookbook research agent",
       "query": "Orange Book management of risk principles and concepts risk owner escalation",
-      "trust": {"score": 80, "basis": "HM Treasury standard read from GOV.UK; corroborated by ISO 31000 and the Kanban Guide's active management of items."},
+      "trust": {
+        "score": 80,
+        "basis": "HM Treasury standard read from GOV.UK; corroborated by ISO 31000 and the Kanban Guide's active management of items."
+      },
       "independence": "multi-independent"
     },
     {
@@ -104,11 +169,23 @@
       "question": "best-practices",
       "claim": "Choosing a risk treatment balances its benefit to the objectives against its costs, efforts or disadvantages.",
       "quote": "Selecting the most appropriate risk treatment option(s) involves balancing the potential benefits derived in enhancing the achievement of objectives against the costs, efforts or disadvantages of proposed actions.",
-      "citations": [{"title": "The Orange Book: Management of Risk – Principles and Concepts, D7", "author": "HM Treasury", "publisher": "GOV.UK", "date": "2023-05", "url": "https://assets.publishing.service.gov.uk/media/6453acadc33b460012f5e6b8/HMT_Orange_Book_May_2023.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The Orange Book: Management of Risk – Principles and Concepts, D7",
+          "author": "HM Treasury",
+          "publisher": "GOV.UK",
+          "date": "2023-05",
+          "url": "https://assets.publishing.service.gov.uk/media/6453acadc33b460012f5e6b8/HMT_Orange_Book_May_2023.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "government standard",
       "generated_by": "grow-cookbook research agent",
       "query": "Orange Book management of risk principles and concepts risk owner escalation",
-      "trust": {"score": 72, "basis": "HM Treasury standard read from GOV.UK; its wording closely follows ISO 31000 clause 6.5.2, so it corroborates ISO's text rather than adding an independent finding."},
+      "trust": {
+        "score": 72,
+        "basis": "HM Treasury standard read from GOV.UK; its wording closely follows ISO 31000 clause 6.5.2, so it corroborates ISO's text rather than adding an independent finding."
+      },
       "independence": "single"
     },
     {
@@ -116,11 +193,23 @@
       "question": "best-practices",
       "claim": "A risk register captures each risk's owner and its links to the business processes it concerns.",
       "quote": "Existing risk and control information (including owners and links to business processes etc) should already have been captured in risk registers and other documents",
-      "citations": [{"title": "The Orange Book: Management of Risk – Principles and Concepts", "author": "HM Treasury", "publisher": "GOV.UK", "date": "2023-05", "url": "https://assets.publishing.service.gov.uk/media/6453acadc33b460012f5e6b8/HMT_Orange_Book_May_2023.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The Orange Book: Management of Risk – Principles and Concepts",
+          "author": "HM Treasury",
+          "publisher": "GOV.UK",
+          "date": "2023-05",
+          "url": "https://assets.publishing.service.gov.uk/media/6453acadc33b460012f5e6b8/HMT_Orange_Book_May_2023.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "government standard",
       "generated_by": "grow-cookbook research agent",
       "query": "Orange Book management of risk principles and concepts risk owner escalation",
-      "trust": {"score": 76, "basis": "HM Treasury standard read from GOV.UK; corroborated by PRINCE2 A.25.5 (risks refer to a product)."},
+      "trust": {
+        "score": 76,
+        "basis": "HM Treasury standard read from GOV.UK; corroborated by PRINCE2 A.25.5 (risks refer to a product)."
+      },
       "independence": "multi-independent"
     },
     {
@@ -128,11 +217,23 @@
       "question": "best-practices",
       "claim": "The management doing the work holds primary ownership of identifying, assessing and managing its risks.",
       "quote": "Under the 'first line role', management have primary ownership, responsibility and accountability for identifying, assessing and managing risks.",
-      "citations": [{"title": "The Orange Book: Management of Risk – Principles and Concepts, Annex 2", "author": "HM Treasury", "publisher": "GOV.UK", "date": "2023-05", "url": "https://assets.publishing.service.gov.uk/media/6453acadc33b460012f5e6b8/HMT_Orange_Book_May_2023.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The Orange Book: Management of Risk – Principles and Concepts, Annex 2",
+          "author": "HM Treasury",
+          "publisher": "GOV.UK",
+          "date": "2023-05",
+          "url": "https://assets.publishing.service.gov.uk/media/6453acadc33b460012f5e6b8/HMT_Orange_Book_May_2023.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "government standard",
       "generated_by": "grow-cookbook research agent",
       "query": "Orange Book management of risk principles and concepts risk owner escalation",
-      "trust": {"score": 74, "basis": "HM Treasury standard read from GOV.UK; organisational in scope; corroborated by PRINCE2's single-owner field and the NAO's call for clear ownership."},
+      "trust": {
+        "score": 74,
+        "basis": "HM Treasury standard read from GOV.UK; organisational in scope; corroborated by PRINCE2's single-owner field and the NAO's call for clear ownership."
+      },
       "independence": "multi-independent"
     },
     {
@@ -140,11 +241,23 @@
       "question": "best-practices",
       "claim": "Risk management is part of everyday decision-making from inception through delivery, not a separate activity.",
       "quote": "It must be an integral part of informed decision-making; from policy or project inception through implementation to the everyday delivery of public services.",
-      "citations": [{"title": "The Orange Book: Management of Risk – Principles and Concepts", "author": "HM Treasury", "publisher": "GOV.UK", "date": "2023-05", "url": "https://assets.publishing.service.gov.uk/media/6453acadc33b460012f5e6b8/HMT_Orange_Book_May_2023.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The Orange Book: Management of Risk – Principles and Concepts",
+          "author": "HM Treasury",
+          "publisher": "GOV.UK",
+          "date": "2023-05",
+          "url": "https://assets.publishing.service.gov.uk/media/6453acadc33b460012f5e6b8/HMT_Orange_Book_May_2023.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "government standard",
       "generated_by": "grow-cookbook research agent",
       "query": "Orange Book management of risk principles and concepts risk owner escalation",
-      "trust": {"score": 74, "basis": "HM Treasury standard read from GOV.UK; corroborated by PRINCE2's timing set in its risk approach and by ILX's advice to build reviews into stage boundaries and team reviews."},
+      "trust": {
+        "score": 74,
+        "basis": "HM Treasury standard read from GOV.UK; corroborated by PRINCE2's timing set in its risk approach and by ILX's advice to build reviews into stage boundaries and team reviews."
+      },
       "independence": "multi-independent"
     },
     {
@@ -152,11 +265,23 @@
       "question": "best-practices",
       "claim": "Contingency and incident arrangements are prepared so the organisation can respond when a risk crystallises into an event.",
       "quote": "Where appropriate, contingency, containment, crisis, incident and continuity management arrangements should be developed and communicated to support resilience and recovery if risks crystallise.",
-      "citations": [{"title": "The Orange Book: Management of Risk – Principles and Concepts, D9", "author": "HM Treasury", "publisher": "GOV.UK", "date": "2023-05", "url": "https://assets.publishing.service.gov.uk/media/6453acadc33b460012f5e6b8/HMT_Orange_Book_May_2023.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The Orange Book: Management of Risk – Principles and Concepts, D9",
+          "author": "HM Treasury",
+          "publisher": "GOV.UK",
+          "date": "2023-05",
+          "url": "https://assets.publishing.service.gov.uk/media/6453acadc33b460012f5e6b8/HMT_Orange_Book_May_2023.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "government standard",
       "generated_by": "grow-cookbook research agent",
       "query": "Orange Book management of risk principles and concepts risk owner escalation",
-      "trust": {"score": 74, "basis": "HM Treasury standard read from GOV.UK; corroborated by PRINCE2's contingent plans and PMBOK 8's trigger-based contingent responses."},
+      "trust": {
+        "score": 74,
+        "basis": "HM Treasury standard read from GOV.UK; corroborated by PRINCE2's contingent plans and PMBOK 8's trigger-based contingent responses."
+      },
       "independence": "multi-independent"
     },
     {
@@ -164,11 +289,23 @@
       "question": "best-practices",
       "claim": "A Scrum team's daily meeting is where impediments are identified, so new obstacles surface every day.",
       "quote": "Daily Scrums improve communications, identify impediments, promote quick decision-making, and consequently eliminate the need for other meetings.",
-      "citations": [{"title": "The Scrum Guide (2020)", "author": "Ken Schwaber and Jeff Sutherland", "publisher": "scrumguides.org", "date": "2020-11", "url": "https://scrumguides.org/scrum-guide.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The Scrum Guide (2020)",
+          "author": "Ken Schwaber and Jeff Sutherland",
+          "publisher": "scrumguides.org",
+          "date": "2020-11",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Scrum Guide 2020 daily scrum impediments risk",
-      "trust": {"score": 72, "basis": "The method owners' own definition of Scrum (authority, transparency); impediments are not named as risks, so the link to risk identification is an application; corroborated by PMBOK 8's continuous identification and PTC's continuous ROAM."},
+      "trust": {
+        "score": 72,
+        "basis": "The method owners' own definition of Scrum (authority, transparency); impediments are not named as risks, so the link to risk identification is an application; corroborated by PMBOK 8's continuous identification and PTC's continuous ROAM."
+      },
       "independence": "multi-independent"
     },
     {
@@ -176,11 +313,23 @@
       "question": "best-practices",
       "claim": "Scrum controls risk through short iterations and increments rather than through a separate risk process.",
       "quote": "Scrum employs an iterative, incremental approach to optimize predictability and to control risk.",
-      "citations": [{"title": "The Scrum Guide (2020)", "author": "Ken Schwaber and Jeff Sutherland", "publisher": "scrumguides.org", "date": "2020-11", "url": "https://scrumguides.org/scrum-guide.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The Scrum Guide (2020)",
+          "author": "Ken Schwaber and Jeff Sutherland",
+          "publisher": "scrumguides.org",
+          "date": "2020-11",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Scrum Guide 2020 daily scrum impediments risk",
-      "trust": {"score": 62, "basis": "Method owners' own guide; general statement with no register guidance; supports tracking risks inside the team's normal flow only indirectly."},
+      "trust": {
+        "score": 62,
+        "basis": "Method owners' own guide; general statement with no register guidance; supports tracking risks inside the team's normal flow only indirectly."
+      },
       "independence": "single"
     },
     {
@@ -188,11 +337,23 @@
       "question": "best-practices",
       "claim": "Kanban teams review their active items regularly, continuously, at fixed intervals or both, without fixing the interval.",
       "quote": "A common practice is for Kanban system members to review the active items regularly. This review can occur continuously, at regular intervals, or through a combination of both.",
-      "citations": [{"title": "The Kanban Guide (May 2025)", "author": "John Coleman and Daniel Vacanti", "publisher": "kanbanguides.org", "date": "2025-05", "url": "https://kanbanguides.org/english/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The Kanban Guide (May 2025)",
+          "author": "John Coleman and Daniel Vacanti",
+          "publisher": "kanbanguides.org",
+          "date": "2025-05",
+          "url": "https://kanbanguides.org/english/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Kanban Guide 2025 actively managing items review regularly risk",
-      "trust": {"score": 70, "basis": "The method owners' current guide (authority, currency); about work items generally, applied to open risks by analogy; corroborated by ISO 31000's planned monitoring."},
+      "trust": {
+        "score": 70,
+        "basis": "The method owners' current guide (authority, currency); about work items generally, applied to open risks by analogy; corroborated by ISO 31000's planned monitoring."
+      },
       "independence": "multi-independent"
     },
     {
@@ -200,11 +361,23 @@
       "question": "best-practices",
       "claim": "Every item in a workflow is managed actively, including keeping it from ageing unnecessarily.",
       "quote": "Items in the workflow must be managed actively.",
-      "citations": [{"title": "The Kanban Guide (May 2025)", "author": "John Coleman and Daniel Vacanti", "publisher": "kanbanguides.org", "date": "2025-05", "url": "https://kanbanguides.org/english/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The Kanban Guide (May 2025)",
+          "author": "John Coleman and Daniel Vacanti",
+          "publisher": "kanbanguides.org",
+          "date": "2025-05",
+          "url": "https://kanbanguides.org/english/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Kanban Guide 2025 actively managing items review regularly risk",
-      "trust": {"score": 66, "basis": "Method owners' current guide; about work items generally, applied to open risk records by analogy; corroborated by the Orange Book's continuous monitoring."},
+      "trust": {
+        "score": 66,
+        "basis": "Method owners' current guide; about work items generally, applied to open risk records by analogy; corroborated by the Orange Book's continuous monitoring."
+      },
       "independence": "multi-independent"
     },
     {
@@ -212,11 +385,23 @@
       "question": "best-practices",
       "claim": "Atlassian advises reviewing the register at every status meeting so new risks are captured and existing ones addressed.",
       "quote": "Review your register during every status meeting to ensure that new risks are captured and existing ones are being addressed effectively.",
-      "citations": [{"title": "What is a Risk Register? [+How to Create One]", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/work-management/project-management/risk-register", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "What is a Risk Register? [+How to Create One]",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/work-management/project-management/risk-register",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Atlassian risk register components owner review meeting",
-      "trust": {"score": 55, "basis": "A tracker vendor's own practice guide, not product documentation; undated; corroborated by PRINCE2 17.4.4 (check the register at progress reviews)."},
+      "trust": {
+        "score": 55,
+        "basis": "A tracker vendor's own practice guide, not product documentation; undated; corroborated by PRINCE2 17.4.4 (check the register at progress reviews)."
+      },
       "independence": "multi-independent"
     },
     {
@@ -224,11 +409,23 @@
       "question": "best-practices",
       "claim": "A separate, regular risk register meeting, made a standard part of the project lifecycle, is advised alongside project reviews.",
       "quote": "The project review meeting should include reviewing the risk register, but having a separate and regular risk register meeting is good practice.",
-      "citations": [{"title": "What is a Risk Register? [+How to Create One]", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/work-management/project-management/risk-register", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "What is a Risk Register? [+How to Create One]",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/work-management/project-management/risk-register",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Atlassian risk register components owner review meeting",
-      "trust": {"score": 55, "basis": "Vendor practice guide; undated; corroborated by ISO 31000's planned review and PRINCE2's timing of risk activities."},
+      "trust": {
+        "score": 55,
+        "basis": "Vendor practice guide; undated; corroborated by ISO 31000's planned review and PRINCE2's timing of risk activities."
+      },
       "independence": "multi-independent"
     },
     {
@@ -236,11 +433,23 @@
       "question": "best-practices",
       "claim": "Because risks evolve, the register has to be kept current to reflect the latest information.",
       "quote": "Risks can evolve, and keeping the register current is important to ensure it reflects the latest information.",
-      "citations": [{"title": "What is a Risk Register? [+How to Create One]", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/work-management/project-management/risk-register", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "What is a Risk Register? [+How to Create One]",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/work-management/project-management/risk-register",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Atlassian risk register components owner review meeting",
-      "trust": {"score": 55, "basis": "Vendor practice guide; undated; corroborated by the NAO's finding that registers need to be up to date."},
+      "trust": {
+        "score": 55,
+        "basis": "Vendor practice guide; undated; corroborated by the NAO's finding that registers need to be up to date."
+      },
       "independence": "multi-independent"
     },
     {
@@ -248,11 +457,23 @@
       "question": "best-practices",
       "claim": "An up-to-date register gives stakeholders a transparent record of how risks are being managed.",
       "quote": "Maintaining an up-to-date register improves communication with stakeholders by providing a transparent record of how risks are being managed.",
-      "citations": [{"title": "What is a Risk Register? [+How to Create One]", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/work-management/project-management/risk-register", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "What is a Risk Register? [+How to Create One]",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/work-management/project-management/risk-register",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Atlassian risk register components owner review meeting",
-      "trust": {"score": 52, "basis": "Vendor practice guide; undated; corroborated by ILX's advice that the register be visible and shared."},
+      "trust": {
+        "score": 52,
+        "basis": "Vendor practice guide; undated; corroborated by ILX's advice that the register be visible and shared."
+      },
       "independence": "multi-independent"
     },
     {
@@ -260,11 +481,23 @@
       "question": "platform-guidelines",
       "claim": "ISO 31000 has an organisation identify every risk to its objectives, including those whose sources it does not control.",
       "quote": "The organization should identify risks, whether or not their sources are under its control.",
-      "citations": [{"title": "ISO 31000:2018 Risk management — Guidelines, clause 6.4.2", "author": "ISO/TC 262 Risk management", "publisher": "International Organization for Standardization (copy hosted by Instituto Superior Técnico, Universidade de Lisboa)", "date": "2018-02", "url": "https://fenix.tecnico.ulisboa.pt/downloadFile/1970943312401590/Norma_ISO_31000_EN.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ISO 31000:2018 Risk management — Guidelines, clause 6.4.2",
+          "author": "ISO/TC 262 Risk management",
+          "publisher": "International Organization for Standardization (copy hosted by Instituto Superior Técnico, Universidade de Lisboa)",
+          "date": "2018-02",
+          "url": "https://fenix.tecnico.ulisboa.pt/downloadFile/1970943312401590/Norma_ISO_31000_EN.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "international standard",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO 31000 2018 risk management guidelines monitoring and review recording and reporting",
-      "trust": {"score": 74, "basis": "The international risk-management standard (authority), read from a copy hosted by a university rather than iso.org, so transparency is reduced; current edition; corroborated by PRINCE2's rule that anyone may raise a risk at any time."},
+      "trust": {
+        "score": 74,
+        "basis": "The international risk-management standard (authority), read from a copy hosted by a university rather than iso.org, so transparency is reduced; current edition; corroborated by PRINCE2's rule that anyone may raise a risk at any time."
+      },
       "independence": "multi-independent"
     },
     {
@@ -272,11 +505,23 @@
       "question": "platform-guidelines",
       "claim": "Risk evaluation compares each analysed risk with agreed criteria to decide whether further action is needed, which may be no further action, treatment, more analysis or keeping existing controls.",
       "quote": "Risk evaluation involves comparing the results of the risk analysis with the established risk criteria to determine where additional action is required.",
-      "citations": [{"title": "ISO 31000:2018 Risk management — Guidelines, clause 6.4.4", "author": "ISO/TC 262 Risk management", "publisher": "International Organization for Standardization (copy hosted by Instituto Superior Técnico, Universidade de Lisboa)", "date": "2018-02", "url": "https://fenix.tecnico.ulisboa.pt/downloadFile/1970943312401590/Norma_ISO_31000_EN.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ISO 31000:2018 Risk management — Guidelines, clause 6.4.4",
+          "author": "ISO/TC 262 Risk management",
+          "publisher": "International Organization for Standardization (copy hosted by Instituto Superior Técnico, Universidade de Lisboa)",
+          "date": "2018-02",
+          "url": "https://fenix.tecnico.ulisboa.pt/downloadFile/1970943312401590/Norma_ISO_31000_EN.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "international standard",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO 31000 2018 risk management guidelines monitoring and review recording and reporting",
-      "trust": {"score": 74, "basis": "International standard read from a university-hosted copy; corroborated by PRINCE2's reduce (action now) versus contingent plan (plan now, act later) split."},
+      "trust": {
+        "score": 74,
+        "basis": "International standard read from a university-hosted copy; corroborated by PRINCE2's reduce (action now) versus contingent plan (plan now, act later) split."
+      },
       "independence": "multi-independent"
     },
     {
@@ -284,11 +529,23 @@
       "question": "platform-guidelines",
       "claim": "ISO 31000 lists the options for treating a risk: avoid it, take it on for an opportunity, remove its source, change its likelihood or consequences, share it, or retain it by informed decision.",
       "quote": "Options for treating risk may involve one or more of the following: — avoiding the risk by deciding not to start or continue with the activity that gives rise to the risk; — taking or increasing the risk in order to pursue an opportunity; — removing the risk source; — changing the likelihood; — changing the consequences; — sharing the risk (e.g. through contracts, buying insurance); — retaining the risk by informed decision.",
-      "citations": [{"title": "ISO 31000:2018 Risk management — Guidelines, clause 6.5.2", "author": "ISO/TC 262 Risk management", "publisher": "International Organization for Standardization (copy hosted by Instituto Superior Técnico, Universidade de Lisboa)", "date": "2018-02", "url": "https://fenix.tecnico.ulisboa.pt/downloadFile/1970943312401590/Norma_ISO_31000_EN.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ISO 31000:2018 Risk management — Guidelines, clause 6.5.2",
+          "author": "ISO/TC 262 Risk management",
+          "publisher": "International Organization for Standardization (copy hosted by Instituto Superior Técnico, Universidade de Lisboa)",
+          "date": "2018-02",
+          "url": "https://fenix.tecnico.ulisboa.pt/downloadFile/1970943312401590/Norma_ISO_31000_EN.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "international standard",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO 31000 2018 risk treatment options selection",
-      "trust": {"score": 76, "basis": "International standard read from a university-hosted copy; the existence of a defined option set is corroborated by PRINCE2, PMBOK 8 and ROAM, though each names the options differently."},
+      "trust": {
+        "score": 76,
+        "basis": "International standard read from a university-hosted copy; the existence of a defined option set is corroborated by PRINCE2, PMBOK 8 and ROAM, though each names the options differently."
+      },
       "independence": "multi-independent"
     },
     {
@@ -296,11 +553,23 @@
       "question": "platform-guidelines",
       "claim": "ISO 31000 selects a treatment by balancing its benefit to the objectives against its cost, effort or disadvantages.",
       "quote": "Selecting the most appropriate risk treatment option(s) involves balancing the potential benefits derived in relation to the achievement of the objectives against costs, effort or disadvantages of implementation.",
-      "citations": [{"title": "ISO 31000:2018 Risk management — Guidelines, clause 6.5.2", "author": "ISO/TC 262 Risk management", "publisher": "International Organization for Standardization (copy hosted by Instituto Superior Técnico, Universidade de Lisboa)", "date": "2018-02", "url": "https://fenix.tecnico.ulisboa.pt/downloadFile/1970943312401590/Norma_ISO_31000_EN.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ISO 31000:2018 Risk management — Guidelines, clause 6.5.2",
+          "author": "ISO/TC 262 Risk management",
+          "publisher": "International Organization for Standardization (copy hosted by Instituto Superior Técnico, Universidade de Lisboa)",
+          "date": "2018-02",
+          "url": "https://fenix.tecnico.ulisboa.pt/downloadFile/1970943312401590/Norma_ISO_31000_EN.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "international standard",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO 31000 2018 risk treatment options selection",
-      "trust": {"score": 74, "basis": "International standard read from a university-hosted copy; repeated by the Orange Book D7 (which follows ISO's wording, so not fully independent)."},
+      "trust": {
+        "score": 74,
+        "basis": "International standard read from a university-hosted copy; repeated by the Orange Book D7 (which follows ISO's wording, so not fully independent)."
+      },
       "independence": "single"
     },
     {
@@ -308,11 +577,23 @@
       "question": "platform-guidelines",
       "claim": "A risk that no treatment can sufficiently modify is still recorded and kept under ongoing review.",
       "quote": "If there are no treatment options available or if treatment options do not sufficiently modify the risk, the risk should be recorded and kept under ongoing review.",
-      "citations": [{"title": "ISO 31000:2018 Risk management — Guidelines, clause 6.5.2", "author": "ISO/TC 262 Risk management", "publisher": "International Organization for Standardization (copy hosted by Instituto Superior Técnico, Universidade de Lisboa)", "date": "2018-02", "url": "https://fenix.tecnico.ulisboa.pt/downloadFile/1970943312401590/Norma_ISO_31000_EN.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ISO 31000:2018 Risk management — Guidelines, clause 6.5.2",
+          "author": "ISO/TC 262 Risk management",
+          "publisher": "International Organization for Standardization (copy hosted by Instituto Superior Técnico, Universidade de Lisboa)",
+          "date": "2018-02",
+          "url": "https://fenix.tecnico.ulisboa.pt/downloadFile/1970943312401590/Norma_ISO_31000_EN.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "international standard",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO 31000 2018 risk treatment options selection",
-      "trust": {"score": 74, "basis": "International standard read from a university-hosted copy; corroborated by the Orange Book's regular review and continuous monitoring."},
+      "trust": {
+        "score": 74,
+        "basis": "International standard read from a university-hosted copy; corroborated by the Orange Book's regular review and continuous monitoring."
+      },
       "independence": "multi-independent"
     },
     {
@@ -320,11 +601,23 @@
       "question": "platform-guidelines",
       "claim": "A treatment plan records why the option was chosen, who is accountable and responsible for carrying it out, the actions, and when they are to be done.",
       "quote": "The information provided in the treatment plan should include: — the rationale for selection of the treatment options, including the expected benefits to be gained; — those who are accountable and responsible for approving and implementing the plan; — the proposed actions; — the resources required, including contingencies; — the performance measures; — the constraints; — the required reporting and monitoring; — when actions are expected to be undertaken and completed.",
-      "citations": [{"title": "ISO 31000:2018 Risk management — Guidelines, clause 6.5.3", "author": "ISO/TC 262 Risk management", "publisher": "International Organization for Standardization (copy hosted by Instituto Superior Técnico, Universidade de Lisboa)", "date": "2018-02", "url": "https://fenix.tecnico.ulisboa.pt/downloadFile/1970943312401590/Norma_ISO_31000_EN.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ISO 31000:2018 Risk management — Guidelines, clause 6.5.3",
+          "author": "ISO/TC 262 Risk management",
+          "publisher": "International Organization for Standardization (copy hosted by Instituto Superior Técnico, Universidade de Lisboa)",
+          "date": "2018-02",
+          "url": "https://fenix.tecnico.ulisboa.pt/downloadFile/1970943312401590/Norma_ISO_31000_EN.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "international standard",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO 31000 2018 risk treatment plan responsibilities",
-      "trust": {"score": 76, "basis": "International standard read from a university-hosted copy; corroborated by PRINCE2's actionee field and the Open Practice Library's call to record why a risk is accepted."},
+      "trust": {
+        "score": 76,
+        "basis": "International standard read from a university-hosted copy; corroborated by PRINCE2's actionee field and the Open Practice Library's call to record why a risk is accepted."
+      },
       "independence": "multi-independent"
     },
     {
@@ -332,11 +625,23 @@
       "question": "platform-guidelines",
       "claim": "Monitoring and periodic review are a planned part of the process with clearly defined responsibilities, in every stage.",
       "quote": "Ongoing monitoring and periodic review of the risk management process and its outcomes should be a planned part of the risk management process, with responsibilities clearly defined. Monitoring and review should take place in all stages of the process.",
-      "citations": [{"title": "ISO 31000:2018 Risk management — Guidelines, clause 6.6", "author": "ISO/TC 262 Risk management", "publisher": "International Organization for Standardization (copy hosted by Instituto Superior Técnico, Universidade de Lisboa)", "date": "2018-02", "url": "https://fenix.tecnico.ulisboa.pt/downloadFile/1970943312401590/Norma_ISO_31000_EN.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ISO 31000:2018 Risk management — Guidelines, clause 6.6",
+          "author": "ISO/TC 262 Risk management",
+          "publisher": "International Organization for Standardization (copy hosted by Instituto Superior Técnico, Universidade de Lisboa)",
+          "date": "2018-02",
+          "url": "https://fenix.tecnico.ulisboa.pt/downloadFile/1970943312401590/Norma_ISO_31000_EN.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "international standard",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO 31000 2018 risk management guidelines monitoring and review recording and reporting",
-      "trust": {"score": 78, "basis": "International standard read from a university-hosted copy; corroborated by PRINCE2's timing and roles in its risk approach and by Atlassian's regular risk meeting."},
+      "trust": {
+        "score": 78,
+        "basis": "International standard read from a university-hosted copy; corroborated by PRINCE2's timing and roles in its risk approach and by Atlassian's regular risk meeting."
+      },
       "independence": "multi-independent"
     },
     {
@@ -344,11 +649,23 @@
       "question": "platform-guidelines",
       "claim": "The risk process and its outcomes are documented and reported through whatever mechanism suits, without ISO fixing a tool.",
       "quote": "The risk management process and its outcomes should be documented and reported through appropriate mechanisms.",
-      "citations": [{"title": "ISO 31000:2018 Risk management — Guidelines, clause 6.7", "author": "ISO/TC 262 Risk management", "publisher": "International Organization for Standardization (copy hosted by Instituto Superior Técnico, Universidade de Lisboa)", "date": "2018-02", "url": "https://fenix.tecnico.ulisboa.pt/downloadFile/1970943312401590/Norma_ISO_31000_EN.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ISO 31000:2018 Risk management — Guidelines, clause 6.7",
+          "author": "ISO/TC 262 Risk management",
+          "publisher": "International Organization for Standardization (copy hosted by Instituto Superior Técnico, Universidade de Lisboa)",
+          "date": "2018-02",
+          "url": "https://fenix.tecnico.ulisboa.pt/downloadFile/1970943312401590/Norma_ISO_31000_EN.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "international standard",
       "generated_by": "grow-cookbook research agent",
       "query": "ISO 31000 2018 risk management guidelines monitoring and review recording and reporting",
-      "trust": {"score": 70, "basis": "International standard read from a university-hosted copy; corroborated by PRINCE2's list of register formats."},
+      "trust": {
+        "score": 70,
+        "basis": "International standard read from a university-hosted copy; corroborated by PRINCE2's list of register formats."
+      },
       "independence": "multi-independent"
     },
     {
@@ -356,11 +673,23 @@
       "question": "platform-guidelines",
       "claim": "PRINCE2 has risks identified at any time, by anyone on the project or among its stakeholders, and captured in the register as soon as identified.",
       "quote": "Risks can, and should, be identified at any time during the management and delivery of the project. Any member of the project, corporate or programme management, the customer, or other stakeholder may raise an issue or risk. PRINCE2 recommends that risks are captured in the risk register as soon as they are identified.",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, section 10.4.1.2", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, section 10.4.1.2",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 risk register risk author owner actionee proximity status",
-      "trust": {"score": 76, "basis": "The PRINCE2 method's own manual (authority), read from a university mirror rather than AXELOS, so transparency is reduced; corroborated by Atlassian's RAID guide (document risks as they occur)."},
+      "trust": {
+        "score": 76,
+        "basis": "The PRINCE2 method's own manual (authority), read from a university mirror rather than AXELOS, so transparency is reduced; corroborated by Atlassian's RAID guide (document risks as they occur)."
+      },
       "independence": "multi-independent"
     },
     {
@@ -368,11 +697,23 @@
       "question": "platform-guidelines",
       "claim": "A risk register entry is made when a new risk is identified.",
       "quote": "Entries are made on the risk register when a new risk is identified",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.3", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.3",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 risk register risk author owner actionee proximity status",
-      "trust": {"score": 72, "basis": "PRINCE2 manual read from a university mirror; same publisher as prince2-capture-risks-when-identified, corroborated independently by Atlassian's RAID guide."},
+      "trust": {
+        "score": 72,
+        "basis": "PRINCE2 manual read from a university mirror; same publisher as prince2-capture-risks-when-identified, corroborated independently by Atlassian's RAID guide."
+      },
       "independence": "multi-independent"
     },
     {
@@ -380,11 +721,23 @@
       "question": "platform-guidelines",
       "claim": "The risk register records identified risks together with their status and history.",
       "quote": "A risk register provides a record of identified risks relating to the project, including their status and history.",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.1", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.1",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 risk register risk author owner actionee proximity status",
-      "trust": {"score": 72, "basis": "PRINCE2 manual read from a university mirror; corroborated by Linear's update history for the record it tracks."},
+      "trust": {
+        "score": 72,
+        "basis": "PRINCE2 manual read from a university mirror; corroborated by Linear's update history for the record it tracks."
+      },
       "independence": "multi-independent"
     },
     {
@@ -392,11 +745,23 @@
       "question": "platform-guidelines",
       "claim": "Each risk in the register carries a unique reference.",
       "quote": "Risk identifier Provides a unique reference for every risk entered into the risk register.",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.2", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.2",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 risk register risk author owner actionee proximity status",
-      "trust": {"score": 74, "basis": "PRINCE2 manual read from a university mirror; corroborated by Atlassian's risk-register guide (assign an ID number)."},
+      "trust": {
+        "score": 74,
+        "basis": "PRINCE2 manual read from a university mirror; corroborated by Atlassian's risk-register guide (assign an ID number)."
+      },
       "independence": "multi-independent"
     },
     {
@@ -404,11 +769,23 @@
       "question": "platform-guidelines",
       "claim": "Each risk is uniquely identified and names the product it refers to, and its status shows whether action has been taken.",
       "quote": "The status indicates whether action has been taken. Risks are uniquely identified, including information about which product they refer to.",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.5", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.5",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 risk register quality criteria",
-      "trust": {"score": 74, "basis": "PRINCE2 manual read from a university mirror; corroborated by the Orange Book (registers hold links to business processes)."},
+      "trust": {
+        "score": 74,
+        "basis": "PRINCE2 manual read from a university mirror; corroborated by the Orange Book (registers hold links to business processes)."
+      },
       "independence": "multi-independent"
     },
     {
@@ -416,11 +793,23 @@
       "question": "platform-guidelines",
       "claim": "The register names the person who raised each risk.",
       "quote": "Risk author The person who raised the risk",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.2", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.2",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 risk register risk author owner actionee proximity status",
-      "trust": {"score": 66, "basis": "PRINCE2 manual read from a university mirror; no independent source names a raiser field, so it rests on PRINCE2 alone."},
+      "trust": {
+        "score": 66,
+        "basis": "PRINCE2 manual read from a university mirror; no independent source names a raiser field, so it rests on PRINCE2 alone."
+      },
       "independence": "single"
     },
     {
@@ -428,11 +817,23 @@
       "question": "platform-guidelines",
       "claim": "Each risk is described by its cause, the event that may happen (threat or opportunity) and its effect.",
       "quote": "Risk description Describes the risk in terms of the cause, event (threat or opportunity) and effect (in words of the impact)",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.2", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.2",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 risk register risk author owner actionee proximity status",
-      "trust": {"score": 68, "basis": "PRINCE2 manual read from a university mirror; ILX's warning against vague entries supports specific descriptions but not this exact form."},
+      "trust": {
+        "score": 68,
+        "basis": "PRINCE2 manual read from a university mirror; ILX's warning against vague entries supports specific descriptions but not this exact form."
+      },
       "independence": "single"
     },
     {
@@ -440,11 +841,23 @@
       "question": "platform-guidelines",
       "claim": "Each risk states how soon its event is expected, such as imminent, within the stage, within the project or beyond it.",
       "quote": "Proximity This would typically state how close to the present time the risk event is anticipated to happen (e.g. imminent, within the management stage, within the project, beyond the project).",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.2", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.2",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 risk register risk author owner actionee proximity status",
-      "trust": {"score": 66, "basis": "PRINCE2 manual read from a university mirror; PMBOK 8's qualitative analysis of timing (secondary summary) supports it only loosely."},
+      "trust": {
+        "score": 66,
+        "basis": "PRINCE2 manual read from a university mirror; PMBOK 8's qualitative analysis of timing (secondary summary) supports it only loosely."
+      },
       "independence": "single"
     },
     {
@@ -452,11 +865,23 @@
       "question": "platform-guidelines",
       "claim": "PRINCE2 records each risk's response category from the project's chosen set, with separate sets for threats and for opportunities.",
       "quote": "Risk response categories How the project will treat the risk in terms of the project's chosen categories. For example: for threats: avoid, reduce, transfer, share, accept, prepare contingent plans for opportunities: exploit, enhance, transfer, share, accept, prepare contingent plans",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.2", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.2",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 risk response categories threats opportunities",
-      "trust": {"score": 74, "basis": "PRINCE2 manual read from a university mirror; a defined response set is corroborated by ISO 31000, PMBOK 8 and ROAM, though the names differ."},
+      "trust": {
+        "score": 74,
+        "basis": "PRINCE2 manual read from a university mirror; a defined response set is corroborated by ISO 31000, PMBOK 8 and ROAM, though the names differ."
+      },
       "independence": "multi-independent"
     },
     {
@@ -464,11 +889,23 @@
       "question": "platform-guidelines",
       "claim": "Each risk's status shows whether it is active or closed.",
       "quote": "Risk status Typically described in terms of whether the risk is active or closed",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.2", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.2",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 risk register risk author owner actionee proximity status",
-      "trust": {"score": 70, "basis": "PRINCE2 manual read from a university mirror; corroborated by Atlassian's RAID log, whose entries each carry a status."},
+      "trust": {
+        "score": 70,
+        "basis": "PRINCE2 manual read from a university mirror; corroborated by Atlassian's RAID log, whose entries each carry a status."
+      },
       "independence": "multi-independent"
     },
     {
@@ -476,11 +913,23 @@
       "question": "platform-guidelines",
       "claim": "Each risk has one owner, responsible for managing it.",
       "quote": "Risk owner The person responsible for managing the risk (there should be only one risk owner per risk)",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.2", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.2",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 risk register risk author owner actionee proximity status",
-      "trust": {"score": 80, "basis": "PRINCE2 manual read from a university mirror; corroborated by the Open Practice Library (a single owner is preferred), Atlassian, the NAO and the Orange Book."},
+      "trust": {
+        "score": 80,
+        "basis": "PRINCE2 manual read from a university mirror; corroborated by the Open Practice Library (a single owner is preferred), Atlassian, the NAO and the Orange Book."
+      },
       "independence": "multi-independent"
     },
     {
@@ -488,11 +937,23 @@
       "question": "platform-guidelines",
       "claim": "The owner should be whoever is most capable of managing the risk, and no one person should hold too many risks.",
       "quote": "The risk owner should be the person most capable of managing the risk. Allocating too many risks to any one individual should be avoided.",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, chapter 10", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, chapter 10",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 risk owner most capable allocating too many risks",
-      "trust": {"score": 66, "basis": "PRINCE2 manual read from a university mirror; Atlassian's 'knowledgeable owner' corroborates the capability half only; the load limit rests on PRINCE2 alone."},
+      "trust": {
+        "score": 66,
+        "basis": "PRINCE2 manual read from a university mirror; Atlassian's 'knowledgeable owner' corroborates the capability half only; the load limit rests on PRINCE2 alone."
+      },
       "independence": "single"
     },
     {
@@ -500,11 +961,23 @@
       "question": "platform-guidelines",
       "claim": "Each response names its actionee, the person or people who carry it out, who may differ from the owner.",
       "quote": "Risk actionee The person(s) who will implement the action(s) described in the risk response. This may or may not be the same person as the risk owner.",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.2", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.2",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 risk register risk author owner actionee proximity status",
-      "trust": {"score": 76, "basis": "PRINCE2 manual read from a university mirror; corroborated by ISO 31000's treatment plan (who is responsible for implementing) and ILX."},
+      "trust": {
+        "score": 76,
+        "basis": "PRINCE2 manual read from a university mirror; corroborated by ISO 31000's treatment plan (who is responsible for implementing) and ILX."
+      },
       "independence": "multi-independent"
     },
     {
@@ -512,11 +985,23 @@
       "question": "platform-guidelines",
       "claim": "Reducing a threat means definite action now to change its probability or impact.",
       "quote": "This option involves definite action now to change the probability and/or the impact of the risk.",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, table 10.3", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, table 10.3",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 risk response reduce contingent plans accept tolerance",
-      "trust": {"score": 74, "basis": "PRINCE2 manual read from a university mirror; corroborated by ISO 31000's evaluation deciding where action is required."},
+      "trust": {
+        "score": 74,
+        "basis": "PRINCE2 manual read from a university mirror; corroborated by ISO 31000's evaluation deciding where action is required."
+      },
       "independence": "multi-independent"
     },
     {
@@ -524,11 +1009,23 @@
       "question": "platform-guidelines",
       "claim": "A contingent plan is prepared now but not acted on now.",
       "quote": "Prepare contingent plans (threat or opportunity) This option involves preparing plans now, but not taking action now.",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, table 10.3", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, table 10.3",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 risk response reduce contingent plans accept tolerance",
-      "trust": {"score": 76, "basis": "PRINCE2 manual read from a university mirror; corroborated independently by PMI's PMBOK 8 errata (contingent responses implemented only on a trigger)."},
+      "trust": {
+        "score": 76,
+        "basis": "PRINCE2 manual read from a university mirror; corroborated independently by PMI's PMBOK 8 errata (contingent responses implemented only on a trigger)."
+      },
       "independence": "multi-independent"
     },
     {
@@ -536,11 +1033,23 @@
       "question": "platform-guidelines",
       "claim": "Accepting a risk is not appropriate when its exposure exceeds the agreed tolerance.",
       "quote": "This option would not be appropriate if the risk exposure exceeded the risk tolerance threshold for the organizational activity in question.",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, table 10.3", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, table 10.3",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 risk response reduce contingent plans accept tolerance",
-      "trust": {"score": 72, "basis": "PRINCE2 manual read from a university mirror; corroborated by the NAO's escalation of risks outside tolerance."},
+      "trust": {
+        "score": 72,
+        "basis": "PRINCE2 manual read from a university mirror; corroborated by the NAO's escalation of risks outside tolerance."
+      },
       "independence": "multi-independent"
     },
     {
@@ -548,11 +1057,23 @@
       "question": "platform-guidelines",
       "claim": "PRINCE2 shows a probability-times-impact score with tolerance and proactive-response thresholds set by the project board, as an example rather than a fixed value.",
       "quote": "the project board may set its risk tolerance at any risk with a value greater than 0.18, and it may require a proactive response for any risk with a value greater than 0.045",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, chapter 10 (probability impact grid)", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, chapter 10 (probability impact grid)",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 probability impact grid risk tolerance",
-      "trust": {"score": 66, "basis": "PRINCE2 manual read from a university mirror; the numbers are an illustration ('may set'), so the claim is that a threshold is set locally, not what it is; Atlassian corroborates the probability-times-impact score."},
+      "trust": {
+        "score": 46,
+        "basis": "PRINCE2 manual read from a university mirror; the numbers are an illustration ('may set'), so the claim is that a threshold is set locally, not what it is; Atlassian corroborates the probability-times-impact score. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote is word for word (it follows \"For example,\"). But it gives only the thresholds the board may set. The claim's \"probability-times-impact score\" comes from the preceding sentences (\"determined by multiplying the probability by the impact\"), and \"as an example\" comes from the omitted \"For example\", so neither is in the quote; lowered 66->46."
+      },
       "independence": "multi-independent"
     },
     {
@@ -560,11 +1081,23 @@
       "question": "platform-guidelines",
       "claim": "The risk management approach states when formal risk activities happen, such as at the end of each stage, and who is responsible for them.",
       "quote": "Timing of risk management activities States when formal risk management activities are to be undertaken (e.g. at the end of management stages)",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, section 16.4.2 (risk management approach)", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, section 16.4.2 (risk management approach)",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 risk management approach timing of risk management activities",
-      "trust": {"score": 76, "basis": "PRINCE2 manual read from a university mirror; corroborated by ISO 31000 clause 6.6 (review planned with responsibilities)."},
+      "trust": {
+        "score": 56,
+        "basis": "PRINCE2 manual read from a university mirror; corroborated by ISO 31000 clause 6.6 (review planned with responsibilities). Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote is word for word, but it covers only when activities happen. The claim's \"and who is responsible for them\" comes from a separate \"Roles and responsibilities\" entry in the risk management approach, which the quote leaves out; lowered 76->56."
+      },
       "independence": "multi-independent"
     },
     {
@@ -572,11 +1105,23 @@
       "question": "platform-guidelines",
       "claim": "At each progress review the register is checked for new or revised risks and their effect on the plans.",
       "quote": "check the risk register for any new or revised risks and assess their impact on the business case, stage plan or project plan",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, section 17.4.4", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, section 17.4.4",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 review the stage status risk register",
-      "trust": {"score": 76, "basis": "PRINCE2 manual read from a university mirror; corroborated by Atlassian's advice to review the register at every status meeting."},
+      "trust": {
+        "score": 76,
+        "basis": "PRINCE2 manual read from a university mirror; corroborated by Atlassian's advice to review the register at every status meeting."
+      },
       "independence": "multi-independent"
     },
     {
@@ -584,11 +1129,23 @@
       "question": "platform-guidelines",
       "claim": "Risks that cannot be resolved within the set tolerances are escalated, and those above are alerted as early as possible.",
       "quote": "This applies to all types of issue and risk (or aggregations of them) that cannot be resolved within the tolerances set by the project board. As it may take some time to gather the information to create an exception report, it is recommended that the project board be alerted as early as possible.",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, section 17.4.7", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, section 17.4.7",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 escalate issues and risks exception tolerance",
-      "trust": {"score": 78, "basis": "PRINCE2 manual read from a university mirror; corroborated by the NAO (escalate risks outside tolerance) and the Orange Book (timely escalation)."},
+      "trust": {
+        "score": 78,
+        "basis": "PRINCE2 manual read from a university mirror; corroborated by the NAO (escalate risks outside tolerance) and the Orange Book (timely escalation)."
+      },
       "independence": "multi-independent"
     },
     {
@@ -596,11 +1153,23 @@
       "question": "platform-guidelines",
       "claim": "Escalating risks is good practice, not failure, and the earlier it happens the more time there is to act.",
       "quote": "Escalating issues and risks is good practice and should not be seen as failure. The earlier that issues are escalated, the more time is available to implement any corrective actions.",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, section 17.4.7", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, section 17.4.7",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 escalate issues and risks exception tolerance",
-      "trust": {"score": 72, "basis": "PRINCE2 manual read from a university mirror; the Orange Book's 'timely escalation' corroborates the timing; the no-blame framing rests on PRINCE2."},
+      "trust": {
+        "score": 52,
+        "basis": "PRINCE2 manual read from a university mirror; the Orange Book's 'timely escalation' corroborates the timing; the no-blame framing rests on PRINCE2. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote is word for word in the manual. But its second sentence says \"The earlier that issues are escalated, the more time is available…\", so the earlier-is-better point covers issues, not risks as the claim says. Only the \"good practice, not failure\" part covers both issues and risks; lowered 72->52."
+      },
       "independence": "multi-independent"
     },
     {
@@ -608,11 +1177,23 @@
       "question": "platform-guidelines",
       "claim": "An issue is a relevant event that has happened, was not planned and needs management action, unlike a risk, which is uncertain.",
       "quote": "issue A relevant event that has happened, was not planned, and requires management action.",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, glossary", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, glossary",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 definition of issue event that has happened",
-      "trust": {"score": 78, "basis": "PRINCE2 manual read from a university mirror; corroborated by Atlassian's RAID guide (issues already impacting the project need immediate attention) and PMBOK 8 (secondary)."},
+      "trust": {
+        "score": 78,
+        "basis": "PRINCE2 manual read from a university mirror; corroborated by Atlassian's RAID guide (issues already impacting the project need immediate attention) and PMBOK 8 (secondary)."
+      },
       "independence": "multi-independent"
     },
     {
@@ -620,11 +1201,23 @@
       "question": "platform-guidelines",
       "claim": "A risk register can take many forms, including an entry in a project management tool or part of an integrated register of risks, actions, decisions, assumptions and issues.",
       "quote": "A risk register can take a number of formats, including: a document, spreadsheet or database sticky notes on a wall chart a stand-alone register or a carry-forward in the minutes of progress review meetings an entry in a project management tool a part of an integrated project register for all risks, actions, decisions, assumptions, issues, lessons, etc.",
-      "citations": [{"title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.4", "author": "AXELOS", "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)", "date": "2017", "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing Successful Projects with PRINCE2, 2017 edition, section A.25.4",
+          "author": "AXELOS",
+          "publisher": "TSO (The Stationery Office) for AXELOS Limited (copy hosted by HSE University)",
+          "date": "2017",
+          "url": "https://pm.hse.ru/mirror/pubs/share/562398363.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "method owner's manual",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 2017 risk register format",
-      "trust": {"score": 72, "basis": "PRINCE2 manual read from a university mirror; corroborated by Atlassian's advice to build the RAID log in Jira and by GitHub's custom issue types."},
+      "trust": {
+        "score": 72,
+        "basis": "PRINCE2 manual read from a university mirror; corroborated by Atlassian's advice to build the RAID log in Jira and by GitHub's custom issue types."
+      },
       "independence": "multi-independent"
     },
     {
@@ -632,11 +1225,23 @@
       "question": "platform-guidelines",
       "claim": "PMBOK 8 defines contingent responses as strategies carried out only when a specific trigger condition occurs, so no effort is spent until needed.",
       "quote": "Contingent response strategies. These risk strategies are intentionally designed for implementation only if one or more specific trigger conditions occur.",
-      "citations": [{"title": "PMBOK Guide Eighth Edition errata (second printing)", "author": "Project Management Institute", "publisher": "Project Management Institute", "date": "n.d.", "url": "https://www.pmi.org/-/media/pmi/documents/public/pdf/pmbok-standards/pg8-errata---second-printing.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "PMBOK Guide Eighth Edition errata (second printing)",
+          "author": "Project Management Institute",
+          "publisher": "Project Management Institute",
+          "date": "n.d.",
+          "url": "https://www.pmi.org/-/media/pmi/documents/public/pdf/pmbok-standards/pg8-errata---second-printing.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standards body publication",
       "generated_by": "grow-cookbook research agent",
       "query": "PMBOK Guide eighth edition errata risk contingent response",
-      "trust": {"score": 70, "basis": "PMI's own published corrected text of PMBOK 8 (authority), but an errata sheet rather than the full guide; corroborated independently by PRINCE2's contingent plans."},
+      "trust": {
+        "score": 70,
+        "basis": "PMI's own published corrected text of PMBOK 8 (authority), but an errata sheet rather than the full guide; corroborated independently by PRINCE2's contingent plans."
+      },
       "independence": "multi-independent"
     },
     {
@@ -644,11 +1249,23 @@
       "question": "platform-guidelines",
       "claim": "PMBOK 8 names mitigate, avoid, transfer, accept and escalate as threat responses, and enhance, exploit, share, accept and escalate for opportunities.",
       "quote": "For threats: You can use mitigation, avoidance, transference, acceptance, or escalation. For opportunities: You can look at enhancement, exploiting, sharing, acceptance, or escalation.",
-      "citations": [{"title": "Inside PMBOK 8: Risk Performance Domain", "author": "William Meller", "publisher": "Project Management Compass (Substack)", "date": "2026-05-18", "url": "https://projectmanagementcompass.substack.com/p/inside-pmbok-8-risk-performance-domain", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Inside PMBOK 8: Risk Performance Domain",
+          "author": "William Meller",
+          "publisher": "Project Management Compass (Substack)",
+          "date": "2026-05-18",
+          "url": "https://projectmanagementcompass.substack.com/p/inside-pmbok-8-risk-performance-domain",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "secondary summary of a standard",
       "generated_by": "grow-cookbook research agent",
       "query": "PMBOK 8 risk performance domain threat responses escalate",
-      "trust": {"score": 42, "basis": "Secondary source: a practitioner's summary of PMBOK 8, used because PMI's core text is paywalled; the response set is consistent with PRINCE2 and ISO 31000, which corroborate a defined set but not the escalate option itself."},
+      "trust": {
+        "score": 42,
+        "basis": "Secondary source: a practitioner's summary of PMBOK 8, used because PMI's core text is paywalled; the response set is consistent with PRINCE2 and ISO 31000, which corroborate a defined set but not the escalate option itself."
+      },
       "independence": "single"
     },
     {
@@ -656,11 +1273,23 @@
       "question": "known-solutions",
       "claim": "Linear marks a project's or initiative's state with a health indicator of on track, at risk or off track.",
       "quote": "Select a health indicator— On track, At risk, or Off track —to represent the current state of the Initiative or Project.",
-      "citations": [{"title": "Updates", "author": "Linear", "publisher": "Linear", "date": "n.d.", "url": "https://linear.app/docs/initiative-and-project-updates", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Updates",
+          "author": "Linear",
+          "publisher": "Linear",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/initiative-and-project-updates",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "product documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Linear project updates health on track at risk off track docs",
-      "trust": {"score": 60, "basis": "The tracker's own documentation (authority for its product); undated; a product fact with no independent source needed beyond the product."},
+      "trust": {
+        "score": 60,
+        "basis": "The tracker's own documentation (authority for its product); undated; a product fact with no independent source needed beyond the product."
+      },
       "independence": "single"
     },
     {
@@ -668,11 +1297,23 @@
       "question": "known-solutions",
       "claim": "Linear shows when an in-progress project is overdue for its update, so a stale record is visible.",
       "quote": "When project update reminders are enabled, in-progress projects that are overdue for updates will reflect this for easier monitoring.",
-      "citations": [{"title": "Updates", "author": "Linear", "publisher": "Linear", "date": "n.d.", "url": "https://linear.app/docs/initiative-and-project-updates", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Updates",
+          "author": "Linear",
+          "publisher": "Linear",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/initiative-and-project-updates",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "product documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Linear project updates health on track at risk off track docs",
-      "trust": {"score": 58, "basis": "The tracker's own documentation; undated; product fact about projects, applied to risk records by analogy."},
+      "trust": {
+        "score": 58,
+        "basis": "The tracker's own documentation; undated; product fact about projects, applied to risk records by analogy."
+      },
       "independence": "single"
     },
     {
@@ -680,11 +1321,23 @@
       "question": "known-solutions",
       "claim": "Linear keeps the history of every update and change to a project or initiative.",
       "quote": "Visit the updates tab to see the history of all updates and changes to a project or initiative.",
-      "citations": [{"title": "Updates", "author": "Linear", "publisher": "Linear", "date": "n.d.", "url": "https://linear.app/docs/initiative-and-project-updates", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Updates",
+          "author": "Linear",
+          "publisher": "Linear",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/initiative-and-project-updates",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "product documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Linear project updates health on track at risk off track docs",
-      "trust": {"score": 56, "basis": "The tracker's own documentation; undated; corroborates PRINCE2's status-and-history register as a tool capability."},
+      "trust": {
+        "score": 56,
+        "basis": "The tracker's own documentation; undated; corroborates PRINCE2's status-and-history register as a tool capability."
+      },
       "independence": "multi-independent"
     },
     {
@@ -692,11 +1345,23 @@
       "question": "known-solutions",
       "claim": "GitHub lets an organisation define its own issue types beyond task, bug and feature, so a risk can be its own type.",
       "quote": "You can create up to 25 issue types that you can apply to issues",
-      "citations": [{"title": "Managing issue types in an organization", "author": "GitHub", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing issue types in an organization",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "product documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "GitHub issue types organization custom",
-      "trust": {"score": 62, "basis": "The tracker's own documentation; undated; product fact; corroborated as a pattern by Jira's customisable work types."},
+      "trust": {
+        "score": 62,
+        "basis": "The tracker's own documentation; undated; product fact; corroborated as a pattern by Jira's customisable work types."
+      },
       "independence": "multi-independent"
     },
     {
@@ -704,11 +1369,23 @@
       "question": "known-solutions",
       "claim": "GitHub issue fields add structured metadata such as priority, effort or impact to issues, instead of labels or free text.",
       "quote": "Instead of relying on labels or free-text workarounds, you can create fields like priority, effort, impact",
-      "citations": [{"title": "Managing issue fields in your organization", "author": "GitHub", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields-in-your-organization", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Managing issue fields in your organization",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields-in-your-organization",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "product documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "GitHub issue fields organization priority impact",
-      "trust": {"score": 60, "basis": "The tracker's own documentation; undated; product fact."},
+      "trust": {
+        "score": 60,
+        "basis": "The tracker's own documentation; undated; product fact."
+      },
       "independence": "single"
     },
     {
@@ -716,11 +1393,23 @@
       "question": "known-solutions",
       "claim": "Jira lets a team add or customise work types to match its project management method, so a risk can be a work type of its own.",
       "quote": "You can customize your work types to match any method of project management you want.",
-      "citations": [{"title": "Set up work types in team-managed projects", "author": "Atlassian", "publisher": "Atlassian Support (Jira Software Cloud documentation)", "date": "n.d.", "url": "https://confluence.atlassian.com/jirasoftwarecloud/set-up-issue-types-in-team-managed-projects-949233753.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Set up work types in team-managed projects",
+          "author": "Atlassian",
+          "publisher": "Atlassian Support (Jira Software Cloud documentation)",
+          "date": "n.d.",
+          "url": "https://confluence.atlassian.com/jirasoftwarecloud/set-up-issue-types-in-team-managed-projects-949233753.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "product documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Jira custom issue type risk register team-managed project",
-      "trust": {"score": 58, "basis": "The tracker's own documentation; undated; product fact; corroborated as a pattern by GitHub's custom issue types."},
+      "trust": {
+        "score": 58,
+        "basis": "The tracker's own documentation; undated; product fact; corroborated as a pattern by GitHub's custom issue types."
+      },
       "independence": "multi-independent"
     },
     {
@@ -728,11 +1417,23 @@
       "question": "known-solutions",
       "claim": "Atlassian advises building the RAID log in the team's tracker so everyone works from real project activity.",
       "quote": "Constructing the RAID log in a platform like Jira ensures everyone is up to date on real project activity rather than relying on isolated conversations.",
-      "citations": [{"title": "RAID Log Explained", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/agile/project-management/raid-log", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "RAID Log Explained",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/agile/project-management/raid-log",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Atlassian RAID log risks assumptions issues dependencies template",
-      "trust": {"score": 50, "basis": "Vendor practice guide promoting its own product, so authority is limited; corroborated by PRINCE2's register formats (an entry in a project management tool)."},
+      "trust": {
+        "score": 50,
+        "basis": "Vendor practice guide promoting its own product, so authority is limited; corroborated by PRINCE2's register formats (an entry in a project management tool)."
+      },
       "independence": "multi-independent"
     },
     {
@@ -740,11 +1441,23 @@
       "question": "known-solutions",
       "claim": "A RAID log tracks risks, assumptions, issues and dependencies side by side, each entry with an owner, a due date and a status.",
       "quote": "Each category is tracked in its own column, with entries assigned to an owner and given a due date and a status.",
-      "citations": [{"title": "RAID Log Explained", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/agile/project-management/raid-log", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "RAID Log Explained",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/agile/project-management/raid-log",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Atlassian RAID log risks assumptions issues dependencies template",
-      "trust": {"score": 52, "basis": "Vendor practice guide; undated; corroborated by PRINCE2's integrated register and status field."},
+      "trust": {
+        "score": 52,
+        "basis": "Vendor practice guide; undated; corroborated by PRINCE2's integrated register and status field."
+      },
       "independence": "multi-independent"
     },
     {
@@ -752,11 +1465,23 @@
       "question": "known-solutions",
       "claim": "Each RAID log entry has a designated owner who tracks its progress.",
       "quote": "Each entry needs a designated owner who will track its progress.",
-      "citations": [{"title": "RAID Log Explained", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/agile/project-management/raid-log", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "RAID Log Explained",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/agile/project-management/raid-log",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Atlassian RAID log risks assumptions issues dependencies template",
-      "trust": {"score": 54, "basis": "Vendor practice guide; corroborated by PRINCE2's single risk owner."},
+      "trust": {
+        "score": 54,
+        "basis": "Vendor practice guide; corroborated by PRINCE2's single risk owner."
+      },
       "independence": "multi-independent"
     },
     {
@@ -764,11 +1489,23 @@
       "question": "known-solutions",
       "claim": "Newly discovered risks are documented in the log as they occur, with the log reviewed in status meetings, steering discussions or sprint planning.",
       "quote": "Review the entries during project status meetings, steering committee discussions, or sprint planning sessions. New information, shifting timelines, or newly discovered risks should be documented as they occur.",
-      "citations": [{"title": "RAID Log Explained", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/agile/project-management/raid-log", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "RAID Log Explained",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/agile/project-management/raid-log",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Atlassian RAID log risks assumptions issues dependencies template",
-      "trust": {"score": 56, "basis": "Vendor practice guide; corroborated by PRINCE2's capture as soon as identified and its progress-review check."},
+      "trust": {
+        "score": 56,
+        "basis": "Vendor practice guide; corroborated by PRINCE2's capture as soon as identified and its progress-review check."
+      },
       "independence": "multi-independent"
     },
     {
@@ -776,11 +1513,23 @@
       "question": "known-solutions",
       "claim": "In a RAID log, issues differ from risks in that they already affect the project and need immediate attention.",
       "quote": "Unlike risks, issues require immediate attention because they are already impacting the project.",
-      "citations": [{"title": "RAID Log Explained", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/agile/project-management/raid-log", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "RAID Log Explained",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/agile/project-management/raid-log",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Atlassian RAID log risks assumptions issues dependencies template",
-      "trust": {"score": 56, "basis": "Vendor practice guide; corroborated by PRINCE2's definition of an issue."},
+      "trust": {
+        "score": 56,
+        "basis": "Vendor practice guide; corroborated by PRINCE2's definition of an issue."
+      },
       "independence": "multi-independent"
     },
     {
@@ -788,11 +1537,23 @@
       "question": "known-solutions",
       "claim": "Atlassian's risk register gives each risk an ID and name so it can be tracked through the project.",
       "quote": "There are four key components of a risk register: Risk identification : Assigning an ID number and name helps track the risk throughout the project timeline .",
-      "citations": [{"title": "What is a Risk Register? [+How to Create One]", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/work-management/project-management/risk-register", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "What is a Risk Register? [+How to Create One]",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/work-management/project-management/risk-register",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Atlassian risk register components owner review meeting",
-      "trust": {"score": 54, "basis": "Vendor practice guide; corroborated by PRINCE2's unique risk identifier."},
+      "trust": {
+        "score": 54,
+        "basis": "Vendor practice guide; corroborated by PRINCE2's unique risk identifier."
+      },
       "independence": "multi-independent"
     },
     {
@@ -800,11 +1561,23 @@
       "question": "known-solutions",
       "claim": "Atlassian's register assigns a knowledgeable owner responsible for the risk and its response plan.",
       "quote": "Risk ownership : Assign a knowledgeable owner responsible for the overall risk, including the response plan.",
-      "citations": [{"title": "What is a Risk Register? [+How to Create One]", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/work-management/project-management/risk-register", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "What is a Risk Register? [+How to Create One]",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/work-management/project-management/risk-register",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Atlassian risk register components owner review meeting",
-      "trust": {"score": 56, "basis": "Vendor practice guide; corroborated by PRINCE2's owner who is most capable of managing the risk."},
+      "trust": {
+        "score": 56,
+        "basis": "Vendor practice guide; corroborated by PRINCE2's owner who is most capable of managing the risk."
+      },
       "independence": "multi-independent"
     },
     {
@@ -812,11 +1585,23 @@
       "question": "known-solutions",
       "claim": "Atlassian scores a risk by multiplying its probability by its impact and ranks the highest first.",
       "quote": "Finally, calculate the risk score by multiplying the probability by the impact.",
-      "citations": [{"title": "What is a Risk Register? [+How to Create One]", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/work-management/project-management/risk-register", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "What is a Risk Register? [+How to Create One]",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/work-management/project-management/risk-register",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Atlassian risk register probability impact score",
-      "trust": {"score": 56, "basis": "Vendor practice guide; corroborated by PRINCE2's probability impact grid, which also scores probability times impact."},
+      "trust": {
+        "score": 56,
+        "basis": "Vendor practice guide; corroborated by PRINCE2's probability impact grid, which also scores probability times impact."
+      },
       "independence": "multi-independent"
     },
     {
@@ -824,11 +1609,23 @@
       "question": "known-solutions",
       "claim": "ROAM boards sort project risks into four categories: resolved, owned, accepted and mitigated.",
       "quote": "ROAM Boards are a simple visualization for categorizing project or program risks into four categories: R esolved O wned A ccepted M itigated",
-      "citations": [{"title": "ROAM Boards", "author": "Will McKinley and Matt Napiorkowski", "publisher": "Open Practice Library", "date": "2021-03-24", "url": "https://openpracticelibrary.com/practice/roam-boards/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ROAM Boards",
+          "author": "Will McKinley and Matt Napiorkowski",
+          "publisher": "Open Practice Library",
+          "date": "2021-03-24",
+          "url": "https://openpracticelibrary.com/practice/roam-boards/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "practice library entry",
       "generated_by": "grow-cookbook research agent",
       "query": "ROAM board risks resolved owned accepted mitigated practice",
-      "trust": {"score": 48, "basis": "Secondary source: a community practice library, used because SAFe's own ROAM text was not publicly fetchable; corroborated by PTC's account of ROAM under SAFe."},
+      "trust": {
+        "score": 48,
+        "basis": "Secondary source: a community practice library, used because SAFe's own ROAM text was not publicly fetchable; corroborated by PTC's account of ROAM under SAFe."
+      },
       "independence": "multi-independent"
     },
     {
@@ -836,11 +1633,23 @@
       "question": "known-solutions",
       "claim": "A ROAM board prefers a single owner per risk, so someone keeps track of it.",
       "quote": "A single owner is preferred to limit the chance that no one keeps track of the work.",
-      "citations": [{"title": "ROAM Boards", "author": "Will McKinley and Matt Napiorkowski", "publisher": "Open Practice Library", "date": "2021-03-24", "url": "https://openpracticelibrary.com/practice/roam-boards/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ROAM Boards",
+          "author": "Will McKinley and Matt Napiorkowski",
+          "publisher": "Open Practice Library",
+          "date": "2021-03-24",
+          "url": "https://openpracticelibrary.com/practice/roam-boards/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "practice library entry",
       "generated_by": "grow-cookbook research agent",
       "query": "ROAM board risks resolved owned accepted mitigated practice",
-      "trust": {"score": 50, "basis": "Secondary community source; corroborated by PRINCE2's one owner per risk."},
+      "trust": {
+        "score": 50,
+        "basis": "Secondary community source; corroborated by PRINCE2's one owner per risk."
+      },
       "independence": "multi-independent"
     },
     {
@@ -848,11 +1657,23 @@
       "question": "known-solutions",
       "claim": "Grouping related risk cards lets a team eliminate duplicates before categorising them.",
       "quote": "Use affinity mapping to place related cards together or eliminate duplicates base on the team's feedback.",
-      "citations": [{"title": "ROAM Boards", "author": "Will McKinley and Matt Napiorkowski", "publisher": "Open Practice Library", "date": "2021-03-24", "url": "https://openpracticelibrary.com/practice/roam-boards/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ROAM Boards",
+          "author": "Will McKinley and Matt Napiorkowski",
+          "publisher": "Open Practice Library",
+          "date": "2021-03-24",
+          "url": "https://openpracticelibrary.com/practice/roam-boards/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "practice library entry",
       "generated_by": "grow-cookbook research agent",
       "query": "ROAM board risks resolved owned accepted mitigated practice",
-      "trust": {"score": 44, "basis": "Secondary community source; corroborated by ILX's warning against duplicated risks."},
+      "trust": {
+        "score": 44,
+        "basis": "Secondary community source; corroborated by ILX's warning against duplicated risks."
+      },
       "independence": "multi-independent"
     },
     {
@@ -860,11 +1681,23 @@
       "question": "known-solutions",
       "claim": "For an accepted or mitigated risk, the reason it is accepted or how it is mitigated is recorded.",
       "quote": "For both the Accepted and Mitigated cards an explanation should be recorded of the reason this risk is being accepted at this time or how it is being mitigated.",
-      "citations": [{"title": "ROAM Boards", "author": "Will McKinley and Matt Napiorkowski", "publisher": "Open Practice Library", "date": "2021-03-24", "url": "https://openpracticelibrary.com/practice/roam-boards/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ROAM Boards",
+          "author": "Will McKinley and Matt Napiorkowski",
+          "publisher": "Open Practice Library",
+          "date": "2021-03-24",
+          "url": "https://openpracticelibrary.com/practice/roam-boards/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "practice library entry",
       "generated_by": "grow-cookbook research agent",
       "query": "ROAM board risks resolved owned accepted mitigated practice",
-      "trust": {"score": 48, "basis": "Secondary community source; corroborated by ISO 31000's treatment plan, which records the rationale for the option chosen."},
+      "trust": {
+        "score": 48,
+        "basis": "Secondary community source; corroborated by ISO 31000's treatment plan, which records the rationale for the option chosen."
+      },
       "independence": "multi-independent"
     },
     {
@@ -872,11 +1705,23 @@
       "question": "known-solutions",
       "claim": "A ROAM board is kept up on a weekly or fortnightly cadence, such as at sprint planning or backlog refinement.",
       "quote": "Lastly, the team should now have a way to keep up with the risks on a weekly or bi-weekly cadence.",
-      "citations": [{"title": "ROAM Boards", "author": "Will McKinley and Matt Napiorkowski", "publisher": "Open Practice Library", "date": "2021-03-24", "url": "https://openpracticelibrary.com/practice/roam-boards/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ROAM Boards",
+          "author": "Will McKinley and Matt Napiorkowski",
+          "publisher": "Open Practice Library",
+          "date": "2021-03-24",
+          "url": "https://openpracticelibrary.com/practice/roam-boards/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "practice library entry",
       "generated_by": "grow-cookbook research agent",
       "query": "ROAM board risks resolved owned accepted mitigated practice",
-      "trust": {"score": 42, "basis": "Secondary community source; its interval differs from the NAO's monthly example and PRINCE2's stage ends, so the interval itself is not corroborated."},
+      "trust": {
+        "score": 22,
+        "basis": "Secondary community source; its interval differs from the NAO's monthly example and PRINCE2's stage ends, so the interval itself is not corroborated. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote supports only the weekly or bi-weekly cadence. The claim's \"such as at sprint planning or backlog refinement\" comes from the next sentence, \"This could be done during sprint planning or backlog refinement or even during scrum of scrums…\", which the quote omits. Extending the quote would fix this; lowered 42->22."
+      },
       "independence": "single"
     },
     {
@@ -884,11 +1729,23 @@
       "question": "known-solutions",
       "claim": "Under ROAM, a risk is resolved, and so closed, once the participants agree it is no longer a concern.",
       "quote": "Resolved: Participants can agree that the risk is no longer a concern and can therefore be disregarded.",
-      "citations": [{"title": "ROAM & Risk Management Under SAFe", "author": "PTC", "publisher": "PTC", "date": "2024-10-30", "url": "https://www.ptc.com/en/blogs/alm/roam-risk-management", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ROAM & Risk Management Under SAFe",
+          "author": "PTC",
+          "publisher": "PTC",
+          "date": "2024-10-30",
+          "url": "https://www.ptc.com/en/blogs/alm/roam-risk-management",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor blog",
       "generated_by": "grow-cookbook research agent",
       "query": "SAFe ROAM risks resolved owned accepted mitigated PI planning",
-      "trust": {"score": 42, "basis": "Secondary source: a tool vendor's blog explaining SAFe's ROAM, used because SAFe's own text was not fetchable; corroborated by PRINCE2's active-or-closed status."},
+      "trust": {
+        "score": 42,
+        "basis": "Secondary source: a tool vendor's blog explaining SAFe's ROAM, used because SAFe's own text was not fetchable; corroborated by PRINCE2's active-or-closed status."
+      },
       "independence": "multi-independent"
     },
     {
@@ -896,11 +1753,23 @@
       "question": "experts-view",
       "claim": "The UK's public auditor finds that risk registers need to be up to date and reflect the risks that matter most.",
       "quote": "Risk registers are central to reporting and communicating risks in government – they need to be up to date and reflect the risks of most importance to the organisation.",
-      "citations": [{"title": "Good practice guide: Overcoming challenges to managing risks in government", "author": "National Audit Office", "publisher": "National Audit Office (UK)", "date": "2023-12", "url": "https://www.nao.org.uk/wp-content/uploads/2023/12/overcoming-challenges-to-managing-risks-in-government.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Good practice guide: Overcoming challenges to managing risks in government",
+          "author": "National Audit Office",
+          "publisher": "National Audit Office (UK)",
+          "date": "2023-12",
+          "url": "https://www.nao.org.uk/wp-content/uploads/2023/12/overcoming-challenges-to-managing-risks-in-government.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "audit body good-practice guide",
       "generated_by": "grow-cookbook research agent",
       "query": "National Audit Office good practice guide managing risks risk registers",
-      "trust": {"score": 76, "basis": "Independent public audit body's good-practice guide drawn from its audits (authority, transparency); recent; corroborated by Atlassian (keep the register current)."},
+      "trust": {
+        "score": 76,
+        "basis": "Independent public audit body's good-practice guide drawn from its audits (authority, transparency); recent; corroborated by Atlassian (keep the register current)."
+      },
       "independence": "multi-independent"
     },
     {
@@ -908,11 +1777,23 @@
       "question": "experts-view",
       "claim": "Registers should be robust living documents that reflect the significant risks.",
       "quote": "Ensure risk registers are robust and 'living documents' that reflect significant risks",
-      "citations": [{"title": "Good practice guide: Overcoming challenges to managing risks in government", "author": "National Audit Office", "publisher": "National Audit Office (UK)", "date": "2023-12", "url": "https://www.nao.org.uk/wp-content/uploads/2023/12/overcoming-challenges-to-managing-risks-in-government.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Good practice guide: Overcoming challenges to managing risks in government",
+          "author": "National Audit Office",
+          "publisher": "National Audit Office (UK)",
+          "date": "2023-12",
+          "url": "https://www.nao.org.uk/wp-content/uploads/2023/12/overcoming-challenges-to-managing-risks-in-government.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "audit body good-practice guide",
       "generated_by": "grow-cookbook research agent",
       "query": "National Audit Office good practice guide managing risks risk registers",
-      "trust": {"score": 74, "basis": "Independent audit body's guide; corroborated by Atlassian's warning about information overload in a RAID log."},
+      "trust": {
+        "score": 74,
+        "basis": "Independent audit body's guide; corroborated by Atlassian's warning about information overload in a RAID log."
+      },
       "independence": "multi-independent"
     },
     {
@@ -920,11 +1801,23 @@
       "question": "experts-view",
       "claim": "Good practice is clear ownership and accountability for each risk.",
       "quote": "Have clear ownership and accountability for risks",
-      "citations": [{"title": "Good practice guide: Overcoming challenges to managing risks in government", "author": "National Audit Office", "publisher": "National Audit Office (UK)", "date": "2023-12", "url": "https://www.nao.org.uk/wp-content/uploads/2023/12/overcoming-challenges-to-managing-risks-in-government.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Good practice guide: Overcoming challenges to managing risks in government",
+          "author": "National Audit Office",
+          "publisher": "National Audit Office (UK)",
+          "date": "2023-12",
+          "url": "https://www.nao.org.uk/wp-content/uploads/2023/12/overcoming-challenges-to-managing-risks-in-government.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "audit body good-practice guide",
       "generated_by": "grow-cookbook research agent",
       "query": "National Audit Office good practice guide managing risks risk registers",
-      "trust": {"score": 76, "basis": "Independent audit body's guide; corroborated by PRINCE2 and ROAM's single owner."},
+      "trust": {
+        "score": 76,
+        "basis": "Independent audit body's guide; corroborated by PRINCE2 and ROAM's single owner."
+      },
       "independence": "multi-independent"
     },
     {
@@ -932,11 +1825,23 @@
       "question": "experts-view",
       "claim": "Practitioners name the lack of accountability for risks, and so of ownership to act, as a common reason risk actions fail.",
       "quote": "Leaders and practitioners suggested that one of the reasons is the lack of accountability for risks, resulting in a lack of ownership to take actions.",
-      "citations": [{"title": "Good practice guide: Overcoming challenges to managing risks in government", "author": "National Audit Office", "publisher": "National Audit Office (UK)", "date": "2023-12", "url": "https://www.nao.org.uk/wp-content/uploads/2023/12/overcoming-challenges-to-managing-risks-in-government.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Good practice guide: Overcoming challenges to managing risks in government",
+          "author": "National Audit Office",
+          "publisher": "National Audit Office (UK)",
+          "date": "2023-12",
+          "url": "https://www.nao.org.uk/wp-content/uploads/2023/12/overcoming-challenges-to-managing-risks-in-government.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "audit body good-practice guide",
       "generated_by": "grow-cookbook research agent",
       "query": "National Audit Office good practice guide managing risks risk registers",
-      "trust": {"score": 72, "basis": "Independent audit body reporting what leaders and practitioners told it (qualitative, no sample stated); corroborated by ILX's 'lack of accountability'."},
+      "trust": {
+        "score": 72,
+        "basis": "Independent audit body reporting what leaders and practitioners told it (qualitative, no sample stated); corroborated by ILX's 'lack of accountability'."
+      },
       "independence": "multi-independent"
     },
     {
@@ -944,11 +1849,23 @@
       "question": "experts-view",
       "claim": "Clear ownership matters most for complex risks that span parts of the organisation or delivery partners.",
       "quote": "It is particularly important to have clarity of ownership for complex risks that involve different aspects of the organisation or other delivery partners.",
-      "citations": [{"title": "Good practice guide: Overcoming challenges to managing risks in government", "author": "National Audit Office", "publisher": "National Audit Office (UK)", "date": "2023-12", "url": "https://www.nao.org.uk/wp-content/uploads/2023/12/overcoming-challenges-to-managing-risks-in-government.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Good practice guide: Overcoming challenges to managing risks in government",
+          "author": "National Audit Office",
+          "publisher": "National Audit Office (UK)",
+          "date": "2023-12",
+          "url": "https://www.nao.org.uk/wp-content/uploads/2023/12/overcoming-challenges-to-managing-risks-in-government.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "audit body good-practice guide",
       "generated_by": "grow-cookbook research agent",
       "query": "National Audit Office good practice guide managing risks risk registers",
-      "trust": {"score": 70, "basis": "Independent audit body's guide; corroborated in part by PTC's escalation of multi-team risks to the program level."},
+      "trust": {
+        "score": 70,
+        "basis": "Independent audit body's guide; corroborated in part by PTC's escalation of multi-team risks to the program level."
+      },
       "independence": "multi-independent"
     },
     {
@@ -956,11 +1873,23 @@
       "question": "experts-view",
       "claim": "Good practice is clear criteria for escalating risks that fall outside appetite or tolerance.",
       "quote": "Have clear criteria for escalating risks that fall outside of appetite or tolerance",
-      "citations": [{"title": "Good practice guide: Overcoming challenges to managing risks in government", "author": "National Audit Office", "publisher": "National Audit Office (UK)", "date": "2023-12", "url": "https://www.nao.org.uk/wp-content/uploads/2023/12/overcoming-challenges-to-managing-risks-in-government.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Good practice guide: Overcoming challenges to managing risks in government",
+          "author": "National Audit Office",
+          "publisher": "National Audit Office (UK)",
+          "date": "2023-12",
+          "url": "https://www.nao.org.uk/wp-content/uploads/2023/12/overcoming-challenges-to-managing-risks-in-government.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "audit body good-practice guide",
       "generated_by": "grow-cookbook research agent",
       "query": "National Audit Office good practice guide managing risks risk registers",
-      "trust": {"score": 78, "basis": "Independent audit body's guide; corroborated by the Orange Book (agreed criteria) and PRINCE2 (escalate beyond tolerance)."},
+      "trust": {
+        "score": 78,
+        "basis": "Independent audit body's guide; corroborated by the Orange Book (agreed criteria) and PRINCE2 (escalate beyond tolerance)."
+      },
       "independence": "multi-independent"
     },
     {
@@ -968,11 +1897,23 @@
       "question": "experts-view",
       "claim": "In one audited programme the register is updated monthly after reviews with each workstream lead, and risks over tolerance are flagged for escalation.",
       "quote": "The central risk register is updated monthly following risk reviews with each workstream lead where ongoing risks are discussed, and risks which exceed tolerance levels are flagged for escalation with senior leaders.",
-      "citations": [{"title": "Good practice guide: Overcoming challenges to managing risks in government", "author": "National Audit Office", "publisher": "National Audit Office (UK)", "date": "2023-12", "url": "https://www.nao.org.uk/wp-content/uploads/2023/12/overcoming-challenges-to-managing-risks-in-government.pdf", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Good practice guide: Overcoming challenges to managing risks in government",
+          "author": "National Audit Office",
+          "publisher": "National Audit Office (UK)",
+          "date": "2023-12",
+          "url": "https://www.nao.org.uk/wp-content/uploads/2023/12/overcoming-challenges-to-managing-risks-in-government.pdf",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "audit body good-practice guide",
       "generated_by": "grow-cookbook research agent",
       "query": "National Audit Office good practice guide managing risks risk registers",
-      "trust": {"score": 62, "basis": "Independent audit body describing one example; the practice of a planned review with escalation is corroborated by PRINCE2, but the monthly interval is one case, not a recommendation."},
+      "trust": {
+        "score": 62,
+        "basis": "Independent audit body describing one example; the practice of a planned review with escalation is corroborated by PRINCE2, but the monthly interval is one case, not a recommendation."
+      },
       "independence": "single"
     },
     {
@@ -980,11 +1921,23 @@
       "question": "experts-view",
       "claim": "A common register mistake is vague or duplicated entries; each risk should be specific and distinct.",
       "quote": "Vague or duplicated risks: Ambiguous entries make it hard to assess ownership or action, so, risks should be specific and distinct, not repeated in slightly different forms",
-      "citations": [{"title": "The risk register: What to include (and what to avoid)", "author": "ILX Group", "publisher": "PRINCE2.com (ILX Group)", "date": "2025-11-11", "url": "https://www.prince2.com/uk/blog/the-risk-register-what-to-include-and-what-to-avoid", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The risk register: What to include (and what to avoid)",
+          "author": "ILX Group",
+          "publisher": "PRINCE2.com (ILX Group)",
+          "date": "2025-11-11",
+          "url": "https://www.prince2.com/uk/blog/the-risk-register-what-to-include-and-what-to-avoid",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "training provider article",
       "generated_by": "grow-cookbook research agent",
       "query": "risk register what to include and what to avoid common mistakes",
-      "trust": {"score": 46, "basis": "Secondary source: a PRINCE2 training provider's practitioner article, used because no primary names this mistake; corroborated by the Open Practice Library's duplicate elimination."},
+      "trust": {
+        "score": 46,
+        "basis": "Secondary source: a PRINCE2 training provider's practitioner article, used because no primary names this mistake; corroborated by the Open Practice Library's duplicate elimination."
+      },
       "independence": "multi-independent"
     },
     {
@@ -992,11 +1945,23 @@
       "question": "experts-view",
       "claim": "A scoring model that needs too much interpretation is maintained inconsistently; keep scoring simple.",
       "quote": "Overly complex scoring systems: If the scoring model requires excessive interpretation, it's less likely to be maintained consistently, so keep it simple to encourage engagement",
-      "citations": [{"title": "The risk register: What to include (and what to avoid)", "author": "ILX Group", "publisher": "PRINCE2.com (ILX Group)", "date": "2025-11-11", "url": "https://www.prince2.com/uk/blog/the-risk-register-what-to-include-and-what-to-avoid", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The risk register: What to include (and what to avoid)",
+          "author": "ILX Group",
+          "publisher": "PRINCE2.com (ILX Group)",
+          "date": "2025-11-11",
+          "url": "https://www.prince2.com/uk/blog/the-risk-register-what-to-include-and-what-to-avoid",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "training provider article",
       "generated_by": "grow-cookbook research agent",
       "query": "risk register what to include and what to avoid common mistakes",
-      "trust": {"score": 44, "basis": "Secondary practitioner article; corroborated in part by PMBOK 8's tailoring (secondary) that not every project needs quantitative analysis."},
+      "trust": {
+        "score": 44,
+        "basis": "Secondary practitioner article; corroborated in part by PMBOK 8's tailoring (secondary) that not every project needs quantitative analysis."
+      },
       "independence": "multi-independent"
     },
     {
@@ -1004,11 +1969,23 @@
       "question": "experts-view",
       "claim": "A register left static is a common failure; reviews should be built into stage boundaries, board meetings or team reviews.",
       "quote": "Static records: Reviews should be built into stage boundaries, project board meetings, or team reviews",
-      "citations": [{"title": "The risk register: What to include (and what to avoid)", "author": "ILX Group", "publisher": "PRINCE2.com (ILX Group)", "date": "2025-11-11", "url": "https://www.prince2.com/uk/blog/the-risk-register-what-to-include-and-what-to-avoid", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The risk register: What to include (and what to avoid)",
+          "author": "ILX Group",
+          "publisher": "PRINCE2.com (ILX Group)",
+          "date": "2025-11-11",
+          "url": "https://www.prince2.com/uk/blog/the-risk-register-what-to-include-and-what-to-avoid",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "training provider article",
       "generated_by": "grow-cookbook research agent",
       "query": "risk register what to include and what to avoid common mistakes",
-      "trust": {"score": 48, "basis": "Secondary practitioner article; corroborated by PRINCE2's timing of risk activities and ISO 31000's planned review."},
+      "trust": {
+        "score": 48,
+        "basis": "Secondary practitioner article; corroborated by PRINCE2's timing of risk activities and ISO 31000's planned review."
+      },
       "independence": "multi-independent"
     },
     {
@@ -1016,11 +1993,23 @@
       "question": "experts-view",
       "claim": "Each risk must have someone responsible for its management and escalation.",
       "quote": "Lack of accountability: Each risk must have someone responsible for its management and escalation",
-      "citations": [{"title": "The risk register: What to include (and what to avoid)", "author": "ILX Group", "publisher": "PRINCE2.com (ILX Group)", "date": "2025-11-11", "url": "https://www.prince2.com/uk/blog/the-risk-register-what-to-include-and-what-to-avoid", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The risk register: What to include (and what to avoid)",
+          "author": "ILX Group",
+          "publisher": "PRINCE2.com (ILX Group)",
+          "date": "2025-11-11",
+          "url": "https://www.prince2.com/uk/blog/the-risk-register-what-to-include-and-what-to-avoid",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "training provider article",
       "generated_by": "grow-cookbook research agent",
       "query": "risk register what to include and what to avoid common mistakes",
-      "trust": {"score": 48, "basis": "Secondary practitioner article; corroborated by the NAO's finding on lack of ownership and PRINCE2's owner field."},
+      "trust": {
+        "score": 48,
+        "basis": "Secondary practitioner article; corroborated by the NAO's finding on lack of ownership and PRINCE2's owner field."
+      },
       "independence": "multi-independent"
     },
     {
@@ -1028,11 +2017,23 @@
       "question": "experts-view",
       "claim": "A risk's status shows whether its response actions are complete, ongoing or pending, and whether its exposure has changed.",
       "quote": "Current status: Shows whether the response actions are complete, ongoing, or pending, and whether the risk exposure has changed",
-      "citations": [{"title": "The risk register: What to include (and what to avoid)", "author": "ILX Group", "publisher": "PRINCE2.com (ILX Group)", "date": "2025-11-11", "url": "https://www.prince2.com/uk/blog/the-risk-register-what-to-include-and-what-to-avoid", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The risk register: What to include (and what to avoid)",
+          "author": "ILX Group",
+          "publisher": "PRINCE2.com (ILX Group)",
+          "date": "2025-11-11",
+          "url": "https://www.prince2.com/uk/blog/the-risk-register-what-to-include-and-what-to-avoid",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "training provider article",
       "generated_by": "grow-cookbook research agent",
       "query": "risk register what to include and what to avoid common mistakes",
-      "trust": {"score": 46, "basis": "Secondary practitioner article; corroborated by PRINCE2 A.25.5 (status indicates whether action has been taken)."},
+      "trust": {
+        "score": 46,
+        "basis": "Secondary practitioner article; corroborated by PRINCE2 A.25.5 (status indicates whether action has been taken)."
+      },
       "independence": "multi-independent"
     },
     {
@@ -1040,11 +2041,23 @@
       "question": "experts-view",
       "claim": "The owner is accountable that the risk is managed; the actionee carries out the agreed response.",
       "quote": "Owner and actionee: The owner is accountable for ensuring the risk is managed; the actionee is responsible for carrying out the agreed response",
-      "citations": [{"title": "The risk register: What to include (and what to avoid)", "author": "ILX Group", "publisher": "PRINCE2.com (ILX Group)", "date": "2025-11-11", "url": "https://www.prince2.com/uk/blog/the-risk-register-what-to-include-and-what-to-avoid", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The risk register: What to include (and what to avoid)",
+          "author": "ILX Group",
+          "publisher": "PRINCE2.com (ILX Group)",
+          "date": "2025-11-11",
+          "url": "https://www.prince2.com/uk/blog/the-risk-register-what-to-include-and-what-to-avoid",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "training provider article",
       "generated_by": "grow-cookbook research agent",
       "query": "risk register what to include and what to avoid common mistakes",
-      "trust": {"score": 44, "basis": "Secondary practitioner article restating PRINCE2, so not independent of it; kept as a practitioner's emphasis."},
+      "trust": {
+        "score": 44,
+        "basis": "Secondary practitioner article restating PRINCE2, so not independent of it; kept as a practitioner's emphasis."
+      },
       "independence": "single"
     },
     {
@@ -1052,11 +2065,23 @@
       "question": "experts-view",
       "claim": "Registers that hold only threats miss opportunities such as cost savings or efficiency gains.",
       "quote": "Ignoring opportunities: Registers that focus only on negative risks miss chances to capture positive outcomes such as cost savings or efficiency gains",
-      "citations": [{"title": "The risk register: What to include (and what to avoid)", "author": "ILX Group", "publisher": "PRINCE2.com (ILX Group)", "date": "2025-11-11", "url": "https://www.prince2.com/uk/blog/the-risk-register-what-to-include-and-what-to-avoid", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The risk register: What to include (and what to avoid)",
+          "author": "ILX Group",
+          "publisher": "PRINCE2.com (ILX Group)",
+          "date": "2025-11-11",
+          "url": "https://www.prince2.com/uk/blog/the-risk-register-what-to-include-and-what-to-avoid",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "training provider article",
       "generated_by": "grow-cookbook research agent",
       "query": "risk register what to include and what to avoid common mistakes",
-      "trust": {"score": 46, "basis": "Secondary practitioner article; corroborated by PRINCE2's opportunity response categories and ISO 31000's option of taking a risk to pursue an opportunity."},
+      "trust": {
+        "score": 46,
+        "basis": "Secondary practitioner article; corroborated by PRINCE2's opportunity response categories and ISO 31000's option of taking a risk to pursue an opportunity."
+      },
       "independence": "multi-independent"
     },
     {
@@ -1064,11 +2089,23 @@
       "question": "experts-view",
       "claim": "The register should be visible, shared and actively discussed, not filed away until the next review.",
       "quote": "The risk register should be visible, shared, and actively discussed, not hidden in a folder until the next review.",
-      "citations": [{"title": "The risk register: What to include (and what to avoid)", "author": "ILX Group", "publisher": "PRINCE2.com (ILX Group)", "date": "2025-11-11", "url": "https://www.prince2.com/uk/blog/the-risk-register-what-to-include-and-what-to-avoid", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The risk register: What to include (and what to avoid)",
+          "author": "ILX Group",
+          "publisher": "PRINCE2.com (ILX Group)",
+          "date": "2025-11-11",
+          "url": "https://www.prince2.com/uk/blog/the-risk-register-what-to-include-and-what-to-avoid",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "training provider article",
       "generated_by": "grow-cookbook research agent",
       "query": "risk register what to include and what to avoid common mistakes",
-      "trust": {"score": 44, "basis": "Secondary practitioner article; corroborated by Atlassian's transparent record and its advice to keep the log in the shared tracker."},
+      "trust": {
+        "score": 44,
+        "basis": "Secondary practitioner article; corroborated by Atlassian's transparent record and its advice to keep the log in the shared tracker."
+      },
       "independence": "multi-independent"
     },
     {
@@ -1076,11 +2113,23 @@
       "question": "experts-view",
       "claim": "A log that is not updated regularly has to be reconstructed before it is useful again.",
       "quote": "If not updated regularly, the team may have to revisit old entries, clarify missing information, and reconcile outdated statuses before the log becomes useful again.",
-      "citations": [{"title": "RAID Log Explained", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/agile/project-management/raid-log", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "RAID Log Explained",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/agile/project-management/raid-log",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Atlassian RAID log risks assumptions issues dependencies template",
-      "trust": {"score": 52, "basis": "Vendor practice guide naming a drawback of its own recommended pattern; corroborated by the NAO's up-to-date registers."},
+      "trust": {
+        "score": 52,
+        "basis": "Vendor practice guide naming a drawback of its own recommended pattern; corroborated by the NAO's up-to-date registers."
+      },
       "independence": "multi-independent"
     },
     {
@@ -1088,11 +2137,23 @@
       "question": "experts-view",
       "claim": "Logging every small question or task buries the items that genuinely affect progress.",
       "quote": "Tracking every small question or day-to-day task can bury the items that genuinely affect project progress",
-      "citations": [{"title": "RAID Log Explained", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/agile/project-management/raid-log", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "RAID Log Explained",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/agile/project-management/raid-log",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Atlassian RAID log risks assumptions issues dependencies template",
-      "trust": {"score": 52, "basis": "Vendor practice guide; corroborated by the NAO (registers reflect the risks of most importance)."},
+      "trust": {
+        "score": 52,
+        "basis": "Vendor practice guide; corroborated by the NAO (registers reflect the risks of most importance)."
+      },
       "independence": "multi-independent"
     },
     {
@@ -1100,11 +2161,23 @@
       "question": "experts-view",
       "claim": "Owning a risk is not a final state: ownership alone implies no mitigation plan or action.",
       "quote": "Unlike the other categories, \"Owned\" is not a final state—ownership alone doesn't imply any mitigation plan or action.",
-      "citations": [{"title": "ROAM & Risk Management Under SAFe", "author": "PTC", "publisher": "PTC", "date": "2024-10-30", "url": "https://www.ptc.com/en/blogs/alm/roam-risk-management", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ROAM & Risk Management Under SAFe",
+          "author": "PTC",
+          "publisher": "PTC",
+          "date": "2024-10-30",
+          "url": "https://www.ptc.com/en/blogs/alm/roam-risk-management",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor blog",
       "generated_by": "grow-cookbook research agent",
       "query": "SAFe ROAM risks resolved owned accepted mitigated PI planning",
-      "trust": {"score": 42, "basis": "Secondary source: a tool vendor's blog; corroborated by PMBOK 8's warning (secondary) that an unassigned, unresourced response is only a wish."},
+      "trust": {
+        "score": 42,
+        "basis": "Secondary source: a tool vendor's blog; corroborated by PMBOK 8's warning (secondary) that an unassigned, unresourced response is only a wish."
+      },
       "independence": "multi-independent"
     },
     {
@@ -1112,11 +2185,23 @@
       "question": "experts-view",
       "claim": "Since more risks surface once work starts, ROAMing should be a continuous practice rather than a one-off at planning.",
       "quote": "Therefore, executing the ROAM process should become a continuous practice to make sure new and changing risks are taken into account and adequately managed.",
-      "citations": [{"title": "ROAM & Risk Management Under SAFe", "author": "PTC", "publisher": "PTC", "date": "2024-10-30", "url": "https://www.ptc.com/en/blogs/alm/roam-risk-management", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ROAM & Risk Management Under SAFe",
+          "author": "PTC",
+          "publisher": "PTC",
+          "date": "2024-10-30",
+          "url": "https://www.ptc.com/en/blogs/alm/roam-risk-management",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor blog",
       "generated_by": "grow-cookbook research agent",
       "query": "SAFe ROAM risks resolved owned accepted mitigated PI planning",
-      "trust": {"score": 44, "basis": "Secondary vendor blog; corroborated by PMBOK 8's continuous identification and the Scrum Guide's daily impediments."},
+      "trust": {
+        "score": 44,
+        "basis": "Secondary vendor blog; corroborated by PMBOK 8's continuous identification and the Scrum Guide's daily impediments."
+      },
       "independence": "multi-independent"
     },
     {
@@ -1124,11 +2209,23 @@
       "question": "experts-view",
       "claim": "Risks that affect several teams are escalated and managed at the program level rather than handled by each team.",
       "quote": "For larger programs, risks that affect multiple teams or the Agile Release Train (ART) must be escalated and managed at the program level",
-      "citations": [{"title": "ROAM & Risk Management Under SAFe", "author": "PTC", "publisher": "PTC", "date": "2024-10-30", "url": "https://www.ptc.com/en/blogs/alm/roam-risk-management", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "ROAM & Risk Management Under SAFe",
+          "author": "PTC",
+          "publisher": "PTC",
+          "date": "2024-10-30",
+          "url": "https://www.ptc.com/en/blogs/alm/roam-risk-management",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor blog",
       "generated_by": "grow-cookbook research agent",
       "query": "SAFe ROAM risks resolved owned accepted mitigated PI planning",
-      "trust": {"score": 42, "basis": "Secondary vendor blog; corroborated by PRINCE2's escalation beyond the team's tolerance."},
+      "trust": {
+        "score": 42,
+        "basis": "Secondary vendor blog; corroborated by PRINCE2's escalation beyond the team's tolerance."
+      },
       "independence": "multi-independent"
     },
     {
@@ -1136,11 +2233,23 @@
       "question": "experts-view",
       "claim": "PMBOK 8 treats risk monitoring as never-ending: existing risks are tracked and new ones hunted throughout.",
       "quote": "Monitoring never stops. You track existing risks and hunt for new ones.",
-      "citations": [{"title": "Inside PMBOK 8: Risk Performance Domain", "author": "William Meller", "publisher": "Project Management Compass (Substack)", "date": "2026-05-18", "url": "https://projectmanagementcompass.substack.com/p/inside-pmbok-8-risk-performance-domain", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Inside PMBOK 8: Risk Performance Domain",
+          "author": "William Meller",
+          "publisher": "Project Management Compass (Substack)",
+          "date": "2026-05-18",
+          "url": "https://projectmanagementcompass.substack.com/p/inside-pmbok-8-risk-performance-domain",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "secondary summary of a standard",
       "generated_by": "grow-cookbook research agent",
       "query": "PMBOK 8 risk performance domain monitoring",
-      "trust": {"score": 40, "basis": "Secondary source: a practitioner's summary of PMBOK 8, used because PMI's core text is paywalled; corroborated by the Orange Book's continuous monitoring."},
+      "trust": {
+        "score": 40,
+        "basis": "Secondary source: a practitioner's summary of PMBOK 8, used because PMI's core text is paywalled; corroborated by the Orange Book's continuous monitoring."
+      },
       "independence": "multi-independent"
     },
     {
@@ -1148,11 +2257,23 @@
       "question": "experts-view",
       "claim": "PMBOK 8 separates an issue, which has already happened and needs immediate action, from a risk, which has not yet occurred.",
       "quote": "An issue is something that has already happened. It might be happening right in front of you right now. It requires immediate action.",
-      "citations": [{"title": "Inside PMBOK 8: Risk Performance Domain", "author": "William Meller", "publisher": "Project Management Compass (Substack)", "date": "2026-05-18", "url": "https://projectmanagementcompass.substack.com/p/inside-pmbok-8-risk-performance-domain", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Inside PMBOK 8: Risk Performance Domain",
+          "author": "William Meller",
+          "publisher": "Project Management Compass (Substack)",
+          "date": "2026-05-18",
+          "url": "https://projectmanagementcompass.substack.com/p/inside-pmbok-8-risk-performance-domain",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "secondary summary of a standard",
       "generated_by": "grow-cookbook research agent",
       "query": "PMBOK 8 risk performance domain issue already happened",
-      "trust": {"score": 40, "basis": "Secondary summary of PMBOK 8; corroborated by PRINCE2's definition of an issue."},
+      "trust": {
+        "score": 40,
+        "basis": "Secondary summary of PMBOK 8; corroborated by PRINCE2's definition of an issue."
+      },
       "independence": "multi-independent"
     },
     {
@@ -1160,11 +2281,23 @@
       "question": "experts-view",
       "claim": "A response that is documented but never assigned or resourced is not a response at all.",
       "quote": "A response that exists in a document but never gets assigned or resourced is not a response. It is just a wish.",
-      "citations": [{"title": "Inside PMBOK 8: Risk Performance Domain", "author": "William Meller", "publisher": "Project Management Compass (Substack)", "date": "2026-05-18", "url": "https://projectmanagementcompass.substack.com/p/inside-pmbok-8-risk-performance-domain", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Inside PMBOK 8: Risk Performance Domain",
+          "author": "William Meller",
+          "publisher": "Project Management Compass (Substack)",
+          "date": "2026-05-18",
+          "url": "https://projectmanagementcompass.substack.com/p/inside-pmbok-8-risk-performance-domain",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "secondary summary of a standard",
       "generated_by": "grow-cookbook research agent",
       "query": "PMBOK 8 implement risk responses assigned",
-      "trust": {"score": 40, "basis": "Secondary practitioner commentary on PMBOK 8; corroborated by PRINCE2's actionee and ISO 31000's treatment plan."},
+      "trust": {
+        "score": 40,
+        "basis": "Secondary practitioner commentary on PMBOK 8; corroborated by PRINCE2's actionee and ISO 31000's treatment plan."
+      },
       "independence": "multi-independent"
     },
     {
@@ -1172,11 +2305,23 @@
       "question": "experts-view",
       "claim": "Separating genuine risks, which name a specific event, from mere concerns keeps the register from becoming a list of worries.",
       "quote": "One useful tip is to separate genuine risks from mere concerns. A concern is a worry without a specific event. A risk is something specific that might happen. Keeping them separate saves your register from becoming an anxiety dump.",
-      "citations": [{"title": "Inside PMBOK 8: Risk Performance Domain", "author": "William Meller", "publisher": "Project Management Compass (Substack)", "date": "2026-05-18", "url": "https://projectmanagementcompass.substack.com/p/inside-pmbok-8-risk-performance-domain", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Inside PMBOK 8: Risk Performance Domain",
+          "author": "William Meller",
+          "publisher": "Project Management Compass (Substack)",
+          "date": "2026-05-18",
+          "url": "https://projectmanagementcompass.substack.com/p/inside-pmbok-8-risk-performance-domain",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "secondary summary of a standard",
       "generated_by": "grow-cookbook research agent",
       "query": "PMBOK 8 identify risks concerns register",
-      "trust": {"score": 36, "basis": "Secondary practitioner commentary, framed as a tip rather than PMBOK text; corroborated in spirit by the NAO (significant risks) and Atlassian (information overload)."},
+      "trust": {
+        "score": 36,
+        "basis": "Secondary practitioner commentary, framed as a tip rather than PMBOK text; corroborated in spirit by the NAO (significant risks) and Atlassian (information overload)."
+      },
       "independence": "multi-independent"
     },
     {
@@ -1184,53 +2329,400 @@
       "question": "experts-view",
       "claim": "Not every project needs quantitative risk analysis; heavy modelling on a simple project wastes effort.",
       "quote": "Not every project needs quantitative analysis. The standard is very clear about that. Forcing complex math on a simple project is a massive waste of your time.",
-      "citations": [{"title": "Inside PMBOK 8: Risk Performance Domain", "author": "William Meller", "publisher": "Project Management Compass (Substack)", "date": "2026-05-18", "url": "https://projectmanagementcompass.substack.com/p/inside-pmbok-8-risk-performance-domain", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Inside PMBOK 8: Risk Performance Domain",
+          "author": "William Meller",
+          "publisher": "Project Management Compass (Substack)",
+          "date": "2026-05-18",
+          "url": "https://projectmanagementcompass.substack.com/p/inside-pmbok-8-risk-performance-domain",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "secondary summary of a standard",
       "generated_by": "grow-cookbook research agent",
       "query": "PMBOK 8 qualitative quantitative risk analysis tailoring",
-      "trust": {"score": 38, "basis": "Secondary summary of PMBOK 8; corroborated by ILX's advice to keep scoring simple."},
+      "trust": {
+        "score": 38,
+        "basis": "Secondary summary of PMBOK 8; corroborated by ILX's advice to keep scoring simple."
+      },
       "independence": "multi-independent"
     }
   ],
   "verdicts": [
-    {"rule": "risk-identification-and-attention-flagging", "verdict": "supported", "claims": ["iso-identify-risks-whatever-their-source", "prince2-capture-risks-when-identified"]},
-    {"rule": "surface-new-risks-continually", "verdict": "supported", "claims": ["scrum-daily-identifies-impediments", "pmbok8-monitoring-never-stops", "ptc-continuous-roam", "atlassian-review-register-every-status-meeting"]},
-    {"rule": "record-risk-when-identified", "verdict": "supported", "claims": ["prince2-capture-risks-when-identified", "prince2-entries-made-when-identified", "atlassian-raid-document-as-they-occur"]},
-    {"rule": "describe-risk-as-cause-event-effect", "verdict": "supported", "claims": ["prince2-risk-description-cause-event-effect", "ilx-vague-or-duplicated-risks"]},
-    {"rule": "no-duplicate-risk-entries", "verdict": "supported", "claims": ["ilx-vague-or-duplicated-risks", "roam-eliminate-duplicates"]},
-    {"rule": "risk-uniquely-identified", "verdict": "supported", "claims": ["prince2-risk-identifier-unique", "prince2-risk-refers-to-product", "atlassian-risk-register-components"]},
-    {"rule": "link-concerns-to-related-elements", "verdict": "supported", "claims": ["prince2-risk-refers-to-product", "orange-book-register-holds-owners-and-links"]},
-    {"rule": "concern-has-status-and-raiser", "verdict": "supported", "claims": ["prince2-risk-author-field", "prince2-capture-risks-when-identified"]},
-    {"rule": "risk-has-active-or-closed-status", "verdict": "supported", "claims": ["prince2-risk-status-field", "atlassian-raid-columns", "ptc-resolved-no-longer-a-concern"]},
-    {"rule": "status-shows-response-progress", "verdict": "supported", "claims": ["prince2-risk-refers-to-product", "ilx-current-status"]},
-    {"rule": "keep-risk-status-history", "verdict": "supported", "claims": ["prince2-register-records-status-and-history", "linear-update-history"]},
-    {"rule": "record-risk-proximity", "verdict": "supported", "claims": ["prince2-proximity-field"]},
-    {"rule": "risk-has-single-named-owner", "verdict": "supported", "claims": ["prince2-single-risk-owner", "roam-single-owner", "atlassian-risk-ownership", "atlassian-raid-owner-per-entry", "nao-clear-ownership", "nao-lack-of-ownership", "nao-clarity-of-ownership-complex-risks", "ilx-lack-of-accountability", "orange-book-first-line-ownership"]},
-    {"rule": "owner-most-capable-of-managing", "verdict": "supported", "claims": ["prince2-owner-and-actionee-agreed", "atlassian-risk-ownership"]},
-    {"rule": "no-owner-holds-too-many-risks", "verdict": "supported", "claims": ["prince2-owner-and-actionee-agreed"]},
-    {"rule": "risk-response-has-an-actionee", "verdict": "supported", "claims": ["prince2-risk-actionee", "iso-treatment-plan-names-responsible-and-timing", "ilx-owner-and-actionee", "pmbok8-unassigned-response-is-a-wish"]},
-    {"rule": "no-concern-open-without-review", "verdict": "supported", "claims": ["iso-untreatable-risk-kept-under-review", "orange-book-regularly-reviewed", "orange-book-continuous-monitoring", "pmbok8-monitoring-never-stops", "kanban-items-managed-actively"]},
-    {"rule": "keep-register-up-to-date", "verdict": "supported", "claims": ["nao-registers-up-to-date", "nao-living-documents", "atlassian-register-kept-current", "atlassian-raid-stale-log"]},
-    {"rule": "risk-review-cadence", "verdict": "supported", "claims": ["prince2-risk-timing-set-in-approach", "iso-monitoring-planned-with-responsibilities", "orange-book-risk-integral-to-decisions", "atlassian-regular-risk-meeting", "atlassian-raid-document-as-they-occur", "ilx-static-records", "kanban-review-active-items", "nao-monthly-review-example"]},
-    {"rule": "check-register-at-each-review", "verdict": "supported", "claims": ["prince2-review-register-at-progress-reviews", "atlassian-review-register-every-status-meeting"]},
-    {"rule": "flag-overdue-risk-reviews", "verdict": "supported", "claims": ["linear-overdue-updates-flagged"]},
-    {"rule": "distinguish-immediate-action-from-monitoring", "verdict": "supported", "claims": ["iso-evaluation-decides-action", "prince2-reduce-is-action-now", "prince2-contingent-plans-wait", "pmbok8-contingent-responses-on-trigger"]},
-    {"rule": "risk-response-triage", "verdict": "supported", "claims": ["iso-treatment-options", "prince2-response-categories", "prince2-reduce-is-action-now", "prince2-contingent-plans-wait", "pmbok8-threat-responses-include-escalation", "roam-four-categories"]},
-    {"rule": "weigh-response-cost-against-benefit", "verdict": "supported", "claims": ["iso-select-treatment-by-cost-benefit", "orange-book-treatment-cost-benefit"]},
-    {"rule": "agree-escalation-criteria", "verdict": "supported", "claims": ["orange-book-timely-escalation", "orange-book-agreed-triggers", "nao-escalation-criteria"]},
-    {"rule": "escalate-risks-beyond-tolerance", "verdict": "supported", "claims": ["prince2-escalate-when-tolerance-threatened", "prince2-accept-not-beyond-tolerance", "nao-escalation-criteria", "nao-monthly-review-example", "orange-book-timely-escalation"]},
-    {"rule": "risk-becomes-issue-when-it-happens", "verdict": "supported", "claims": ["prince2-issue-is-event-that-happened", "atlassian-raid-issues-need-immediate-attention", "pmbok8-issue-already-happened", "prince2-risk-status-field", "orange-book-contingency-if-risks-crystallise"]},
-    {"rule": "keep-risk-scoring-simple", "verdict": "supported", "claims": ["atlassian-probability-times-impact", "ilx-overly-complex-scoring", "pmbok8-quantitative-not-always-needed"]},
-    {"rule": "track-risks-in-the-team-tracker", "verdict": "supported", "claims": ["prince2-register-formats", "github-custom-issue-types", "github-custom-issue-fields", "jira-work-types-customizable", "atlassian-raid-in-jira", "iso-record-and-report-outcomes", "scrum-controls-risk-by-iteration"]},
-    {"rule": "flag-project-at-risk", "verdict": "supported", "claims": ["linear-health-at-risk"]},
-    {"rule": "record-opportunities-as-well-as-threats", "verdict": "new", "strength": "SHOULD", "claims": ["prince2-response-categories", "prince2-risk-description-cause-event-effect", "iso-treatment-options", "ilx-ignoring-opportunities", "pmbok8-threat-responses-include-escalation"]},
-    {"rule": "escalate-early-without-blame", "verdict": "new", "strength": "SHOULD", "claims": ["prince2-escalation-not-failure", "orange-book-timely-escalation", "ptc-escalate-multi-team-risks"]},
-    {"rule": "owned-risk-still-needs-a-response", "verdict": "new", "strength": "SHOULD", "claims": ["ptc-owned-not-final", "pmbok8-unassigned-response-is-a-wish"]},
-    {"rule": "record-why-a-risk-is-accepted", "verdict": "new", "strength": "SHOULD", "claims": ["roam-record-acceptance-reason", "iso-treatment-plan-names-responsible-and-timing"]},
-    {"rule": "keep-register-to-significant-risks", "verdict": "new", "strength": "SHOULD", "claims": ["nao-registers-up-to-date", "nao-living-documents", "atlassian-raid-information-overload", "pmbok8-separate-risks-from-concerns"]},
-    {"rule": "keep-register-visible-and-shared", "verdict": "new", "strength": "SHOULD", "claims": ["ilx-register-visible-and-discussed", "atlassian-register-transparent-record", "atlassian-raid-in-jira"]},
-    {"rule": "risk-review-interval", "verdict": "slot", "slot": "risk-review-interval", "claims": ["prince2-risk-timing-set-in-approach", "nao-monthly-review-example", "roam-weekly-or-biweekly", "kanban-review-active-items", "atlassian-review-register-every-status-meeting"]},
-    {"rule": "risk-response-vocabulary", "verdict": "slot", "slot": "risk-response-vocabulary", "claims": ["iso-treatment-options", "prince2-response-categories", "pmbok8-threat-responses-include-escalation", "roam-four-categories"]},
-    {"rule": "risk-tolerance-threshold", "verdict": "slot", "slot": "risk-tolerance-threshold", "claims": ["prince2-probability-impact-grid-example", "nao-escalation-criteria", "orange-book-timely-escalation"]}
+    {
+      "rule": "risk-identification-and-attention-flagging",
+      "verdict": "supported",
+      "claims": [
+        "iso-identify-risks-whatever-their-source",
+        "prince2-capture-risks-when-identified"
+      ]
+    },
+    {
+      "rule": "surface-new-risks-continually",
+      "verdict": "supported",
+      "claims": [
+        "scrum-daily-identifies-impediments",
+        "pmbok8-monitoring-never-stops",
+        "ptc-continuous-roam",
+        "atlassian-review-register-every-status-meeting"
+      ]
+    },
+    {
+      "rule": "record-risk-when-identified",
+      "verdict": "supported",
+      "claims": [
+        "prince2-capture-risks-when-identified",
+        "prince2-entries-made-when-identified",
+        "atlassian-raid-document-as-they-occur"
+      ]
+    },
+    {
+      "rule": "describe-risk-as-cause-event-effect",
+      "verdict": "supported",
+      "claims": [
+        "prince2-risk-description-cause-event-effect",
+        "ilx-vague-or-duplicated-risks"
+      ]
+    },
+    {
+      "rule": "no-duplicate-risk-entries",
+      "verdict": "supported",
+      "claims": [
+        "ilx-vague-or-duplicated-risks",
+        "roam-eliminate-duplicates"
+      ]
+    },
+    {
+      "rule": "risk-uniquely-identified",
+      "verdict": "supported",
+      "claims": [
+        "prince2-risk-identifier-unique",
+        "prince2-risk-refers-to-product",
+        "atlassian-risk-register-components"
+      ]
+    },
+    {
+      "rule": "link-concerns-to-related-elements",
+      "verdict": "supported",
+      "claims": [
+        "prince2-risk-refers-to-product",
+        "orange-book-register-holds-owners-and-links"
+      ]
+    },
+    {
+      "rule": "concern-has-status-and-raiser",
+      "verdict": "supported",
+      "claims": [
+        "prince2-risk-author-field",
+        "prince2-capture-risks-when-identified"
+      ]
+    },
+    {
+      "rule": "risk-has-active-or-closed-status",
+      "verdict": "supported",
+      "claims": [
+        "prince2-risk-status-field",
+        "atlassian-raid-columns",
+        "ptc-resolved-no-longer-a-concern"
+      ]
+    },
+    {
+      "rule": "status-shows-response-progress",
+      "verdict": "supported",
+      "claims": [
+        "prince2-risk-refers-to-product",
+        "ilx-current-status"
+      ]
+    },
+    {
+      "rule": "keep-risk-status-history",
+      "verdict": "supported",
+      "claims": [
+        "prince2-register-records-status-and-history",
+        "linear-update-history"
+      ]
+    },
+    {
+      "rule": "record-risk-proximity",
+      "verdict": "supported",
+      "claims": [
+        "prince2-proximity-field"
+      ]
+    },
+    {
+      "rule": "risk-has-single-named-owner",
+      "verdict": "supported",
+      "claims": [
+        "prince2-single-risk-owner",
+        "roam-single-owner",
+        "atlassian-risk-ownership",
+        "atlassian-raid-owner-per-entry",
+        "nao-clear-ownership",
+        "nao-lack-of-ownership",
+        "nao-clarity-of-ownership-complex-risks",
+        "ilx-lack-of-accountability",
+        "orange-book-first-line-ownership"
+      ]
+    },
+    {
+      "rule": "owner-most-capable-of-managing",
+      "verdict": "supported",
+      "claims": [
+        "prince2-owner-and-actionee-agreed",
+        "atlassian-risk-ownership"
+      ]
+    },
+    {
+      "rule": "no-owner-holds-too-many-risks",
+      "verdict": "supported",
+      "claims": [
+        "prince2-owner-and-actionee-agreed"
+      ]
+    },
+    {
+      "rule": "risk-response-has-an-actionee",
+      "verdict": "supported",
+      "claims": [
+        "prince2-risk-actionee",
+        "iso-treatment-plan-names-responsible-and-timing",
+        "ilx-owner-and-actionee",
+        "pmbok8-unassigned-response-is-a-wish"
+      ]
+    },
+    {
+      "rule": "no-concern-open-without-review",
+      "verdict": "supported",
+      "claims": [
+        "iso-untreatable-risk-kept-under-review",
+        "orange-book-regularly-reviewed",
+        "orange-book-continuous-monitoring",
+        "pmbok8-monitoring-never-stops",
+        "kanban-items-managed-actively"
+      ]
+    },
+    {
+      "rule": "keep-register-up-to-date",
+      "verdict": "supported",
+      "claims": [
+        "nao-registers-up-to-date",
+        "nao-living-documents",
+        "atlassian-register-kept-current",
+        "atlassian-raid-stale-log"
+      ]
+    },
+    {
+      "rule": "risk-review-cadence",
+      "verdict": "supported",
+      "claims": [
+        "prince2-risk-timing-set-in-approach",
+        "iso-monitoring-planned-with-responsibilities",
+        "orange-book-risk-integral-to-decisions",
+        "atlassian-regular-risk-meeting",
+        "atlassian-raid-document-as-they-occur",
+        "ilx-static-records",
+        "kanban-review-active-items",
+        "nao-monthly-review-example"
+      ]
+    },
+    {
+      "rule": "check-register-at-each-review",
+      "verdict": "supported",
+      "claims": [
+        "prince2-review-register-at-progress-reviews",
+        "atlassian-review-register-every-status-meeting"
+      ]
+    },
+    {
+      "rule": "flag-overdue-risk-reviews",
+      "verdict": "supported",
+      "claims": [
+        "linear-overdue-updates-flagged"
+      ]
+    },
+    {
+      "rule": "distinguish-immediate-action-from-monitoring",
+      "verdict": "supported",
+      "claims": [
+        "iso-evaluation-decides-action",
+        "prince2-reduce-is-action-now",
+        "prince2-contingent-plans-wait",
+        "pmbok8-contingent-responses-on-trigger"
+      ]
+    },
+    {
+      "rule": "risk-response-triage",
+      "verdict": "supported",
+      "claims": [
+        "iso-treatment-options",
+        "prince2-response-categories",
+        "prince2-reduce-is-action-now",
+        "prince2-contingent-plans-wait",
+        "pmbok8-threat-responses-include-escalation",
+        "roam-four-categories"
+      ]
+    },
+    {
+      "rule": "weigh-response-cost-against-benefit",
+      "verdict": "supported",
+      "claims": [
+        "iso-select-treatment-by-cost-benefit",
+        "orange-book-treatment-cost-benefit"
+      ]
+    },
+    {
+      "rule": "agree-escalation-criteria",
+      "verdict": "supported",
+      "claims": [
+        "orange-book-timely-escalation",
+        "orange-book-agreed-triggers",
+        "nao-escalation-criteria"
+      ]
+    },
+    {
+      "rule": "escalate-risks-beyond-tolerance",
+      "verdict": "supported",
+      "claims": [
+        "prince2-escalate-when-tolerance-threatened",
+        "prince2-accept-not-beyond-tolerance",
+        "nao-escalation-criteria",
+        "nao-monthly-review-example",
+        "orange-book-timely-escalation"
+      ]
+    },
+    {
+      "rule": "risk-becomes-issue-when-it-happens",
+      "verdict": "supported",
+      "claims": [
+        "prince2-issue-is-event-that-happened",
+        "atlassian-raid-issues-need-immediate-attention",
+        "pmbok8-issue-already-happened",
+        "prince2-risk-status-field",
+        "orange-book-contingency-if-risks-crystallise"
+      ]
+    },
+    {
+      "rule": "keep-risk-scoring-simple",
+      "verdict": "supported",
+      "claims": [
+        "atlassian-probability-times-impact",
+        "ilx-overly-complex-scoring",
+        "pmbok8-quantitative-not-always-needed"
+      ]
+    },
+    {
+      "rule": "track-risks-in-the-team-tracker",
+      "verdict": "supported",
+      "claims": [
+        "prince2-register-formats",
+        "github-custom-issue-types",
+        "github-custom-issue-fields",
+        "jira-work-types-customizable",
+        "atlassian-raid-in-jira",
+        "iso-record-and-report-outcomes",
+        "scrum-controls-risk-by-iteration"
+      ]
+    },
+    {
+      "rule": "flag-project-at-risk",
+      "verdict": "supported",
+      "claims": [
+        "linear-health-at-risk"
+      ]
+    },
+    {
+      "rule": "record-opportunities-as-well-as-threats",
+      "verdict": "new",
+      "strength": "SHOULD",
+      "claims": [
+        "prince2-response-categories",
+        "prince2-risk-description-cause-event-effect",
+        "iso-treatment-options",
+        "ilx-ignoring-opportunities",
+        "pmbok8-threat-responses-include-escalation"
+      ]
+    },
+    {
+      "rule": "escalate-early-without-blame",
+      "verdict": "new",
+      "strength": "SHOULD",
+      "claims": [
+        "prince2-escalation-not-failure",
+        "orange-book-timely-escalation",
+        "ptc-escalate-multi-team-risks"
+      ]
+    },
+    {
+      "rule": "owned-risk-still-needs-a-response",
+      "verdict": "new",
+      "strength": "SHOULD",
+      "claims": [
+        "ptc-owned-not-final",
+        "pmbok8-unassigned-response-is-a-wish"
+      ]
+    },
+    {
+      "rule": "record-why-a-risk-is-accepted",
+      "verdict": "new",
+      "strength": "SHOULD",
+      "claims": [
+        "roam-record-acceptance-reason",
+        "iso-treatment-plan-names-responsible-and-timing"
+      ]
+    },
+    {
+      "rule": "keep-register-to-significant-risks",
+      "verdict": "new",
+      "strength": "SHOULD",
+      "claims": [
+        "nao-registers-up-to-date",
+        "nao-living-documents",
+        "atlassian-raid-information-overload",
+        "pmbok8-separate-risks-from-concerns"
+      ]
+    },
+    {
+      "rule": "keep-register-visible-and-shared",
+      "verdict": "new",
+      "strength": "SHOULD",
+      "claims": [
+        "ilx-register-visible-and-discussed",
+        "atlassian-register-transparent-record",
+        "atlassian-raid-in-jira"
+      ]
+    },
+    {
+      "rule": "risk-review-interval",
+      "verdict": "slot",
+      "slot": "risk-review-interval",
+      "claims": [
+        "prince2-risk-timing-set-in-approach",
+        "nao-monthly-review-example",
+        "roam-weekly-or-biweekly",
+        "kanban-review-active-items",
+        "atlassian-review-register-every-status-meeting"
+      ]
+    },
+    {
+      "rule": "risk-response-vocabulary",
+      "verdict": "slot",
+      "slot": "risk-response-vocabulary",
+      "claims": [
+        "iso-treatment-options",
+        "prince2-response-categories",
+        "pmbok8-threat-responses-include-escalation",
+        "roam-four-categories"
+      ]
+    },
+    {
+      "rule": "risk-tolerance-threshold",
+      "verdict": "slot",
+      "slot": "risk-tolerance-threshold",
+      "claims": [
+        "prince2-probability-impact-grid-example",
+        "nao-escalation-criteria",
+        "orange-book-timely-escalation"
+      ]
+    }
   ]
 }
