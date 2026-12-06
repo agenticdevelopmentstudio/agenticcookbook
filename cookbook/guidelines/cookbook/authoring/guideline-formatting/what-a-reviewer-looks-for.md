@@ -1,21 +1,39 @@
 
-- Frontmatter missing a required field, carrying `domain`, with a `type` other than `guideline`, or with a `triggers` name not in the trigger guide.
-- An H1 that differs from the `title`, more than one H1, or a skipped heading level.
-- A summary that is not directly under the H1, that needs the body to make sense, or that buries the most important information.
-- No statement of what following the guideline requires, no scope, or a scope that states a requirement.
-- Requirements in no consistent style, guidance as unbroken prose, list items of mixed structure, overlong lists, or key rules that are hard to find.
-- A bullet in a `rules` part that has no kebab-case name, states no RFC 2119 keyword, or shares its name with another rule.
-- A rule that states more than one requirement, is vague or ambiguous, cannot be checked, does not state precisely the action it requires, or does not say when it applies.
-- A rule with no rationale, or with its rationale written into its bullet.
-- A keyword used where nothing requires it, or used to impose a method.
-- A rule with no citation, a citation before its end, an id that is no claim in `research/research.json`, or a claim no verdict names.
-- A missing `research/research.json` or `research/research.md`, or one not in the documented shape.
-- A part without a role, a role not in the list, a role on the intro or the history, a roled guideline missing a `rules`, `review-focus`, `review-bar` or `build-bar` part, `routes` or `hosts/` set, or a roled guideline under `guidelines/reviewing/`.
-- An informative part that does not say so at its start, sounds normative, or holds an example, diagram or note that reads as a requirement; a reference not marked normative or informative.
-- A build bar with a missing line for a rule, two lines for one rule, or a line naming something that is not a rule.
-- A rule renamed or numbered by position, or a released version's content changed, without a new version.
-- Text that repeats what another document already says instead of linking to it.
-- A change history that is not the last section, is missing a column, lacks a dated row for a version, has a row that does not explain its changes, is oldest-first, or is a commit-log dump.
-- A `## Compliance` section that does not list evaluated checks and their status.
-- Structure checked only by eye, where a schema, linter or `cookr` check could check it.
+### Layout
+
+- Meta that leaves out a field the team's `required-meta-fields` setting lists, or holds one it refuses.
+- More than one top-level heading, or a title heading that disagrees with the front-matter `title`.
+- A skipped heading level.
+- A part missing from the shared layout, or a structure no tool checks.
+
+### Opening
+
+- No summary under the title, or one that leans on the rest of the doc or buries what matters most.
+- No conformance statement, or no scope statement at the start.
+- A requirement, permission or recommendation inside the scope statement.
+
+### Parts and slots
+
+- A part with no role, or with a role outside the list, other than the intro and the change history.
+- A value the guideline leaves to the team that is fixed in a rule, left unstated, or missing from `## Slots`.
+- A slot with no identifier, no description, no permitted range where one could be given, or no rule naming it.
+- An informative part that does not say so at its start, or that reads as a requirement.
+- An example or note that states a requirement.
+
+### Rules
+
+- Requirements written in mixed styles, or hard to tell apart from the text around them.
+- A requirement keyword where nothing is actually required, or one that imposes a method.
+- A rule with two requirements, a vague or subjective term, no way to check it, or no stated circumstance where its subject leaves one open.
+- A rule with no name, a name used twice, a name changed between versions, or a reference to a rule by its position.
+- A retired rule removed without a deprecation note.
+- A rule with no citation, a citation not at its end, or a cited id not in the research record.
+- A rule's reasons written into the rule instead of the rationale part.
+
+### Sources and history
+
+- A topic written a second time, or a concept restated instead of linked.
+- A reference not marked normative or informative.
+- A version with no change history entry, an entry with no date or no account of what changed, entries oldest first, or a list of commits.
+- A released version whose content was edited in place.
 
