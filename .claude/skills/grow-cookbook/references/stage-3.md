@@ -210,7 +210,11 @@ verdict's rule name through the artifact's `rule_aliases` and then
 | `contradicted` | `replaced`: the rule cites at least one of the verdict's research claims and not its prior claim | `kept-prior`, `not-replaced`, `dropped` |
 | `unsupported` | `returned`: no rule of that name or alias | `kept-unsupported` |
 | `slot` | `slotted`: the rule cites no prior claim and `## Slots` declares the slot | `kept-prior`, `undeclared-slot`, `dropped` |
-| `split` | `split`: the rule is at SHOULD (no MUST), citing claims of both sides | `split-not-should`, `split-one-sided`, `dropped` |
+| `split` | `split`: the rule is at SHOULD (no MUST), citing claims of both sides and no prior claim | `kept-prior`, `split-not-should`, `split-one-sided`, `dropped` |
+
+Every other rule of the draft is checked as well: one citing a prior claim is
+`kept-prior`, and one whose text is an `unsupported` rule's prior quote under a
+new name is `kept-unsupported`.
 
 `rule_merges.py` reads the base rules (`git show <base>:<artifact>/…`: the
 parts whose role is `rules`, or every part of a topic written before roles; a

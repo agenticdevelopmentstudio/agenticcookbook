@@ -43,11 +43,16 @@ written by `cookr roles rename`) and then this run's `--renames`
 | contradicted | `replaced` | `kept-prior`, `not-replaced`, `dropped` |
 | unsupported | `returned` | `kept-unsupported` |
 | slot | `slotted` | `kept-prior`, `undeclared-slot`, `dropped` |
-| split | `split` | `split-not-should`, `split-one-sided`, `dropped` |
+| split | `split` | `kept-prior`, `split-not-should`, `split-one-sided`, `dropped` |
 
 `kept-prior`: the rule cites a prior-cookbook-text claim (old text is never
 evidence, rule 3). `not-replaced`: it cites none of the verdict's research
-claims. A problem exits 1. Without a draft every status is `not-written`.
+claims. Every other rule of the draft is checked too: one citing a prior
+claim (any claim quoting the cookbook's own text, or any verdict's
+`<rule>-prior`) is `kept-prior` on the verdict that claim belongs to, or
+`kept-unsupported` when that verdict is `unsupported`; one whose text is an
+`unsupported` verdict's prior quote, under whatever name, is
+`kept-unsupported` on that verdict. A problem exits 1. Without a draft every status is `not-written`.
 
 Prints JSON {"splits", "settled": {"replaced", "returned", "slotted"},
 "open_questions", "deduped", "problems"}.
@@ -196,6 +201,8 @@ def _status(verdict: dict, claims: dict, rules: dict[str, str] | None, slots: se
             problems.append("undeclared-slot")
         right = "slotted"
     else:  # split
+        if ids & prior:
+            problems.append("kept-prior")
         text = _CITATION.sub("", body)
         if _MUST.search(text) or not _SHOULD.search(text):
             problems.append("split-not-should")
@@ -204,6 +211,52 @@ def _status(verdict: dict, claims: dict, rules: dict[str, str] | None, slots: se
             problems.append("split-one-sided")
         right = "split"
     return (problems[0] if problems else right), problems, name
+
+
+def _draft_problems(rules: dict[str, str], verdicts: list, claims: dict, renames: dict[str, str],
+                    aliases: dict[str, str], found: list[dict], returned: list[dict]) -> list[dict]:
+    """The problems of draft rules no routed verdict's check saw: a rule citing a
+    prior claim (`kept-prior`), and a rule whose text is an unsupported verdict's
+    prior quote under another name (`kept-unsupported`, which also marks that
+    verdict's entry in `returned`). A name already reported is not reported again."""
+    seen = {p.get("written_as") for p in found}
+    verdicts = [v for v in verdicts if isinstance(v, dict) and isinstance(v.get("rule"), str)]
+    by_name = {resolve(v["rule"], renames, aliases): v for v in verdicts}
+    prior_ids = {cid for cid, c in claims.items() if is_prior(c)} | {f"{v['rule']}-prior" for v in verdicts}
+    left = {}
+    for v in verdicts:
+        if v.get("verdict") == "unsupported":
+            for cid in [*v.get("claims", []), f"{v['rule']}-prior"]:
+                quote = claims.get(cid, {}).get("quote") if is_prior(claims.get(cid)) else None
+                if isinstance(quote, str) and quote.strip():
+                    left[_norm(quote).lower()] = v["rule"]
+    owner = {}                           # a prior claim id -> the verdict it belongs to
+    for v in verdicts:
+        for cid in [*v.get("claims", []), f"{v['rule']}-prior"]:
+            if cid in prior_ids:
+                owner.setdefault(cid, v)
+    out = []
+
+    def keep_unsupported(rule: str, name: str) -> None:
+        out.append({"rule": rule, "verdict": "unsupported", "status": "kept-unsupported", "written_as": name})
+        for entry in returned:
+            if entry["rule"] == rule:
+                entry["status"], entry["written_as"] = "kept-unsupported", name
+
+    for name, body in sorted(rules.items()):
+        if name in seen:
+            continue
+        hits = sorted(cited(body) & prior_ids)
+        verdict = by_name.get(name) or next((owner[c] for c in hits if c in owner), None)
+        if hits and verdict and verdict.get("verdict") == "unsupported":
+            keep_unsupported(verdict["rule"], name)
+        elif hits:
+            out.append({"rule": verdict["rule"] if verdict else name,
+                        "verdict": verdict.get("verdict", "") if verdict else "none",
+                        "status": "kept-prior", "written_as": name})
+        elif gone := left.get(_norm(_CITATION.sub("", body)).lower()):
+            keep_unsupported(gone, name)
+    return out
 
 
 def build(folder: Path, draft: Path | None = None, renames: Path | None = None) -> dict:
@@ -243,6 +296,9 @@ def build(folder: Path, draft: Path | None = None, renames: Path | None = None) 
             settled[routing[kind]].append(entry)
         problems += [{"rule": verdict["rule"], "verdict": kind, "status": p,
                       **({"written_as": written} if written else {})} for p in found]
+    if rules is not None:
+        problems += _draft_problems(rules, data.get("verdicts", []), claims, names, aliases, problems,
+                                    settled["returned"])
     asked = {s["question"] for s in splits}
     ruled = [v["rule"] for v in data.get("verdicts", []) if v.get("rule")]
     open_questions, deduped = [], []

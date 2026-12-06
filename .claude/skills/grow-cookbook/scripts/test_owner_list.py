@@ -284,3 +284,71 @@ def test_a_rule_keeps_its_later_paragraphs_across_blank_lines():
         "It compiles to four skills: | Skill | Roles | |---|---| | builder | `rules` | "
         "```markdown - **x**: y. (claim: z) ``` **Applies when:** always.")
     assert rules["next"] == "Another rule."
+
+
+# --- f4: every rule of the draft is checked for old text ---
+
+def _drafted(tmp: Path, old: str, new: str) -> Path:
+    draft = tmp / "draft.md"
+    text = (ROUTING / "draft.md").read_text(encoding="utf-8")
+    assert text.count(old) == 1
+    draft.write_text(text.replace(old, new), encoding="utf-8")
+    return draft
+
+
+def test_a_split_rule_citing_its_prior_claim_is_kept_prior(tmp_path):
+    draft = _drafted(tmp_path, "(claims: src-h, src-i)", "(claims: src-h, src-i, split-ok-prior)")
+    result = owner_list.build(artifact(tmp_path, "routing"), draft, ROUTING / "renames.json")
+    assert statuses(result)["split-ok"] == "kept-prior"
+    assert ("split-ok", "split", "kept-prior") in {(p["rule"], p["verdict"], p["status"]) for p in result["problems"]}
+
+
+def test_a_supported_or_new_rule_citing_a_prior_claim_is_kept_prior(tmp_path):
+    draft = _drafted(tmp_path, "- **kept-supported**: A supported practice SHOULD hold. (claim: src-s)",
+                     "- **kept-supported**: A supported practice SHOULD hold. (claims: src-s, return-ok-prior)\n"
+                     "- **brand-new**: A new practice SHOULD hold. (claim: replace-ok-prior)")
+    result = owner_list.build(artifact(tmp_path, "routing"), draft, ROUTING / "renames.json")
+    got = {(p["rule"], p["verdict"], p["status"], p["written_as"]) for p in result["problems"]}
+    assert ("kept-supported", "supported", "kept-prior", "kept-supported") in got
+    assert ("replace-ok", "contradicted", "kept-prior", "brand-new") in got     # the prior claim's own verdict
+
+
+def test_a_renamed_rule_citing_an_unsupported_prior_claim_is_kept_unsupported(tmp_path):
+    draft = _drafted(tmp_path, "- **kept-supported**: A supported practice SHOULD hold. (claim: src-s)",
+                     "- **kept-supported**: A supported practice SHOULD hold. (claim: src-s)\n"
+                     "- **return-ok-v2**: Records SHOULD live in one place. (claim: return-ok-prior)")
+    result = owner_list.build(artifact(tmp_path, "routing"), draft, ROUTING / "renames.json")
+    assert statuses(result)["return-ok"] == "kept-unsupported"
+    assert {"rule": "return-ok", "verdict": "unsupported", "status": "kept-unsupported",
+            "written_as": "return-ok-v2"} in result["problems"]
+
+
+def test_a_new_rule_citing_a_loose_prior_claim_names_itself(tmp_path):
+    folder = artifact(tmp_path, "routing")
+    data = json.loads((folder / "research" / "research.json").read_text(encoding="utf-8"))
+    data["claims"].append({"id": "loose-old", "source_type": owner_list.PRIOR_SOURCE, "claim": "x", "quote": "x"})
+    (folder / "research" / "research.json").write_text(json.dumps(data), encoding="utf-8")
+    draft = _drafted(tmp_path, "- **kept-supported**: A supported practice SHOULD hold. (claim: src-s)",
+                     "- **kept-supported**: A supported practice SHOULD hold. (claim: src-s)\n"
+                     "- **brand-new**: A new practice SHOULD hold. (claim: loose-old)")
+    result = owner_list.build(folder, draft, ROUTING / "renames.json")
+    assert {"rule": "brand-new", "verdict": "none", "status": "kept-prior",
+            "written_as": "brand-new"} in result["problems"]
+
+
+def test_an_unsupported_rule_kept_under_a_new_name_is_kept_unsupported(tmp_path):
+    folder = artifact(tmp_path, "routing")
+    quote = next(c["quote"] for c in json.loads((folder / "research" / "research.json").read_text())["claims"]
+                 if c["id"] == "return-ok-prior")
+    draft = _drafted(tmp_path, "- **kept-supported**: A supported practice SHOULD hold. (claim: src-s)",
+                     "- **kept-supported**: A supported practice SHOULD hold. (claim: src-s)\n"
+                     f"- **return-ok-v2**: {quote} (claim: src-s)")
+    result = owner_list.build(folder, draft, ROUTING / "renames.json")
+    assert statuses(result)["return-ok"] == "kept-unsupported"
+    assert {"rule": "return-ok", "verdict": "unsupported", "status": "kept-unsupported",
+            "written_as": "return-ok-v2"} in result["problems"]
+
+
+def test_the_routing_fixture_reports_each_kept_rule_once(tmp_path):
+    names = [p["written_as"] for p in routed(tmp_path)["problems"] if "written_as" in p]
+    assert len(names) == len(set(names))
