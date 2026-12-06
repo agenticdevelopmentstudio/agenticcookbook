@@ -2,7 +2,7 @@
 ### Layout and checking
 
 - **gf-frontmatter-complete**: A guideline's meta SHOULD match the team's `required-meta-fields` setting, holding every field it lists and refusing an unlisted field when the setting says to (claims: json-schema-required, json-schema-additional-properties, rfc7322-required-elements)
-- **single-h1**: A guideline SHOULD have exactly one top-level heading, its title, given by the front-matter `title` or written as the file's first line (claims: google-single-h1, mdl-md025-single-title, mdl-md025-front-matter-title, mdl-md041-first-line-heading)
+- **single-h1**: A guideline SHOULD have exactly one top-level heading, its title, where a front-matter `title` counts as that heading, so the title is either the front-matter `title` or an H1 on the file's first line and never both (claims: google-single-h1, mdl-md025-single-title, mdl-md025-front-matter-title, mdl-md041-first-line-heading)
 - **no-skipped-heading-levels**: A guideline's headings SHOULD NOT skip a level (claims: google-no-skipped-levels, wai-skipping-heading-ranks, mdl-md001-heading-increment)
 - **consistent-reference-layout**: Guidelines SHOULD share one layout of parts and headings (claims: diataxis-reference-consistent, mdl-md043-required-headings)
 - **check-guidelines-automatically**: A guideline's structure SHOULD be checked automatically, with the same kind of tools and tests as code (claims: wtd-docs-as-code, mdl-md043-required-headings, mdl-custom-rules, vale-rule-per-file)
@@ -13,23 +13,24 @@
 - **summary-complete-in-itself**: The summary SHOULD be succinct and complete in itself, so it can be read without the rest of the guideline (claims: rfc7322-abstract-complete-in-itself, iso-scope-succinct-summary)
 - **summary-leads-with-most-important**: The summary SHOULD lead with what matters most to its reader (claim: ms-lead-with-most-important)
 - **conformance-statement**: A guideline MUST include a conformance statement that says what following it requires (claims: w3c-include-conformance-clause, w3c-conformance-clause-defines-requirements)
-- **guideline-defines-scope**: A guideline MUST state its scope at its beginning (claims: w3c-define-scope, iso-scope-mandatory, w3c-scope-at-beginning)
-- **scope-holds-no-requirements**: The scope statement MUST NOT contain requirements (claims: w3c-scope-no-requirements, iso-scope-no-requirements)
+- **guideline-defines-scope**: A guideline MUST state its scope (claims: w3c-define-scope, iso-scope-mandatory)
+- **scope-at-beginning**: The scope statement SHOULD come at the beginning of the guideline (claim: w3c-scope-at-beginning)
+- **scope-holds-no-requirements**: The scope statement MUST NOT contain requirements, permissions or recommendations (claim: iso-scope-no-requirements)
+- **scope-states-facts**: The scope statement SHOULD be written as simple, direct statements of fact (claim: w3c-scope-no-requirements)
 
 ### Parts, slots and labels
 
-- **gf-roled-parts**: Each part of a guideline but its intro and its change history SHOULD carry one role, shown by its heading, from `rules`, `slots`, `how-to`, `examples`, `review-focus`, `review-bar`, `build-bar`, `rationale` and `references`, where `slots` is a `## Slots` part, read by the builder and the reviewer, that declares the values no source fixes, one item per slot written `` - `kebab-name`: … `` (claims: diataxis-four-forms, w3c-label-in-heading, w3c-optional-features-own-section, w3c-optional-feature-designation, w3c-variability-identifier-per-item, iso-supplier-values-stated, c11-implementation-choices-listed, vale-params)
-- **declare-values-left-to-implementer**: Each value a guideline leaves to the team SHOULD be declared as a slot that says what the value is and how the team states it, and named by the rule that uses it in place of a value (claims: w3c-discretionary-items, w3c-variability-discretionary-defined, w3c-optional-features-own-section, w3c-variability-identifier-per-item, iso-supplier-values-stated, iso-unspecified-values-how-stated, c11-implementation-defined, c11-implementation-choices-listed, vale-params, vale-config-without-touching-rules, eslint-options-schema, eslint-default-options)
+- **gf-roled-parts**: Each part of a guideline but its intro and its change history SHOULD carry one role, shown by its heading, from `rules`, `slots`, `how-to`, `examples`, `review-focus`, `review-bar`, `build-bar`, `rationale` and `references`, where `slots` is the `## Slots` part, read by the builder and the reviewer (claims: diataxis-four-forms, w3c-label-in-heading, w3c-optional-features-own-section)
+- **declare-values-left-to-implementer**: Each value a guideline leaves to the team SHOULD be declared in the `## Slots` part as one item, `` - `kebab-name`: … ``, whose name identifies it and whose text says what the value is and how the team states it, and named by the rule that uses it in place of a value (claims: w3c-discretionary-items, w3c-variability-discretionary-defined, w3c-optional-features-own-section, w3c-optional-feature-designation, w3c-variability-identifier-per-item, iso-supplier-values-stated, iso-unspecified-values-how-stated, c11-implementation-defined, c11-implementation-choices-listed, vale-params, vale-config-without-touching-rules, eslint-options-schema, eslint-default-options)
 - **range-for-left-values**: A slot SHOULD give the range or set of values it permits, where it can, rather than leave its value open (claim: w3c-range-for-implementation-values)
-- **mark-normative-and-informative**: A guideline SHOULD make clear which of its content is normative and which is informative (claims: w3c-label-normative-informative, mos-distinguish-informative)
-- **informative-part-says-so**: Each informative part SHOULD say that it is informative in its first sentence (claims: mos-informative-say-so, w3c-label-normative-informative)
+- **informative-part-says-so**: Each informative part SHOULD say that it is informative in its first sentence, so that its content is told apart from the normative content (claims: w3c-label-normative-informative, mos-distinguish-informative, mos-informative-say-so)
 - **informative-text-not-normative-sounding**: An informative part SHOULD NOT use language that reads as a requirement (claims: w3c-no-normative-language-in-informative, mos-informative-say-so)
-- **examples-are-non-normative**: An example or a note MUST NOT state a requirement (claims: iso-examples-no-requirements, mos-examples-informative)
+- **examples-are-non-normative**: An example MUST NOT state a requirement (claim: iso-examples-no-requirements)
+- **notes-and-figures-non-normative**: A note or a figure SHOULD NOT be normative (claim: mos-examples-informative)
 
 ### Requirement style
 
-- **gf-structured-guidance**: A guideline MUST state its requirements in one consistent style that sets them apart from the rest of its text (claims: w3c-consistent-requirement-style, w3c-differentiate-requirements, w3c-stick-to-style)
-- **key-rules-identifiable**: Each rule SHOULD be easy to pick out where it stands (claims: agree-key-recommendations-identifiable, w3c-rfc-keywords-easy-to-spot)
+- **gf-structured-guidance**: A guideline SHOULD state its requirements in one style, kept throughout, that sets each of them apart from the rest of its text so a reader can pick it out where it stands (claims: w3c-consistent-requirement-style, w3c-differentiate-requirements, w3c-stick-to-style, agree-key-recommendations-identifiable, w3c-rfc-keywords-easy-to-spot)
 - **gf-rfc-keywords**: A rule SHOULD state its requirement level with an RFC 2119 keyword (claims: rfc8174-keywords-not-required, w3c-requirement-styles-vary, w3c-rfc-keywords-easy-to-spot, rfc8174-keywords-bring-clarity)
 - **normative-keywords-only-where-required**: A requirement keyword MUST be used only where the guideline actually requires what it states (claim: rfc2119-sparingly)
 - **keywords-impose-no-method**: A requirement keyword MUST NOT be used to impose a method that the required outcome does not need (claim: rfc2119-no-method)
@@ -69,9 +70,9 @@
 
 ### Change history
 
-- **gf-change-history**: A guideline SHOULD document the changes of each version in a change history laid out as the team sets in `change-history-format` (claims: w3c-process-document-new-features, w3c-process-document-substantive-changes, iso-foreword-significant-changes, kac-entry-per-version)
+- **gf-change-history**: A guideline's change history SHOULD be laid out as the team sets in `change-history-format` (claims: w3c-process-document-new-features, w3c-process-document-substantive-changes, iso-foreword-significant-changes)
 - **change-history-entry-per-version**: The change history SHOULD have an entry for every version (claim: kac-entry-per-version)
-- **change-history-explains-changes**: Each change history entry SHOULD state the noteworthy changes from the previous version (claims: w3c-process-document-substantive-changes, iso-foreword-significant-changes, kac-entry-documents-noteworthy-difference)
+- **change-history-explains-changes**: Each change history entry SHOULD state the noteworthy changes from the previous version (claims: w3c-process-document-new-features, w3c-process-document-substantive-changes, iso-foreword-significant-changes, kac-entry-documents-noteworthy-difference)
 - **change-history-dates-each-version**: Each change history entry SHOULD show its version's release date (claim: kac-release-date)
 - **change-history-newest-first**: The change history SHOULD list the latest version first (claim: kac-latest-first)
 - **change-history-not-commit-log**: The change history SHOULD NOT be a log of commits (claim: kac-not-commit-log)

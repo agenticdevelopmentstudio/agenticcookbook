@@ -2,7 +2,7 @@
 ### Layout and checking
 
 - `gf-frontmatter-complete`: the meta holds every field the team's `required-meta-fields` setting lists, and no field it refuses.
-- `single-h1`: the guideline has exactly one top-level heading, its title.
+- `single-h1`: the guideline has exactly one top-level heading, its title, counting a front-matter `title` as that heading.
 - `no-skipped-heading-levels`: no heading skips a level.
 - `consistent-reference-layout`: the guideline's parts and headings follow the layout guidelines share.
 - `check-guidelines-automatically`: the guideline's structure is checked by a tool.
@@ -13,23 +13,24 @@
 - `summary-complete-in-itself`: the summary is succinct and reads on its own.
 - `summary-leads-with-most-important`: the summary opens with what matters most.
 - `conformance-statement`: a conformance statement says what following the guideline requires.
-- `guideline-defines-scope`: a scope statement sits at the start.
-- `scope-holds-no-requirements`: the scope statement holds no requirement.
+- `guideline-defines-scope`: the guideline states its scope.
+- `scope-at-beginning`: the scope statement sits at the start.
+- `scope-holds-no-requirements`: the scope statement holds no requirement, permission or recommendation.
+- `scope-states-facts`: the scope statement is plain statements of fact.
 
 ### Parts, slots and labels
 
 - `gf-roled-parts`: every part but the intro and the change history carries one listed role, `slots` included where values are left to the team.
-- `declare-values-left-to-implementer`: every value left to the team is a declared slot, and its rule names the slot instead of fixing a value.
+- `declare-values-left-to-implementer`: every value left to the team is one named item of `## Slots` saying what it is and how it is stated, and its rule names the slot instead of fixing a value.
 - `range-for-left-values`: each slot gives its permitted range or set of values where one can be given.
-- `mark-normative-and-informative`: normative and informative content are told apart.
 - `informative-part-says-so`: each informative part says so in its first sentence.
 - `informative-text-not-normative-sounding`: no informative part reads as a requirement.
-- `examples-are-non-normative`: no example or note states a requirement.
+- `examples-are-non-normative`: no example states a requirement.
+- `notes-and-figures-non-normative`: no note or figure is normative.
 
 ### Requirement style
 
-- `gf-structured-guidance`: every requirement is written in one style that sets it apart.
-- `key-rules-identifiable`: each rule is easy to pick out.
+- `gf-structured-guidance`: every requirement is written in one style that sets it apart, so each rule is easy to pick out.
 - `gf-rfc-keywords`: each rule states its level with an RFC 2119 keyword.
 - `normative-keywords-only-where-required`: every keyword marks a real requirement.
 - `keywords-impose-no-method`: no keyword imposes a method the outcome does not need.
