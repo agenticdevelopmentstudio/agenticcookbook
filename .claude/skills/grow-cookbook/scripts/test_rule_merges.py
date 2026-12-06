@@ -160,3 +160,59 @@ def test_a_base_that_is_no_commit_is_a_json_problem(tmp_path, capsys):
     assert rule_merges.main(argv) == 1
     [problem] = json.loads(capsys.readouterr().out)["problems"]
     assert problem["kind"] == "base-unreadable" and "no-such-rev" in problem["detail"]
+
+
+# --- f7: a legacy topic's unnamed rules are named by research ---
+
+def _legacy(tmp: Path, quotes: dict[str, str]) -> None:
+    git(tmp, "init", "-q")
+    (tmp / ART).mkdir(parents=True)
+    (tmp / ART / "artifact.json").write_text(json.dumps(MANIFEST), encoding="utf-8")
+    (tmp / ART / "rules.md").write_text("".join(f"- {q}\n" for q in quotes.values()), encoding="utf-8")
+    (tmp / ART / "research").mkdir()
+    (tmp / ART / "research" / "research.json").write_text(json.dumps({
+        "claims": [{"id": f"{n}-prior", "source_type": "prior cookbook text", "claim": q, "quote": q}
+                   for n, q in quotes.items()],
+        "verdicts": [{"rule": n, "verdict": "contradicted", "claims": [f"{n}-prior"]} for n in quotes]}),
+        encoding="utf-8")
+
+
+LEGACY = {"a": "Logs SHOULD be structured.", "b": "Logs MUST include a request id."}
+
+
+def test_a_merge_of_unnamed_legacy_rules_is_checked(tmp_path, capsys):
+    _legacy(tmp_path, LEGACY)
+    argv = _commit_draft(tmp_path, {"logs": "Logs MUST be structured and carry an id."},
+                         {"a": "logs", "b": "logs"})
+    assert rule_merges.main(argv) == 1
+    assert json.loads(capsys.readouterr().out)["problems"] == [
+        {"kind": "merged-above-lower-strength", "survivor": "logs", "from": ["a", "b"],
+         "strength": "MUST", "lowest": "SHOULD"}]
+
+
+def test_a_merge_of_unnamed_legacy_rules_at_the_lower_strength_is_clean(tmp_path, capsys):
+    _legacy(tmp_path, LEGACY)
+    argv = _commit_draft(tmp_path, {"logs": "Logs SHOULD be structured and carry an id."},
+                         {"a": "logs", "b": "logs"})
+    assert rule_merges.main(argv) == 0
+    assert json.loads(capsys.readouterr().out)["merges"][0]["from"] == ["a", "b"]
+
+
+def test_a_rule_named_in_a_part_wins_over_its_research_quote(tmp_path):
+    _legacy(tmp_path, {"a": "Teams MAY do a.", "b": "Teams MUST do b."})
+    (tmp_path / ART / "rules.md").write_text("- **a**: Teams MUST do a.\n", encoding="utf-8")
+    git(tmp_path, "add", ".")
+    git(tmp_path, "commit", "-q", "-m", "base")
+    assert rule_merges.base_rules(tmp_path, ART, "HEAD") == {"a": "Teams MUST do a.", "b": "Teams MUST do b."}
+
+
+def test_a_new_topic_with_research_still_has_no_base_rules(tmp_path):
+    git(tmp_path, "init", "-q")
+    (tmp_path / "elsewhere.md").write_text("x\n", encoding="utf-8")
+    git(tmp_path, "add", ".")
+    git(tmp_path, "commit", "-q", "-m", "base")
+    (tmp_path / ART / "research").mkdir(parents=True)
+    (tmp_path / ART / "research" / "research.json").write_text(json.dumps({
+        "claims": [{"id": "a-prior", "source_type": "prior cookbook text", "quote": "Teams MAY do a."}],
+        "verdicts": [{"rule": "a", "verdict": "contradicted", "claims": ["a-prior"]}]}), encoding="utf-8")
+    assert rule_merges.base_rules(tmp_path, ART, "HEAD") == {}

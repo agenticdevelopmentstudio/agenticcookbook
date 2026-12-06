@@ -7,7 +7,11 @@ The base rules are the named rules of the artifact at `<rev>` (`git show`, run
 in <repo>): those of the parts its `artifact.json` gives the role `rules`, or of
 every part when none has that role (a topic written before roles keeps its
 rules in parts named for them). A folder with no `artifact.json` at `<rev>` (a
-new topic) has no base rules, so nothing in it is a merge.
+new topic) has no base rules, so nothing in it is a merge. A rule stage 2
+named only in research (an unnamed bullet or prose rule of a legacy topic)
+is a base rule too: each verdict whose rule the base parts do not name adds
+its rule with the quote of its prior claim (a `prior cookbook text` claim it
+names, or `<rule>-prior`) from `<repo>/<artifact>/research/research.json`.
 `renames.json` maps `{old-name: new-name}`. Each base rule maps to a survivor
 by `owner_list.resolve`: its rename if it has one, else the name the
 artifact's recorded aliases (`<artifact>/artifact.json` `rule_aliases`, written
@@ -21,7 +25,7 @@ MAY/OPTIONAL 1, none 0). Problems:
   rule merged into it;
 - `merge-target-missing`: a rename's new name is no rule of the draft;
 - `base-unreadable`: `<rev>` is no commit, or the artifact's `artifact.json`
-  at `<rev>` is no JSON object.
+  at `<rev>` or its research.json is no JSON object.
 
 Prints JSON {"merges": [...], "problems": [...]}; exit 1 when there are problems.
 """
@@ -37,7 +41,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))      # run with -I too
 
-from owner_list import draft_rules, recorded_aliases, resolve  # noqa: E402
+from owner_list import draft_rules, is_prior, recorded_aliases, resolve  # noqa: E402
 
 LABELS = {3: "MUST", 2: "SHOULD", 1: "MAY", 0: "none"}
 _STRENGTHS = (
@@ -64,7 +68,8 @@ def _show(repo: Path, spec: str) -> str | None:
 
 def base_rules(repo: Path, artifact: str, rev: str) -> dict[str, str]:
     """The named rules of the artifact at rev: its `rules` parts, or every part
-    when none has that role; {} when the folder has no artifact.json at rev.
+    when none has that role, over the rules research names; {} when the folder
+    has no artifact.json at rev.
     A part file has no `## Rules` heading."""
     known = subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{rev}^{{commit}}"],
                            cwd=repo, capture_output=True, text=True)
@@ -82,12 +87,37 @@ def base_rules(repo: Path, artifact: str, rev: str) -> dict[str, str]:
         raise Unreadable(f"{rev}:{folder}/artifact.json is no JSON object")
     parts = [p for p in doc.get("parts", []) if isinstance(p, dict) and isinstance(p.get("part"), str)]
     chosen = [p["part"] for p in parts if p.get("role") == "rules"] or [p["part"] for p in parts]
-    rules: dict[str, str] = {}
+    rules = research_rules(repo / folder)     # a rule named in a part wins over its quote
     for part in chosen:
         text = _show(repo, f"{rev}:{folder}/{part}.md")
         if text is not None:
             rules |= draft_rules("## Rules\n" + text)
     return rules
+
+
+def research_rules(folder: Path) -> dict[str, str]:
+    """The rules stage 2 named in research: each verdict's rule and its prior
+    claim's quote; {} when there is no research.json."""
+    path = folder / "research" / "research.json"
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as e:
+        raise Unreadable(f"{path} is no JSON: {e}") from e
+    if not isinstance(data, dict):
+        raise Unreadable(f"{path} is no JSON object")
+    claims = {c["id"]: c for c in data.get("claims", []) if isinstance(c, dict) and "id" in c}
+    out: dict[str, str] = {}
+    for v in data.get("verdicts", []):
+        rule = v.get("rule") if isinstance(v, dict) else None
+        if not isinstance(rule, str) or rule in out:
+            continue
+        ids = [*v.get("claims", []), f"{rule}-prior"]
+        prior = next((claims[c] for c in ids if is_prior(claims.get(c))), None)
+        if prior and prior.get("quote"):
+            out[rule] = prior["quote"]
+    return out
 
 
 def build(base: dict[str, str], draft: dict[str, str], renames: dict[str, str],

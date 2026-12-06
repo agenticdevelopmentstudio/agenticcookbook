@@ -221,7 +221,9 @@ new name is `kept-unsupported`.
 
 `rule_merges.py` reads the base rules (`git show <base>:<artifact>/…`: the
 parts whose role is `rules`, or every part of a topic written before roles; a
-new topic has none) and maps each to its survivor through `renames.json` and the aliases. For a
+new topic has none), adds each rule stage 2 named only in research (a legacy
+topic's unnamed bullet or prose rule, with its prior claim's quote), and
+maps each to its survivor through `renames.json` and the aliases. For a
 survivor two or more base rules map to, its strongest keyword ranks no
 higher than the weakest of theirs (MUST 3, SHOULD 2, MAY 1):
 `merged-above-lower-strength` when it does, `merge-target-missing` for a
