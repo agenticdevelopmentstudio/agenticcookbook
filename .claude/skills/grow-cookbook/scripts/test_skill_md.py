@@ -501,3 +501,11 @@ def test_gapfix14_doc_rules_are_stated():
         ("references/tools.md", "`--check-homes` and `--check-verdicts`"),  # G273, G280
     ):
         assert " ".join(phrase.lower().split()) in " ".join(text(name).lower().split()), (name, phrase)
+
+
+def test_no_code_block_runs_roles_rename_unconditionally():
+    """A topic with no renames.json has nothing to rename, so `cookr roles rename`
+    is never a line of the block every topic runs (review finding f9)."""
+    blocks = re.findall(r"```\n(.*?)```", SKILL, re.S)
+    assert not [b for b in blocks if "cookr roles rename" in b and "cookr convert" in b]
+    assert "Only when the author wrote `A/topics/<topic>/renames.json`" in SKILL

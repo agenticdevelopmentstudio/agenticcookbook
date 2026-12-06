@@ -334,13 +334,13 @@ artifact again, which now holds the failed draft.
      $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/write_brief.py prompt author --repo <repo> --cookr-py $COOKR_PY --set artifact=<artifact> --set topic_dir=A/topics/<topic>
      ```
 5. Put the draft in the topic's source folder, then delete the doc (a new
-   topic: `cookr convert` without `--update`); when the author wrote `renames.json`, record its renames as aliases:
+   topic: `cookr convert` without `--update`):
    ```
    cp A/topics/<topic>/draft.md <repo>/<artifact>.md
    cookr convert --update <artifact>.md
    rm <repo>/<artifact>.md
-   cookr roles rename <artifact> --file A/topics/<topic>/renames.json
    ```
+   Only when the author wrote `A/topics/<topic>/renames.json`, record its renames as aliases: `cookr roles rename <artifact> --file A/topics/<topic>/renames.json`.
 6. Give every part but `intro` and `history` its role (a `## Slots` part `slots`), one `--part` per part:
    ```
    cookr roles set <artifact> --part <part>=<role> [--part <part>=<role>]...
