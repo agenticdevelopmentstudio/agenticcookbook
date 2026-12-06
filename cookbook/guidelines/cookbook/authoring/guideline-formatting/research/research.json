@@ -2499,8 +2499,8 @@
       "generated_by": "grow-cookbook research agent",
       "query": "JSON Schema required properties keyword object",
       "trust": {
-        "score": 80,
-        "basis": "The JSON Schema project's own reference; verbatim; fixes the mechanism, not which fields are required."
+        "score": 60,
+        "basis": "The JSON Schema project's own reference; verbatim; fixes the mechanism, not which fields are required. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The page says properties are not required by default and that the `required` keyword lists the required ones. It says nothing about docs pipelines or metadata checking, so the claim's last clause (\"the usual way a docs pipeline checks required metadata\") has no support in the source; lowered 80->60."
       },
       "independence": "single"
     },
