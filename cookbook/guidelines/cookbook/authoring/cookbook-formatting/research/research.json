@@ -5,10 +5,22 @@
   "base_commit": "b4b0dac67452d9cbce20f757133c7d0043293b2a",
   "research_type": "Technology / software (intent Do; domain data-format validation; method specification and tool documentation; Technical MEDIUM bar, no escalation)",
   "questions": [
-    {"id": "best-practices", "text": "Best practices: what is current best practice for this topic?"},
-    {"id": "known-solutions", "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"},
-    {"id": "platform-guidelines", "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"},
-    {"id": "experts-view", "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"}
+    {
+      "id": "best-practices",
+      "text": "Best practices: what is current best practice for this topic?"
+    },
+    {
+      "id": "known-solutions",
+      "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"
+    },
+    {
+      "id": "platform-guidelines",
+      "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"
+    },
+    {
+      "id": "experts-view",
+      "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"
+    }
   ],
   "methodology": {
     "method": "cookbook/guidelines/researching/process/research-methodology-and-sources: the domain was classified first as data-format validation (technical; Technical MEDIUM bar per cookbook/guidelines/researching/evidence/verification-and-trust-scoring). The authoritative sources from the catalogue's Primary/official and Domain/community rows came first: the IETF RFCs (8259, 9562, 3986, 3339), the JSON Schema 2020-12 core and validation specifications and the current IETF JSON Schema draft, Semantic Versioning 2.0.0 and the SPDX License List; then the vendors' own documentation (python-jsonschema, Ajv, npm, Cargo, Apple's SwiftPM PackageDescription, Python graphlib, Bazel, VS Code, the JSON Schema Test Suite); then secondary practitioner sources only where no primary source covered the point (SchemaStore's contributor guide, the JSON Schema organisation's Understanding JSON Schema, a Cloudflare engineering post, OWASP and MITRE CWE for path traversal). Provenance was recorded for each claim as it was fetched.",
@@ -16,7 +28,9 @@
     "inclusion": "Specifications and standards; the platform owners' and tool vendors' own documentation; practitioner guidance from schema publishers (SchemaStore, the JSON Schema organisation) and security bodies (OWASP, MITRE) where no specification speaks.",
     "exclusion": "Search-result snippets never read; forum threads and tutorials; the artifact's earlier research (run-1), never copied; the brief's rules and any other cookbook text, which are claims to check, never sources."
   },
-  "agents": ["grow-cookbook research agent"],
+  "agents": [
+    "grow-cookbook research agent"
+  ],
   "sources": [
     "https://www.rfc-editor.org/rfc/rfc8259.html",
     "https://www.rfc-editor.org/rfc/rfc9562.html",
@@ -74,11 +88,23 @@
       "question": "platform-guidelines",
       "claim": "A conforming JSON parser must accept every text that conforms to the JSON grammar.",
       "quote": "A JSON parser MUST accept all texts that conform to the JSON grammar.",
-      "citations": [{"title": "The JavaScript Object Notation (JSON) Data Interchange Format (RFC 8259)", "author": "T. Bray, Ed.", "publisher": "IETF / RFC Editor", "date": "2017-12", "url": "https://www.rfc-editor.org/rfc/rfc8259.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The JavaScript Object Notation (JSON) Data Interchange Format (RFC 8259)",
+          "author": "T. Bray, Ed.",
+          "publisher": "IETF / RFC Editor",
+          "date": "2017-12",
+          "url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF RFC)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 8259 JSON grammar parser UTF-8 byte order mark",
-      "trust": {"score": 92, "basis": "Internet Standards Track RFC, the primary authority for JSON; normative MUST quoted from the fetched page; stable since 2017."},
+      "trust": {
+        "score": 92,
+        "basis": "Internet Standards Track RFC, the primary authority for JSON; normative MUST quoted from the fetched page; stable since 2017."
+      },
       "independence": "single"
     },
     {
@@ -86,11 +112,23 @@
       "question": "platform-guidelines",
       "claim": "JSON text exchanged outside a closed ecosystem must be encoded in UTF-8.",
       "quote": "JSON text exchanged between systems that are not part of a closed ecosystem MUST be encoded using UTF-8.",
-      "citations": [{"title": "The JavaScript Object Notation (JSON) Data Interchange Format (RFC 8259)", "author": "T. Bray, Ed.", "publisher": "IETF / RFC Editor", "date": "2017-12", "url": "https://www.rfc-editor.org/rfc/rfc8259.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The JavaScript Object Notation (JSON) Data Interchange Format (RFC 8259)",
+          "author": "T. Bray, Ed.",
+          "publisher": "IETF / RFC Editor",
+          "date": "2017-12",
+          "url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF RFC)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 8259 JSON grammar parser UTF-8 byte order mark",
-      "trust": {"score": 92, "basis": "Internet Standards Track RFC; normative MUST quoted from the fetched page."},
+      "trust": {
+        "score": 92,
+        "basis": "Internet Standards Track RFC; normative MUST quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -98,11 +136,23 @@
       "question": "platform-guidelines",
       "claim": "Implementations must not add a byte order mark to the start of a networked JSON text.",
       "quote": "Implementations MUST NOT add a byte order mark (U+FEFF) to the beginning of a networked-transmitted JSON text.",
-      "citations": [{"title": "The JavaScript Object Notation (JSON) Data Interchange Format (RFC 8259)", "author": "T. Bray, Ed.", "publisher": "IETF / RFC Editor", "date": "2017-12", "url": "https://www.rfc-editor.org/rfc/rfc8259.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The JavaScript Object Notation (JSON) Data Interchange Format (RFC 8259)",
+          "author": "T. Bray, Ed.",
+          "publisher": "IETF / RFC Editor",
+          "date": "2017-12",
+          "url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF RFC)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 8259 JSON grammar parser UTF-8 byte order mark",
-      "trust": {"score": 90, "basis": "Internet Standards Track RFC; normative MUST NOT quoted from the fetched page; it names networked text, which a shared repository file is."},
+      "trust": {
+        "score": 90,
+        "basis": "Internet Standards Track RFC; normative MUST NOT quoted from the fetched page; it names networked text, which a shared repository file is."
+      },
       "independence": "single"
     },
     {
@@ -110,11 +160,23 @@
       "question": "platform-guidelines",
       "claim": "The member names within a JSON object should be unique.",
       "quote": "The names within an object SHOULD be unique.",
-      "citations": [{"title": "The JavaScript Object Notation (JSON) Data Interchange Format (RFC 8259)", "author": "T. Bray, Ed.", "publisher": "IETF / RFC Editor", "date": "2017-12", "url": "https://www.rfc-editor.org/rfc/rfc8259.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The JavaScript Object Notation (JSON) Data Interchange Format (RFC 8259)",
+          "author": "T. Bray, Ed.",
+          "publisher": "IETF / RFC Editor",
+          "date": "2017-12",
+          "url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF RFC)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 8259 JSON object duplicate names unique",
-      "trust": {"score": 92, "basis": "Internet Standards Track RFC; normative SHOULD quoted from the fetched page."},
+      "trust": {
+        "score": 92,
+        "basis": "Internet Standards Track RFC; normative SHOULD quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -122,11 +184,23 @@
       "question": "platform-guidelines",
       "claim": "Software that receives an object with duplicate member names behaves unpredictably.",
       "quote": "When the names within an object are not unique, the behavior of software that receives such an object is unpredictable.",
-      "citations": [{"title": "The JavaScript Object Notation (JSON) Data Interchange Format (RFC 8259)", "author": "T. Bray, Ed.", "publisher": "IETF / RFC Editor", "date": "2017-12", "url": "https://www.rfc-editor.org/rfc/rfc8259.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The JavaScript Object Notation (JSON) Data Interchange Format (RFC 8259)",
+          "author": "T. Bray, Ed.",
+          "publisher": "IETF / RFC Editor",
+          "date": "2017-12",
+          "url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF RFC)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 8259 JSON object duplicate names unique",
-      "trust": {"score": 90, "basis": "Internet Standards Track RFC; explanatory sentence quoted from the fetched page."},
+      "trust": {
+        "score": 90,
+        "basis": "Internet Standards Track RFC; explanatory sentence quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -134,11 +208,23 @@
       "question": "platform-guidelines",
       "claim": "JSON Schema validates only JSON documents, so a manifest must parse as JSON before a schema can check it.",
       "quote": "JSON Schema is only defined over JSON documents",
-      "citations": [{"title": "JSON Schema: A Media Type for Describing JSON Documents (draft 2020-12)", "author": "A. Wright, H. Andrews, B. Hutton, G. Dennis", "publisher": "JSON Schema (json-schema.org)", "date": "2022-06-16", "url": "https://json-schema.org/draft/2020-12/json-schema-core", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema: A Media Type for Describing JSON Documents (draft 2020-12)",
+          "author": "A. Wright, H. Andrews, B. Hutton, G. Dennis",
+          "publisher": "JSON Schema (json-schema.org)",
+          "date": "2022-06-16",
+          "url": "https://json-schema.org/draft/2020-12/json-schema-core",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification",
       "generated_by": "grow-cookbook research agent",
       "query": "JSON Schema 2020-12 core specification",
-      "trust": {"score": 85, "basis": "The JSON Schema organisation's published 2020-12 core specification, the dialect's primary authority; quoted from the fetched page."},
+      "trust": {
+        "score": 85,
+        "basis": "The JSON Schema organisation's published 2020-12 core specification, the dialect's primary authority; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -146,11 +232,23 @@
       "question": "platform-guidelines",
       "claim": "A schema document's root should declare its dialect with the $schema keyword.",
       "quote": "The \"$schema\" keyword SHOULD be used in the document root schema object.",
-      "citations": [{"title": "JSON Schema: A Media Type for Describing JSON Documents (draft 2020-12)", "author": "A. Wright, H. Andrews, B. Hutton, G. Dennis", "publisher": "JSON Schema (json-schema.org)", "date": "2022-06-16", "url": "https://json-schema.org/draft/2020-12/json-schema-core", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema: A Media Type for Describing JSON Documents (draft 2020-12)",
+          "author": "A. Wright, H. Andrews, B. Hutton, G. Dennis",
+          "publisher": "JSON Schema (json-schema.org)",
+          "date": "2022-06-16",
+          "url": "https://json-schema.org/draft/2020-12/json-schema-core",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification",
       "generated_by": "grow-cookbook research agent",
       "query": "JSON Schema 2020-12 core $schema $id root",
-      "trust": {"score": 86, "basis": "Primary specification; normative SHOULD quoted from the fetched page."},
+      "trust": {
+        "score": 86,
+        "basis": "Primary specification; normative SHOULD quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -158,11 +256,23 @@
       "question": "platform-guidelines",
       "claim": "A schema document's root should carry an $id that is an absolute URI with no fragment.",
       "quote": "The root schema of a JSON Schema document SHOULD contain an \"$id\" keyword with an absolute-URI (containing a scheme, but no fragment).",
-      "citations": [{"title": "JSON Schema: A Media Type for Describing JSON Documents (draft 2020-12)", "author": "A. Wright, H. Andrews, B. Hutton, G. Dennis", "publisher": "JSON Schema (json-schema.org)", "date": "2022-06-16", "url": "https://json-schema.org/draft/2020-12/json-schema-core", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema: A Media Type for Describing JSON Documents (draft 2020-12)",
+          "author": "A. Wright, H. Andrews, B. Hutton, G. Dennis",
+          "publisher": "JSON Schema (json-schema.org)",
+          "date": "2022-06-16",
+          "url": "https://json-schema.org/draft/2020-12/json-schema-core",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification",
       "generated_by": "grow-cookbook research agent",
       "query": "JSON Schema 2020-12 core $schema $id root",
-      "trust": {"score": 86, "basis": "Primary specification; normative SHOULD quoted from the fetched page."},
+      "trust": {
+        "score": 86,
+        "basis": "Primary specification; normative SHOULD quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -170,11 +280,23 @@
       "question": "platform-guidelines",
       "claim": "By the 2020-12 specification, a keyword an implementation does not support is treated as an annotation, so a misspelt keyword constrains nothing.",
       "quote": "Implementations SHOULD treat keywords they do not support as annotations",
-      "citations": [{"title": "JSON Schema: A Media Type for Describing JSON Documents (draft 2020-12)", "author": "A. Wright, H. Andrews, B. Hutton, G. Dennis", "publisher": "JSON Schema (json-schema.org)", "date": "2022-06-16", "url": "https://json-schema.org/draft/2020-12/json-schema-core", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema: A Media Type for Describing JSON Documents (draft 2020-12)",
+          "author": "A. Wright, H. Andrews, B. Hutton, G. Dennis",
+          "publisher": "JSON Schema (json-schema.org)",
+          "date": "2022-06-16",
+          "url": "https://json-schema.org/draft/2020-12/json-schema-core",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification",
       "generated_by": "grow-cookbook research agent",
       "query": "JSON Schema 2020-12 unknown keywords annotations",
-      "trust": {"score": 85, "basis": "Primary specification, section 6.5; quoted from the fetched page."},
+      "trust": {
+        "score": 85,
+        "basis": "Primary specification, section 6.5; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -182,11 +304,23 @@
       "question": "platform-guidelines",
       "claim": "additionalProperties sees only the properties and patternProperties declared in its own schema object.",
       "quote": "The behavior of this keyword depends on the presence and annotation results of \"properties\" and \"patternProperties\" within the same schema object",
-      "citations": [{"title": "JSON Schema: A Media Type for Describing JSON Documents (draft 2020-12)", "author": "A. Wright, H. Andrews, B. Hutton, G. Dennis", "publisher": "JSON Schema (json-schema.org)", "date": "2022-06-16", "url": "https://json-schema.org/draft/2020-12/json-schema-core", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema: A Media Type for Describing JSON Documents (draft 2020-12)",
+          "author": "A. Wright, H. Andrews, B. Hutton, G. Dennis",
+          "publisher": "JSON Schema (json-schema.org)",
+          "date": "2022-06-16",
+          "url": "https://json-schema.org/draft/2020-12/json-schema-core",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification",
       "generated_by": "grow-cookbook research agent",
       "query": "JSON Schema 2020-12 additionalProperties unevaluatedProperties",
-      "trust": {"score": 85, "basis": "Primary specification, section 10.3.2.3; read in a second window of the fetched page."},
+      "trust": {
+        "score": 85,
+        "basis": "Primary specification, section 10.3.2.3; read in a second window of the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -194,11 +328,23 @@
       "question": "platform-guidelines",
       "claim": "unevaluatedProperties decides from the annotation results of adjacent keywords, including those its subschemas produce.",
       "quote": "The behavior of this keyword depends on the annotation results of adjacent keywords",
-      "citations": [{"title": "JSON Schema: A Media Type for Describing JSON Documents (draft 2020-12)", "author": "A. Wright, H. Andrews, B. Hutton, G. Dennis", "publisher": "JSON Schema (json-schema.org)", "date": "2022-06-16", "url": "https://json-schema.org/draft/2020-12/json-schema-core", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema: A Media Type for Describing JSON Documents (draft 2020-12)",
+          "author": "A. Wright, H. Andrews, B. Hutton, G. Dennis",
+          "publisher": "JSON Schema (json-schema.org)",
+          "date": "2022-06-16",
+          "url": "https://json-schema.org/draft/2020-12/json-schema-core",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification",
       "generated_by": "grow-cookbook research agent",
       "query": "JSON Schema 2020-12 additionalProperties unevaluatedProperties",
-      "trust": {"score": 78, "basis": "Primary specification, section 11.3; the fetched fragment names adjacent keywords' annotations but not in-place applicators by name, so the subschema half leans on Understanding JSON Schema."},
+      "trust": {
+        "score": 78,
+        "basis": "Primary specification, section 11.3; the fetched fragment names adjacent keywords' annotations but not in-place applicators by name, so the subschema half leans on Understanding JSON Schema."
+      },
       "independence": "single"
     },
     {
@@ -206,11 +352,23 @@
       "question": "platform-guidelines",
       "claim": "JSON Schema's const keyword pins an instance to one exact value.",
       "quote": "An instance validates successfully against this keyword if its value is equal to the value of the keyword.",
-      "citations": [{"title": "JSON Schema Validation: A Vocabulary for Structural Validation of JSON (draft 2020-12)", "author": "A. Wright, H. Andrews, B. Hutton", "publisher": "JSON Schema (json-schema.org)", "date": "2022-06-16", "url": "https://json-schema.org/draft/2020-12/json-schema-validation", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema Validation: A Vocabulary for Structural Validation of JSON (draft 2020-12)",
+          "author": "A. Wright, H. Andrews, B. Hutton",
+          "publisher": "JSON Schema (json-schema.org)",
+          "date": "2022-06-16",
+          "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification",
       "generated_by": "grow-cookbook research agent",
       "query": "JSON Schema 2020-12 validation const enum pattern required uniqueItems format",
-      "trust": {"score": 86, "basis": "Primary specification, section 6.1.3; quoted from the fetched page."},
+      "trust": {
+        "score": 86,
+        "basis": "Primary specification, section 6.1.3; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -218,11 +376,23 @@
       "question": "platform-guidelines",
       "claim": "JSON Schema's enum keyword restricts a value to a listed set, the list itself being the schema author's choice.",
       "quote": "The value of this keyword MUST be an array. This array SHOULD have at least one element.",
-      "citations": [{"title": "JSON Schema Validation: A Vocabulary for Structural Validation of JSON (draft 2020-12)", "author": "A. Wright, H. Andrews, B. Hutton", "publisher": "JSON Schema (json-schema.org)", "date": "2022-06-16", "url": "https://json-schema.org/draft/2020-12/json-schema-validation", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema Validation: A Vocabulary for Structural Validation of JSON (draft 2020-12)",
+          "author": "A. Wright, H. Andrews, B. Hutton",
+          "publisher": "JSON Schema (json-schema.org)",
+          "date": "2022-06-16",
+          "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification",
       "generated_by": "grow-cookbook research agent",
       "query": "JSON Schema 2020-12 validation const enum pattern required uniqueItems format",
-      "trust": {"score": 80, "basis": "Primary specification, section 6.1.2; the quote shows the keyword takes an author-chosen array, not which values it holds."},
+      "trust": {
+        "score": 60,
+        "basis": "Primary specification, section 6.1.2; the quote shows the keyword takes an author-chosen array, not which values it holds. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote only gives the keyword's form: an array that SHOULD be non-empty. The restriction the claim describes is in the next sentence, which the quote leaves out: \"An instance validates successfully against this keyword if its value is equal to one of the elements in this keyword's array value.\" Quoting that sentence would support the claim; lowered 80->60."
+      },
       "independence": "single"
     },
     {
@@ -230,11 +400,23 @@
       "question": "platform-guidelines",
       "claim": "A JSON Schema pattern is not implicitly anchored, so an unanchored pattern matches anywhere in the string.",
       "quote": "Recall: regular expressions are not implicitly anchored.",
-      "citations": [{"title": "JSON Schema Validation: A Vocabulary for Structural Validation of JSON (draft 2020-12)", "author": "A. Wright, H. Andrews, B. Hutton", "publisher": "JSON Schema (json-schema.org)", "date": "2022-06-16", "url": "https://json-schema.org/draft/2020-12/json-schema-validation", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema Validation: A Vocabulary for Structural Validation of JSON (draft 2020-12)",
+          "author": "A. Wright, H. Andrews, B. Hutton",
+          "publisher": "JSON Schema (json-schema.org)",
+          "date": "2022-06-16",
+          "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification",
       "generated_by": "grow-cookbook research agent",
       "query": "JSON Schema 2020-12 validation const enum pattern required uniqueItems format",
-      "trust": {"score": 86, "basis": "Primary specification, section 6.3.3; quoted from the fetched page."},
+      "trust": {
+        "score": 86,
+        "basis": "Primary specification, section 6.3.3; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -242,11 +424,23 @@
       "question": "platform-guidelines",
       "claim": "JSON Schema's required keyword makes the named members mandatory; which members it names is the schema author's choice.",
       "quote": "An object instance is valid against this keyword if every item in the array is the name of a property in the instance.",
-      "citations": [{"title": "JSON Schema Validation: A Vocabulary for Structural Validation of JSON (draft 2020-12)", "author": "A. Wright, H. Andrews, B. Hutton", "publisher": "JSON Schema (json-schema.org)", "date": "2022-06-16", "url": "https://json-schema.org/draft/2020-12/json-schema-validation", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema Validation: A Vocabulary for Structural Validation of JSON (draft 2020-12)",
+          "author": "A. Wright, H. Andrews, B. Hutton",
+          "publisher": "JSON Schema (json-schema.org)",
+          "date": "2022-06-16",
+          "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification",
       "generated_by": "grow-cookbook research agent",
       "query": "JSON Schema 2020-12 validation const enum pattern required uniqueItems format",
-      "trust": {"score": 86, "basis": "Primary specification, section 6.5.3; quoted from the fetched page."},
+      "trust": {
+        "score": 86,
+        "basis": "Primary specification, section 6.5.3; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -254,11 +448,23 @@
       "question": "platform-guidelines",
       "claim": "uniqueItems true makes an array with a repeated element fail.",
       "quote": "If it has boolean value true, the instance validates successfully if all of its elements are unique.",
-      "citations": [{"title": "JSON Schema Validation: A Vocabulary for Structural Validation of JSON (draft 2020-12)", "author": "A. Wright, H. Andrews, B. Hutton", "publisher": "JSON Schema (json-schema.org)", "date": "2022-06-16", "url": "https://json-schema.org/draft/2020-12/json-schema-validation", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema Validation: A Vocabulary for Structural Validation of JSON (draft 2020-12)",
+          "author": "A. Wright, H. Andrews, B. Hutton",
+          "publisher": "JSON Schema (json-schema.org)",
+          "date": "2022-06-16",
+          "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification",
       "generated_by": "grow-cookbook research agent",
       "query": "JSON Schema 2020-12 validation const enum pattern required uniqueItems format",
-      "trust": {"score": 86, "basis": "Primary specification, section 6.4.3; quoted from the fetched page."},
+      "trust": {
+        "score": 86,
+        "basis": "Primary specification, section 6.4.3; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -266,11 +472,23 @@
       "question": "platform-guidelines",
       "claim": "In JSON Schema 2020-12, evaluating format as an assertion must be disabled by default, so format alone checks nothing unless a validator is configured to assert it.",
       "quote": "MUST be disabled by default.",
-      "citations": [{"title": "JSON Schema Validation: A Vocabulary for Structural Validation of JSON (draft 2020-12)", "author": "A. Wright, H. Andrews, B. Hutton", "publisher": "JSON Schema (json-schema.org)", "date": "2022-06-16", "url": "https://json-schema.org/draft/2020-12/json-schema-validation", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema Validation: A Vocabulary for Structural Validation of JSON (draft 2020-12)",
+          "author": "A. Wright, H. Andrews, B. Hutton",
+          "publisher": "JSON Schema (json-schema.org)",
+          "date": "2022-06-16",
+          "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification",
       "generated_by": "grow-cookbook research agent",
       "query": "JSON Schema 2020-12 validation const enum pattern required uniqueItems format",
-      "trust": {"score": 80, "basis": "Primary specification, section 7.2.1; the fetch returned the clause as a fragment, so the subject (format assertion) comes from the section it was read in."},
+      "trust": {
+        "score": 80,
+        "basis": "Primary specification, section 7.2.1; the fetch returned the clause as a fragment, so the subject (format assertion) comes from the section it was read in."
+      },
       "independence": "single"
     },
     {
@@ -278,11 +496,23 @@
       "question": "platform-guidelines",
       "claim": "JSON Schema's date format is RFC 3339's full-date.",
       "quote": "a valid representation according to the \"full-date\" ABNF rule",
-      "citations": [{"title": "JSON Schema Validation: A Vocabulary for Structural Validation of JSON (draft 2020-12)", "author": "A. Wright, H. Andrews, B. Hutton", "publisher": "JSON Schema (json-schema.org)", "date": "2022-06-16", "url": "https://json-schema.org/draft/2020-12/json-schema-validation", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema Validation: A Vocabulary for Structural Validation of JSON (draft 2020-12)",
+          "author": "A. Wright, H. Andrews, B. Hutton",
+          "publisher": "JSON Schema (json-schema.org)",
+          "date": "2022-06-16",
+          "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification",
       "generated_by": "grow-cookbook research agent",
       "query": "JSON Schema 2020-12 validation const enum pattern required uniqueItems format",
-      "trust": {"score": 85, "basis": "Primary specification, section 7.3; quoted from the fetched page."},
+      "trust": {
+        "score": 85,
+        "basis": "Primary specification, section 7.3; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -290,11 +520,23 @@
       "question": "platform-guidelines",
       "claim": "JSON Schema's uri-reference format accepts a relative reference as well as a full URI.",
       "quote": "a valid URI Reference (either a URI or a relative-reference), according to",
-      "citations": [{"title": "JSON Schema Validation: A Vocabulary for Structural Validation of JSON (draft 2020-12)", "author": "A. Wright, H. Andrews, B. Hutton", "publisher": "JSON Schema (json-schema.org)", "date": "2022-06-16", "url": "https://json-schema.org/draft/2020-12/json-schema-validation", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema Validation: A Vocabulary for Structural Validation of JSON (draft 2020-12)",
+          "author": "A. Wright, H. Andrews, B. Hutton",
+          "publisher": "JSON Schema (json-schema.org)",
+          "date": "2022-06-16",
+          "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification",
       "generated_by": "grow-cookbook research agent",
       "query": "JSON Schema 2020-12 validation const enum pattern required uniqueItems format",
-      "trust": {"score": 85, "basis": "Primary specification, section 7.3; quoted from the fetched page."},
+      "trust": {
+        "score": 85,
+        "basis": "Primary specification, section 7.3; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -302,11 +544,23 @@
       "question": "platform-guidelines",
       "claim": "No keyword in JSON Schema's own vocabularies reaches into other parts of the instance, so a check that compares fields or resolves references needs code or a non-standard vocabulary.",
       "quote": "While none of the vocabularies defined as part of this or the associated documents define a keyword which may target and/or load input data, it is possible that other vocabularies may wish to do so.",
-      "citations": [{"title": "JSON Schema (draft-ietf-jsonschema-json-schema-04)", "author": "L. Dusseault, Ed., A. Wright, H. Andrews", "publisher": "IETF", "date": "2026-10-14", "url": "https://www.ietf.org/archive/id/draft-ietf-jsonschema-json-schema-04.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema (draft-ietf-jsonschema-json-schema-04)",
+          "author": "L. Dusseault, Ed., A. Wright, H. Andrews",
+          "publisher": "IETF",
+          "date": "2026-10-14",
+          "url": "https://www.ietf.org/archive/id/draft-ietf-jsonschema-json-schema-04.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification (IETF Internet-Draft)",
       "generated_by": "grow-cookbook research agent",
       "query": "JSON Schema cannot compare two fields cross-field validation limitation $data proposal",
-      "trust": {"score": 68, "basis": "The JSON Schema working group's current Internet-Draft (work in progress, not an RFC); the fetch returned the sentence in two halves, joined here; it describes the vocabularies shared with 2020-12."},
+      "trust": {
+        "score": 68,
+        "basis": "The JSON Schema working group's current Internet-Draft (work in progress, not an RFC); the fetch returned the sentence in two halves, joined here; it describes the vocabularies shared with 2020-12."
+      },
       "independence": "single"
     },
     {
@@ -314,11 +568,23 @@
       "question": "platform-guidelines",
       "claim": "The IETF successor to JSON Schema 2020-12 is still an active Internet-Draft, not an RFC.",
       "quote": "Active Internet-Draft",
-      "citations": [{"title": "draft-ietf-jsonschema-json-schema", "author": "IETF jsonschema Working Group", "publisher": "IETF Datatracker", "date": "2026-10-13", "url": "https://datatracker.ietf.org/doc/draft-ietf-jsonschema-json-schema/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "draft-ietf-jsonschema-json-schema",
+          "author": "IETF jsonschema Working Group",
+          "publisher": "IETF Datatracker",
+          "date": "2026-10-13",
+          "url": "https://datatracker.ietf.org/doc/draft-ietf-jsonschema-json-schema/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standards-body status record",
       "generated_by": "grow-cookbook research agent",
       "query": "draft-ietf-jsonschema-json-schema status",
-      "trust": {"score": 82, "basis": "The IETF's own datatracker record of the draft's status, revision 04; current as of the access date."},
+      "trust": {
+        "score": 82,
+        "basis": "The IETF's own datatracker record of the draft's status, revision 04; current as of the access date."
+      },
       "independence": "single"
     },
     {
@@ -326,11 +592,23 @@
       "question": "platform-guidelines",
       "claim": "An Internet-Draft, such as JSON Schema's IETF successor, is work in progress and not to be used as reference material.",
       "quote": "It is inappropriate to use Internet-Drafts as reference material or to cite them other than as \"work in progress.\"",
-      "citations": [{"title": "JSON Schema (draft-ietf-jsonschema-json-schema-04)", "author": "L. Dusseault, Ed., A. Wright, H. Andrews", "publisher": "IETF", "date": "2026-10-14", "url": "https://www.ietf.org/archive/id/draft-ietf-jsonschema-json-schema-04.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema (draft-ietf-jsonschema-json-schema-04)",
+          "author": "L. Dusseault, Ed., A. Wright, H. Andrews",
+          "publisher": "IETF",
+          "date": "2026-10-14",
+          "url": "https://www.ietf.org/archive/id/draft-ietf-jsonschema-json-schema-04.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification (IETF Internet-Draft boilerplate)",
       "generated_by": "grow-cookbook research agent",
       "query": "draft-ietf-jsonschema-json-schema status",
-      "trust": {"score": 85, "basis": "IETF's standard Status of This Memo text, quoted from the fetched draft."},
+      "trust": {
+        "score": 85,
+        "basis": "IETF's standard Status of This Memo text, quoted from the fetched draft."
+      },
       "independence": "single"
     },
     {
@@ -338,11 +616,23 @@
       "question": "platform-guidelines",
       "claim": "RFC 9562 obsoletes RFC 4122, so a UUID rule should cite RFC 9562.",
       "quote": "This document obsoletes RFC 4122.",
-      "citations": [{"title": "Universally Unique IDentifiers (UUIDs) (RFC 9562)", "author": "K. Davis, B. Peabody, P. Leach", "publisher": "IETF / RFC Editor", "date": "2024-05", "url": "https://www.rfc-editor.org/rfc/rfc9562.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Universally Unique IDentifiers (UUIDs) (RFC 9562)",
+          "author": "K. Davis, B. Peabody, P. Leach",
+          "publisher": "IETF / RFC Editor",
+          "date": "2024-05",
+          "url": "https://www.rfc-editor.org/rfc/rfc9562.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF RFC)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 9562 UUID obsoletes RFC 4122 opaque case",
-      "trust": {"score": 94, "basis": "Standards Track RFC, the current UUID authority; abstract quoted from the fetched page."},
+      "trust": {
+        "score": 94,
+        "basis": "Standards Track RFC, the current UUID authority; abstract quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -350,11 +640,23 @@
       "question": "platform-guidelines",
       "claim": "A UUID's string form is groups of hex digits (8, 4, 4, 4 and 12 by the ABNF) joined by single hyphens.",
       "quote": "multiple groups of uppercase or lowercase alphanumeric hexadecimal characters separated by single dashes/hyphens.",
-      "citations": [{"title": "Universally Unique IDentifiers (UUIDs) (RFC 9562)", "author": "K. Davis, B. Peabody, P. Leach", "publisher": "IETF / RFC Editor", "date": "2024-05", "url": "https://www.rfc-editor.org/rfc/rfc9562.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Universally Unique IDentifiers (UUIDs) (RFC 9562)",
+          "author": "K. Davis, B. Peabody, P. Leach",
+          "publisher": "IETF / RFC Editor",
+          "date": "2024-05",
+          "url": "https://www.rfc-editor.org/rfc/rfc9562.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF RFC)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 9562 UUID obsoletes RFC 4122 opaque case",
-      "trust": {"score": 90, "basis": "Standards Track RFC, section 4; the 8-4-4-4-12 grouping comes from the ABNF on the same page."},
+      "trust": {
+        "score": 90,
+        "basis": "Standards Track RFC, section 4; the 8-4-4-4-12 grouping comes from the ABNF on the same page."
+      },
       "independence": "single"
     },
     {
@@ -362,11 +664,23 @@
       "question": "platform-guidelines",
       "claim": "A UUID's hex letters may be upper, lower or mixed case, so a reader that accepts only one case rejects valid UUIDs.",
       "quote": "the alphabetic characters may be all uppercase, all lowercase, or mixed case",
-      "citations": [{"title": "Universally Unique IDentifiers (UUIDs) (RFC 9562)", "author": "K. Davis, B. Peabody, P. Leach", "publisher": "IETF / RFC Editor", "date": "2024-05", "url": "https://www.rfc-editor.org/rfc/rfc9562.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Universally Unique IDentifiers (UUIDs) (RFC 9562)",
+          "author": "K. Davis, B. Peabody, P. Leach",
+          "publisher": "IETF / RFC Editor",
+          "date": "2024-05",
+          "url": "https://www.rfc-editor.org/rfc/rfc9562.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF RFC)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 9562 UUID obsoletes RFC 4122 opaque case",
-      "trust": {"score": 90, "basis": "Standards Track RFC, section 4; quoted from the fetched page."},
+      "trust": {
+        "score": 90,
+        "basis": "Standards Track RFC, section 4; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -374,11 +688,23 @@
       "question": "platform-guidelines",
       "claim": "UUIDs should be treated as opaquely as possible.",
       "quote": "treat UUIDs as opaquely as possible.",
-      "citations": [{"title": "Universally Unique IDentifiers (UUIDs) (RFC 9562)", "author": "K. Davis, B. Peabody, P. Leach", "publisher": "IETF / RFC Editor", "date": "2024-05", "url": "https://www.rfc-editor.org/rfc/rfc9562.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Universally Unique IDentifiers (UUIDs) (RFC 9562)",
+          "author": "K. Davis, B. Peabody, P. Leach",
+          "publisher": "IETF / RFC Editor",
+          "date": "2024-05",
+          "url": "https://www.rfc-editor.org/rfc/rfc9562.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF RFC)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 9562 UUID obsoletes RFC 4122 opaque case",
-      "trust": {"score": 88, "basis": "Standards Track RFC, section 6.12 (Opacity); fragment quoted from the fetched page."},
+      "trust": {
+        "score": 88,
+        "basis": "Standards Track RFC, section 6.12 (Opacity); fragment quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -386,11 +712,23 @@
       "question": "platform-guidelines",
       "claim": "RFC 9562 recommends not parsing UUID values unnecessarily.",
       "quote": "avoiding parsing UUID values unnecessarily is recommended",
-      "citations": [{"title": "Universally Unique IDentifiers (UUIDs) (RFC 9562)", "author": "K. Davis, B. Peabody, P. Leach", "publisher": "IETF / RFC Editor", "date": "2024-05", "url": "https://www.rfc-editor.org/rfc/rfc9562.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Universally Unique IDentifiers (UUIDs) (RFC 9562)",
+          "author": "K. Davis, B. Peabody, P. Leach",
+          "publisher": "IETF / RFC Editor",
+          "date": "2024-05",
+          "url": "https://www.rfc-editor.org/rfc/rfc9562.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF RFC)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 9562 UUID obsoletes RFC 4122 opaque case",
-      "trust": {"score": 88, "basis": "Standards Track RFC, section 6.12; 'recommended' is SHOULD strength."},
+      "trust": {
+        "score": 88,
+        "basis": "Standards Track RFC, section 6.12; 'recommended' is SHOULD strength."
+      },
       "independence": "single"
     },
     {
@@ -398,11 +736,23 @@
       "question": "platform-guidelines",
       "claim": "A Semantic Versioning normal version is X.Y.Z of non-negative integers with no leading zeroes.",
       "quote": "A normal version number MUST take the form X.Y.Z where X, Y, and Z are non-negative integers, and MUST NOT contain leading zeroes.",
-      "citations": [{"title": "Semantic Versioning 2.0.0", "author": "Tom Preston-Werner", "publisher": "semver.org", "date": "n.d.", "url": "https://semver.org/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Semantic Versioning 2.0.0",
+          "author": "Tom Preston-Werner",
+          "publisher": "semver.org",
+          "date": "n.d.",
+          "url": "https://semver.org/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification",
       "generated_by": "grow-cookbook research agent",
       "query": "Semantic Versioning 2.0.0 specification",
-      "trust": {"score": 90, "basis": "The Semantic Versioning specification itself, item 2; quoted from the fetched page."},
+      "trust": {
+        "score": 90,
+        "basis": "The Semantic Versioning specification itself, item 2; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -410,11 +760,23 @@
       "question": "platform-guidelines",
       "claim": "Semantic Versioning allows a pre-release suffix after the patch version, which an X.Y.Z-only pattern rejects.",
       "quote": "A pre-release version MAY be denoted by appending a hyphen and a series of dot separated identifiers",
-      "citations": [{"title": "Semantic Versioning 2.0.0", "author": "Tom Preston-Werner", "publisher": "semver.org", "date": "n.d.", "url": "https://semver.org/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Semantic Versioning 2.0.0",
+          "author": "Tom Preston-Werner",
+          "publisher": "semver.org",
+          "date": "n.d.",
+          "url": "https://semver.org/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification",
       "generated_by": "grow-cookbook research agent",
       "query": "Semantic Versioning 2.0.0 specification",
-      "trust": {"score": 88, "basis": "Semantic Versioning specification, item 9; quoted from the fetched page."},
+      "trust": {
+        "score": 88,
+        "basis": "Semantic Versioning specification, item 9; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -422,11 +784,23 @@
       "question": "platform-guidelines",
       "claim": "Semantic Versioning allows build metadata after a plus sign, which an X.Y.Z-only pattern rejects.",
       "quote": "Build metadata MAY be denoted by appending a plus sign and a series of dot separated identifiers",
-      "citations": [{"title": "Semantic Versioning 2.0.0", "author": "Tom Preston-Werner", "publisher": "semver.org", "date": "n.d.", "url": "https://semver.org/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Semantic Versioning 2.0.0",
+          "author": "Tom Preston-Werner",
+          "publisher": "semver.org",
+          "date": "n.d.",
+          "url": "https://semver.org/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification",
       "generated_by": "grow-cookbook research agent",
       "query": "Semantic Versioning 2.0.0 specification",
-      "trust": {"score": 88, "basis": "Semantic Versioning specification, item 10; quoted from the fetched page."},
+      "trust": {
+        "score": 88,
+        "basis": "Semantic Versioning specification, item 10; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -434,11 +808,23 @@
       "question": "known-solutions",
       "claim": "semver.org publishes suggested regular expressions for checking a Semantic Versioning string, one with named groups and one with numbered groups.",
       "quote": "There are two. One with named groups for those systems that support them",
-      "citations": [{"title": "Semantic Versioning 2.0.0", "author": "Tom Preston-Werner", "publisher": "semver.org", "date": "n.d.", "url": "https://semver.org/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Semantic Versioning 2.0.0",
+          "author": "Tom Preston-Werner",
+          "publisher": "semver.org",
+          "date": "n.d.",
+          "url": "https://semver.org/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification (FAQ)",
       "generated_by": "grow-cookbook research agent",
       "query": "Semantic Versioning 2.0.0 specification",
-      "trust": {"score": 75, "basis": "The specification's own FAQ; the expression itself was not returned by the fetch, only its introduction and links."},
+      "trust": {
+        "score": 75,
+        "basis": "The specification's own FAQ; the expression itself was not returned by the fetch, only its introduction and links."
+      },
       "independence": "single"
     },
     {
@@ -446,11 +832,23 @@
       "question": "best-practices",
       "claim": "Once a version is released, its contents must not be modified; a change is a new version.",
       "quote": "Once a versioned package has been released, the contents of that version MUST NOT be modified.",
-      "citations": [{"title": "Semantic Versioning 2.0.0", "author": "Tom Preston-Werner", "publisher": "semver.org", "date": "n.d.", "url": "https://semver.org/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Semantic Versioning 2.0.0",
+          "author": "Tom Preston-Werner",
+          "publisher": "semver.org",
+          "date": "n.d.",
+          "url": "https://semver.org/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "specification",
       "generated_by": "grow-cookbook research agent",
       "query": "Semantic Versioning 2.0.0 specification",
-      "trust": {"score": 90, "basis": "Semantic Versioning specification, item 3, a normative MUST NOT; quoted from the fetched page."},
+      "trust": {
+        "score": 90,
+        "basis": "Semantic Versioning specification, item 3, a normative MUST NOT; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -458,11 +856,23 @@
       "question": "platform-guidelines",
       "claim": "A relative reference is resolved against a base in the hierarchical name space, as a manifest's path is resolved against its directory.",
       "quote": "A relative reference takes advantage of the hierarchical syntax",
-      "citations": [{"title": "Uniform Resource Identifier (URI): Generic Syntax (RFC 3986)", "author": "T. Berners-Lee, R. Fielding, L. Masinter", "publisher": "IETF / RFC Editor", "date": "2005-01", "url": "https://www.rfc-editor.org/rfc/rfc3986.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Uniform Resource Identifier (URI): Generic Syntax (RFC 3986)",
+          "author": "T. Berners-Lee, R. Fielding, L. Masinter",
+          "publisher": "IETF / RFC Editor",
+          "date": "2005-01",
+          "url": "https://www.rfc-editor.org/rfc/rfc3986.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF RFC)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 3986 relative reference remove dot segments",
-      "trust": {"score": 88, "basis": "Internet Standard (STD 66), section 4.2; fragment quoted from the fetched page."},
+      "trust": {
+        "score": 68,
+        "basis": "Internet Standard (STD 66), section 4.2; fragment quoted from the fetched page. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The full sentence in Section 4.2 is \"A relative reference takes advantage of the hierarchical syntax (Section 1.2.3) to express a URI reference relative to the name space of another hierarchical URI.\" The quoted fragment does not mention resolving against a base (that is Section 5), and the comparison to a manifest's directory is not in the source at all; lowered 88->68."
+      },
       "independence": "single"
     },
     {
@@ -470,11 +880,23 @@
       "question": "platform-guidelines",
       "claim": "Resolving a reference removes its '.' and '..' segments, so a path's target is known only after they are resolved.",
       "quote": "interpreting and removing the special \".\" and \"..\" complete path segments from a referenced path.",
-      "citations": [{"title": "Uniform Resource Identifier (URI): Generic Syntax (RFC 3986)", "author": "T. Berners-Lee, R. Fielding, L. Masinter", "publisher": "IETF / RFC Editor", "date": "2005-01", "url": "https://www.rfc-editor.org/rfc/rfc3986.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Uniform Resource Identifier (URI): Generic Syntax (RFC 3986)",
+          "author": "T. Berners-Lee, R. Fielding, L. Masinter",
+          "publisher": "IETF / RFC Editor",
+          "date": "2005-01",
+          "url": "https://www.rfc-editor.org/rfc/rfc3986.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF RFC)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 3986 relative reference remove dot segments",
-      "trust": {"score": 88, "basis": "Internet Standard, section 5.2.4; quoted from the fetched page."},
+      "trust": {
+        "score": 88,
+        "basis": "Internet Standard, section 5.2.4; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -482,11 +904,23 @@
       "question": "platform-guidelines",
       "claim": "RFC 3339 defines an Internet date and time format that is a profile of ISO 8601.",
       "quote": "This document defines a date and time format for use in Internet protocols that is a profile of the ISO 8601 standard",
-      "citations": [{"title": "Date and Time on the Internet: Timestamps (RFC 3339)", "author": "G. Klyne, C. Newman", "publisher": "IETF / RFC Editor", "date": "2002-07", "url": "https://www.rfc-editor.org/rfc/rfc3339.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Date and Time on the Internet: Timestamps (RFC 3339)",
+          "author": "G. Klyne, C. Newman",
+          "publisher": "IETF / RFC Editor",
+          "date": "2002-07",
+          "url": "https://www.rfc-editor.org/rfc/rfc3339.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF RFC)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 3339 full-date ABNF ISO 8601 profile",
-      "trust": {"score": 88, "basis": "Standards Track RFC; abstract quoted from the fetched page."},
+      "trust": {
+        "score": 88,
+        "basis": "Standards Track RFC; abstract quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -494,11 +928,23 @@
       "question": "platform-guidelines",
       "claim": "RFC 3339's full-date is year, month and day joined by hyphens (YYYY-MM-DD).",
       "quote": "full-date = date-fullyear \"-\" date-month \"-\" date-mday",
-      "citations": [{"title": "Date and Time on the Internet: Timestamps (RFC 3339)", "author": "G. Klyne, C. Newman", "publisher": "IETF / RFC Editor", "date": "2002-07", "url": "https://www.rfc-editor.org/rfc/rfc3339.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Date and Time on the Internet: Timestamps (RFC 3339)",
+          "author": "G. Klyne, C. Newman",
+          "publisher": "IETF / RFC Editor",
+          "date": "2002-07",
+          "url": "https://www.rfc-editor.org/rfc/rfc3339.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (IETF RFC)",
       "generated_by": "grow-cookbook research agent",
       "query": "RFC 3339 full-date ABNF ISO 8601 profile",
-      "trust": {"score": 90, "basis": "Standards Track RFC, section 5.6 ABNF; quoted from the fetched page."},
+      "trust": {
+        "score": 90,
+        "basis": "Standards Track RFC, section 5.6 ABNF; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -506,11 +952,23 @@
       "question": "platform-guidelines",
       "claim": "The SPDX License List gives each license a standardized short identifier.",
       "quote": "The SPDX License List includes a standardized short identifier, the full name, the license text,",
-      "citations": [{"title": "SPDX License List", "author": "SPDX Workgroup (Linux Foundation)", "publisher": "spdx.org", "date": "2026-09-16", "url": "https://spdx.org/licenses/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "SPDX License List",
+          "author": "SPDX Workgroup (Linux Foundation)",
+          "publisher": "spdx.org",
+          "date": "2026-09-16",
+          "url": "https://spdx.org/licenses/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "standard (license registry)",
       "generated_by": "grow-cookbook research agent",
       "query": "SPDX License List short identifier",
-      "trust": {"score": 88, "basis": "The SPDX project's own list, version 3.29.0; quoted from the fetched page."},
+      "trust": {
+        "score": 88,
+        "basis": "The SPDX project's own list, version 3.29.0; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -518,11 +976,23 @@
       "question": "platform-guidelines",
       "claim": "Apple's Swift Package Manager requires a package version to conform to semantic versioning.",
       "quote": "It must conform to the semantic versioning standard in order to ensure",
-      "citations": [{"title": "Version (PackageDescription)", "author": "Apple Inc.", "publisher": "Apple Developer Documentation", "date": "n.d.", "url": "https://developer.apple.com/documentation/packagedescription/version", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Version (PackageDescription)",
+          "author": "Apple Inc.",
+          "publisher": "Apple Developer Documentation",
+          "date": "n.d.",
+          "url": "https://developer.apple.com/documentation/packagedescription/version",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Swift Package Manager Version semantic versioning 2.0.0 PackageDescription documentation",
-      "trust": {"score": 82, "basis": "Apple's own PackageDescription reference (fetched as its .md rendering), which links Semantic Versioning 2.0.0; quoted from the fetch."},
+      "trust": {
+        "score": 82,
+        "basis": "Apple's own PackageDescription reference (fetched as its .md rendering), which links Semantic Versioning 2.0.0; quoted from the fetch."
+      },
       "independence": "single"
     },
     {
@@ -530,11 +1000,23 @@
       "question": "platform-guidelines",
       "claim": "VS Code associates a JSON file with its schema through a $schema attribute in the file.",
       "quote": "The association of a JSON file to a schema can be done either in the JSON file itself using the `$schema` attribute",
-      "citations": [{"title": "Editing JSON with Visual Studio Code", "author": "Microsoft", "publisher": "code.visualstudio.com", "date": "n.d.", "url": "https://code.visualstudio.com/docs/languages/json", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Editing JSON with Visual Studio Code",
+          "author": "Microsoft",
+          "publisher": "code.visualstudio.com",
+          "date": "n.d.",
+          "url": "https://code.visualstudio.com/docs/languages/json",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "VS Code JSON schema association $schema json.schemas",
-      "trust": {"score": 82, "basis": "Microsoft's own VS Code documentation; quoted from the fetched page."},
+      "trust": {
+        "score": 82,
+        "basis": "Microsoft's own VS Code documentation; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -542,11 +1024,23 @@
       "question": "platform-guidelines",
       "claim": "VS Code also associates schemas through the json.schemas setting.",
       "quote": "under the property json.schemas",
-      "citations": [{"title": "Editing JSON with Visual Studio Code", "author": "Microsoft", "publisher": "code.visualstudio.com", "date": "n.d.", "url": "https://code.visualstudio.com/docs/languages/json", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Editing JSON with Visual Studio Code",
+          "author": "Microsoft",
+          "publisher": "code.visualstudio.com",
+          "date": "n.d.",
+          "url": "https://code.visualstudio.com/docs/languages/json",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "VS Code JSON schema association $schema json.schemas",
-      "trust": {"score": 80, "basis": "Microsoft's own documentation; short fragment quoted from the fetched page."},
+      "trust": {
+        "score": 80,
+        "basis": "Microsoft's own documentation; short fragment quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -554,11 +1048,23 @@
       "question": "platform-guidelines",
       "claim": "VS Code's JSON support covers drafts 4 to 7 fully and 2020-12 only in part.",
       "quote": "The JSON support shipped with VS Code supports all draft versions from draft 4 to draft 7, with limited support for drafts 2019-09 and 2020-12.",
-      "citations": [{"title": "Editing JSON with Visual Studio Code", "author": "Microsoft", "publisher": "code.visualstudio.com", "date": "n.d.", "url": "https://code.visualstudio.com/docs/languages/json", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Editing JSON with Visual Studio Code",
+          "author": "Microsoft",
+          "publisher": "code.visualstudio.com",
+          "date": "n.d.",
+          "url": "https://code.visualstudio.com/docs/languages/json",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "VS Code JSON schema association $schema json.schemas",
-      "trust": {"score": 82, "basis": "Microsoft's own documentation; quoted from the fetched page; current."},
+      "trust": {
+        "score": 82,
+        "basis": "Microsoft's own documentation; quoted from the fetched page; current."
+      },
       "independence": "single"
     },
     {
@@ -566,11 +1072,23 @@
       "question": "known-solutions",
       "claim": "python-jsonschema checks no format unless a format checker is passed; without one, format is informational only.",
       "quote": "If unprovided, no format validation is done, and the presence of format within schemas is strictly informational.",
-      "citations": [{"title": "Schema Validation", "author": "python-jsonschema maintainers", "publisher": "python-jsonschema (Read the Docs)", "date": "n.d.", "url": "https://python-jsonschema.readthedocs.io/en/stable/validate/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Schema Validation",
+          "author": "python-jsonschema maintainers",
+          "publisher": "python-jsonschema (Read the Docs)",
+          "date": "n.d.",
+          "url": "https://python-jsonschema.readthedocs.io/en/stable/validate/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation (library)",
       "generated_by": "grow-cookbook research agent",
       "query": "python-jsonschema format_checker iter_errors check_schema",
-      "trust": {"score": 84, "basis": "The library's own documentation; quoted from the fetched page."},
+      "trust": {
+        "score": 84,
+        "basis": "The library's own documentation; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -578,11 +1096,23 @@
       "question": "known-solutions",
       "claim": "In python-jsonschema a format whose checker needs an uninstalled package passes without error.",
       "quote": "If a dependency is not installed when using a checker that requires it, validation will succeed without throwing an error, as also specified by the specification.",
-      "citations": [{"title": "Schema Validation", "author": "python-jsonschema maintainers", "publisher": "python-jsonschema (Read the Docs)", "date": "n.d.", "url": "https://python-jsonschema.readthedocs.io/en/stable/validate/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Schema Validation",
+          "author": "python-jsonschema maintainers",
+          "publisher": "python-jsonschema (Read the Docs)",
+          "date": "n.d.",
+          "url": "https://python-jsonschema.readthedocs.io/en/stable/validate/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation (library)",
       "generated_by": "grow-cookbook research agent",
       "query": "python-jsonschema format_checker iter_errors check_schema",
-      "trust": {"score": 84, "basis": "The library's own documentation; quoted from the fetched page."},
+      "trust": {
+        "score": 84,
+        "basis": "The library's own documentation; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -590,11 +1120,23 @@
       "question": "known-solutions",
       "claim": "python-jsonschema can yield every validation error in an instance, not only the first.",
       "quote": "Lazily yield each of the validation errors in the given instance.",
-      "citations": [{"title": "Schema Validation", "author": "python-jsonschema maintainers", "publisher": "python-jsonschema (Read the Docs)", "date": "n.d.", "url": "https://python-jsonschema.readthedocs.io/en/stable/validate/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Schema Validation",
+          "author": "python-jsonschema maintainers",
+          "publisher": "python-jsonschema (Read the Docs)",
+          "date": "n.d.",
+          "url": "https://python-jsonschema.readthedocs.io/en/stable/validate/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation (library)",
       "generated_by": "grow-cookbook research agent",
       "query": "python-jsonschema format_checker iter_errors check_schema",
-      "trust": {"score": 84, "basis": "The library's own API documentation; quoted from the fetched page."},
+      "trust": {
+        "score": 84,
+        "basis": "The library's own API documentation; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -602,11 +1144,23 @@
       "question": "known-solutions",
       "claim": "python-jsonschema can validate a schema itself against its dialect's meta-schema.",
       "quote": "Validate the given schema against the validator’s META_SCHEMA.",
-      "citations": [{"title": "Schema Validation", "author": "python-jsonschema maintainers", "publisher": "python-jsonschema (Read the Docs)", "date": "n.d.", "url": "https://python-jsonschema.readthedocs.io/en/stable/validate/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Schema Validation",
+          "author": "python-jsonschema maintainers",
+          "publisher": "python-jsonschema (Read the Docs)",
+          "date": "n.d.",
+          "url": "https://python-jsonschema.readthedocs.io/en/stable/validate/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation (library)",
       "generated_by": "grow-cookbook research agent",
       "query": "python-jsonschema format_checker iter_errors check_schema",
-      "trust": {"score": 82, "basis": "The library's own API documentation; quoted from the fetched page. A meta-schema check alone does not refuse unknown keywords."},
+      "trust": {
+        "score": 82,
+        "basis": "The library's own API documentation; quoted from the fetched page. A meta-schema check alone does not refuse unknown keywords."
+      },
       "independence": "single"
     },
     {
@@ -614,11 +1168,23 @@
       "question": "known-solutions",
       "claim": "Ajv by default refuses to compile a schema that uses an unknown keyword, departing from the specification's ignore-unknown rule.",
       "quote": "By default Ajv fails schema compilation when unknown keywords are used",
-      "citations": [{"title": "Strict mode", "author": "Ajv maintainers", "publisher": "ajv.js.org", "date": "n.d.", "url": "https://ajv.js.org/strict-mode.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Strict mode",
+          "author": "Ajv maintainers",
+          "publisher": "ajv.js.org",
+          "date": "n.d.",
+          "url": "https://ajv.js.org/strict-mode.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation (library)",
       "generated_by": "grow-cookbook research agent",
       "query": "Ajv strict mode unknown keywords",
-      "trust": {"score": 84, "basis": "Ajv's own documentation; quoted from the fetched page."},
+      "trust": {
+        "score": 84,
+        "basis": "Ajv's own documentation; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -626,11 +1192,23 @@
       "question": "known-solutions",
       "claim": "Ajv's strict mode exists to stop silently ignored mistakes in schemas.",
       "quote": "Strict mode intends to prevent any unexpected behaviours or silently ignored mistakes in user schemas.",
-      "citations": [{"title": "Strict mode", "author": "Ajv maintainers", "publisher": "ajv.js.org", "date": "n.d.", "url": "https://ajv.js.org/strict-mode.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Strict mode",
+          "author": "Ajv maintainers",
+          "publisher": "ajv.js.org",
+          "date": "n.d.",
+          "url": "https://ajv.js.org/strict-mode.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation (library)",
       "generated_by": "grow-cookbook research agent",
       "query": "Ajv strict mode unknown keywords",
-      "trust": {"score": 84, "basis": "Ajv's own documentation; quoted from the fetched page."},
+      "trust": {
+        "score": 84,
+        "basis": "Ajv's own documentation; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -638,11 +1216,23 @@
       "question": "known-solutions",
       "claim": "Ajv ships without the specification's formats; they come from a plugin.",
       "quote": "From version 7 Ajv does not include formats defined by JSON Schema specification",
-      "citations": [{"title": "Format validation", "author": "Ajv maintainers", "publisher": "ajv.js.org", "date": "n.d.", "url": "https://ajv.js.org/guide/formats.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Format validation",
+          "author": "Ajv maintainers",
+          "publisher": "ajv.js.org",
+          "date": "n.d.",
+          "url": "https://ajv.js.org/guide/formats.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation (library)",
       "generated_by": "grow-cookbook research agent",
       "query": "Ajv formats ajv-formats uuid date uri-reference",
-      "trust": {"score": 84, "basis": "Ajv's own documentation; quoted from the fetched page."},
+      "trust": {
+        "score": 84,
+        "basis": "Ajv's own documentation; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -650,11 +1240,23 @@
       "question": "known-solutions",
       "claim": "Ajv's formats plugin supplies a uuid format, alongside date and uri-reference.",
       "quote": "Universally Unique Identifier according to",
-      "citations": [{"title": "Format validation", "author": "Ajv maintainers", "publisher": "ajv.js.org", "date": "n.d.", "url": "https://ajv.js.org/guide/formats.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Format validation",
+          "author": "Ajv maintainers",
+          "publisher": "ajv.js.org",
+          "date": "n.d.",
+          "url": "https://ajv.js.org/guide/formats.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation (library)",
       "generated_by": "grow-cookbook research agent",
       "query": "Ajv formats ajv-formats uuid date uri-reference",
-      "trust": {"score": 78, "basis": "Ajv's own documentation; the quote is the uuid entry of the page's format list, which also lists date and uri-reference."},
+      "trust": {
+        "score": 78,
+        "basis": "Ajv's own documentation; the quote is the uuid entry of the page's format list, which also lists date and uri-reference."
+      },
       "independence": "single"
     },
     {
@@ -662,11 +1264,23 @@
       "question": "known-solutions",
       "claim": "Ajv stops at the first error unless its allErrors option asks it to collect every error.",
       "quote": "Check all rules collecting all errors. Default is to return after the first error.",
-      "citations": [{"title": "Options", "author": "Ajv maintainers", "publisher": "ajv.js.org", "date": "n.d.", "url": "https://ajv.js.org/options.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Options",
+          "author": "Ajv maintainers",
+          "publisher": "ajv.js.org",
+          "date": "n.d.",
+          "url": "https://ajv.js.org/options.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation (library)",
       "generated_by": "grow-cookbook research agent",
       "query": "Ajv options allErrors $data",
-      "trust": {"score": 84, "basis": "Ajv's own documentation; quoted from the fetched page."},
+      "trust": {
+        "score": 84,
+        "basis": "Ajv's own documentation; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -674,11 +1288,23 @@
       "question": "known-solutions",
       "claim": "Comparing one field with another in Ajv needs its $data option, an extension that extends the meta-schema rather than standard JSON Schema.",
       "quote": "Support $data references.",
-      "citations": [{"title": "Options", "author": "Ajv maintainers", "publisher": "ajv.js.org", "date": "n.d.", "url": "https://ajv.js.org/options.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Options",
+          "author": "Ajv maintainers",
+          "publisher": "ajv.js.org",
+          "date": "n.d.",
+          "url": "https://ajv.js.org/options.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation (library)",
       "generated_by": "grow-cookbook research agent",
       "query": "Ajv options allErrors $data",
-      "trust": {"score": 72, "basis": "Ajv's own documentation; the page says the option extends the default meta-schema to allow $data, which is what marks it as outside the standard vocabulary."},
+      "trust": {
+        "score": 72,
+        "basis": "Ajv's own documentation; the page says the option extends the default meta-schema to allow $data, which is what marks it as outside the standard vocabulary."
+      },
       "independence": "single"
     },
     {
@@ -686,11 +1312,23 @@
       "question": "known-solutions",
       "claim": "Ajv's own guide calls its non-standard keywords not portable.",
       "quote": "non-standard and therefore not portable.",
-      "citations": [{"title": "Combining schemas", "author": "Ajv maintainers", "publisher": "ajv.js.org", "date": "n.d.", "url": "https://ajv.js.org/guide/combining-schemas.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Combining schemas",
+          "author": "Ajv maintainers",
+          "publisher": "ajv.js.org",
+          "date": "n.d.",
+          "url": "https://ajv.js.org/guide/combining-schemas.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation (library)",
       "generated_by": "grow-cookbook research agent",
       "query": "JSON Schema cannot compare two fields cross-field validation limitation $data proposal",
-      "trust": {"score": 74, "basis": "Ajv's own documentation; said of the ajv-merge-patch keywords, applied here to non-standard keywords generally."},
+      "trust": {
+        "score": 74,
+        "basis": "Ajv's own documentation; said of the ajv-merge-patch keywords, applied here to non-standard keywords generally."
+      },
       "independence": "single"
     },
     {
@@ -698,11 +1336,23 @@
       "question": "known-solutions",
       "claim": "npm requires a package version to be parseable as a semantic version.",
       "quote": "Version must be parseable by node-semver, which is bundled with npm as a dependency.",
-      "citations": [{"title": "package.json", "author": "npm, Inc. (GitHub)", "publisher": "npm Docs", "date": "n.d.", "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "package.json",
+          "author": "npm, Inc. (GitHub)",
+          "publisher": "npm Docs",
+          "date": "n.d.",
+          "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "npm package.json version license name fields",
-      "trust": {"score": 84, "basis": "npm's own manifest documentation; quoted from the fetched page."},
+      "trust": {
+        "score": 84,
+        "basis": "npm's own manifest documentation; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -710,11 +1360,23 @@
       "question": "known-solutions",
       "claim": "npm asks a package's license field to give an SPDX license identifier.",
       "quote": "add a current SPDX license identifier for the license you're using",
-      "citations": [{"title": "package.json", "author": "npm, Inc. (GitHub)", "publisher": "npm Docs", "date": "n.d.", "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "package.json",
+          "author": "npm, Inc. (GitHub)",
+          "publisher": "npm Docs",
+          "date": "n.d.",
+          "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "npm package.json version license name fields",
-      "trust": {"score": 84, "basis": "npm's own manifest documentation; quoted from the fetched page."},
+      "trust": {
+        "score": 84,
+        "basis": "npm's own manifest documentation; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -722,11 +1384,23 @@
       "question": "known-solutions",
       "claim": "In npm, name and version together identify one package release uniquely.",
       "quote": "The name and version together form an identifier that is assumed to be completely unique.",
-      "citations": [{"title": "package.json", "author": "npm, Inc. (GitHub)", "publisher": "npm Docs", "date": "n.d.", "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "package.json",
+          "author": "npm, Inc. (GitHub)",
+          "publisher": "npm Docs",
+          "date": "n.d.",
+          "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "npm package.json version license name fields",
-      "trust": {"score": 84, "basis": "npm's own manifest documentation; quoted from the fetched page."},
+      "trust": {
+        "score": 84,
+        "basis": "npm's own manifest documentation; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -734,11 +1408,23 @@
       "question": "best-practices",
       "claim": "npm expects every change to a package to come with a change of version.",
       "quote": "Changes to the package should come along with changes to the version.",
-      "citations": [{"title": "package.json", "author": "npm, Inc. (GitHub)", "publisher": "npm Docs", "date": "n.d.", "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "package.json",
+          "author": "npm, Inc. (GitHub)",
+          "publisher": "npm Docs",
+          "date": "n.d.",
+          "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "npm package.json version license name fields",
-      "trust": {"score": 82, "basis": "npm's own manifest documentation; quoted from the fetched page."},
+      "trust": {
+        "score": 82,
+        "basis": "npm's own manifest documentation; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -746,11 +1432,23 @@
       "question": "known-solutions",
       "claim": "npm requires a package's identity fields, name and version, to publish it.",
       "quote": "the name and version fields as they will be required",
-      "citations": [{"title": "package.json", "author": "npm, Inc. (GitHub)", "publisher": "npm Docs", "date": "n.d.", "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "package.json",
+          "author": "npm, Inc. (GitHub)",
+          "publisher": "npm Docs",
+          "date": "n.d.",
+          "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "npm package.json version license name fields",
-      "trust": {"score": 80, "basis": "npm's own manifest documentation; final clause of the sentence quoted from the fetched page."},
+      "trust": {
+        "score": 80,
+        "basis": "npm's own manifest documentation; final clause of the sentence quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -758,11 +1456,23 @@
       "question": "known-solutions",
       "claim": "npm forbids uppercase letters in a new package name.",
       "quote": "New packages must not have uppercase letters in the name.",
-      "citations": [{"title": "package.json", "author": "npm, Inc. (GitHub)", "publisher": "npm Docs", "date": "n.d.", "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "package.json",
+          "author": "npm, Inc. (GitHub)",
+          "publisher": "npm Docs",
+          "date": "n.d.",
+          "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "npm package.json version license name fields",
-      "trust": {"score": 84, "basis": "npm's own manifest documentation; quoted from the fetched page."},
+      "trust": {
+        "score": 84,
+        "basis": "npm's own manifest documentation; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -770,11 +1480,23 @@
       "question": "known-solutions",
       "claim": "npm restricts a package name to URL-safe characters because it becomes part of URLs, command lines and folder names.",
       "quote": "The name ends up being part of a URL, an argument on the command line, and a folder name. Therefore, the name can't contain any non-URL-safe characters.",
-      "citations": [{"title": "package.json", "author": "npm, Inc. (GitHub)", "publisher": "npm Docs", "date": "n.d.", "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "package.json",
+          "author": "npm, Inc. (GitHub)",
+          "publisher": "npm Docs",
+          "date": "n.d.",
+          "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "npm package.json version license name fields",
-      "trust": {"score": 84, "basis": "npm's own manifest documentation; quoted from the fetched page."},
+      "trust": {
+        "score": 84,
+        "basis": "npm's own manifest documentation; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -782,11 +1504,23 @@
       "question": "known-solutions",
       "claim": "npm resolves a manifest's file path relative to the root of the package folder.",
       "quote": "This should be a module relative to the root of your package folder.",
-      "citations": [{"title": "package.json", "author": "npm, Inc. (GitHub)", "publisher": "npm Docs", "date": "n.d.", "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "package.json",
+          "author": "npm, Inc. (GitHub)",
+          "publisher": "npm Docs",
+          "date": "n.d.",
+          "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "npm package.json version license name fields",
-      "trust": {"score": 82, "basis": "npm's own manifest documentation (the main field); quoted from the fetched page; 'should' strength."},
+      "trust": {
+        "score": 82,
+        "basis": "npm's own manifest documentation (the main field); quoted from the fetched page; 'should' strength."
+      },
       "independence": "single"
     },
     {
@@ -794,11 +1528,23 @@
       "question": "known-solutions",
       "claim": "npm marks its lockfile format with an integer version, kept apart from any package's semver version.",
       "quote": "An integer version, starting at `1` with the version number of this document whose semantics were used when generating this `package-lock.json`.",
-      "citations": [{"title": "package-lock.json", "author": "npm, Inc. (GitHub)", "publisher": "npm Docs", "date": "n.d.", "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "package-lock.json",
+          "author": "npm, Inc. (GitHub)",
+          "publisher": "npm Docs",
+          "date": "n.d.",
+          "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "npm package-lock.json lockfileVersion",
-      "trust": {"score": 82, "basis": "npm's own documentation; quoted from the fetched page. It shows the practice, not a requirement on other formats."},
+      "trust": {
+        "score": 82,
+        "basis": "npm's own documentation; quoted from the fetched page. It shows the practice, not a requirement on other formats."
+      },
       "independence": "single"
     },
     {
@@ -806,11 +1552,23 @@
       "question": "known-solutions",
       "claim": "npm never lets a package name and version be used twice, even after unpublishing.",
       "quote": "Once `package@version` has been used, you can never use it again.",
-      "citations": [{"title": "npm Unpublish Policy", "author": "npm, Inc. (GitHub)", "publisher": "npm Docs", "date": "n.d.", "url": "https://docs.npmjs.com/policies/unpublish", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "npm Unpublish Policy",
+          "author": "npm, Inc. (GitHub)",
+          "publisher": "npm Docs",
+          "date": "n.d.",
+          "url": "https://docs.npmjs.com/policies/unpublish",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation (policy)",
       "generated_by": "grow-cookbook research agent",
       "query": "npm unpublish policy version reuse",
-      "trust": {"score": 85, "basis": "npm's own registry policy; quoted from the fetched page."},
+      "trust": {
+        "score": 85,
+        "basis": "npm's own registry policy; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -818,11 +1576,23 @@
       "question": "known-solutions",
       "claim": "Cargo requires a package version to have three numeric parts.",
       "quote": "Versions must have three numeric parts, the major version, the minor version, and the patch version.",
-      "citations": [{"title": "The Manifest Format - The Cargo Book", "author": "The Cargo Team", "publisher": "The Rust Project (doc.rust-lang.org)", "date": "n.d.", "url": "https://doc.rust-lang.org/cargo/reference/manifest.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The Manifest Format - The Cargo Book",
+          "author": "The Cargo Team",
+          "publisher": "The Rust Project (doc.rust-lang.org)",
+          "date": "n.d.",
+          "url": "https://doc.rust-lang.org/cargo/reference/manifest.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Cargo manifest version license package.metadata unused keys",
-      "trust": {"score": 85, "basis": "The Cargo Book, the Rust project's own manifest reference; quoted from the fetched page."},
+      "trust": {
+        "score": 85,
+        "basis": "The Cargo Book, the Rust project's own manifest reference; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -830,11 +1600,23 @@
       "question": "known-solutions",
       "claim": "crates.io reads Cargo's license field as an SPDX license expression.",
       "quote": "crates.io interprets the `license` field as an SPDX 2.3 license expression.",
-      "citations": [{"title": "The Manifest Format - The Cargo Book", "author": "The Cargo Team", "publisher": "The Rust Project (doc.rust-lang.org)", "date": "n.d.", "url": "https://doc.rust-lang.org/cargo/reference/manifest.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The Manifest Format - The Cargo Book",
+          "author": "The Cargo Team",
+          "publisher": "The Rust Project (doc.rust-lang.org)",
+          "date": "n.d.",
+          "url": "https://doc.rust-lang.org/cargo/reference/manifest.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Cargo manifest version license package.metadata unused keys",
-      "trust": {"score": 85, "basis": "The Cargo Book; quoted from the fetched page."},
+      "trust": {
+        "score": 85,
+        "basis": "The Cargo Book; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -842,11 +1624,23 @@
       "question": "known-solutions",
       "claim": "Cargo warns about unknown manifest keys so that typos are caught.",
       "quote": "Cargo by default will warn about unused keys in `Cargo.toml` to assist in detecting typos and such.",
-      "citations": [{"title": "The Manifest Format - The Cargo Book", "author": "The Cargo Team", "publisher": "The Rust Project (doc.rust-lang.org)", "date": "n.d.", "url": "https://doc.rust-lang.org/cargo/reference/manifest.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The Manifest Format - The Cargo Book",
+          "author": "The Cargo Team",
+          "publisher": "The Rust Project (doc.rust-lang.org)",
+          "date": "n.d.",
+          "url": "https://doc.rust-lang.org/cargo/reference/manifest.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Cargo manifest version license package.metadata unused keys",
-      "trust": {"score": 85, "basis": "The Cargo Book; quoted from the fetched page."},
+      "trust": {
+        "score": 85,
+        "basis": "The Cargo Book; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -854,11 +1648,23 @@
       "question": "known-solutions",
       "claim": "Cargo leaves package.metadata open: it neither reads nor warns about what other tools put there.",
       "quote": "The `package.metadata` table, however, is completely ignored by Cargo and will not be warned about.",
-      "citations": [{"title": "The Manifest Format - The Cargo Book", "author": "The Cargo Team", "publisher": "The Rust Project (doc.rust-lang.org)", "date": "n.d.", "url": "https://doc.rust-lang.org/cargo/reference/manifest.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "The Manifest Format - The Cargo Book",
+          "author": "The Cargo Team",
+          "publisher": "The Rust Project (doc.rust-lang.org)",
+          "date": "n.d.",
+          "url": "https://doc.rust-lang.org/cargo/reference/manifest.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Cargo manifest version license package.metadata unused keys",
-      "trust": {"score": 85, "basis": "The Cargo Book; quoted from the fetched page."},
+      "trust": {
+        "score": 85,
+        "basis": "The Cargo Book; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -866,11 +1672,23 @@
       "question": "known-solutions",
       "claim": "A crates.io publish is permanent: a version can never be overwritten.",
       "quote": "The version can never be overwritten, and the code cannot be deleted.",
-      "citations": [{"title": "Publishing on crates.io - The Cargo Book", "author": "The Cargo Team", "publisher": "The Rust Project (doc.rust-lang.org)", "date": "n.d.", "url": "https://doc.rust-lang.org/cargo/reference/publishing.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Publishing on crates.io - The Cargo Book",
+          "author": "The Cargo Team",
+          "publisher": "The Rust Project (doc.rust-lang.org)",
+          "date": "n.d.",
+          "url": "https://doc.rust-lang.org/cargo/reference/publishing.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Cargo publish permanent version overwritten yank",
-      "trust": {"score": 85, "basis": "The Cargo Book; quoted from the fetched page."},
+      "trust": {
+        "score": 85,
+        "basis": "The Cargo Book; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -878,11 +1696,23 @@
       "question": "known-solutions",
       "claim": "Cargo's resolver does not allow cycles in the dependency graph, except through dev-dependencies.",
       "quote": "Usually the resolver does not allow cycles in the graph, but it does allow them for dev-dependencies.",
-      "citations": [{"title": "Dependency Resolution - The Cargo Book", "author": "The Cargo Team", "publisher": "The Rust Project (doc.rust-lang.org)", "date": "n.d.", "url": "https://doc.rust-lang.org/cargo/reference/resolver.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Dependency Resolution - The Cargo Book",
+          "author": "The Cargo Team",
+          "publisher": "The Rust Project (doc.rust-lang.org)",
+          "date": "n.d.",
+          "url": "https://doc.rust-lang.org/cargo/reference/resolver.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Cargo resolver cyclic dependencies",
-      "trust": {"score": 82, "basis": "The Cargo Book; quoted from the fetched page."},
+      "trust": {
+        "score": 82,
+        "basis": "The Cargo Book; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -890,11 +1720,23 @@
       "question": "best-practices",
       "claim": "Cargo advises restructuring packages so the dependency graph stays strictly acyclic.",
       "quote": "If possible, try to split your package into multiple packages and restructure it so that it remains strictly acyclic.",
-      "citations": [{"title": "Dependency Resolution - The Cargo Book", "author": "The Cargo Team", "publisher": "The Rust Project (doc.rust-lang.org)", "date": "n.d.", "url": "https://doc.rust-lang.org/cargo/reference/resolver.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Dependency Resolution - The Cargo Book",
+          "author": "The Cargo Team",
+          "publisher": "The Rust Project (doc.rust-lang.org)",
+          "date": "n.d.",
+          "url": "https://doc.rust-lang.org/cargo/reference/resolver.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Cargo resolver cyclic dependencies",
-      "trust": {"score": 80, "basis": "The Cargo Book; quoted from the fetched page; advice rather than a rule."},
+      "trust": {
+        "score": 80,
+        "basis": "The Cargo Book; quoted from the fetched page; advice rather than a rule."
+      },
       "independence": "single"
     },
     {
@@ -902,11 +1744,23 @@
       "question": "known-solutions",
       "claim": "A complete build order exists only when the dependency graph has no directed cycles.",
       "quote": "A complete topological ordering is possible if and only if the graph has no directed cycles, that is, if it is a directed acyclic graph.",
-      "citations": [{"title": "graphlib — Functionality to operate with graph-like structures", "author": "Python Software Foundation", "publisher": "Python documentation (docs.python.org)", "date": "n.d.", "url": "https://docs.python.org/3/library/graphlib.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "graphlib — Functionality to operate with graph-like structures",
+          "author": "Python Software Foundation",
+          "publisher": "Python documentation (docs.python.org)",
+          "date": "n.d.",
+          "url": "https://docs.python.org/3/library/graphlib.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation (runtime library)",
       "generated_by": "grow-cookbook research agent",
       "query": "python graphlib TopologicalSorter CycleError",
-      "trust": {"score": 86, "basis": "The Python standard library's own documentation of a mathematical fact; quoted from the fetched page."},
+      "trust": {
+        "score": 86,
+        "basis": "The Python standard library's own documentation of a mathematical fact; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -914,11 +1768,23 @@
       "question": "known-solutions",
       "claim": "Python's graphlib refuses a graph with a cycle by raising CycleError.",
       "quote": "If any cycle is detected, CycleError will be raised.",
-      "citations": [{"title": "graphlib — Functionality to operate with graph-like structures", "author": "Python Software Foundation", "publisher": "Python documentation (docs.python.org)", "date": "n.d.", "url": "https://docs.python.org/3/library/graphlib.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "graphlib — Functionality to operate with graph-like structures",
+          "author": "Python Software Foundation",
+          "publisher": "Python documentation (docs.python.org)",
+          "date": "n.d.",
+          "url": "https://docs.python.org/3/library/graphlib.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation (runtime library)",
       "generated_by": "grow-cookbook research agent",
       "query": "python graphlib TopologicalSorter CycleError",
-      "trust": {"score": 86, "basis": "The Python standard library's own documentation (static_order); quoted from the fetched page with its link markup removed."},
+      "trust": {
+        "score": 86,
+        "basis": "The Python standard library's own documentation (static_order); quoted from the fetched page with its link markup removed."
+      },
       "independence": "single"
     },
     {
@@ -926,11 +1792,23 @@
       "question": "known-solutions",
       "claim": "graphlib reports a detected cycle as the list of its nodes, the first and last the same.",
       "quote": "In the reported list, the first and the last node will be the same, to make it clear that it is cyclic.",
-      "citations": [{"title": "graphlib — Functionality to operate with graph-like structures", "author": "Python Software Foundation", "publisher": "Python documentation (docs.python.org)", "date": "n.d.", "url": "https://docs.python.org/3/library/graphlib.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "graphlib — Functionality to operate with graph-like structures",
+          "author": "Python Software Foundation",
+          "publisher": "Python documentation (docs.python.org)",
+          "date": "n.d.",
+          "url": "https://docs.python.org/3/library/graphlib.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation (runtime library)",
       "generated_by": "grow-cookbook research agent",
       "query": "python graphlib TopologicalSorter CycleError",
-      "trust": {"score": 86, "basis": "The Python standard library's own documentation; quoted from the fetched page."},
+      "trust": {
+        "score": 86,
+        "basis": "The Python standard library's own documentation; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -938,11 +1816,23 @@
       "question": "best-practices",
       "claim": "A build system's dependency relation forms a directed acyclic graph.",
       "quote": "The depends upon relation induces a Directed Acyclic Graph (DAG) over targets, and it is called a dependency graph.",
-      "citations": [{"title": "Dependencies", "author": "The Bazel Authors", "publisher": "bazel.build", "date": "n.d.", "url": "https://bazel.build/concepts/dependencies", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Dependencies",
+          "author": "The Bazel Authors",
+          "publisher": "bazel.build",
+          "date": "n.d.",
+          "url": "https://bazel.build/concepts/dependencies",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "bazel dependency graph directed acyclic graph",
-      "trust": {"score": 82, "basis": "Bazel's own concept documentation; quoted from the fetched page."},
+      "trust": {
+        "score": 82,
+        "basis": "Bazel's own concept documentation; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -950,11 +1840,23 @@
       "question": "known-solutions",
       "claim": "The JSON Schema Test Suite exists for checking a validator implementation against the specification.",
       "quote": "a set of JSON objects that implementers of JSON Schema libraries can use to test their implementations.",
-      "citations": [{"title": "JSON-Schema-Test-Suite", "author": "JSON Schema Organization", "publisher": "GitHub (json-schema-org)", "date": "n.d.", "url": "https://github.com/json-schema-org/JSON-Schema-Test-Suite", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON-Schema-Test-Suite",
+          "author": "JSON Schema Organization",
+          "publisher": "GitHub (json-schema-org)",
+          "date": "n.d.",
+          "url": "https://github.com/json-schema-org/JSON-Schema-Test-Suite",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official test suite (specification owner)",
       "generated_by": "grow-cookbook research agent",
       "query": "JSON Schema Test Suite",
-      "trust": {"score": 82, "basis": "The JSON Schema organisation's own repository; quoted from the fetched README."},
+      "trust": {
+        "score": 82,
+        "basis": "The JSON Schema organisation's own repository; quoted from the fetched README."
+      },
       "independence": "single"
     },
     {
@@ -962,11 +1864,23 @@
       "question": "experts-view",
       "claim": "SchemaStore, the largest public schema catalogue, recommends draft-07 for its schemas because IDE support for later drafts is limited.",
       "quote": "We recommend using the `draft-07` JSON schema version.",
-      "citations": [{"title": "CONTRIBUTING.md", "author": "SchemaStore contributors", "publisher": "GitHub (SchemaStore/schemastore)", "date": "n.d.", "url": "https://github.com/SchemaStore/schemastore/blob/master/CONTRIBUTING.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "CONTRIBUTING.md",
+          "author": "SchemaStore contributors",
+          "publisher": "GitHub (SchemaStore/schemastore)",
+          "date": "n.d.",
+          "url": "https://github.com/SchemaStore/schemastore/blob/master/CONTRIBUTING.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "practitioner guidance (schema registry)",
       "generated_by": "grow-cookbook research agent",
       "query": "SchemaStore contributing guide draft additionalProperties tests",
-      "trust": {"score": 66, "basis": "Secondary: a community schema catalogue's contributor guide, used because no specification speaks to which draft to choose; quoted from the fetched page; tied to IDE support, which VS Code's own docs confirm."},
+      "trust": {
+        "score": 46,
+        "basis": "Secondary: a community schema catalogue's contributor guide, used because no specification speaks to which draft to choose; quoted from the fetched page; tied to IDE support, which VS Code's own docs confirm. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote supports only the draft-07 recommendation. The reason is in the next sentence, which the quote leaves out: \"Later versions of JSON Schema are not yet recommended for use in SchemaStore until IDE and language support improves for those versions.\" The quote also gives no support for \"the largest public schema catalogue\"; lowered 66->46."
+      },
       "independence": "single"
     },
     {
@@ -974,11 +1888,23 @@
       "question": "experts-view",
       "claim": "Schema authors are advised not to add additionalProperties false by reflex.",
       "quote": "Do not blindly add `\"additionalProperties\": false`.",
-      "citations": [{"title": "CONTRIBUTING.md", "author": "SchemaStore contributors", "publisher": "GitHub (SchemaStore/schemastore)", "date": "n.d.", "url": "https://github.com/SchemaStore/schemastore/blob/master/CONTRIBUTING.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "CONTRIBUTING.md",
+          "author": "SchemaStore contributors",
+          "publisher": "GitHub (SchemaStore/schemastore)",
+          "date": "n.d.",
+          "url": "https://github.com/SchemaStore/schemastore/blob/master/CONTRIBUTING.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "practitioner guidance (schema registry)",
       "generated_by": "grow-cookbook research agent",
       "query": "SchemaStore contributing guide draft additionalProperties tests",
-      "trust": {"score": 68, "basis": "Secondary practitioner guidance, used because no specification speaks to when to close an object; quoted from the fetched page."},
+      "trust": {
+        "score": 68,
+        "basis": "Secondary practitioner guidance, used because no specification speaks to when to close an object; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -986,11 +1912,23 @@
       "question": "experts-view",
       "claim": "A property a newer tool version adds should not make a schema report an error.",
       "quote": "New properties that are supported by a new tool version (and not yet added to SchemaStore) should _not_ error.",
-      "citations": [{"title": "CONTRIBUTING.md", "author": "SchemaStore contributors", "publisher": "GitHub (SchemaStore/schemastore)", "date": "n.d.", "url": "https://github.com/SchemaStore/schemastore/blob/master/CONTRIBUTING.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "CONTRIBUTING.md",
+          "author": "SchemaStore contributors",
+          "publisher": "GitHub (SchemaStore/schemastore)",
+          "date": "n.d.",
+          "url": "https://github.com/SchemaStore/schemastore/blob/master/CONTRIBUTING.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "practitioner guidance (schema registry)",
       "generated_by": "grow-cookbook research agent",
       "query": "SchemaStore contributing guide draft additionalProperties tests",
-      "trust": {"score": 68, "basis": "Secondary practitioner guidance; quoted from the fetched page."},
+      "trust": {
+        "score": 68,
+        "basis": "Secondary practitioner guidance; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -998,11 +1936,23 @@
       "question": "experts-view",
       "claim": "A schema is checked against positive test files that must validate and negative ones that must fail.",
       "quote": "All schemas must correctly validate against their positive and negative tests.",
-      "citations": [{"title": "CONTRIBUTING.md", "author": "SchemaStore contributors", "publisher": "GitHub (SchemaStore/schemastore)", "date": "n.d.", "url": "https://github.com/SchemaStore/schemastore/blob/master/CONTRIBUTING.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "CONTRIBUTING.md",
+          "author": "SchemaStore contributors",
+          "publisher": "GitHub (SchemaStore/schemastore)",
+          "date": "n.d.",
+          "url": "https://github.com/SchemaStore/schemastore/blob/master/CONTRIBUTING.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "practitioner guidance (schema registry)",
       "generated_by": "grow-cookbook research agent",
       "query": "SchemaStore contributing guide draft additionalProperties tests",
-      "trust": {"score": 68, "basis": "Secondary practitioner guidance; quoted from the fetched page; the test folders are src/test and src/negative_test."},
+      "trust": {
+        "score": 68,
+        "basis": "Secondary practitioner guidance; quoted from the fetched page; the test folders are src/test and src/negative_test."
+      },
       "independence": "single"
     },
     {
@@ -1010,11 +1960,23 @@
       "question": "experts-view",
       "claim": "Compiling a schema strictly improves the schema's quality without changing what it validates.",
       "quote": "Fixing strict mode errors does not change validation results, it only serves to improve schema quality.",
-      "citations": [{"title": "CONTRIBUTING.md", "author": "SchemaStore contributors", "publisher": "GitHub (SchemaStore/schemastore)", "date": "n.d.", "url": "https://github.com/SchemaStore/schemastore/blob/master/CONTRIBUTING.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "CONTRIBUTING.md",
+          "author": "SchemaStore contributors",
+          "publisher": "GitHub (SchemaStore/schemastore)",
+          "date": "n.d.",
+          "url": "https://github.com/SchemaStore/schemastore/blob/master/CONTRIBUTING.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "practitioner guidance (schema registry)",
       "generated_by": "grow-cookbook research agent",
       "query": "SchemaStore contributing guide draft additionalProperties tests",
-      "trust": {"score": 66, "basis": "Secondary practitioner guidance; quoted from the fetched page."},
+      "trust": {
+        "score": 66,
+        "basis": "Secondary practitioner guidance; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -1022,11 +1984,23 @@
       "question": "experts-view",
       "claim": "The JSON Schema organisation recommends that every schema declare $schema.",
       "quote": "It's recommended that all JSON Schemas have a `$schema` keyword",
-      "citations": [{"title": "JSON Schema - Dialect and vocabulary declaration", "author": "JSON Schema Organization", "publisher": "json-schema.org (Understanding JSON Schema)", "date": "n.d.", "url": "https://json-schema.org/understanding-json-schema/reference/schema", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema - Dialect and vocabulary declaration",
+          "author": "JSON Schema Organization",
+          "publisher": "json-schema.org (Understanding JSON Schema)",
+          "date": "n.d.",
+          "url": "https://json-schema.org/understanding-json-schema/reference/schema",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official explanatory documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Understanding JSON Schema $schema dialect declaration",
-      "trust": {"score": 74, "basis": "The specification owner's explanatory guide (not normative); quoted from the fetched page."},
+      "trust": {
+        "score": 74,
+        "basis": "The specification owner's explanatory guide (not normative); quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -1034,11 +2008,23 @@
       "question": "experts-view",
       "claim": "additionalProperties false forbids any member the schema does not declare.",
       "quote": "Setting the `additionalProperties` schema to `false` means no additional properties will be allowed.",
-      "citations": [{"title": "JSON Schema - object", "author": "JSON Schema Organization", "publisher": "json-schema.org (Understanding JSON Schema)", "date": "n.d.", "url": "https://json-schema.org/understanding-json-schema/reference/object", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema - object",
+          "author": "JSON Schema Organization",
+          "publisher": "json-schema.org (Understanding JSON Schema)",
+          "date": "n.d.",
+          "url": "https://json-schema.org/understanding-json-schema/reference/object",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official explanatory documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Understanding JSON Schema object additionalProperties unevaluatedProperties",
-      "trust": {"score": 74, "basis": "The specification owner's explanatory guide; quoted from the fetched page."},
+      "trust": {
+        "score": 74,
+        "basis": "The specification owner's explanatory guide; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -1046,11 +2032,23 @@
       "question": "experts-view",
       "claim": "additionalProperties recognises only properties declared beside it, so extending a closed object through allOf fails.",
       "quote": "`additionalProperties` only recognizes properties declared in the same subschema as itself.",
-      "citations": [{"title": "JSON Schema - object", "author": "JSON Schema Organization", "publisher": "json-schema.org (Understanding JSON Schema)", "date": "n.d.", "url": "https://json-schema.org/understanding-json-schema/reference/object", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema - object",
+          "author": "JSON Schema Organization",
+          "publisher": "json-schema.org (Understanding JSON Schema)",
+          "date": "n.d.",
+          "url": "https://json-schema.org/understanding-json-schema/reference/object",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official explanatory documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Understanding JSON Schema object additionalProperties unevaluatedProperties",
-      "trust": {"score": 76, "basis": "The specification owner's explanatory guide, consistent with the core specification's section 10.3.2.3; quoted from the fetched page."},
+      "trust": {
+        "score": 76,
+        "basis": "The specification owner's explanatory guide, consistent with the core specification's section 10.3.2.3; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -1058,11 +2056,23 @@
       "question": "experts-view",
       "claim": "unevaluatedProperties recognises properties declared in subschemas, which is what lets a closed object be extended.",
       "quote": "The `unevaluatedProperties` keyword is similar to `additionalProperties` except that it can recognize properties declared in subschemas.",
-      "citations": [{"title": "JSON Schema - object", "author": "JSON Schema Organization", "publisher": "json-schema.org (Understanding JSON Schema)", "date": "n.d.", "url": "https://json-schema.org/understanding-json-schema/reference/object", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema - object",
+          "author": "JSON Schema Organization",
+          "publisher": "json-schema.org (Understanding JSON Schema)",
+          "date": "n.d.",
+          "url": "https://json-schema.org/understanding-json-schema/reference/object",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official explanatory documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Understanding JSON Schema object additionalProperties unevaluatedProperties",
-      "trust": {"score": 76, "basis": "The specification owner's explanatory guide; quoted from the fetched page."},
+      "trust": {
+        "score": 76,
+        "basis": "The specification owner's explanatory guide; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -1070,11 +2080,23 @@
       "question": "experts-view",
       "claim": "A declared property is optional unless the schema lists it in required, so identity fields must be listed there to be enforced.",
       "quote": "By default, the properties defined by the `properties` keyword are not required.",
-      "citations": [{"title": "JSON Schema - object", "author": "JSON Schema Organization", "publisher": "json-schema.org (Understanding JSON Schema)", "date": "n.d.", "url": "https://json-schema.org/understanding-json-schema/reference/object", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema - object",
+          "author": "JSON Schema Organization",
+          "publisher": "json-schema.org (Understanding JSON Schema)",
+          "date": "n.d.",
+          "url": "https://json-schema.org/understanding-json-schema/reference/object",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official explanatory documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Understanding JSON Schema object additionalProperties unevaluatedProperties",
-      "trust": {"score": 76, "basis": "The specification owner's explanatory guide; quoted from the fetched page."},
+      "trust": {
+        "score": 76,
+        "basis": "The specification owner's explanatory guide; quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -1082,11 +2104,23 @@
       "question": "experts-view",
       "claim": "The JSON Schema organisation advises surrounding a pattern with ^ and $.",
       "quote": "is usually less confusing, as a matter of course, to surround the regular expression in `^...$`",
-      "citations": [{"title": "JSON Schema - string", "author": "JSON Schema Organization", "publisher": "json-schema.org (Understanding JSON Schema)", "date": "n.d.", "url": "https://json-schema.org/understanding-json-schema/reference/string", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "JSON Schema - string",
+          "author": "JSON Schema Organization",
+          "publisher": "json-schema.org (Understanding JSON Schema)",
+          "date": "n.d.",
+          "url": "https://json-schema.org/understanding-json-schema/reference/string",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "official explanatory documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Understanding JSON Schema string pattern anchoring",
-      "trust": {"score": 74, "basis": "The specification owner's explanatory guide; fragment quoted from the fetched page."},
+      "trust": {
+        "score": 74,
+        "basis": "The specification owner's explanatory guide; fragment quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -1094,11 +2128,23 @@
       "question": "experts-view",
       "claim": "Cloudflare generates its API documentation from the JSON schemas that describe the API.",
       "quote": "These schemas are used to generate the complete HTML documentation that you can see at",
-      "citations": [{"title": "CloudFlare's JSON-powered Documentation Generator", "author": "Vojtech Miksu", "publisher": "The Cloudflare Blog", "date": "2016-08-03", "url": "https://blog.cloudflare.com/cloudflares-json-powered-documentation-generator/", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "CloudFlare's JSON-powered Documentation Generator",
+          "author": "Vojtech Miksu",
+          "publisher": "The Cloudflare Blog",
+          "date": "2016-08-03",
+          "url": "https://blog.cloudflare.com/cloudflares-json-powered-documentation-generator/",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "vendor engineering blog",
       "generated_by": "grow-cookbook research agent",
       "query": "Cloudflare API documentation generated from OpenAPI schemas",
-      "trust": {"score": 58, "basis": "Secondary: one vendor's engineering post describing its own practice, used because no specification speaks to generating prose from a schema; dated 2016; the post does not itself argue the docs stay in step."},
+      "trust": {
+        "score": 58,
+        "basis": "Secondary: one vendor's engineering post describing its own practice, used because no specification speaks to generating prose from a schema; dated 2016; the post does not itself argue the docs stay in step."
+      },
       "independence": "single"
     },
     {
@@ -1106,11 +2152,23 @@
       "question": "best-practices",
       "claim": "A path that climbs out of its root directory is the path traversal attack.",
       "quote": "A path traversal attack (also known as directory traversal) aims to access files and directories that are stored outside",
-      "citations": [{"title": "Path Traversal", "author": "OWASP Foundation", "publisher": "OWASP", "date": "n.d.", "url": "https://community.owasp.org/attacks/Path_Traversal", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "Path Traversal",
+          "author": "OWASP Foundation",
+          "publisher": "OWASP",
+          "date": "n.d.",
+          "url": "https://community.owasp.org/attacks/Path_Traversal",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "security reference",
       "generated_by": "grow-cookbook research agent",
       "query": "path traversal outside root directory dot-dot-slash",
-      "trust": {"score": 74, "basis": "OWASP's own attack reference, an authority on web security; fragment quoted from the fetched page."},
+      "trust": {
+        "score": 74,
+        "basis": "OWASP's own attack reference, an authority on web security; fragment quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -1118,11 +2176,23 @@
       "question": "best-practices",
       "claim": "A path should be canonicalized before it is used, so its real target is known.",
       "quote": "Use a built-in path canonicalization function (such as realpath() in C) that produces the canonical version of the pathname",
-      "citations": [{"title": "CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')", "author": "MITRE", "publisher": "MITRE CWE", "date": "2026-10-28", "url": "https://cwe.mitre.org/data/definitions/22.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+          "author": "MITRE",
+          "publisher": "MITRE CWE",
+          "date": "2026-10-28",
+          "url": "https://cwe.mitre.org/data/definitions/22.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "security reference (weakness catalogue)",
       "generated_by": "grow-cookbook research agent",
       "query": "CWE-22 path traversal canonicalize mitigation",
-      "trust": {"score": 80, "basis": "MITRE's CWE catalogue, the standard weakness taxonomy; mitigation quoted from the fetched page."},
+      "trust": {
+        "score": 80,
+        "basis": "MITRE's CWE catalogue, the standard weakness taxonomy; mitigation quoted from the fetched page."
+      },
       "independence": "single"
     },
     {
@@ -1130,11 +2200,23 @@
       "question": "best-practices",
       "claim": "A resolved path is checked against the directory it must stay inside.",
       "quote": "The path is checked against an expected directory.",
-      "citations": [{"title": "CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')", "author": "MITRE", "publisher": "MITRE CWE", "date": "2026-10-28", "url": "https://cwe.mitre.org/data/definitions/22.html", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+          "author": "MITRE",
+          "publisher": "MITRE CWE",
+          "date": "2026-10-28",
+          "url": "https://cwe.mitre.org/data/definitions/22.html",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "security reference (weakness catalogue)",
       "generated_by": "grow-cookbook research agent",
       "query": "CWE-22 path traversal canonicalize mitigation",
-      "trust": {"score": 72, "basis": "MITRE's CWE catalogue; the quote is from a demonstrative example, not the mitigation list."},
+      "trust": {
+        "score": 72,
+        "basis": "MITRE's CWE catalogue; the quote is from a demonstrative example, not the mitigation list."
+      },
       "independence": "single"
     },
     {
@@ -1142,11 +2224,23 @@
       "question": "best-practices",
       "claim": "The file MUST validate against `references/cookbook.schema.json`, checked with a real JSON Schema validator.",
       "quote": "The file MUST validate against `references/cookbook.schema.json`, checked with a real JSON Schema validator.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule cf-schema-valid from the research brief",
-      "trust": {"score": 0, "basis": "contradicted at MUST: python-jsonschema-iter-errors, ajv-strict-mode-purpose and schemastore-positive-negative-tests show the practice, none requires it of a manifest"},
+      "trust": {
+        "score": 0,
+        "basis": "contradicted at MUST: python-jsonschema-iter-errors, ajv-strict-mode-purpose and schemastore-positive-negative-tests show the practice, none requires it of a manifest"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1154,11 +2248,23 @@
       "question": "best-practices",
       "claim": "The identity fields MUST be present in every manifest: `format` (`2`), `id` and `rdid`.",
       "quote": "The identity fields MUST be present in every manifest: `format` (`2`), `id` and `rdid`.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule cf-required-identity-fields from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1166,11 +2272,23 @@
       "question": "best-practices",
       "claim": "The manifest format MUST be the whole number `format`, not a semver string: the version programs compare is kept apart from the version people read.",
       "quote": "The manifest format MUST be the whole number `format`, not a semver string: the version programs compare is kept apart from the version people read.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule cf-format-is-integer from the research brief",
-      "trust": {"score": 0, "basis": "contradicted at MUST: npm-lockfileversion-integer shows the practice, no source requires it"},
+      "trust": {
+        "score": 0,
+        "basis": "contradicted at MUST: npm-lockfileversion-integer shows the practice, no source requires it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1178,11 +2296,23 @@
       "question": "platform-guidelines",
       "claim": "The `id` field MUST be a valid UUID (RFC 4122). It is the cookbook's identity: a foreign link names it (`<cookbook-uuid>/<artifact-uuid>`), and it stays stable even if the cookbook directory is renamed.",
       "quote": "The `id` field MUST be a valid UUID (RFC 4122). It is the cookbook's identity: a foreign link names it (`<cookbook-uuid>/<artifact-uuid>`), and it stays stable even if the cookbook directory is renamed.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule cf-uuid-format from the research brief",
-      "trust": {"score": 0, "basis": "contradicted: rfc9562-obsoletes-4122 (the cited RFC is obsolete) and rfc9562-hyphenated-hex-groups (the current form); no source requires a manifest id be a UUID"},
+      "trust": {
+        "score": 0,
+        "basis": "contradicted: rfc9562-obsoletes-4122 (the cited RFC is obsolete) and rfc9562-hyphenated-hex-groups (the current form); no source requires a manifest id be a UUID"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1190,11 +2320,23 @@
       "question": "best-practices",
       "claim": "The `rdid` MUST be one lowercase kebab-case segment (`adc`); it is the first segment of every rdid in the cookbook's index.",
       "quote": "The `rdid` MUST be one lowercase kebab-case segment (`adc`); it is the first segment of every rdid in the cookbook's index.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule cf-rdid-format from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1202,11 +2344,23 @@
       "question": "best-practices",
       "claim": "The `type` field MUST be `\\\"cookbook\\\"`. This distinguishes project cookbook manifests from other JSON files in the repository.",
       "quote": "The `type` field MUST be `\\\"cookbook\\\"`. This distinguishes project cookbook manifests from other JSON files in the repository.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule cf-type-field from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1214,11 +2368,23 @@
       "question": "best-practices",
       "claim": "A project cookbook MUST also have `type`, `name`, `version`, `description`, `author`, `license`, `created`, `modified` and `platforms`.",
       "quote": "A project cookbook MUST also have `type`, `name`, `version`, `description`, `author`, `license`, `created`, `modified` and `platforms`.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule cf-required-project-fields from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1226,11 +2392,23 @@
       "question": "best-practices",
       "claim": "Dependencies MUST NOT be listed in `cookbook.json`. Cookbooks this one links into are not listed here: they are `dependencies` in the repo's `.cookr.json` (`references/cookr-config.schema.json`).",
       "quote": "Dependencies MUST NOT be listed in `cookbook.json`. Cookbooks this one links into are not listed here: they are `dependencies` in the repo's `.cookr.json` (`references/cookr-config.schema.json`).",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule cf-dependencies-in-cookr-config from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1238,11 +2416,23 @@
       "question": "platform-guidelines",
       "claim": "The `version` field MUST be a valid semver string matching the pattern `^\\d+\\.\\d+\\.\\d+$`.",
       "quote": "The `version` field MUST be a valid semver string matching the pattern `^\\d+\\.\\d+\\.\\d+$`.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule cf-semver-fields from the research brief",
-      "trust": {"score": 0, "basis": "contradicted: semver-xyz-no-leading-zeroes (the pattern admits leading zeroes), semver-prerelease-allowed and semver-build-metadata-allowed (it rejects valid semver)"},
+      "trust": {
+        "score": 0,
+        "basis": "contradicted: semver-xyz-no-leading-zeroes (the pattern admits leading zeroes), semver-prerelease-allowed and semver-build-metadata-allowed (it rejects valid semver)"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1250,11 +2440,23 @@
       "question": "best-practices",
       "claim": "The `structure` field MUST be present and contain at least a `description` field. The structure is the root of the element tree — without it, the cookbook defines nothing to build.",
       "quote": "The `structure` field MUST be present and contain at least a `description` field. The structure is the root of the element tree — without it, the cookbook defines nothing to build.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule cf-structure-present from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1262,11 +2464,23 @@
       "question": "best-practices",
       "claim": "When present, `structure.kind` MUST be one of `app`, `library`, `plugin`, `widget`. It names what the cookbook assembles. A `library` cookbook specifies a set of reusable components rather than one product.",
       "quote": "When present, `structure.kind` MUST be one of `app`, `library`, `plugin`, `widget`. It names what the cookbook assembles. A `library` cookbook specifies a set of reusable components rather than one product.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule cf-structure-kind from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1274,11 +2488,23 @@
       "question": "best-practices",
       "claim": "A `library` cookbook MUST be arranged by its directory tree. In a `library` cookbook the directory tree under the cookbook directory is the arrangement: each directory is a group of components and each ingredient or recipe file is one component, named by its file name.",
       "quote": "A `library` cookbook MUST be arranged by its directory tree. In a `library` cookbook the directory tree under the cookbook directory is the arrangement: each directory is a group of components and each ingredient or recipe file is one component, named by its file name.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule cf-library-tree-is-arrangement from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1286,11 +2512,23 @@
       "question": "best-practices",
       "claim": "The tree SHOULD mirror the arrangement of the code its implementations (in `index.json`) point at.",
       "quote": "The tree SHOULD mirror the arrangement of the code its implementations (in `index.json`) point at.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule cf-library-tree-mirrors-code from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1298,11 +2536,23 @@
       "question": "best-practices",
       "claim": "`structural-elements` MAY be omitted; when present it MUST NOT contradict the directory tree.",
       "quote": "`structural-elements` MAY be omitted; when present it MUST NOT contradict the directory tree.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule cf-library-elements-consistent from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1310,11 +2560,23 @@
       "question": "best-practices",
       "claim": "Every `spec` field in the structure tree MUST reference an existing markdown file (relative to the cookbook directory).",
       "quote": "Every `spec` field in the structure tree MUST reference an existing markdown file (relative to the cookbook directory).",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule cf-spec-paths-valid from the research brief",
-      "trust": {"score": 0, "basis": "contradicted at MUST: npm-main-relative-to-package-root and rfc3986-relative-reference support package-relative paths at SHOULD; no source requires the target to exist"},
+      "trust": {
+        "score": 0,
+        "basis": "contradicted at MUST: npm-main-relative-to-package-root and rfc3986-relative-reference support package-relative paths at SHOULD; no source requires the target to exist"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1322,11 +2584,23 @@
       "question": "best-practices",
       "claim": "Every `source.id` field MUST be the UUID of an ingredient or recipe, written `<cookbook-uuid>/<artifact-uuid>` when it is another cookbook's, and MUST resolve in that cookbook's `index.json`. Source provenance ties forked specs back to their cookbook origin.",
       "quote": "Every `source.id` field MUST be the UUID of an ingredient or recipe, written `<cookbook-uuid>/<artifact-uuid>` when it is another cookbook's, and MUST resolve in that cookbook's `index.json`. Source provenance ties forked specs back to their cookbook origin.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule cf-source-domains from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1334,11 +2608,23 @@
       "question": "best-practices",
       "claim": "`cookbook.json` MUST NOT carry a `code` block: code roots are tool configuration and live in the repo's `.cookr.json` (`references/cookr-config.schema.json`).",
       "quote": "`cookbook.json` MUST NOT carry a `code` block: code roots are tool configuration and live in the repo's `.cookr.json` (`references/cookr-config.schema.json`).",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule cf-code-roots from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1346,11 +2632,23 @@
       "question": "best-practices",
       "claim": "There, each root MUST name an existing directory (`path`, relative to the repository root) and a `platform` (`macos`, `ios`, `apple`, `web`, `android`, `windows`, `linux`, `python`), and MAY give a `kind` (`ui` or `logic`), a `group` (the cookbook folder its recipes belong in) and an `ignore` list of globs; top-level `ignore` globs apply to every root.",
       "quote": "There, each root MUST name an existing directory (`path`, relative to the repository root) and a `platform` (`macos`, `ios`, `apple`, `web`, `android`, `windows`, `linux`, `python`), and MAY give a `kind` (`ui` or `logic`), a `group` (the cookbook folder its recipes belong in) and an `ignore` list of globs; top-level `ignore` globs apply to every root.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule cf-code-root-fields from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1358,11 +2656,23 @@
       "question": "best-practices",
       "claim": "Every source file under a root MUST be covered by some artifact's implementations; `cookr coverage` reports the files that are not.",
       "quote": "Every source file under a root MUST be covered by some artifact's implementations; `cookr coverage` reports the files that are not.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule cf-code-root-coverage from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1370,11 +2680,23 @@
       "question": "platform-guidelines",
       "claim": "`references/cookbook.schema.json` SHOULD declare its dialect in its root with `\"$schema\": \"https://json-schema.org/draft/2020-12/schema\"`: its IETF successor is a draft not ready to replace it, though SchemaStore's catalogue still recommends draft-07.",
       "quote": "`references/cookbook.schema.json` SHOULD declare its dialect in its root with `\"$schema\": \"https://json-schema.org/draft/2020-12/schema\"`: its IETF successor is a draft not ready to replace it, though SchemaStore's catalogue still recommends draft-07.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule schema-dialect-2020-12 from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1382,11 +2704,23 @@
       "question": "platform-guidelines",
       "claim": "The schema MUST list `format`, `id` and `rdid` in its top-level `required`.",
       "quote": "The schema MUST list `format`, `id` and `rdid` in its top-level `required`.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule schema-required-identity from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1394,11 +2728,23 @@
       "question": "platform-guidelines",
       "claim": "The schema MUST pin `format` to the integer `2` with `\"const\": 2`.",
       "quote": "The schema MUST pin `format` to the integer `2` with `\"const\": 2`.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule schema-format-const-2 from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1406,11 +2752,23 @@
       "question": "platform-guidelines",
       "claim": "The schema MUST give `rdid` a string pattern, anchored with `^` and `$`, that admits only a lowercase letter followed by lowercase letters, digits and hyphens.",
       "quote": "The schema MUST give `rdid` a string pattern, anchored with `^` and `$`, that admits only a lowercase letter followed by lowercase letters, digits and hyphens.",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule schema-rdid-pattern from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1418,11 +2776,23 @@
       "question": "platform-guidelines",
       "claim": "The schema MUST type `version` as written here: \"version\": { \"type\": \"string\", \"pattern\": \"^\\\\d+\\\\.\\\\d+\\\\.\\\\d+$\", \"description\": \"Cookbook version (semver)\" }",
       "quote": "The schema MUST type `version` as written here: \"version\": { \"type\": \"string\", \"pattern\": \"^\\\\d+\\\\.\\\\d+\\\\.\\\\d+$\", \"description\": \"Cookbook version (semver)\" }",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule schema-version-pattern from the research brief",
-      "trust": {"score": 0, "basis": "contradicted: semver-xyz-no-leading-zeroes, semver-prerelease-allowed and semver-build-metadata-allowed; the description says semver but the pattern does not check it"},
+      "trust": {
+        "score": 0,
+        "basis": "contradicted: semver-xyz-no-leading-zeroes, semver-prerelease-allowed and semver-build-metadata-allowed; the description says semver but the pattern does not check it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1430,11 +2800,23 @@
       "question": "platform-guidelines",
       "claim": "The schema MUST type `structure.kind` as written here: \"kind\": { \"type\": \"string\", \"enum\": [ \"app\", \"library\", \"plugin\", \"widget\" ], \"description\": \"What the element is. Set on the top-level structure; a library's directory tree is its arrangement and its elements MAY be omitted\" }",
       "quote": "The schema MUST type `structure.kind` as written here: \"kind\": { \"type\": \"string\", \"enum\": [ \"app\", \"library\", \"plugin\", \"widget\" ], \"description\": \"What the element is. Set on the top-level structure; a library's directory tree is its arrangement and its elements MAY be omitted\" }",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule schema-structure-kind-enum from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -1442,66 +2824,491 @@
       "question": "platform-guidelines",
       "claim": "The schema MUST type `depends-on` as written here: \"depends-on\": { \"type\": \"array\", \"items\": { \"type\": \"string\" }, \"description\": \"Dot-path structural element keys this element depends on\" }",
       "quote": "The schema MUST type `depends-on` as written here: \"depends-on\": { \"type\": \"array\", \"items\": { \"type\": \"string\" }, \"description\": \"Dot-path structural element keys this element depends on\" }",
-      "citations": [{"title": "cookbook-formatting (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md", "accessed": "2026-12-06"}],
+      "citations": [
+        {
+          "title": "cookbook-formatting (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md",
+          "accessed": "2026-12-06"
+        }
+      ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "rule schema-depends-on-dot-paths from the research brief",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     }
   ],
   "verdicts": [
-    {"rule": "cf-valid-json", "verdict": "supported", "claims": ["rfc8259-parser-accepts-grammar", "jsonschema-defined-over-json"]},
-    {"rule": "manifest-is-utf8-without-bom", "verdict": "supported", "claims": ["rfc8259-utf8-required", "rfc8259-no-bom"]},
-    {"rule": "no-duplicate-member-names", "verdict": "supported", "claims": ["rfc8259-names-should-be-unique", "rfc8259-duplicate-names-unpredictable"]},
-    {"rule": "cf-schema-valid", "verdict": "contradicted", "claims": ["cf-schema-valid-prior", "python-jsonschema-iter-errors", "ajv-strict-mode-purpose", "schemastore-positive-negative-tests"]},
-    {"rule": "cf-required-identity-fields", "verdict": "slot", "slot": "manifest-identity-fields", "claims": ["cf-required-identity-fields-prior", "npm-name-version-required", "jsonschema-required-keyword"]},
-    {"rule": "cf-format-is-integer", "verdict": "contradicted", "claims": ["cf-format-is-integer-prior", "npm-lockfileversion-integer"]},
-    {"rule": "cf-uuid-format", "verdict": "contradicted", "claims": ["cf-uuid-format-prior", "rfc9562-obsoletes-4122", "rfc9562-hyphenated-hex-groups"]},
-    {"rule": "uuid-compared-not-parsed", "verdict": "supported", "claims": ["rfc9562-treat-uuids-opaquely", "rfc9562-avoid-parsing-uuids", "rfc9562-case-insensitive-hex"]},
-    {"rule": "cf-rdid-format", "verdict": "slot", "slot": "rdid-pattern", "claims": ["cf-rdid-format-prior", "npm-name-no-uppercase", "npm-name-url-safe"]},
-    {"rule": "cf-type-field", "verdict": "slot", "slot": "manifest-type-value", "claims": ["cf-type-field-prior", "jsonschema-const-keyword"]},
-    {"rule": "cf-required-project-fields", "verdict": "slot", "slot": "project-required-fields", "claims": ["cf-required-project-fields-prior", "npm-name-version-required", "jsonschema-required-keyword"]},
-    {"rule": "cf-dependencies-in-cookr-config", "verdict": "unsupported", "claims": ["cf-dependencies-in-cookr-config-prior"]},
-    {"rule": "cf-semver-fields", "verdict": "contradicted", "claims": ["cf-semver-fields-prior", "semver-xyz-no-leading-zeroes", "semver-prerelease-allowed", "semver-build-metadata-allowed"]},
-    {"rule": "version-is-semver", "verdict": "supported", "claims": ["semver-xyz-no-leading-zeroes", "npm-version-node-semver", "cargo-version-three-numeric-parts", "swiftpm-version-semver", "semver-suggested-regex"]},
-    {"rule": "released-version-is-immutable", "verdict": "supported", "claims": ["semver-released-immutable", "cargo-publish-permanent", "npm-version-never-reused", "npm-name-version-unique-identifier", "npm-changes-with-version"]},
-    {"rule": "cf-structure-present", "verdict": "unsupported", "claims": ["cf-structure-present-prior"]},
-    {"rule": "cf-structure-kind", "verdict": "slot", "slot": "structure-kinds", "claims": ["cf-structure-kind-prior", "jsonschema-enum-keyword"]},
-    {"rule": "cf-library-tree-is-arrangement", "verdict": "unsupported", "claims": ["cf-library-tree-is-arrangement-prior"]},
-    {"rule": "cf-library-tree-mirrors-code", "verdict": "unsupported", "claims": ["cf-library-tree-mirrors-code-prior"]},
-    {"rule": "cf-library-elements-consistent", "verdict": "unsupported", "claims": ["cf-library-elements-consistent-prior"]},
-    {"rule": "cf-spec-paths-valid", "verdict": "contradicted", "claims": ["cf-spec-paths-valid-prior", "npm-main-relative-to-package-root", "rfc3986-relative-reference"]},
-    {"rule": "relative-paths-stay-inside-the-cookbook", "verdict": "supported", "claims": ["rfc3986-remove-dot-segments", "owasp-path-traversal", "cwe22-canonicalize-path", "cwe22-path-checked-against-directory"]},
-    {"rule": "cf-source-domains", "verdict": "unsupported", "claims": ["cf-source-domains-prior"]},
-    {"rule": "cf-no-circular-deps", "verdict": "supported", "claims": ["graphlib-topological-order-requires-dag", "bazel-dependency-graph-dag", "cargo-resolver-no-cycles", "cargo-keep-strictly-acyclic", "graphlib-cycleerror-raised"]},
-    {"rule": "cf-code-roots", "verdict": "unsupported", "claims": ["cf-code-roots-prior"]},
-    {"rule": "cf-code-root-fields", "verdict": "unsupported", "claims": ["cf-code-root-fields-prior"]},
-    {"rule": "cf-code-root-coverage", "verdict": "unsupported", "claims": ["cf-code-root-coverage-prior"]},
-    {"rule": "semantic-checks-in-code", "verdict": "supported", "claims": ["jsonschema-no-core-keyword-loads-input", "ajv-data-option", "ajv-nonstandard-not-portable"]},
-    {"rule": "report-every-error", "verdict": "supported", "claims": ["python-jsonschema-iter-errors", "ajv-all-errors-option", "graphlib-cycle-first-last-same"]},
-    {"rule": "schema-dialect-2020-12", "verdict": "slot", "slot": "schema-dialect", "claims": ["schema-dialect-2020-12-prior", "jsonschema-schema-keyword-in-root", "understanding-recommends-schema-keyword", "schemastore-recommends-draft-07", "vscode-limited-2020-12", "ietf-jsonschema-draft-active", "ietf-draft-not-reference-material"]},
-    {"rule": "schema-has-stable-absolute-id", "verdict": "supported", "claims": ["jsonschema-root-id-absolute", "semver-released-immutable"]},
-    {"rule": "schema-required-identity", "verdict": "slot", "slot": "manifest-identity-fields", "claims": ["schema-required-identity-prior", "jsonschema-required-keyword", "understanding-properties-not-required-by-default"]},
-    {"rule": "schema-format-const-2", "verdict": "slot", "slot": "manifest-format-version", "claims": ["schema-format-const-2-prior", "jsonschema-const-keyword", "npm-lockfileversion-integer"]},
-    {"rule": "schema-id-uuid-pattern", "verdict": "supported", "claims": ["rfc9562-hyphenated-hex-groups", "jsonschema-pattern-not-anchored", "understanding-anchor-patterns", "python-jsonschema-format-informational"]},
-    {"rule": "schema-source-id-pattern", "verdict": "supported", "claims": ["rfc9562-hyphenated-hex-groups", "jsonschema-pattern-not-anchored", "understanding-anchor-patterns"]},
-    {"rule": "schema-rdid-pattern", "verdict": "slot", "slot": "rdid-pattern", "claims": ["schema-rdid-pattern-prior", "understanding-anchor-patterns", "npm-name-no-uppercase"]},
-    {"rule": "schema-version-pattern", "verdict": "contradicted", "claims": ["schema-version-pattern-prior", "semver-xyz-no-leading-zeroes", "semver-prerelease-allowed", "semver-build-metadata-allowed"]},
-    {"rule": "schema-license-spdx", "verdict": "supported", "claims": ["spdx-standard-short-identifier", "npm-license-spdx", "cargo-license-spdx-expression"]},
-    {"rule": "schema-date-format", "verdict": "supported", "claims": ["rfc3339-full-date-abnf", "rfc3339-profile-iso8601", "jsonschema-format-date-full-date", "jsonschema-format-assertion-off-by-default"]},
-    {"rule": "enable-format-assertion", "verdict": "supported", "claims": ["jsonschema-format-assertion-off-by-default", "python-jsonschema-format-informational", "python-jsonschema-missing-dependency-passes", "ajv-no-formats-by-default", "ajv-formats-uuid"]},
-    {"rule": "schema-closed-objects", "verdict": "supported", "claims": ["schemastore-no-blind-additionalproperties-false", "cargo-warns-unused-keys", "understanding-additionalproperties-false"]},
-    {"rule": "closed-objects-keep-an-extension-point", "verdict": "supported", "claims": ["cargo-metadata-table-ignored", "schemastore-new-properties-should-not-error", "understanding-unevaluatedproperties-subschemas", "understanding-additionalproperties-same-subschema", "jsonschema-additionalproperties-adjacent", "jsonschema-unevaluatedproperties-annotations"]},
-    {"rule": "validate-the-schema-strictly", "verdict": "supported", "claims": ["ajv-strict-unknown-keywords-fail", "ajv-strict-mode-purpose", "schemastore-strict-mode-quality", "jsonschema-unknown-keywords-annotations", "python-jsonschema-check-schema"]},
-    {"rule": "schema-paths-are-strings", "verdict": "supported", "claims": ["rfc3986-relative-reference", "jsonschema-format-uri-reference", "npm-main-relative-to-package-root"]},
-    {"rule": "schema-structure-kind-enum", "verdict": "slot", "slot": "structure-kinds", "claims": ["schema-structure-kind-enum-prior", "jsonschema-enum-keyword"]},
-    {"rule": "schema-depends-on-dot-paths", "verdict": "unsupported", "claims": ["schema-depends-on-dot-paths-prior"]},
-    {"rule": "depends-on-items-unique", "verdict": "supported", "claims": ["jsonschema-uniqueitems"]},
-    {"rule": "schema-has-positive-and-negative-tests", "verdict": "supported", "claims": ["schemastore-positive-negative-tests", "json-schema-test-suite-purpose"]},
-    {"rule": "schema-association-declared", "verdict": "supported", "claims": ["vscode-schema-association", "vscode-json-schemas-setting"]},
-    {"rule": "guideline-generated-from-schema", "verdict": "supported", "claims": ["cloudflare-docs-generated-from-schema"]},
-    {"rule": "uuid-pattern-accepts-either-case", "verdict": "new", "claims": ["rfc9562-case-insensitive-hex", "rfc9562-hyphenated-hex-groups"]},
-    {"rule": "schema-patterns-are-anchored", "verdict": "new", "claims": ["jsonschema-pattern-not-anchored", "understanding-anchor-patterns"]}
+    {
+      "rule": "cf-valid-json",
+      "verdict": "supported",
+      "claims": [
+        "rfc8259-parser-accepts-grammar",
+        "jsonschema-defined-over-json"
+      ]
+    },
+    {
+      "rule": "manifest-is-utf8-without-bom",
+      "verdict": "supported",
+      "claims": [
+        "rfc8259-utf8-required",
+        "rfc8259-no-bom"
+      ]
+    },
+    {
+      "rule": "no-duplicate-member-names",
+      "verdict": "supported",
+      "claims": [
+        "rfc8259-names-should-be-unique",
+        "rfc8259-duplicate-names-unpredictable"
+      ]
+    },
+    {
+      "rule": "cf-schema-valid",
+      "verdict": "contradicted",
+      "claims": [
+        "cf-schema-valid-prior",
+        "python-jsonschema-iter-errors",
+        "ajv-strict-mode-purpose",
+        "schemastore-positive-negative-tests"
+      ]
+    },
+    {
+      "rule": "cf-required-identity-fields",
+      "verdict": "slot",
+      "slot": "manifest-identity-fields",
+      "claims": [
+        "cf-required-identity-fields-prior",
+        "npm-name-version-required",
+        "jsonschema-required-keyword"
+      ]
+    },
+    {
+      "rule": "cf-format-is-integer",
+      "verdict": "contradicted",
+      "claims": [
+        "cf-format-is-integer-prior",
+        "npm-lockfileversion-integer"
+      ]
+    },
+    {
+      "rule": "cf-uuid-format",
+      "verdict": "contradicted",
+      "claims": [
+        "cf-uuid-format-prior",
+        "rfc9562-obsoletes-4122",
+        "rfc9562-hyphenated-hex-groups"
+      ]
+    },
+    {
+      "rule": "uuid-compared-not-parsed",
+      "verdict": "supported",
+      "claims": [
+        "rfc9562-treat-uuids-opaquely",
+        "rfc9562-avoid-parsing-uuids",
+        "rfc9562-case-insensitive-hex"
+      ]
+    },
+    {
+      "rule": "cf-rdid-format",
+      "verdict": "slot",
+      "slot": "rdid-pattern",
+      "claims": [
+        "cf-rdid-format-prior",
+        "npm-name-no-uppercase",
+        "npm-name-url-safe"
+      ]
+    },
+    {
+      "rule": "cf-type-field",
+      "verdict": "slot",
+      "slot": "manifest-type-value",
+      "claims": [
+        "cf-type-field-prior",
+        "jsonschema-const-keyword"
+      ]
+    },
+    {
+      "rule": "cf-required-project-fields",
+      "verdict": "slot",
+      "slot": "project-required-fields",
+      "claims": [
+        "cf-required-project-fields-prior",
+        "npm-name-version-required",
+        "jsonschema-required-keyword"
+      ]
+    },
+    {
+      "rule": "cf-dependencies-in-cookr-config",
+      "verdict": "unsupported",
+      "claims": [
+        "cf-dependencies-in-cookr-config-prior"
+      ]
+    },
+    {
+      "rule": "cf-semver-fields",
+      "verdict": "contradicted",
+      "claims": [
+        "cf-semver-fields-prior",
+        "semver-xyz-no-leading-zeroes",
+        "semver-prerelease-allowed",
+        "semver-build-metadata-allowed"
+      ]
+    },
+    {
+      "rule": "version-is-semver",
+      "verdict": "supported",
+      "claims": [
+        "semver-xyz-no-leading-zeroes",
+        "npm-version-node-semver",
+        "cargo-version-three-numeric-parts",
+        "swiftpm-version-semver",
+        "semver-suggested-regex"
+      ]
+    },
+    {
+      "rule": "released-version-is-immutable",
+      "verdict": "supported",
+      "claims": [
+        "semver-released-immutable",
+        "cargo-publish-permanent",
+        "npm-version-never-reused",
+        "npm-name-version-unique-identifier",
+        "npm-changes-with-version"
+      ]
+    },
+    {
+      "rule": "cf-structure-present",
+      "verdict": "unsupported",
+      "claims": [
+        "cf-structure-present-prior"
+      ]
+    },
+    {
+      "rule": "cf-structure-kind",
+      "verdict": "slot",
+      "slot": "structure-kinds",
+      "claims": [
+        "cf-structure-kind-prior",
+        "jsonschema-enum-keyword"
+      ]
+    },
+    {
+      "rule": "cf-library-tree-is-arrangement",
+      "verdict": "unsupported",
+      "claims": [
+        "cf-library-tree-is-arrangement-prior"
+      ]
+    },
+    {
+      "rule": "cf-library-tree-mirrors-code",
+      "verdict": "unsupported",
+      "claims": [
+        "cf-library-tree-mirrors-code-prior"
+      ]
+    },
+    {
+      "rule": "cf-library-elements-consistent",
+      "verdict": "unsupported",
+      "claims": [
+        "cf-library-elements-consistent-prior"
+      ]
+    },
+    {
+      "rule": "cf-spec-paths-valid",
+      "verdict": "contradicted",
+      "claims": [
+        "cf-spec-paths-valid-prior",
+        "npm-main-relative-to-package-root",
+        "rfc3986-relative-reference"
+      ]
+    },
+    {
+      "rule": "relative-paths-stay-inside-the-cookbook",
+      "verdict": "supported",
+      "claims": [
+        "rfc3986-remove-dot-segments",
+        "owasp-path-traversal",
+        "cwe22-canonicalize-path",
+        "cwe22-path-checked-against-directory"
+      ]
+    },
+    {
+      "rule": "cf-source-domains",
+      "verdict": "unsupported",
+      "claims": [
+        "cf-source-domains-prior"
+      ]
+    },
+    {
+      "rule": "cf-no-circular-deps",
+      "verdict": "supported",
+      "claims": [
+        "graphlib-topological-order-requires-dag",
+        "bazel-dependency-graph-dag",
+        "cargo-resolver-no-cycles",
+        "cargo-keep-strictly-acyclic",
+        "graphlib-cycleerror-raised"
+      ]
+    },
+    {
+      "rule": "cf-code-roots",
+      "verdict": "unsupported",
+      "claims": [
+        "cf-code-roots-prior"
+      ]
+    },
+    {
+      "rule": "cf-code-root-fields",
+      "verdict": "unsupported",
+      "claims": [
+        "cf-code-root-fields-prior"
+      ]
+    },
+    {
+      "rule": "cf-code-root-coverage",
+      "verdict": "unsupported",
+      "claims": [
+        "cf-code-root-coverage-prior"
+      ]
+    },
+    {
+      "rule": "semantic-checks-in-code",
+      "verdict": "supported",
+      "claims": [
+        "jsonschema-no-core-keyword-loads-input",
+        "ajv-data-option",
+        "ajv-nonstandard-not-portable"
+      ]
+    },
+    {
+      "rule": "report-every-error",
+      "verdict": "supported",
+      "claims": [
+        "python-jsonschema-iter-errors",
+        "ajv-all-errors-option",
+        "graphlib-cycle-first-last-same"
+      ]
+    },
+    {
+      "rule": "schema-dialect-2020-12",
+      "verdict": "slot",
+      "slot": "schema-dialect",
+      "claims": [
+        "schema-dialect-2020-12-prior",
+        "jsonschema-schema-keyword-in-root",
+        "understanding-recommends-schema-keyword",
+        "schemastore-recommends-draft-07",
+        "vscode-limited-2020-12",
+        "ietf-jsonschema-draft-active",
+        "ietf-draft-not-reference-material"
+      ]
+    },
+    {
+      "rule": "schema-has-stable-absolute-id",
+      "verdict": "supported",
+      "claims": [
+        "jsonschema-root-id-absolute",
+        "semver-released-immutable"
+      ]
+    },
+    {
+      "rule": "schema-required-identity",
+      "verdict": "slot",
+      "slot": "manifest-identity-fields",
+      "claims": [
+        "schema-required-identity-prior",
+        "jsonschema-required-keyword",
+        "understanding-properties-not-required-by-default"
+      ]
+    },
+    {
+      "rule": "schema-format-const-2",
+      "verdict": "slot",
+      "slot": "manifest-format-version",
+      "claims": [
+        "schema-format-const-2-prior",
+        "jsonschema-const-keyword",
+        "npm-lockfileversion-integer"
+      ]
+    },
+    {
+      "rule": "schema-id-uuid-pattern",
+      "verdict": "supported",
+      "claims": [
+        "rfc9562-hyphenated-hex-groups",
+        "jsonschema-pattern-not-anchored",
+        "understanding-anchor-patterns",
+        "python-jsonschema-format-informational"
+      ]
+    },
+    {
+      "rule": "schema-source-id-pattern",
+      "verdict": "supported",
+      "claims": [
+        "rfc9562-hyphenated-hex-groups",
+        "jsonschema-pattern-not-anchored",
+        "understanding-anchor-patterns"
+      ]
+    },
+    {
+      "rule": "schema-rdid-pattern",
+      "verdict": "slot",
+      "slot": "rdid-pattern",
+      "claims": [
+        "schema-rdid-pattern-prior",
+        "understanding-anchor-patterns",
+        "npm-name-no-uppercase"
+      ]
+    },
+    {
+      "rule": "schema-version-pattern",
+      "verdict": "contradicted",
+      "claims": [
+        "schema-version-pattern-prior",
+        "semver-xyz-no-leading-zeroes",
+        "semver-prerelease-allowed",
+        "semver-build-metadata-allowed"
+      ]
+    },
+    {
+      "rule": "schema-license-spdx",
+      "verdict": "supported",
+      "claims": [
+        "spdx-standard-short-identifier",
+        "npm-license-spdx",
+        "cargo-license-spdx-expression"
+      ]
+    },
+    {
+      "rule": "schema-date-format",
+      "verdict": "supported",
+      "claims": [
+        "rfc3339-full-date-abnf",
+        "rfc3339-profile-iso8601",
+        "jsonschema-format-date-full-date",
+        "jsonschema-format-assertion-off-by-default"
+      ]
+    },
+    {
+      "rule": "enable-format-assertion",
+      "verdict": "supported",
+      "claims": [
+        "jsonschema-format-assertion-off-by-default",
+        "python-jsonschema-format-informational",
+        "python-jsonschema-missing-dependency-passes",
+        "ajv-no-formats-by-default",
+        "ajv-formats-uuid"
+      ]
+    },
+    {
+      "rule": "schema-closed-objects",
+      "verdict": "supported",
+      "claims": [
+        "schemastore-no-blind-additionalproperties-false",
+        "cargo-warns-unused-keys",
+        "understanding-additionalproperties-false"
+      ]
+    },
+    {
+      "rule": "closed-objects-keep-an-extension-point",
+      "verdict": "supported",
+      "claims": [
+        "cargo-metadata-table-ignored",
+        "schemastore-new-properties-should-not-error",
+        "understanding-unevaluatedproperties-subschemas",
+        "understanding-additionalproperties-same-subschema",
+        "jsonschema-additionalproperties-adjacent",
+        "jsonschema-unevaluatedproperties-annotations"
+      ]
+    },
+    {
+      "rule": "validate-the-schema-strictly",
+      "verdict": "supported",
+      "claims": [
+        "ajv-strict-unknown-keywords-fail",
+        "ajv-strict-mode-purpose",
+        "schemastore-strict-mode-quality",
+        "jsonschema-unknown-keywords-annotations",
+        "python-jsonschema-check-schema"
+      ]
+    },
+    {
+      "rule": "schema-paths-are-strings",
+      "verdict": "supported",
+      "claims": [
+        "rfc3986-relative-reference",
+        "jsonschema-format-uri-reference",
+        "npm-main-relative-to-package-root"
+      ]
+    },
+    {
+      "rule": "schema-structure-kind-enum",
+      "verdict": "slot",
+      "slot": "structure-kinds",
+      "claims": [
+        "schema-structure-kind-enum-prior",
+        "jsonschema-enum-keyword"
+      ]
+    },
+    {
+      "rule": "schema-depends-on-dot-paths",
+      "verdict": "unsupported",
+      "claims": [
+        "schema-depends-on-dot-paths-prior"
+      ]
+    },
+    {
+      "rule": "depends-on-items-unique",
+      "verdict": "supported",
+      "claims": [
+        "jsonschema-uniqueitems"
+      ]
+    },
+    {
+      "rule": "schema-has-positive-and-negative-tests",
+      "verdict": "supported",
+      "claims": [
+        "schemastore-positive-negative-tests",
+        "json-schema-test-suite-purpose"
+      ]
+    },
+    {
+      "rule": "schema-association-declared",
+      "verdict": "supported",
+      "claims": [
+        "vscode-schema-association",
+        "vscode-json-schemas-setting"
+      ]
+    },
+    {
+      "rule": "guideline-generated-from-schema",
+      "verdict": "supported",
+      "claims": [
+        "cloudflare-docs-generated-from-schema"
+      ]
+    },
+    {
+      "rule": "uuid-pattern-accepts-either-case",
+      "verdict": "new",
+      "claims": [
+        "rfc9562-case-insensitive-hex",
+        "rfc9562-hyphenated-hex-groups"
+      ]
+    },
+    {
+      "rule": "schema-patterns-are-anchored",
+      "verdict": "new",
+      "claims": [
+        "jsonschema-pattern-not-anchored",
+        "understanding-anchor-patterns"
+      ]
+    }
   ]
 }
