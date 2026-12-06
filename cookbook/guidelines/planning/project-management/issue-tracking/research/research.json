@@ -5,10 +5,22 @@
   "base_commit": "f7736c6943a7d03f4426f4cf02638d12b705ddf8",
   "research_type": "How-to / troubleshooting (Product / how-to LOW-MEDIUM bar, broad independent consensus; no escalation). Metric claims take the Statistical MED-HIGH bar; none was needed.",
   "questions": [
-    {"id": "best-practices", "text": "Best practices: what is current best practice for this topic?"},
-    {"id": "known-solutions", "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"},
-    {"id": "platform-guidelines", "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"},
-    {"id": "experts-view", "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"}
+    {
+      "id": "best-practices",
+      "text": "Best practices: what is current best practice for this topic?"
+    },
+    {
+      "id": "known-solutions",
+      "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"
+    },
+    {
+      "id": "platform-guidelines",
+      "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"
+    },
+    {
+      "id": "experts-view",
+      "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"
+    }
   ],
   "research_questions": [
     "Best practice: how should a team identify, triage and track project issues to resolution: what an issue records, who triages it, and how it links to the findings that raised it?",
@@ -26,7 +38,9 @@
     "exclusion": "Search-result snippets; pages that could not be fetched (pmi.org and projectmanagement.com 403, Linear's old priority and workflow URLs 404); the AXELOS ITIL 4 and PRINCE2 manuals (paywalled); the old research of this topic and its claim ids as evidence; any claim without a fetched quote.",
     "scoring": "guidelines/researching/evidence/verification-and-trust-scoring: Authority 30 + Independent corroboration 25 + Accuracy/verifiability 20 + Currency 10 + Transparency 15, capped by the domain bar (Product / how-to LOW-MEDIUM), applying cite-the-claim-not-the-document, independence-before-corroboration, domain-stratified-trust, suppress-unsupported-confidence and provenance-at-generation-time. Mozilla's Firefox docs, Mozilla's wiki and the Bugzilla documentation are counted as one publisher family, never as independent of each other."
   },
-  "agents": ["grow-cookbook research agent"],
+  "agents": [
+    "grow-cookbook research agent"
+  ],
   "sources": [
     "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html",
     "https://firefox-source-docs.mozilla.org/bug-mgmt/guides/severity.html",
@@ -59,7 +73,10 @@
     "https://opensource.guide/best-practices/",
     "https://www.joelonsoftware.com/2000/11/08/painless-bug-tracking/"
   ],
-  "dates": {"researched": "2026-12-06", "accessed": "2026-12-06"},
+  "dates": {
+    "researched": "2026-12-06",
+    "accessed": "2026-12-06"
+  },
   "summary": "Most of the 29 rules hold at their stated strength. Trackers' documentation and the published triage policies of Mozilla, Kubernetes, GitLab and GCC independently support one shared tracker, triage by a named owner or rotation, severity as impact kept in its own field apart from priority, severity set by the triager with a comment on every change, a defined status workflow, escalation of the most severe issues beyond the assignee, a resolution recorded from a fixed set of reasons, the fixing change linked to the issue, verification before close, duplicates closed against the original, unplanned work closed as not planned, and closed issues kept. The MUST rule issue-has-severity-and-status is contradicted: sources require a severity on defects only and let tasks and enhancements carry none, which is the SHOULD rule defect-has-severity-every-issue-has-status. Four rules carry values no source fixes and become slots: the triage time limit, the severity scale, the critical-issue assignment time and the stale-issue age. New practices found: mark regressions explicitly, assign the higher severity when unsure, let severity inform priority, route escalation by severity to a named level of authority, and close issues whose requests for information go unanswered.",
   "open_questions": [],
   "limitations": [
@@ -81,13 +98,30 @@
       "claim": "Triage is the step in which new issues are reviewed and categorized by kind, owning area and priority or severity so that they can be actioned.",
       "quote": "Issue triage is a process by which a SIG intakes and reviews new GitHub issues and requests, and organizes them to be actioned—either by its own members, or by other SIGs. Triaging involves categorizing issues and pull requests based on factors such as priority/urgency, SIG ownership of the issue, and the issue kind (bug, feature, etc.). | A central part of this is triage - the process of categorization according to type and severity.",
       "citations": [
-        {"title": "Issue Triage Guidelines", "author": "Kubernetes Contributors", "publisher": "Kubernetes project", "date": "n.d.", "url": "https://www.kubernetes.dev/docs/guide/issue-triage/", "accessed": "2026-12-06"},
-        {"title": "Issue Triage", "author": "GitLab", "publisher": "GitLab Inc.", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/", "accessed": "2026-12-06"}
+        {
+          "title": "Issue Triage Guidelines",
+          "author": "Kubernetes Contributors",
+          "publisher": "Kubernetes project",
+          "date": "n.d.",
+          "url": "https://www.kubernetes.dev/docs/guide/issue-triage/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issue Triage",
+          "author": "GitLab",
+          "publisher": "GitLab Inc.",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policy of open projects",
       "generated_by": "grow-cookbook research agent",
       "query": "issue triage guidelines categorize priority ownership kind",
-      "trust": {"score": 78, "basis": "Two independent large projects (Kubernetes, GitLab) publish triage as categorization by kind, ownership and priority or severity; primary policy documents, current; meets the how-to bar by independent consensus."},
+      "trust": {
+        "score": 78,
+        "basis": "Two independent large projects (Kubernetes, GitLab) publish triage as categorization by kind, ownership and priority or severity; primary policy documents, current; meets the how-to bar by independent consensus."
+      },
       "independence": "multi-independent"
     },
     {
@@ -96,13 +130,30 @@
       "claim": "A named person, or a rotation, is responsible for triaging new issues in each area.",
       "quote": "Each component must have a Triage Owner. | Some components are monitored by a rotation of triagers. | Enable triage responsibility to define who handles incoming issues. You can select specific members of your workspace to receive notifications of new issues or be automatically assigned to them.",
       "citations": [
-        {"title": "Triage for Bugzilla", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html", "accessed": "2026-12-06"},
-        {"title": "Triage", "author": "Linear Orbit, Inc.", "publisher": "Linear", "date": "n.d.", "url": "https://linear.app/docs/triage", "accessed": "2026-12-06"}
+        {
+          "title": "Triage for Bugzilla",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Triage",
+          "author": "Linear Orbit, Inc.",
+          "publisher": "Linear",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/triage",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policy; tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "triage owner rotation new issues responsibility",
-      "trust": {"score": 78, "basis": "Mozilla's policy requires a triage owner per component and Linear's documentation builds triage responsibility and rotation into the tracker; independent publishers, primary, current."},
+      "trust": {
+        "score": 78,
+        "basis": "Mozilla's policy requires a triage owner per component and Linear's documentation builds triage responsibility and rotation into the tracker; independent publishers, primary, current."
+      },
       "independence": "multi-independent"
     },
     {
@@ -111,12 +162,22 @@
       "claim": "Mozilla assesses new bugs daily and expects every new bug to be triaged, or under active investigation, within one week of filing.",
       "quote": "All new bugs should be quickly assessed on a daily basis to ensure that security bugs can be actioned quickly. All new bugs should be fully triaged, or under active investigation, within one week of being created.",
       "citations": [
-        {"title": "Triage for Bugzilla", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html", "accessed": "2026-12-06"}
+        {
+          "title": "Triage for Bugzilla",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policy",
       "generated_by": "grow-cookbook research agent",
       "query": "bugs triaged within one week triage policy",
-      "trust": {"score": 55, "basis": "One project's primary policy; the one-week figure is Mozilla's own and no second source fixes the same limit, so it supports a stated limit but not its value."},
+      "trust": {
+        "score": 55,
+        "basis": "One project's primary policy; the one-week figure is Mozilla's own and no second source fixes the same limit, so it supports a stated limit but not its value."
+      },
       "independence": "single"
     },
     {
@@ -125,13 +186,30 @@
       "claim": "An issue awaiting triage is visibly marked as such, by a label or by an unset default value that triagers look for.",
       "quote": "New issues are automatically assigned a needs-triage label indicating that these issues are currently awaiting triage. | -- Default value for new bugs; bug triagers for components (ie engineers and other core project folks) are expected to update the bug's severity from this value. To avoid them missing new bugs for triage, do not alter this default when filing bugs.",
       "citations": [
-        {"title": "Issue Triage Guidelines", "author": "Kubernetes Contributors", "publisher": "Kubernetes project", "date": "n.d.", "url": "https://www.kubernetes.dev/docs/guide/issue-triage/", "accessed": "2026-12-06"},
-        {"title": "BMO/UserGuide/BugFields", "author": "Mozilla", "publisher": "Mozilla (MozillaWiki)", "date": "n.d.", "url": "https://wiki.mozilla.org/BMO/UserGuide/BugFields", "accessed": "2026-12-06"}
+        {
+          "title": "Issue Triage Guidelines",
+          "author": "Kubernetes Contributors",
+          "publisher": "Kubernetes project",
+          "date": "n.d.",
+          "url": "https://www.kubernetes.dev/docs/guide/issue-triage/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "BMO/UserGuide/BugFields",
+          "author": "Mozilla",
+          "publisher": "Mozilla (MozillaWiki)",
+          "date": "n.d.",
+          "url": "https://wiki.mozilla.org/BMO/UserGuide/BugFields",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policy of open projects",
       "generated_by": "grow-cookbook research agent",
       "query": "needs-triage label awaiting triage default severity",
-      "trust": {"score": 75, "basis": "Kubernetes and Mozilla independently mark untriaged issues (a needs-triage label; the unset severity default); primary policy documents."},
+      "trust": {
+        "score": 75,
+        "basis": "Kubernetes and Mozilla independently mark untriaged issues (a needs-triage label; the unset severity default); primary policy documents."
+      },
       "independence": "multi-independent"
     },
     {
@@ -140,13 +218,30 @@
       "claim": "Triage sets a severity on every defect, so that no critical defect is missed.",
       "quote": "We want to make sure that we looked at every defect and a severity has been defined. This way, we make sure that we did not miss any critical issues during the development and stabilization cycles. | Severity labels help us determine urgency and clearly communicate the impact of a",
       "citations": [
-        {"title": "Triage for Bugzilla", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html", "accessed": "2026-12-06"},
-        {"title": "Issue Triage", "author": "GitLab", "publisher": "GitLab Inc.", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/", "accessed": "2026-12-06"}
+        {
+          "title": "Triage for Bugzilla",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issue Triage",
+          "author": "GitLab",
+          "publisher": "GitLab Inc.",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policy of open projects",
       "generated_by": "grow-cookbook research agent",
       "query": "every defect must have a severity triage",
-      "trust": {"score": 76, "basis": "Mozilla and GitLab independently require a severity on defects (GitLab on bugs and maintenance issues); primary, current."},
+      "trust": {
+        "score": 76,
+        "basis": "Mozilla and GitLab independently require a severity on defects (GitLab on bugs and maintenance issues); primary, current."
+      },
       "independence": "multi-independent"
     },
     {
@@ -155,12 +250,22 @@
       "claim": "Severity is required of defects only: tasks and enhancements may carry no severity at all.",
       "quote": "The new definition of Triaged will be Firefox-related bugs of type defect where the component is not UNTRIAGED , and a Severity value not equal to -- or N/A . Bugs of type Task or Enhancement may have a Severity of N/A , but defects must have a Severity that is neither -- nor N/A .",
       "citations": [
-        {"title": "Triage for Bugzilla", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html", "accessed": "2026-12-06"}
+        {
+          "title": "Triage for Bugzilla",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policy",
       "generated_by": "grow-cookbook research agent",
       "query": "task enhancement severity N/A defect must have severity",
-      "trust": {"score": 60, "basis": "One project's primary policy states it outright; GitLab likewise scopes severity labels to bugs and maintenance issues (claim triage-sets-severity-on-every-defect), and no source requires a severity on every issue."},
+      "trust": {
+        "score": 60,
+        "basis": "One project's primary policy states it outright; GitLab likewise scopes severity labels to bugs and maintenance issues (claim triage-sets-severity-on-every-defect), and no source requires a severity on every issue."
+      },
       "independence": "single"
     },
     {
@@ -169,14 +274,38 @@
       "claim": "Severity describes an issue's impact, how serious it is for users or the project's objectives, and is distinct from the priority given to fixing it.",
       "quote": "Severity This field describes the impact of a bug. | The following two fields describe how serious a bug is from a user's perspective (Severity) and what Priority we assign to it in fixing it | Severity Severity refers to the level of impact an issue has on the project’s objectives.",
       "citations": [
-        {"title": "BMO/UserGuide/BugFields", "author": "Mozilla", "publisher": "Mozilla (MozillaWiki)", "date": "n.d.", "url": "https://wiki.mozilla.org/BMO/UserGuide/BugFields", "accessed": "2026-12-06"},
-        {"title": "Managing Bugs (Bugzilla and the Testsuite)", "author": "GCC team", "publisher": "GNU Project", "date": "n.d.", "url": "https://gcc.gnu.org/bugs/management.html", "accessed": "2026-12-06"},
-        {"title": "Issues", "author": "Frank Turley", "publisher": "prince2.wiki", "date": "n.d.", "url": "https://www.prince2.wiki/practices/issues/", "accessed": "2026-12-06"}
+        {
+          "title": "BMO/UserGuide/BugFields",
+          "author": "Mozilla",
+          "publisher": "Mozilla (MozillaWiki)",
+          "date": "n.d.",
+          "url": "https://wiki.mozilla.org/BMO/UserGuide/BugFields",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Managing Bugs (Bugzilla and the Testsuite)",
+          "author": "GCC team",
+          "publisher": "GNU Project",
+          "date": "n.d.",
+          "url": "https://gcc.gnu.org/bugs/management.html",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issues",
+          "author": "Frank Turley",
+          "publisher": "prince2.wiki",
+          "date": "n.d.",
+          "url": "https://www.prince2.wiki/practices/issues/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policies; method summary (secondary)",
       "generated_by": "grow-cookbook research agent",
       "query": "severity describes the impact of a bug priority order of fixing",
-      "trust": {"score": 80, "basis": "Three independent publishers (Mozilla, GCC, prince2.wiki for PRINCE2) define severity as impact; two are primary project policies."},
+      "trust": {
+        "score": 80,
+        "basis": "Three independent publishers (Mozilla, GCC, prince2.wiki for PRINCE2) define severity as impact; two are primary project policies."
+      },
       "independence": "multi-independent"
     },
     {
@@ -185,12 +314,22 @@
       "claim": "Severity is set by the triagers and engineers who assess an issue, not by the person filing it.",
       "quote": "This field is utilized by the programmers/engineers/release managers/managers to determine the severity of issues and used as input for the priority of the bug. It should not be set by people filing bugs.",
       "citations": [
-        {"title": "BMO/UserGuide/BugFields", "author": "Mozilla", "publisher": "Mozilla (MozillaWiki)", "date": "n.d.", "url": "https://wiki.mozilla.org/BMO/UserGuide/BugFields", "accessed": "2026-12-06"}
+        {
+          "title": "BMO/UserGuide/BugFields",
+          "author": "Mozilla",
+          "publisher": "Mozilla (MozillaWiki)",
+          "date": "n.d.",
+          "url": "https://wiki.mozilla.org/BMO/UserGuide/BugFields",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published tracker field guide",
       "generated_by": "grow-cookbook research agent",
       "query": "severity should not be set by people filing bugs",
-      "trust": {"score": 58, "basis": "One primary project guide states it at SHOULD strength; Bugzilla's own documentation gives a related caution about changing priority on others' bugs but is the same publisher family, so it is not counted as corroboration."},
+      "trust": {
+        "score": 58,
+        "basis": "One primary project guide states it at SHOULD strength; Bugzilla's own documentation gives a related caution about changing priority on others' bugs but is the same publisher family, so it is not counted as corroboration."
+      },
       "independence": "single"
     },
     {
@@ -199,13 +338,30 @@
       "claim": "Projects require a comment giving the reason whenever a severity is set or changed.",
       "quote": "Changing a bug’s severity requires a comment explaining the rationale. | Once you’ve determined a severity for an issue add a note that explains in summary why you selected the severity you did.",
       "citations": [
-        {"title": "Triage for Bugzilla", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html", "accessed": "2026-12-06"},
-        {"title": "Issue Triage", "author": "GitLab", "publisher": "GitLab Inc.", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/", "accessed": "2026-12-06"}
+        {
+          "title": "Triage for Bugzilla",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issue Triage",
+          "author": "GitLab",
+          "publisher": "GitLab Inc.",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policy of open projects",
       "generated_by": "grow-cookbook research agent",
       "query": "changing severity requires a comment explaining the rationale",
-      "trust": {"score": 76, "basis": "Mozilla and GitLab independently require a note explaining a severity choice or change; primary, current."},
+      "trust": {
+        "score": 76,
+        "basis": "Mozilla and GitLab independently require a note explaining a severity choice or change; primary, current."
+      },
       "independence": "multi-independent"
     },
     {
@@ -214,13 +370,30 @@
       "claim": "Projects define a small severity scale of about four levels, each described by user impact, data loss and whether a workaround exists; the levels and their wording differ by project.",
       "quote": "S1 (Catastrophic) Blocks development/testing, may impact more than 25% of users, causes data loss, likely dot release driver, and no workaround available S2 (Serious) Major functionality/product severely impaired or a high impact issue and a satisfactory workaround does not exist S3 (Normal) Blocks non-critical functionality or a work around exists S4 (Small/Trivial) minor significance, cosmetic issues, low or no impact to users | Broken feature with no workaround or any data-loss.",
       "citations": [
-        {"title": "BMO/UserGuide/BugFields", "author": "Mozilla", "publisher": "Mozilla (MozillaWiki)", "date": "n.d.", "url": "https://wiki.mozilla.org/BMO/UserGuide/BugFields", "accessed": "2026-12-06"},
-        {"title": "Issue Triage", "author": "GitLab", "publisher": "GitLab Inc.", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/", "accessed": "2026-12-06"}
+        {
+          "title": "BMO/UserGuide/BugFields",
+          "author": "Mozilla",
+          "publisher": "Mozilla (MozillaWiki)",
+          "date": "n.d.",
+          "url": "https://wiki.mozilla.org/BMO/UserGuide/BugFields",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issue Triage",
+          "author": "GitLab",
+          "publisher": "GitLab Inc.",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policy of open projects",
       "generated_by": "grow-cookbook research agent",
       "query": "severity levels S1 S2 S3 S4 definitions workaround data loss",
-      "trust": {"score": 74, "basis": "Mozilla (S1 to S4) and GitLab (severity 1 to 4, its severity 1 described as a broken feature with no workaround or any data loss) independently define four impact levels; the level names and boundaries differ, so the practice is supported and the scale is not fixed."},
+      "trust": {
+        "score": 74,
+        "basis": "Mozilla (S1 to S4) and GitLab (severity 1 to 4, its severity 1 described as a broken feature with no workaround or any data loss) independently define four impact levels; the level names and boundaries differ, so the practice is supported and the scale is not fixed."
+      },
       "independence": "multi-independent"
     },
     {
@@ -229,12 +402,22 @@
       "claim": "Issue severity is defined separately from production-incident severity.",
       "quote": "Note: These severity definitions apply to issues only. | Please see Severity Levels section of the Incident Management page for details on incident severity.",
       "citations": [
-        {"title": "Issue Triage", "author": "GitLab", "publisher": "GitLab Inc.", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/", "accessed": "2026-12-06"}
+        {
+          "title": "Issue Triage",
+          "author": "GitLab",
+          "publisher": "GitLab Inc.",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policy",
       "generated_by": "grow-cookbook research agent",
       "query": "issue severity versus incident severity triage",
-      "trust": {"score": 55, "basis": "One primary project policy; it bears on scope (incidents are another topic's) rather than on a rule's strength."},
+      "trust": {
+        "score": 55,
+        "basis": "One primary project policy; it bears on scope (incidents are another topic's) rather than on a rule's strength."
+      },
       "independence": "single"
     },
     {
@@ -243,12 +426,22 @@
       "claim": "When an issue falls between two severity levels, or meets several, it is given the higher one.",
       "quote": "If a issue seems to fall between two severity labels, assign it to the higher severity label.",
       "citations": [
-        {"title": "Issue Triage", "author": "GitLab", "publisher": "GitLab Inc.", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/", "accessed": "2026-12-06"}
+        {
+          "title": "Issue Triage",
+          "author": "GitLab",
+          "publisher": "GitLab Inc.",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policy",
       "generated_by": "grow-cookbook research agent",
       "query": "falls between two severity labels assign the higher",
-      "trust": {"score": 52, "basis": "One primary project policy, stated as an instruction; no second publisher found, so it supports a SHOULD at single-source trust."},
+      "trust": {
+        "score": 32,
+        "basis": "One primary project policy, stated as an instruction; no second publisher found, so it supports a SHOULD at single-source trust. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): GitLab says only \"If a issue seems to fall between two severity labels, assign it to the higher severity label.\" No text near that sentence covers an issue that \"meets several\" levels, so that part of the claim is unsupported; lowered 52->32."
+      },
       "independence": "single"
     },
     {
@@ -257,13 +450,30 @@
       "claim": "A regression is marked as such, in its own field or in the summary, separately from its severity.",
       "quote": "Bugs which are regressions should be listed in the Regressed by field (above) | Regressions should be explicitly marked as such.",
       "citations": [
-        {"title": "BMO/UserGuide/BugFields", "author": "Mozilla", "publisher": "Mozilla (MozillaWiki)", "date": "n.d.", "url": "https://wiki.mozilla.org/BMO/UserGuide/BugFields", "accessed": "2026-12-06"},
-        {"title": "Managing Bugs (Bugzilla and the Testsuite)", "author": "GCC team", "publisher": "GNU Project", "date": "n.d.", "url": "https://gcc.gnu.org/bugs/management.html", "accessed": "2026-12-06"}
+        {
+          "title": "BMO/UserGuide/BugFields",
+          "author": "Mozilla",
+          "publisher": "Mozilla (MozillaWiki)",
+          "date": "n.d.",
+          "url": "https://wiki.mozilla.org/BMO/UserGuide/BugFields",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Managing Bugs (Bugzilla and the Testsuite)",
+          "author": "GCC team",
+          "publisher": "GNU Project",
+          "date": "n.d.",
+          "url": "https://gcc.gnu.org/bugs/management.html",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policy of open projects",
       "generated_by": "grow-cookbook research agent",
       "query": "regressions should be explicitly marked regressed by field",
-      "trust": {"score": 74, "basis": "Mozilla and GCC independently require regressions to be marked; primary project policies."},
+      "trust": {
+        "score": 74,
+        "basis": "Mozilla and GCC independently require regressions to be marked; primary project policies."
+      },
       "independence": "multi-independent"
     },
     {
@@ -272,13 +482,30 @@
       "claim": "Severity is an input to priority: projects tie the allowed priorities to the severity.",
       "quote": "used as input for the priority of the bug | Priority is tied to severity in the following manner",
       "citations": [
-        {"title": "BMO/UserGuide/BugFields", "author": "Mozilla", "publisher": "Mozilla (MozillaWiki)", "date": "n.d.", "url": "https://wiki.mozilla.org/BMO/UserGuide/BugFields", "accessed": "2026-12-06"},
-        {"title": "Issue Triage", "author": "GitLab", "publisher": "GitLab Inc.", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/", "accessed": "2026-12-06"}
+        {
+          "title": "BMO/UserGuide/BugFields",
+          "author": "Mozilla",
+          "publisher": "Mozilla (MozillaWiki)",
+          "date": "n.d.",
+          "url": "https://wiki.mozilla.org/BMO/UserGuide/BugFields",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issue Triage",
+          "author": "GitLab",
+          "publisher": "GitLab Inc.",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policy of open projects",
       "generated_by": "grow-cookbook research agent",
       "query": "priority tied to severity allowed priorities",
-      "trust": {"score": 72, "basis": "Mozilla and GitLab independently use severity as an input to priority; primary policies."},
+      "trust": {
+        "score": 72,
+        "basis": "Mozilla and GitLab independently use severity as an input to priority; primary policies."
+      },
       "independence": "multi-independent"
     },
     {
@@ -287,13 +514,30 @@
       "claim": "The most severe issues get the immediate attention of everyone who can help and are assigned quickly.",
       "quote": "All new S1 and sec-critical bugs should get the full attention of anyone that can reasonably help. They should be assigned within 2 business days. | priority/critical-urgent Team leaders are responsible for making sure that these issues (in their area) are being actively worked on—i.e., drop what you’re doing. Stuff is burning.",
       "citations": [
-        {"title": "Triage for Bugzilla", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html", "accessed": "2026-12-06"},
-        {"title": "Issue Triage Guidelines", "author": "Kubernetes Contributors", "publisher": "Kubernetes project", "date": "n.d.", "url": "https://www.kubernetes.dev/docs/guide/issue-triage/", "accessed": "2026-12-06"}
+        {
+          "title": "Triage for Bugzilla",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issue Triage Guidelines",
+          "author": "Kubernetes Contributors",
+          "publisher": "Kubernetes project",
+          "date": "n.d.",
+          "url": "https://www.kubernetes.dev/docs/guide/issue-triage/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policy of open projects",
       "generated_by": "grow-cookbook research agent",
       "query": "S1 bugs full attention assigned within 2 business days critical-urgent",
-      "trust": {"score": 78, "basis": "Mozilla and Kubernetes independently require immediate, owned work on the most severe issues; primary policies."},
+      "trust": {
+        "score": 78,
+        "basis": "Mozilla and Kubernetes independently require immediate, owned work on the most severe issues; primary policies."
+      },
       "independence": "multi-independent"
     },
     {
@@ -302,13 +546,30 @@
       "claim": "A severe issue is raised beyond its assignee, to release management or the area's product and engineering managers.",
       "quote": "If the bug has a Severity of S1 or S2 then notify Release Management and contact the triage owner of the component for which you think it belongs to. We cannot lose track of a high severity bug because it is in the wrong component. | How critical does it seem? Does it need to be escalated to a product or engineering manager, or to the security team?",
       "citations": [
-        {"title": "Triage for Bugzilla", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html", "accessed": "2026-12-06"},
-        {"title": "Issue Triage", "author": "GitLab", "publisher": "GitLab Inc.", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/", "accessed": "2026-12-06"}
+        {
+          "title": "Triage for Bugzilla",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issue Triage",
+          "author": "GitLab",
+          "publisher": "GitLab Inc.",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policy of open projects",
       "generated_by": "grow-cookbook research agent",
       "query": "S1 S2 notify release management escalate to engineering manager",
-      "trust": {"score": 76, "basis": "Mozilla and GitLab independently raise severe issues beyond the assignee; primary policies."},
+      "trust": {
+        "score": 76,
+        "basis": "Mozilla and GitLab independently raise severe issues beyond the assignee; primary policies."
+      },
       "independence": "multi-independent"
     },
     {
@@ -317,13 +578,30 @@
       "claim": "Severe issues still open past an agreed point, the end of the release cycle or a severity's resolution target, are reviewed by management or must be justified.",
       "quote": "Any open S1 or S2 bugs at the end of the release cycle will require review by engineering and release management. | including justification on why it is remaining open past the SLO once applicable.",
       "citations": [
-        {"title": "Triage for Bugzilla", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html", "accessed": "2026-12-06"},
-        {"title": "Issue Triage", "author": "GitLab", "publisher": "GitLab Inc.", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/", "accessed": "2026-12-06"}
+        {
+          "title": "Triage for Bugzilla",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issue Triage",
+          "author": "GitLab",
+          "publisher": "GitLab Inc.",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policy of open projects",
       "generated_by": "grow-cookbook research agent",
       "query": "open S1 S2 bugs end of release cycle review remaining open past the SLO",
-      "trust": {"score": 74, "basis": "Mozilla and GitLab independently escalate or require justification for severe issues left open past an agreed point; primary policies."},
+      "trust": {
+        "score": 74,
+        "basis": "Mozilla and GitLab independently escalate or require justification for severe issues left open past an agreed point; primary policies."
+      },
       "independence": "multi-independent"
     },
     {
@@ -332,12 +610,22 @@
       "claim": "GitLab ties each severity to a completion target (its severity 1 bugs within the current release, its infrastructure severity 1 within a week); the targets are its own.",
       "quote": "The severity label also helps us define a completion time for issues with the following labels",
       "citations": [
-        {"title": "Issue Triage", "author": "GitLab", "publisher": "GitLab Inc.", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/", "accessed": "2026-12-06"}
+        {
+          "title": "Issue Triage",
+          "author": "GitLab",
+          "publisher": "GitLab Inc.",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policy",
       "generated_by": "grow-cookbook research agent",
       "query": "severity SLO completion time bug resolution",
-      "trust": {"score": 52, "basis": "One primary project policy; its time values differ from Mozilla's and Linear's, so it supports a stated time per severity but fixes no value."},
+      "trust": {
+        "score": 32,
+        "basis": "One primary project policy; its time values differ from Mozilla's and Linear's, so it supports a stated time per severity but fixes no value. Second check 2026-12-06: refuted (quote-found yes, supports-claim partly): The quote says only that severity \"helps us define a completion time\"; it holds none of the claim's specific targets. Those targets are in the page's SLO table, which the quote leaves out: severity::1 infradev is 1 week, and severity::1 type::bug is \"The current release + next available deployment to GitLab.com (within 30 days)\"; lowered 52->32."
+      },
       "independence": "single"
     },
     {
@@ -346,13 +634,30 @@
       "claim": "Issues without activity for a set time are flagged as stale or stalled, and closed if nothing changes; the time differs by project.",
       "quote": "When an issue goes 90 days without activity, the k8s-triage-robot adds the lifecycle/stale label to that issue. | Bugs which remain stalled for long periods of time should be reviewed, and closed if necessary.",
       "citations": [
-        {"title": "Issue Triage Guidelines", "author": "Kubernetes Contributors", "publisher": "Kubernetes project", "date": "n.d.", "url": "https://www.kubernetes.dev/docs/guide/issue-triage/", "accessed": "2026-12-06"},
-        {"title": "Triage for Bugzilla", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html", "accessed": "2026-12-06"}
+        {
+          "title": "Issue Triage Guidelines",
+          "author": "Kubernetes Contributors",
+          "publisher": "Kubernetes project",
+          "date": "n.d.",
+          "url": "https://www.kubernetes.dev/docs/guide/issue-triage/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Triage for Bugzilla",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policy of open projects",
       "generated_by": "grow-cookbook research agent",
       "query": "stale label 90 days without activity stalled bugs reviewed",
-      "trust": {"score": 72, "basis": "Kubernetes and Mozilla independently flag inactive issues; Kubernetes fixes 90 days for itself and Mozilla says only 'long periods', so the age is not fixed."},
+      "trust": {
+        "score": 72,
+        "basis": "Kubernetes and Mozilla independently flag inactive issues; Kubernetes fixes 90 days for itself and Mozilla says only 'long periods', so the age is not fixed."
+      },
       "independence": "multi-independent"
     },
     {
@@ -361,14 +666,38 @@
       "claim": "A duplicate is closed with a link to the original issue, and its reporter is told.",
       "quote": "If a duplicate is found, let the issue reporter know, reference the original issue, and close the duplicate. | Call the /duplicate action to create the link to the original and close the issue. | Duplicate PRs should be marked as such.",
       "citations": [
-        {"title": "Issue Triage Guidelines", "author": "Kubernetes Contributors", "publisher": "Kubernetes project", "date": "n.d.", "url": "https://www.kubernetes.dev/docs/guide/issue-triage/", "accessed": "2026-12-06"},
-        {"title": "Issue Triage", "author": "GitLab", "publisher": "GitLab Inc.", "date": "n.d.", "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/", "accessed": "2026-12-06"},
-        {"title": "Managing Bugs (Bugzilla and the Testsuite)", "author": "GCC team", "publisher": "GNU Project", "date": "n.d.", "url": "https://gcc.gnu.org/bugs/management.html", "accessed": "2026-12-06"}
+        {
+          "title": "Issue Triage Guidelines",
+          "author": "Kubernetes Contributors",
+          "publisher": "Kubernetes project",
+          "date": "n.d.",
+          "url": "https://www.kubernetes.dev/docs/guide/issue-triage/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issue Triage",
+          "author": "GitLab",
+          "publisher": "GitLab Inc.",
+          "date": "n.d.",
+          "url": "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Managing Bugs (Bugzilla and the Testsuite)",
+          "author": "GCC team",
+          "publisher": "GNU Project",
+          "date": "n.d.",
+          "url": "https://gcc.gnu.org/bugs/management.html",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policy of open projects",
       "generated_by": "grow-cookbook research agent",
       "query": "duplicate issue reference the original close the duplicate",
-      "trust": {"score": 80, "basis": "Three independent projects close duplicates against the original; Kubernetes also tells the reporter; primary policies."},
+      "trust": {
+        "score": 80,
+        "basis": "Three independent projects close duplicates against the original; Kubernetes also tells the reporter; primary policies."
+      },
       "independence": "multi-independent"
     },
     {
@@ -377,14 +706,38 @@
       "claim": "When a reporter is asked for missing information, such as steps to reproduce, and does not answer within a wait the project sets, the issue may be closed as incomplete.",
       "quote": "Are there steps to reproduce? If not, needinfo the person who filed the bug, requesting steps to reproduce. You are not obligated to wait forever for a response, and bugs for which open requests for information go unanswered can be RESOLVED as INCOMPLETE . | In all cases, if you do not get a response within 20 days, close the issue with an appropriate comment. | Bugs that are in state \"WAITING\" because they lack information that is necessary for reproducing the problem can be closed if no response was received for three months.",
       "citations": [
-        {"title": "Triage for Bugzilla", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html", "accessed": "2026-12-06"},
-        {"title": "Issue Triage Guidelines", "author": "Kubernetes Contributors", "publisher": "Kubernetes project", "date": "n.d.", "url": "https://www.kubernetes.dev/docs/guide/issue-triage/", "accessed": "2026-12-06"},
-        {"title": "Managing Bugs (Bugzilla and the Testsuite)", "author": "GCC team", "publisher": "GNU Project", "date": "n.d.", "url": "https://gcc.gnu.org/bugs/management.html", "accessed": "2026-12-06"}
+        {
+          "title": "Triage for Bugzilla",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issue Triage Guidelines",
+          "author": "Kubernetes Contributors",
+          "publisher": "Kubernetes project",
+          "date": "n.d.",
+          "url": "https://www.kubernetes.dev/docs/guide/issue-triage/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Managing Bugs (Bugzilla and the Testsuite)",
+          "author": "GCC team",
+          "publisher": "GNU Project",
+          "date": "n.d.",
+          "url": "https://gcc.gnu.org/bugs/management.html",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "published triage policy of open projects",
       "generated_by": "grow-cookbook research agent",
       "query": "no response close issue needinfo incomplete waiting three months",
-      "trust": {"score": 78, "basis": "Mozilla, Kubernetes and GCC independently allow closing an issue whose information request goes unanswered; the wait differs (none stated, 20 days, three months)."},
+      "trust": {
+        "score": 78,
+        "basis": "Mozilla, Kubernetes and GCC independently allow closing an issue whose information request goes unanswered; the wait differs (none stated, 20 days, three months)."
+      },
       "independence": "multi-independent"
     },
     {
@@ -393,14 +746,38 @@
       "claim": "Trackers keep severity and priority as separate fields: severity for how bad the issue is, priority for the order of fixing it.",
       "quote": "Priority Priority of the issue. | Severity Severity of the issue. | This field describes the importance and order in which a bug should be fixed compared to other bugs. | The Priority field is used to prioritize bugs, either by the assignee, or someone else with authority to direct their time such as a project manager.",
       "citations": [
-        {"title": "Glossary of fields", "author": "Google", "publisher": "Google (Google Issue Tracker)", "date": "n.d.", "url": "https://developers.google.com/issue-tracker/references/glossary-of-fields", "accessed": "2026-12-06"},
-        {"title": "BMO/UserGuide/BugFields", "author": "Mozilla", "publisher": "Mozilla (MozillaWiki)", "date": "n.d.", "url": "https://wiki.mozilla.org/BMO/UserGuide/BugFields", "accessed": "2026-12-06"},
-        {"title": "Understanding a Bug", "author": "The Bugzilla Team", "publisher": "Bugzilla project", "date": "n.d.", "url": "https://bugzilla.readthedocs.io/en/latest/using/understanding.html", "accessed": "2026-12-06"}
+        {
+          "title": "Glossary of fields",
+          "author": "Google",
+          "publisher": "Google (Google Issue Tracker)",
+          "date": "n.d.",
+          "url": "https://developers.google.com/issue-tracker/references/glossary-of-fields",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "BMO/UserGuide/BugFields",
+          "author": "Mozilla",
+          "publisher": "Mozilla (MozillaWiki)",
+          "date": "n.d.",
+          "url": "https://wiki.mozilla.org/BMO/UserGuide/BugFields",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Understanding a Bug",
+          "author": "The Bugzilla Team",
+          "publisher": "Bugzilla project",
+          "date": "n.d.",
+          "url": "https://bugzilla.readthedocs.io/en/latest/using/understanding.html",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "issue tracker priority severity separate fields",
-      "trust": {"score": 78, "basis": "Google Issue Tracker and Bugzilla (with Mozilla's guide, same family) independently keep separate Priority and Severity fields; primary tracker documentation."},
+      "trust": {
+        "score": 78,
+        "basis": "Google Issue Tracker and Bugzilla (with Mozilla's guide, same family) independently keep separate Priority and Severity fields; primary tracker documentation."
+      },
       "independence": "multi-independent"
     },
     {
@@ -409,12 +786,22 @@
       "claim": "Jira's default scheme has a priority field and no severity field, and its default priority levels are described by impact, so one field carries both.",
       "quote": "A work item’s priority indicates its relative importance. The default priorities are listed below. | Highest This problem will block progress. High Serious problem that could block progress. Medium Has the potential to affect progress. Low Minor problem or easily worked around. Lowest Trivial problem with little or no impact on progress.",
       "citations": [
-        {"title": "What are work item statuses, priorities, and resolutions?", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-statuses-priorities-and-resolutions/", "accessed": "2026-12-06"}
+        {
+          "title": "What are work item statuses, priorities, and resolutions?",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-statuses-priorities-and-resolutions/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Jira default priorities highest high medium low lowest",
-      "trust": {"score": 60, "basis": "Primary vendor documentation quoted directly; the reading that the levels describe impact is this research's comparison, so it is single-source."},
+      "trust": {
+        "score": 60,
+        "basis": "Primary vendor documentation quoted directly; the reading that the levels describe impact is this research's comparison, so it is single-source."
+      },
       "independence": "single"
     },
     {
@@ -423,12 +810,22 @@
       "claim": "Linear fixes priority at five values and refuses custom or finer levels, because more options make priority harder to set for diminishing returns.",
       "quote": "Issues can be set to No priority , Low , Medium , High , or Urgent . We don’t have the option to set custom priorities or more granular priorities since it’s easy to get carried away with specificity. Adding too many options makes it harder to set priority and leads to diminishing returns.",
       "citations": [
-        {"title": "Issue properties", "author": "Linear Orbit, Inc.", "publisher": "Linear", "date": "n.d.", "url": "https://linear.app/docs/issue-property", "accessed": "2026-12-06"}
+        {
+          "title": "Issue properties",
+          "author": "Linear Orbit, Inc.",
+          "publisher": "Linear",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/issue-property",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Linear priority levels no custom priorities",
-      "trust": {"score": 60, "basis": "Primary vendor documentation giving its reason; the other trackers (Jira five, Mozilla five, GitLab four) also keep their scales small, which corroborates the size but not the reason."},
+      "trust": {
+        "score": 60,
+        "basis": "Primary vendor documentation giving its reason; the other trackers (Jira five, Mozilla five, GitLab four) also keep their scales small, which corroborates the size but not the reason."
+      },
       "independence": "single"
     },
     {
@@ -437,14 +834,38 @@
       "claim": "Trackers move each issue through a defined set of statuses from backlog to a closed state.",
       "quote": "Issue statuses show where each issue is in your work, from Backlog to Done, and GitHub updates them as people assign issues and link pull requests. | Issue statuses define the type and order of states that issues can move through from start to completion. | The Status field lets you specify the status of an issue in the resolution process.",
       "citations": [
-        {"title": "About issue statuses", "author": "GitHub, Inc.", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses", "accessed": "2026-12-06"},
-        {"title": "Issue properties", "author": "Linear Orbit, Inc.", "publisher": "Linear", "date": "n.d.", "url": "https://linear.app/docs/issue-property", "accessed": "2026-12-06"},
-        {"title": "Issues", "author": "Google", "publisher": "Google (Google Issue Tracker)", "date": "n.d.", "url": "https://developers.google.com/issue-tracker/concepts/issues", "accessed": "2026-12-06"}
+        {
+          "title": "About issue statuses",
+          "author": "GitHub, Inc.",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issue properties",
+          "author": "Linear Orbit, Inc.",
+          "publisher": "Linear",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/issue-property",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issues",
+          "author": "Google",
+          "publisher": "Google (Google Issue Tracker)",
+          "date": "n.d.",
+          "url": "https://developers.google.com/issue-tracker/concepts/issues",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "issue statuses backlog todo in progress done workflow",
-      "trust": {"score": 84, "basis": "Three independent tracker vendors (GitHub, Linear, Google) give every issue a status from a defined workflow; primary, current."},
+      "trust": {
+        "score": 84,
+        "basis": "Three independent tracker vendors (GitHub, Linear, Google) give every issue a status from a defined workflow; primary, current."
+      },
       "independence": "multi-independent"
     },
     {
@@ -453,13 +874,30 @@
       "claim": "Trackers hold more than defects: features, tasks, ideas and anything else the team needs to discuss.",
       "quote": "Issues can track bug reports, new features and ideas, and anything else you need to write down or discuss with your team, and you can use projects to plan and track the work for your team. | All bug types need triage decisions. Engineering triages defects and tasks . Product management triages enhancements .",
       "citations": [
-        {"title": "About issues", "author": "GitHub, Inc.", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues", "accessed": "2026-12-06"},
-        {"title": "Bug Types", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/guides/bug-types.html", "accessed": "2026-12-06"}
+        {
+          "title": "About issues",
+          "author": "GitHub, Inc.",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Bug Types",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/guides/bug-types.html",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation; published triage policy",
       "generated_by": "grow-cookbook research agent",
       "query": "issues track bug reports features ideas tasks enhancements",
-      "trust": {"score": 76, "basis": "GitHub and Mozilla independently track defects, enhancements and tasks in one tracker; primary."},
+      "trust": {
+        "score": 76,
+        "basis": "GitHub and Mozilla independently track defects, enhancements and tasks in one tracker; primary."
+      },
       "independence": "multi-independent"
     },
     {
@@ -468,14 +906,38 @@
       "claim": "Trackers record why an issue closed as one value from a fixed set: done or fixed, won't do, duplicate, cannot reproduce, intended behavior.",
       "quote": "Done Work has been completed on this work item. Won’t do This work item won’t be actioned. Duplicate The problem is a duplicate of an existing work item. | Closing an issue also sets its status to Done, Not planned, or Duplicate, depending on the reason you choose. | Won’t fix (Not reproducible) There is either not enough information to fix the issue, or the issue as reported cannot be re-created.",
       "citations": [
-        {"title": "What are work item statuses, priorities, and resolutions?", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-statuses-priorities-and-resolutions/", "accessed": "2026-12-06"},
-        {"title": "Closing an issue", "author": "GitHub, Inc.", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/administering-issues/closing-an-issue", "accessed": "2026-12-06"},
-        {"title": "Issues", "author": "Google", "publisher": "Google (Google Issue Tracker)", "date": "n.d.", "url": "https://developers.google.com/issue-tracker/concepts/issues", "accessed": "2026-12-06"}
+        {
+          "title": "What are work item statuses, priorities, and resolutions?",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-statuses-priorities-and-resolutions/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Closing an issue",
+          "author": "GitHub, Inc.",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/administering-issues/closing-an-issue",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issues",
+          "author": "Google",
+          "publisher": "Google (Google Issue Tracker)",
+          "date": "n.d.",
+          "url": "https://developers.google.com/issue-tracker/concepts/issues",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "resolution field values done won't do duplicate cannot reproduce close reason",
-      "trust": {"score": 85, "basis": "Three independent tracker vendors (Atlassian, GitHub, Google) record a closing reason from a fixed list; primary, current."},
+      "trust": {
+        "score": 85,
+        "basis": "Three independent tracker vendors (Atlassian, GitHub, Google) record a closing reason from a fixed list; primary, current."
+      },
       "independence": "multi-independent"
     },
     {
@@ -484,13 +946,30 @@
       "claim": "Trackers link the fixing change to the issue: a GitHub pull request or commit with a closing keyword, or a Jira commit, branch or pull request carrying the issue key.",
       "quote": "You can link a pull request or branch to an issue to show that a fix is in progress and to automatically close the issue when the pull request or branch is merged. | When committing changes to your branch, use the key in your commit message to link those commits to the development panel in your Jira work item.",
       "citations": [
-        {"title": "Linking a pull request to an issue", "author": "GitHub, Inc.", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue", "accessed": "2026-12-06"},
-        {"title": "Reference work items in your development spaces", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/", "accessed": "2026-12-06"}
+        {
+          "title": "Linking a pull request to an issue",
+          "author": "GitHub, Inc.",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Reference work items in your development spaces",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "link pull request to issue closing keywords commit message issue key",
-      "trust": {"score": 82, "basis": "GitHub and Atlassian independently link the fixing change to its issue; primary, current."},
+      "trust": {
+        "score": 82,
+        "basis": "GitHub and Atlassian independently link the fixing change to its issue; primary, current."
+      },
       "independence": "multi-independent"
     },
     {
@@ -499,13 +978,30 @@
       "claim": "Trackers name someone who verifies that a fix works before the issue counts as verified.",
       "quote": "Fixed (Verified) The issue has been addressed and the correctness of the fix has been confirmed by the user in the Verifier field. | QA Contact The person responsible for confirming this bug if it is unconfirmed, and for verifying the fix once the bug has been resolved.",
       "citations": [
-        {"title": "Issues", "author": "Google", "publisher": "Google (Google Issue Tracker)", "date": "n.d.", "url": "https://developers.google.com/issue-tracker/concepts/issues", "accessed": "2026-12-06"},
-        {"title": "BMO/UserGuide/BugFields", "author": "Mozilla", "publisher": "Mozilla (MozillaWiki)", "date": "n.d.", "url": "https://wiki.mozilla.org/BMO/UserGuide/BugFields", "accessed": "2026-12-06"}
+        {
+          "title": "Issues",
+          "author": "Google",
+          "publisher": "Google (Google Issue Tracker)",
+          "date": "n.d.",
+          "url": "https://developers.google.com/issue-tracker/concepts/issues",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "BMO/UserGuide/BugFields",
+          "author": "Mozilla",
+          "publisher": "Mozilla (MozillaWiki)",
+          "date": "n.d.",
+          "url": "https://wiki.mozilla.org/BMO/UserGuide/BugFields",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "verifier field fixed verified QA contact verifying the fix",
-      "trust": {"score": 78, "basis": "Google Issue Tracker and Mozilla's Bugzilla independently carry a verifier role for fixes; primary."},
+      "trust": {
+        "score": 78,
+        "basis": "Google Issue Tracker and Mozilla's Bugzilla independently carry a verifier role for fixes; primary."
+      },
       "independence": "multi-independent"
     },
     {
@@ -514,13 +1010,30 @@
       "claim": "Trackers close a duplicate by naming the issue it duplicates, and Linear moves the duplicate's attachments to the canonical issue.",
       "quote": "You can also close an issue as a duplicate by choosing the Duplicate status and the issue it duplicates. | Marking as duplicate will offer a choice of which existing issue to merge the duplicate into.",
       "citations": [
-        {"title": "Marking issues or pull requests as a duplicate", "author": "GitHub, Inc.", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/administering-issues/marking-issues-or-pull-requests-as-a-duplicate", "accessed": "2026-12-06"},
-        {"title": "Triage", "author": "Linear Orbit, Inc.", "publisher": "Linear", "date": "n.d.", "url": "https://linear.app/docs/triage", "accessed": "2026-12-06"}
+        {
+          "title": "Marking issues or pull requests as a duplicate",
+          "author": "GitHub, Inc.",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/administering-issues/marking-issues-or-pull-requests-as-a-duplicate",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Triage",
+          "author": "Linear Orbit, Inc.",
+          "publisher": "Linear",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/triage",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "close issue as duplicate choose the issue it duplicates merge into canonical",
-      "trust": {"score": 80, "basis": "GitHub and Linear independently tie a closed duplicate to its original; primary, current."},
+      "trust": {
+        "score": 80,
+        "basis": "GitHub and Linear independently tie a closed duplicate to its original; primary, current."
+      },
       "independence": "multi-independent"
     },
     {
@@ -529,13 +1042,30 @@
       "claim": "Trackers close work that will not be done with its own state, not planned or canceled, and Linear offers a comment explaining why.",
       "quote": "You can close an issue when bugs are fixed, feedback is acted on, or to show that work is not planned. | Declining will update the issue to a Canceled status type and present the option of adding a comment with an explanation.",
       "citations": [
-        {"title": "Closing an issue", "author": "GitHub, Inc.", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/administering-issues/closing-an-issue", "accessed": "2026-12-06"},
-        {"title": "Triage", "author": "Linear Orbit, Inc.", "publisher": "Linear", "date": "n.d.", "url": "https://linear.app/docs/triage", "accessed": "2026-12-06"}
+        {
+          "title": "Closing an issue",
+          "author": "GitHub, Inc.",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/administering-issues/closing-an-issue",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Triage",
+          "author": "Linear Orbit, Inc.",
+          "publisher": "Linear",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/triage",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "close issue not planned decline canceled comment explanation",
-      "trust": {"score": 78, "basis": "GitHub and Linear independently provide a not-planned or canceled close; primary, current."},
+      "trust": {
+        "score": 78,
+        "basis": "GitHub and Linear independently provide a not-planned or canceled close; primary, current."
+      },
       "independence": "multi-independent"
     },
     {
@@ -544,12 +1074,22 @@
       "claim": "Linear attaches a time limit to an issue by its priority (24 hours for urgent, a week for high) and notifies subscribers before and when it is breached.",
       "quote": "When Priority is Urgent, add a 24 hour SLA When Priority is High, add a 1 week SLA When Priority is Medium, Low, or No Priority, remove the SLA | Subscribers to an issue with an SLA receive notifications in their Inbox when SLAs are 24 hours away from being breached as well as when SLAs are breached.",
       "citations": [
-        {"title": "Issue properties", "author": "Linear Orbit, Inc.", "publisher": "Linear", "date": "n.d.", "url": "https://linear.app/docs/issue-property", "accessed": "2026-12-06"}
+        {
+          "title": "Issue properties",
+          "author": "Linear Orbit, Inc.",
+          "publisher": "Linear",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/issue-property",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Linear SLA urgent 24 hours breached notification",
-      "trust": {"score": 58, "basis": "Primary vendor documentation; the SLA values are an example rule, not a fixed default, and no second vendor uses the same values."},
+      "trust": {
+        "score": 58,
+        "basis": "Primary vendor documentation; the SLA values are an example rule, not a fixed default, and no second vendor uses the same values."
+      },
       "independence": "single"
     },
     {
@@ -558,13 +1098,30 @@
       "claim": "Trackers and their bots close issues that see no activity for a set period.",
       "quote": "When enabled, auto-close will close issues that have not been updated in a set period of time. | If you take neither step, the issue will eventually be auto-closed.",
       "citations": [
-        {"title": "Issue properties", "author": "Linear Orbit, Inc.", "publisher": "Linear", "date": "n.d.", "url": "https://linear.app/docs/issue-property", "accessed": "2026-12-06"},
-        {"title": "Issue Triage Guidelines", "author": "Kubernetes Contributors", "publisher": "Kubernetes project", "date": "n.d.", "url": "https://www.kubernetes.dev/docs/guide/issue-triage/", "accessed": "2026-12-06"}
+        {
+          "title": "Issue properties",
+          "author": "Linear Orbit, Inc.",
+          "publisher": "Linear",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/issue-property",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issue Triage Guidelines",
+          "author": "Kubernetes Contributors",
+          "publisher": "Kubernetes project",
+          "date": "n.d.",
+          "url": "https://www.kubernetes.dev/docs/guide/issue-triage/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation; published triage policy",
       "generated_by": "grow-cookbook research agent",
       "query": "auto-close issues not updated set period stale",
-      "trust": {"score": 72, "basis": "Linear and Kubernetes independently auto-close inactive issues; the period is configurable, not fixed."},
+      "trust": {
+        "score": 72,
+        "basis": "Linear and Kubernetes independently auto-close inactive issues; the period is configurable, not fixed."
+      },
       "independence": "multi-independent"
     },
     {
@@ -573,13 +1130,30 @@
       "claim": "Closed and archived issues stay in the tracker, searchable and restorable, and the resolution value keeps them out of unresolved reports.",
       "quote": "Archived issues are still searchable and restorable in the future. | Without a resolution value, the ticket is treated as ’unresolved,’ which may cause confusion when interpreting reports.",
       "citations": [
-        {"title": "Issue properties", "author": "Linear Orbit, Inc.", "publisher": "Linear", "date": "n.d.", "url": "https://linear.app/docs/issue-property", "accessed": "2026-12-06"},
-        {"title": "Best practices on using the \"Resolution\" field in Jira Cloud", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://support.atlassian.com/jira/kb/best-practices-on-using-the-resolution-field-in-jira-cloud/", "accessed": "2026-12-06"}
+        {
+          "title": "Issue properties",
+          "author": "Linear Orbit, Inc.",
+          "publisher": "Linear",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/issue-property",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Best practices on using the \"Resolution\" field in Jira Cloud",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://support.atlassian.com/jira/kb/best-practices-on-using-the-resolution-field-in-jira-cloud/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "archived issues searchable restorable resolution reports",
-      "trust": {"score": 70, "basis": "Linear and Atlassian independently keep closed issues as a searchable, reportable record; primary."},
+      "trust": {
+        "score": 70,
+        "basis": "Linear and Atlassian independently keep closed issues as a searchable, reportable record; primary."
+      },
       "independence": "multi-independent"
     },
     {
@@ -588,13 +1162,30 @@
       "claim": "Trackers link an issue to the records that raised or relate to it: mentions create references between issues and pull requests, and a problem record links all its related incidents.",
       "quote": "Mentioning an issue in another issue or pull request will create references between them | A service desk team member records the details of the problem and links all related incidents.",
       "citations": [
-        {"title": "About issues", "author": "GitHub, Inc.", "publisher": "GitHub Docs", "date": "n.d.", "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues", "accessed": "2026-12-06"},
-        {"title": "Managing problems with your IT service desk", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://confluence.atlassian.com/servicedeskcloud/managing-problems-with-your-it-service-desk-817562149.html", "accessed": "2026-12-06"}
+        {
+          "title": "About issues",
+          "author": "GitHub, Inc.",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Managing problems with your IT service desk",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://confluence.atlassian.com/servicedeskcloud/managing-problems-with-your-it-service-desk-817562149.html",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "link issue to related incidents references between issues",
-      "trust": {"score": 72, "basis": "GitHub and Atlassian independently link an issue or problem to the records that raised it; primary."},
+      "trust": {
+        "score": 72,
+        "basis": "GitHub and Atlassian independently link an issue or problem to the records that raised it; primary."
+      },
       "independence": "multi-independent"
     },
     {
@@ -603,12 +1194,22 @@
       "claim": "PRINCE2 treats as an issue anything that departs from the baselines, of five kinds including problems, concerns, opportunities, requests for change and off-specifications, raised by anyone at any time.",
       "quote": "Any expectation different from the baselines is called an issue in PRINCE2. | Problem or concern External event Business opportunity Request for change Off-specification | Issues can be raised by any team member, stakeholder, or external party at any time during the project.",
       "citations": [
-        {"title": "Issues", "author": "Frank Turley", "publisher": "prince2.wiki", "date": "n.d.", "url": "https://www.prince2.wiki/practices/issues/", "accessed": "2026-12-06"}
+        {
+          "title": "Issues",
+          "author": "Frank Turley",
+          "publisher": "prince2.wiki",
+          "date": "n.d.",
+          "url": "https://www.prince2.wiki/practices/issues/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "method summary (secondary for PRINCE2)",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 issue types request for change off-specification problem concern",
-      "trust": {"score": 55, "basis": "Secondary: prince2.wiki summarizes PRINCE2, whose manual is paywalled; used because no owner-published text was reachable. GitHub and Mozilla's broad issue types (claim issue-tracks-more-than-bugs) agree in kind."},
+      "trust": {
+        "score": 55,
+        "basis": "Secondary: prince2.wiki summarizes PRINCE2, whose manual is paywalled; used because no owner-published text was reachable. GitHub and Mozilla's broad issue types (claim issue-tracks-more-than-bugs) agree in kind."
+      },
       "independence": "single"
     },
     {
@@ -617,13 +1218,30 @@
       "claim": "A PRINCE2 issue register captures every formal issue with a unique identifier and a status, records the closure date when an issue is resolved, and documents decisions and actions.",
       "quote": "The status of each issue indicates whether action has been taken or is still required. Each issue has a unique identifier to ensure it can be easily tracked and referenced. | Once an issue is resolved, its status is updated to “closed”, and the closure date is recorded. | All decisions and actions should be documented in the issue register.",
       "citations": [
-        {"title": "Issue register", "author": "Frank Turley", "publisher": "prince2.wiki", "date": "n.d.", "url": "https://www.prince2.wiki/management-products/issue-register/", "accessed": "2026-12-06"},
-        {"title": "Issues", "author": "Frank Turley", "publisher": "prince2.wiki", "date": "n.d.", "url": "https://www.prince2.wiki/practices/issues/", "accessed": "2026-12-06"}
+        {
+          "title": "Issue register",
+          "author": "Frank Turley",
+          "publisher": "prince2.wiki",
+          "date": "n.d.",
+          "url": "https://www.prince2.wiki/management-products/issue-register/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issues",
+          "author": "Frank Turley",
+          "publisher": "prince2.wiki",
+          "date": "n.d.",
+          "url": "https://www.prince2.wiki/practices/issues/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "method summary (secondary for PRINCE2)",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 issue register unique identifier status closure date",
-      "trust": {"score": 55, "basis": "Secondary: prince2.wiki summarizes PRINCE2; the owner's manual was not reachable."},
+      "trust": {
+        "score": 55,
+        "basis": "Secondary: prince2.wiki summarizes PRINCE2; the owner's manual was not reachable."
+      },
       "independence": "single"
     },
     {
@@ -632,13 +1250,30 @@
       "claim": "PRINCE2 leaves the severity scale to each project's issue management approach, giving a 1 to 5 scale or minor to critical as examples.",
       "quote": "Example: You can use a scale from 1 to 5, or descriptive terms such as minor, significant, major, and critical to assess the severity of an issue. | The format of the issue register, along with the priority and severity scales, is defined in the issue management approach .",
       "citations": [
-        {"title": "Issues", "author": "Frank Turley", "publisher": "prince2.wiki", "date": "n.d.", "url": "https://www.prince2.wiki/practices/issues/", "accessed": "2026-12-06"},
-        {"title": "Issue register", "author": "Frank Turley", "publisher": "prince2.wiki", "date": "n.d.", "url": "https://www.prince2.wiki/management-products/issue-register/", "accessed": "2026-12-06"}
+        {
+          "title": "Issues",
+          "author": "Frank Turley",
+          "publisher": "prince2.wiki",
+          "date": "n.d.",
+          "url": "https://www.prince2.wiki/practices/issues/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issue register",
+          "author": "Frank Turley",
+          "publisher": "prince2.wiki",
+          "date": "n.d.",
+          "url": "https://www.prince2.wiki/management-products/issue-register/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "method summary (secondary for PRINCE2)",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 severity scale 1 to 5 minor significant major critical",
-      "trust": {"score": 55, "basis": "Secondary: prince2.wiki summarizing PRINCE2; it explicitly leaves the scale to the project, which is why the scale is a slot."},
+      "trust": {
+        "score": 55,
+        "basis": "Secondary: prince2.wiki summarizing PRINCE2; it explicitly leaves the scale to the project, which is why the scale is a slot."
+      },
       "independence": "single"
     },
     {
@@ -647,12 +1282,22 @@
       "claim": "PRINCE2 routes an issue by its severity to a named level of authority, from project support for minor issues up to the project board and programme management for critical ones.",
       "quote": "The severity level of an issue can be linked to specific roles within the project to ensure the appropriate individual or group addresses the issue: Severity minor → project support Severity normal → project manager Severity significant → change authority Severity major → project board Severity critical → program management (e.g., project out of tolerance)",
       "citations": [
-        {"title": "Issues", "author": "Frank Turley", "publisher": "prince2.wiki", "date": "n.d.", "url": "https://www.prince2.wiki/practices/issues/", "accessed": "2026-12-06"}
+        {
+          "title": "Issues",
+          "author": "Frank Turley",
+          "publisher": "prince2.wiki",
+          "date": "n.d.",
+          "url": "https://www.prince2.wiki/practices/issues/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "method summary (secondary for PRINCE2)",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 severity linked to roles project board change authority",
-      "trust": {"score": 55, "basis": "Secondary: prince2.wiki summarizing PRINCE2; Mozilla and GitLab likewise raise severe issues to release or product management (claim critical-notifies-beyond-assignee)."},
+      "trust": {
+        "score": 55,
+        "basis": "Secondary: prince2.wiki summarizing PRINCE2; Mozilla and GitLab likewise raise severe issues to release or product management (claim critical-notifies-beyond-assignee)."
+      },
       "independence": "single"
     },
     {
@@ -661,12 +1306,22 @@
       "claim": "Under PRINCE2's manage-by-exception principle, an issue is escalated to the level above only when it exceeds the tolerance agreed for the lower level.",
       "quote": "If an issue that exceeds the tolerance arises, the lower level must notify the level above. | Only when the issue exceeds the predefined tolerance is it escalated, ensuring that the project board is only alerted to significant problems.",
       "citations": [
-        {"title": "Manage by exception", "author": "Frank Turley", "publisher": "prince2.wiki", "date": "n.d.", "url": "https://www.prince2.wiki/principles/manage-by-exception/", "accessed": "2026-12-06"}
+        {
+          "title": "Manage by exception",
+          "author": "Frank Turley",
+          "publisher": "prince2.wiki",
+          "date": "n.d.",
+          "url": "https://www.prince2.wiki/principles/manage-by-exception/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "method summary (secondary for PRINCE2)",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 manage by exception tolerance escalate issue",
-      "trust": {"score": 55, "basis": "Secondary: prince2.wiki summarizing a PRINCE2 principle; the owner's manual was not reachable."},
+      "trust": {
+        "score": 55,
+        "basis": "Secondary: prince2.wiki summarizing a PRINCE2 principle; the owner's manual was not reachable."
+      },
       "independence": "single"
     },
     {
@@ -675,12 +1330,22 @@
       "claim": "PRINCE2 has each project decide and write down its issue management approach, including its change control procedure and its priority and severity scales, during initiation.",
       "quote": "The issue management approach outlines the project’s change control procedure, including how change proposals will be recorded and decided. | The issue and change management approach will be decided in the first stage, during the initiating a project process.",
       "citations": [
-        {"title": "Issues", "author": "Frank Turley", "publisher": "prince2.wiki", "date": "n.d.", "url": "https://www.prince2.wiki/practices/issues/", "accessed": "2026-12-06"}
+        {
+          "title": "Issues",
+          "author": "Frank Turley",
+          "publisher": "prince2.wiki",
+          "date": "n.d.",
+          "url": "https://www.prince2.wiki/practices/issues/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "method summary (secondary for PRINCE2)",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 issue management approach decided initiating a project",
-      "trust": {"score": 52, "basis": "Secondary and single: prince2.wiki summarizing PRINCE2. GitLab's handbook leaves the method of escalation flexible, so no second source requires escalation to be written down."},
+      "trust": {
+        "score": 52,
+        "basis": "Secondary and single: prince2.wiki summarizing PRINCE2. GitLab's handbook leaves the method of escalation flexible, so no second source requires escalation to be written down."
+      },
       "independence": "single"
     },
     {
@@ -689,12 +1354,22 @@
       "claim": "PRINCE2 records each issue's recommendation, its rationale and the decision in the issue register, so the resolution can be reviewed later.",
       "quote": "To ensure transparency and proper record-keeping, the recommendation, along with any supporting rationale and the decision-making process, should be documented in the issue register or change log. This documentation records decisions, ensures accountability, and provides a reference for future review if the issue reappears or if there are challenges in implementing the resolution.",
       "citations": [
-        {"title": "Issues", "author": "Frank Turley", "publisher": "prince2.wiki", "date": "n.d.", "url": "https://www.prince2.wiki/practices/issues/", "accessed": "2026-12-06"}
+        {
+          "title": "Issues",
+          "author": "Frank Turley",
+          "publisher": "prince2.wiki",
+          "date": "n.d.",
+          "url": "https://www.prince2.wiki/practices/issues/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "method summary (secondary for PRINCE2)",
       "generated_by": "grow-cookbook research agent",
       "query": "PRINCE2 issue decision rationale documented issue register",
-      "trust": {"score": 55, "basis": "Secondary: prince2.wiki summarizing PRINCE2; the trackers' resolution fields (claim jira-resolution-field-unresolved) agree that the outcome is recorded on the issue."},
+      "trust": {
+        "score": 55,
+        "basis": "Secondary: prince2.wiki summarizing PRINCE2; the trackers' resolution fields (claim jira-resolution-field-unresolved) agree that the outcome is recorded on the issue."
+      },
       "independence": "single"
     },
     {
@@ -703,12 +1378,22 @@
       "claim": "Jira treats an issue as resolved only when its Resolution field is set, so a closed issue without a resolution reads as unresolved; Atlassian advises prompting for a resolution at closure.",
       "quote": "Jira considers that the lifecycle of an issue has come to an end when the \"Resolution\" field has a value. | Ensure the screen prompts users to select an appropriate resolution (e.g., ’Done,’ ’Duplicate,’ ’Won’t Do’) during the ticket closure process to prevent unresolved tickets and maintain reporting accuracy.",
       "citations": [
-        {"title": "Best practices on using the \"Resolution\" field in Jira Cloud", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://support.atlassian.com/jira/kb/best-practices-on-using-the-resolution-field-in-jira-cloud/", "accessed": "2026-12-06"}
+        {
+          "title": "Best practices on using the \"Resolution\" field in Jira Cloud",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://support.atlassian.com/jira/kb/best-practices-on-using-the-resolution-field-in-jira-cloud/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Jira resolution field best practices unresolved closed",
-      "trust": {"score": 62, "basis": "Primary vendor knowledge-base article; GitHub's close reasons and Google's resolved statuses (claim resolution-reason-from-fixed-set) show the same practice in other trackers."},
+      "trust": {
+        "score": 62,
+        "basis": "Primary vendor knowledge-base article; GitHub's close reasons and Google's resolved statuses (claim resolution-reason-from-fixed-set) show the same practice in other trackers."
+      },
       "independence": "single"
     },
     {
@@ -717,13 +1402,30 @@
       "claim": "In ITIL 4 problem management a problem analysed but not yet resolved is a known error, recorded with its root cause and workaround; Jira offers Known error as a resolution.",
       "quote": "ITIL 4 defines a known error as a problem that has been analyzed but not yet resolved. | Known error The problem has a documented root cause and a work around.",
       "citations": [
-        {"title": "Problem management", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://www.atlassian.com/itsm/problem-management", "accessed": "2026-12-06"},
-        {"title": "What are work item statuses, priorities, and resolutions?", "author": "Atlassian", "publisher": "Atlassian", "date": "n.d.", "url": "https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-statuses-priorities-and-resolutions/", "accessed": "2026-12-06"}
+        {
+          "title": "Problem management",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://www.atlassian.com/itsm/problem-management",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "What are work item statuses, priorities, and resolutions?",
+          "author": "Atlassian",
+          "publisher": "Atlassian",
+          "date": "n.d.",
+          "url": "https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-statuses-priorities-and-resolutions/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "vendor guide quoting ITIL 4 (secondary for ITIL); tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "ITIL 4 known error problem analyzed not yet resolved",
-      "trust": {"score": 52, "basis": "Secondary for ITIL: Atlassian quotes ITIL 4, whose AXELOS text is paywalled; both pages are Atlassian's, one publisher."},
+      "trust": {
+        "score": 52,
+        "basis": "Secondary for ITIL: Atlassian quotes ITIL 4, whose AXELOS text is paywalled; both pages are Atlassian's, one publisher."
+      },
       "independence": "single"
     },
     {
@@ -732,12 +1434,22 @@
       "claim": "The Scrum Guide has the team surface impediments daily and the Scrum Master cause their removal.",
       "quote": "Causing the removal of impediments to the Scrum Team’s progress | Daily Scrums improve communications, identify impediments, promote quick decision-making, and consequently eliminate the need for other meetings.",
       "citations": [
-        {"title": "The Scrum Guide", "author": "Ken Schwaber and Jeff Sutherland", "publisher": "scrumguides.org", "date": "2020-11", "url": "https://scrumguides.org/scrum-guide.html", "accessed": "2026-12-06"}
+        {
+          "title": "The Scrum Guide",
+          "author": "Ken Schwaber and Jeff Sutherland",
+          "publisher": "scrumguides.org",
+          "date": "2020-11",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "method owner's guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Scrum Guide removal of impediments",
-      "trust": {"score": 62, "basis": "Primary method owner's guide; the Kanban Guide (claim kanban-active-management) independently asks for blocked work to be unblocked."},
+      "trust": {
+        "score": 62,
+        "basis": "Primary method owner's guide; the Kanban Guide (claim kanban-active-management) independently asks for blocked work to be unblocked."
+      },
       "independence": "single"
     },
     {
@@ -746,12 +1458,22 @@
       "claim": "The Kanban Guide requires work items to be managed actively: kept from ageing unnecessarily, unblocked, and reviewed regularly.",
       "quote": "Items in the workflow must be managed actively. Active management of items in a workflow can take several forms, including but not limited to the following: Controlling WIP. Ensuring work items do not age unnecessarily, using the SLE as a reference. Unblocking blocked work. A common practice is for Kanban system members to review the active items regularly.",
       "citations": [
-        {"title": "The Kanban Guide", "author": "John Coleman and Daniel Vacanti", "publisher": "kanbanguides.org", "date": "2025-05", "url": "https://kanbanguides.org/english/", "accessed": "2026-12-06"}
+        {
+          "title": "The Kanban Guide",
+          "author": "John Coleman and Daniel Vacanti",
+          "publisher": "kanbanguides.org",
+          "date": "2025-05",
+          "url": "https://kanbanguides.org/english/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "method owner's guide",
       "generated_by": "grow-cookbook research agent",
       "query": "Kanban Guide work items do not age unnecessarily unblocking blocked work",
-      "trust": {"score": 64, "basis": "Primary method owner's guide, current (2025); Scrum's impediment removal (claim scrum-impediments-removed) agrees independently."},
+      "trust": {
+        "score": 64,
+        "basis": "Primary method owner's guide, current (2025); Scrum's impediment removal (claim scrum-impediments-removed) agrees independently."
+      },
       "independence": "single"
     },
     {
@@ -760,13 +1482,30 @@
       "claim": "Every team, beyond a weekend project, needs one real bug database that everyone uses, with entry kept light enough that people do not go around it.",
       "quote": "For the bug database to work, everybody needs to use it, and if entering bugs \"formally\" is too much work, people will go around the bug database. | Use a shared spreadsheet or project tool for the issue register.",
       "citations": [
-        {"title": "Painless Bug Tracking", "author": "Joel Spolsky", "publisher": "Joel on Software", "date": "2000-11-08", "url": "https://www.joelonsoftware.com/2000/11/08/painless-bug-tracking/", "accessed": "2026-12-06"},
-        {"title": "Issue register", "author": "Frank Turley", "publisher": "prince2.wiki", "date": "n.d.", "url": "https://www.prince2.wiki/management-products/issue-register/", "accessed": "2026-12-06"}
+        {
+          "title": "Painless Bug Tracking",
+          "author": "Joel Spolsky",
+          "publisher": "Joel on Software",
+          "date": "2000-11-08",
+          "url": "https://www.joelonsoftware.com/2000/11/08/painless-bug-tracking/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issue register",
+          "author": "Frank Turley",
+          "publisher": "prince2.wiki",
+          "date": "n.d.",
+          "url": "https://www.prince2.wiki/management-products/issue-register/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "practitioner essay; method summary",
       "generated_by": "grow-cookbook research agent",
       "query": "painless bug tracking everybody needs to use bug database",
-      "trust": {"score": 66, "basis": "Secondary: a well-known practitioner essay (old, so currency is low) and prince2.wiki independently call for one shared record; used because no primary source states that everyone must use the one tracker."},
+      "trust": {
+        "score": 66,
+        "basis": "Secondary: a well-known practitioner essay (old, so currency is low) and prince2.wiki independently call for one shared record; used because no primary source states that everyone must use the one tracker."
+      },
       "independence": "multi-independent"
     },
     {
@@ -775,13 +1514,30 @@
       "claim": "Practitioners warn against adding fields and finer levels to a tracker: each makes filing and ranking harder for little return.",
       "quote": "Avoid the temptation to add new fields to the bug database. | Adding too many options makes it harder to set priority and leads to diminishing returns.",
       "citations": [
-        {"title": "Painless Bug Tracking", "author": "Joel Spolsky", "publisher": "Joel on Software", "date": "2000-11-08", "url": "https://www.joelonsoftware.com/2000/11/08/painless-bug-tracking/", "accessed": "2026-12-06"},
-        {"title": "Issue properties", "author": "Linear Orbit, Inc.", "publisher": "Linear", "date": "n.d.", "url": "https://linear.app/docs/issue-property", "accessed": "2026-12-06"}
+        {
+          "title": "Painless Bug Tracking",
+          "author": "Joel Spolsky",
+          "publisher": "Joel on Software",
+          "date": "2000-11-08",
+          "url": "https://www.joelonsoftware.com/2000/11/08/painless-bug-tracking/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issue properties",
+          "author": "Linear Orbit, Inc.",
+          "publisher": "Linear",
+          "date": "n.d.",
+          "url": "https://linear.app/docs/issue-property",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "practitioner essay; tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "avoid the temptation to add new fields bug database",
-      "trust": {"score": 68, "basis": "A practitioner essay and a tracker vendor independently warn against extra fields and levels; the essay is secondary and old, Linear's documentation is primary and current."},
+      "trust": {
+        "score": 68,
+        "basis": "A practitioner essay and a tracker vendor independently warn against extra fields and levels; the essay is secondary and old, Linear's documentation is primary and current."
+      },
       "independence": "multi-independent"
     },
     {
@@ -790,13 +1546,30 @@
       "claim": "A defect report needs steps to reproduce, what was expected and what was seen instead; triagers ask the reporter for steps when they are missing.",
       "quote": "Every good bug report needs exactly three things. Steps to reproduce, What you expected to see, and What you saw instead. | Are there steps to reproduce? If not, needinfo the person who filed the bug, requesting steps to reproduce.",
       "citations": [
-        {"title": "Painless Bug Tracking", "author": "Joel Spolsky", "publisher": "Joel on Software", "date": "2000-11-08", "url": "https://www.joelonsoftware.com/2000/11/08/painless-bug-tracking/", "accessed": "2026-12-06"},
-        {"title": "Triage for Bugzilla", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html", "accessed": "2026-12-06"}
+        {
+          "title": "Painless Bug Tracking",
+          "author": "Joel Spolsky",
+          "publisher": "Joel on Software",
+          "date": "2000-11-08",
+          "url": "https://www.joelonsoftware.com/2000/11/08/painless-bug-tracking/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Triage for Bugzilla",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "practitioner essay; published triage policy",
       "generated_by": "grow-cookbook research agent",
       "query": "every good bug report needs three things steps to reproduce expected actual",
-      "trust": {"score": 72, "basis": "A practitioner essay and Mozilla's primary triage policy independently require steps to reproduce; the expected-versus-seen pair rests on the essay alone."},
+      "trust": {
+        "score": 72,
+        "basis": "A practitioner essay and Mozilla's primary triage policy independently require steps to reproduce; the expected-versus-seen pair rests on the essay alone."
+      },
       "independence": "multi-independent"
     },
     {
@@ -805,13 +1578,30 @@
       "claim": "Each issue is assigned to exactly one person at all times until it is closed; trackers carry a single assignee field.",
       "quote": "every bug needs to be assigned to exactly one person at all times, until it is closed. | Assignee User to which this issue is assigned.",
       "citations": [
-        {"title": "Painless Bug Tracking", "author": "Joel Spolsky", "publisher": "Joel on Software", "date": "2000-11-08", "url": "https://www.joelonsoftware.com/2000/11/08/painless-bug-tracking/", "accessed": "2026-12-06"},
-        {"title": "Glossary of fields", "author": "Google", "publisher": "Google (Google Issue Tracker)", "date": "n.d.", "url": "https://developers.google.com/issue-tracker/references/glossary-of-fields", "accessed": "2026-12-06"}
+        {
+          "title": "Painless Bug Tracking",
+          "author": "Joel Spolsky",
+          "publisher": "Joel on Software",
+          "date": "2000-11-08",
+          "url": "https://www.joelonsoftware.com/2000/11/08/painless-bug-tracking/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Glossary of fields",
+          "author": "Google",
+          "publisher": "Google (Google Issue Tracker)",
+          "date": "n.d.",
+          "url": "https://developers.google.com/issue-tracker/references/glossary-of-fields",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "practitioner essay; tracker vendor documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "every bug assigned to exactly one person until closed assignee",
-      "trust": {"score": 68, "basis": "The practitioner essay states the rule; Google Issue Tracker independently carries one assignee per issue; GitHub allows several assignees, so the one-owner rule rests on practitioner guidance."},
+      "trust": {
+        "score": 68,
+        "basis": "The practitioner essay states the rule; Google Issue Tracker independently carries one assignee per issue; GitHub allows several assignees, so the one-owner rule rests on practitioner guidance."
+      },
       "independence": "multi-independent"
     },
     {
@@ -820,12 +1610,22 @@
       "claim": "A resolved issue goes back to the person who opened it, who confirms the fix (or agrees it will not be fixed) before closing it.",
       "quote": "When a bug is resolved, it gets assigned back to the person who opened it. | The golden rule is that only the person who opened the bug can close the bug.",
       "citations": [
-        {"title": "Painless Bug Tracking", "author": "Joel Spolsky", "publisher": "Joel on Software", "date": "2000-11-08", "url": "https://www.joelonsoftware.com/2000/11/08/painless-bug-tracking/", "accessed": "2026-12-06"}
+        {
+          "title": "Painless Bug Tracking",
+          "author": "Joel Spolsky",
+          "publisher": "Joel on Software",
+          "date": "2000-11-08",
+          "url": "https://www.joelonsoftware.com/2000/11/08/painless-bug-tracking/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "practitioner essay",
       "generated_by": "grow-cookbook research agent",
       "query": "only the person who opened the bug can close the bug",
-      "trust": {"score": 45, "basis": "Secondary and single: a practitioner essay; used for the reporter's part in verification, which the trackers' verifier fields (claim verify-resolution) support more generally."},
+      "trust": {
+        "score": 45,
+        "basis": "Secondary and single: a practitioner essay; used for the reporter's part in verification, which the trackers' verifier fields (claim verify-resolution) support more generally."
+      },
       "independence": "single"
     },
     {
@@ -834,13 +1634,30 @@
       "claim": "Maintainers tell the person who raised an issue how it was resolved, including why it was declined or which issue it duplicates.",
       "quote": "If you don’t want to accept a contribution: Thank them for their contribution Explain why it doesn’t fit into the scope of the project, and offer clear suggestions for improvement, if you’re able. Be kind, but firm. | If a duplicate is found, let the issue reporter know, reference the original issue, and close the duplicate.",
       "citations": [
-        {"title": "Best Practices for Maintainers", "author": "GitHub", "publisher": "Open Source Guides", "date": "n.d.", "url": "https://opensource.guide/best-practices/", "accessed": "2026-12-06"},
-        {"title": "Issue Triage Guidelines", "author": "Kubernetes Contributors", "publisher": "Kubernetes project", "date": "n.d.", "url": "https://www.kubernetes.dev/docs/guide/issue-triage/", "accessed": "2026-12-06"}
+        {
+          "title": "Best Practices for Maintainers",
+          "author": "GitHub",
+          "publisher": "Open Source Guides",
+          "date": "n.d.",
+          "url": "https://opensource.guide/best-practices/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Issue Triage Guidelines",
+          "author": "Kubernetes Contributors",
+          "publisher": "Kubernetes project",
+          "date": "n.d.",
+          "url": "https://www.kubernetes.dev/docs/guide/issue-triage/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "practitioner guide; published triage policy",
       "generated_by": "grow-cookbook research agent",
       "query": "explain why contribution declined let the issue reporter know",
-      "trust": {"score": 62, "basis": "Open Source Guides (secondary) and Kubernetes (primary policy) independently tell the reporter the outcome; neither covers stakeholders beyond the reporter."},
+      "trust": {
+        "score": 62,
+        "basis": "Open Source Guides (secondary) and Kubernetes (primary policy) independently tell the reporter the outcome; neither covers stakeholders beyond the reporter."
+      },
       "independence": "multi-independent"
     },
     {
@@ -849,13 +1666,30 @@
       "claim": "Close what you will not do instead of leaving it open out of guilt; unanswered issues pile up and make the project harder to work on.",
       "quote": "Don’t leave an unwanted contribution open because you feel guilty or want to be nice. Over time, your unanswered issues and PRs will make working on your project feel that much more stressful and intimidating. It’s better to immediately close the contributions you know you don’t want to accept. | Are there P3 bugs you now know you won’t get to? Either demote to P5 (will accept patch) or resolve as WONTFIX .",
       "citations": [
-        {"title": "Best Practices for Maintainers", "author": "GitHub", "publisher": "Open Source Guides", "date": "n.d.", "url": "https://opensource.guide/best-practices/", "accessed": "2026-12-06"},
-        {"title": "Triage for Bugzilla", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html", "accessed": "2026-12-06"}
+        {
+          "title": "Best Practices for Maintainers",
+          "author": "GitHub",
+          "publisher": "Open Source Guides",
+          "date": "n.d.",
+          "url": "https://opensource.guide/best-practices/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Triage for Bugzilla",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "practitioner guide; published triage policy",
       "generated_by": "grow-cookbook research agent",
       "query": "don't leave an unwanted contribution open close wontfix",
-      "trust": {"score": 70, "basis": "Open Source Guides and Mozilla independently close work that will not be done rather than leave it open."},
+      "trust": {
+        "score": 70,
+        "basis": "Open Source Guides and Mozilla independently close work that will not be done rather than leave it open."
+      },
       "independence": "multi-independent"
     },
     {
@@ -864,14 +1698,38 @@
       "claim": "Open issues are reviewed regularly and kept moving; reviews are the step that busy teams neglect.",
       "quote": "Make time to review issues regularly. This task often gets neglected when project managers get busy — but unresolved matters can escalate quickly. | The key to handling support for large-scale open source projects is to keep issues moving. Try to avoid having issues stall. | Because bugs can be bumped in priority it’s essential that triage owners review their P1 and P2 bugs frequently.",
       "citations": [
-        {"title": "Issue register", "author": "Frank Turley", "publisher": "prince2.wiki", "date": "n.d.", "url": "https://www.prince2.wiki/management-products/issue-register/", "accessed": "2026-12-06"},
-        {"title": "Best Practices for Maintainers", "author": "GitHub", "publisher": "Open Source Guides", "date": "n.d.", "url": "https://opensource.guide/best-practices/", "accessed": "2026-12-06"},
-        {"title": "Triage for Bugzilla", "author": "Mozilla", "publisher": "Mozilla (Firefox Source Docs)", "date": "n.d.", "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html", "accessed": "2026-12-06"}
+        {
+          "title": "Issue register",
+          "author": "Frank Turley",
+          "publisher": "prince2.wiki",
+          "date": "n.d.",
+          "url": "https://www.prince2.wiki/management-products/issue-register/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Best Practices for Maintainers",
+          "author": "GitHub",
+          "publisher": "Open Source Guides",
+          "date": "n.d.",
+          "url": "https://opensource.guide/best-practices/",
+          "accessed": "2026-12-06"
+        },
+        {
+          "title": "Triage for Bugzilla",
+          "author": "Mozilla",
+          "publisher": "Mozilla (Firefox Source Docs)",
+          "date": "n.d.",
+          "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "practitioner guidance; published triage policy",
       "generated_by": "grow-cookbook research agent",
       "query": "review issues regularly keep issues moving avoid issues stall",
-      "trust": {"score": 74, "basis": "Three independent publishers (prince2.wiki, Open Source Guides, Mozilla) call for regular review of open issues."},
+      "trust": {
+        "score": 74,
+        "basis": "Three independent publishers (prince2.wiki, Open Source Guides, Mozilla) call for regular review of open issues."
+      },
       "independence": "multi-independent"
     },
     {
@@ -880,12 +1738,22 @@
       "claim": "Resolved issues are kept and mined for lessons, and the register is handed over to those who support the product after the project closes.",
       "quote": "Capture lessons learned from resolved issues. Each issue is an opportunity to improve future project delivery and strengthen your issue management approach. | At the end of the project, the issue register (follow-on action recommendations) is handed over to the people who will support the delivered products after the project is closed.",
       "citations": [
-        {"title": "Issue register", "author": "Frank Turley", "publisher": "prince2.wiki", "date": "n.d.", "url": "https://www.prince2.wiki/management-products/issue-register/", "accessed": "2026-12-06"}
+        {
+          "title": "Issue register",
+          "author": "Frank Turley",
+          "publisher": "prince2.wiki",
+          "date": "n.d.",
+          "url": "https://www.prince2.wiki/management-products/issue-register/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "method summary (secondary for PRINCE2)",
       "generated_by": "grow-cookbook research agent",
       "query": "capture lessons learned from resolved issues issue register handed over",
-      "trust": {"score": 52, "basis": "Secondary: prince2.wiki; the trackers' searchable archives (claim closed-issues-kept-searchable) agree that closed issues are kept."},
+      "trust": {
+        "score": 52,
+        "basis": "Secondary: prince2.wiki; the trackers' searchable archives (claim closed-issues-kept-searchable) agree that closed issues are kept."
+      },
       "independence": "single"
     },
     {
@@ -894,12 +1762,22 @@
       "claim": "Significant issues are raised to the people steering the project, not hidden from them.",
       "quote": "Be transparent with significant issues. Don’t hide them from the project board.",
       "citations": [
-        {"title": "Issue register", "author": "Frank Turley", "publisher": "prince2.wiki", "date": "n.d.", "url": "https://www.prince2.wiki/management-products/issue-register/", "accessed": "2026-12-06"}
+        {
+          "title": "Issue register",
+          "author": "Frank Turley",
+          "publisher": "prince2.wiki",
+          "date": "n.d.",
+          "url": "https://www.prince2.wiki/management-products/issue-register/",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "method summary (secondary for PRINCE2)",
       "generated_by": "grow-cookbook research agent",
       "query": "be transparent with significant issues project board",
-      "trust": {"score": 48, "basis": "Secondary and single: prince2.wiki practitioner tip; Mozilla and GitLab escalation policies (claim critical-notifies-beyond-assignee) agree."},
+      "trust": {
+        "score": 48,
+        "basis": "Secondary and single: prince2.wiki practitioner tip; Mozilla and GitLab escalation policies (claim critical-notifies-beyond-assignee) agree."
+      },
       "independence": "single"
     },
     {
@@ -908,12 +1786,22 @@
       "claim": "**issue-has-severity-and-status**: This MUST hold: Every issue has severity and status (claim: issue-has-severity-and-status-prior)",
       "quote": "**issue-has-severity-and-status**: This MUST hold: Every issue has severity and status (claim: issue-has-severity-and-status-prior)",
       "citations": [
-        {"title": "issue-tracking (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/issue-tracking/rules.md", "accessed": "2026-12-06"}
+        {
+          "title": "issue-tracking (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/issue-tracking/rules.md",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "Every issue has severity and status",
-      "trust": {"score": 0, "basis": "Contradicted by task-may-have-no-severity and triage-sets-severity-on-every-defect: sources require severity on defects only, and status on every issue at SHOULD (tracker-status-workflows), not a MUST on both for every issue."},
+      "trust": {
+        "score": 0,
+        "basis": "Contradicted by task-may-have-no-severity and triage-sets-severity-on-every-defect: sources require severity on defects only, and status on every issue at SHOULD (tracker-status-workflows), not a MUST on both for every issue."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -922,12 +1810,22 @@
       "claim": "**triage-new-issues-promptly**: A new issue SHOULD be triaged within a stated time, Mozilla's being one week, and until then be visibly marked or held apart as awaiting triage. (claims: triage-within-time-bound, untriaged-is-visible)",
       "quote": "**triage-new-issues-promptly**: A new issue SHOULD be triaged within a stated time, Mozilla's being one week, and until then be visibly marked or held apart as awaiting triage. (claims: triage-within-time-bound, untriaged-is-visible)",
       "citations": [
-        {"title": "issue-tracking (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/issue-tracking/rules.md", "accessed": "2026-12-06"}
+        {
+          "title": "issue-tracking (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/issue-tracking/rules.md",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "A new issue SHOULD be triaged within a stated time, Mozilla's being one week",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -936,12 +1834,22 @@
       "claim": "**define-issue-severity-levels**: A project SHOULD define a small severity scale whose levels are described by user impact, data loss and whether a workaround exists, judged by impact alone, so that being a regression neither raises nor lowers an issue's level. (claims: severity-levels-defined, regression-not-severity)",
       "quote": "**define-issue-severity-levels**: A project SHOULD define a small severity scale whose levels are described by user impact, data loss and whether a workaround exists, judged by impact alone, so that being a regression neither raises nor lowers an issue's level. (claims: severity-levels-defined, regression-not-severity)",
       "citations": [
-        {"title": "issue-tracking (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/issue-tracking/rules.md", "accessed": "2026-12-06"}
+        {
+          "title": "issue-tracking (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/issue-tracking/rules.md",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "A project SHOULD define a small severity scale",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -950,12 +1858,22 @@
       "claim": "**critical-issue-owned-or-escalated**: A critical issue SHOULD be assigned to one owner within a short, stated time (Mozilla assigns S1 bugs within two business days) or else be escalated, so that it is never left without an owner. (claims: escalate-critical-full-attention, critical-notifies-beyond-assignee, issue-has-one-owner)",
       "quote": "**critical-issue-owned-or-escalated**: A critical issue SHOULD be assigned to one owner within a short, stated time (Mozilla assigns S1 bugs within two business days) or else be escalated, so that it is never left without an owner. (claims: escalate-critical-full-attention, critical-notifies-beyond-assignee, issue-has-one-owner)",
       "citations": [
-        {"title": "issue-tracking (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/issue-tracking/rules.md", "accessed": "2026-12-06"}
+        {
+          "title": "issue-tracking (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/issue-tracking/rules.md",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "A critical issue SHOULD be assigned to one owner within a short, stated time",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     },
     {
@@ -964,49 +1882,314 @@
       "claim": "**flag-stale-issues**: An issue that goes a set time without activity MAY be flagged as stale, as Kubernetes does after 90 days, so that it does not age unnoticed. (claims: stale-issues-flagged, kanban-active-management)",
       "quote": "**flag-stale-issues**: An issue that goes a set time without activity MAY be flagged as stale, as Kubernetes does after 90 days, so that it does not age unnoticed. (claims: stale-issues-flagged, kanban-active-management)",
       "citations": [
-        {"title": "issue-tracking (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/issue-tracking/rules.md", "accessed": "2026-12-06"}
+        {
+          "title": "issue-tracking (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/issue-tracking/rules.md",
+          "accessed": "2026-12-06"
+        }
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "An issue that goes a set time without activity MAY be flagged as stale",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     }
   ],
   "verdicts": [
-    {"rule": "one-tracker-everyone-uses", "verdict": "supported", "claims": ["bug-database-everyone-uses", "avoid-extra-fields", "prince2-issue-register"]},
-    {"rule": "issue-covers-more-than-defects", "verdict": "supported", "claims": ["prince2-issue-broad", "issue-tracks-more-than-bugs"]},
-    {"rule": "issue-records-minimum-fields", "verdict": "supported", "claims": ["prince2-issue-register", "spolsky-three-things", "issue-has-one-owner", "tracker-status-workflows"]},
-    {"rule": "defect-has-severity-every-issue-has-status", "verdict": "supported", "claims": ["triage-sets-severity-on-every-defect", "task-may-have-no-severity", "tracker-status-workflows"]},
-    {"rule": "issue-has-severity-and-status", "verdict": "contradicted", "claims": ["task-may-have-no-severity", "triage-sets-severity-on-every-defect", "tracker-status-workflows", "issue-has-severity-and-status-prior"]},
-    {"rule": "keep-priority-scale-small", "verdict": "supported", "claims": ["linear-priority-five-levels", "avoid-extra-fields", "jira-priority-conflates-severity"]},
-    {"rule": "link-issues-to-findings", "verdict": "supported", "claims": ["references-between-records", "regressions-marked-explicitly"]},
-    {"rule": "identify-assess-severity-and-triage", "verdict": "supported", "claims": ["triage-identifies-categorizes-prioritizes", "severity-describes-impact", "triage-sets-severity-on-every-defect"]},
-    {"rule": "triage-has-a-named-owner", "verdict": "supported", "claims": ["triage-has-named-owner"]},
-    {"rule": "triage-new-issues-promptly", "verdict": "slot", "slot": "triage-time-limit", "claims": ["triage-within-time-bound", "untriaged-is-visible", "triage-new-issues-promptly-prior"]},
-    {"rule": "every-issue-has-one-owner", "verdict": "supported", "claims": ["issue-has-one-owner"]},
-    {"rule": "severity-kept-apart-from-priority", "verdict": "supported", "claims": ["severity-separate-from-priority", "severity-describes-impact", "jira-priority-conflates-severity"]},
-    {"rule": "define-issue-severity-levels", "verdict": "slot", "slot": "issue-severity-scale", "claims": ["severity-levels-defined", "prince2-severity-scale", "issue-severity-apart-from-incident-severity", "define-issue-severity-levels-prior"]},
-    {"rule": "severity-set-by-assessor-not-reporter", "verdict": "supported", "claims": ["severity-set-by-assessor"]},
-    {"rule": "severity-change-needs-rationale", "verdict": "supported", "claims": ["severity-change-needs-rationale"]},
-    {"rule": "track-resolution-status", "verdict": "supported", "claims": ["tracker-status-workflows", "scrum-impediments-removed", "kanban-active-management", "review-issues-regularly"]},
-    {"rule": "flag-stale-issues", "verdict": "slot", "slot": "stale-issue-age", "claims": ["stale-issues-flagged", "stale-auto-close", "flag-stale-issues-prior"]},
-    {"rule": "escalate-critical-issues", "verdict": "supported", "claims": ["escalate-critical-full-attention", "critical-notifies-beyond-assignee", "transparent-with-significant-issues"]},
-    {"rule": "critical-issue-owned-or-escalated", "verdict": "slot", "slot": "critical-issue-assignment-time", "claims": ["escalate-critical-full-attention", "linear-sla-by-priority", "severity-sets-resolution-target", "critical-issue-owned-or-escalated-prior"]},
-    {"rule": "escalation-path-documented", "verdict": "supported", "claims": ["escalation-procedure-documented", "prince2-severity-to-role"]},
-    {"rule": "escalate-unresolved-after-time-limit", "verdict": "supported", "claims": ["open-severe-issues-reviewed-past-limit", "linear-sla-by-priority", "prince2-manage-by-exception"]},
-    {"rule": "resolved-issue-references-resolution", "verdict": "supported", "claims": ["jira-resolution-field-unresolved", "prince2-issue-register", "prince2-decision-rationale-recorded"]},
-    {"rule": "record-resolution-reason", "verdict": "supported", "claims": ["resolution-reason-from-fixed-set", "itil-known-error"]},
-    {"rule": "link-fix-change-to-issue", "verdict": "supported", "claims": ["link-fix-to-issue"]},
-    {"rule": "verify-resolution-before-close", "verdict": "supported", "claims": ["verify-resolution", "only-opener-closes"]},
-    {"rule": "communicate-resolution-to-stakeholders", "verdict": "supported", "claims": ["tell-reporter-the-outcome", "only-opener-closes"]},
-    {"rule": "close-duplicates-linking-canonical", "verdict": "supported", "claims": ["close-duplicates-link-canonical", "tracker-duplicate-closes-to-original"]},
-    {"rule": "close-unplanned-work-definitively", "verdict": "supported", "claims": ["close-as-not-planned", "close-unwanted-honestly"]},
-    {"rule": "keep-closed-issues-as-history", "verdict": "supported", "claims": ["closed-issues-kept-searchable", "lessons-from-resolved-issues"]},
-    {"rule": "mark-regressions-explicitly", "verdict": "new", "claims": ["regressions-marked-explicitly"]},
-    {"rule": "assign-higher-severity-when-unsure", "verdict": "new", "claims": ["higher-severity-when-unsure"]},
-    {"rule": "severity-informs-priority", "verdict": "new", "claims": ["severity-informs-priority"]},
-    {"rule": "escalation-level-set-by-severity", "verdict": "new", "claims": ["prince2-severity-to-role", "critical-notifies-beyond-assignee", "prince2-manage-by-exception"]},
-    {"rule": "close-unanswered-info-requests", "verdict": "new", "claims": ["close-unanswered-info-requests", "spolsky-three-things"]}
+    {
+      "rule": "one-tracker-everyone-uses",
+      "verdict": "supported",
+      "claims": [
+        "bug-database-everyone-uses",
+        "avoid-extra-fields",
+        "prince2-issue-register"
+      ]
+    },
+    {
+      "rule": "issue-covers-more-than-defects",
+      "verdict": "supported",
+      "claims": [
+        "prince2-issue-broad",
+        "issue-tracks-more-than-bugs"
+      ]
+    },
+    {
+      "rule": "issue-records-minimum-fields",
+      "verdict": "supported",
+      "claims": [
+        "prince2-issue-register",
+        "spolsky-three-things",
+        "issue-has-one-owner",
+        "tracker-status-workflows"
+      ]
+    },
+    {
+      "rule": "defect-has-severity-every-issue-has-status",
+      "verdict": "supported",
+      "claims": [
+        "triage-sets-severity-on-every-defect",
+        "task-may-have-no-severity",
+        "tracker-status-workflows"
+      ]
+    },
+    {
+      "rule": "issue-has-severity-and-status",
+      "verdict": "contradicted",
+      "claims": [
+        "task-may-have-no-severity",
+        "triage-sets-severity-on-every-defect",
+        "tracker-status-workflows",
+        "issue-has-severity-and-status-prior"
+      ]
+    },
+    {
+      "rule": "keep-priority-scale-small",
+      "verdict": "supported",
+      "claims": [
+        "linear-priority-five-levels",
+        "avoid-extra-fields",
+        "jira-priority-conflates-severity"
+      ]
+    },
+    {
+      "rule": "link-issues-to-findings",
+      "verdict": "supported",
+      "claims": [
+        "references-between-records",
+        "regressions-marked-explicitly"
+      ]
+    },
+    {
+      "rule": "identify-assess-severity-and-triage",
+      "verdict": "supported",
+      "claims": [
+        "triage-identifies-categorizes-prioritizes",
+        "severity-describes-impact",
+        "triage-sets-severity-on-every-defect"
+      ]
+    },
+    {
+      "rule": "triage-has-a-named-owner",
+      "verdict": "supported",
+      "claims": [
+        "triage-has-named-owner"
+      ]
+    },
+    {
+      "rule": "triage-new-issues-promptly",
+      "verdict": "slot",
+      "slot": "triage-time-limit",
+      "claims": [
+        "triage-within-time-bound",
+        "untriaged-is-visible",
+        "triage-new-issues-promptly-prior"
+      ]
+    },
+    {
+      "rule": "every-issue-has-one-owner",
+      "verdict": "supported",
+      "claims": [
+        "issue-has-one-owner"
+      ]
+    },
+    {
+      "rule": "severity-kept-apart-from-priority",
+      "verdict": "supported",
+      "claims": [
+        "severity-separate-from-priority",
+        "severity-describes-impact",
+        "jira-priority-conflates-severity"
+      ]
+    },
+    {
+      "rule": "define-issue-severity-levels",
+      "verdict": "slot",
+      "slot": "issue-severity-scale",
+      "claims": [
+        "severity-levels-defined",
+        "prince2-severity-scale",
+        "issue-severity-apart-from-incident-severity",
+        "define-issue-severity-levels-prior"
+      ]
+    },
+    {
+      "rule": "severity-set-by-assessor-not-reporter",
+      "verdict": "supported",
+      "claims": [
+        "severity-set-by-assessor"
+      ]
+    },
+    {
+      "rule": "severity-change-needs-rationale",
+      "verdict": "supported",
+      "claims": [
+        "severity-change-needs-rationale"
+      ]
+    },
+    {
+      "rule": "track-resolution-status",
+      "verdict": "supported",
+      "claims": [
+        "tracker-status-workflows",
+        "scrum-impediments-removed",
+        "kanban-active-management",
+        "review-issues-regularly"
+      ]
+    },
+    {
+      "rule": "flag-stale-issues",
+      "verdict": "slot",
+      "slot": "stale-issue-age",
+      "claims": [
+        "stale-issues-flagged",
+        "stale-auto-close",
+        "flag-stale-issues-prior"
+      ]
+    },
+    {
+      "rule": "escalate-critical-issues",
+      "verdict": "supported",
+      "claims": [
+        "escalate-critical-full-attention",
+        "critical-notifies-beyond-assignee",
+        "transparent-with-significant-issues"
+      ]
+    },
+    {
+      "rule": "critical-issue-owned-or-escalated",
+      "verdict": "slot",
+      "slot": "critical-issue-assignment-time",
+      "claims": [
+        "escalate-critical-full-attention",
+        "linear-sla-by-priority",
+        "severity-sets-resolution-target",
+        "critical-issue-owned-or-escalated-prior"
+      ]
+    },
+    {
+      "rule": "escalation-path-documented",
+      "verdict": "supported",
+      "claims": [
+        "escalation-procedure-documented",
+        "prince2-severity-to-role"
+      ]
+    },
+    {
+      "rule": "escalate-unresolved-after-time-limit",
+      "verdict": "supported",
+      "claims": [
+        "open-severe-issues-reviewed-past-limit",
+        "linear-sla-by-priority",
+        "prince2-manage-by-exception"
+      ]
+    },
+    {
+      "rule": "resolved-issue-references-resolution",
+      "verdict": "supported",
+      "claims": [
+        "jira-resolution-field-unresolved",
+        "prince2-issue-register",
+        "prince2-decision-rationale-recorded"
+      ]
+    },
+    {
+      "rule": "record-resolution-reason",
+      "verdict": "supported",
+      "claims": [
+        "resolution-reason-from-fixed-set",
+        "itil-known-error"
+      ]
+    },
+    {
+      "rule": "link-fix-change-to-issue",
+      "verdict": "supported",
+      "claims": [
+        "link-fix-to-issue"
+      ]
+    },
+    {
+      "rule": "verify-resolution-before-close",
+      "verdict": "supported",
+      "claims": [
+        "verify-resolution",
+        "only-opener-closes"
+      ]
+    },
+    {
+      "rule": "communicate-resolution-to-stakeholders",
+      "verdict": "supported",
+      "claims": [
+        "tell-reporter-the-outcome",
+        "only-opener-closes"
+      ]
+    },
+    {
+      "rule": "close-duplicates-linking-canonical",
+      "verdict": "supported",
+      "claims": [
+        "close-duplicates-link-canonical",
+        "tracker-duplicate-closes-to-original"
+      ]
+    },
+    {
+      "rule": "close-unplanned-work-definitively",
+      "verdict": "supported",
+      "claims": [
+        "close-as-not-planned",
+        "close-unwanted-honestly"
+      ]
+    },
+    {
+      "rule": "keep-closed-issues-as-history",
+      "verdict": "supported",
+      "claims": [
+        "closed-issues-kept-searchable",
+        "lessons-from-resolved-issues"
+      ]
+    },
+    {
+      "rule": "mark-regressions-explicitly",
+      "verdict": "new",
+      "claims": [
+        "regressions-marked-explicitly"
+      ]
+    },
+    {
+      "rule": "assign-higher-severity-when-unsure",
+      "verdict": "new",
+      "claims": [
+        "higher-severity-when-unsure"
+      ]
+    },
+    {
+      "rule": "severity-informs-priority",
+      "verdict": "new",
+      "claims": [
+        "severity-informs-priority"
+      ]
+    },
+    {
+      "rule": "escalation-level-set-by-severity",
+      "verdict": "new",
+      "claims": [
+        "prince2-severity-to-role",
+        "critical-notifies-beyond-assignee",
+        "prince2-manage-by-exception"
+      ]
+    },
+    {
+      "rule": "close-unanswered-info-requests",
+      "verdict": "new",
+      "claims": [
+        "close-unanswered-info-requests",
+        "spolsky-three-things"
+      ]
+    }
   ]
 }
