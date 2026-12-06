@@ -23,8 +23,8 @@ Write what the routing settled: replace each contradicted rule from the
 claims it names, at the strength they support; leave each unsupported rule
 out; declare each slot in `## Slots` and write the rule naming it; write each
 rule on a real split at SHOULD naming both sides; merge rules that require the
-same practice into one, at the lowest strength among them, the narrower
-carve-out binding. No rule keeps its prior wording or cites a `-prior` claim.
+same practice into one, at the lowest strength among them; where one carves
+out a narrower case, the narrower carve-out binds. No rule keeps its prior wording or cites a `-prior` claim.
 
 When carrying a lost sentence into a rule (a lossless failure in the brief),
 every word added to the rule must be covered by a claim the rule cites (add

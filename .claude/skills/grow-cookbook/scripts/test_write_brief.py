@@ -54,7 +54,7 @@ def test_unfilled_placeholder_is_an_error():
 
 def test_research_prompt_strength_and_validate_line():
     text = wb.fill("research", common(artifact=ARTIFACT, topic_dir="/t"))
-    assert "supported at the rule's stated strength" in text
+    assert "when they support it at the rule's stated strength" in text
     assert "Do not repeat trust scores" in text
     assert f"{COOKR} validate --research {ARTIFACT}" in text
     assert "takes the artifact folder" in text
@@ -512,10 +512,10 @@ def test_write_restart_moves_the_earlier_run_aside_and_starts_again_at_round_one
     moved = sorted(p.name for p in tdir.glob("*-[0-9]*.md"))
     assert moved == ["diff-2.md", "draft-1.md", "draft-2.md", "lossless-2.md", "review-1.md", "review-2.md"]
     assert rf.status(tdir)["rounds"] == 2 and rf.allowed_rounds(tdir) == 4
+    # 1.4.7, G5: the unnumbered files the stages wrote go too, renames.json among them
+    (tdir / "renames.json").write_text('{"old-name": "new-name"}\n', encoding="utf-8")
     assert wb.main([*args, "--restart"]) == 0
     run = tdir / "run-1"
-    # 1.4.7, G5: the unnumbered files the stages wrote go too
-    (tdir / "renames.json").write_text('{"old-name": "new-name"}\n', encoding="utf-8")
     whole = sorted([*moved, "draft.md", "owner-list.md", "renames.json", "review-prompt.md", "review.md",
                     "routing.md"])
     assert sorted(p.name for p in run.iterdir()) == whole
