@@ -221,3 +221,9 @@ Pass ~13, Warn 2, Fail 1.
 
 lint: fail 1
 ````
+
+## Round 2 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none
