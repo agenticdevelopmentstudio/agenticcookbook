@@ -1,12 +1,10 @@
 
-- `gf-rfc-keywords`: every requirement in the guideline uses one of MUST, MUST NOT, SHOULD, SHOULD NOT or MAY
-- `gf-rfc-keywords-uppercase`: every keyword used normatively is written in UPPERCASE
-- `use-rfc-2119-keywords-for-behavioral-requirements`: every behavioral requirement uses an RFC 2119 keyword
-- `rule-uses-rfc-2119-keywords`: every rule states its requirement with MUST, MUST NOT, SHOULD, SHOULD NOT or MAY
+- `gf-rfc-keywords`: every behavioral requirement states its obligation level with one of MUST, MUST NOT, SHOULD, SHOULD NOT or MAY
+- `keyword-case-follows-convention`: every keyword used normatively is written in the case and emphasis the team's `keyword-case-convention` sets
 - `must-is-absolute-requirement`: every MUST is followed and every MUST NOT avoided, with no deviation
 - `should-is-recommendation`: every deviation from a SHOULD or SHOULD NOT was made only after its implications were weighed
 - `may-is-optional-behavior`: no MAY item is treated as obligatory
-- `follow-must-address-should-checks`: every MUST check is followed, and every SHOULD check is addressed or skipped with a documented reason
+- `follow-must-address-should-checks`: every SHOULD check is addressed, or skipped with a documented reason after its implications were weighed
 - `approve-on-zero-fail`: approval metadata is stamped only after `/lint-artifact` reports zero FAIL findings, and a failing run reports its issues without approving
 - `keywords-meaningful-only-in-uppercase`: every keyword meant to carry its BCP 14 meaning is uppercase, unless the document declares another convention
 - `lowercase-keyword-in-rule-text-flagged`: the linter flags a lowercase keyword word in a named rule's text for review
@@ -20,4 +18,6 @@
 - `no-mixed-case-negation-or-may-not`: no rule writes 'MUST not' or 'MAY NOT'
 - `one-keyword-set-never-mixed`: the artifact uses one keyword set and never mixes 'must' and 'shall'
 - `keywords-only-where-required`: keywords appear only where a requirement needs one
+- `label-normative-and-informative-content`: each part is labelled normative or informative, with figures, examples and notes informative
+- `non-keyword-verbs-in-informative-text`: informative text uses encouraged, discouraged, can, could or might in place of a keyword
 
