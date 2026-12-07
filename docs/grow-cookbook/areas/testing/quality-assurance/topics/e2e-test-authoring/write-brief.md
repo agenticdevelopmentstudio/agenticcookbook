@@ -216,3 +216,9 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
     - `adc.guideline.testing.properties-of-good-tests` (e5af9ba5-f484-40c3-9738-470090f5241c): `must-be-isolated`, `must-be-composable`, `must-be-deterministic`.
     - `adc.guideline.testing.flaky-test-prevention` (05d00147-5c49-42d8-bdbd-cf8fd7dc2379): `must-not-share-mutable-state`, `must-not-depend-on-execution-order`, `must-not-ignore-flaky-tests`, `must-treat-intermittent-failure-as-p1`.
     A spec can depart from this guideline's SHOULD as permitted and still break the sibling's MUST. This guideline's rationale already discloses the gap. Fix, in those siblings: re-check those rules' strength against research when they are grown under `/grow-cookbook`.
+
+## Round 2 findings
+
+Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+- R2.1: `writing-a-spec.md`, step 7 (text changed this round): "Playwright keeps stored authentication state in a `playwright/.auth` directory added to `.gitignore`" states as Playwright's behaviour what claim `ks-pw-auth-dir-gitignore` records only as a recommendation that the user carries out ("We recommend to create playwright/.auth directory and add it to your .gitignore."). Playwright neither creates that directory nor ignores it. This is the only instance in the changed text. Fix: "Playwright recommends creating a `playwright/.auth` directory for stored authentication state and adding it to `.gitignore`."
