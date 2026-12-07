@@ -18,7 +18,7 @@
 - `e2e-fix-flaky-tests`: each flaky test found is fixed, not kept passing by retries or quarantine.
 - `e2e-trace-on-ci-failure`: the suite records a trace of each E2E test that fails on CI.
 - `e2e-test-what-the-user-sees`: each spec checks what the end user sees and does.
-- `e2e-locators-user-facing-first`: each locator uses a user-facing attribute, role first, and a test id only where role or text cannot locate the element or a text change ought not to fail the test.
+- `e2e-locators-user-facing-first`: each locator uses a user-facing attribute where one fits, role first, and a test id only where role or text cannot locate the element or a text change ought not to fail the test.
 - `e2e-role-locator-with-accessible-name`: each role locator passes the element's accessible name.
 - `e2e-locate-by-test-id`: where used, each test id is a `data-*` attribute, UIKit's `accessibilityIdentifier` or an AutomationId.
 - `e2e-compose-finders-over-semantics-tree`: where used, Compose tests select nodes with finders over the semantics tree.
@@ -32,10 +32,10 @@
 - `e2e-live-environment-held-stable`: each live spec runs against an environment kept from changing.
 - `e2e-select-live-specs-by-tag-or-project`: where used, live specs are selected by a tag, a project or an environment variable.
 - `e2e-gate-live-specs-needing-secrets`: where used, on GitHub Actions, live specs that need repository secrets do not run on fork-triggered workflows.
-- `e2e-no-secrets-in-source`: the change holds no secret in its source code, fixtures, comments, mocked responses or build artifacts.
+- `e2e-no-secrets-in-source`: the change holds no secret: not in its source code, not in its fixtures, not in its comments, not in its mocked responses, not in its build artifacts.
 - `e2e-credentials-from-environment`: each secret a spec uses comes from outside the source code.
-- `e2e-sensitive-files-git-ignored`: each local file holding secrets or stored authentication state is git-ignored.
-- `e2e-secrets-kept-from-browser`: each sensitive value is read through an API that keeps it from the browser context.
+- `e2e-sensitive-files-git-ignored`: each local file holding secrets is git-ignored, and stored authentication state lives in a git-ignored directory.
+- `e2e-secrets-kept-from-browser`: no secret is handed to the browser context; each sensitive value is read through an API that keeps it from the browser.
 - `e2e-secrets-out-of-ci-logs`: no secret appears in the CI log.
 - `e2e-no-secrets-in-session-id`: no `cy.session` id holds a password, token or other sensitive data.
 - `e2e-ci-artifacts-treated-as-sensitive`: CI traces, reports and logs are handled as sensitive data.
@@ -47,7 +47,7 @@
 - `e2e-dedicated-test-accounts`: each spec that signs in signs in as a test account.
 - `e2e-account-per-worker`: tests that change server-side state use one test account per parallel worker.
 - `e2e-page-objects-hold-no-assertions`: no page object makes a verification or assertion other than a check that its page loaded.
-- `e2e-focus-on-what-lower-levels-miss`: each E2E spec asserts only what lower-level tests cannot confirm.
+- `e2e-focus-on-what-lower-levels-miss`: each E2E spec asserts only what lower-level tests cannot confirm, and no E2E spec re-tests the logic and edge cases lower-level tests cover.
 - `e2e-multiple-assertions-per-test`: where used, a test makes several assertions.
 - `rationale-cites-assertion-source`: each spec's rationale traces each assertion to the test basis it derives from.
 - `e2e-link-assertion-source-in-annotation`: where used, each test's annotation links to the source of its assertions.
