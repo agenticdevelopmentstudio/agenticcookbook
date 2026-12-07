@@ -1,5 +1,5 @@
 
-- `load-by-activity-not-all`: guidelines are the on-demand tier: guidelines load only when an activity's trigger selects them, and the agent loads the guidelines its activity's triggers select, not every guideline.
+- `load-by-activity-not-all`: guidelines are the on-demand tier: apart from the fallback of `fallback-when-tags-miss` and a whole corpus under `filter-only-when-corpus-outgrows-context`, guidelines load only when an activity's trigger selects them, not every guideline.
 - `filter-only-when-corpus-outgrows-context`: loading the whole corpus instead of filtering is done only when it fits in the prompt.
 - `guideline-declares-activities`: every guideline built declares the activities it serves.
 - `triggers-field-in-meta`: the triggers sit in the guideline's `triggers` frontmatter field.
@@ -11,10 +11,10 @@
 - `log-loaded-guidelines`: the loader can log which guidelines it loaded, when and why.
 - `escalating-checkpoint-pattern`: each later checkpoint runs a broader, slower set of checks than the one before it.
 - `pre-commit-checklist`: the `pre-commit` set is checked before every commit, stays fast, and holds no more rules than `pre-commit-set-size` sets.
-- `pre-pr-audit`: the `pre-pr` set is checked before a change merges, as a second stage after the commit check.
+- `pre-pr-audit`: the `pre-pr` set is checked before a change merges.
 - `check-cost-proportional-to-stakes`: where adopted, a checkpoint's checking grows with the stakes of the action it guards.
-- `canonical-values-only`: every `triggers` value is admitted to the vocabulary, and every new value was nominated as a candidate where no existing value fit.
-- `triggers-from-canonical-taxonomy`: one vocabulary is kept by its editor; every new value was reviewed by the editor before it was admitted, first for whether an existing value covers it.
+- `canonical-values-only`: every `triggers` value is admitted to the vocabulary, and a missing value was nominated as a candidate, not written unlisted into a guideline.
+- `triggers-from-canonical-taxonomy`: one vocabulary is kept by its editor; every new value was reviewed by the editor, first for whether an existing value covers it.
 - `few-focused-triggers`: every classified guideline carries a count of triggers within the range `triggers-per-guideline` sets, no more than its most and no fewer than its fewest.
 - `favour-existing-trigger-values`: every activity an existing value covers is tagged with that value, and a new value was nominated only where none covers it.
 - `candidate-values-marked-until-approved`: every candidate value is marked as one and held apart until approved.
@@ -38,7 +38,7 @@
 - `retire-assesses-impact`: every change or retirement considered the guidelines tagged with the value before it was made.
 - `retired-value-marked-retrieval-only`: every kept retired value is marked for retrieval only, with its dated status change in its history note.
 - `retired-value-points-to-successor`: every superseded value cross-references its successor.
-- `no-delete-without-replacement`: no value was deleted while guidelines still carried it without retagging them under a replacement.
+- `no-delete-without-replacement`: no value was deleted while guidelines still carry it unless they are first retagged under a replacement.
 - `vocabulary-periodic-review`: a policy sets the periodic review, the adding of values and the replacing of obsolete ones, since the vocabulary is never finished.
 - `review-tests-the-vocabulary`: each periodic review tested and evaluated the vocabulary.
 - `review-flags-overused-and-rare-values`: each periodic review counted the guidelines per value and listed the values outside the policy's thresholds as candidates.

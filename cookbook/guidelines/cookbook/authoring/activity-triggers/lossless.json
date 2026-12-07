@@ -1,0 +1,908 @@
+{
+  "base": "b4b0dac67452d9cbce20f757133c7d0043293b2a",
+  "moved": [
+    {
+      "sentence": "`fallback-when-tags-miss`: a description- or search-based selection covers tasks whose triggers miss a guideline.",
+      "to": [
+        "fallback-when-tags-miss",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`pre-commit-checklist`: the `pre-commit` set is checked before every commit and stays fast.",
+      "to": [
+        "pre-commit-checklist",
+        "slots"
+      ]
+    },
+    {
+      "sentence": "`check-cost-proportional-to-stakes`: a checkpoint's checking grows with the stakes of the action it guards.",
+      "to": [
+        "check-cost-proportional-to-stakes",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`add-trigger-to-guide-first`: a missing value was nominated as a candidate, not written unlisted into a guideline.",
+      "to": [
+        "canonical-values-only",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`editor-reviews-candidate-values`: every admitted value was reviewed by the vocabulary's editor first.",
+      "to": [
+        "triggers-from-canonical-taxonomy",
+        "candidate-values-marked-until-approved"
+      ]
+    },
+    {
+      "sentence": "`trigger-single-canonical-label`: no value has more than one canonical label.",
+      "to": "trigger-single-canonical-label"
+    },
+    {
+      "sentence": "`trigger-values-carry-key-terms`: every value's description names when it applies in the tasks' own words.",
+      "to": [
+        "trigger-values-carry-key-terms",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`significant-changes-in-history-note`: every significant change to a value's meaning or form is in its history note.",
+      "to": "significant-changes-in-history-note"
+    },
+    {
+      "sentence": "`old-value-matched-not-shown`: where an old form is a hidden label, search and validation match it and the table does not show it.",
+      "to": [
+        "old-value-matched-not-shown",
+        "changing-the-vocabulary"
+      ]
+    },
+    {
+      "sentence": "`retire-assesses-impact-and-migrates`: every changed or retired value's tagged guidelines were looked at before the change.",
+      "to": [
+        "retire-assesses-impact",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`validate-trigger-values-mechanically`: tooling fails on a value outside the table.",
+      "to": "a-build-must-establish"
+    },
+    {
+      "sentence": "`hold-out-part-of-task-set`: part of the task set was held out from tuning.",
+      "to": "hold-out-part-of-task-set"
+    },
+    {
+      "sentence": "Every vocabulary change is recorded with its date and the person responsible.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "a-complete-review-must-establish"
+      ]
+    },
+    {
+      "sentence": "Every rename is dated and keeps the old value as an alternative label; every change or retirement considered the tagged guidelines; every kept retired value is marked for retrieval only with its dated status change; no value was deleted while guidelines still carried it without retagging them.",
+      "to": [
+        "rename-keeps-old-value-as-alias",
+        "no-delete-without-replacement",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "A periodic review policy exists, and each review counted the guidelines per value and tested the vocabulary.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "Tooling rejects values outside the table and frontmatter that does not parse.",
+      "to": [
+        "validate-trigger-values-mechanically",
+        "reject-unparseable-frontmatter"
+      ]
+    },
+    {
+      "sentence": "The always-loaded tier holds only what every task needs, and on-demand loading keeps a fallback for missed tags.",
+      "to": [
+        "fallback-when-tags-miss",
+        "keep-always-loaded-core-small"
+      ]
+    },
+    {
+      "sentence": "Selection is measured on a labelled task set with a held-out part, and recall and precision are reported.",
+      "to": [
+        "measure-trigger-selection-with-labelled-tasks",
+        "hold-out-part-of-task-set",
+        "report-recall-and-precision"
+      ]
+    },
+    {
+      "sentence": "Read the canonical trigger table in `guide/introduction/trigger-guide.md` and each value's scope note.",
+      "to": "adding-triggers-to-a-guideline"
+    },
+    {
+      "sentence": "Pick the values whose scope covers the activities the guideline serves, from one to five.",
+      "to": [
+        "adding-triggers-to-a-guideline",
+        "slots"
+      ]
+    },
+    {
+      "sentence": "**Add**: nominate the value, have the editor review it, record its date of entry and the person responsible in its history note, then add it to the table.",
+      "to": "changing-the-vocabulary"
+    },
+    {
+      "sentence": "**Review**: on the review policy's schedule, count how many guidelines carry each value, treat each value the policy's recorded thresholds mark as overused or rarely assigned as a candidate for change or removal, and re-run the selection evaluation.",
+      "to": "changing-the-vocabulary"
+    },
+    {
+      "sentence": "Tag each guideline with the activities it serves, using only values from the cookbook's closed trigger vocabulary, so an agent loads the guidelines its current activity needs on top of a small always-loaded core.",
+      "to": [
+        "fallback-when-tags-miss",
+        "load-by-activity-not-all",
+        "slots"
+      ]
+    },
+    {
+      "sentence": "Govern that vocabulary as a thesaurus is governed (one meaning per value, a scope note, a dated history, an alias on rename, an impact check on retirement), reject unlisted values with tooling, and measure trigger selection against labelled tasks by recall and precision.",
+      "to": "intro"
+    },
+    {
+      "sentence": "Include tasks that should not load a given guideline.",
+      "to": "measuring-selection"
+    },
+    {
+      "sentence": "The size the cookbook uses is the owner's to set.",
+      "to": [
+        "measuring-selection",
+        "slots"
+      ]
+    },
+    {
+      "sentence": "Hold part of the set out from any tuning of values or scope notes.",
+      "to": "hold-out-part-of-task-set"
+    },
+    {
+      "sentence": "Run each task's selection (several times where selection is not deterministic) and compare the guidelines loaded with the guidelines needed.",
+      "to": "measuring-selection"
+    },
+    {
+      "sentence": "Every agent host now loads context selectively.",
+      "to": [
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "Agent hosts load path-scoped rules and skill bodies on demand.",
+      "to": [
+        "load-by-activity-not-all",
+        "rationale",
+        "guideline-declares-activities"
+      ]
+    },
+    {
+      "sentence": "Cursor has four rule activation modes.",
+      "to": [
+        "fallback-when-tags-miss"
+      ]
+    },
+    {
+      "sentence": "That supports filtering, though no study measures tag-filtered guideline loading for coding agents.",
+      "to": [
+        "rationale",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "A small corpus that fits in the prompt can still be loaded whole.",
+      "to": "filter-only-when-corpus-outgrows-context"
+    },
+    {
+      "sentence": "The vocabulary rules come from ANSI/NISO Z39.19, ISO 25964 and SKOS.",
+      "to": [
+        "canonical-trigger-vocabulary",
+        "references"
+      ]
+    },
+    {
+      "sentence": "SKOS cannot close a vocabulary, and an agent host ignores a frontmatter field it does not know without an error, so tooling has to enforce the list.",
+      "to": [
+        "validate-trigger-values-mechanically",
+        "intro"
+      ]
+    },
+    {
+      "sentence": "Tags miss.",
+      "to": "fallback-when-tags-miss"
+    },
+    {
+      "sentence": "People tagging from a controlled vocabulary agree only 27.5-39.5% of the time, and selection by description under-triggers, so loading needs a fallback and a measurement.",
+      "to": [
+        "measure-trigger-selection-with-labelled-tasks",
+        "fallback-when-tags-miss"
+      ]
+    },
+    {
+      "sentence": "The measurement uses IIR's test collection of documents, needs and relevance judgments, scored by recall and precision, which usually trade off.",
+      "to": [
+        "rationale",
+        "measuring-selection",
+        "task-set-size-reference-point"
+      ]
+    },
+    {
+      "sentence": "The index location, the regeneration step, the hand-edit ban, specific-to-general ordering, the guideline-only scope and the empty-list default are the cookbook's own design, which no outside source addresses.",
+      "to": [
+        "rationale",
+        "trigger-values-carry-key-terms"
+      ]
+    },
+    {
+      "sentence": "RFC 2119 keyword case and lint severity belong to the sibling topic [adc.guideline.cookbook.authoring.requirement-keywords](cookbook:456f23bd-4523-47e8-9541-073ac046f2ad).",
+      "to": "rationale"
+    },
+    {
+      "sentence": "Anthropic, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+      "to": "references"
+    },
+    {
+      "sentence": "NISO, [ISO 25964: the international standard for thesauri](https://www.niso.org/schemas/iso25964)",
+      "to": "references"
+    },
+    {
+      "sentence": "W3C, [SKOS Reference](https://www.w3.org/TR/skos-reference/) and [SKOS Primer](https://www.w3.org/TR/skos-primer/)",
+      "to": "references"
+    },
+    {
+      "sentence": "Martin Fowler, [Continuous Integration](https://martinfowler.com/articles/continuousIntegration.html)",
+      "to": "references"
+    },
+    {
+      "sentence": "Cursor, [Rules](https://cursor.com/docs/context/rules)",
+      "to": [
+        "references",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "GitHub, [Adding repository custom instructions for GitHub Copilot](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions) and [About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)",
+      "to": [
+        "references",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "[pre-commit](https://pre-commit.com/); Git, [githooks](https://git-scm.com/docs/githooks)",
+      "to": [
+        "references",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "Loading all of them wastes context and dilutes signal. (claim: load-by-activity-not-all-prior)",
+      "to": [
+        "load-by-activity-not-all"
+      ]
+    },
+    {
+      "sentence": "**guideline-declares-activities**: Each guideline SHOULD declare the activities it serves: Triggers solve this.",
+      "to": [
+        "guideline-declares-activities",
+        "triggers-field-in-meta"
+      ]
+    },
+    {
+      "sentence": "Each guideline declares the activities where it's relevant.",
+      "to": [
+        "load-by-activity-not-all",
+        "guideline-declares-activities"
+      ]
+    },
+    {
+      "sentence": "**query-union-of-triggers**: An agent MAY query several triggers at once and load the union of the guidelines they return, the same operation as a metadata filter's `in` over a list of values, and as Copilot using every instruction file that applies. (claims: ks-openai-metadata-filter, ks-pinecone-in-operator, ks-copilot-instructions-combined)",
+      "to": [
+        "query-union-of-triggers",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "**principles-always-loaded**: Principles SHOULD be the always-loaded tier: **Principles** — always loaded into context.",
+      "to": "principles-always-loaded"
+    },
+    {
+      "sentence": "These are the foundation that applies to every task. (claim: principles-always-loaded-prior)",
+      "to": [
+        "principles-always-loaded"
+      ]
+    },
+    {
+      "sentence": "**keep-always-loaded-core-small**: The always-loaded tier SHOULD hold only what every task needs, with anything that applies only to some work moved to the on-demand tier, because whatever is always loaded adds to the context on every turn, a longer always-loaded file reduces adherence, and hosts cap or cut that tier: one host stops adding AGENTS.md files at 32 KiB by default, and another drops skill descriptions past its listing budget, removing the keywords used to match them. (claims: pg-claude-md-size-adherence, pg-cursor-rules-focused, ks-keep-few-tools-non-deferred, ks-codex-size-limit, ks-skill-listing-costs-every-turn, ks-skill-listing-budget-drops-descriptions)",
+      "to": [
+        "keep-always-loaded-core-small"
+      ]
+    },
+    {
+      "sentence": "**trigger-filtered-on-demand**: Guidelines SHOULD be the on-demand tier: **Trigger-filtered guidelines** — loaded on demand based on current activity.",
+      "to": [
+        "trigger-filtered-on-demand",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "When it's about to call an API, it queries `api-integration` and gets the relevant networking and security guidelines. (claim: trigger-filtered-on-demand-prior)",
+      "to": [
+        "examples"
+      ]
+    },
+    {
+      "sentence": "**fallback-when-tags-miss**: Trigger-filtered loading SHOULD have a fallback for a task whose triggers miss a guideline it needs, a selection by description over all guidelines beside the set loaded up front, as Cursor's agent-decided rules and agent skill descriptions select, because people tagging from a controlled vocabulary agree with each other only 27.5-39.5% of the time; selection by description under-triggers too, so neither replaces the other. (claims: bp-hybrid-upfront-plus-on-demand, ks-cursor-rule-types, ks-skill-description-decides-loading, ks-skill-undertrigger, ev-indexer-consistency-low)",
+      "to": [
+        "fallback-when-tags-miss",
+        "rationale",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "**check-cost-proportional-to-stakes**: A checkpoint MAY spend on checking in step with what is at stake: The cost of checking is proportional to the stakes of the action. (claim: check-cost-proportional-to-stakes-prior)",
+      "to": "check-cost-proportional-to-stakes"
+    },
+    {
+      "sentence": "### The trigger index",
+      "to": "rationale"
+    },
+    {
+      "sentence": "**add-trigger-to-guide-first**: When no existing trigger value fits, an author SHOULD nominate a new value as a candidate for the canonical table rather than write an unlisted value into a guideline. (claim: bp-nominate-candidate-term)",
+      "to": [
+        "canonical-values-only"
+      ]
+    },
+    {
+      "sentence": "**editor-reviews-candidate-values**: A candidate trigger value SHOULD be reviewed by the vocabulary's editor, preferably an editorial board, including whether an existing value already covers it, before it is admitted to the table. (claim: bp-editor-reviews-new-terms)",
+      "to": [
+        "triggers-from-canonical-taxonomy",
+        "candidate-values-marked-until-approved"
+      ]
+    },
+    {
+      "sentence": "**trigger-one-meaning-one-label**: Each trigger value MUST have one and only one meaning. (claim: bp-one-meaning-per-term)",
+      "to": [
+        "trigger-one-meaning-one-label",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "**trigger-single-canonical-label**: Each trigger value MUST have no more than one canonical label. (claim: pg-skos-one-preflabel)",
+      "to": [
+        "trigger-single-canonical-label",
+        "trigger-one-meaning-one-label"
+      ]
+    },
+    {
+      "sentence": "**trigger-scope-note-per-value**: Each trigger value SHOULD carry, beside its definition of the complete meaning, a scope note saying how its use is limited. (claims: bp-scope-note-states-meaning, pg-skos-scope-note, pg-skos-definition)",
+      "to": [
+        "trigger-scope-note-per-value",
+        "favour-existing-trigger-values"
+      ]
+    },
+    {
+      "sentence": "**trigger-values-carry-key-terms**: Each trigger value's name and description SHOULD say when it applies in the words of the tasks it serves, chosen on warrant (the language of the guidelines, of the agents and people who use them, and the cookbook's own needs), because until a guideline loads, only that text stands for it in matching. (claims: pg-skills-description-key-terms, pg-skills-metadata-only-until-triggered, bp-warrant)",
+      "to": [
+        "trigger-values-carry-key-terms",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "**trigger-change-history**: Each trigger value SHOULD have a history note recording the date it entered the vocabulary. (claim: bp-history-note-records-entry)",
+      "to": [
+        "trigger-change-history",
+        "history-note-records-succession"
+      ]
+    },
+    {
+      "sentence": "**trigger-change-dated-with-person**: Each addition, modification or deletion of a trigger value SHOULD be recorded with its date and the person responsible for it. (claim: bp-change-record-dated)",
+      "to": [
+        "trigger-change-dated-with-person",
+        "candidate-values-marked-until-approved"
+      ]
+    },
+    {
+      "sentence": "**significant-changes-in-history-note**: A significant change to a trigger value's meaning or form SHOULD be recorded in its history note. (claim: pg-skos-history-note)",
+      "to": [
+        "significant-changes-in-history-note",
+        "trigger-one-meaning-one-label"
+      ]
+    },
+    {
+      "sentence": "**administrative-changes-in-change-note**: A fine-grained administrative change to a trigger value MAY be recorded in a change note, apart from its history note. (claim: pg-skos-change-note)",
+      "to": "administrative-changes-in-change-note"
+    },
+    {
+      "sentence": "**history-note-records-succession**: A trigger value's history note MAY name the values that preceded or succeeded it. (claim: bp-history-note-succession)",
+      "to": "history-note-records-succession"
+    },
+    {
+      "sentence": "**rename-dated-in-history-note**: When a trigger value is renamed, the date of the rename SHOULD be recorded in its history note. (claim: bp-rename-use-reference)",
+      "to": "rename-dated-in-history-note"
+    },
+    {
+      "sentence": "**rename-keeps-old-value-as-alias**: A renamed trigger value's old form SHOULD be kept as an alternative label referring to the new one, so the old value still resolves. (claims: bp-rename-use-reference, pg-skos-altlabel-synonyms)",
+      "to": [
+        "rename-keeps-old-value-as-alias",
+        "favour-existing-trigger-values"
+      ]
+    },
+    {
+      "sentence": "**old-value-matched-not-shown**: A renamed value's old form MAY be kept as a hidden label, which search and validation still match without the table displaying it. (claim: pg-skos-hidden-label)",
+      "to": [
+        "old-value-matched-not-shown",
+        "adding-triggers-to-a-guideline"
+      ]
+    },
+    {
+      "sentence": "**one-for-one-retag-automatically**: When a trigger value is renamed or replaced one for one, the guidelines carrying the old value MAY be retagged automatically, as tag synonyms retag posts, instead of by hand. (claims: bp-one-for-one-auto-migrate, ks-so-tag-synonyms-auto-retag)",
+      "to": "one-for-one-retag-automatically"
+    },
+    {
+      "sentence": "**retire-assesses-impact-and-migrates**: Before a trigger value is changed or retired, the impact of the change on finding the guidelines already tagged with it MUST be considered. (claim: bp-retire-consider-impact)",
+      "to": "retire-assesses-impact"
+    },
+    {
+      "sentence": "**retired-value-marked-retrieval-only**: A retired trigger value that is kept MUST be marked as kept for retrieval only, and the date of that change in its status MUST be recorded in its history note. (claim: bp-retained-term-marked)",
+      "to": "retired-value-marked-retrieval-only"
+    },
+    {
+      "sentence": "**retired-value-points-to-successor**: A retired trigger value superseded by a newer value SHOULD carry a cross-reference to its successor. (claim: bp-retained-term-marked)",
+      "to": [
+        "retired-value-points-to-successor",
+        "trigger-one-meaning-one-label"
+      ]
+    },
+    {
+      "sentence": "**no-delete-without-replacement**: A trigger value SHOULD NOT be deleted while guidelines still carry it unless they are first retagged under a replacement, since deleting a value without replacement indexing reduces access to those guidelines over time. (claims: bp-delete-without-replacement-loses-access, bp-retire-consider-impact)",
+      "to": [
+        "no-delete-without-replacement",
+        "a-build-must-establish",
+        "keep-always-loaded-core-small"
+      ]
+    },
+    {
+      "sentence": "**vocabulary-periodic-review**: The trigger vocabulary SHOULD be maintained under set policies for periodic review, for adding values and for replacing obsolete ones, since a vocabulary is never finished. (claims: bp-vocabulary-needs-maintenance, bp-maintenance-policies)",
+      "to": "vocabulary-periodic-review"
+    },
+    {
+      "sentence": "**review-tests-the-vocabulary**: Each periodic review of the trigger vocabulary SHOULD test and evaluate it. (claim: bp-periodic-evaluation)",
+      "to": [
+        "review-tests-the-vocabulary",
+        "evaluation-before-trigger-text"
+      ]
+    },
+    {
+      "sentence": "**review-flags-overused-and-rare-values**: Each periodic review SHOULD count the guidelines carrying each trigger value and treat as a candidate for change or removal every value that the review policy's recorded thresholds mark as overused or as assigned very rarely. (claims: bp-prune-overused-and-rare-terms, bp-maintenance-policies)",
+      "to": [
+        "review-flags-overused-and-rare-values",
+        "trigger-change-dated-with-person"
+      ]
+    },
+    {
+      "sentence": "**validate-trigger-values-mechanically**: Tooling SHOULD reject a guideline whose `triggers` holds a value outside the canonical table, because nothing else will: SKOS has no way to close a vocabulary's boundary, and an agent host ignores a frontmatter field it does not know without an error. (claims: pg-skos-open-boundary, pg-unknown-fields-ignored-silently)",
+      "to": [
+        "validate-trigger-values-mechanically",
+        "rationale",
+        "adding-triggers-to-a-guideline"
+      ]
+    },
+    {
+      "sentence": "**reject-unparseable-frontmatter**: Tooling SHOULD reject a guideline whose frontmatter does not parse, because an agent host can load a rule whose frontmatter does not parse as if it had no scope. (claims: pg-bad-frontmatter-loads-always, pg-unknown-fields-ignored-silently)",
+      "to": [
+        "reject-unparseable-frontmatter",
+        "rationale",
+        "validate-trigger-values-mechanically"
+      ]
+    },
+    {
+      "sentence": "**measure-trigger-selection-with-labelled-tasks**: Trigger selection SHOULD be measured against a test collection of three parts: the guidelines, a set of tasks (a mix that should and should not load a given guideline), and for each task the guidelines it needs, judged against the task and not against the trigger word; little published work tests controlled vocabularies, so the cookbook builds its own set. (claims: ev-test-collection-three-parts, ev-relevance-to-need-not-query, ks-skill-trigger-eval-set, ev-little-research-vocab-evaluation)",
+      "to": [
+        "measure-trigger-selection-with-labelled-tasks",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "**task-set-size-reference-point**: The labelled task set's size SHOULD be weighed against the IR rule of thumb that 50 information needs has usually been found a sufficient minimum; the size the cookbook adopts is the owner's to set. (claim: ev-fifty-information-needs)",
+      "to": [
+        "measuring-selection",
+        "task-set-size-reference-point"
+      ]
+    },
+    {
+      "sentence": "**evaluation-before-trigger-text**: The selection evaluation SHOULD be built before the trigger values and scope notes it tests are written. (claim: pg-skills-evaluations-first)",
+      "to": "evaluation-before-trigger-text"
+    },
+    {
+      "sentence": "**evaluation-is-source-of-truth**: Whether trigger selection works SHOULD be judged by the selection evaluation, as its source of truth. (claim: pg-skills-evaluations-source-of-truth)",
+      "to": "evaluation-is-source-of-truth"
+    },
+    {
+      "sentence": "**hold-out-part-of-task-set**: Part of the labelled task set SHOULD be held out from any tuning of trigger values or scope notes. (claim: ks-skill-trigger-train-test-split)",
+      "to": [
+        "hold-out-part-of-task-set",
+        "trigger-one-meaning-one-label"
+      ]
+    },
+    {
+      "sentence": "**report-recall-and-precision**: A selection evaluation SHOULD report recall (whether every guideline a task needs was loaded) and precision (whether only guidelines it needs were loaded), or the failure rate 1 minus recall@k in place of recall. (claims: ev-measure-by-recall-precision, ev-recall-defined, ev-precision-defined, ev-contextual-retrieval-failure-rate)",
+      "to": [
+        "report-recall-and-precision",
+        "measure-trigger-selection-with-labelled-tasks"
+      ]
+    },
+    {
+      "sentence": "A `triggers` value that is not in the canonical table in `guide/introduction/trigger-guide.md`.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ]
+    },
+    {
+      "sentence": "A value's description that does not use the words of the tasks it serves.",
+      "to": "what-a-reviewer-looks-for"
+    },
+    {
+      "sentence": "No review policy for the vocabulary, or a review that did not count each value's guidelines against the policy's thresholds.",
+      "to": "what-a-reviewer-looks-for"
+    },
+    {
+      "sentence": "Tooling that accepts an unlisted trigger value, or a guideline whose frontmatter does not parse.",
+      "to": "what-a-reviewer-looks-for"
+    },
+    {
+      "sentence": "An always-loaded tier holding material that only some tasks need.",
+      "to": "what-a-reviewer-looks-for"
+    },
+    {
+      "sentence": "A selection evaluation with no labelled task set, no tasks that should not load a guideline, no held-out part, or no recall and precision reported.",
+      "to": "what-a-reviewer-looks-for"
+    },
+    {
+      "sentence": "`load-by-activity-not-all`: the agent loads the guidelines its activity's triggers select, not every guideline.",
+      "to": "load-by-activity-not-all"
+    },
+    {
+      "sentence": "`trigger-filtered-on-demand`: guidelines load only when an activity's trigger selects them.",
+      "to": [
+        "load-by-activity-not-all",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`log-loaded-guidelines`: where logging is built, it records which guidelines loaded, when and why.",
+      "to": [
+        "rationale",
+        "log-loaded-guidelines",
+        "trigger-filtered-on-demand"
+      ]
+    },
+    {
+      "sentence": "`trigger-scope-note-per-value`: every value has a scope note saying how its use is limited, beside its definition.",
+      "to": "trigger-scope-note-per-value"
+    },
+    {
+      "sentence": "`rename-dated-in-history-note`: every rename's date is in the value's history note.",
+      "to": [
+        "rename-dated-in-history-note",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`rename-keeps-old-value-as-alias`: a renamed value's old name is kept as an alternative label and still resolves to the new one.",
+      "to": [
+        "rename-keeps-old-value-as-alias",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`retired-value-marked-retrieval-only`: every kept retired value is marked for retrieval only, with the date of its status change in its history note.",
+      "to": [
+        "retired-value-marked-retrieval-only",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`no-delete-without-replacement`: no value was deleted while guidelines still carried it without retagging them under a replacement.",
+      "to": [
+        "no-delete-without-replacement",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`vocabulary-periodic-review`: a policy sets the periodic review, the adding of values and the replacing of obsolete ones.",
+      "to": [
+        "vocabulary-periodic-review",
+        "a-build-must-establish"
+      ]
+    }
+  ],
+  "follows": [
+    {
+      "sentence": "`trigger-index-location`: queries read `cookbook/index/triggers.yaml`.",
+      "follows": "trigger-index-location",
+      "reason": "Restates `trigger-index-location`, which this run's research returned or replaced; it left with that rule."
+    },
+    {
+      "sentence": "`regenerate-index-after-change`: `cookr update` ran after every trigger change.",
+      "follows": "regenerate-index-after-change",
+      "reason": "Restates `regenerate-index-after-change`, which this run's research returned or replaced; it left with that rule."
+    },
+    {
+      "sentence": "`trigger-index-not-hand-edited`: the trigger index holds no hand edits.",
+      "follows": "trigger-index-not-hand-edited",
+      "reason": "Restates `trigger-index-not-hand-edited`, which this run's research returned or replaced; it left with that rule."
+    },
+    {
+      "sentence": "`canonical-values-only`: every `triggers` value is a value of the canonical table in `guide/introduction/trigger-guide.md`.",
+      "follows": "canonical-values-only",
+      "reason": "Restates `canonical-values-only`, which this run's research returned or replaced; it left with that rule."
+    },
+    {
+      "sentence": "`triggers-from-canonical-taxonomy`: the field's values come from the one canonical taxonomy and no other list.",
+      "follows": "triggers-from-canonical-taxonomy",
+      "reason": "Restates `triggers-from-canonical-taxonomy`, which this run's research returned or replaced; it left with that rule."
+    },
+    {
+      "sentence": "`one-to-five-triggers`: every classified guideline carries one to five triggers.",
+      "follows": "one-to-five-triggers",
+      "reason": "Restates `one-to-five-triggers`, which this run's research returned or replaced; it left with that rule."
+    },
+    {
+      "sentence": "`order-specific-to-general`: each guideline's triggers run from most specific to least specific.",
+      "follows": "order-specific-to-general",
+      "reason": "Restates `order-specific-to-general`, which this run's research returned or replaced; it left with that rule."
+    },
+    {
+      "sentence": "`triggers-guideline-only`: only guidelines carry a `triggers` field.",
+      "follows": "triggers-guideline-only",
+      "reason": "Restates `triggers-guideline-only`, which this run's research returned or replaced; it left with that rule."
+    },
+    {
+      "sentence": "`triggers-empty-until-classified`: a guideline not yet classified carries `[]`.",
+      "follows": "triggers-empty-until-classified",
+      "reason": "Restates `triggers-empty-until-classified`, which this run's research returned or replaced; it left with that rule."
+    },
+    {
+      "sentence": "`tune-recall-first`: tuning raised recall before it improved precision.",
+      "follows": "tune-recall-first",
+      "reason": "Restates `tune-recall-first`, which this run's research returned or replaced; it left with that rule."
+    },
+    {
+      "sentence": "Every changed, classified guideline carries one to five triggers, most specific first, or `[]` if not yet classified; no artifact other than a guideline carries `triggers`.",
+      "follows": [
+        "one-to-five-triggers",
+        "order-specific-to-general",
+        "triggers-empty-until-classified",
+        "triggers-guideline-only"
+      ],
+      "reason": "restates the count, order, empty-until-classified and guideline-only rules the research returned"
+    },
+    {
+      "sentence": "The trigger index was regenerated by `cookr update` after the change and was not edited by hand.",
+      "follows": [
+        "regenerate-index-after-change",
+        "trigger-index-not-hand-edited"
+      ],
+      "reason": "restates the regenerate-index and no-hand-edit rules the research returned"
+    },
+    {
+      "sentence": "Regenerate the trigger index with `cookr update`.",
+      "follows": "regenerate-index-after-change",
+      "reason": "restates regenerate-index-after-change, which the research returned"
+    },
+    {
+      "sentence": "Never edit `cookbook/index/triggers.yaml` by hand.",
+      "follows": "trigger-index-not-hand-edited",
+      "reason": "restates trigger-index-not-hand-edited, which the research returned"
+    },
+    {
+      "sentence": "Triggers not ordered from most specific to least specific.",
+      "follows": "order-specific-to-general",
+      "reason": "restates order-specific-to-general, which the research returned"
+    },
+    {
+      "sentence": "A hand edit to `cookbook/index/triggers.yaml`, or a trigger change committed without the index regenerated.",
+      "follows": [
+        "trigger-index-not-hand-edited",
+        "regenerate-index-after-change"
+      ],
+      "reason": "restates the no-hand-edit and regenerate-index rules the research returned"
+    },
+    {
+      "sentence": "Every `triggers` value of every changed guideline is a value of the canonical table in `guide/introduction/trigger-guide.md`.",
+      "follows": "canonical-values-only",
+      "reason": "Restates the old MUST bar of `canonical-values-only`, which the routing replaced at SHOULD from z3919-nominate-candidate-term and z3919-candidates-not-admitted; the replacement's build line states the admitted-values check."
+    },
+    {
+      "sentence": "A guideline whose triggers are not chosen yet carries `[]`.",
+      "follows": "triggers-empty-until-classified",
+      "reason": "Restates `triggers-empty-until-classified`, which the routing returned to its team as unsupported."
+    },
+    {
+      "sentence": "Tune for recall first, then precision.",
+      "follows": "tune-recall-first",
+      "reason": "Restates `tune-recall-first`, which the routing returned to its team as unsupported."
+    },
+    {
+      "sentence": "A classified guideline with more than five triggers or none.",
+      "follows": "one-to-five-triggers",
+      "reason": "Restates the cap of five of `one-to-five-triggers`, which the routing made the slot `triggers-per-guideline`; so-five-tags-max is Stack Overflow's own site cap, and the review focus names the slot's range."
+    },
+    {
+      "sentence": "A `triggers` field on an artifact that is not a guideline.",
+      "follows": "triggers-guideline-only",
+      "reason": "Restates `triggers-guideline-only`, which the routing returned to its team as unsupported."
+    }
+  ],
+  "dropped": [
+    {
+      "sentence": "`triggers-field-in-meta`: the triggers sit in the guideline's `triggers` frontmatter field, after `approved-date`.",
+      "reason": "No claim places the field after `approved-date`: cc-rules-paths-frontmatter and copilot-applyto give only a frontmatter field. The placement is the cookbook's own convention; the `triggers` field itself is kept by triggers-field-in-meta."
+    },
+    {
+      "sentence": "`escalating-checkpoint-pattern`: light checks run during work and broader ones at checkpoints.",
+      "reason": "No claim covers light checks during work: the only source is escalating-checkpoint-pattern-prior, and a -prior claim is never evidence. git-pre-commit-aborts and git-pre-push-prevents give checkpoints, and escalating-checkpoint-pattern keeps the escalation between them."
+    },
+    {
+      "sentence": "`pre-pr-audit`: the broader `pre-pr` set is checked once before the pull request is opened.",
+      "reason": "No claim covers \"once\" or \"before the pull request is opened\": github-required-status-checks gives \"before changes merge\", which pre-pr-audit says. \"Broader\" rests only on fowler-two-stage-pipeline, which the second check refuted (trust 46)."
+    },
+    {
+      "sentence": "`favour-existing-trigger-values`: every new value's nomination states why no existing value covers the activity.",
+      "reason": "No claim states that a nomination says why no existing value covers the activity (review round 1, R1.4, removed it). z3919-editor-reviews-candidates gives that decision to the editor, in triggers-from-canonical-taxonomy."
+    },
+    {
+      "sentence": "`canonical-trigger-vocabulary`: every value in the table has a definition, a \"when it fires\" scope note and example guidelines.",
+      "reason": "No claim asks for example guidelines for each value: research.json's SKOS and Z39.19 claims give a definition and a scope note, carried by trigger-values-not-redundant and trigger-scope-note-per-value, and no example."
+    },
+    {
+      "sentence": "`trigger-values-not-redundant`: no two values share a meaning.",
+      "reason": "Review round 1 (R1.1(4)) found \"no two values share a meaning\" to be the constraint of trigger-single-canonical-label (z3919-single-preferred-term, skos-s14-one-preflabel); trigger-values-not-redundant states z3919-unambiguous-definition alone."
+    },
+    {
+      "sentence": "Every new value was nominated with the reason no existing value covers it, and reviewed by the editor before it was admitted.",
+      "reason": "No claim states the nomination's reason (R1.4 removed it). The editor's review is in triggers-from-canonical-taxonomy (z3919-editor-reviews-candidates), and the hold until approval in candidate-values-marked-until-approved (z3919-candidates-not-admitted)."
+    },
+    {
+      "sentence": "Every value added or changed in the vocabulary has one meaning, one canonical label, a non-redundant definition, a scope note, an example, task words in its description, and a history note with its date of entry; overlapping values say which applies.",
+      "reason": "No claim asks for an example for each value (see the canonical-trigger-vocabulary build line's entry), and the stated reason has no claim (R1.4). One meaning, one canonical label, the definition, the scope note and the task words are each carried by their own rule."
+    },
+    {
+      "sentence": "Nominate a candidate value with a definition, a scope note, examples, the task words it should match and why no existing value covers it; it reaches a guideline only after the editor has reviewed it and it is in the table.",
+      "reason": "No claim covers \"examples\" or \"why no existing value covers it\" (R1.4). The candidate, its definition, scope note, task words and the editor's review before it reaches a guideline are carried in the how-to step."
+    },
+    {
+      "sentence": "Write the values in the guideline's `triggers` field, after `approved-date`, most specific first.",
+      "reason": "\"after `approved-date`\" has no claim (cc-rules-paths-frontmatter and copilot-applyto give only a frontmatter field), and \"most specific first\" is order-specific-to-general, which the routing returned as unsupported. Writing the values in the `triggers` field is kept by triggers-field-in-meta."
+    },
+    {
+      "sentence": "A guideline's triggers, in its meta, most specific first (`schema-design` is a part of `database-operations`, and `performance-optimization` also covers rendering):",
+      "reason": "\"most specific first\" is order-specific-to-general, which the routing returned as unsupported; the example list is kept without the ordering."
+    },
+    {
+      "sentence": "Copilot has `applyTo`, and OpenAI file search and Pinecone filter by metadata.",
+      "reason": "OpenAI file search is not a source in research.json, so no claim covers it. Copilot's `applyTo` (copilot-applyto) and Pinecone's metadata filter (pinecone-in-filter) are kept in the rationale."
+    },
+    {
+      "sentence": "The published evaluations (Lost in the Middle, IFScale, Chroma's context-rot report, RAG-MCP) all find that more context and more simultaneous instructions make models less reliable.",
+      "reason": "IFScale and RAG-MCP are not sources in research.json, so no claim covers them or the \"more simultaneous instructions\" finding. Lost in the Middle (lost-middle-position-degrades) and Chroma's report (chroma-context-rot-nonuniform) are kept in the rationale."
+    },
+    {
+      "sentence": "They give a closed list with one meaning and one preferred label per value, a scope note, examples, a dated history, aliases for old forms, and retirement with an impact check.",
+      "reason": "No claim asks for examples for each value. The closed list, one meaning and one preferred label per value, the scope note, the dated history, aliases and retirement are kept in the rationale's Z39.19/SKOS sentence."
+    },
+    {
+      "sentence": "No source supports any count in the prior text (10-20 per query, ~12 for `writing-tests`, ~10 pre-commit rules); its totals of 240 guidelines and 27 principles were stale (the cookbook has 284 and 44) and are dropped, since a total in a rule goes stale with every topic added.",
+      "reason": "History of the guideline: it describes the prior text's counts and stale totals. No source supports the counts (10-20, ~12, ~10), and the routing made the rest the slots pre-commit-set-size and triggers-per-guideline."
+    },
+    {
+      "sentence": "No study backs \"most effective\" for graduated checkpoints, and no source states the proportional-cost rule.",
+      "reason": "\"Most effective\" for graduated checkpoints comes only from escalating-checkpoint-pattern-prior, and a -prior claim is never evidence; fowler-two-stage-pipeline was refuted (trust 46). The rationale already says no source states a proportional-cost rule."
+    },
+    {
+      "sentence": "Those rules keep their prior text for the owner, as do the open questions research raised: the uncatalogued `refactor` and `research` values, the counts, whether pre-commit stays mandatory, the fallback and its recall trade, the size of the evaluation set, and the cap of five.",
+      "reason": "History and process of the guideline: it describes the prior text kept for the owner and its open questions, which the routing has since settled (returned rules, slots, replaced rules)."
+    },
+    {
+      "sentence": "ANSI/NISO, [Z39.19 Guidelines for the Construction, Format, and Management of Monolingual Controlled Vocabularies](https://groups.niso.org/higherlogic/ws/public/download/6484/Guidelines%20for%20the%20Construction,%20Format,%20and%20Management%20of%20Monolingual%20Controlled%20Vocabularies.pdf)",
+      "reason": "Rests on a source research.json does not hold: Z39.19 is held at download/12591, which the references use; the download/6484 URL is not a source."
+    },
+    {
+      "sentence": "Anthropic, [skill-creator](https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md), [Introducing advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) and [Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)",
+      "reason": "Rests on sources research.json does not hold: skill-creator is held at its github.com blob URL, which the references use, and \"Introducing advanced tool use\" is not a source. Contextual Retrieval is kept."
+    },
+    {
+      "sentence": "OpenAI, [File search](https://platform.openai.com/docs/guides/tools-file-search); Pinecone, [Filter by metadata](https://docs.pinecone.io/guides/search/filter-by-metadata)",
+      "reason": "Rests on a source research.json does not hold: OpenAI File search is not a source. The Pinecone reference is kept."
+    },
+    {
+      "sentence": "Stack Overflow, [tagging](https://stackoverflow.com/help/tagging), [create new tags](https://stackoverflow.com/help/privileges/create-tags) and [tag synonyms](https://stackoverflow.com/help/privileges/suggest-tag-synonyms)",
+      "reason": "Rests on a source research.json does not hold: the create-tags privilege page is not a source. The tagging and tag-synonym sources are kept."
+    },
+    {
+      "sentence": "Liu et al., [Lost in the Middle](https://arxiv.org/abs/2307.03172); [How Many Instructions Can LLMs Follow at Once?](https://arxiv.org/abs/2507.11538); Chroma, [Context Rot](https://research.trychroma.com/context-rot); [RAG-MCP](https://arxiv.org/abs/2505.03275)",
+      "reason": "Rests on sources research.json does not hold: IFScale and RAG-MCP are not sources. Lost in the Middle and Context Rot are kept in the references."
+    },
+    {
+      "sentence": "Manning, Raghavan and Schütze, [Introduction to Information Retrieval, chapter 8](https://wiki.eecs.yorku.ca/course_archive/2013-14/W/6339/_media/08eval.pdf)",
+      "reason": "Rests on a source research.json does not hold: the yorku IIR PDF is not a source; the IIR chapter 8 pages research.json holds are referenced."
+    },
+    {
+      "sentence": "The agent hosts' own documentation on memory, skills, skill authoring, tool search and AGENTS.md, which this guideline's `references` lists in full.",
+      "reason": "Rests on a source research.json does not hold: tool-search documentation is not a source, and the frontmatter references list every host document research.json holds."
+    },
+    {
+      "sentence": "**load-by-activity-not-all**: An agent SHOULD load guidelines by activity, not all of them: Instead of loading every guideline into context, agents query by activity to get the 10-20 that matter right now.",
+      "reason": "\"10-20\" is a count no source supports, which the routing dropped. Loading by activity rather than all guidelines is carried by load-by-activity-not-all."
+    },
+    {
+      "sentence": "Guidelines are the opposite: numerous, specific, and most are irrelevant to any given task.",
+      "reason": "It cites only load-by-activity-not-all-prior, a -prior claim that is never evidence; no claim says guidelines are numerous or mostly irrelevant. Its supported part (cc-rules-skills-for-task-specific) is in the rationale."
+    },
+    {
+      "sentence": "**filter-only-when-corpus-outgrows-context**: A corpus of guidelines small enough to fit in the prompt (Anthropic puts the line at about 200,000 tokens) MAY be loaded whole instead of filtered by trigger, since past a point more loaded documents buy little: 50 retrieved documents instead of 20 improved accuracy only marginally. (claims: ev-contextual-retrieval-small-kb-in-prompt, ev-more-docs-marginal)",
+      "reason": "lost-middle-more-documents-marginal says \"more than 20 retrieved documents\"; its quote names no 50, so \"50 instead of 20\" has no claim. The rule keeps the 200,000-token line (contextual-retrieval-whole-kb-under-200k) at MAY."
+    },
+    {
+      "sentence": "An agent about to write tests queries `writing-tests` and gets ~12 guidelines instead of all of them. (claim: guideline-declares-activities-prior)",
+      "reason": "\"~12 guidelines\" is a count no source supports, and the sentence cited only guideline-declares-activities-prior. The `writing-tests` query returning its guidelines instead of all of them is in the examples."
+    },
+    {
+      "sentence": "**triggers-field-in-meta**: A guideline SHOULD declare its triggers in a `triggers` field of its own frontmatter, after `approved-date`, the way one agent host's rules declare their scope in a `paths` frontmatter field and Copilot instruction files in an `applyTo` frontmatter block. (claims: ks-claude-path-scoped-rules, ks-copilot-applyto-frontmatter)",
+      "reason": "No claim places the field after `approved-date` (cc-rules-paths-frontmatter, copilot-applyto give only a frontmatter field). triggers-field-in-meta keeps the field with those claims."
+    },
+    {
+      "sentence": "Few, universal, load-bearing.",
+      "reason": "It stood on principles-always-loaded-prior alone, a -prior claim that is never evidence; no claim says principles are few or load-bearing. That they apply to every task is in principles-always-loaded."
+    },
+    {
+      "sentence": "When an agent is about to write tests, it queries `writing-tests` and gets ~12 specific testing guidelines.",
+      "reason": "\"~12\" is a count no source supports; the rest is carried in the examples."
+    },
+    {
+      "sentence": "**log-loaded-guidelines**: A loader MAY log which guidelines it loaded for a task, when and why, as an agent host's hook can log which instruction files load, when they load and why. (claim: pg-instructions-loaded-hook)",
+      "reason": "Its MAY is below the research: review round 1 (R1.3(2)) raised log-loaded-guidelines to SHOULD from cc-instructionsloaded-log, and the rule carries the practice at SHOULD."
+    },
+    {
+      "sentence": "**escalating-checkpoint-pattern**: Checks SHOULD be staged by checkpoint: The most effective usage is graduated — lightweight guardrails during active work, thorough review at natural checkpoints, the pre-commit checklist and the pre-PR audit below. (claim: escalating-checkpoint-pattern-prior)",
+      "reason": "\"The most effective usage\" and \"lightweight guardrails during active work\" come only from escalating-checkpoint-pattern-prior, never evidence. The staging and both sets are kept in escalating-checkpoint-pattern, pre-commit-checklist and pre-pr-audit."
+    },
+    {
+      "sentence": "**pre-pr-audit**: A broader set, triggered by `pre-pr`, SHOULD be checked once before a pull request is opened, more thorough than the commit check and covering testing completeness, accessibility and security headers: a slower second stage after the fast commit stage, run at a later checkpoint such as git's pre-push hook, which can block a push, or as a status check GitHub requires to pass before changes reach a protected branch. (claims: bp-second-stage-build, pg-githooks-pre-push, pg-github-required-status-checks)",
+      "reason": "\"once\", \"before a pull request is opened\" and \"testing completeness, accessibility and security headers\" have no claim, and \"more thorough\" and the slower second stage rest only on fowler-two-stage-pipeline, refuted by the second check; escalating-checkpoint-pattern holds the escalation. The pre-push hook, the required status check and the merge into a protected branch are carried in pre-pr-audit."
+    },
+    {
+      "sentence": "**favour-existing-trigger-values**: An author SHOULD use an existing trigger value whenever one covers the activity, and propose a new one only when the nomination states why no existing value covers it. (claims: ks-so-favor-existing-tags, bp-editor-reviews-new-terms)",
+      "reason": "No claim states that an author says why no existing value covers the activity (R1.4 removed it); the rest is carried in favour-existing-trigger-values and triggers-from-canonical-taxonomy."
+    },
+    {
+      "sentence": "**canonical-trigger-vocabulary**: The cookbook SHOULD keep its trigger values as a controlled vocabulary built and maintained as ISO 25964-1 recommends for retrieval thesauri (a standard kept compatible with SKOS): an explicit list in which every value has an unambiguous, non-redundant definition, a scope note stating the meaning chosen for it (when it fires), and examples of its use (example guidelines), controlled by defining each value's scope, linking synonyms to one preferred value and telling homographs apart, because a controlled vocabulary improves both precision and recall in searching, as Z39.19 states without citing a study. (claims: bp-controlled-vocabulary-defined, bp-vocab-control-three-methods, bp-scope-note-states-meaning, bp-controlled-vocab-improves-precision-recall, pg-skos-scope-note, pg-skos-example, pg-iso25964-maintenance, pg-iso25964-skos-compatible)",
+      "reason": "No claim asks for an example for each value. The ISO 25964-1/SKOS vocabulary, the definition, the scope note and the preferred value are carried by canonical-trigger-vocabulary and its sibling rules."
+    },
+    {
+      "sentence": "**trigger-values-not-redundant**: Two trigger values MUST NOT share a meaning: every value's definition is non-redundant. (claim: bp-controlled-vocabulary-defined)",
+      "reason": "Review round 1 (R1.1(4)) ruled the MUST NOT duplicates trigger-single-canonical-label (z3919-single-preferred-term, skos-s14-one-preflabel); trigger-values-not-redundant states z3919-unambiguous-definition alone."
+    },
+    {
+      "sentence": "**overlapping-values-say-which-applies**: Trigger values whose scopes overlap SHOULD each say in their scope notes which one applies, because when a person cannot say which of two options fits a situation, an agent cannot be expected to do better. (claims: bp-scope-note-states-meaning, ev-human-cant-pick-tool)",
+      "reason": "Its reason rests on ev-human-cant-pick-tool, which is not a claim in research.json; no claim says an agent cannot do better than a person. overlapping-values-say-which-applies keeps the practice (z3919-scope-note-uses)."
+    },
+    {
+      "sentence": "**repeat-runs-for-a-rate**: Each task MAY be run several times to get a selection rate. (claims: ks-skill-trigger-train-test-split, ks-plugin-eval-trigger-rate)",
+      "reason": "Its MAY is below the research: review round 1 (R1.3(1)) raised repeat-runs-for-a-rate to SHOULD from skill-creator-split-and-repeat, and the rule carries the practice at SHOULD."
+    },
+    {
+      "sentence": "A new value proposed with no stated reason why no existing value covers the activity, or admitted with no editor's review.",
+      "reason": "No claim states the nomination's reason (R1.4 removed it). A value admitted without the editor's review is still flagged in the review focus (z3919-editor-reviews-candidates)."
+    },
+    {
+      "sentence": "A vocabulary value with no definition, no scope note or no example; a value with two meanings or two canonical labels; two values with one meaning; overlapping values whose scope notes do not say which applies.",
+      "reason": "No claim asks for an example for each value, and \"two values with one meaning\" is the constraint R1.1(4) folded into trigger-single-canonical-label, flagged as an activity with two canonical values. The rest is kept in the review focus."
+    }
+  ]
+}

@@ -234,3 +234,11 @@ Two or more rules of this guideline that require the same practice are written a
 ## Deduped questions
 
 none
+
+## Lost sentences in the draft before round 1
+
+Each sentence below was in the topic at the base and is in the draft nowhere, and lossless.json accounts for none of them. Account for every one before the draft goes to review: carry it into a rule or part, or record it in lossless.json (a `moved` or `follows` entry, or, for a deliberate drop, a `dropped` entry whose reason names its evidence).
+
+When carrying a lost sentence into a rule, every word added to the rule must be covered by a claim the rule cites (add the claim to its citations, at the strength the claims allow); a lost sentence no cited claim can cover is a `dropped` entry whose reason names the claims that refute it or leave it unsupported, never added uncovered.
+
+- "`no-delete-without-replacement`: no value was deleted while guidelines still carried it without retagging them under a replacement."
