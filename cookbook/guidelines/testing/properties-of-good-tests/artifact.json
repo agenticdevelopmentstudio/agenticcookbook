@@ -4,11 +4,11 @@
     "id": "e5af9ba5-f484-40c3-9738-470090f5241c",
     "title": "Properties of Good Tests",
     "type": "guideline",
-    "version": "1.1.0",
+    "version": "2.0.0",
     "status": "accepted",
     "language": "en",
     "created": "2026-03-27",
-    "modified": "2026-11-19",
+    "modified": "2026-12-07",
     "author": "Mike Fullerton",
     "copyright": "2026 Mike Fullerton",
     "license": "MIT",
@@ -66,19 +66,70 @@
       "code-review"
     ]
   },
-  "rule_aliases": {"check-composability-with-subset-runs": "check-isolation-with-subset-runs", "must-be-composable": "should-be-composable", "must-be-deterministic": "should-be-deterministic", "must-be-isolated": "should-be-isolated", "must-isolate-test-vectors": "should-isolate-test-vectors", "must-make-expected-results-deterministic": "should-make-expected-results-deterministic", "must-make-vectors-readable": "should-make-vectors-readable", "pass-clock-and-random-values-in": "should-be-deterministic", "remaining-desiderata-apply-to-generated-code": "keep-vector-steps-few"},
-  "synced": "45d3c4811e684f38",
+  "rule_aliases": {
+    "check-composability-with-subset-runs": "check-isolation-with-subset-runs",
+    "must-be-composable": "should-be-composable",
+    "must-be-deterministic": "should-be-deterministic",
+    "must-be-isolated": "should-be-isolated",
+    "must-isolate-test-vectors": "should-isolate-test-vectors",
+    "must-make-expected-results-deterministic": "should-make-expected-results-deterministic",
+    "must-make-vectors-readable": "should-make-vectors-readable",
+    "pass-clock-and-random-values-in": "should-be-deterministic",
+    "remaining-desiderata-apply-to-generated-code": "keep-vector-steps-few"
+  },
+  "synced": "0a29c903f2d27471",
   "parts": [
-    {"part": "intro"},
-    {"part": "rules", "heading": "Rules", "role": "rules"},
-    {"part": "slots", "heading": "Slots", "role": "slots"},
-    {"part": "keeping-the-properties", "heading": "Keeping the properties", "role": "how-to"},
-    {"part": "examples", "heading": "Examples", "role": "examples"},
-    {"part": "look-for", "heading": "What a reviewer looks for", "role": "review-focus"},
-    {"part": "a-complete-review-must-establish", "heading": "A complete review must establish", "role": "review-bar"},
-    {"part": "a-build-must-establish", "heading": "A build must establish", "role": "build-bar"},
-    {"part": "rationale", "heading": "Rationale", "role": "rationale"},
-    {"part": "references", "heading": "References", "role": "references"},
-    {"part": "history", "heading": "Change History"}
+    {
+      "part": "intro"
+    },
+    {
+      "part": "rules",
+      "heading": "Rules",
+      "role": "rules"
+    },
+    {
+      "part": "slots",
+      "heading": "Slots",
+      "role": "slots"
+    },
+    {
+      "part": "keeping-the-properties",
+      "heading": "Keeping the properties",
+      "role": "how-to"
+    },
+    {
+      "part": "examples",
+      "heading": "Examples",
+      "role": "examples"
+    },
+    {
+      "part": "look-for",
+      "heading": "What a reviewer looks for",
+      "role": "review-focus"
+    },
+    {
+      "part": "a-complete-review-must-establish",
+      "heading": "A complete review must establish",
+      "role": "review-bar"
+    },
+    {
+      "part": "a-build-must-establish",
+      "heading": "A build must establish",
+      "role": "build-bar"
+    },
+    {
+      "part": "rationale",
+      "heading": "Rationale",
+      "role": "rationale"
+    },
+    {
+      "part": "references",
+      "heading": "References",
+      "role": "references"
+    },
+    {
+      "part": "history",
+      "heading": "Change History"
+    }
   ]
 }
