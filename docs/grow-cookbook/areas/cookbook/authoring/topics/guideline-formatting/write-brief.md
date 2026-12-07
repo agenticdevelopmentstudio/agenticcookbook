@@ -294,3 +294,13 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
     - #19, #29, #30, #59, #60 and #63 also mix content, but each mixes only routed rules or gives a reason for every piece. They stand as written.
 - R1.3: rules.md, conv-one-source-per-topic and link-instead-of-repeating: both rules say the guideline SHOULD NOT repeat what existing documentation already says, and both cite w3c-reuse-not-rewrite. link-instead-of-repeating also bundles several requirements in one rule. Fix: either trim the duplicate clause from link-instead-of-repeating so each rule states one practice, or merge the two rules (both are SHOULD, so the merge stays SHOULD) and record the rename.
 - R1.4: rationale.md, "Writing each rule": three bullets repeat others. "Each rule carries its reasons and its evidence, kept apart from it" overlaps "Each rule has its reasons". "A rule is worded so compliance can be judged…" repeats "One clear, verifiable thought" and "Test assertions find gaps". "One home per topic" repeats RFC 7322 reference marking, which the "Normative and informative" bullet already covers. Fix: merge each pair into one bullet and drop the RFC 7322 sentence from "One home per topic".
+
+## Round 2 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none
+
+Disputes so far (disputes.md):
+
+- R1.2 (#36, the "each uniquely referenceable" half only): the practice is supported, so it is carried, not dropped. iso-list-item-unique-identifier ("each list item in a numbered list shall have a unique identifier" where list items are cross-referenced) and w3c-variability-identifier-per-item support a rule being uniquely referenceable, and gf-named-rules carries it ("a unique, readable name by which other text refers to it") with the Rules are named and keep their names rationale bullet. Only the attribution to NASA lacks a source (no nasa-uniquely-referenced claim), and the new text does not repeat that attribution. The author's method forbids dropping a sentence that states a practice the research supports, so lossless.json records the whole sentence as moved to rationale, gf-named-rules and one-requirement-per-rule; its NASA and AGREE II halves are carried as the finding says.
