@@ -203,3 +203,13 @@ Two or more rules of this guideline that require the same practice are written a
 ## Deduped questions
 
 none
+
+## Round 1 findings
+
+Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+- R1.1: `a-build-must-establish.md`, `a-complete-review-must-establish.md`, `what-a-reviewer-looks-for.md`: some bar and review lines carry only part of their rule, so a build or review can pass while the other part is unmet. Every instance:
+    - Build bar, `one-place-for-the-target-date`: the line says only "each target ship date is tracked in one place". It drops the rule's second requirement, that every level of schedule reporting comes from that one schedule (claim `single-schedule-dataset`). Fix: add ", and every level of schedule reporting is drawn from that one schedule".
+    - Build bar, `link-milestones-by-logic-not-fixed-dates`: the line requires logic links but drops "rather than placed by fixed dates, so that the milestone dates are calculated through that logic". Fix: add "and each milestone date is calculated through that logic, not placed by a fixed date".
+    - Build bar, `schedule-has-start-and-finish-milestones`: the line drops "with no work before the start and all of the scope done before the finish". Fix: add "with no work before the start milestone and all of the scope done before the finish milestone".
+    - Complete-review bar, line 10 ("A baseline is kept … is explained"), and the reviewer-focus bullet "A changed milestone date, or a salient schedule change, with no explanation or effect stated": both cover only the salient changes of `document-schedule-changes`. They drop its first requirement, that every change made during statusing is documented. Fix: in the review bar, say "every change made during statusing is documented and every salient one justified with its effect". In the reviewer focus, add "a change made during statusing that is not documented".
