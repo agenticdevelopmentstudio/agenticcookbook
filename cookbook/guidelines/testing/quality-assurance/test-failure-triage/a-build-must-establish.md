@@ -4,7 +4,7 @@
 - `disposition-from-fixed-set`: each disposition is one value of the team's fixed set of classes, in which a bug in the test code is a class apart from a product bug.
 - `never-force-a-verdict`: each failure the evidence does not settle is uncertain.
 - `gather-failure-artifacts-before-classifying`: the log lines, artifacts, history and run results were gathered before the disposition.
-- `evidence-states-what-was-observed`: each verdict keeps what was observed apart from assumption and judgment.
+- `evidence-states-what-was-observed`: each verdict states what was observed and where, with the relevant log lines copied in, apart from assumption and judgment.
 - `bug-names-observed-misbehavior`: each product-bug verdict states the actual against the expected result, the steps that reproduce it and the environment it was seen in.
 - `rerun-on-same-revision-before-calling-flake`: each flake was rerun on the same revision and configuration first.
 - `flake-cites-same-code-history`: each flake verdict cites outcome history on unchanged code.
@@ -20,7 +20,7 @@
 - `verdict-states-confidence-and-its-basis`: each verdict states its confidence, its basis and its gaps, and each uncertain verdict names the missing evidence.
 - `confidence-on-team-scale`: each verdict's confidence is a level of the team's `confidence-scale` whose evidence requirement its evidence meets.
 - `verdict-names-what-would-change-it`: each verdict names what would change it or its uncertainty.
-- `disposition-decides-the-action`: each action taken on a failure follows from its disposition, settled first.
+- `disposition-decides-the-action`: each action taken on a failure, such as filing a bug, marking the test flaky or reverting a culprit, follows from its disposition, settled first.
 - `time-box-solo-investigation`: where used, the solo search for a root cause ended in a request for help when its time ran out.
 - `record-flake-cause-category`: where used, each flake's cause category is recorded.
 - `known-failure-marked-expected-with-reason`: where used, each expected-failure mark carries its reason.

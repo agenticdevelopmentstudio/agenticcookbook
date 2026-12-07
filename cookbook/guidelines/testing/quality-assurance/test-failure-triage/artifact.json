@@ -33,6 +33,7 @@
       "https://playwright.dev/docs/test-retries",
       "https://playwright.dev/docs/trace-viewer-intro",
       "https://playwright.dev/docs/ci-intro",
+      "https://playwright.dev/docs/test-annotations",
       "https://docs.pytest.org/en/stable/explanation/flaky.html",
       "https://docs.pytest.org/en/stable/how-to/skipping.html",
       "https://maven.apache.org/surefire/maven-surefire-plugin/examples/rerun-failing-tests.html",
@@ -58,6 +59,7 @@
       "https://firefox-source-docs.mozilla.org/testing/treeherder-try/index.html",
       "https://firefox-source-docs.mozilla.org/testing/sheriffed-intermittents/index.html",
       "https://wiki.mozilla.org/Sheriffing/How_To/Intermittent_bugs",
+      "https://wiki.mozilla.org/Sheriffing/How_To/Treeherder",
       "https://chromium.googlesource.com/chromium/src/+/refs/tags/112.0.5598.1/docs/sheriff.md",
       "https://chromium.org/chromium-os/developer-library/guides/testing/breakages-and-flakes",
       "https://chromium.googlesource.com/chromium/src.git/+/HEAD/docs/testing/gtest_flake_tips.md",
@@ -77,7 +79,7 @@
     "triggers": []
   },
   "rule_aliases": {"broken-test-kept-apart-from-product-bug": "disposition-from-fixed-set", "environment-cites-cross-test-signal": "environment-verdict-checks-outside-causes", "flake-cites-history-or-race": "flake-cites-same-code-history", "high-confidence-needs-reproduction-and-mechanism": "confidence-on-team-scale", "triage-changes-nothing": "disposition-decides-the-action", "uncertain-names-missing-evidence": "verdict-states-confidence-and-its-basis"},
-  "synced": "adf78c2b4efef9de",
+  "synced": "c363ffcdb5a10f13",
   "parts": [
     {"part": "intro"},
     {"part": "rules", "heading": "Rules", "role": "rules"},

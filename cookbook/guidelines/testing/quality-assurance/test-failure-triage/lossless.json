@@ -269,7 +269,8 @@
     {
       "sentence": "Checks that each verdict's evidence states what was observed and where, apart from inference, with the log lines copied in; that a product-bug verdict names the actual and expected result and where it was seen; that a flake verdict cites same-revision history or a visible race; that an environment verdict cites a signal across unrelated tests or an infrastructure observation; and that a stale-test verdict rests on an intended behavior change and names what the test should assert now.",
       "to": [
-        "what-a-reviewer-looks-for"
+        "what-a-reviewer-looks-for",
+        "evidence-states-what-was-observed"
       ],
       "follows": "spec-rot-names-new-assertion",
       "judged": {
@@ -327,6 +328,43 @@
         "verdict": "pass",
         "note": "The review focus keeps the uncertain verdict naming missing evidence, the basis and gaps of confidence, and confidence within the scale at a level whose evidence requirement the verdict meets.",
         "pin": "ddf59c4d911189e79fe1d34f60b23952a261069d2120543478fef3d82e17ba20"
+      }
+    },
+    {
+      "sentence": "A **spec-rot** verdict is the stale-test disposition, and the *spec* is the failed test.",
+      "to": [
+        "triaging-a-failed-test"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "It says more than the prior quote, which never defines spec-rot as the stale-test disposition or the spec as the failed test; stale-test-distinguished-by-intended-behavior-change and the how-to's Stale test line carry the stale-test disposition, and nothing carries spec as the failed test.",
+        "pin": "95376b00eb07a75426e818d87f660be2876e81696a8d5c5477c644eb30fd1f75"
+      }
+    },
+    {
+      "sentence": "No source requires a stale-test verdict to carry the new assertion, and the name of that disposition is open.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "It says more than the prior quote, which requires the new assertion, while this reports that no source requires it and that the disposition's name is open; the rationale's research notes and disposition-from-fixed-set carry the latter in part, and no part says the name is open.",
+        "pin": "8eff181d22ea0b8432ffdc2559a3f67caf6925793fb9d021d2aa60f9f3b6d05d"
+      }
+    },
+    {
+      "sentence": "In published triage the triager acts on the verdict, filing bugs, disabling tests and reverting culprits, so whether triage changes nothing is open.",
+      "to": [
+        "rationale",
+        "disposition-decides-the-action"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "It says more than the prior quote: that published triage acts on the verdict by filing bugs, disabling tests and reverting culprits, the opposite of the prior; disposition-decides-the-action and revert-the-culprit-first carry filing bugs and reverting, while disabling tests is carried by no rule or part.",
+        "pin": "00a3c8a29bb19e0f6f0a29c48281b82f94fb59e2b37388b7f97a6135f85979b7"
       }
     }
   ],
@@ -453,17 +491,6 @@
       }
     },
     {
-      "sentence": "A **spec-rot** verdict is the stale-test disposition, and the *spec* is the failed test.",
-      "follows": "spec-rot-names-new-assertion",
-      "reason": "It defines spec-rot and spec, terms only spec-rot-names-new-assertion used; the routing returned that rule to the team as unsupported.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "It says more than the prior quote, which never defines spec-rot as the stale-test disposition or the spec as the failed test; stale-test-distinguished-by-intended-behavior-change and the how-to's Stale test line carry the stale-test disposition, and nothing carries spec as the failed test.",
-        "pin": "95376b00eb07a75426e818d87f660be2876e81696a8d5c5477c644eb30fd1f75"
-      }
-    },
-    {
       "sentence": "`suggested_fix` is the part of a stale-test verdict that says what the test should assert now.",
       "follows": "spec-rot-names-new-assertion",
       "reason": "It defines suggested_fix, a term only spec-rot-names-new-assertion used; the routing returned that rule to the team as unsupported.",
@@ -483,39 +510,6 @@
         "verdict": "pass",
         "note": "It only glosses the prior quote's 1-10 confidence (whole number, 1 least, 10 most); no requirement beyond it.",
         "pin": "98b7ec001ca44ff1ff5f332f1d84132260533feac11a3da4c2c9316d11108121"
-      }
-    },
-    {
-      "sentence": "A *site* is a system the team tests, such as a web site or an app.",
-      "follows": "environment-cites-cross-test-signal",
-      "reason": "It defines site, a term only the prior environment-cites-cross-test-signal used (a signal spanning unrelated sites or tests); the routing replaced that rule, which no longer speaks of sites.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "It says more than the prior quote, which does not define a site as a system the team tests such as a web site or an app; no rule or part carries that definition.",
-        "pin": "95e8e688e7e2c9452c29c4b7c6d1544fd41fcf29e4b61a1a6d48fe236673b419"
-      }
-    },
-    {
-      "sentence": "No source requires a stale-test verdict to carry the new assertion, and the name of that disposition is open.",
-      "follows": "spec-rot-names-new-assertion",
-      "reason": "It speaks only of spec-rot-names-new-assertion's support and name, a rule the routing returned to the team as unsupported.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "It says more than the prior quote, which requires the new assertion, while this reports that no source requires it and that the disposition's name is open; the rationale's research notes and disposition-from-fixed-set carry the latter in part, and no part says the name is open.",
-        "pin": "8eff181d22ea0b8432ffdc2559a3f67caf6925793fb9d021d2aa60f9f3b6d05d"
-      }
-    },
-    {
-      "sentence": "In published triage the triager acts on the verdict, filing bugs, disabling tests and reverting culprits, so whether triage changes nothing is open.",
-      "follows": "triage-changes-nothing",
-      "reason": "It speaks only of triage-changes-nothing, whose prior text the routing replaced with disposition-decides-the-action (bp-gitlab-results-decide-action): the classification decides the action.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "It says more than the prior quote: that published triage acts on the verdict by filing bugs, disabling tests and reverting culprits, the opposite of the prior; disposition-decides-the-action and revert-the-culprit-first carry filing bugs and reverting, while disabling tests is carried by no rule or part.",
-        "pin": "00a3c8a29bb19e0f6f0a29c48281b82f94fb59e2b37388b7f97a6135f85979b7"
       }
     }
   ],
@@ -862,7 +856,7 @@
     },
     {
       "sentence": "Xcode repeats a test until its first failure, until its first pass, or a fixed number of times. pytest-rerunfailures, Maven Surefire's `rerunFailingTestsCount` and Gradle's test-retry plugin rerun failures and report a test that passes on a rerun separately as flaky.",
-      "reason": "pg-apple-retry-on-failure and ks-surefire-rerun-flaky support Xcode's retry mode and Surefire's rerunFailingTestsCount, carried in the how-to; no research claim covers pytest-rerunfailures or Gradle's test-retry plugin, so those parts are unsupported.",
+      "reason": "Its supported parts are carried in the how-to's step 3: Xcode's three repetition modes, until the first failure, until the first pass or a fixed number of times (pg-apple-retry-on-failure), and Surefire's rerunFailingTestsCount counting a test that passes on a rerun as flaky (ks-surefire-rerun-flaky); no research claim covers pytest-rerunfailures or Gradle's test-retry plugin and research.json names neither among its sources, so those parts are unsupported and no rule rests on them.",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",

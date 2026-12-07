@@ -1,7 +1,7 @@
 
 This section is informative; every reference below is informative, and none is normative.
 
-- Playwright, *Retries*, *Trace viewer* and *Setting up CI*: https://playwright.dev/docs/test-retries, https://playwright.dev/docs/trace-viewer-intro, https://playwright.dev/docs/ci-intro
+- Playwright, *Retries*, *Trace viewer*, *Setting up CI* and *Annotations*: https://playwright.dev/docs/test-retries, https://playwright.dev/docs/trace-viewer-intro, https://playwright.dev/docs/ci-intro, https://playwright.dev/docs/test-annotations
 - pytest, *How to use skip and xfail* and *Flaky tests*: https://docs.pytest.org/en/stable/how-to/skipping.html, https://docs.pytest.org/en/stable/explanation/flaky.html
 - Maven Surefire, *Rerun failing tests*: https://maven.apache.org/surefire/maven-surefire-plugin/examples/rerun-failing-tests.html
 - Gradle Develocity, *Flaky test detection*: https://docs.develocity.ai/flaky-test-detection/
@@ -20,7 +20,7 @@ This section is informative; every reference below is informative, and none is n
 - Git, *git-bisect*: https://git-scm.com/docs/git-bisect
 - *Flake Aware Culprit Finding*: https://hackthology.com/flake-aware-culprit-finding.html
 - Mozilla, *Bug writing guidelines*: https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html
-- Mozilla sheriffing: https://firefox-source-docs.mozilla.org/testing/treeherder-try/index.html, https://firefox-source-docs.mozilla.org/testing/sheriffed-intermittents/index.html, https://wiki.mozilla.org/Sheriffing/How_To/Intermittent_bugs
+- Mozilla sheriffing: https://firefox-source-docs.mozilla.org/testing/treeherder-try/index.html, https://firefox-source-docs.mozilla.org/testing/sheriffed-intermittents/index.html, https://wiki.mozilla.org/Sheriffing/How_To/Intermittent_bugs, https://wiki.mozilla.org/Sheriffing/How_To/Treeherder
 - Chromium, *Sheriffing*, *Breakages and flakes* and *gtest flake tips*: https://chromium.googlesource.com/chromium/src/+/refs/tags/112.0.5598.1/docs/sheriff.md, https://chromium.org/chromium-os/developer-library/guides/testing/breakages-and-flakes, https://chromium.googlesource.com/chromium/src.git/+/HEAD/docs/testing/gtest_flake_tips.md
 - ISTQB, *Certified Tester Foundation Level Syllabus* v4.0.1: https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf
 - ODNI, *ICD 203 Analytic Standards*: https://www.dni.gov/files/documents/ICD/ICD-203.pdf
