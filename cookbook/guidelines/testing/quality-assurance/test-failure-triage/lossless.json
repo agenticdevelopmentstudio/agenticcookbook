@@ -132,7 +132,8 @@
         "verdict": "fail",
         "note": "flake-cites-same-code-history keeps the MUST, the same-code history and its examples and that seeming intermittent is not a flake verdict, but loses a race visible in the error as an alternative basis; no rule or part carries it (the how-to's Flake line says a race does not stand in for that history, and record-flake-cause-category's concurrency is a MAY label, not a basis).",
         "pin": "721427bf46def7465a0d8813981746b7331d9be2059cc3bc1fc0adcc4343d674"
-      }
+      },
+      "revised": "The race-in-the-error alternative is removed, the same-code history kept: every runner and CI definition the research read makes a flake only differing outcomes on unchanged code (pg-azure-flaky-definition, ks-playwright-flaky-status, ks-surefire-rerun-flaky, ks-develocity-flaky-single-build, ks-trunk-same-commit-detection, ks-buildkite-same-sha, ks-circleci-flaky-same-commit, ev-google-2016-flaky-rate), and bp-gitlab-e2e-sporadic-ambiguous says a race may be application instability rather than test flakiness (production-code causes: ev-google-2017-production-nondeterminism, ev-eck-not-just-tests); no claim makes a race visible in the error a basis for a flake verdict."
     },
     {
       "sentence": "**gather-failure-artifacts-before-classifying**: Before giving a failure a disposition, the triager SHOULD gather the evidence the runner and the CI system keep for it: the relevant log lines and stack trace, the screenshots, trace or video, the test's recent failure history, and the results of the rest of the run. (claims: pg-playwright-trace-on-first-retry, pg-firebase-artifacts, pg-gitlab-failure-history-and-screenshots, pg-xcode-test-report-insights, bp-failure-record-copies-log, ks-rootfinder-compares-pass-fail-logs, pg-android-orchestrator-isolates-crashes)",
@@ -278,7 +279,8 @@
         "verdict": "fail",
         "note": "what-a-reviewer-looks-for keeps the evidence, product-bug, environment (as a check outside the test) and stale-test checks, and the prior quote of spec-rot-names-new-assertion carries naming the new assertion, but the flake check loses a visible race as an alternative basis; no rule or part carries it (the reviewer part now says a flake must not rest on a race alone).",
         "pin": "324ac3db5d067b00bade6c5d63918d6136bae1d0e6da295823ec5ad28729a2bb"
-      }
+      },
+      "revised": "The race-in-the-error alternative is removed, the same-code history kept: every runner and CI definition the research read makes a flake only differing outcomes on unchanged code (pg-azure-flaky-definition, ks-playwright-flaky-status, ks-surefire-rerun-flaky, ks-develocity-flaky-single-build, ks-trunk-same-commit-detection, ks-buildkite-same-sha, ks-circleci-flaky-same-commit, ev-google-2016-flaky-rate), and bp-gitlab-e2e-sporadic-ambiguous says a race may be application instability rather than test flakiness (production-code causes: ev-google-2017-production-nondeterminism, ev-eck-not-just-tests); no claim makes a race visible in the error a basis for a flake verdict."
     },
     {
       "sentence": "Checks that the evidence was gathered and the test rerun on the same revision, in the failing environment, before a flake was called; that a pass on retry was not taken to clear the product; that a new failure's introducing change was sought; that someone is named to triage; and that the triage changed nothing outside its disposition.",
@@ -304,7 +306,8 @@
         "verdict": "fail",
         "note": "flake-cites-same-code-history and its build line keep that each flake verdict cites outcome history on unchanged code, but lose a race in the error as an alternative basis; no rule or part carries it as a basis (the how-to's Flake line now says a visible race does not stand in for that history).",
         "pin": "a9923e34adfe7334a20452ae219daa509f0561b0d82df275d5b1557cffc290ab"
-      }
+      },
+      "revised": "The race-in-the-error alternative is removed, the same-code history kept: every runner and CI definition the research read makes a flake only differing outcomes on unchanged code (pg-azure-flaky-definition, ks-playwright-flaky-status, ks-surefire-rerun-flaky, ks-develocity-flaky-single-build, ks-trunk-same-commit-detection, ks-buildkite-same-sha, ks-circleci-flaky-same-commit, ev-google-2016-flaky-rate), and bp-gitlab-e2e-sporadic-ambiguous says a race may be application instability rather than test flakiness (production-code causes: ev-google-2017-production-nondeterminism, ev-eck-not-just-tests); no claim makes a race visible in the error a basis for a flake verdict."
     },
     {
       "sentence": "**Flake**: the outcome differs on unchanged code; cite the history or the race.",
@@ -316,7 +319,8 @@
         "verdict": "fail",
         "note": "The how-to's Flake line keeps that the outcome differs on unchanged code and to cite that history, but loses citing the race as an alternative basis; no rule or part carries it (the line now says a visible race does not stand in for that history).",
         "pin": "659656b56fd4da7b3ac73d3005cb1997843e8602cbe67f1fc4c3109feffec686"
-      }
+      },
+      "revised": "The race-in-the-error alternative is removed, the same-code history kept: every runner and CI definition the research read makes a flake only differing outcomes on unchanged code (pg-azure-flaky-definition, ks-playwright-flaky-status, ks-surefire-rerun-flaky, ks-develocity-flaky-single-build, ks-trunk-same-commit-detection, ks-buildkite-same-sha, ks-circleci-flaky-same-commit, ev-google-2016-flaky-rate), and bp-gitlab-e2e-sporadic-ambiguous says a race may be application instability rather than test flakiness (production-code causes: ev-google-2017-production-nondeterminism, ev-eck-not-just-tests); no claim makes a race visible in the error a basis for a flake verdict."
     },
     {
       "sentence": "Checks that an uncertain verdict names the missing evidence, that confidence stays within the stated scale and its top values, and that the verdict states the basis and gaps of its confidence.",
