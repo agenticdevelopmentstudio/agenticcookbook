@@ -2,33 +2,34 @@
 
 ## Findings
 
-- `rules.md`, `broken-test-kept-apart-from-product-bug` against `disposition-from-fixed-set`: an unmerged overlap (criteria 5). `disposition-from-fixed-set` already requires a fixed set whose classes cover "a product bug, a bug in the test, …", and with `every-failure-gets-one-disposition` (one class at a time) that already keeps a bug in the test apart from a product bug. `broken-test-kept-apart-from-product-bug` requires the same practice again: a failure caused by the test code gets "a disposition of its own, kept apart from a bug in the application". Both cite `bp-gitlab-broken-test-definition`, `bp-gitlab-failure-labels` and `bp-istqb-anomaly-may-be-other`, and the research marked it `new` only because the old set had no such class ("The listed set of dispositions has no such class"). The rewritten set now includes that class. I checked every other pair that touches a disposition: `stale-test-distinguished-by-intended-behavior-change`, `separate-infrastructure-outcomes-from-test-failures`, `never-force-a-verdict` and `distinguish-broken-from-flaky-by-failure-pattern` each add a condition for when their class applies, so they are not duplicates. This pair is the only instance. Fix: merge `broken-test-kept-apart-from-product-bug` into `disposition-from-fixed-set` at SHOULD (both are SHOULD), for example by saying the set keeps a bug in the test code apart from a bug in the application. Keep the union of their citations. Add `"broken-test-kept-apart-from-product-bug": "disposition-from-fixed-set"` to renames.json and to `rule_aliases`. Remove its lines from `## A complete review must establish` and `## A build must establish`.
-- `rationale.md`, paragraph 1, the sentence "Treeherder, Firebase Test Lab and Trunk each ship a fixed set of outcomes, which is why every failure gets exactly one disposition from a fixed set.": this is the prior rationale's text, carried over word for word from current.md. It rested on the prior claim `ks-treeherder-classification-set`, which is not in this topic's research. No claim in research.json says Treeherder ships a fixed outcome set; its claims are `bp-firefox-regression-or-intermittent` and `bp-firefox-new-failures-all`. Firebase's claim (`pg-firebase-inconclusive-infra`) and Trunk's (`ks-trunk-broken-over-flaky`) are about other things. The sentence also states as settled ("which is why every failure gets exactly one disposition") two rules the research supports only at SHOULD (source fidelity). It is the only rationale sentence with no research behind it. Fix: delete it, or rest the point on the claims the paragraph already cites (GitLab's scoped label from a fixed list, `ks-gitlab-scoped-labels-exclusive`) without saying the practice is required.
-- `intro.md`, last line "A *finding* is one failure's triage verdict.": this definition is left over from the old text. It defined a term that only the retired owner's-text rules used (`triage-changes-nothing`: "No finding files…"). No rule or bar part uses "finding" now. The one remaining use, in how-to step 10 ("write the findings into the failure's issue"), means the triager's investigation notes, not the verdict, so the leftover definition contradicts it (completeness, cross-recipe consistency). Fix: delete the line.
+none
 
 ## Checked
 
-- Every rule ends with exactly one `(claim: …)` or `(claims: …)` citation. Every cited id is a claim in research.json that some verdict names, and no rule cites a `-prior` claim (checked with a script over rules.md).
-- Strength: only `flake-cites-same-code-history` is MUST. None of its nine claims is refuted, and research.md backs MUST on definitional grounds. Every rule that cites a refuted claim is at SHOULD, SHOULD NOT or MAY: `every-failure-gets-one-disposition`, `disposition-from-fixed-set`, `never-force-a-verdict`, `gather-failure-artifacts-before-classifying`, `bug-names-observed-misbehavior`, `broken-test-kept-apart-from-product-bug`, `rerun-on-same-revision-before-calling-flake`, `separate-infrastructure-outcomes-from-test-failures`, `environment-verdict-checks-outside-causes`, `stale-test-distinguished-by-intended-behavior-change`, `revert-the-culprit-first`, `verdict-states-how-reproducible`, `verdict-states-confidence-and-its-basis`, `confidence-on-team-scale` and `verdict-names-what-would-change-it`.
-- The MAY rules (`time-box-solo-investigation`, `record-flake-cause-category`, `known-failure-marked-expected-with-reason`) and the SHOULD NOT `pass-on-retry-does-not-clear-a-bug` match the strengths research.md states.
-- Every `supported` and `new` verdict has a rule, under its own name or its renamed name. A few claims named in verdicts are not cited by any rule: `ev-google-2016-dismissed-as-flaky` (refuted, supports-claim no), `ev-google-2017-one-sixth-production`, `ev-lam-build-rate` and `pg-pytest-flaky-definition`. Under criteria 4 these are not findings, because rule citations are authoritative. Each is context or statistics, not a separate practice.
-- The eight contradicted rules are rewritten from their routed claims at SHOULD, not in their prior words: `every-failure-gets-one-disposition`, `disposition-from-fixed-set`, `evidence-states-what-was-observed`, `bug-names-observed-misbehavior`, `environment-cites-cross-test-signal` → `environment-verdict-checks-outside-causes`, `uncertain-names-missing-evidence` (merged into `verdict-states-confidence-and-its-basis`, both SHOULD) and `triage-changes-nothing` → `disposition-decides-the-action`. Checked against current.md.
-- Unsupported `spec-rot-names-new-assertion` is left out, as routed.
-- Slot: `confidence-scale` is declared in `## Slots`, with the values it can take and the team's earlier setting as an example. `confidence-on-team-scale` names the slot without fixing a value, and the examples use "low" and "moderate" "on the team's confidence-scale" without fixing it either.
-- renames.json and `rule_aliases` in artifact.json agree. They hold five entries, and each target is a rule in `## Rules`.
-- Owner list: there are no real splits and no open questions, and the text settles nothing that belongs to the owner.
-- Frontmatter: the summary is 155 characters and describes the new text. Tags fit the topic, `platforms` is `[]` (the guideline applies to any platform), and the `related` UUIDs match the four sibling links in the intro. The version, modified date and history are left for `cookr bump`.
-- `cookr roles check`: ok, 26 rules, no findings. `## A complete review must establish` lists 1 MUST, 22 SHOULD and 3 MAY rules, 26 in all. `## A build must establish` has one line per rule and no line for anything else.
-- The how-to, examples, reviewer focus and rationale agree with the rules, apart from the two findings above. Examples keep observation apart from inference, state reproducibility and confidence on the team's scale, and name what would change the verdict.
-- Template: the intro, roled Rules, Slots, how-to, examples, reviewer focus, review bar, build bar, rationale, references and Change History parts are all present and in order.
+- `rules.md`, `disposition-from-fixed-set` (changed this round): it now requires that the set "keeps a bug in the test code apart from a bug in the application", which is what `bp-gitlab-broken-test-definition` states ("a bug in the test code itself, not in the application code"). It stays at SHOULD, the strength of both merged rules. Its citations hold the union of both rules' citations (`bp-gitlab-broken-test-definition`, `bp-gitlab-failure-labels` and `bp-istqb-anomaly-may-be-other` were already in it), and every cited claim exists in research.json.
+- `broken-test-kept-apart-from-product-bug` is gone from `rules.md`, `a-complete-review-must-establish.md` and `a-build-must-establish.md`, and no other part (examples, how-to, review focus, rationale) still names it.
+- renames.json and `rule_aliases` in artifact.json both map `broken-test-kept-apart-from-product-bug` to `disposition-from-fixed-set`.
+- `a-build-must-establish.md`, the changed `disposition-from-fixed-set` line ("a bug in the test code is a class apart from a product bug"), matches the rule and is at its strength.
+- `rationale.md`, paragraph 1 (changed this round): the Treeherder, Firebase Test Lab and Trunk sentence is deleted. What remains rests on claims the research holds (GitLab's sorting and scoped labels, Treeherder classifying every new failure, ISTQB's anomaly note), and nothing in it says a SHOULD practice is required. The deleted sentence is recorded in lossless.json with a reason that names the claims.
+- `intro.md`: the definition "A *finding* is one failure's triage verdict." is deleted. The remaining uses of "findings" (how-to step 10 and `disposition-decides-the-action`) mean the investigation notes written into an issue (`bp-gitlab-findings-in-issue-note`), and nothing now contradicts that meaning.
+- Frontmatter `summary` (151 characters), `tags` and `related` still match the guideline; merging the rule changes none of them.
+
+## Rulings
+
+- R1.1: fixed — `broken-test-kept-apart-from-product-bug` is merged into `disposition-from-fixed-set` at SHOULD with the union of their citations, the alias is in renames.json and `rule_aliases`, and its lines are removed from both bars.
+- R1.2: fixed — the unsupported sentence on Treeherder, Firebase Test Lab and Trunk is deleted from rationale paragraph 1, and the paragraph now rests only on cited research.
+- R1.3: fixed — the leftover definition of *finding* is deleted from `intro.md`.
 
 ## Lint
 
-/lint-artifact on test-failure-triage, reading the doc compiled by cookr: Pass 24, Warn 3, Fail 0. RESULT: CLEAN.
-- [WARN] GF-04: there is no `## Compliance` section. The review-bar and build-bar parts fill that role.
-- [WARN] keep-rule-lists-short: the Rules list is longer than the 7-item guidance.
-- [WARN] Change History 1.0.2 names terms (spec-rot, spec, suggested_fix, confidence, site) that the intro no longer defines. Change History is left for `cookr bump`, so this is not a finding.
-`cookr validate` lists no finding for this artifact. Its findings are in the separate artifacts flaky-test-prevention and properties-of-good-tests.
+/lint-artifact on `cookbook/guidelines/testing/quality-assurance/test-failure-triage`, with cookr run as instructed:
+
+- PASS: FM-01 to FM-13 and FM-11a (frontmatter, UUID and index entry, H1, Change History, no placeholder text; all 401 artifacts passed the deterministic link and frontmatter checks).
+- PASS: GF-01, GF-02 and GF-03 (summary paragraph, structured guidance, 25 rules with RFC 2119 keywords that each end with a `(claims: …)` citation), the scope and conformance statement, and the part roles and section order.
+- WARN: GF-04, there is no `## Compliance` section. The build and review bars stand in for it.
+- Pass: 13 | Warn: 1 | Fail: 0. RESULT: CLEAN.
+- The repo-wide `cookr validate` reports failures (`prior-rule-kept`, `undeclared-slot`, `rule-cites-nothing`), but they are all in other guidelines. The rules they name (for example `should-quarant…`, `must-not-ignor…`, `must-treat-int…`, `repeat-new-tes…`, `fail-fast-on-mis…`) are not rules of this artifact.
+
 lint: clean
 
-verdict: fail
+verdict: pass
