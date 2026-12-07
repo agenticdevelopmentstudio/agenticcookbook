@@ -397,3 +397,9 @@ Disputes so far (disputes.md):
 - Lossless, "Every SHOULD rule was checked, and each one the ingredient does not keep is named with the reason given: …" (judged fail, three checks lost): now `follows: [tmpl-approval-fields, template-carries-test-vectors, tmpl-compliance-link-form]`, all three returned unsupported by routing.md (tmpl-approval-fields-prior, template-carries-test-vectors-prior, tmpl-compliance-link-form-prior only), so their checks left with them.
 - Lossless, "Frontmatter first, complete, `type: ingredient`, and the H1 equal to the `title`." (judged fail, "frontmatter first" lost): `follows` now also names `if-section-order` ([if-title-heading, if-type-field, if-section-order]). The routing made the section order the slot `ingredient-section-order`, whose old value, "1. YAML frontmatter" first, returns as the team's setting; no claim in research.json places the frontmatter first, so no rule carries it.
 - Lossless, the two `tmpl-accessibility-options` table sentences (the build line and the base rule): a `revised` entry needs claims that support the change, and none speaks to the section's layout either way, so both are now `dropped` as unsupported in part: the options stay at SHOULD in tmpl-accessibility-options, and only the `| Option | Behavior |` table form, which no claim covers, leaves the rules (How to keep the rules still shows it).
+
+## Round 2 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed. A disputed lossless finding (an `L` id) is recorded in lossless.json in the same turn, never left for a review to accept: a `moved` entry with `follows` when the sentence left with a rule the routing returned or replaced, a `moved` entry with `revised` (its reason naming the claim ids that support the new wording) for a research-backed partial change, or a `dropped` entry whose reason names the claim ids for a removal.
+
+none
