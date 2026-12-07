@@ -1425,8 +1425,11 @@
     },
     {
       "sentence": "Never edit `cookbook/index/triggers.yaml` by hand.",
-      "follows": "trigger-index-not-hand-edited",
-      "reason": "restates trigger-index-not-hand-edited, which the research returned",
+      "follows": [
+        "trigger-index-not-hand-edited",
+        "trigger-index-location"
+      ],
+      "reason": "restates the hand-edit ban of trigger-index-not-hand-edited for the index at the path `cookbook/index/triggers.yaml` that trigger-index-location's prior gives; the research returned both rules (unsupported)",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
@@ -1449,9 +1452,10 @@
       "sentence": "A hand edit to `cookbook/index/triggers.yaml`, or a trigger change committed without the index regenerated.",
       "follows": [
         "trigger-index-not-hand-edited",
-        "regenerate-index-after-change"
+        "regenerate-index-after-change",
+        "trigger-index-location"
       ],
-      "reason": "restates the no-hand-edit and regenerate-index rules the research returned",
+      "reason": "restates the hand-edit ban of trigger-index-not-hand-edited and the regeneration of regenerate-index-after-change, for the index at the path `cookbook/index/triggers.yaml` that trigger-index-location's prior gives; the research returned all three rules (unsupported)",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
@@ -1668,7 +1672,7 @@
     },
     {
       "sentence": "No study backs \"most effective\" for graduated checkpoints, and no source states the proportional-cost rule.",
-      "reason": "\"Most effective\" for graduated checkpoints comes only from escalating-checkpoint-pattern-prior, and a -prior claim is never evidence; fowler-two-stage-pipeline was refuted (trust 46). The rationale already says no source states a proportional-cost rule.",
+      "reason": "The sentence reports what an earlier research run found about the prior text, not a practice: \"most effective\" was a word of escalating-checkpoint-pattern's prior wording (\"The most effective usage is graduated\"), which the rule no longer uses, and no claim of research.json backs it, the escalating-checkpoint-pattern verdict naming only fowler-two-stage-pipeline (refuted, trust 46), git-pre-commit-aborts and git-pre-push-prevents. Its second half is refuted by asvs-levels-increasing-depth and asvs-risk-reduction-vs-effort, which now state checking in step with what is at stake, and check-cost-proportional-to-stakes carries that practice at MAY citing them; no rule of the topic should carry either half.",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
