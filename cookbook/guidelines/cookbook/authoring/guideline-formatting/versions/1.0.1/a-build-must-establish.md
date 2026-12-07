@@ -1,0 +1,61 @@
+
+- `gf-frontmatter-complete`: every required meta field is present.
+- `no-domain-field`: the meta has no `domain` field.
+- `gf-type-field`: `type` is `guideline`.
+- `gf-title-heading`: the first H1 matches the frontmatter `title` exactly.
+- `single-h1`: there is one unique level-1 heading.
+- `no-skipped-heading-levels`: no heading level is skipped.
+- `gf-summary-statement`: a summary statement appears immediately after the H1.
+- `summary-complete-in-itself`: the summary is a concise overview that stands without the body.
+- `summary-leads-with-most-important`: the summary puts the most important information first.
+- `conformance-and-scope-statement`: the guideline says what following it requires.
+- `guideline-defines-scope`: the guideline defines its scope.
+- `scope-holds-no-requirements`: the scope statement holds no requirement.
+- `gf-structured-guidance`: the requirements are written in one consistent style that sets them apart.
+- `guidance-in-discrete-components`: the guidance is in bulleted lists, tables or subsections.
+- `list-items-share-one-structure`: the items of each list share one structure where possible.
+- `keep-rule-lists-short`: each list has at least two and, where possible, no more than seven items.
+- `key-rules-identifiable`: the key rules are easy to find.
+- `gf-rfc-keywords`: requirements use RFC 2119 keywords, in bold or uppercase when normative.
+- `normative-keywords-only-where-required`: each keyword is used only where an obligation is required.
+- `keywords-impose-no-method`: no keyword imposes a method that is not required.
+- `gf-named-rules`: every bullet in a `rules` part is a named rule with a unique kebab-case name and an RFC 2119 keyword.
+- `conv-named-rules`: each rule can be referenced uniquely by its name.
+- `one-requirement-per-rule`: each rule expresses one thought.
+- `rule-specific-and-unambiguous`: each rule is specific and unambiguous.
+- `rules-are-verifiable`: compliance with each rule can be evaluated.
+- `rule-in-standardized-form`: each rule is in the standard form and states precisely the action it requires.
+- `rule-states-when-it-applies`: each rule states the circumstances in which it applies.
+- `rule-has-rationale`: each rule has a rationale with its assumptions and its evidence.
+- `conv-rationale-to-references`: rationale sits in a bounded rationale part, not in the rules' bullets.
+- `stable-rule-identifiers`: rule names are unchanged across revisions.
+- `no-positional-rule-identifiers`: no rule is identified by its position.
+- `gf-roled-parts`: every part but the intro and the history has a role from the list, the four required roles are present, and no `routes` or `hosts/` is set.
+- `conv-roled-parts`: each part is labelled with the form of documentation it holds.
+- `informative-part-says-so`: each informative part says so at its start.
+- `mark-normative-and-informative`: normative content is told apart from informative content.
+- `informative-text-not-normative-sounding`: no informative part uses language that sounds normative.
+- `examples-are-non-normative`: no example, diagram or note is normative.
+- `references-marked-normative-or-informative`: each reference is marked normative or informative.
+- `conv-roled-artifact-complete`: every other part has a role, each rule is named, and no `routes` or `hosts/` is set.
+- `conv-role-values`: every `role` is one of the listed values, and the intro and history carry none.
+- `conv-no-roles-under-reviewing`: no roled artifact is under `guidelines/reviewing/`, and no ingredient or recipe is roled.
+- `conv-four-skills`: a roled artifact compiles to the builder, build-verifier, reviewer and review-verifier skills.
+- `conv-skill-names`: the compiled skills are named as documented, and no two artifacts' skills share a name.
+- `conv-legacy-keeps-working`: unroled artifacts compile as before, and unresearched ones are listed in `cookbook/research-exempt.json`.
+- `gf-research-folder`: `research/research.json` and `research/research.md` are present in the documented shape, and every cited claim is named by a verdict.
+- `gf-rule-cites-research`: each named rule ends with one citation of claims in `research/research.json`.
+- `conv-research-cited`: each rule links explicitly to its evidence.
+- `conv-one-source-per-topic`: the guideline does not repeat what existing documentation says.
+- `link-instead-of-repeating`: material held in another document is linked to, not copied in.
+- `gf-change-history`: the file ends with a `## Change History` table with Version, Date, Author and Summary columns.
+- `change-history-entry-per-version`: every version has an entry.
+- `change-history-explains-changes`: each entry explains or links to its significant changes.
+- `change-history-dates-each-version`: each version's date is shown.
+- `change-history-newest-first`: the latest version comes first.
+- `change-history-not-commit-log`: no entry is a commit-log diff.
+- `released-versions-immutable`: no released version's content is modified.
+- `gf-compliance-section`: a `## Compliance` section, where present, lists evaluated compliance checks and their status.
+- `gf-triggers-field`: `triggers` is present, a YAML list of names from the trigger guide, or `[]`.
+- `check-guidelines-automatically`: the guideline's structure is checked by tools as code is.
+

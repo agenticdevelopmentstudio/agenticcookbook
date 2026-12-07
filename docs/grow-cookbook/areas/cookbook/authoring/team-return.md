@@ -26,6 +26,33 @@ edited by hand.
 - **tune-recall-first** (unsupported): "Tuning trigger selection SHOULD raise recall first and then improve precision, because the two usually move in opposite directions."
   - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/activity-triggers/rules.md`
 
+## guideline-formatting — `guidelines/cookbook/authoring/guideline-formatting`
+
+- **conv-four-skills** (unsupported): "A roled artifact MUST compile as follows: It compiles to four skills, each the intro plus the parts of its roles: | Skill | Roles | Name | |---|---|---| | builder | `rules`, `how-to`, `examples` | `<use-case>-<tail>` | | build-verifier | `build-bar` | `verifying-build-<tail>` | | reviewer | `rules`, `review-focus` | `reviewing-<tail>` | | review-verifier | `review-bar` | `verifying-review-<tail>` |"
+  - from: `git:b37bf7e88b235f11a88fdb7b91718061e31b00bd:cookbook/guidelines/cookbook/authoring/guideline-formatting/rules.md`
+- **conv-legacy-keeps-working** (unsupported): "The cookbook MUST keep this true: An artifact written before this design keeps working as it is: an unroled artifact compiles as it always did, and one with no research is listed in `cookbook/research-exempt.json` until its research is written."
+  - from: `git:b37bf7e88b235f11a88fdb7b91718061e31b00bd:cookbook/guidelines/cookbook/authoring/guideline-formatting/rules.md`
+- **conv-no-roles-under-reviewing** (unsupported): "Roles MUST be placed as follows: A guideline with roles may live under any use-case folder but `guidelines/reviewing/`, which is folded into each topic and never roled; a principle may carry roles too, an ingredient or a recipe never."
+  - from: `git:b37bf7e88b235f11a88fdb7b91718061e31b00bd:cookbook/guidelines/cookbook/authoring/guideline-formatting/rules.md`
+- **conv-roled-artifact-complete** (unsupported): "A roled artifact gives every other part a role, names each rule in its `rules` parts (`- **kebab-name**: … MUST|SHOULD|MAY …`), and sets no `routes` and no `hosts/`. `cookr validate` lists what is wrong."
+  - from: `git:b37bf7e88b235f11a88fdb7b91718061e31b00bd:cookbook/guidelines/cookbook/authoring/guideline-formatting/rules.md`
+- **conv-skill-names** (unsupported): "The compiled skills MUST be named as follows: The builder keeps the name the artifact would have unroled; the other three replace only its use case: `guidelines/planning/data/t` gives `planning-data-t` and `reviewing-data-t`, and `principles/t`, which has no use case, keeps its type: `principle-t` and `reviewing-principle-t`. Two artifacts whose skills would share a name, after a long name is cut to the hosts' limit, are refused, each naming the other."
+  - from: `git:b37bf7e88b235f11a88fdb7b91718061e31b00bd:cookbook/guidelines/cookbook/authoring/guideline-formatting/rules.md`
+- **gf-change-history** (slot `change-history-format`, the team's setting): "The file MUST end with a `## Change History` section containing a table with columns: Version, Date, Author, Summary."
+  - from: `git:b37bf7e88b235f11a88fdb7b91718061e31b00bd:cookbook/guidelines/cookbook/authoring/guideline-formatting/rules.md`
+- **gf-compliance-section** (unsupported): "The guideline MAY include a `## Compliance` section listing evaluated compliance checks and their status. This is recommended when the guideline is referenced by compliance checks in other categories. **Applies when:** the guideline is referenced by one or more compliance check definitions."
+  - from: `git:b37bf7e88b235f11a88fdb7b91718061e31b00bd:cookbook/guidelines/cookbook/authoring/guideline-formatting/rules.md`
+- **gf-frontmatter-complete** (slot `required-meta-fields`, the team's setting): "All required meta fields (the frontmatter of the compiled doc) MUST be present per `guide/introduction/conventions.md`: id, title, type, version, status, language, created, modified, author, copyright, license, summary, platforms, tags, depends-on, related and references."
+  - from: `git:b37bf7e88b235f11a88fdb7b91718061e31b00bd:cookbook/guidelines/cookbook/authoring/guideline-formatting/rules.md`
+- **gf-research-folder** (slot `research-record-layout`, the team's setting): "The guideline MUST keep the research it was written from in `research/` in its folder: `research/research.json`, in the shape of the research-results document (`guidelines/researching/evidence/research-results-document`), and `research/research.md`, the same, readable, under the four question headings in this order: `## Best practices`, `## Known solutions`, `## Platform guidelines`, `## The expert's view`."
+  - from: `git:b37bf7e88b235f11a88fdb7b91718061e31b00bd:cookbook/guidelines/cookbook/authoring/guideline-formatting/rules.md`
+- **gf-triggers-field** (unsupported): "The `triggers` field SHOULD be present in guideline frontmatter. It MUST be a YAML list of trigger names from the canonical taxonomy defined in `introduction/trigger-guide.md`. Empty list `[]` is acceptable for guidelines not yet classified. **Applies when:** always."
+  - from: `git:b37bf7e88b235f11a88fdb7b91718061e31b00bd:cookbook/guidelines/cookbook/authoring/guideline-formatting/rules.md`
+- **gf-type-field** (unsupported): "The `type` field MUST be `guideline`."
+  - from: `git:b37bf7e88b235f11a88fdb7b91718061e31b00bd:cookbook/guidelines/cookbook/authoring/guideline-formatting/rules.md`
+- **no-domain-field** (unsupported): "The meta MUST NOT carry a `domain` field."
+  - from: `git:b37bf7e88b235f11a88fdb7b91718061e31b00bd:cookbook/guidelines/cookbook/authoring/guideline-formatting/rules.md`
+
 ## principle-formatting — `guidelines/cookbook/authoring/principle-formatting`
 
 - **pf-brevity** (slot `principle-body-line-cap`, the team's setting): "Principles SHOULD be concise. The body (excluding frontmatter and Change History) SHOULD NOT exceed ~50 lines. Principles are philosophical anchors, not exhaustive guides — detailed guidance belongs in guidelines."
