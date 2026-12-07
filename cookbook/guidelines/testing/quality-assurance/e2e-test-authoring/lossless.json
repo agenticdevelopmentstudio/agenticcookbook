@@ -1402,17 +1402,6 @@
         "note": "The sentence says only what the prior quote says: the rationale names the feature doc, plan or commit the new assertion derives from.",
         "pin": "336709073b6a21ef3a255014df40432aa5c813e74cb0f5b2445360a3d4988d22"
       }
-    },
-    {
-      "sentence": "The rule `rationale-names-what-makes-assertion-correct` keeps its prior text, which makes an untraced rationale a fail; no source makes it one, and whether it stays a MUST or becomes a SHOULD is the owner's decision.",
-      "follows": "rationale-names-what-makes-assertion-correct",
-      "reason": "It restates rationale-names-what-makes-assertion-correct's prior MUST text and leaves its strength to the owner; the research contradicted that rule and this run replaced it from pg-istqb-traceability (refuted in part by the second check, so no MUST), as rationale-cites-assertion-source at SHOULD.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Beyond the prior quote it says no source makes an untraced rationale a fail (rationale carries that) and that MUST versus SHOULD is the owner's decision (nothing carries it).",
-        "pin": "a4c6192265da5442344a8c2f42e7ce07ee490a47cc2b3fde76d9f2cf5cde5617"
-      }
     }
   ],
   "dropped": [
@@ -1825,6 +1814,10 @@
         "note": "True: research.json holds no Espresso-Intents or UI Automator clear-data claim; idling resources and Compose finders are in writing-a-spec.",
         "pin": "ab33f3a0faa36d06136c5305c5a66ddf2eab7470fae86bd03d66bb3068529388"
       }
+    },
+    {
+      "sentence": "The rule `rationale-names-what-makes-assertion-correct` keeps its prior text, which makes an untraced rationale a fail; no source makes it one, and whether it stays a MUST or becomes a SHOULD is the owner's decision.",
+      "reason": "It is the guideline's own process: it reports that a rule kept its prior text and that its strength was a question left to the owner. Both are history this run answered: research.json gives rationale-names-what-makes-assertion-correct the verdict contradicted, so the routing replaced it from pg-istqb-traceability rather than keep its prior text, and the owner list holds no real split and no open question, so its strength is not the owner's decision; pg-istqb-traceability was refuted in part by the second check, so it carries no MUST, and rationale-cites-assertion-source states the practice at SHOULD. That no source makes an untraced rationale a fail is carried in rationale. The sentence states no practice of its own."
     }
   ],
   "retargets": [
