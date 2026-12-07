@@ -2,16 +2,15 @@
 - `identify-dependencies-during-planning`: the dependencies were identified in planning, jointly with the people who plan and engineer the work and across the teams involved, likely ones included.
 - `map-internal-and-external-dependencies`: every dependency the work waits on is defined, internal and external ones alike.
 - `test-assumed-dependency`: each assumed delivery was tested until it is stated as who delivers what, by which date, for what.
-- `dependency-has-type-and-status`: every dependency has a type, from the team's `dependency-type-vocabulary`, a source, a specification, a timeline and a status.
+- `dependency-has-type-and-status`: every dependency has a type, from the team's `dependency-type-vocabulary`, a source, a specification and a status.
 - `keep-one-source-of-truth-for-a-dependency`: each dependency's data is held in one place, linked by one link type.
 - `dependency-owner-agreed-on-both-sides`: each dependency has one agreed, accountable owner on the side that needs it.
 - `dependency-confirmed-by-other-side`: each dependency's supplier was consulted and agreed to it before the team relied on it.
 - `dependency-has-need-by-date`: each dependency carries a need-by date.
 - `need-by-date-agreed-with-source`: each need-by date was agreed with the dependency's source as achievable.
 - `dependency-status-values`: each status comes from the team's `dependency-status-vocabulary`.
-- `track-dependency-availability-and-status`: each dependency's progress and status are monitored for its whole life.
-- `review-dependencies-at-regular-points`: the dependencies are reviewed at the team's `dependency-review-cadence`.
-- `stale-status-is-a-signal`: a dependency whose status update is overdue is visibly marked as overdue.
+- `review-dependencies-at-regular-points`: each dependency's progress and status are monitored from agreement to fulfilment at the team's `dependency-review-cadence`, and changes to it are controlled.
+- `stale-status-is-a-signal`: where used, a dependency whose status update is overdue is visibly marked as overdue.
 - `include-dependencies-in-status-reports`: progress reports cover the dependencies' risks, issues and needed decisions.
 - `report-dependency-changes`: each change or delay to a dependency reached those delivering it and those it affects.
 - `close-dependency-when-delivery-accepted`: where used, the closed dependency's input had been received and accepted.

@@ -19,6 +19,13 @@
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     },
     {
+      "sentence": "`track-dependency-availability-and-status`: each dependency's status is tracked for its whole life.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "reason": "'what-a-reviewer-looks-for' holds 57% of its content words; at least 80% needed"
+    },
+    {
       "sentence": "`stale-status-is-a-signal`: a dependency whose status update is overdue is treated as stale, and its status is reconciled before it is relied on again.",
       "dropped": "Research claim linear-update-staleness (refuted in part by the second check) holds only that an overdue update is marked; it does not say the status is reconciled before it is relied on again, so that part is unsupported.",
       "unjudged": true,
@@ -71,6 +78,14 @@
       "dropped": "It describes the guideline's own history and process (the prior version's MUST rules, the owner's decision and the routing), not a practice.",
       "unjudged": true,
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "No source fixes a type vocabulary, a status vocabulary, a review cadence or an escalation threshold, so each is a slot; PRINCE2 sets its tolerances per project and stage and gives only examples.",
+      "to": [
+        "rationale",
+        "slots"
+      ],
+      "reason": "the matched clause drops its negation (in 'so the type vocabulary is a slot too.') | the word(s) 'only' (in 'GovS 002 and PRINCE2 set escalation by tolerances that the levels above fix per project')"
     },
     {
       "sentence": "The advice to plan for a late, broken or incomplete delivery rests on one Microsoft engineer's account from 2008, which notes that most teams assume the opposite; a second check found its quote does not hold the advice to scout the delivery through intermediate drops, so the rule leaves that out and stands at SHOULD only.",
@@ -175,6 +190,20 @@
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     },
     {
+      "sentence": "**track-dependency-availability-and-status**: A team SHOULD keep tracking each dependency's status throughout the project lifecycle (claims: manage-dependencies-throughout-lifecycle, raid-entry-owner-due-date-status, tracker-health-on-track-at-risk-off-track)",
+      "to": [
+        "track-dependency-availability-and-status"
+      ],
+      "reason": "'track-dependency-availability-and-status' holds 73% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "**review-dependencies-at-regular-points**: A team SHOULD review its dependencies at the regular points its `dependency-review-cadence` sets (claims: review-dependencies-regularly, kanban-guide-unblock-and-review, linear-update-reminders-and-staleness)",
+      "to": [
+        "review-dependencies-at-regular-points"
+      ],
+      "reason": "the matched clause drops its SHOULD (in 'at the points its `dependency-review-cadence` sets')"
+    },
+    {
       "sentence": "**stale-status-is-a-signal**: A dependency whose status update is overdue SHOULD be treated as a sign that its record is stale, and its status reconciled before the record is relied on again (claim: linear-update-reminders-and-staleness)",
       "dropped": "Prior rule wording. Research claim linear-update-staleness (refuted in part by the second check) holds only that an overdue update is marked; it does not say the status is reconciled before the record is relied on again.",
       "unjudged": true,
@@ -203,6 +232,15 @@
       "dropped": "Prior slot wording. The RAID-log statuses Monitoring, In review, In progress and Blocked rest on the Atlassian articles, which research.json lists as unreadable, and no claim requires the list to be short or to hold a blocked value.",
       "unjudged": true,
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Checks that statuses come from a short preset list that can mark a dependency blocked, that each status is tracked for the dependency's whole life and reviewed at regular points, at the team's `dependency-review-cadence`, that dependencies appear in the normal status reports and their changes reach the people affected, and that no status is stale.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "intro",
+        "stale-status-is-a-signal"
+      ],
+      "reason": "['what-a-reviewer-looks-for', 'intro', 'stale-status-is-a-signal'] holds 79% of its content words; at least 80% needed"
     }
   ],
   "obsolete": [],
@@ -222,6 +260,13 @@
       ]
     },
     {
+      "sentence": "`dependency-has-type-and-status`: every dependency has a type, from the team's `dependency-type-vocabulary`, a source, a specification, a timeline and a status.",
+      "to": [
+        "a-build-must-establish",
+        "dependency-has-need-by-date"
+      ]
+    },
+    {
       "sentence": "`dependency-owner-agreed-on-both-sides`: each dependency has an agreed owner of its management actions.",
       "to": [
         "dependency-owner-agreed-on-both-sides"
@@ -238,12 +283,6 @@
       "to": [
         "slots",
         "rationale"
-      ]
-    },
-    {
-      "sentence": "`track-dependency-availability-and-status`: each dependency's status is tracked for its whole life.",
-      "to": [
-        "what-a-reviewer-looks-for"
       ]
     },
     {
@@ -649,18 +688,6 @@
       ]
     },
     {
-      "sentence": "**track-dependency-availability-and-status**: A team SHOULD keep tracking each dependency's status throughout the project lifecycle (claims: manage-dependencies-throughout-lifecycle, raid-entry-owner-due-date-status, tracker-health-on-track-at-risk-off-track)",
-      "to": [
-        "track-dependency-availability-and-status"
-      ]
-    },
-    {
-      "sentence": "**review-dependencies-at-regular-points**: A team SHOULD review its dependencies at the regular points its `dependency-review-cadence` sets (claims: review-dependencies-regularly, kanban-guide-unblock-and-review, linear-update-reminders-and-staleness)",
-      "to": [
-        "review-dependencies-at-regular-points"
-      ]
-    },
-    {
       "sentence": "**include-dependencies-in-status-reports**: Dependencies SHOULD be included in the team's standard status reports (claim: communicate-dependency-changes)",
       "to": [
         "include-dependencies-in-status-reports"
@@ -773,14 +800,6 @@
         "what-a-reviewer-looks-for",
         "dependency-has-type-and-status"
       ]
-    },
-    {
-      "sentence": "Checks that statuses come from a short preset list that can mark a dependency blocked, that each status is tracked for the dependency's whole life and reviewed at regular points, at the team's `dependency-review-cadence`, that dependencies appear in the normal status reports and their changes reach the people affected, and that no status is stale.",
-      "to": [
-        "what-a-reviewer-looks-for",
-        "intro",
-        "stale-status-is-a-signal"
-      ]
     }
   ],
   "unused": [],
@@ -792,7 +811,7 @@
   "counts": {
     "verbatim": 0,
     "reworded_judged": 0,
-    "reworded_unjudged": 92,
+    "reworded_unjudged": 89,
     "judged_fail": 0,
     "stale": 0,
     "obsolete_judged": 0,
