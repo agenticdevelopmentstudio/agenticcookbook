@@ -7,76 +7,56 @@
   "missing": [],
   "failures": [
     {
-      "sentence": "The four rules kept as the owner's text use their own terms.",
-      "dropped": "Guideline history: it describes the four rules the previous run kept as the owner's text (each-selection-justified-by-diff, every-changed-path-accounted-for, fail-closed-is-stated, reasoning-cites-diff-contents), which the research contradicted and the routing replaced; no rule of the topic keeps those terms.",
-      "unjudged": true,
-      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+      "sentence": "A selection is judged first on safety, selecting every affected test, and then on precision, selecting no unaffected one.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Rationale keeps safety and precision as the two axes but loses the order 'judged first on safety ... then on precision'; no rule or part states that safety comes before precision (fail-closed-when-unsure carries only its consequence for unsure changes).",
+        "pin": "d9019af27a141c723206a5a88db9cf9c8a79998b943d674940861b116a361f82"
+      },
+      "reason": "judged fail by independent judge (opus): Rationale keeps safety and precision as the two axes but loses the order 'judged first on safety ... then on precision'; no rule or part states that safety comes before precision (fail-closed-when-unsure carries only its consequence for unsure changes)."
     },
     {
-      "sentence": "Nx's and Pants' lockfile defaults show how tools treat a shared input they cannot trace; Pants' documentation states it as a limit of its own tool, and the research holds the claim at reduced trust.",
-      "dropped": "Claim pants-lockfile-change-all-users, which the sentence rests on, is held at trust 78 (owner documentation, independent of Nx), which refutes 'the research holds the claim at reduced trust', and its quote states the lockfile behaviour, not a limit Pants' documentation states of its own tool, which leaves that clause unsupported. The practice it illustrates, a shared input the tool cannot trace selecting everything, is carried by fail-closed-when-unsure (citing nx-lockfile-affects-every-task and pants-lockfile-change-all-users), How-to step 6 and the Rationale's lockfile sentence.",
-      "unjudged": true,
-      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+      "sentence": "At Meta it marked tests as impacted more often than necessary; at Google only 63K of 5.5 million affected test targets ever failed over 500K changes in a month (Memon et al., ICSE-SEIP 2017).",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Rationale keeps Meta over-selecting and 63K of 5.5 million affected tests failing, but loses the sample 'over 500K changes in a month' (and 'test targets' becomes 'tests'); no rule or part carries it, and the entry is not marked revised although tap-affected-tests-rarely-fail gives only 'a time period'.",
+        "pin": "5d6a21cdf79a21b04e3d233a237e2e533fe134e5d91f7f02776f34b64c84ca50"
+      },
+      "reason": "judged fail by independent judge (opus): Rationale keeps Meta over-selecting and 63K of 5.5 million affected tests failing, but loses the sample 'over 500K changes in a month' (and 'test targets' becomes 'tests'); no rule or part carries it, and the entry is not marked revised although tap-affected-tests-rarely-fail gives only 'a time period'."
     },
     {
-      "sentence": "Four of the selecting sources keep a full run behind the subset: Microsoft recommends a periodic full run as the means to regulate selection, Launchable advises a later full run and keeping the nightly one, Develocity concedes that predictive selection trades comprehensiveness for speed and pairs it with a remaining-tests mode, and Mill's author runs a heuristic-free suite after merge.",
-      "dropped": "Claims mill-folder-based-selection-not-enough and mill-module-graph-granularity, the only Mill claims, say nothing of a heuristic-free run after merge, which leaves 'Mill's author runs a heuristic-free suite after merge' unsupported; and 'Four of the selecting sources' is no longer the count, since aws-full-suite-runs-asynchronously and meta-stabilization-runs-all-tests add AWS and Meta. The supported sources (Microsoft, Launchable, Develocity) are carried by run-the-full-suite-periodically and the Rationale's full-run sentence.",
-      "unjudged": true,
-      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+      "sentence": "Google's churn rules out running every affected target per change, so TAP batches consecutive commits into milestones, cut as often as compute allows, and runs every target affected since the previous one; batching is an option for a team whose change rate rules out per-change runs, and it is a MAY because the research shows it at Google alone.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Rationale keeps batching into milestones, running every target affected since the previous one and the MAY reason, but replaces 'cut as often as compute allows' with 'cut by heuristics that weigh delay against fresh results'; no rule or part carries the old cadence, and the change is not marked revised (tap-milestones-batch-commits supports the new wording).",
+        "pin": "4387a9b683d32b42efa7eff34d897d2fdc27dba031dabdb63e31e85ad0f6fb76"
+      },
+      "reason": "judged fail by independent judge (opus): Rationale keeps batching into milestones, running every target affected since the previous one and the MAY reason, but replaces 'cut as often as compute allows' with 'cut by heuristics that weigh delay against fresh results'; no rule or part carries the old cadence, and the change is not marked revised (tap-milestones-batch-commits supports the new wording)."
     },
     {
-      "sentence": "Hammant mentions a nightly all-tests job only as something teams might choose and criticises it as delaying bad news; the research holds that claim at low trust.",
-      "dropped": "Claim hammant-nightly-all-tests quotes only 'Teams might choose to have CI jobs that use a smaller suite per commit, and then also a nightly build job that runs all tests', which leaves 'criticises it as delaying bad news' unsupported; the nightly all-tests job it does support is carried by run-the-full-suite-periodically and the Rationale's Hammant sentence.",
-      "unjudged": true,
-      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
-    },
-    {
-      "sentence": "Apple's guidance is to run one target's tests while working and the full umbrella scheme before integrating.",
-      "dropped": "Claim apple-test-plans-subset-and-full, the only Apple claim, supports running the complete umbrella scheme before integrating, carried by run-the-full-suite-periodically, How-to step 9 and the Rationale's Apple sentence; it leaves 'run one target's tests while working' unsupported.",
-      "unjudged": true,
-      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
-    },
-    {
-      "sentence": "Launchable and Meta retrain their learned models on recent results.",
-      "dropped": "No Launchable claim says Launchable retrains its model (launchable-model-inputs says only that a model is not a simple mapping of files to tests), which leaves Launchable's retraining unsupported; Meta's retraining is carried by retrain-a-learned-selector and the Rationale, citing meta-retrain-weekly and meta-blog-retrain-regularly.",
-      "unjudged": true,
-      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
-    },
-    {
-      "sentence": "No source gives a window or a cadence (Develocity says \"recently\", Azure TIA \"previously\" and Meta \"regularly\", none with a number), so the rules leave the window and the cadence to the team and ask that it state and record them.",
-      "dropped": "Claim meta-retrain-weekly refutes 'none with a number': Meta retrains weekly, and develocity-model-updated-each-scan gives Develocity's cadence as every Build Scan. That no source fixes a window, and that the window and the cadence are the team's to set, is carried by the slots recent-test-window and selector-retraining-cadence and the Rationale's sentence beginning 'No source fixes a window or a cadence'.",
-      "unjudged": true,
-      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
-    },
-    {
-      "sentence": "The four rules kept as the owner's text are kept at must-hold strength, which the research could not support.",
-      "dropped": "Guideline history: it records the strength the previous run gave the four rules kept as the owner's text (each-selection-justified-by-diff, every-changed-path-accounted-for, fail-closed-is-stated, reasoning-cites-diff-contents), all four since contradicted by the research and replaced by the routing; no MUST rule remains.",
-      "unjudged": true,
-      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
-    },
-    {
-      "sentence": "Left to the owner: the cadence and place of the full run; whether predictive selection may gate a merge on its own; whether the four checks keep their strength; whether a test selected for a reason outside the diff counts as justified; which file classes a team may declare unable to affect tests, and who approves that list; and which shared inputs select everything.",
-      "dropped": "Guideline process: it lists questions left to the owner, each now answered by the research and the routing (owner-list.md has no open question): the full run is run-the-full-suite-periodically, predictive selection is bounded by optimize-execution-before-predictive-selection and keep-security-tests-out-of-predictive-exclusion, the four checks were replaced, tests selected outside the diff are always-select-new-changed-and-failing-tests, and shared inputs are carried by fail-closed-when-unsure.",
-      "unjudged": true,
-      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
-    },
-    {
-      "sentence": "Pants: `--changed-since` runs only the directly changed files unless `--changed-dependents` adds the targets that depend on them.",
-      "dropped": "No claim of the research supports Pants' `--changed-since` running only the directly changed files: claim pants-changed-dependents quotes only `--changed-dependents=direct` or `--changed-dependents=transitive`, which How-to step 4 carries as adding the direct or transitive dependents of what changed.",
-      "unjudged": true,
-      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
-    },
-    {
-      "sentence": "This guideline does not yet settle which shared inputs select everything (lockfiles, build and CI configuration, toolchains, shared fixtures); the tools differ.",
-      "dropped": "An answered question: the routing settled which shared inputs select everything (owner-list.md has no open question), and fail-closed-when-unsure now carries it, citing nx-lockfile-affects-every-task, pants-lockfile-change-all-users, bazel-diff-hashes-all-inputs and hammant-resource-files-unmapped; How-to step 6 names the lockfile and resource-file cases.",
-      "unjudged": true,
-      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
-    },
-    {
-      "sentence": "Keep a full run behind the subset, later in the pipeline or on a schedule: Azure TIA's configured periodic full run, Launchable's later and nightly full runs, Develocity's remaining-tests mode in nightly and pre-release stages, Mill's heuristic-free run after merge, Xcode's umbrella scheme before integrating.",
-      "dropped": "Claims mill-folder-based-selection-not-enough and mill-module-graph-granularity, the only Mill claims, leave 'Mill's heuristic-free run after merge' unsupported; the other full runs it lists (Azure TIA, Launchable, Develocity, Xcode's umbrella scheme) are carried by How-to step 9 and run-the-full-suite-periodically.",
-      "unjudged": true,
-      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+      "sentence": "No source speaks to judgments resting on commit messages or branch names, and path-based mapping (Nx inputs, GitHub Actions path filters, Android TEST_MAPPING) is the platform norm.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Rationale keeps that no source speaks to judgments on commit messages or branch names, but loses 'path-based mapping (Nx inputs, GitHub Actions path filters, Android TEST_MAPPING) is the platform norm', now only that path-selecting sources select by pattern, with Nx inputs dropped; no rule or part carries it.",
+        "pin": "dc2ab7b3606ee25f619dc2a01f2e1284033aae15c8f703083f073a6621eda084"
+      },
+      "reason": "judged fail by independent judge (opus): Rationale keeps that no source speaks to judgments on commit messages or branch names, but loses 'path-based mapping (Nx inputs, GitHub Actions path filters, Android TEST_MAPPING) is the platform norm', now only that path-selecting sources select by pattern, with Nx inputs dropped; no rule or part carries it."
     }
   ],
   "obsolete": [],
@@ -85,63 +65,123 @@
       "sentence": "`fail-closed-when-unsure`: each changed path the selection was unsure of has every test it might affect included, and each change of unknown reach selected every test.",
       "to": [
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-build-must-establish's fail-closed-when-unsure line keeps both clauses: each unsure path includes every test it might affect and each change of unknown reach selects every test.",
+        "pin": "4a6f0d097dd30c147720005fec61dcf8169da209b8ef17131ea77bf27b41ea2d"
+      }
     },
     {
       "sentence": "`shared-inputs-select-everything`: each change to an untraceable shared input selected every test that may use it.",
       "to": [
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-build-must-establish's fail-closed-when-unsure line now carries it: each change to an untraceable shared input selected every test that may use it.",
+        "pin": "91c12eeef704cb451cbe999a162ce543f6169a636c9af1ac785e897b61bd4526"
+      }
     },
     {
       "sentence": "`select-by-dependency-graph-not-paths-alone`: the tests were chosen from declared dependencies and inputs or recorded coverage, not path patterns alone.",
       "to": [
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-build-must-establish keeps choosing tests from declared dependencies and inputs or recorded coverage, not path patterns alone, and adds touched folders.",
+        "pin": "45e3d6be2c40d4b6deff3b9d874e6a0e72815379b30cdea7c1e62475bed0e274"
+      }
     },
     {
       "sentence": "`decide-change-by-content`: where used, a file's change is decided from a hash of its content.",
       "to": [
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-build-must-establish keeps that, where used, a file's change is decided from a content hash, adding targets' input hashes.",
+        "pin": "478e781aab42a8313efe97afb9a932b07a6c471bc05fafe5aa71f8ef17a93585"
+      }
     },
     {
       "sentence": "`always-select-new-changed-and-failing-tests`: the window is stated and recorded, and the tests added, changed, failed or flaky within it are selected.",
       "to": [
         "a-build-must-establish",
         "always-select-new-changed-and-failing-tests"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-build-must-establish keeps the window (now the recent-test-window slot) stated and recorded and the tests added, changed, failed or flaky within it selected; the rule carries the same at SHOULD.",
+        "pin": "48defd891a42e0ec80f8a9bfbb6a84cdd22d67b857bc96e498f2f9f60d831d87"
+      }
     },
     {
       "sentence": "`map-a-separate-postsubmit-group`: where used, the mapping names its postsubmit group apart from its presubmit group.",
       "to": [
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-build-must-establish keeps that, where used, the postsubmit group is named apart from the presubmit group.",
+        "pin": "99be73c4b628b74ccd4641628fccd2995e3a54a061c04f9cddf3665cff20729c"
+      }
     },
     {
       "sentence": "`retrain-a-learned-selector`: the retraining cadence is stated and recorded, and the model is retrained on it from the results of changes submitted since its last training.",
       "to": [
         "a-build-must-establish",
         "retrain-a-learned-selector"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-build-must-establish keeps the cadence stated and recorded and the model retrained on it from results of changes submitted since its last training, widened to a coverage-built map.",
+        "pin": "842db00377c9c413cd43f9b18bb49ee35fa36c0ae47fcf67ba22af17e95fa41f"
+      }
     },
     {
       "sentence": "`log-each-fallback`: each run logs whether it was incremental or a full fallback.",
       "to": [
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-build-must-establish keeps each run logging whether it was incremental or a full fallback, and adds recording tests selected for unknown reach.",
+        "pin": "c334c9a2189817d0356b595660bdbf31fd216b2fcbbc5265d60b954ac218c15e"
+      }
     },
     {
       "sentence": "`measure-selection-recall-and-savings`: the failures still reported and the time or cost saved are measured on the team's history.",
       "to": [
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-build-must-establish keeps the failures still reported (as test failures and faulty changes) and the time or cost saved, measured on the team's history.",
+        "pin": "933925434680d2f496a5781b7f9053074290facdc335bc81b08abe25d048182f"
+      }
     },
     {
       "sentence": "Each SHOULD rule is kept or its departure is stated: `fail-closed-when-unsure`, `shared-inputs-select-everything`, `select-by-dependency-graph-not-paths-alone`, `diff-against-a-known-good-base`, `select-from-every-changed-file`, `always-select-new-changed-and-failing-tests`, `run-the-full-suite-periodically`, `validate-selection-against-full-runs`, `retrain-a-learned-selector`, `record-why-each-test-was-selected`, `log-each-fallback`, `measure-selection-recall-and-savings`, `path-skipped-required-checks-resolve`.",
       "to": [
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar lists every SHOULD rule; shared-inputs-select-everything is merged into fail-closed-when-unsure (rule_aliases), which is listed and carries its content.",
+        "pin": "22c2d349baaf0549e3860a107f5ad20c1566646c393a217bfa65aa255d5d6123"
+      }
     },
     {
       "sentence": "Following this guideline means keeping every MUST rule below, keeping each SHOULD rule or stating why a selection departs from it, and using each MAY rule where it helps.",
@@ -159,193 +199,337 @@
         "every-changed-path-accounted-for": "replaced",
         "fail-closed-is-stated": "replaced",
         "reasoning-cites-diff-contents": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The intro keeps keeping each SHOULD rule or stating a departure and using each MAY rule; 'keeping every MUST rule' is carried by the four followed rules' prior quotes, each 'This MUST hold'.",
+        "pin": "cffade2b4b4cb6e4651def1fafa992314ac850629cfc6f80cac9562037c7ed5f"
       }
-    },
-    {
-      "sentence": "A selection is judged first on safety, selecting every affected test, and then on precision, selecting no unaffected one.",
-      "to": [
-        "rationale"
-      ]
     },
     {
       "sentence": "Coverage maps have blind spots too: Ekstazi, a JVM-level tracer, collected only 16.99% of the file dependencies an OS-level monitor found on the same projects (Celik et al., ESEC/FSE 2017, the authors comparing their own tool with an earlier one from their group), and in the Testar tool Hammant describes, a resource file the user does not list re-runs all tests.",
       "to": [
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rationale keeps the Ekstazi 16.99% figure with its source and caveat and the Testar resource-file case re-running all tests.",
+        "pin": "985aebeaee2fdb943f9e21187c374a17153be7a24462017feac9d0ffc0f563ba"
+      }
     },
     {
       "sentence": "Nx recommends the latest commit on main whose CI run succeeded rather than the plain branch tip, Target Determinator computes changed targets between two Git commits, and Turborepo needs the whole history between base and head and treats every package as changed when the checkout is too shallow.",
       "to": [
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rationale keeps Nx's latest-successful-commit base (preferring it over the plain tip is implied by the recommendation), Target Determinator's two-commit diff and Turborepo's full-history need and shallow-checkout fallback.",
+        "pin": "ee9e60f41f92f353b01bdbdb7dec8ff44184e5e29d009ef3790d59e377be1806"
+      }
     },
     {
       "sentence": "A named branch, as GitLab's `compare_to` gives, is the departure the sources show where a pipeline has no natural base. bazel-diff hashes a source file's content, not its name or the commit metadata, so a file counts as changed only when its content did; that is worth using where names or commit metadata do not show what changed, and it is a MAY because the research shows it in bazel-diff alone.",
       "to": [
         "rationale"
-      ]
-    },
-    {
-      "sentence": "At Meta it marked tests as impacted more often than necessary; at Google only 63K of 5.5 million affected test targets ever failed over 500K changes in a month (Memon et al., ICSE-SEIP 2017).",
-      "to": [
-        "rationale"
-      ]
-    },
-    {
-      "sentence": "Google's churn rules out running every affected target per change, so TAP batches consecutive commits into milestones, cut as often as compute allows, and runs every target affected since the previous one; batching is an option for a team whose change rate rules out per-change runs, and it is a MAY because the research shows it at Google alone.",
-      "to": [
-        "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rationale keeps GitLab compare_to naming a base for a pipeline with none (ref, which includes a branch, per gitlab-compare-to-ref) and the bazel-diff content-hash sentence verbatim with its MAY reason.",
+        "pin": "aef0279204e11dacc127d7bb5da525a12966ab42525f2f694b1adfde4b842fcf"
+      }
     },
     {
       "sentence": "Android's TEST_MAPPING keeps presubmit and postsubmit groups apart in one mapping, so a mapped test can run after a change is submitted rather than before it; that is an option for tests a team keeps out of its pre-merge check, and it is a MAY because the research shows it in Android alone.",
       "to": [
         "rationale"
-      ]
-    },
-    {
-      "sentence": "No source speaks to judgments resting on commit messages or branch names, and path-based mapping (Nx inputs, GitHub Actions path filters, Android TEST_MAPPING) is the platform norm.",
-      "to": [
-        "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rationale keeps Android's presubmit/postsubmit groups, running a mapped test after submit, the option for tests kept out of the pre-merge check and the MAY level, its evidence widened to Google TAP by leong-presubmit-and-postsubmit-stages.",
+        "pin": "3f85bee652bd501894362557de7643232dcaeea0e3725a2f1f18c1f81d0adb1d"
+      }
     },
     {
       "sentence": "Nx, *Affected*: https://nx.dev/ci/features/affected",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keeps the Nx affected page at its current URL (nx.dev/docs/features/ci-features/affected).",
+        "pin": "b734b99826d118d4950925fd6236c8e394bb122b9f30f1624304a6fa92b01caa"
+      }
     },
     {
       "sentence": "Machalica et al., *Predictive Test Selection* (arXiv 1810.05286): https://arxiv.org/abs/1810.05286",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keeps Machalica et al., arXiv 1810.05286, now linked to the PDF of the same paper.",
+        "pin": "7c5b3089e8c6382c20c82365cc27ba0a537ed6acf9e42ca44fe6d0131275d1cd"
+      }
     },
     {
       "sentence": "**fail-closed-when-unsure**: A selection that is unsure which tests a changed path can affect SHOULD include every test the path might affect, and every test when it cannot determine a change's reach at all, such as for a commit or a file type it cannot map, a checkout too shallow to diff, a diff that times out or a pipeline with no push to diff. (claims: azure-tia-safe-fallback, azure-tia-unknown-file-type-runs-all, bazel-diff-fallback-costs-speed, rts-safe-selects-all-affected, turborepo-shallow-checkout-all-changed, gha-diff-timeout-always-runs, gitlab-changes-true-without-push)",
       "to": [
         "fail-closed-when-unsure"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "fail-closed-when-unsure keeps the rule at SHOULD with every case listed (unmappable commit or file type, shallow checkout, diff timeout, no push) and adds an unreachable selection service.",
+        "pin": "efbae6d12f1e4b0c6ef56cde8c2cfb59f8f21e2364232dfdc1c73283daffd364"
+      }
     },
     {
       "sentence": "**shared-inputs-select-everything**: A change to an input that many tests share, and that the selection cannot trace to particular tests, SHOULD select every test that may use that input. (claims: nx-lockfile-affects-every-task, pants-lockfile-change-all-users, bazel-diff-hashes-all-inputs, hammant-resource-files-unmapped)",
       "to": [
         "fail-closed-when-unsure"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "fail-closed-when-unsure now carries it at SHOULD: a change to a shared input the selection cannot trace selects every test that may use it, with examples.",
+        "pin": "cff7b7dce72e459ef34bdb4cd56706c2cd109c58352f0d5c4a35bf27b66fedb5"
+      }
     },
     {
       "sentence": "**select-by-dependency-graph-not-paths-alone**: A selection SHOULD choose the tests that directly or indirectly depend on what changed, from the build's declared dependencies and inputs or from coverage recorded while the tests ran, rather than from path patterns alone. (claims: nx-selects-by-task-inputs, nx-dependson-not-affected, bazel-rdeps-operator, bazel-tests-operator, pants-changed-dependents, turborepo-affected, tap-affected-targets-reverse-dependencies, gradle-up-to-date-tests, gha-paths-filter-any-match-runs, mill-module-graph-granularity, single-language-rts-unsafe, rtslinux-ekstazi-misses-dependencies, hammant-coverage-builds-the-map)",
       "to": [
         "select-by-dependency-graph-not-paths-alone"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "select-by-dependency-graph-not-paths-alone keeps the SHOULD, direct or indirect dependents, declared dependencies and inputs or recorded coverage, rather than path patterns alone.",
+        "pin": "412586a077dd9184ae7dc0f749bec6f0e7002744bb4545a125ec236bbf129155"
+      }
     },
     {
       "sentence": "**diff-against-a-known-good-base**: A selection SHOULD compute what changed between two named revisions, taking as its base a known-good one such as the latest commit on the main branch whose CI run succeeded. (claims: nx-base-latest-successful-commit, gitlab-compare-to-base, target-determinator-changed-targets, turborepo-shallow-checkout-all-changed)",
       "to": [
         "diff-against-a-known-good-base"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "diff-against-a-known-good-base keeps the SHOULD, two named revisions and a known-good base with the latest-green-main example, adding the merge base as a second example.",
+        "pin": "62dba8b3628aed028b11aefbbfb6fa5868ad8f80934657e15f37ad20aa325bbe"
+      }
     },
     {
       "sentence": "**select-from-every-changed-file**: The list of changed files a selection works from SHOULD include every file that actually changed. (claims: bazel-diff-changed-list-is-correctness-contract, launchable-model-inputs, azure-tia-unknown-file-type-runs-all)",
       "to": [
         "select-from-every-changed-file"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "select-from-every-changed-file keeps the SHOULD that the changed-file list include every changed file, adding that it errs toward more files.",
+        "pin": "906c8f462aaae50e704cbb6cd08ffdaec65f4ad9802e43827ed70b0f0008768c"
+      }
     },
     {
       "sentence": "**decide-change-by-content**: A selection MAY decide that a source file changed from a hash of its content rather than from its name or the commit metadata. (claim: bazel-diff-content-hashes)",
       "to": [
         "decide-change-by-content"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "decide-change-by-content keeps the MAY for a source file's content hash and adds a target's hash of all its inputs.",
+        "pin": "10cc2d6ad5427ab3cfb2db188056677d02c8abfb8eed1ad4dffc505c35ed9e7f"
+      }
     },
     {
       "sentence": "**run-the-full-suite-periodically**: A team that runs a selected subset SHOULD also run the full suite at some later point in its pipeline or on a schedule, such as before integrating, after merge, nightly or before release, so that every test is eventually run. (claims: azure-tia-periodic-full-run, launchable-full-suite-later-in-pipeline, launchable-full-suite-nightly, develocity-remaining-tests-mode, develocity-pts-trades-comprehensiveness, mill-thorough-tests-after-merge, hammant-nightly-all-tests, apple-test-plans-umbrella-full-run)",
       "to": [
         "run-the-full-suite-periodically"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "run-the-full-suite-periodically keeps the SHOULD, the later-or-scheduled run, every example and the purpose that every test is eventually run.",
+        "pin": "70369eeb79dd3e954c40709a843dbf4eecaf741738d39ce7c35e66ef1a02c101"
+      }
     },
     {
       "sentence": "**batch-affected-runs**: Where running every affected test for each change is infeasible, a team MAY batch consecutive changes and run together every test affected by the changes since the previous batch. (claims: tap-milestones-batch-commits, tap-all-affected-infeasible-per-change)",
       "to": [
         "batch-affected-runs"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "batch-affected-runs is kept word for word at MAY.",
+        "pin": "3df52c6996a36c04a3a228626003b5f3b34cf3e1f8a8b698f308f0302b56d522"
+      }
     },
     {
       "sentence": "**map-a-separate-postsubmit-group**: A team that maps changed paths to tests MAY map, besides the group that runs before a change is submitted, a separate group that runs after it is submitted. (claim: android-test-mapping-directory-rules)",
       "to": [
         "map-a-separate-postsubmit-group"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "map-a-separate-postsubmit-group keeps the MAY separate postsubmit group, its scope widened from teams that map paths to any team that selects tests.",
+        "pin": "c78626bac1684093ec3b3971af7fe535b404824191276b38a9b409c5814d329b"
+      }
     },
     {
       "sentence": "**validate-selection-against-full-runs**: Before relying on a selection, a team SHOULD compare it with full runs of the same changes and confirm that the full runs report no failure the selection missed. (claims: azure-tia-validate-against-all-tests, launchable-observation-mode, leong-selection-remains-open)",
       "to": [
         "validate-selection-against-full-runs"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "validate-selection-against-full-runs is kept word for word at SHOULD.",
+        "pin": "77030a5581388e379d3ae7c2598af07cb96b230d3fbba866a99e0e91b62d8c29"
+      }
     },
     {
       "sentence": "**record-why-each-test-was-selected**: A selection SHOULD record which tests it selected and which it did not, with the reason for each. (claims: develocity-records-selection-reason, nx-explain-why-affected, target-determinator-verbose-explains, azure-tia-reports-selection)",
       "to": [
         "record-why-each-test-was-selected"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "record-why-each-test-was-selected keeps the SHOULD to record selected and unselected tests with a reason for each, adding a report a developer can use.",
+        "pin": "ce0314db3a5a1ec2e862ab5569110fda55c28ca0be6076cc2b0a94d2f5670f74"
+      }
     },
     {
       "sentence": "**log-each-fallback**: A selection SHOULD log, for each run, whether it selected incrementally or fell back to a full computation. (claim: bazel-diff-fallback-costs-speed)",
       "to": [
         "log-each-fallback"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "log-each-fallback keeps the SHOULD to log per run whether selection was incremental or a full fallback, and adds recording tests selected for unknown reach.",
+        "pin": "bbe5c9f59e4409741e91307055ab59be5e96ffd53098cf4e90e1bae71962ce44"
+      }
     },
     {
       "sentence": "**measure-selection-recall-and-savings**: A team SHOULD measure, on its own change history, the share of test failures and faulty changes its selection still reports and the testing time or cost it saves. (claims: meta-predictive-selection-results, meta-build-deps-overselect, tap-affected-targets-rarely-fail, tap-all-affected-infeasible-per-change, ekstazi-time-savings, rtslinux-ekstazi-misses-dependencies, leong-selection-remains-open)",
       "to": [
         "measure-selection-recall-and-savings"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "measure-selection-recall-and-savings is kept word for word at SHOULD.",
+        "pin": "aade74a0ecce43a2d524208b7dbc26b14d48c33a49cdf5323b8478b8e6ae58cb"
+      }
     },
     {
       "sentence": "**path-skipped-required-checks-resolve**: Where a path filter can skip a workflow whose checks a pull request requires, the team SHOULD make sure those required checks still resolve, so a skipped workflow does not block the merge. (claims: gha-skipped-required-check-blocks, gha-paths-filter-any-match-runs)",
       "to": [
         "path-skipped-required-checks-resolve"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "path-skipped-required-checks-resolve keeps the SHOULD and its purpose; the added 'or stop requiring that workflow' removes the rule's own condition rather than weakening it, per gha-skipped-required-check-pending.",
+        "pin": "83e0533c4cd87ea0d32d3ef218253a94f5fadacfaeaeaa3dccf4dc3d22fba055"
+      }
     },
     {
       "sentence": "Nx recommends the latest commit on `main` whose CI run succeeded; GitLab's `rules:changes:compare_to` names the branch to compare against where a pipeline has no natural base; Target Determinator computes the Bazel targets changed between two Git commits.",
       "to": [
         "selecting-tests-for-a-change"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "How-to step 1 keeps Nx's latest-green base, GitLab compare_to (now 'ref', which includes a branch) for a pipeline with no natural base and Target Determinator's two-commit diff.",
+        "pin": "8d99e3f65351f9c6586cd14f8f2ebf4297782f05d1bdd3a2c3a05808e2775241"
+      }
     },
     {
       "sentence": "Turborepo: `--affected` runs only the packages affected by changes on the current branch.",
       "to": [
         "selecting-tests-for-a-change"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "How-to step 4 keeps Turborepo --affected running only packages affected by changes on the current branch, adding its main...HEAD default.",
+        "pin": "953cf19c4082b234f56d3b7c65cb3289637f64bed4372af6d617a7424948da32"
+      }
     },
     {
       "sentence": "Gradle: in a well-defined build the test task reruns only when the tests or the production code change.",
       "to": [
         "selecting-tests-for-a-change"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "How-to step 4 keeps Gradle rerunning the test task only when tests or production code change; the 'well-defined build' condition is carried by the added clause that an input the build cannot model needs a forced rerun.",
+        "pin": "d2902ba1a2dcb1b400ace1b418ce7f1e555ecc6dc9e2d27a7ebac8ded33bcf4b"
+      }
     },
     {
       "sentence": "GitHub Actions runs a path-filtered workflow whenever generating the diff times out.",
       "to": [
         "selecting-tests-for-a-change"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "How-to step 5 keeps GitHub Actions running a path-filtered workflow when the diff times out, adding the 3,000-file limit.",
+        "pin": "237586ad33f61cebd42649c97e5d4359ff8ec8decb9d905b7560b9b897914d4c"
+      }
     },
     {
       "sentence": "Neither says how far back \"previously\" or \"recently\" reaches, so the team states the window, for example the last ten runs, and records it beside the selection.",
       "to": [
         "selecting-tests-for-a-change"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "How-to step 7 keeps that neither source fixes the window, so the team states it (example: last ten runs) and records it beside the selection.",
+        "pin": "4d7fb49743529bdeede5afd8a5ee7856624299b96d10418c183d271eadf4e7d7"
+      }
     },
     {
       "sentence": "Run the selected tests and then all tests and confirm the same failures (Azure TIA), or use Launchable's observation mode, which runs the full suite and records what the subset would have run.",
       "to": [
         "selecting-tests-for-a-change"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "How-to step 10 keeps Azure TIA's selected-then-all comparison and Launchable's observation mode, adding Develocity's simulator.",
+        "pin": "551491d4ffda742e7a678c0932cf7d41f99c43ecb98ea95cac6d6c8436096c64"
+      }
     },
     {
       "sentence": "A GitHub Actions workflow skipped by a `paths` filter does not report its checks, so a pull request that requires them stays blocked; a path filter also selects whole workflows by pattern with no knowledge of dependencies.",
       "to": [
         "selecting-tests-for-a-change"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The how-to's closing paragraph keeps a path-skipped workflow not reporting its checks, the blocked pull request and path filters selecting by pattern without dependencies.",
+        "pin": "fc9573b19c6c80e5ca5f01bbd74c4790f0db0723351f0ad2568c44d5c3a2aabb"
+      }
     },
     {
       "sentence": "Checks that each selected test is justified by a path or hunk of the diff, that every changed path is attributed to selected tests or named as unattributable with the tests it might affect selected, that the reasoning cites the diff's contents, and that the tests added, changed, failed or flaky within the team's stated window were added.",
@@ -361,13 +545,25 @@
         "each-selection-justified-by-diff": "replaced",
         "every-changed-path-accounted-for": "replaced",
         "reasoning-cites-diff-contents": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The diff justification, changed-path attribution and diff-citing checks are the followed rules' prior MUST quotes; what-a-reviewer-looks-for keeps adding the tests added, changed, failed or flaky within the recent-test-window.",
+        "pin": "591218327a55ae242488a36dd40547fed412f05c1d8b57558e73692a19c10bd7"
       }
     },
     {
       "sentence": "Checks that the selection records what it selected, what it did not and why, and whether it fell back; that a full run stands behind the subset, and that a batched affected run or a postsubmit group is not counted as that full run; that the selection has been compared with full runs and measured on the team's history; that a learned selector is retrained on a stated cadence; and that a path-skipped required check cannot block a merge.",
       "to": [
         "what-a-reviewer-looks-for"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps every check: records selected/unselected/why and fallback, a full run behind the subset not counting batches or postsubmit, validation and measurement, a cadenced retrain, and a path-skipped check not blocking.",
+        "pin": "0373cabd4eaf80c857bf89fd13cba6cfd1fe3c6312c3a34dc28612ad457ae140"
+      }
     }
   ],
   "unused": [],
@@ -431,6 +627,12 @@
       "reason": "The build-bar line of each-selection-justified-by-diff, which the research contradicted and the routing replaced by record-why-each-test-was-selected; it restates that rule's prior text.",
       "routed": {
         "each-selection-justified-by-diff": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "It says only what the prior quote says: every included site justified in the record by a named path or hunk from the commit range; the parenthetical glosses only the prior's own terms.",
+        "pin": "bf1f1f4eb897b412cdd8f42314b61386cb012761f0b4c85ba64f380d84c2ea17"
       }
     },
     {
@@ -439,6 +641,12 @@
       "reason": "The build-bar line of every-changed-path-accounted-for, which the research contradicted and the routing replaced by select-from-every-changed-file; it restates that rule's prior text.",
       "routed": {
         "every-changed-path-accounted-for": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "It says only what the prior quote says: each residue path attributed or named as unattributable with its candidate tests included.",
+        "pin": "9694ece853155ed0579ed7ccc4b8e09f8e6a8f5325f376d2cd470c9ac7ef53e2"
       }
     },
     {
@@ -447,6 +655,12 @@
       "reason": "The build-bar line of fail-closed-is-stated, which the research contradicted and the routing replaced by log-each-fallback; it restates that rule's prior text.",
       "routed": {
         "fail-closed-is-stated": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "It says only what the prior quote says: where the analysis was unsure the record says so and the tests it might affect are included.",
+        "pin": "b67db1d16bfea07a87f2a9d3b5296bd608107c9fac6abce64321e6f601300d31"
       }
     },
     {
@@ -455,6 +669,12 @@
       "reason": "The build-bar line of reasoning-cites-diff-contents, which the research contradicted and the routing replaced by select-by-dependency-graph-not-paths-alone; it restates that rule's prior text.",
       "routed": {
         "reasoning-cites-diff-contents": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "It says only what the prior quote says: the reasoning cites the diff, not resting only on commit messages, branch names or file names.",
+        "pin": "48753a363c77e2a41d2f86d0968d18187c7dec653f6d8f3bce577db4286c9989"
       }
     },
     {
@@ -471,6 +691,12 @@
         "every-changed-path-accounted-for": "replaced",
         "fail-closed-is-stated": "replaced",
         "reasoning-cites-diff-contents": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "It restates only that the four rules hold as MUST, which each prior quote says ('This MUST hold').",
+        "pin": "621e38f260cb4451c1b1661488d8de5f41607e8fbbeed87fea43825d51a663ce"
       }
     },
     {
@@ -479,6 +705,12 @@
       "reason": "Defines 'site', a term only the prior text of each-selection-justified-by-diff used; that rule was contradicted and replaced by record-why-each-test-was-selected.",
       "routed": {
         "each-selection-justified-by-diff": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "It only defines 'site', a term the prior quote uses, and adds no requirement, condition or value.",
+        "pin": "c96ae373bff60c72f2e50f03b5f0fb6a04e965e856f47a23cc75217758970486"
       }
     },
     {
@@ -487,6 +719,12 @@
       "reason": "Defines 'residue path', a term only the prior text of every-changed-path-accounted-for used; that rule was contradicted and replaced by select-from-every-changed-file.",
       "routed": {
         "every-changed-path-accounted-for": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "It only defines 'residue path', a term the prior quote uses, and adds no requirement, condition or value.",
+        "pin": "73a346cf2b1182009e38dcba57324e32359bab38a92152c022bb47252327b1aa"
       }
     },
     {
@@ -499,6 +737,12 @@
       "routed": {
         "each-selection-justified-by-diff": "replaced",
         "fail-closed-is-stated": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "It only defines 'the prose', 'the output' and 'an answer', terms the prior quotes use, and adds no requirement.",
+        "pin": "687e15a105b429a22ca366c683b91c6a12e9ac41a4259036377cbd19dc8445b9"
       }
     },
     {
@@ -507,25 +751,152 @@
       "reason": "Defines 'the commit range', a term only the prior text of each-selection-justified-by-diff used; that rule was contradicted and replaced by record-why-each-test-was-selected.",
       "routed": {
         "each-selection-justified-by-diff": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "It only defines 'the commit range', a term the prior quote uses, and adds no requirement.",
+        "pin": "5d1fd5214da74a2a8993d6144a1d2d949464a65dc1e1e08e6f9c652124b234e2"
       }
     }
   ],
-  "dropped": [],
+  "dropped": [
+    {
+      "sentence": "The four rules kept as the owner's text use their own terms.",
+      "reason": "Guideline history: it describes the four rules the previous run kept as the owner's text (each-selection-justified-by-diff, every-changed-path-accounted-for, fail-closed-is-stated, reasoning-cites-diff-contents), which the research contradicted and the routing replaced; no rule of the topic keeps those terms.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: it describes the guideline's own history (the terms of the four owner-text rules), not a practice, and those rules were replaced.",
+        "pin": "c122c1a9a4e2fad9c7c416840969ab09d4bfe4353dbef1dba9842a5c3c8c02c6"
+      }
+    },
+    {
+      "sentence": "Nx's and Pants' lockfile defaults show how tools treat a shared input they cannot trace; Pants' documentation states it as a limit of its own tool, and the research holds the claim at reduced trust.",
+      "reason": "Claim pants-lockfile-change-all-users, which the sentence rests on, is held at trust 78 (owner documentation, independent of Nx), which refutes 'the research holds the claim at reduced trust', and its quote states the lockfile behaviour, not a limit Pants' documentation states of its own tool, which leaves that clause unsupported. The practice it illustrates, a shared input the tool cannot trace selecting everything, is carried by fail-closed-when-unsure (citing nx-lockfile-affects-every-task and pants-lockfile-change-all-users), How-to step 6 and the Rationale's lockfile sentence.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Evidence true: pants-lockfile-change-all-users is held at trust 78 and quotes the behaviour, not a stated limit; the practice clause is kept in the Rationale and in fail-closed-when-unsure.",
+        "pin": "20f72d9e5eb1d10d4bc77778427f2fd78eaa23086f5aca06d03f2b44b0e46393"
+      }
+    },
+    {
+      "sentence": "Four of the selecting sources keep a full run behind the subset: Microsoft recommends a periodic full run as the means to regulate selection, Launchable advises a later full run and keeping the nightly one, Develocity concedes that predictive selection trades comprehensiveness for speed and pairs it with a remaining-tests mode, and Mill's author runs a heuristic-free suite after merge.",
+      "reason": "Claims mill-folder-based-selection-not-enough and mill-module-graph-granularity, the only Mill claims, say nothing of a heuristic-free run after merge, which leaves 'Mill's author runs a heuristic-free suite after merge' unsupported; and 'Four of the selecting sources' is no longer the count, since aws-full-suite-runs-asynchronously and meta-stabilization-runs-all-tests add AWS and Meta. The supported sources (Microsoft, Launchable, Develocity) are carried by run-the-full-suite-periodically and the Rationale's full-run sentence.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Evidence true: the only Mill claims say nothing of a post-merge heuristic-free run, and AWS and Meta add to the count; Microsoft, Launchable and Develocity are kept in the Rationale and run-the-full-suite-periodically.",
+        "pin": "41ae5eaa5c331cbaa32367aa41554563ff0f21aa16909b11dd8bf8de32fe4d20"
+      }
+    },
+    {
+      "sentence": "Hammant mentions a nightly all-tests job only as something teams might choose and criticises it as delaying bad news; the research holds that claim at low trust.",
+      "reason": "Claim hammant-nightly-all-tests quotes only 'Teams might choose to have CI jobs that use a smaller suite per commit, and then also a nightly build job that runs all tests', which leaves 'criticises it as delaying bad news' unsupported; the nightly all-tests job it does support is carried by run-the-full-suite-periodically and the Rationale's Hammant sentence.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Evidence true: hammant-nightly-all-tests quotes only teams choosing a nightly all-tests job, with no criticism; that job is kept in the Rationale at low trust and in run-the-full-suite-periodically.",
+        "pin": "a85a6761235b629ffccdc5137b34120bff6c333a5aa0977a3af7d626d8acee5d"
+      }
+    },
+    {
+      "sentence": "Apple's guidance is to run one target's tests while working and the full umbrella scheme before integrating.",
+      "reason": "Claim apple-test-plans-subset-and-full, the only Apple claim, supports running the complete umbrella scheme before integrating, carried by run-the-full-suite-periodically, How-to step 9 and the Rationale's Apple sentence; it leaves 'run one target's tests while working' unsupported.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Evidence true: apple-test-plans-subset-and-full supports a subset test plan, not one target's tests; the subset-while-developing and umbrella-before-integrating practice is kept in the Rationale and step 9.",
+        "pin": "bf1ea3767aa063137f0dd9efbe5db856f5d9d6366b2bc9994734bf6812dfd422"
+      }
+    },
+    {
+      "sentence": "Launchable and Meta retrain their learned models on recent results.",
+      "reason": "No Launchable claim says Launchable retrains its model (launchable-model-inputs says only that a model is not a simple mapping of files to tests), which leaves Launchable's retraining unsupported; Meta's retraining is carried by retrain-a-learned-selector and the Rationale, citing meta-retrain-weekly and meta-blog-retrain-regularly.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Evidence true: no Launchable claim says it retrains its model; Meta's retraining is kept in retrain-a-learned-selector and the Rationale.",
+        "pin": "8384d93cd6469aecef8604ee5e35010ccae3a7646e9469d64f2c86093b09fe73"
+      }
+    },
+    {
+      "sentence": "No source gives a window or a cadence (Develocity says \"recently\", Azure TIA \"previously\" and Meta \"regularly\", none with a number), so the rules leave the window and the cadence to the team and ask that it state and record them.",
+      "reason": "Claim meta-retrain-weekly refutes 'none with a number': Meta retrains weekly, and develocity-model-updated-each-scan gives Develocity's cadence as every Build Scan. That no source fixes a window, and that the window and the cadence are the team's to set, is carried by the slots recent-test-window and selector-retraining-cadence and the Rationale's sentence beginning 'No source fixes a window or a cadence'.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Evidence true: meta-retrain-weekly and develocity-model-updated-each-scan give cadences, refuting 'none with a number'; that the team sets and records the window and cadence is kept in the slots and the Rationale.",
+        "pin": "2523c1ec329f7407aa1d22e9f9af7baab1dab65c828e495255da9b37a8ef0911"
+      }
+    },
+    {
+      "sentence": "The four rules kept as the owner's text are kept at must-hold strength, which the research could not support.",
+      "reason": "Guideline history: it records the strength the previous run gave the four rules kept as the owner's text (each-selection-justified-by-diff, every-changed-path-accounted-for, fail-closed-is-stated, reasoning-cites-diff-contents), all four since contradicted by the research and replaced by the routing; no MUST rule remains.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: it records guideline history, the strength given to the four owner-text rules since replaced; no MUST rule remains.",
+        "pin": "caa4c27b6937ea44a54c1891f680a8d4ce5299248f1ea413041441bc90323805"
+      }
+    },
+    {
+      "sentence": "Left to the owner: the cadence and place of the full run; whether predictive selection may gate a merge on its own; whether the four checks keep their strength; whether a test selected for a reason outside the diff counts as justified; which file classes a team may declare unable to affect tests, and who approves that list; and which shared inputs select everything.",
+      "reason": "Guideline process: it lists questions left to the owner, each now answered by the research and the routing (owner-list.md has no open question): the full run is run-the-full-suite-periodically, predictive selection is bounded by optimize-execution-before-predictive-selection and keep-security-tests-out-of-predictive-exclusion, the four checks were replaced, tests selected outside the diff are always-select-new-changed-and-failing-tests, and shared inputs are carried by fail-closed-when-unsure.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: it is guideline process, questions left to the owner, and the topic's owner-list.md and research.json show no open question; it states no practice.",
+        "pin": "b2a7259d5e888aa3cef011105f0f7d21c4c10df2329a2cdd21ef7736a6814041"
+      }
+    },
+    {
+      "sentence": "Pants: `--changed-since` runs only the directly changed files unless `--changed-dependents` adds the targets that depend on them.",
+      "reason": "No claim of the research supports Pants' `--changed-since` running only the directly changed files: claim pants-changed-dependents quotes only `--changed-dependents=direct` or `--changed-dependents=transitive`, which How-to step 4 carries as adding the direct or transitive dependents of what changed.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Evidence true: no claim names --changed-since or says it runs only direct files (pants-changed-dependents quotes only the --changed-dependents flags); the practice is kept in How-to step 4.",
+        "pin": "21592593d111992e634e02f922be165e30a0d358aba226fb0258b8f434415aae"
+      }
+    },
+    {
+      "sentence": "This guideline does not yet settle which shared inputs select everything (lockfiles, build and CI configuration, toolchains, shared fixtures); the tools differ.",
+      "reason": "An answered question: the routing settled which shared inputs select everything (owner-list.md has no open question), and fail-closed-when-unsure now carries it, citing nx-lockfile-affects-every-task, pants-lockfile-change-all-users, bazel-diff-hashes-all-inputs and hammant-resource-files-unmapped; How-to step 6 names the lockfile and resource-file cases.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: it records an open question the routing settled (owner-list.md shows none open); shared inputs selecting everything is kept in fail-closed-when-unsure and How-to step 6.",
+        "pin": "217b5279222dfc3ebe29a454ac7619c126e0759e0a6d510c4ee74ca5a9962747"
+      }
+    },
+    {
+      "sentence": "Keep a full run behind the subset, later in the pipeline or on a schedule: Azure TIA's configured periodic full run, Launchable's later and nightly full runs, Develocity's remaining-tests mode in nightly and pre-release stages, Mill's heuristic-free run after merge, Xcode's umbrella scheme before integrating.",
+      "reason": "Claims mill-folder-based-selection-not-enough and mill-module-graph-granularity, the only Mill claims, leave 'Mill's heuristic-free run after merge' unsupported; the other full runs it lists (Azure TIA, Launchable, Develocity, Xcode's umbrella scheme) are carried by How-to step 9 and run-the-full-suite-periodically.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Evidence true: no Mill claim supports a post-merge heuristic-free run; the other full runs it lists are kept in How-to step 9 and run-the-full-suite-periodically.",
+        "pin": "3ae6a9ddf8a78d4a96a3b4978bfa911922875411e994c32198c82bd9085b2640"
+      }
+    }
+  ],
   "counts": {
     "verbatim": 0,
-    "reworded_judged": 0,
-    "reworded_unjudged": 44,
-    "judged_fail": 0,
+    "reworded_judged": 40,
+    "reworded_unjudged": 0,
+    "judged_fail": 4,
     "stale": 0,
     "obsolete_judged": 0,
     "obsolete_unjudged": 0,
     "returned": 2,
     "replaced": 8,
     "retired": 0,
-    "follows_judged": 0,
-    "follows_unjudged": 9,
-    "dropped_judged": 0,
-    "dropped_unjudged": 12,
+    "follows_judged": 9,
+    "follows_unjudged": 0,
+    "dropped_judged": 12,
+    "dropped_unjudged": 0,
     "revised_judged": 0,
     "revised_unjudged": 0
   }
