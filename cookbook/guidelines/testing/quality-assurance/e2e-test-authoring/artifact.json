@@ -4,11 +4,11 @@
     "id": "eb82d5d7-4f42-4417-8104-a14f6a27899f",
     "title": "End-to-End Test Authoring",
     "type": "guideline",
-    "version": "1.0.2",
+    "version": "2.0.0",
     "status": "draft",
     "language": "en",
     "created": "2026-11-24",
-    "modified": "2026-11-24",
+    "modified": "2026-12-07",
     "author": "Mike Fullerton",
     "copyright": "2026 Mike Fullerton",
     "license": "MIT",
@@ -102,14 +102,14 @@
       "https://www.thoughtworks.com/radar/techniques/production-data-in-test-environments"
     ],
     "approved-by": "approve-artifact v2.0.0",
-    "approved-date": "2026-11-24",
+    "approved-date": "2026-12-07",
     "triggers": [
       "writing-tests",
       "pre-pr"
     ]
   },
   "rule_aliases": {"e2e-do-not-repeat-lower-level-assertions": "e2e-focus-on-what-lower-levels-miss", "e2e-env-file-git-ignored": "e2e-sensitive-files-git-ignored", "e2e-stored-auth-state-git-ignored": "e2e-sensitive-files-git-ignored", "e2e-test-id-only-when-role-or-text-cannot-locate": "e2e-locators-user-facing-first", "no-credentials-or-real-user-data": "e2e-no-secrets-in-source", "rationale-names-what-makes-assertion-correct": "rationale-cites-assertion-source"},
-  "synced": "999a002cb151c51f",
+  "synced": "ad859b85cb737be1",
   "parts": [
     {"part": "intro"},
     {"part": "rules", "heading": "Rules", "role": "rules"},
