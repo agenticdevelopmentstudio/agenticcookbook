@@ -2,91 +2,108 @@
   "base": "d5563d9128a9b645232fb583634cc7cb4f6362b1",
   "moved": [
     {
-      "sentence": "Quarantine them immediately — fix or delete, never ignore.",
-      "to": [
-        "should-quarantine-flaky-tests-immediately",
-        "must-not-ignore-flaky-tests"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Quarantine immediately is kept at SHOULD with fix-or-delete, and 'never ignore' is kept as a MUST NOT.",
-        "pin": "fbbb6954a360d23dd2ddcb817865e0f1db2ec81ba5b78b5aa266938007d5b658"
-      }
-    },
-    {
-      "sentence": "**Rules:**",
-      "to": [
-        "must-not-share-mutable-state",
-        "must-not-depend-on-execution-order",
-        "must-not-make-real-network-calls-in-unit-tests",
-        "must-not-use-sleep-or-timing-assertions",
-        "must-not-produce-filesystem-side-effects-in-unit-tests",
-        "should-not-rely-on-system-clock",
-        "must-treat-intermittent-failure-as-p1"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The lead-in introduced the seven rules; all seven are kept as rules with their original MUST NOT / SHOULD NOT / MUST levels, scopes (unit tests) and parenthetical remedies.",
-        "pin": "a7cb5e7615fe7db406c2d7aa0f3a08f5458be75b698c6427e1e77e3375cdc4f8"
-      }
-    },
-    {
       "sentence": "`must-not-ignore-flaky-tests`: each known flaky test is quarantined, fixed or deleted",
       "to": [
         "a-build-must-establish"
       ],
-      "follows": "must-not-ignore-flaky-tests"
+      "follows": "must-not-ignore-flaky-tests",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: the build bar's do-not-ignore-flaky-tests line requires each known flaky test be tracked and quarantined, fixed or deleted, and the prior MUST NOT ignore quote carries the rest.",
+        "pin": "5a0c0779844581cece9b3885e2505eb41c03b8089e7854ee56053accfad564e0"
+      }
     },
     {
       "sentence": "`must-not-share-mutable-state`: the suite passes with tests run in isolation and with shared mutable state absent",
       "to": [
         "a-build-must-establish"
       ],
-      "follows": "must-not-share-mutable-state"
+      "follows": "must-not-share-mutable-state",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: the build bar's guard-against-reported-flakiness-causes line ends with the same clause (suite passes run in isolation with shared mutable state absent), and the prior quote keeps the MUST NOT share mutable state requirement.",
+        "pin": "344a6913f1b0f7f057d4ee9bf86deeffd294e33633d021c3fa40722cf6e96cfd"
+      }
     },
     {
       "sentence": "`must-not-make-real-network-calls-in-unit-tests`: the unit tests pass with network access disabled",
       "to": [
         "a-build-must-establish"
       ],
-      "follows": "must-not-make-real-network-calls-in-unit-tests"
+      "follows": "must-not-make-real-network-calls-in-unit-tests",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: the build bar requires unit tests pass with external network access blocked, and the prior quote (unit tests MUST NOT make real network calls, use fakes or stubs) entails passing with network access disabled.",
+        "pin": "2168084412802a32cf7ef2584dd2ed50c87b92de0524c563c3f83878a521d2fe"
+      }
     },
     {
       "sentence": "`must-not-use-sleep-or-timing-assertions`: No `sleep()` or timing/delay-based assertions in test bodies (deterministic waits, callbacks, or polling used instead);",
       "to": [
         "a-complete-review-must-establish"
       ],
-      "follows": "must-not-use-sleep-or-timing-assertions"
+      "follows": "must-not-use-sleep-or-timing-assertions",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: the review bar's no-sleep-or-timing-assertions line names no sleep() or timing assertion in test bodies with deterministic waits, callbacks or polling used instead, and the prior quote keeps the unqualified MUST NOT on sleep() and timing-dependent assertions.",
+        "pin": "5be9b415584d30675472b39abeb15dc54f55a6df72fbbbb60133efd40d1836ee"
+      }
     },
     {
       "sentence": "`must-not-make-real-network-calls-in-unit-tests`: no real network/HTTP calls in unit tests (boundaries faked or stubbed);",
       "to": [
         "a-complete-review-must-establish"
       ],
-      "follows": "must-not-make-real-network-calls-in-unit-tests"
+      "follows": "must-not-make-real-network-calls-in-unit-tests",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: the review bar's no-real-network-in-unit-tests line says no real network or HTTP call in unit tests with boundaries faked or stubbed, and the prior quote keeps it at MUST NOT.",
+        "pin": "6ca15adfff4d798ba88ce81dcd881754e49dd65f573e78487af555285cb92333"
+      }
     },
     {
       "sentence": "`must-not-ignore-flaky-tests`: flaky tests left in place and rerun or skipped with nothing done about them",
       "to": [
         "look-for"
       ],
-      "follows": "must-not-ignore-flaky-tests"
+      "follows": "must-not-ignore-flaky-tests",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: look-for's do-not-ignore-flaky-tests line flags flaky tests left in place, rerun or skipped with nothing done about them (and adds disabled).",
+        "pin": "1f494d86111d5fe95b64e5dcc7c455a03156d7d2cbe92a7cf7085c65f1fa4e76"
+      }
     },
     {
       "sentence": "`must-not-share-mutable-state`: module-level, class-level or global state that one test sets and another reads",
       "to": [
         "look-for"
       ],
-      "follows": "must-not-share-mutable-state"
+      "follows": "must-not-share-mutable-state",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: look-for's guard-against-reported-flakiness-causes line flags class-level, module-level or global mutable fields reused across tests and state one test sets and another reads.",
+        "pin": "375bc7952d654007407f4827546c120dd6795ad6c4f0302b19196e363eb89ab9"
+      }
     },
     {
       "sentence": "`must-not-make-real-network-calls-in-unit-tests`: unit tests that open real sockets or call real hosts instead of fakes or stubs",
       "to": [
         "look-for"
       ],
-      "follows": "must-not-make-real-network-calls-in-unit-tests"
+      "follows": "must-not-make-real-network-calls-in-unit-tests",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: look-for's no-real-network-in-unit-tests line flags unit tests that open real sockets or call real hosts instead of a test double (fake or stub) at the boundary.",
+        "pin": "aadce8bb64519d96be2f8a623cfe77e95caca145ebc76486b8914d8764c76a77"
+      }
     },
     {
       "sentence": "`must-not-share-mutable-state`: Review the test changes for every source of nondeterminism: tests MUST NOT share mutable state (each test arranges its own fixtures — flag class-level, module-level, or global mutable fields reused across tests);",
@@ -94,28 +111,52 @@
         "look-for",
         "guard-against-reported-flakiness-causes"
       ],
-      "follows": "must-not-share-mutable-state"
+      "follows": "must-not-share-mutable-state",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: look-for's guard line reviews changes for every source of nondeterminism and flags class/module/global mutable fields reused instead of each test arranging its own fixtures; the prior quote keeps MUST NOT share mutable state.",
+        "pin": "f5d7cf171f5080d2fcf9400aa90cd493b20595e18cea7faef3bdff1b0fdf8ea4"
+      }
     },
     {
       "sentence": "`must-not-depend-on-execution-order`: MUST NOT depend on execution order (no test relies on another having run first, no ordering-sensitive shared setup);",
       "to": [
         "a-complete-review-must-establish"
       ],
-      "follows": "must-not-depend-on-execution-order"
+      "follows": "must-not-depend-on-execution-order",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: the review bar's guard line requires no test rely on another having run first and no ordering-sensitive shared setup, and the prior quote keeps MUST NOT depend on execution order.",
+        "pin": "c8cc9e8f3b91f8e5206b481b10e90dd502f2e12d39d76d0258677a4e2caf2394"
+      }
     },
     {
       "sentence": "`must-not-make-real-network-calls-in-unit-tests`: unit tests MUST NOT make real network calls (require fakes/stubs/mocks at the boundary);",
       "to": [
         "look-for"
       ],
-      "follows": "must-not-make-real-network-calls-in-unit-tests"
+      "follows": "must-not-make-real-network-calls-in-unit-tests",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: look-for flags unit tests calling real hosts instead of a test double (fakes, stubs, mocks) at the boundary, and the prior quote keeps unit tests MUST NOT make real network calls.",
+        "pin": "f3b7a6c642090b328525d1773e0549624daebb4e2d431ed19cb5c4f802ee507f"
+      }
     },
     {
       "sentence": "`must-not-use-sleep-or-timing-assertions`: MUST NOT use `sleep()` or timing-dependent assertions (require deterministic waits, callbacks, or condition polling instead of arbitrary delays);",
       "to": [
         "a-complete-review-must-establish"
       ],
-      "follows": "must-not-use-sleep-or-timing-assertions"
+      "follows": "must-not-use-sleep-or-timing-assertions",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: the review bar names deterministic waits, callbacks or condition polling instead of arbitrary delays, and the prior quote keeps MUST NOT use sleep() or timing-dependent assertions.",
+        "pin": "25dd9716011ef497390f8f3cb9f110cd49eb751a8e59ac74e82d635df25ed0c2"
+      }
     }
   ],
   "obsolete": [],
@@ -123,77 +164,167 @@
     {
       "sentence": "`must-not-use-sleep-or-timing-assertions`: the tests contain no `sleep()` call and no timing-dependent assertion",
       "follows": "must-not-use-sleep-or-timing-assertions",
-      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: tests MUST NOT use sleep() or timing-dependent assertions.",
+        "pin": "0bb7ac9e9adbadaa4ed83919327a9029e196bb06417ab170fbe6013b7357eaf2"
+      }
     },
     {
       "sentence": "`must-not-produce-filesystem-side-effects-in-unit-tests`: running the unit tests leaves no file outside temp directories",
       "follows": "must-not-produce-filesystem-side-effects-in-unit-tests",
-      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: unit tests MUST NOT produce filesystem side effects, using temp directories.",
+        "pin": "472784f908627b98b29ff6bfae589b5c66da2ef9f7ba79549cc3b1c6f9874450"
+      }
     },
     {
       "sentence": "`must-treat-intermittent-failure-as-p1`: each intermittently failing test has an open P1 bug",
       "follows": "must-treat-intermittent-failure-as-p1",
-      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: an intermittently failing test MUST be treated as a P1 bug.",
+        "pin": "2876c89e8987375c09937907cc9929efb4fdd70ac971239fab5c6ac618cd9504"
+      }
     },
     {
       "sentence": "`must-not-ignore-flaky-tests`: no flaky test is ignored",
       "follows": "must-not-ignore-flaky-tests",
-      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: a flaky test MUST NOT be ignored.",
+        "pin": "ce1f16db662fa8845ad67fcc1ee7b6f218359ce60d31ca562563561fe17b1081"
+      }
     },
     {
       "sentence": "`must-not-share-mutable-state`: no test shares mutable state with another; each arranges its own",
       "follows": "must-not-share-mutable-state",
-      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: tests MUST NOT share mutable state, each arranging its own.",
+        "pin": "fc637dafe023ef54ea424f23ce91186234d452e2b845ef4e0c52298bfcf94ed3"
+      }
     },
     {
       "sentence": "`must-not-depend-on-execution-order`: no test depends on execution order",
       "follows": "must-not-depend-on-execution-order",
-      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: tests MUST NOT depend on execution order.",
+        "pin": "6e377d78bbf4241e09f1658ceea115ce12a5bb6d63eaf2e3dbe02610cdd28bd8"
+      }
     },
     {
       "sentence": "`must-not-make-real-network-calls-in-unit-tests`: no unit test makes a real network call",
       "follows": "must-not-make-real-network-calls-in-unit-tests",
-      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: unit tests MUST NOT make real network calls.",
+        "pin": "851e0864747851d35520b1c4dd3705473ed40cf5b7dd56b570acf7f4b875d1ad"
+      }
     },
     {
       "sentence": "`must-not-use-sleep-or-timing-assertions`: no test uses `sleep()` or a timing-dependent assertion",
       "follows": "must-not-use-sleep-or-timing-assertions",
-      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: tests MUST NOT use sleep() or timing-dependent assertions.",
+        "pin": "eae3cd93428995758ac449814092ad0975cde3332bd11b0e5c5a08671ffa2f0f"
+      }
     },
     {
       "sentence": "`must-not-produce-filesystem-side-effects-in-unit-tests`: no unit test leaves a filesystem side effect",
       "follows": "must-not-produce-filesystem-side-effects-in-unit-tests",
-      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: unit tests MUST NOT produce filesystem side effects.",
+        "pin": "bfef7dfeabccd0f9639a0e13c30849b3c5be93d0dafdb373af9a49cabb809a5c"
+      }
     },
     {
       "sentence": "`must-treat-intermittent-failure-as-p1`: every intermittently failing test is tracked as a P1 bug",
       "follows": "must-treat-intermittent-failure-as-p1",
-      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: an intermittently failing test MUST be treated as a P1 bug.",
+        "pin": "efee8b64910020f54129b00a66f886be379f5d22f6930e6fd753de5a7aa7578e"
+      }
     },
     {
       "sentence": "`must-not-depend-on-execution-order`: tests that pass only when another test runs first",
       "follows": "must-not-depend-on-execution-order",
-      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "A test passing only when another runs first is the order dependence the prior quote (tests MUST NOT depend on execution order) forbids; nothing more.",
+        "pin": "579a5bf1c1a64c52d17d7264dfdf7322464e2fbcf7ae2e17e486e53aecd33505"
+      }
     },
     {
       "sentence": "`must-not-use-sleep-or-timing-assertions`: `sleep()` calls or assertions on elapsed time in tests",
       "follows": "must-not-use-sleep-or-timing-assertions",
-      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "sleep() calls and elapsed-time assertions are exactly what the prior quote forbids; nothing more.",
+        "pin": "2f34c843a3a8da1627f65cf7b44dc567676d2db1a3ed509f379ded0f42af5d56"
+      }
     },
     {
       "sentence": "`must-not-produce-filesystem-side-effects-in-unit-tests`: unit tests that write outside a temp directory or leave files after teardown",
       "follows": "must-not-produce-filesystem-side-effects-in-unit-tests",
-      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Writing outside a temp directory or leaving files after teardown is what the prior quote forbids (use temp directories, clean up in teardown); nothing more.",
+        "pin": "5c0cc9819fbca33716edd09a7dcfbbc2cf34a76b5186a531b1ef6f5b02e05e8e"
+      }
     },
     {
       "sentence": "`must-treat-intermittent-failure-as-p1`: an intermittently failing test with no P1 bug filed for it",
       "follows": "must-treat-intermittent-failure-as-p1",
-      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: an intermittently failing test MUST be treated as a P1 bug.",
+        "pin": "36de7f9a04d1ce1936029936a94a7a48a0988da4e039da327c8505bbee1ae896"
+      }
     },
     {
       "sentence": "`must-not-depend-on-execution-order`: the suite passes when run in a random or reversed order",
       "follows": "must-not-depend-on-execution-order",
-      "reason": "A restatement of the rule's own requirement as a build-bar line; it says nothing beyond the rule, which the routing replaced (merged into guard-against-reported-flakiness-causes, its requirement linked to properties-of-good-tests)."
+      "reason": "A restatement of the rule's own requirement as a build-bar line; it says nothing beyond the rule, which the routing replaced (merged into guard-against-reported-flakiness-causes, its requirement linked to properties-of-good-tests).",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Passing in random or reversed order is a consequence of the prior quote (tests MUST NOT depend on execution order) and adds no requirement of its own.",
+        "pin": "33290d33f922e1a046e9a8a66aebba4992fb76ec8956d565771b8c1e9310b7fc"
+      }
     }
   ]
 }
