@@ -209,3 +209,13 @@ When carrying a lost sentence into a rule, every word added to the rule must be 
 - L2.1: Lossless failure: "Following it means keeping every MUST rule below and keeping each SHOULD rule or stating why a record departs from it.": judged fail by independent judge (opus): Beyond the prior MUST rule, the sentence states the general bar of keeping each SHOULD rule or stating the departure, which the prior quote lacks; the intro carries that clause, so the sentence is a moved entry to intro that also follows acknowledge-contradicted-decisions.
 - L2.2: Lossless failure: "Above all, checks that no decision contradicts an earlier one without a new record that names it, that no accepted record was edited to change its decision, and that each superseded record's status links to its replacement." (moved to ['what-a-reviewer-looks-for']): judged fail by independent judge (opus): what-a-reviewer-looks-for keeps all three checks (now adding the reason and keeping the record in the log), but loses "Above all": no rule or part of this artifact ranks these checks first; that priority came from the MUST acknowledge-contradicted-decisions the routing replaced, so the sentence also follows that rule.
 - L2.3: Lossless failure: "A Y-statement puts the context, the requirement, the chosen option, the rejected options and the accepted downside in one sentence.": judged fail by independent judge (opus): The evidence is not true: y-statement-neglected-alternatives itself claims the one-sentence form with context, concern, chosen option, neglected alternatives, quality and accepted downside; no rule or part states that structure (examples.md only shows one), and its supported practice is lost.
+
+## Round 3 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none
+
+Disputes so far (disputes.md):
+
+- L2.1: the judge's remedy, a `moved` entry to intro, is refused by `cookr roles lossless` ("the matched clause drops its MUST (in 'Following it means keeping each SHOULD rule below')"): the sentence's MUST clause restated acknowledge-contradicted-decisions, the only MUST rule, which the routing replaced at SHOULD from aws-immutable-after-accept-or-reject, fowler-status-lifecycle and azure-append-only-supersede, so no MUST rule is left for the intro to name truthfully; the entry stays a `follows` entry of acknowledge-contradicted-decisions, its reason now naming the intro sentence that carries the SHOULD clause reworded.
