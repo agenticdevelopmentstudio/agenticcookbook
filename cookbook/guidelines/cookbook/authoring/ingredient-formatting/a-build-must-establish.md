@@ -81,7 +81,7 @@
 - `tmpl-design-decisions-approved`: each decision carries its status, proposed until its stakeholders agree, then accepted.
 - `if-compliance`: a Compliance section reports each check's outcome.
 - `compliance-status-includes-inapplicable`: a check that does not apply is reported inapplicable, not passed.
-- `if-change-history`: a non-normative Change History records a version per merged change.
+- `if-change-history`: a closing Change History records a version per merged change.
 - `change-history-iso-dates`: each date is YYYY-MM-DD.
 - `change-history-latest-first`: the latest version is listed first.
 - `released-version-immutable`: no released version's contents are modified; a modification is released as a new version.

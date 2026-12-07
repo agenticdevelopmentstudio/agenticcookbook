@@ -15,7 +15,7 @@
 - Accessibility that does not give role, label, how state changes are announced, keyboard interaction, focus order and a target size per platform, not one value; and, for an infrastructure ingredient, no line saying that accessibility is out of scope.
 - An ingredient that shows text without `## Accessibility Options` carrying its 200 percent text resizing.
 - Behavioral requirements not in one style, or not each named in the team's form and carrying the RFC 2119 keyword of its level, and test vectors that do not pair an input with its expected outcome, do not name the requirements they test, or do not cover passed, failed and inapplicable.
-- Edge cases that do not list assumptions, limitations and exceptions, and what is out of scope.
+- An ingredient that does not list its known assumptions, limitations, exceptions and known issues, or does not state what is out of its scope; an Edge Cases section that does not define how errors are handled.
 - Platform specifics not taken from the platform: verified https deep links rather than a custom URL scheme, for an event sent to Firebase Analytics or Google Analytics, a name of letters, digits and underscores, starting with a letter, at most 40 characters, Apple's meaning for subsystem and category, an entry per targeted platform.
 - Privacy that does not say what is collected, kept, transmitted and whether it is encrypted in transit, even when the answer is none.
 - A feature flag without its default.
