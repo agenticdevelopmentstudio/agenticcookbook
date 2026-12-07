@@ -49,7 +49,7 @@
 
 - `if-test-vectors`: a Conformance Test Vectors section of sample tests is present.
 - `tmpl-test-vector-id-format`: each vector has a unique ID in the team's `test-vector-id-format`.
-- `test-vectors-table`: each vector gives its identifier, the requirements it tests, its input and its expected outcome.
+- `test-vectors-table`: each vector gives its input and its expected outcome.
 - `test-vectors-map-to-requirements`: each vector names the named requirements it tests.
 - `test-vectors-cover-pass-fail-inapplicable`: each requirement has vectors expecting passed, failed and inapplicable.
 - `if-edge-cases`: an Edge Cases section defines how errors are handled.
@@ -69,7 +69,8 @@
 - `tmpl-logging-subsystem-category`: any subsystem named is a large functional area and any category a component or module within it.
 - `tmpl-localization-table`: each string has its key, default English text and context.
 - `tmpl-feature-flags-table`: each flag has its key and default.
-- `analytics-event-names-fit-platform-limits`: every event name has only letters, digits and underscores, starting with a letter, and at most 40 characters where sent to Firebase or Google Analytics.
+- `analytics-event-names-fit-platform-limits`: every event sent to Firebase Analytics or Google Analytics has a name of letters, digits and underscores, starting with a letter, at most 40 characters.
+- `analytics-event-names-default-to-platform-limits`: where the Analytics section names no analytics platform, every event name is letters, digits and underscores, starting with a letter, at most 40 characters.
 - `tmpl-privacy-fields`: data collected, storage, transmission and retention are given.
 - `privacy-states-none-collected`: the Privacy section of an ingredient that collects no data says that none is collected.
 - `privacy-states-encryption-in-transit`: whether collected data is encrypted in transit is said.

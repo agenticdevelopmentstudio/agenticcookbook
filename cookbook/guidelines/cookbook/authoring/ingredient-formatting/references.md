@@ -1,5 +1,5 @@
 
-This part is informative: it lists the sources behind the rules, each marked normative or informative. A normative reference is a source whose claims a rule cites; an informative reference is one that only the how-to part or the examples draw on.
+This part is informative: it lists the sources behind the rules, each marked normative or informative. A normative reference is a source whose claims a rule cites; every source listed here is one.
 
 ### Normative references
 
@@ -47,18 +47,4 @@ This part is informative: it lists the sources behind the rules, each marked nor
 - [prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion) (MDN)
 - [prefers-contrast](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-contrast) (MDN)
 - [Flag Evaluation (OpenFeature specification site)](https://openfeature.dev/specification/sections/flag-evaluation) (OpenFeature)
-
-### Informative references
-
-- [Media Queries Level 5](https://www.w3.org/TR/mediaqueries-5/) (W3C)
-- [Component documentation template](https://docs.publishing.service.gov.uk/repos/govuk-design-guide/components/*component-documentation-template.html) (GOV.UK Developer Documentation)
-- [MD025 - Multiple top-level headings in the same document](https://github.com/DavidAnson/markdownlint/blob/main/doc/md025.md) (markdownlint (GitHub))
-- [MD041 - First line in a file should be a top-level heading](https://github.com/DavidAnson/markdownlint/blob/main/doc/md041.md) (markdownlint (GitHub))
-- [JSON Schema Validation: A Vocabulary for Structural Validation of JSON (draft 2020-12)](https://json-schema.org/draft/2020-12/json-schema-validation) (JSON Schema)
-- [JSON Schema: A Media Type for Describing JSON Documents (draft 2020-12)](https://json-schema.org/draft/2020-12/json-schema-core) (JSON Schema)
-- [Front Matter](https://jekyllrb.com/docs/front-matter/) (jekyllrb.com)
-- [Typography - Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/typography) (Apple Developer)
-- [Logger](https://developer.apple.com/documentation/os/logger) (Apple Developer Documentation)
-- [FirebaseAnalytics.Event](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics.Event) (Firebase)
-- [Flag Evaluation API (OpenFeature specification)](https://github.com/open-feature/spec/blob/main/specification/sections/01-flag-evaluation.md) (open-feature/spec (GitHub))
 

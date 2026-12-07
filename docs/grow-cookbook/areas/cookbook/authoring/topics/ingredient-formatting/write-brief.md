@@ -392,3 +392,20 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
     - `FirebaseAnalytics.Event`;
     - Media Queries Level 5.
     Fix: remove each from both lists, or add the claim it supports to the research.
+
+## Round 2 step-7 problem (rule_merges.py, exit 1)
+
+- **merged-above-lower-strength**: survivor `analytics-event-names-fit-platform-limits` is MUST, but
+  renames.json merges base `tmpl-analytics-events` (SHOULD) into it. A survivor ranks no higher than
+  the weakest base rule merged into it (stage 3, rule 8). Fix without loosening the R1.3 MUST:
+  do not merge a weaker base rule into a stronger survivor. For example, carry the base SHOULD rule's
+  content in a rule at SHOULD, and make the Firebase/GA MUST a rule no base SHOULD rule is renamed
+  into; then update renames.json and lossless.json to match. `rule_merges.py` must exit 0 before review.
+
+## Lost sentences in the draft before round 2
+
+Each sentence below was in the topic at the base and is in the draft nowhere, and lossless.json accounts for none of them. Account for every one before the draft goes to review: carry it into a rule or part, or record it in lossless.json (a `moved` or `follows` entry, or, for a deliberate drop, a `dropped` entry whose reason names its evidence).
+
+When carrying a lost sentence into a rule, every word added to the rule must be covered by a claim the rule cites (add the claim to its citations, at the strength the claims allow); a lost sentence no cited claim can cover is a `dropped` entry whose reason names the claims that refute it or leave it unsupported, never added uncovered.
+
+- "**tmpl-analytics-events**: An ingredient's `## Analytics` section SHOULD follow the template's table: "| Event | Properties | When |" with rows "| `component_name.viewed` | `{}` | Component appears on screen |" and "| `component_name.interacted` | `{ action: string }` | User interacts with component |". (claim: tmpl-analytics-events-prior)"

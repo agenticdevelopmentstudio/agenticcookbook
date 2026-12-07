@@ -36,7 +36,7 @@
 
 - **if-appearance**: The ingredient for a visual component SHOULD carry an Appearance section that names the component's parts and their visual properties in writing, beside any design files. (claims: curtis-anatomy, curtis-specs-beyond-design-files)
 - **tmpl-appearance-properties**: The Appearance section MAY give a value for each property the team lists in its `appearance-properties` setting. (claim: curtis-anatomy)
-- **appearance-contrast-in-all-states**: The colours an Appearance section gives MUST keep text at a contrast ratio of at least 4.5:1, and icons and component boundaries at least 3:1, against their background in every interactive state. (claims: fluent-contrast-all-states, wcag-contrast-text, wcag-contrast-non-text, carbon-text-contrast-except-disabled)
+- **appearance-contrast-in-all-states**: The colours an Appearance section gives SHOULD keep text at 4.5:1 and icons and component boundaries at 3:1 contrast or more against their background in every interactive state. (claims: fluent-contrast-all-states, wcag-contrast-text, wcag-contrast-non-text, carbon-text-contrast-except-disabled)
 - **disabled-state-exempt-from-contrast**: A disabled state MAY fall below the contrast ratios `appearance-contrast-in-all-states` names. (claims: fluent-disabled-exempt, carbon-text-contrast-except-disabled)
 - **if-states**: The ingredient for an interactive component SHOULD carry a States section that documents its interaction states, a press state among them. (claims: hig-visionos-states, hig-press-state)
 - **tmpl-states-table**: The States section SHOULD cover each state in the team's `component-state-rows` setting that the component takes. (claims: hig-visionos-states, hig-press-state)
@@ -57,10 +57,10 @@
 ### Test vectors
 
 - **if-test-vectors**: An ingredient SHOULD carry a Conformance Test Vectors section of sample tests for its requirements. (claims: qa-sample-tests-good-practice, qa-test-assertions-good-practice, qa-good-practices-are-recommendations)
-- **tmpl-test-vector-id-format**: Each test vector an ingredient carries MUST carry an ID unique within the ingredient, in the form the team sets in its `test-vector-id-format` setting. (claim: act-required-items)
-- **test-vectors-table**: The Conformance Test Vectors SHOULD give, for each vector, its identifier, the requirements it tests, its input and its expected outcome. (claims: act-example-input-expected, act-required-items, qa-test-assertion-derived-from-requirements)
+- **tmpl-test-vector-id-format**: Each test vector an ingredient carries SHOULD carry an ID unique within the ingredient, in the form the team sets in its `test-vector-id-format` setting. (claim: act-required-items)
+- **test-vectors-table**: The Conformance Test Vectors SHOULD give, for each vector, its input and its expected outcome. (claim: act-example-input-expected)
 - **test-vectors-map-to-requirements**: Each test vector SHOULD name the named requirements of the Behavioral Requirements section it tests. (claims: act-required-items, qa-test-assertion-derived-from-requirements)
-- **test-vectors-cover-pass-fail-inapplicable**: The Conformance Test Vectors an ingredient carries MUST give each requirement vectors whose expected outcome is passed, failed and inapplicable. (claim: act-examples-outcomes)
+- **test-vectors-cover-pass-fail-inapplicable**: The Conformance Test Vectors an ingredient carries SHOULD give each requirement vectors whose expected outcome is passed, failed and inapplicable. (claim: act-examples-outcomes)
 
 ### Edge cases and scope
 
@@ -81,7 +81,8 @@
 - **tmpl-logging-subsystem-category**: Where an ingredient's Logging section names a subsystem and a category on Apple platforms, they SHOULD carry Apple's meaning: the subsystem a large functional area of the app, the category a component or module within it, in a naming convention of the team's choice. (claims: apple-log-subsystem, apple-log-category, apple-log-any-convention)
 - **tmpl-localization-table**: A Localization section SHOULD give each user-facing string its key, its default English text and the context it is used in, for the translator. (claim: android-string-context)
 - **tmpl-feature-flags-table**: A Feature Flags section MUST give each flag's key and its default value. (claim: openfeature-flag-key-default)
-- **analytics-event-names-fit-platform-limits**: An Analytics section SHOULD name each event only in letters, digits and underscores, starting with a letter and with no dot, and, for an event sent to Firebase or Google Analytics, in at most 40 of them. (claims: firebase-event-name-chars, ga4-event-name-40-limit)
+- **analytics-event-names-fit-platform-limits**: Where an ingredient's analytics events are sent to Firebase Analytics or Google Analytics, each event name MUST hold only letters, digits and underscores, start with a letter and run to at most 40 characters. (claims: firebase-event-name-chars, ga4-event-name-40-limit)
+- **analytics-event-names-default-to-platform-limits**: Where an ingredient's Analytics section does not name the analytics platform its events are sent to, each event name SHOULD hold only letters, digits and underscores, start with a letter and run to at most 40 characters, so that it is valid if the events are sent to Firebase Analytics or Google Analytics. (claims: firebase-event-name-chars, ga4-event-name-40-limit)
 - **tmpl-privacy-fields**: A Privacy section SHOULD say what data is collected, where it is stored, how it is transmitted and how long it is retained, where collected means sent off the device and kept longer than needed to service the request in real time. (claims: apple-collect-definition, play-encryption-in-transit)
 - **privacy-states-none-collected**: The Privacy section of an ingredient that collects no data SHOULD say that no data is collected. (claims: respec-privsec-none-example, rfc8126-empty-sections-kept)
 - **privacy-states-encryption-in-transit**: The Privacy section SHOULD say whether collected data is encrypted in transit. (claim: play-encryption-in-transit)
@@ -91,7 +92,7 @@
 - **if-design-decisions**: An ingredient SHOULD record its significant design decisions in a Design Decisions section, as a collection of short records. (claim: nygard-adr-collection)
 - **tmpl-design-decisions-approved**: Each design decision SHOULD carry its status: proposed until its stakeholders agree, accepted once they do. (claim: nygard-adr-status)
 - **if-compliance**: An ingredient SHOULD carry a Compliance section that reports the outcome of each check it was judged against. (claim: act-examples-outcomes)
-- **compliance-status-includes-inapplicable**: The status values of a Compliance section an ingredient carries MUST include inapplicable, for a check that does not apply to the ingredient, beside passed and failed, so that such a check is reported inapplicable, not passed. (claim: act-examples-outcomes)
+- **compliance-status-includes-inapplicable**: The status values of a Compliance section an ingredient carries SHOULD include inapplicable, for a check that does not apply to the ingredient, beside passed and failed, so that such a check is reported inapplicable, not passed. (claim: act-examples-outcomes)
 - **if-change-history**: An ingredient SHOULD end with a Change History, marked non-normative, that records a version for each merged change. (claims: act-change-history-non-normative, curtis-versions-per-merge, hig-change-log)
 - **change-history-iso-dates**: Each Change History date SHOULD be written in the ISO 8601 form YYYY-MM-DD. (claims: keepachangelog-iso-date, rfc3339-iso-profile)
 - **change-history-latest-first**: The Change History SHOULD list the latest version first. (claims: keepachangelog-latest-first, hig-change-log)

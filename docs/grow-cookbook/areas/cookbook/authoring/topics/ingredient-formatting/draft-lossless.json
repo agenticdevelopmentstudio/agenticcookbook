@@ -7,8 +7,44 @@
   "missing": [],
   "failures": [
     {
+      "sentence": "`accessibility-not-applicable-stated`: an infrastructure ingredient's `## Accessibility` says accessibility is out of scope for it, and why",
+      "dropped": "Its 'and why' rests on RFC 3552 (rfc3552-out-of-scope-stated), a source research.json holds no claim from, so research leaves the reason requirement unsupported and no rule of the topic should carry it (review round 1, findings on 'what a reviewer looks for' and 'how to keep the rules'). The supported practice, stating what is out of scope, is carried by out-of-scope-cases-stated (claim qa-define-scope) and, for an infrastructure ingredient's Accessibility section, by inapplicable-section-stated-not-omitted.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "`out-of-scope-cases-stated`: `## Edge Cases` says which cases are out of scope, and why",
+      "dropped": "Its 'and why' rests on RFC 3552 (rfc3552-out-of-scope-stated), a source research.json holds no claim from, so research leaves the reason requirement unsupported and no rule of the topic should carry it (review round 1, findings on 'what a reviewer looks for' and 'how to keep the rules'). The supported practice, stating what is out of scope, is carried by out-of-scope-cases-stated (claim qa-define-scope).",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
       "sentence": "Every MUST rule was checked against the ingredient, with no exception: `if-applicability`, `if-frontmatter-complete`, `if-type-field`, `if-title-heading`, `if-section-order`, `component-recipe-sections-in-order`, `if-overview`, `if-behavioral-requirements`, `behavioral-requirements-keyword-levels`, `behavioral-requirements-one-style`, `if-appearance`, `if-states`, `if-accessibility`, `accessibility-role`, `accessibility-label`, `accessibility-state-announcements`, `if-test-vectors`, `if-edge-cases`, `if-configuration`, `accessibility-options-include-text-size`, `tmpl-feature-flags-table`, `analytics-event-names-fit-platform-limits`, `if-logging`, `if-platform-notes`, `if-reference-implementations`, `if-design-decisions`, `if-compliance`, `if-change-history`, `released-version-immutable`",
       "dropped": "History: it lists the base's MUST rules, a set this run changed (if-applicability, if-type-field, if-logging and if-reference-implementations went back to the team as unsupported; if-frontmatter-complete, if-section-order and component-recipe-sections-in-order became slots; if-title-heading, if-appearance, if-states, if-test-vectors, if-edge-cases, if-configuration, accessibility-options-include-text-size, if-platform-notes, if-design-decisions and if-compliance were rewritten from their contradicting claims). The practice, every MUST rule kept with no exception, is carried by the first line of 'A complete review must establish' with the current list.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "| Frontmatter comes first | Any front-matter reader (Jekyll and its kin) | It must be the first thing in the file, valid YAML between triple-dashed lines |",
+      "dropped": "research.json does not list Jekyll's front-matter page as a source and holds no claim from it, so research leaves the sentence unsupported (review round 1, 'how to keep the rules' and the references finding: every row and reference resting on an unresearched source goes).",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "| UI-only sections for UI ingredients | JSON Schema `if` / `then` / `else` | One schema applies the UI checks and skips them for infrastructure ingredients |",
+      "dropped": "research.json does not list the JSON Schema Validation specification (its `if`/`then`/`else`) as a source and holds no claim from it, so research leaves the sentence unsupported (review round 1, 'how to keep the rules' and the references finding: every row and reference resting on an unresearched source goes). Which sections a UI ingredient alone carries is stated by if-appearance and if-states.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "| The document starts with an H1 | markdownlint MD041 | Does not compare the H1 with the front-matter `title` |",
+      "dropped": "research.json does not list markdownlint's MD041 page as a source and holds no claim from it, so research leaves the sentence unsupported (review round 1, 'how to keep the rules' and the references finding: every row and reference resting on an unresearched source goes). The H1's match with the `title` is if-title-heading's.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "| One top-level heading | markdownlint MD025 | Treats a front-matter `title` as the H1, so by default flags the `# Title` after it |",
+      "dropped": "research.json does not list markdownlint's MD025 page as a source and holds no claim from it, so research leaves the sentence unsupported (review round 1, 'how to keep the rules' and the references finding: every row and reference resting on an unresearched source goes).",
       "unjudged": true,
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     },
@@ -67,12 +103,6 @@
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     },
     {
-      "sentence": "SHOULD, since it is one design system's requirement for its own buttons.",
-      "dropped": "Refuted by wcag-contrast-text and wcag-contrast-non-text (WCAG 2.2 Level AA requires 4.5:1 text and 3:1 non-text contrast, not one design system) and carbon-text-contrast-except-disabled, so appearance-contrast-in-all-states now stands at MUST, as rationale 'Contrast in every state' says.",
-      "unjudged": true,
-      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
-    },
-    {
       "sentence": "`tmpl-states-table`, `states-include-hover-and-selected`: Apple requires a press state so a button does not feel unresponsive, and Flutter's and Material's state lists include hover and selected, and Fluent's includes selected; a row per state lets a builder style each one.",
       "dropped": "research.json holds no claim from Flutter or Fluent's state list, and its limitations record that Material's list of states is not cited, so research leaves those credits unsupported; Apple's press state and hover and selected states are carried by rationale 'A row per state' and the rules if-states and tmpl-states-table (claims hig-press-state, hig-visionos-states).",
       "unjudged": true,
@@ -86,13 +116,13 @@
     },
     {
       "sentence": "SHOULD, since OASIS and W3C give these as recommendation and good practice.",
-      "dropped": "Refuted for the ID by act-required-items (an ACT rule must carry an identifier), which sets tmpl-test-vector-id-format at MUST; research.json holds no claim from OASIS. The W3C good-practice reason for the table and mapping is carried by rationale 'Tests from requirements' (claims qa-sample-tests-good-practice, qa-test-assertions-good-practice, qa-good-practices-are-recommendations).",
+      "dropped": "research.json holds no claim from OASIS, so research leaves its OASIS half unsupported. Its W3C half, SHOULD because W3C gives sample tests and test assertions as good practices, is carried by rationale 'Tests from requirements' (claims qa-sample-tests-good-practice, qa-test-assertions-good-practice, qa-good-practices-are-recommendations), and the rules test-vectors-table, tmpl-test-vector-id-format and test-vectors-map-to-requirements stand at SHOULD.",
       "unjudged": true,
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     },
     {
       "sentence": "`test-vectors-cover-pass-fail-inapplicable`, `compliance-status-includes-inapplicable`: W3C's ACT and EARL outcome vocabularies include \"inapplicable\", so a check that cannot apply is not reported as a pass; SHOULD, since ACT requires the three outcomes only of its own rules.",
-      "dropped": "research.json holds no claim from EARL, and its SHOULD reason is refuted by act-examples-outcomes (each rule must have passed, failed and inapplicable examples), which sets both rules at MUST; rationale 'Three outcomes' carries the outcomes.",
+      "dropped": "research.json holds no claim from EARL, so research leaves its EARL half unsupported. Its ACT half and its SHOULD (ACT requires the three outcomes only of its own rules; act-examples-outcomes, whose trust basis says the MUST binds ACT rules, not specifications in general) are carried by rationale 'Three outcomes' and the rules test-vectors-cover-pass-fail-inapplicable and compliance-status-includes-inapplicable at SHOULD.",
       "unjudged": true,
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     },
@@ -105,6 +135,12 @@
     {
       "sentence": "`tmpl-privacy-fields`, `privacy-states-encryption-in-transit`: Apple counts data as collected only when it leaves the device and is kept longer than the request needs, and Google Play defines ephemeral processing and asks whether data is encrypted in transit, so these fields answer the stores' privacy questions.",
       "dropped": "Research leaves 'Google Play defines ephemeral processing' unsupported: its only Google Play claim, play-encryption-in-transit, covers encryption in transit. The rest is carried by rationale 'The stores' privacy questions' (claims apple-collect-definition, play-encryption-in-transit).",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "`tmpl-logging-subsystem-category`: Apple defines subsystem and category so that each message carries the context of its functional area; SHOULD, since both are optional on Apple's Logger and other platforms name them differently.",
+      "dropped": "Its claim that subsystem and category are optional on Apple's Logger rests on Apple's Logger page, which research.json neither lists as a source nor quotes (apple-logger-optional is no claim of it), so research leaves it unsupported (review round 1, references finding). Apple's meaning for subsystem and category, and that other platforms name them differently, is carried by the rule tmpl-logging-subsystem-category and rationale 'Context for log messages' (claims apple-log-subsystem, apple-log-category, apple-log-any-convention).",
       "unjudged": true,
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     },
@@ -133,8 +169,50 @@
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     },
     {
+      "sentence": "[MD025 - Multiple top-level headings in the same document](https://github.com/DavidAnson/markdownlint/blob/main/doc/md025.md) (markdownlint (GitHub))",
+      "dropped": "A reference entry for markdownlint MD025, which research.json does not list as a source and holds no claim from; no rule cites it, so it is not a normative reference, and every informative reference resting on an unresearched source goes (review round 1, references finding).",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "[MD041 - First line in a file should be a top-level heading](https://github.com/DavidAnson/markdownlint/blob/main/doc/md041.md) (markdownlint (GitHub))",
+      "dropped": "A reference entry for markdownlint MD041, which research.json does not list as a source and holds no claim from; no rule cites it, so it is not a normative reference, and every informative reference resting on an unresearched source goes (review round 1, references finding).",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "[JSON Schema Validation: A Vocabulary for Structural Validation of JSON (draft 2020-12)](https://json-schema.org/draft/2020-12/json-schema-validation) (JSON Schema)",
+      "dropped": "A reference entry for JSON Schema Validation, which research.json does not list as a source and holds no claim from; no rule cites it, so it is not a normative reference, and every informative reference resting on an unresearched source goes (review round 1, references finding).",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "[JSON Schema: A Media Type for Describing JSON Documents (draft 2020-12)](https://json-schema.org/draft/2020-12/json-schema-core) (JSON Schema)",
+      "dropped": "A reference entry for JSON Schema Core, which research.json does not list as a source and holds no claim from; no rule cites it, so it is not a normative reference, and every informative reference resting on an unresearched source goes (review round 1, references finding).",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "[Front Matter](https://jekyllrb.com/docs/front-matter/) (jekyllrb.com)",
+      "dropped": "A reference entry for Jekyll's Front Matter page, which research.json does not list as a source and holds no claim from; no rule cites it, so it is not a normative reference, and every informative reference resting on an unresearched source goes (review round 1, references finding).",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "[Flag Evaluation API (OpenFeature specification)](https://github.com/open-feature/spec/blob/main/specification/sections/01-flag-evaluation.md) (open-feature/spec (GitHub))",
+      "dropped": "A reference entry for the OpenFeature specification's Flag Evaluation API page, which research.json does not list as a source and holds no claim from; no rule cites it, so it is not a normative reference, and every informative reference resting on an unresearched source goes (review round 1, references finding).",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
       "sentence": "[PatternFly design guidelines (content design writing guide)](https://github.com/patternfly/patternfly-org/blob/main/packages/documentation-site/patternfly-docs/content/content-design/writing-guides/patternfly-design-guidelines.md) (patternfly-org (GitHub))",
       "dropped": "research.json holds no claim from this source and no rule or part draws on it: headings rest on md043-mismatch-triggers, usage on govuk-button-when-to-use and carbon-when-to-use.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "[Component documentation template](https://docs.publishing.service.gov.uk/repos/govuk-design-guide/components/*component-documentation-template.html) (GOV.UK Developer Documentation)",
+      "dropped": "A reference entry for GOV.UK's component documentation template, which research.json does not list as a source and holds no claim from; no rule cites it, so it is not a normative reference, and every informative reference resting on an unresearched source goes (review round 1, references finding).",
       "unjudged": true,
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     },
@@ -151,6 +229,30 @@
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     },
     {
+      "sentence": "[Typography - Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/typography) (Apple Developer)",
+      "dropped": "A reference entry for Apple's HIG Typography page, which research.json does not list as a source and holds no claim from; no rule cites it, so it is not a normative reference, and every informative reference resting on an unresearched source goes (review round 1, references finding).",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "[Logger](https://developer.apple.com/documentation/os/logger) (Apple Developer Documentation)",
+      "dropped": "A reference entry for Apple's Logger page, which research.json does not list as a source and holds no claim from; no rule cites it, so it is not a normative reference, and every informative reference resting on an unresearched source goes (review round 1, references finding).",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "[FirebaseAnalytics.Event](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics.Event) (Firebase)",
+      "dropped": "A reference entry for Firebase's FirebaseAnalytics.Event reference, which research.json does not list as a source and holds no claim from; no rule cites it, so it is not a normative reference, and every informative reference resting on an unresearched source goes (review round 1, references finding).",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "[Media Queries Level 5](https://www.w3.org/TR/mediaqueries-5/) (W3C)",
+      "dropped": "A reference entry for W3C Media Queries Level 5, which research.json does not list as a source and holds no claim from; no rule cites it, so it is not a normative reference, and every informative reference resting on an unresearched source goes (review round 1, references finding).",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
       "sentence": "[Design Docs at Google](https://www.industrialempathy.com/posts/design-docs-at-google/) (industrialempathy.com)",
       "dropped": "research.json holds no claim from this source and no rule or part draws on it: the short required core rests on rfc2119-imperatives-sparingly and curtis-dont-delay-with-guidelines.",
       "unjudged": true,
@@ -158,15 +260,19 @@
     },
     {
       "sentence": "**short-required-core-labelled-optional-rest**: The ingredient format SHOULD label every section either required or optional, so that every optional section can be found: the required sections are those `if-section-order` does not mark \"(MAY omit)\" or \"(MAY: \u2026)\" (`## Appearance` and `## States` by UI ingredients only, per `if-appearance` and `if-states`), and the optional sections are those it marks. (claims: rfc-some-sections-required, rfc3552-security-section-required, rfc-security-considerations-required, act-required-items, act-optional-items, w3c-qa-label-optional-features)",
-      "to": [
-        "short-required-core-labelled-optional-rest",
-        "rationale"
-      ],
-      "reason": "the matched clause drops its negation; its MAY, MUST (in '`if-section-order`') | the word(s) 'only' (in 'UI ingredients with interactive states.')"
+      "dropped": "Its list of which sections are required, those `if-section-order` does not mark \"(MAY omit)\", is the value of the slot ingredient-section-order, which no source fixes (rfc7322-order-strongly-recommended, rfc7322-required-sections-marked, act-optional-items label their own formats' sections, none an ingredient's), so it returns to the team as its setting and no rule of the topic should carry it; it cites rfc-some-sections-required, rfc3552-security-section-required, rfc-security-considerations-required and w3c-qa-label-optional-features, ids research.json does not hold. The round 1 review judged the omission correct (question 1). Its practice, labelling every section required or optional so each optional one can be found, is carried by short-required-core-labelled-optional-rest (claims rfc7322-required-sections-marked, qa-identify-optional-features, act-optional-items), and the UI-only scope by if-appearance and if-states.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     },
     {
-      "sentence": "**appearance-contrast-in-all-states**: The colors an `## Appearance` section gives SHOULD keep text at 4.5:1 and icons at 3:1 contrast against their background in every interactive state. (claim: fluent-contrast-in-all-states)",
-      "dropped": "Its SHOULD is refuted by wcag-contrast-text and wcag-contrast-non-text (WCAG 2.2 Level AA requires 4.5:1 text and 3:1 non-text contrast) and fluent-contrast-all-states, and it cites fluent-contrast-in-all-states, an id research.json does not hold. The practice, with the same ratios in every interactive state, is carried at MUST by the rule appearance-contrast-in-all-states (claims fluent-contrast-all-states, wcag-contrast-text, wcag-contrast-non-text, carbon-text-contrast-except-disabled).",
+      "sentence": "This holds for the source, even where a published or rendered form drops the empty section, as the RFC Editor does at publication and GOV.UK's template does on its website. (claims: rfc-empty-iana-section-kept, rfc-editor-removes-empty-iana, govuk-template-empty-fields-hidden, rfc-no-actions-statement, w3c-qa-label-optional-features, apple-platform-considerations-none, play-form-even-if-no-data)",
+      "dropped": "Its GOV.UK half, that GOV.UK's template drops empty fields on its website, has no claim in research.json (govuk-template-empty-fields-hidden is not one of its claims, and the GOV.UK component documentation template is not a source it lists), and neither have the claim ids it cites, rfc-empty-iana-section-kept, rfc-editor-removes-empty-iana, rfc-no-actions-statement, w3c-qa-label-optional-features, apple-platform-considerations-none or play-form-even-if-no-data; the round 1 review asked for the GOV.UK clause to go ('how to keep the rules'). Its supported practice, keeping the line in the source even where a published form drops the empty section, as the RFC Editor does at publication, is carried by the rule inapplicable-section-stated-not-omitted (claims rfc8126-empty-sections-kept, rfc7322-editor-removes-empty-iana) and by the how-to line that begins 'Keep the line in the source'.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "**accessibility-not-applicable-stated**: An infrastructure ingredient's `## Accessibility` section SHOULD say that accessibility is out of scope for it, and why, rather than stand empty. (claims: rfc3552-out-of-scope-stated, rfc-empty-iana-section-kept)",
+      "dropped": "Its 'and why' rests on RFC 3552 (rfc3552-out-of-scope-stated), a source research.json holds no claim from, so research leaves the reason requirement unsupported and no rule of the topic should carry it (review round 1, findings on 'what a reviewer looks for' and 'how to keep the rules'). The supported practice, stating what is out of scope, is carried by out-of-scope-cases-stated (claim qa-define-scope) and, for an infrastructure ingredient's Accessibility section, by inapplicable-section-stated-not-omitted (claims rfc8126-no-actions-statement, rfc8126-empty-sections-kept, hig-accessibility-no-additional).",
       "unjudged": true,
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     },
@@ -177,14 +283,20 @@
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     },
     {
-      "sentence": "**analytics-event-names-fit-platform-limits**: Where an ingredient's analytics events are sent to Firebase Analytics, each event name MUST hold only letters, digits and underscores, start with a letter and run to at most 40 characters. (claim: firebase-event-name-charset)",
-      "dropped": "Process: this run merged tmpl-analytics-events into analytics-event-names-fit-platform-limits (renames.json), and merged rules take the lowest strength among them, SHOULD. The practice (letters, digits and underscores, a leading letter, at most 40 characters) is carried at SHOULD by the rule analytics-event-names-fit-platform-limits (claims firebase-event-name-chars, ga4-event-name-40-limit).",
+      "sentence": "**out-of-scope-cases-stated**: The `## Edge Cases` section SHOULD say which cases are out of scope, and why. (claim: rfc3552-out-of-scope-stated)",
+      "dropped": "Its 'and why' rests on RFC 3552 (rfc3552-out-of-scope-stated), a source research.json holds no claim from, so research leaves the reason requirement unsupported and no rule of the topic should carry it (review round 1, findings on 'what a reviewer looks for' and 'how to keep the rules'). The supported practice, stating what is out of scope, is carried by out-of-scope-cases-stated (claim qa-define-scope); its SHOULD is refuted by qa-define-scope, a W3C QA Framework requirement, which sets the rule at MUST.",
       "unjudged": true,
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     },
     {
-      "sentence": "**compliance-status-includes-inapplicable**: The `## Compliance` status values SHOULD include `inapplicable`, for a check that does not apply to the ingredient, beside `passed` and `failed`. (claims: earl-outcome-values, act-outcome-types)",
-      "dropped": "Its SHOULD is refuted by act-examples-outcomes (an ACT rule must have passed, failed and inapplicable examples), and it cites earl-outcome-values and act-outcome-types, ids research.json does not hold. The practice is carried at MUST by the rule compliance-status-includes-inapplicable (claim act-examples-outcomes) and rationale 'Three outcomes'.",
+      "sentence": "**tmpl-logging-subsystem-category**: Where the `## Logging` section names a subsystem and a category (both optional on Apple's Logger), they SHOULD carry Apple's meaning: the subsystem a large functional area of the app, the category a specific area within it (the template's `{{bundle_id}}` and `ComponentName`). (claims: apple-logger-subsystem-category, apple-logger-optional)",
+      "dropped": "Its claim that subsystem and category are optional on Apple's Logger rests on Apple's Logger page, which research.json neither lists as a source nor quotes (apple-logger-optional is no claim of it), so research leaves it unsupported (review round 1, references finding). Apple's meaning for subsystem and category, and that other platforms name them differently, is carried by the rule tmpl-logging-subsystem-category and rationale 'Context for log messages' (claims apple-log-subsystem, apple-log-category, apple-log-any-convention).",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Edge cases that list assumptions, limitations and exceptions, and what is out of scope and why.",
+      "dropped": "Its 'and why' rests on RFC 3552 (rfc3552-out-of-scope-stated), a source research.json holds no claim from, so research leaves the reason requirement unsupported and no rule of the topic should carry it (review round 1, findings on 'what a reviewer looks for' and 'how to keep the rules'). The supported practice, stating what is out of scope, is carried by out-of-scope-cases-stated (claim qa-define-scope), and the assumptions, limitations and exceptions by assumptions-and-limitations-stated (claims act-assumptions, govuk-known-issues, hupe-known-issues, hupe-honest-gaps).",
       "unjudged": true,
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     }
@@ -310,14 +422,6 @@
       ]
     },
     {
-      "sentence": "`accessibility-not-applicable-stated`: an infrastructure ingredient's `## Accessibility` says accessibility is out of scope for it, and why",
-      "to": [
-        "a-complete-review-must-establish",
-        "intro",
-        "out-of-scope-cases-stated"
-      ]
-    },
-    {
       "sentence": "`accessibility-keyboard-interaction`: `## Accessibility` describes the component's keyboard interaction",
       "to": [
         "a-build-must-establish",
@@ -360,12 +464,6 @@
         "assumptions-and-limitations-stated",
         "slots",
         "if-edge-cases"
-      ]
-    },
-    {
-      "sentence": "`out-of-scope-cases-stated`: `## Edge Cases` says which cases are out of scope, and why",
-      "to": [
-        "how-to-keep-the-rules"
       ]
     },
     {
@@ -504,6 +602,12 @@
       "lead_in": true
     },
     {
+      "sentence": "SHOULD, since it is one design system's requirement for its own buttons.",
+      "to": [
+        "rationale"
+      ]
+    },
+    {
       "sentence": "`accessibility-role-from-apg`: APG states the role for each pattern, so the role need not be invented; SHOULD, since a component may have no APG pattern or a platform name for the role.",
       "to": "rationale"
     },
@@ -539,13 +643,6 @@
       "to": [
         "how-to-keep-the-rules",
         "tmpl-privacy-fields"
-      ]
-    },
-    {
-      "sentence": "`tmpl-logging-subsystem-category`: Apple defines subsystem and category so that each message carries the context of its functional area; SHOULD, since both are optional on Apple's Logger and other platforms name them differently.",
-      "to": [
-        "rationale",
-        "tmpl-logging-subsystem-category"
       ]
     },
     {
@@ -672,13 +769,6 @@
       ]
     },
     {
-      "sentence": "This holds for the source, even where a published or rendered form drops the empty section, as the RFC Editor does at publication and GOV.UK's template does on its website. (claims: rfc-empty-iana-section-kept, rfc-editor-removes-empty-iana, govuk-template-empty-fields-hidden, rfc-no-actions-statement, w3c-qa-label-optional-features, apple-platform-considerations-none, play-form-even-if-no-data)",
-      "to": [
-        "how-to-keep-the-rules",
-        "inapplicable-section-stated-not-omitted"
-      ]
-    },
-    {
       "sentence": "**informative-sections-labelled**: A section that states no requirements MAY be marked non-normative, with the line \"This section is non-normative.\" (claim: respec-informative-marking)",
       "to": "informative-sections-labelled"
     },
@@ -753,6 +843,13 @@
       "to": "appearance-contrast-in-all-states"
     },
     {
+      "sentence": "**appearance-contrast-in-all-states**: The colors an `## Appearance` section gives SHOULD keep text at 4.5:1 and icons at 3:1 contrast against their background in every interactive state. (claim: fluent-contrast-in-all-states)",
+      "to": [
+        "appearance-contrast-in-all-states",
+        "disabled-state-exempt-from-contrast"
+      ]
+    },
+    {
       "sentence": "**states-include-hover-and-selected**: A component that can be hovered or selected SHOULD have Hover and Selected rows in its `## States` table. (claims: flutter-interactive-states, flutter-hover-state, flutter-selected-state, material-states-list, fluent-rest-selected-states)",
       "to": [
         "states-include-hover-and-selected"
@@ -806,14 +903,6 @@
       ]
     },
     {
-      "sentence": "**accessibility-not-applicable-stated**: An infrastructure ingredient's `## Accessibility` section SHOULD say that accessibility is out of scope for it, and why, rather than stand empty. (claims: rfc3552-out-of-scope-stated, rfc-empty-iana-section-kept)",
-      "to": [
-        "inapplicable-section-stated-not-omitted",
-        "what-a-reviewer-looks-for",
-        "tmpl-accessibility-min-tap-target"
-      ]
-    },
-    {
       "sentence": "**accessibility-keyboard-interaction**: The `## Accessibility` section SHOULD describe the component's keyboard interaction, beside its role, states and properties. (claim: apg-keyboard-interaction-section)",
       "to": [
         "accessibility-keyboard-interaction",
@@ -827,7 +916,9 @@
     {
       "sentence": "**test-vectors-table**: The `## Conformance Test Vectors` SHOULD be a table of `| ID | Requirements | Input | Expected |`: each vector's identifier, the requirements it tests, its input and its expected outcome. (claims: oasis-ta-identifier, oasis-ta-normative-source, act-examples-pass-fail-inapplicable)",
       "to": [
-        "test-vectors-table"
+        "test-vectors-table",
+        "tmpl-test-vector-id-format",
+        "test-vectors-map-to-requirements"
       ]
     },
     {
@@ -850,13 +941,6 @@
       "to": [
         "assumptions-and-limitations-stated",
         "short-required-core-labelled-optional-rest",
-        "if-edge-cases"
-      ]
-    },
-    {
-      "sentence": "**out-of-scope-cases-stated**: The `## Edge Cases` section SHOULD say which cases are out of scope, and why. (claim: rfc3552-out-of-scope-stated)",
-      "to": [
-        "out-of-scope-cases-stated",
         "if-edge-cases"
       ]
     },
@@ -901,6 +985,12 @@
       "to": "tmpl-feature-flags-table"
     },
     {
+      "sentence": "**analytics-event-names-fit-platform-limits**: Where an ingredient's analytics events are sent to Firebase Analytics, each event name MUST hold only letters, digits and underscores, start with a letter and run to at most 40 characters. (claim: firebase-event-name-charset)",
+      "to": [
+        "analytics-event-names-fit-platform-limits"
+      ]
+    },
+    {
       "sentence": "**tmpl-privacy-fields**: A `## Privacy` section SHOULD state **Data collected** (None, or what is collected), **Storage** (where and how data is stored), **Transmission** (whether data leaves the device) and **Retention** (how long data is kept), so that a reader can tell whether data is collected: sent off the device and kept longer than servicing the request in real time needs, rather than processed ephemerally, in memory only. (claims: apple-collect-definition, play-ephemeral-processing)",
       "to": [
         "tmpl-privacy-fields",
@@ -932,13 +1022,6 @@
       ]
     },
     {
-      "sentence": "**tmpl-logging-subsystem-category**: Where the `## Logging` section names a subsystem and a category (both optional on Apple's Logger), they SHOULD carry Apple's meaning: the subsystem a large functional area of the app, the category a specific area within it (the template's `{{bundle_id}}` and `ComponentName`). (claims: apple-logger-subsystem-category, apple-logger-optional)",
-      "to": [
-        "tmpl-logging-subsystem-category",
-        "how-to-keep-the-rules"
-      ]
-    },
-    {
       "sentence": "**tmpl-platform-notes-platforms**: `## Platform Notes` SHOULD carry an entry for each platform the ingredient targets among those the template lists (SwiftUI, Compose, React/Web, AppKit / UIKit, WinUI 3), since each platform's own guidelines differ (Apple, Android and Windows each set their own control and touch-target sizes). (claims: apple-strive-min-control-size, apple-min-control-size-per-platform, android-touch-target-48dp, windows-touch-target-40)",
       "to": [
         "if-platform-notes",
@@ -966,6 +1049,12 @@
       "to": "tmpl-design-decisions-approved"
     },
     {
+      "sentence": "**compliance-status-includes-inapplicable**: The `## Compliance` status values SHOULD include `inapplicable`, for a check that does not apply to the ingredient, beside `passed` and `failed`. (claims: earl-outcome-values, act-outcome-types)",
+      "to": [
+        "compliance-status-includes-inapplicable"
+      ]
+    },
+    {
       "sentence": "### Versions and Change History",
       "to": "if-change-history"
     },
@@ -981,6 +1070,18 @@
       "to": [
         "released-version-immutable",
         "if-frontmatter-complete"
+      ]
+    },
+    {
+      "sentence": "Write one line that names what is absent, in the section itself: \"No additional considerations for tvOS.\" (Apple's per-platform sections), \"This ingredient has no configurable options.\" (`## Configuration`), or, in `## Privacy`, that no user data is collected or shared (Google Play's Data safety form).",
+      "to": [
+        "how-to-keep-the-rules"
+      ]
+    },
+    {
+      "sentence": "For an infrastructure ingredient, say in `## Accessibility` that accessibility is out of scope for it and why, for example \"Not applicable: this ingredient has no user interface; it is a background sync service.\"",
+      "to": [
+        "how-to-keep-the-rules"
       ]
     },
     {
@@ -1010,20 +1111,8 @@
       "to": "what-a-reviewer-looks-for"
     },
     {
-      "sentence": "States that include every state the component takes, hover and selected among them where they apply, with contrast holding in each.",
-      "to": [
-        "a-build-must-establish",
-        "slots",
-        "what-a-reviewer-looks-for"
-      ]
-    },
-    {
       "sentence": "An ingredient that shows text carrying `## Accessibility Options` with its 200 percent text resizing.",
       "to": "accessibility-options-include-text-size"
-    },
-    {
-      "sentence": "Edge cases that list assumptions, limitations and exceptions, and what is out of scope and why.",
-      "to": "what-a-reviewer-looks-for"
     },
     {
       "sentence": "Platform specifics taken from the platform: verified https deep links, Firebase-valid event names, Apple's meaning for subsystem and category, an entry per targeted platform.",
@@ -1388,7 +1477,7 @@
     {
       "sentence": "**tmpl-analytics-events**: An ingredient's `## Analytics` section SHOULD follow the template's table: \"| Event | Properties | When |\" with rows \"| `component_name.viewed` | `{}` | Component appears on screen |\" and \"| `component_name.interacted` | `{ action: string }` | User interacts with component |\". (claim: tmpl-analytics-events-prior)",
       "rule": "tmpl-analytics-events",
-      "by": "analytics-event-names-fit-platform-limits"
+      "by": "analytics-event-names-default-to-platform-limits"
     },
     {
       "sentence": "**if-platform-notes**: The ingredient MUST have a `## Platform Notes` section with per-platform implementation guidance.",
@@ -1675,6 +1764,14 @@
       }
     },
     {
+      "sentence": "| `type: ingredient` | JSON Schema `const` | |",
+      "follows": "if-type-field",
+      "reason": "It checks the value of if-type-field, which this run's research returned to the team (review round 1, 'how to keep the rules'), and rests on JSON Schema's `const`, which research.json holds no claim of.",
+      "routed": {
+        "if-type-field": "returned"
+      }
+    },
+    {
       "sentence": "An ingredient is a component spec laid out in one fixed order of named sections, from its frontmatter and title through Overview, Behavioral Requirements, Accessibility and Conformance Test Vectors to Compliance and Change History.",
       "follows": [
         "if-section-order"
@@ -1731,7 +1828,7 @@
       "follows": [
         "tmpl-analytics-events"
       ],
-      "reason": "It restates tmpl-analytics-events, which research contradicted (firebase-event-name-chars) and which this run merged into analytics-event-names-fit-platform-limits.",
+      "reason": "It restates tmpl-analytics-events, which research contradicted (firebase-event-name-chars) and which this run replaced with analytics-event-names-default-to-platform-limits, written from firebase-event-name-chars and ga4-event-name-40-limit at SHOULD; the template's dotted names it keeps word for word are invalid on Firebase.",
       "routed": {
         "tmpl-analytics-events": "replaced"
       }
@@ -1761,13 +1858,29 @@
       "routed": {
         "tmpl-compliance-link-form": "returned"
       }
+    },
+    {
+      "sentence": "Frontmatter first, complete, `type: ingredient`, and the H1 equal to the `title`.",
+      "follows": "if-type-field",
+      "reason": "It restates if-type-field ('`type: ingredient`'), if-frontmatter-complete ('complete') and if-title-heading, which this run's research returned or replaced (review round 1, 'what a reviewer looks for': drop it and leave the field list to the ingredient-required-fields slot). Its 'frontmatter first' rests on Jekyll's front-matter page, a source research.json does not list. The H1 check is carried by the reviewer line 'An H1 that is not the same text as the frontmatter `title`', and the fields by the line on ingredient-required-fields.",
+      "routed": {
+        "if-type-field": "returned"
+      }
+    },
+    {
+      "sentence": "States that include every state the component takes, hover and selected among them where they apply, with contrast holding in each.",
+      "follows": "tmpl-states-table",
+      "reason": "Its 'hover and selected among them where they apply' is part of the value of the slot component-state-rows, which tmpl-states-table became and whose value returns to the team (review round 1, 'what a reviewer looks for'). The rest, every state the component takes with contrast holding in each, is carried by the reviewer line on States and by the rules tmpl-states-table and appearance-contrast-in-all-states.",
+      "routed": {
+        "tmpl-states-table": "returned"
+      }
     }
   ],
   "dropped": [],
   "counts": {
     "verbatim": 0,
     "reworded_judged": 0,
-    "reworded_unjudged": 142,
+    "reworded_unjudged": 139,
     "judged_fail": 0,
     "stale": 0,
     "obsolete_judged": 0,
@@ -1776,8 +1889,8 @@
     "replaced": 30,
     "retired": 0,
     "follows_judged": 0,
-    "follows_unjudged": 38,
+    "follows_unjudged": 41,
     "dropped_judged": 0,
-    "dropped_unjudged": 29
+    "dropped_unjudged": 49
   }
 }
