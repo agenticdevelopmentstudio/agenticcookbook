@@ -127,6 +127,12 @@
           "pin": "d98f5b0f67ee84eb2cc88cb76a73fc7c596e81c1859040e1c66c14801cae30a2"
         },
         "seal": "c619cb7cb8385d3af0d05e1732b20967d481196e3cedbdb7d26eeb5da427024a"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule if-behavioral-requirements keeps it at MUST: an ingredient carries a Behavioral Requirements section stating what conforming requires, and a-build-must-establish repeats it; the heading's spelling now comes from the team's section list (present-section-uses-specified-heading).",
+        "pin": "84e24c397c664a22f1c4bb157cb002a49ec2b8bd4e61229f4aa3979089ccd585"
       }
     },
     {
@@ -307,6 +313,12 @@
           "pin": "0a6669c415de265392d2ee8edfb5c79488bd27c00a2a8a012f340f8b2c898ca0"
         },
         "seal": "2543c026725255bc62aecaae90709ce5c087f5684d57fbbe54de259bc41b3019"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The required `| ID | Requirements | Input | Expected |` table form is lost; rules tmpl-test-vector-id-format, test-vectors-map-to-requirements and test-vectors-table (and their a-build-must-establish lines) carry each column's content, and examples shows a similar table only as informative sample text, but none requires the table.",
+        "pin": "bbe9c4e5e849cc6c7d2f84e52023cdd86f2328e14b037f763ebdaa13a5e0bf3e"
       }
     },
     {
@@ -533,6 +545,12 @@
           "pin": "7e249fa9bfc24d0c3e8bae73d7a4418906ea3cc561d7c4a21bfeda33b82b2423"
         },
         "seal": "5061d599bd611ae203c36a2675481d39c151cda648d481c23a98fb8e6d4e608a"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule released-version-immutable keeps both halves at MUST: a released version's content is not changed, and a change is released as a new version; a-build-must-establish repeats the first half.",
+        "pin": "50bedb4b8d130342aad10814cc59485ad134bf032a1dd3c98a41e5106aaf2970"
       }
     },
     {
