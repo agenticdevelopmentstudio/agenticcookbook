@@ -1,14 +1,13 @@
 
 - `load-by-activity-not-all`: guidelines are the on-demand tier: apart from the fallback of `fallback-when-tags-miss` and a whole corpus under `filter-only-when-corpus-outgrows-context`, guidelines load only when an activity's trigger selects them, not every guideline.
 - `filter-only-when-corpus-outgrows-context`: loading the whole corpus instead of filtering is done only when it fits in the prompt.
-- `guideline-declares-activities`: every guideline built declares the activities it serves.
-- `triggers-field-in-meta`: the triggers sit in the guideline's `triggers` frontmatter field.
+- `guideline-declares-activities`: every guideline built declares the activities it serves as its triggers, in its `triggers` frontmatter field.
 - `query-union-of-triggers`: a query for several triggers loads the union of the guidelines each returns.
 - `principles-always-loaded`: principles are loaded into every task's context.
 - `keep-always-loaded-core-small`: the always-loaded tier holds only what every task needs.
 - `split-large-instruction-files`: a large instruction file is split into smaller, composable files.
 - `fallback-when-tags-miss`: a description-based selection covers tasks whose triggers miss a guideline.
-- `log-loaded-guidelines`: the loader can log which guidelines it loaded, when and why.
+- `log-loaded-guidelines`: the loader can log which guidelines it loaded, when and why, eager and lazy loads alike, and the log gates no load.
 - `escalating-checkpoint-pattern`: each later checkpoint runs a broader, slower set of checks than the one before it.
 - `pre-commit-checklist`: the `pre-commit` set is checked before every commit, stays fast, and holds no more rules than `pre-commit-set-size` sets.
 - `pre-pr-audit`: the `pre-pr` set is checked before a change merges.
@@ -26,12 +25,10 @@
 - `overlapping-values-say-which-applies`: values whose scopes overlap each say which one applies.
 - `trigger-values-carry-key-terms`: every value's description names when it applies in the tasks' own words, key words first.
 - `aliases-from-observed-usage`: every value carries alternative labels drawn from the words observed in use.
-- `trigger-change-history`: every value has a history note giving its date of entry.
+- `trigger-change-history`: every value has a history note giving its date of entry and each later significant change to its meaning, form or scope, every rename dated in it.
 - `trigger-change-dated-with-person`: every addition, modification and deletion records its date and the person responsible.
-- `significant-changes-in-history-note`: every significant change to a value's meaning, form or scope is in its history note.
 - `administrative-changes-in-change-note`: where change notes are kept, they hold the fine-grained administrative changes.
 - `history-note-records-succession`: where succession is recorded, the history note names the values that preceded or succeeded the value.
-- `rename-dated-in-history-note`: every rename is dated in the value's history note.
 - `rename-keeps-old-value-as-alias`: every rename keeps the old value as an alternative label that still resolves to the new one.
 - `old-value-matched-not-shown`: where an old form is a hidden label, search and validation match it and the vocabulary does not show it.
 - `one-for-one-retag-automatically`: where retagging is automated, a one-for-one change retags every guideline carrying the old value.

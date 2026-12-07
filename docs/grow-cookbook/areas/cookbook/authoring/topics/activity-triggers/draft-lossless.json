@@ -260,6 +260,13 @@
       "to": "load-by-activity-not-all"
     },
     {
+      "sentence": "`guideline-declares-activities`: every guideline built declares the activities it serves.",
+      "to": [
+        "guideline-declares-activities",
+        "a-build-must-establish"
+      ]
+    },
+    {
       "sentence": "`trigger-filtered-on-demand`: guidelines load only when an activity's trigger selects them.",
       "to": [
         "load-by-activity-not-all",
@@ -321,6 +328,13 @@
       "sentence": "`trigger-values-carry-key-terms`: every value's description names when it applies in the tasks' own words.",
       "to": [
         "trigger-values-carry-key-terms",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`trigger-change-history`: every value has a history note giving its date of entry.",
+      "to": [
+        "trigger-change-history",
         "a-build-must-establish"
       ]
     },
@@ -1138,7 +1152,7 @@
   "counts": {
     "verbatim": 0,
     "reworded_judged": 0,
-    "reworded_unjudged": 104,
+    "reworded_unjudged": 106,
     "judged_fail": 0,
     "stale": 0,
     "obsolete_judged": 0,
