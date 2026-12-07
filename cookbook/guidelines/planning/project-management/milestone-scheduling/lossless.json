@@ -146,18 +146,6 @@
       }
     },
     {
-      "sentence": "GAO is written for large government programmes; the rules carry most of its practice at SHOULD, and its schedule risk analysis is a MAY, since few software teams run one.",
-      "to": [
-        "rationale"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: GAO is for large government programmes, most practice at SHOULD, schedule risk analysis at MAY; lost: the reason 'since few software teams run one', which rationale replaces with NASA counting it as one of several sizing methods; no rule or part carries the old reason.",
-        "pin": "fca821dd87b77a045698f89e79bdac0308a976e35b7de1fe4cb891c0ff8f3054"
-      }
-    },
-    {
       "sentence": "Linear and GitHub make a milestone's date optional and GAO asks for the status of key milestones; the trackers let a blocked item carry a reason but do not require one.",
       "to": [
         "rationale"
@@ -359,18 +347,6 @@
         "verdict": "pass",
         "note": "The rule keeps identifying the critical path as the longest-duration path that sets the earliest finish, at SHOULD, word for word.",
         "pin": "f9087c2fb5ba414c60ee1798627b96b5119212305ce4d68d34a580071246a436"
-      }
-    },
-    {
-      "sentence": "**critical-chain-is-an-option**: A team MAY schedule by critical chain, which centres on keeping resources at a constant utilisation, instead of by critical path, which centres on the activities. (claim: critical-path-vs-critical-chain)",
-      "to": [
-        "critical-chain-is-an-option"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: critical chain is a MAY alternative to activity-centred critical path, and resource-based; lost: that it centres on keeping resources at a constant utilisation, which critical-chain-is-an-option now replaces with buffers; no rule or part carries constant utilisation (claim critical-path-vs-critical-chain's basis says no source states it).",
-        "pin": "33afb44b1de95d7247b2cf717a857552df1a3ca25760d8487c6082c4c2c288cd"
       }
     },
     {
@@ -779,28 +755,6 @@
       }
     },
     {
-      "sentence": "Jira does not stop one being made and Atlassian's advice is to detect it afterwards, while Microsoft Project offers to cancel the action, so a topological sort the team runs itself is the dependable check.",
-      "follows": "check-chains-by-topological-sort",
-      "reason": "Its conclusion, that a topological sort the team runs is the dependable check, restated check-chains-by-topological-sort, which the routing returned to the team as the slot cycle-check-method; the tracker facts before it are carried in rationale.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the prior quote of check-chains-by-topological-sort: the tracker facts that Jira does not stop a cyclic link, Atlassian advises detecting it afterwards and Microsoft Project offers to cancel the action; these are carried by rationale (Jira, Atlassian) and checking-the-chains-and-finding-the-critical-path (Microsoft Project offers to cancel), not by the prior quote.",
-        "pin": "a44a02743b197370b507d051db559f0ecef2130aa80ce917fd9af24b5e4215f4"
-      }
-    },
-    {
-      "sentence": "No source makes either a must-hold check.",
-      "follows": "milestone-has-status-and-target-date",
-      "reason": "It said only that no source made milestone-has-status-and-target-date or blocked-milestone-has-issue-or-concern a MUST; the routing replaced both at SHOULD, and rationale now gives the sources' reasons.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the prior quote of milestone-has-status-and-target-date, which is itself a MUST: it states that no source makes either that rule or blocked-milestone-has-issue-or-concern a must-hold check; rationale carries this ('Three rules are SHOULD or MAY because their sources go no further' and the source reasons after it), the prior quote does not.",
-        "pin": "1c672ad781afd347671fe6df84e02608c85640696fba69c5b72086d907040824"
-      }
-    },
-    {
       "sentence": "A milestone with no status or no target date.",
       "follows": "milestone-has-status-and-target-date",
       "reason": "Restates milestone-has-status-and-target-date, which the routing replaced at SHOULD and merged into explain-every-milestone-date-change; the reviewer now looks for a status update that gives no status for a key milestone or leaves out the target date it has.",
@@ -942,6 +896,14 @@
         "note": "True: research.json's sources hold SAFe's Roadmap article but not the PI Planning page, and no claim rests on PI Planning; the Roadmap reference is kept for claim safe-roadmap-commit-near-forecast-far.",
         "pin": "74c4ef35a7a8b4673854430410029b05462283136c9726a06a4d29af422476c8"
       }
+    },
+    {
+      "sentence": "GAO is written for large government programmes; the rules carry most of its practice at SHOULD, and its schedule risk analysis is a MAY, since few software teams run one.",
+      "reason": "Research leaves its reason unsupported and no rule should carry it: no claim says how many software teams run a schedule risk analysis; the MAY of size-contingency-by-risk-analysis rests on margin-sizing-methods-vary (NASA counts it as one of several sizing methods) and on schedule-risk-analysis-sizes-contingency, whose basis says the option is supported and the requirement not uniform. The rest of the sentence, GAO written for large programmes with most practice at SHOULD and schedule risk analysis a MAY, is carried in rationale."
+    },
+    {
+      "sentence": "**critical-chain-is-an-option**: A team MAY schedule by critical chain, which centres on keeping resources at a constant utilisation, instead of by critical path, which centres on the activities. (claim: critical-path-vs-critical-chain)",
+      "reason": "Research leaves it unsupported and no rule should carry it: critical-path-vs-critical-chain's trust basis says neither of its sources states that critical chain keeps resources at a constant utilisation; critical-path-vs-critical-chain and critical-chain-uses-buffers support a resource-based alternative that pools the time taken out of estimates into buffers, which critical-chain-is-an-option now states."
     }
   ]
 }
