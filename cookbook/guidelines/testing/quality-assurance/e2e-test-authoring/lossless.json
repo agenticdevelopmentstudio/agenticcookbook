@@ -1272,13 +1272,26 @@
     {
       "sentence": "Take credentials from environment variables or the CI's secret store, keep any local env file and stored auth state out of git, keep secrets from being printed in the CI log and out of values handed to the browser, and keep them out of `cy.session` ids.",
       "to": [
-        "writing-a-spec"
+        "writing-a-spec",
+        "e2e-secrets-out-of-ci-logs",
+        "e2e-secrets-kept-from-browser"
       ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "writing-a-spec keeps secrets from outside, git-ignored env and auth files and cy.session ids, but narrows keeping secrets out of the CI log to GitHub Actions masking and log review and keeping them from the browser to Cypress's cy.env(); the general forms are carried by e2e-secrets-out-of-ci-logs and e2e-secrets-kept-from-browser (and their a-build-must-establish lines).",
-        "pin": "3e5b0fb27a7c8356c247f451209b02d7406498052ce8c82ca6c96f5cbc7870bb"
+      "retargeted": {
+        "from": [
+          "writing-a-spec"
+        ],
+        "to": [
+          "writing-a-spec",
+          "e2e-secrets-out-of-ci-logs",
+          "e2e-secrets-kept-from-browser"
+        ],
+        "judged": {
+          "by": "independent judge (opus)",
+          "verdict": "fail",
+          "note": "writing-a-spec keeps secrets from outside, git-ignored env and auth files and cy.session ids, but narrows keeping secrets out of the CI log to GitHub Actions masking and log review and keeping them from the browser to Cypress's cy.env(); the general forms are carried by e2e-secrets-out-of-ci-logs and e2e-secrets-kept-from-browser (and their a-build-must-establish lines).",
+          "pin": "3e5b0fb27a7c8356c247f451209b02d7406498052ce8c82ca6c96f5cbc7870bb"
+        },
+        "seal": "4d9cf7350a7cfe2aff9f27607d6131e96e8949732cad4e9bd7722dc61185c057"
       }
     },
     {
@@ -1807,5 +1820,8 @@
         "pin": "ab33f3a0faa36d06136c5305c5a66ddf2eab7470fae86bd03d66bb3068529388"
       }
     }
+  ],
+  "retargets": [
+    "Take credentials from environment variables or the CI's secret store, keep any local env file and stored auth state out of git, keep secrets from being printed in the CI log and out of values handed to the browser, and keep them out of `cy.session` ids."
   ]
 }
