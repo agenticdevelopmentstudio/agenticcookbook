@@ -41,7 +41,10 @@
     },
     {
       "sentence": "`pf-bullet-list-shape`: the list holds two to seven short items of one structure",
-      "to": "pf-bullet-list-shape"
+      "to": [
+        "pf-bullet-list-shape",
+        "pf-bullet-sentence-form"
+      ]
     },
     {
       "sentence": "`pf-only-what-the-agent-lacks`: the principle holds only what the agent could not work out for itself",
@@ -49,7 +52,10 @@
     },
     {
       "sentence": "`pf-no-copied-conventions`: no bullet copies a common style convention the agent knows or a rule a linter checks",
-      "to": "pf-no-copied-conventions"
+      "to": [
+        "pf-only-what-the-agent-lacks",
+        "pf-format-checks-tool-enforced"
+      ]
     },
     {
       "sentence": "`pf-history-row-per-version`: the history has a row for every version",
@@ -69,7 +75,7 @@
     },
     {
       "sentence": "`pf-text-holds-untooled-guidance`: the principle's text holds only guidance no tool checks",
-      "to": "pf-text-holds-untooled-guidance"
+      "to": "pf-format-checks-tool-enforced"
     },
     {
       "sentence": "`standard-roled-parts`: a principle added or rewritten gives each part a role",
@@ -236,7 +242,8 @@
       "sentence": "Keep it to what the agent cannot work out for itself, size it against the always-loaded budget when it loads on every task, and leave every check a script can decide to a tool.",
       "to": [
         "intro",
-        "pf-text-holds-untooled-guidance"
+        "pf-only-what-the-agent-lacks",
+        "pf-format-checks-tool-enforced"
       ]
     },
     {
@@ -384,7 +391,10 @@
     },
     {
       "sentence": "**pf-bullet-list-shape**: The list of bullets SHOULD hold two to seven short items of one structure. (claim: ms-lists-short)",
-      "to": "pf-bullet-list-shape"
+      "to": [
+        "pf-bullet-list-shape",
+        "pf-bullet-sentence-form"
+      ]
     },
     {
       "sentence": "**pf-state-why**: A principle SHOULD say why it holds (the motivation, the constraints or the design decision behind it), not only what to do, so the agent can target its behaviour and a later reader need not blindly accept or blindly change it. (claims: prompting-explain-why, diataxis-explain-why, adr-motivation-lost)",

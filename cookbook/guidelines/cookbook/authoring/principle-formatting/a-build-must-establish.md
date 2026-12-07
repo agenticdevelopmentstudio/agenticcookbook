@@ -7,9 +7,9 @@
 - `pf-actionable-guidance`: unless the statement is self-evident in practice, bullets apply it as focused, actionable guidance
 - `pf-bullet-right-altitude`: each bullet is specific enough to guide behaviour yet flexible enough to serve as a heuristic
 - `pf-bullet-sentence-form`: every bullet shares one structure, in the team's `bullet-sentence-form`
-- `pf-bullet-list-shape`: the list holds two to seven fairly short items of one structure, and no list has one item
+- `pf-bullet-list-shape`: the list holds two to seven fairly short items, and no list has one item
 - `pf-state-why`: the principle says why it holds
-- `pf-only-what-the-agent-lacks`: the principle holds only what the agent lacks, with no copied style conventions and no linter's job
+- `pf-only-what-the-agent-lacks`: the principle holds only what the agent lacks, with no style convention the agent already knows copied in
 - `pf-bullet-for-an-observed-gap`: each bullet answers a gap seen when the agent runs without it
 - `pf-brevity`: the body is brief and within the team's `principle-body-line-cap`
 - `pf-always-loaded-budget`: a principle that loads on every task was sized with everything else always loaded, against the hosts' limits
@@ -17,14 +17,14 @@
 - `pf-history-row-per-version`: the change history has an entry for every version
 - `pf-history-dated`: each change history entry shows its version's date
 - `pf-history-newest-first`: the change history lists the latest version first
-- `pf-format-checks-tool-enforced`: every format check a script can decide is run by a schema, a linter or CI
+- `pf-format-checks-tool-enforced`: every format check a script can decide is run by a schema, a linter or CI, and the text holds only guidance no tool can check
 - `exceptionless-rules-enforced-outside-text`: each requirement with no exception is enforced by a hook, deny rule or setting, not by emphasis in the text
 - `no-conflicting-instructions`: no two instructions contradict each other or another loaded artifact
 - `consistent-terminology`: each concept has one term, used throughout
 - `no-time-sensitive-content`: the principle holds nothing that will go out of date
-- `standard-roled-parts`: each part of a principle the cookbook adds or rewrites has a role
+- `standard-roled-parts`: each part but the intro and the change history of a principle the cookbook adds or rewrites has a role
 - `standard-named-rules`: each rule is its own `- **kebab-name**: … MUST|SHOULD|MAY …` bullet of a `rules` part
-- `standard-one-source-per-topic`: the topic is written once, in one folder, and other artifacts point to it
+- `standard-one-source-per-topic`: the topic is written once, in one folder
 - `standard-link-detail-not-copy`: detailed guidance is linked from the artifact that owns it, not copied in
 - `link-detail-one-level-deep`: linked detail is reached directly, one level deep
 - `standard-research-kept`: the principle's research is kept in its folder's `research/`

@@ -2,7 +2,7 @@
 This part is informative: it gives one way to keep the rules with this cookbook's tools.
 
 - Start from the frontmatter block in `guide/introduction/conventions.md`, and write a `summary` that says what the principle covers and when it applies.
-- Give the principle one title. In this cookbook the conventions keep both a front-matter `title` and a matching H1, which markdownlint MD025 reports by default, so the linter's front-matter option is set for that one case until the owner decides (research Q12).
+- Give the principle its one title as the front-matter `title`, with no `# Title` H1 in the body, and leave markdownlint MD025 at its default, which reports any H1 after a front-matter title. Owner ruling Q12 has the research govern here: where the cookbook's conventions still ask for an H1 matching the `title`, the conventions change to match this guideline.
 - Write the statement first, as the paragraph a reader who stops there still acts on, and give the reason the principle holds in it or in the bullet it explains.
 - Write each bullet in the team's `bullet-sentence-form` as a concrete action, most important first. When a bullet needs a procedure, a table or a worked case, link the guideline that holds it directly instead of copying it in.
 - Before adding a bullet, run the agent without it and note what it gets wrong or lacks. Leave out conventions the agent already follows and anything a linter checks.
