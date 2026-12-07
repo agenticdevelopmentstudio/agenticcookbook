@@ -2,95 +2,57 @@
 
 ## Findings
 
-- `rules.md` and `a-build-must-establish.md`: rules that require the same practice are left as separate rules (criteria 5). Every instance:
-  - (a) `pf-no-copied-conventions` ("SHOULD NOT copy in common style conventions the agent already knows or a linter can check") is the union of `pf-only-what-the-agent-lacks` (hold only what the agent could not work out for itself) and `pf-text-holds-untooled-guidance` (hold only guidance no tool can check).
-  - (b) `pf-bullet-for-an-observed-gap` ("a bullet SHOULD be added when agents show a gap without it") and `test-against-agent-behaviour` ("tested against what the agent does without it, so each bullet answers an observed failure or missing context") require the same practice. Both cite `skills-identify-gaps`, and their build lines say the same thing.
-  - (c) `pf-statement-before-bullets` is entailed by `pf-statement`. A statement "immediately after the title, before any other heading" already comes before the bullets.
-  - (d) `pf-brevity`'s clause "detailed guidance belongs in guidelines" is a requirement: its build line checks "detailed guidance is in guidelines". It duplicates `standard-link-detail-not-copy`. It also makes `pf-brevity` a compound rule (conciseness, the line cap and where detail lives), against recipe-quality `must-not-bundle-behaviors-into-one-requirement`.
-  - Fix: write each group as one SHOULD rule citing the union of its claims. Drop the merged-away rules' build lines. Map each merged-away name to its survivor in `renames.json` and in `artifact.json` `rule_aliases`. For (d), strike the detail clause, and its `diataxis-explanation-absorbs` citation, from `pf-brevity`; `standard-link-detail-not-copy` already cites that claim.
-- `rules.md`: rules state more than the claims they cite (criteria 2). Every instance:
-  - `standard-roled-parts` ends "so it compiles to a builder, a reviewer and their two verifiers". That is the content of `roles-four-skills`, which the routing left out as unsupported. None of the claims it cites (`skills-progressive-disclosure`, `skills-metadata-at-startup`, `claude-md-skills-load-on-demand`) says anything about four skills or verifiers. Fix: end the rule at "each skill loading only the parts its task needs".
-  - `pf-statement-before-bullets` and `pf-key-guidance-first` both give the reason "models use the start of their context best". `lost-in-the-middle` finds the start or the end best. research.md (The expert's view) and the research.json limitations say only `ifscale-earlier-bias` favours the start, and only among instructions. Fix: reword both to "models under many instructions favour the earlier ones", or similar.
-  - `pf-key-guidance-first` gives the reason "the first screen is the most read", which none of its cited claims says. Fix: drop that reason, or cite `nng-first-lines-more-gazes` and say "the first lines of a page get the most gazes".
-- `rules.md` `pf-statement` and `how-to-keep-the-rules.md`: a contradicted rule is still in its prior words (criteria 5, criteria 4).
-  - The rule reads "A concise statement paragraph SHOULD appear immediately after the title…". The prior text was "A concise statement paragraph MUST appear immediately after the H1 heading. … typically 1-3 sentences". Only the keyword and the heading word changed.
-  - The how-to keeps the prior value word for word ("typically in one to three (1-3) sentences"). research.md says no source fixes that length (Main point first, Title and statement). The rationale says it outright: "the one to three sentences stay in the how-to".
-  - `pf-brevity`, a slot rule, likewise keeps its prior sentence "Principles are philosophical anchors, not exhaustive guides".
-  - Fix: write `pf-statement` afresh from `ms-lead-with-most-important`, `nng-most-important-first-two-paragraphs` and `google-heading-followed-by-content`, for example "The paragraph after the title SHOULD hold the principle's main point, most important first, before any other heading". Drop the 1-3 sentence figure from the how-to and the rationale. Reword `pf-brevity` without the prior phrasing.
-- `rules.md` `standard-roled-parts` vs `roles-intro-history-unroled`: the guideline contradicts itself, against its own `no-conflicting-instructions`. `standard-roled-parts` says to "give each part a role", and its build line says "gives each part a role". `roles-intro-history-unroled` says the intro and the history SHOULD NOT carry a role. Fix: write `standard-roled-parts` and its build line as "each part but the intro and the history".
-- `examples.md`: the example is introduced as "a principle written to the rules", but it breaks `pf-single-title`. It has a front-matter `title` and an H1, and the part's own closing sentence says `pf-single-title` counts that as two titles. The builder skill gets a rule and an example that contradict each other, and the how-to's "this cookbook does not keep the rule" adds a third voice. Fix: either show the example with one title, or introduce it as following every rule except `pf-single-title` and name that deviation as the cookbook's documented exception. Whether conventions.md should change is the owner's (research Q12), not this topic's.
-- `rationale.md`, `references.md` and `artifact.json` `meta.references`: these cite evidence that is not in research.json, though the guideline is written from the research alone (criteria 2, criteria 4).
-  - Rationale statements with no research claim:
-    - `pf-frontmatter-complete`: PEPs' fixed preamble, JSON Schema `const`, Astro's collection schemas, and "so the rule stays MUST" reasoned from tool checkability. The research grounds the MUST in `skills-frontmatter-required`.
-    - `pf-single-title`: MD041 (both mentions) and the markdownlint custom rule.
-    - `pf-statement`: "Google's weight on the opening sentence", "PEP 1's ~200-word abstract" and "readers welcome paragraphs of three to five sentences".
-    - `pf-statement-before-bullets`/`pf-key-guidance-first`: "Microsoft finds the first screen the most read" and "Google treats the opening sentence as the most important".
-    - The bullets group: "Nygard allows bullets only for visual style, never for fragments".
-    - The tool-enforcement group: "OpenAI reserves formatting and lint checks for CI", "AGENTS.md shows that an agent reads the text whatever its headings", markdownlint custom rules and Vale `script`.
-    - `standard-roled-parts` group: "Anthropic's evaluator-optimizer pattern".
-    - `standard-named-rules`: "Cursor splits large rules into composable ones".
-  - URLs in `meta.references` and `references.md` that are not research sources and are not redirect aliases of one:
-    - PEP 1
-    - Astro content collections
-    - Building effective agents
-    - agents.md
-    - agentskills.io/specification
-    - Google tech-writing paragraphs
-    - Microsoft scannable-content
-    - JSON Schema `const`
-    - markdownlint MD041, MD013 and CustomRules
-    - vale.sh checks metric, occurrence and script
-    - GitHub Copilot repository instructions
-    - NN/g inverted-pyramid
-  - Fix: rewrite each rationale item from the claims its rules cite, and remove the listed references from both places. The redirect originals (cursor.com, developers.openai.com, raw md025/md043, research.trychroma.com) may stay beside their researched targets.
-- `rules.md`: some rules use unanchored relative terms, against recipe-quality `should-not-use-unanchored-relative-terms`. Every instance:
-  - `pf-statement` "A concise statement paragraph", and its build line "a concise statement paragraph".
-  - `pf-bullet-list-shape` "two to seven short items", and its build line.
-  - Fix: drop "concise" from `pf-statement`, or anchor it (for example, the paragraph a reader who stops there still acts on). Anchor or drop "short" in `pf-bullet-list-shape`. `pf-brevity`'s "concise" is anchored by its slot and is fine.
-- Whole guideline: it uses mixed terms for one concept, against its own `consistent-terminology` and recipe-quality `must-use-consistent-sibling-terminology`. Every instance:
-  - "frontmatter" (`pf-frontmatter-complete`, `pf-summary-what-and-when`, `pf-brevity`, intro) vs "front-matter" (`pf-single-title`, how-to, examples, review parts) vs "meta fields" (`pf-frontmatter-complete`).
-  - The statement is called "statement", "core idea" (intro, `pf-statement`) and "main point" (`roles-intro-history-unroled`, rationale).
-  - Fix: pick one term for each concept and use it throughout. Keep "front-matter" only inside a direct description of markdownlint's behaviour.
+- `rationale.md`, the `pf-format-checks-tool-enforced`, `exceptionless-rules-enforced-outside-text` item: it says Claude Code "says emphasis will not fix a line the model keeps ignoring". That is a factual error against `claude-code-important-wont-fix`. The second check refuted that claim because "emphasis will not fix it" is stronger than the source, which says "adding IMPORTANT probably won't fix it". The previous draft said "probably won't fix"; this round dropped the hedge. The item's own closing sentence, "The second check refuted the emphasis claim in part", now contradicts the sentence before it. This is the only instance in the changed text. Fix: "says adding emphasis probably won't fix a line the model keeps ignoring".
+- `intro.md`, first paragraph (changed this round): it states conditional or optional rules as if they held for every principle, against the guideline's own `no-conflicting-instructions`. Every instance:
+    - "follows with specific bullets that say why they hold". `pf-state-why` asks the principle to say why it holds, not each bullet. The how-to puts the reason "in it [the statement] or in the bullet it explains", and the example's bullets give no reasons.
+    - "it is sized against everything an agent always loads". `pf-always-loaded-budget` applies only to "principles that load on every task".
+    - "its parts carry roles". `roles-principle-may-be-roled` is a MAY, and `standard-roled-parts` covers only a principle the cookbook adds or rewrites.
+    - Fix: "follows with specific bullets, says why it holds", "when it loads on every task, it is sized against everything an agent always loads", and "a roled principle's parts carry roles so…" (or wording to the same effect).
 
 ## Checked
 
-- Every named rule ends with exactly one citation and nothing after it. Every cited id is a claim in research.json that some verdict names, and no rule cites a `-prior` claim (checked by script).
-- Every claim named by a `supported` or `new` verdict is cited by at least one rule (checked by script).
-- Every `supported` and `new` verdict has a rule: 25 supported and 6 new.
-- The seven `unsupported` rules (`pf-no-domain-field`, `pf-type-field`, `standard-research-cited`, `roles-vocabulary`, `roles-every-part-roled`, `roles-four-skills`, `roles-principle-routing`) are left out.
-- The contradicted rules `pf-change-history`, `roles-principle-skill-names` and `pf-title-heading` are rewritten from their routed claims at SHOULD. `pf-title-heading` is merged into `pf-single-title`, which states the same practice (one title).
-- Strength: the only MUST is `pf-frontmatter-complete`, and research.md supports it at MUST (claims 80/85). `roles-principle-may-be-roled` is MAY and every other rule is SHOULD. No rule is above its weakest claim.
-- The refuted claim `claude-code-important-wont-fix` is cited only by `exceptionless-rules-enforced-outside-text`, which is SHOULD.
-- Slots: `bullet-sentence-form` and `principle-body-line-cap` are declared in `## Slots` in the required form. `pf-bullet-sentence-form` and `pf-brevity` name them and fix no value. The old values appear only as the team's setting, as the routing returns them.
-- No real split and no open question are on the owner list, and the text settles none.
-- `renames.json` maps `pf-title-heading`, `pf-bullet-full-sentence` and `pf-bullet-for-a-repeated-mistake` to their survivors. `artifact.json` `rule_aliases` matches it.
-- `## A build must establish` has exactly one line per named rule (37) and no stray line. `cookr roles check` is ok, with 37 rules and four skills.
-- The parts are present in order and roled: intro, rules, slots, how-to, examples, review-focus, review-bar, build-bar, rationale, references, history. The intro and history are unroled.
-- Frontmatter: `summary` is 158 characters and describes the new text, including slots and roled parts. `tags` and `platforms` fit. All three `related` UUIDs resolve. `cookr validate` reports nothing for this artifact.
-- Recipe-quality `must-explain-rationale-for-should-requirements`: every rule has a rationale entry in `rationale.md`.
-- `pf-always-loaded-budget`, `pf-format-checks-tool-enforced` and the history rules follow from the claims they cite.
+- The compiled doc of the folder (`cookr compile --out` to a scratch directory) matches `draft.md` byte for byte.
+- `cookr roles check`: ok, 33 rules, no findings, four skills compiled.
+- Every citation in `rules.md` names a claim in research.json that some verdict names. No rule cites a `-prior` claim.
+- Every claim a `supported` or `new` verdict names is cited by some rule.
+- Strength: the only MUST, `pf-frontmatter-complete`, cites `skills-frontmatter-required` and `json-schema-required`, both unrefuted. The one refuted claim, `claude-code-important-wont-fix`, is cited only by `exceptionless-rules-enforced-outside-text`, which is at SHOULD.
+- The merges are each written at SHOULD with the union of their claims, and their build lines are dropped. Each merged-away name maps to its survivor, identically, in `renames.json` and in `artifact.json` `rule_aliases`:
+    - `pf-no-copied-conventions` and `pf-text-holds-untooled-guidance` into `pf-only-what-the-agent-lacks`
+    - `test-against-agent-behaviour` into `pf-bullet-for-an-observed-gap`
+    - `pf-statement-before-bullets` into `pf-statement`
+- `pf-brevity` no longer carries the detail clause or the Diátaxis citations. `standard-link-detail-not-copy` keeps `diataxis-explanation-absorbs`.
+- The slots `bullet-sentence-form` and `principle-body-line-cap` are declared in `## Slots`, and their rules name them without fixing a value.
+- Each rule's reasons follow from its cited claims:
+    - the position reasons match `ifscale-earlier-bias` and `lost-in-the-middle`
+    - "skimmable writing puts the key point first" matches `wtd-skimmable`
+    - "the first lines of a page get the most gazes" matches `nng-first-lines-more-gazes`
+- The rationale items read against the research claims, apart from the emphasis wording above.
+- `meta.references` and `references.md` list only research sources, plus the redirect originals (cursor.com, developers.openai.com, the raw md025 and md043 URLs, research.trychroma.com).
+- The routing's left-out rules are absent: `pf-no-domain-field`, `pf-type-field`, `standard-research-cited`, `roles-vocabulary`, `roles-every-part-roled`, `roles-four-skills` and `roles-principle-routing`. The owner list has no splits.
+- Frontmatter: the `summary` is 152 characters and describes the new text. `related` adds requirement-keywords, which the intro links. `tags` and `platforms` fit.
+- The how-to's FM-11 statement matches the `/lint-artifact` skill's FM-11 check ("H1 heading matches `title`").
+- "front-matter" now appears only where the text describes markdownlint's behaviour. "core idea", "main point" and "meta fields" are gone.
+
+## Rulings
+
+- R1.1: fixed — all four groups are merged, at SHOULD with the union of their claims. The merged-away build lines are dropped and the names are mapped in `renames.json` and `rule_aliases`. `pf-brevity` drops the detail clause and `diataxis-explanation-absorbs`.
+- R1.2: fixed — `standard-roled-parts` ends at "each skill compiled from it loading only the parts its task needs". The position reason reads "models under many instructions favour the earlier ones" in both rules, plus the middle-worst finding that `lost-in-the-middle` states. "The first screen is the most read" is gone, and `pf-statement` now cites `nng-first-lines-more-gazes` for "the first lines of a page get the most gazes".
+- R1.3: fixed — `pf-statement` is written afresh from the routed claims. The how-to and rationale drop the one-to-three-sentence figure, and the rationale says no source fixes the length. `pf-brevity` drops "philosophical anchors, not exhaustive guides".
+- R1.4: fixed — `standard-roled-parts`, its build line, and the review-focus and review-bar items now say "each part but the intro and the history".
+- R1.5: fixed — the example is introduced as keeping every rule but `pf-single-title`, and it names that departure as the recorded exception the how-to gives. The how-to, the example and the review focus now say the same thing.
+- R1.6: fixed — each listed rationale statement is removed or rewritten from cited claims, and every listed URL is gone from both `meta.references` and `references.md`. One rewritten sentence now overstates a refuted claim, raised above as a new finding.
+- R1.7: fixed — "concise" is dropped from `pf-statement` and its build line, and "short" from `pf-bullet-list-shape` and its build line.
+- R1.8: fixed — "frontmatter" is used throughout, and "front-matter" appears only where the text describes markdownlint. "Statement" replaces "core idea" and "main point", and "meta fields" is gone.
 
 ## Lint
 
-/lint-artifact on `cookbook/guidelines/cookbook/authoring/principle-formatting` (cookr run as `/Users/mfullerton/.cache/grow-cookbook/cookr-venv/bin/python -P /Users/mfullerton/.local/bin/cookr -p <repo>`):
+`/lint-artifact` on adc.guideline.cookbook.authoring.principle-formatting (type guideline, guideline-formatting checks):
 
-- FAIL conformance-statement (MUST): no conformance statement says what following the guideline requires.
-- FAIL guideline-defines-scope (MUST): there is no scope statement, so `scope-at-beginning`, `scope-holds-no-requirements` and `scope-states-facts` fail too. The intro is a summary only.
-- WARN single-h1: the compiled doc has both a front-matter `title` and an H1. The how-to says this is deliberate.
-- WARN keep-rule-lists-short: the 37 rules are one flat list under one heading.
-- WARN test-assertion-per-rule / rule-has-rationale: the lint did not trace each rule one by one.
-- WARN informative-part-says-so: `a-build-must-establish.md` and `rationale.md` need a manual check.
-- WARN FM-11: the double title, as above.
-- Passes: FM-01 to FM-13 (FM-11a resolves); index entry; heading levels; consistent roles; slots declared; rule names unique and kebab-case; `rule_aliases` keeps the retired names; history per version, dated, newest first.
+- PASS: FM-01 through FM-13, including FM-11 (the H1 "Principle Formatting" matches the title; the example's headings are inside a code fence) and FM-11a (links resolve), and GF-01, GF-02 and GF-03.
+- WARN: GF-04, no `## Compliance` section. The checks live in "What a reviewer looks for" and "A complete review must establish".
+- Summary: Pass 17, Warn 1, Fail 0 (0 errors, 1 warning). RESULT: CLEAN.
+- Note: a whole-cookbook `cookr validate` fails on other artifacts' rows, none of which name principle-formatting.
 
-```
-=== LINT SUMMARY ===
-Artifact: principle-formatting
-Type: guideline
-Pass: 40 | Warn: 5 | Fail: 2
-RESULT: NOT CLEAN — 2 failing checks.
-```
-
-lint: fail 2
+lint: clean
 
 verdict: fail

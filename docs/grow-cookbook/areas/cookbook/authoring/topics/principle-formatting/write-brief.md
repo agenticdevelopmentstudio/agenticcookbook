@@ -309,3 +309,14 @@ RESULT: NOT CLEAN — 2 failing checks.
 
 lint: fail 2
 ````
+
+## Round 2 findings
+
+Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+- R2.1: `rationale.md`, the `pf-format-checks-tool-enforced`, `exceptionless-rules-enforced-outside-text` item: it says Claude Code "says emphasis will not fix a line the model keeps ignoring". That is a factual error against `claude-code-important-wont-fix`. The second check refuted that claim because "emphasis will not fix it" is stronger than the source, which says "adding IMPORTANT probably won't fix it". The previous draft said "probably won't fix"; this round dropped the hedge. The item's own closing sentence, "The second check refuted the emphasis claim in part", now contradicts the sentence before it. This is the only instance in the changed text. Fix: "says adding emphasis probably won't fix a line the model keeps ignoring".
+- R2.2: `intro.md`, first paragraph (changed this round): it states conditional or optional rules as if they held for every principle, against the guideline's own `no-conflicting-instructions`. Every instance:
+      - "follows with specific bullets that say why they hold". `pf-state-why` asks the principle to say why it holds, not each bullet. The how-to puts the reason "in it [the statement] or in the bullet it explains", and the example's bullets give no reasons.
+      - "it is sized against everything an agent always loads". `pf-always-loaded-budget` applies only to "principles that load on every task".
+      - "its parts carry roles". `roles-principle-may-be-roled` is a MAY, and `standard-roled-parts` covers only a principle the cookbook adds or rewrites.
+      - Fix: "follows with specific bullets, says why it holds", "when it loads on every task, it is sized against everything an agent always loads", and "a roled principle's parts carry roles so…" (or wording to the same effect).
