@@ -15,3 +15,13 @@ edited by hand.
   - from: `git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/issue-tracking/rules.md`
 - **triage-new-issues-promptly** (slot `triage-time-limit`, the team's setting): "**triage-new-issues-promptly**: A new issue SHOULD be triaged within a stated time, Mozilla's being one week, and until then be visibly marked or held apart as awaiting triage. (claims: triage-within-time-bound, untriaged-is-visible)"
   - from: `git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/issue-tracking/rules.md`
+
+## milestone-scheduling — `guidelines/planning/project-management/milestone-scheduling`
+
+- **check-chains-by-topological-sort** (slot `cycle-check-method`, the team's setting): "**check-chains-by-topological-sort**: A milestone plan's dependency chains SHOULD be checked for cycles by a topological sort of the dependency links exported from the tracker, a sort that completes only when the links hold no cycle. (claims: topological-order-iff-acyclic, assess-network-for-circular-logic, jira-cyclic-links-detected-after, ms-project-refuses-circular-dependency)"
+  - from: `git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/milestone-scheduling/rules.md`
+
+## task-breakdown — `guidelines/planning/project-management/task-breakdown`
+
+- **task-milestone-must-exist** (unsupported): "**task-milestone-must-exist**: A todo's milestone MUST pass this check: no todo is assigned to a nonexistent milestone (claim: task-milestone-must-exist-prior)"
+  - from: `git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/planning/project-management/task-breakdown/rules.md`
