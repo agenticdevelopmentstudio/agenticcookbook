@@ -22,10 +22,11 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The size bound is loosened: the old sentence bounds a task at hours to a couple of days, while task-sized-hours-to-a-few-days and every part (a-build-must-establish, a-complete-review-must-establish, what-a-reviewer-looks-for, rationale) now say hours to a few days; no rule or part of this artifact carries the couple-of-days bound. The week-or-more limit is kept.",
-        "pin": "7cb6df6b956066f1fa94d36e8a289a02c8a5f512cdc2e40122cd2402a4becbbd"
-      }
+        "verdict": "pass",
+        "note": "task-sized-hours-to-a-few-days keeps the SHOULD and the week-or-more limit, and a-build-must-establish checks that every task too big for hours to a few days is split; the couple-of-days bound is now a few days, which not-small-enough-is-the-pitfall (DORA: features no more than a few days, over a week too big) supports.",
+        "pin": "08bb94b786441e5fc20d053d0b7525e2f69e981e0dcfaa0c30f51eb10a5f4ad8"
+      },
+      "revised": "not-small-enough-is-the-pitfall (DORA: features take no more than a few days; only a batch over a week is too big) allows a few days, and small-tasks-hours-to-days, decompose-to-one-day-or-less and dora-small-batches give hours, so the bound is now hours to a few days, the range the cited claims jointly support; the week-or-more limit and the breakdown of each too-big item into smaller tasks are carried unchanged"
     },
     {
       "sentence": "`split-large-estimates`: no task estimated at a week or more is left unsplit.",
@@ -203,8 +204,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The rationale keeps all of it: NASA's WBS defines all of a project's work as a (predominantly, in the handbook's own word) product-oriented structure and ties responsibility to organisations through a Responsibility Assignment Matrix.",
-        "pin": "20263bebbba883020a72cc6754d0f75859f087f9bf8358039624c190d6a2e1d1"
+        "note": "The rationale keeps all of it: NASA's WBS defines all of a project's work as a (predominantly) product-oriented structure and ties responsibility to organisations through a Responsibility Assignment Matrix.",
+        "pin": "c850d5e5062a81771813e656ea9ef54b445087e040177e8c3048df9c4906aeae"
       }
     },
     {
@@ -215,10 +216,11 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The rationale keeps that the sources agree on small but not one number, so the size rules are SHOULDs; lost is that the number is an open question for the owner, which the rationale now settles at hours to a few days. No rule or part carries the open question; it is guideline process rather than practice.",
-        "pin": "137be554273e056f78493a07359eb00f07d0a292f321f9fb2c179da8c8260e5d"
-      }
+        "verdict": "pass",
+        "note": "The rationale keeps that the sources agree on small but not one number, so the size rules are SHOULDs; the open question becomes a settled range, hours to a few days, which the named claims jointly support, and research.json has no open_questions.",
+        "pin": "88421e72fa78ea771c0813e764bb793e28d9f81464028b3208c588485a75b9d6"
+      },
+      "revised": "The number is now settled from the research, not left open: small-tasks-hours-to-days, decompose-to-one-day-or-less, not-small-enough-is-the-pitfall and dora-small-batches jointly support hours to a few days, and owner-list.md has no real split or open question; the rest of the sentence (agreement on small, no one number, size rules at SHOULD) is carried"
     },
     {
       "sentence": "Wording rules come from Wake's SMART tasks, Linear's method and GTD's next action, and the done test from the Scrum Guide's Definition of Done, the Kanban Guide's definition of when an item is started and finished, and Atlassian's acceptance criteria.",
@@ -229,7 +231,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "The rationale keeps Wake's SMART tasks, Linear's method and GTD's next action for wording, and the Scrum DoD, the Kanban Guide's started/finished and Atlassian's acceptance criteria for the done test (adding Scrum Alliance).",
-        "pin": "8f64e5a1aff0b63c8729106165718c751f933064a84843158ba95dda9bb4d025"
+        "pin": "db6825f153230fff0cffdb4cf5afa4405b3bde454b4318ed9c2142b090272d8a"
       }
     },
     {
@@ -241,10 +243,11 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The rationale keeps one owner per piece of work from Linear and Cohn and Scrum.org advising choosing the owner when work begins, but GitLab's DRIs as a source of single ownership is lost; no rule or part of this artifact mentions GitLab or DRIs (its reference line is dropped as unsupported).",
-        "pin": "3b92ffed44d9d2b7695de18d9d2240d52dd4b80644e705f25f16a9aabf6673c9"
-      }
+        "verdict": "pass",
+        "note": "The rationale keeps one owner per piece of work from Linear (single-accountable-owner) and Cohn and Scrum.org advising choosing the owner when work begins, carried also by started-task-has-one-owner and defer-assignment-until-work-starts; GitLab's DRIs leave as a source because research.json has no GitLab source or claim, as the revision says.",
+        "pin": "84746fdec4f4e96b8cd3ed002747de573ae1554eaa0bb16fcd6809fcc9083dae"
+      },
+      "revised": "One owner per piece of work rests on single-accountable-owner (Linear) and github-assignees; research.json has no GitLab claim or source, so GitLab's DRIs are no longer named as a source; Cohn and Scrum.org choosing the owner when work begins is carried from assign-when-work-begins and pre-assigning-undermines-self-management"
     },
     {
       "sentence": "The research contradicts the first as a check on every todo (assignment is advised when work begins, Scrum orders the backlog rather than labelling priority, and Linear allows \"No priority\"), and finds no source stating the other two; trackers only offer existing milestones to pick.",
@@ -256,8 +259,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The rationale keeps the contradiction of an every-todo assignee-and-priority check (assign when work begins, Scrum orders rather than labels priority, Linear's No priority), that no source states the other two checks, and that trackers only offer existing milestones.",
-        "pin": "c7cf0ccccc71d324bdea32eddd6cce06cbeb334940d173d4bbad0965f352328d"
+        "note": "The rationale keeps the contradiction of an every-todo assignee-and-priority check (assign when work begins, Scrum orders rather than labels priority, Linear's No priority), that no source states the other two checks as written, and that trackers only offer existing milestones.",
+        "pin": "c1ed2ba79a098a80f0d6ad14c0477eda77a2db91327e7b6d691517d1e96b67b1"
       }
     },
     {
@@ -279,10 +282,11 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The size bound is loosened: the old sentence bounds a task at hours to a couple of days, while task-sized-hours-to-a-few-days and every part (a-build-must-establish, a-complete-review-must-establish, what-a-reviewer-looks-for, rationale) now say hours to a few days; no rule or part of this artifact carries the couple-of-days bound. The breakdown at planning is kept (now planning or refinement).",
-        "pin": "efb4439d42ef6d33943035596d01839703c5dc6ab17d3b27cfa1b1a5af289ea2"
-      }
+        "verdict": "pass",
+        "note": "task-sized-hours-to-a-few-days keeps the SHOULD that each backlog item too big for the bound is broken into smaller tasks at planning (or refinement); the bound moves from a couple of days to a few days, which not-small-enough-is-the-pitfall supports alongside the hours-level claims.",
+        "pin": "93352d8d7e7378ac0c8e25b3341aa04916522bf248d166289c48dfe38d6d31b3"
+      },
+      "revised": "not-small-enough-is-the-pitfall (DORA: features take no more than a few days; only a batch over a week is too big) allows a few days, and small-tasks-hours-to-days, decompose-to-one-day-or-less and dora-small-batches give hours, so the bound is now hours to a few days, the range the cited claims jointly support; the week-or-more limit and the breakdown of each too-big item into smaller tasks are carried unchanged"
     },
     {
       "sentence": "**work-has-a-responsible-owner**: Each piece of work that is broken into tasks, such as a work package or a parent item, SHOULD have a person or team responsible for it. (claims: nasa-ram-assigns-responsibility, prince2-work-package-assigns-products)",
@@ -351,10 +355,11 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The size bound is loosened: the old sentence bounds a task at hours to a couple of days, while task-sized-hours-to-a-few-days and every part (a-build-must-establish, a-complete-review-must-establish, what-a-reviewer-looks-for, rationale) now say hours to a few days; no rule or part of this artifact carries the couple-of-days bound. The week-or-more limit is kept.",
-        "pin": "aab3069bdfba580e7d9b57a2e1a52ec170cc0f36abd3e6af289a78584fb3dc34"
-      }
+        "verdict": "pass",
+        "note": "task-sized-hours-to-a-few-days keeps the SHOULD, the week-or-more limit and its reason (not broken down enough); the couple-of-days bound becomes a few days, which not-small-enough-is-the-pitfall (DORA: no more than a few days, over a week too big) supports.",
+        "pin": "2be46276eff9b61b56cf9e6022c8b9e78895d5ea5a350b30447cec3a4a42a070"
+      },
+      "revised": "not-small-enough-is-the-pitfall (DORA: features take no more than a few days; only a batch over a week is too big) allows a few days, and small-tasks-hours-to-days, decompose-to-one-day-or-less and dora-small-batches give hours, so the bound is now hours to a few days, the range the cited claims jointly support; the week-or-more limit and the breakdown of each too-big item into smaller tasks are carried unchanged"
     },
     {
       "sentence": "**split-large-estimates**: A task estimated at a week or more SHOULD be broken into smaller tasks. (claims: linear-break-up-large-estimates, small-tasks-hours-to-days, not-small-enough-is-the-pitfall)",
@@ -475,7 +480,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "The rule keeps the SHOULD on a physical, visible action; the examples keep that anyone can tell it was done and the contrast with \"think\", and the reviewer list names the vague verb.",
-        "pin": "423cf0076a8bed6aa1dc9246c17a9adc0e1b659ab02796a18d8d9ac0dd80f6c8"
+        "pin": "b305086b92be72ce4d500fb03200f699cd3db698666d0b911e10bd508741f890"
       }
     },
     {
@@ -679,10 +684,11 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: Spolsky and DORA independently, a week as too big, Spolsky's hours to a couple of days, the Scrum Guide's one day or less, SAFe/INVEST at an iteration and the WBS 80-hour bound. Lost: that DORA gives hours to a couple of days; the rationale now gives DORA no more than a few days (as its quote says), and no rule or part carries a couple-of-days bound for DORA.",
-        "pin": "885d546fda161d54fc10f18ff3a0ee3283044c10c4a830817e3c1074f5dce4a7"
-      }
+        "verdict": "pass",
+        "note": "The rationale keeps Spolsky and DORA independently, a week as too big, Spolsky at hours to a couple of days, Scrum's one day or less, SAFe/INVEST at an iteration and the WBS 80-hour bound; DORA is now given as hours to a few days, exactly what dora-small-batches and not-small-enough-is-the-pitfall state.",
+        "pin": "9b2e5b0df0538a35c7fe8685d98d2e76048c4834104abba8e7b92967d8e8695c"
+      },
+      "revised": "DORA's figure is attributed as its claims state it: dora-small-batches (batches completed in hours) and not-small-enough-is-the-pitfall (features no more than a few days, over a week too big) give hours to a few days, not a couple of days; Spolsky's 2 to 16 hours (small-tasks-hours-to-days) is still given as hours to a couple of days, and the rest of the sentence is carried"
     }
   ],
   "follows": [
@@ -756,7 +762,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: it reports an earlier run's second check; the current research.json's only second-check finding is pre-assigning-undermines-self-management refuted in part, which the rationale states.",
-        "pin": "2d189aebd633eecfeb7f84d28edfad4432b160371859903f68b747ba3fde2429"
+        "pin": "0b31eb4751de3003014994566694287f02325e4b9a9cd2fb8989dc36c01be860"
       }
     },
     {
@@ -765,8 +771,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: it records the earlier holding of three projectteam checks for the owner, now settled by the routing (two replaced, task-milestone-must-exist returned), and states no practice.",
-        "pin": "e61583fcc4dcc322e903ab4bc1b98c62e9e330c01e7fbe320ffcb471fb53e33a"
+        "note": "True: it records the earlier holding of three projectteam checks for the owner, now settled (two replaced from research claims, task-milestone-must-exist left to the team), and states no practice.",
+        "pin": "516c6fdf030f60d269d5608d2981fddb6aec7e84db76fbdce05a980b7a22c352"
       }
     },
     {
@@ -775,8 +781,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: it lists questions put to the owner in an earlier run; research.json's open_questions is empty and the named rules or the return of task-milestone-must-exist settle each.",
-        "pin": "00bdac216b3ac2f6aed8ddc8f5ae70aa7f0e8b75b6bee316f9e5a652bc952e59"
+        "note": "True: it lists questions put to the owner in an earlier run; research.json's open_questions is empty and the named rules or task-milestone-must-exist's return to the team settle each.",
+        "pin": "7d26ab039b68dea0bf6f4f839c709c3a7407526b046283b5643f57e9a54f06c4"
       }
     },
     {
@@ -786,7 +792,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the Jira timeline-dependencies page is not among research.json's sources and no claim cites it (jira-blocked-by-link cites Link work items); Flag a work item and Acceptance criteria stay in the references.",
-        "pin": "c0a9da2453c0e2b50fdc97837bfedbe5ce1f618aca66a9fa293870888385ce24"
+        "pin": "29d64032524c92207e842d0ba72a6e894bee2112ed66071eb175644de3e1a8f6"
       }
     },
     {
@@ -796,7 +802,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: GitLab's DRI page is not among research.json's sources and no claim cites it; single ownership rests on single-accountable-owner (Linear) and github-assignees.",
-        "pin": "ac1bfad1ef16f1c8a557f6644b2b9c0a1a01cdad42b80802b05bbd6d82f82749"
+        "pin": "3771da7253b1c5b4c0cf2a623d48d2c035c9f46e5d0fbb253f1a24cd39459c4e"
       }
     },
     {
@@ -806,7 +812,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: FacileThings' page is not among research.json's sources and no claim cites it; the David Allen GTD page, cited by next-action-physical-and-visible and waiting-for-names-whom, stays in the references.",
-        "pin": "3981d552396518854f3545a05123e826ac1a94ab29d1e94724ca5e5e1c2ba450"
+        "pin": "bfbc11dd981caff44d66393392246780a478d752e3fa1a7d4932eec241b06970"
       }
     }
   ]

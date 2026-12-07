@@ -16,6 +16,7 @@ Done when: - The button appears on /login for signed-out users
            - Clicking it redirects to github.com/login/oauth/authorize
            - The existing email sign-in still passes its tests
 Expect:    about half a day
+Status:    In progress
 Assignee:  Dana
 Priority:  High
 Milestone: Beta sign-up
