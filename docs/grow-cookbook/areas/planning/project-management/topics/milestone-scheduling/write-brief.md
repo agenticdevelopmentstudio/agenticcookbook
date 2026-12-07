@@ -203,3 +203,9 @@ Two or more rules of this guideline that require the same practice are written a
 ## Deduped questions
 
 none
+
+## Round 1 findings
+
+Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed. A disputed lossless finding (an `L` id) is recorded in lossless.json in the same turn, never left for a review to accept: a `moved` entry with `follows` when the sentence left with a rule the routing returned or replaced, a `moved` entry with `revised` (its reason naming the claim ids that support the new wording) for a research-backed partial change, or a `dropped` entry whose reason names the claim ids for a removal.
+
+- R1.1: Informative how-to text that states a SHOULD rule as absolute (guideline-formatting `informative-text-not-normative-sounding`; cross-consistency with the rules' keywords). Every instance: (1) `taking-a-status-update.md` step 1, "never simply today or the last save", restates `status-date-is-not-view-or-save-date`, a SHOULD NOT, as "never"; (2) `building-a-milestone-schedule.md` step 7, "From then on a date moves only through the team's change control, and so does each allocation of contingency", restates `keep-a-baseline-and-report-variance` and `contingency-under-change-control`, both SHOULD, as "only". The builder skill compiles these parts, so a builder reads a stronger requirement than the rule sets. Fix: reword without the absolutes, e.g. step 1 "the date the update is as of, rather than today or the last save"; step 7 "From then on a date moves through the team's change control, and so does each allocation of contingency."
