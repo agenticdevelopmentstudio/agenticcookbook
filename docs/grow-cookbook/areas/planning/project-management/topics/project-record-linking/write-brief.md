@@ -1,0 +1,166 @@
+# Write brief: project-record-linking
+
+Today is 2026-12-06.
+Artifact: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/cookbook/guidelines/planning/project-management/project-record-linking (existing topic, its current text in docs/grow-cookbook/areas/planning/project-management/topics/project-record-linking/current.md)
+Research: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/cookbook/guidelines/planning/project-management/project-record-linking/research/research.md and research.json. Write
+from these alone: not from the current text, the devteam's text or memory.
+Second check: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/planning/project-management/topics/project-record-linking/second-check.md (its corrections are below).
+Owner list: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/planning/project-management/topics/project-record-linking/owner-list.md.
+Routing: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/planning/project-management/topics/project-record-linking/routing.md (what the rules settled; below).
+cookr, run exactly as: /Users/mfullerton/.cache/grow-cookbook/cookr-venv/bin/python -P /Users/mfullerton/.local/bin/cookr -p /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook <command>
+
+Review criteria. Stage 4 reviews against exactly these, and the author writes to them:
+
+1. Every guideline in /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/cookbook/guidelines/cookbook/recipe-quality/:
+   behavioral-requirements, completeness, cookbook-compliance,
+   cross-recipe-consistency, source-fidelity and template-conformance.
+2. Source fidelity means fidelity to the research:
+   - every rule follows from the claims it cites, at the strength it states;
+   - no claim with a `supported` or `new` verdict is left without a rule;
+   - every rule ends with its citation, and every cited claim exists.
+3. The strength rule: each rule is at the strength of the weakest claim it
+   cites. A claim the second check refuted (listed under "Second-check
+   corrections, refuted" in the write brief; its `trust.basis` says "Second
+   check … refuted") cannot carry MUST. A claim that only lost a citation
+   whose source lacked the quote (listed under "citation dropped") is still
+   supported, and its strength is unchanged.
+4. A rule's citations are authoritative. A verdict's `claims` list is stage
+   2's record of the old rule: nobody compares it with the rule's citations,
+   and research is not edited after stage 2. A rule may cite any claim of
+   research.json that some verdict names, except a `<rule>-prior` claim: old
+   text is never evidence. A rule renamed or merged away is listed in the
+   topic's renames.json, mapping to its new name.
+5. What the rules settled (routing.md) and what is the owner's
+   (owner-list.md):
+   - a rule the research left unsupported is returned to its team: its
+     absence from the guideline is never a finding;
+   - a rule on a real split stands at SHOULD naming both sides until the
+     owner answers: which side the text should choose is the owner's, never
+     a finding; settling the split in the text is one;
+   - a contradicted rule is replaced from the claims it names: a rule still
+     in its prior words, or citing a `-prior` claim, is a finding;
+   - two or more rules requiring the same practice left as separate rules,
+     or merged into one stronger than the weakest of them, is a finding;
+     where one carves out a narrower case, the narrower carve-out binds;
+   - a slot is declared in `## Slots` and named by its rule: a rule fixing a
+     value the routing made a slot is a finding.
+6. Frontmatter: the author updates `summary` (160 characters or fewer,
+   describing the new text), `tags`, `platforms` and `related` to match the
+   new guideline. `version`, `modified` and Change History are left for stage
+   5's `cookr bump`: a stale version, modified date or history is never a
+   finding.
+7. One topic at a time: a finding about a sibling topic's guideline names the
+   sibling, and the orchestrator routes it there; it is not this topic's to
+   fix.
+
+Write one roled guideline, as a single markdown doc with frontmatter, that:
+- keeps every rule whose verdict is `supported`, reworded only where the
+  research says it is wrong or unclear, at the strength of its weakest cited
+  claim;
+- adds a named rule for every `new` verdict, at the strength of its weakest
+  cited claim;
+- writes what the rules settled, as the routing below lists it. Old text is
+  never evidence: no rule keeps its prior wording or cites a
+  `<rule-name>-prior` claim.
+  - Replace: each `contradicted` rule is written afresh from the research
+    claims its routing entry names, at the strength they support, never in
+    its prior words;
+  - Leave out: each `unsupported` rule is left out of the guideline (it
+    returns to the team that wrote it);
+  - Slots: each slot is declared in a `## Slots` part, one item each,
+    `` - `slot-name`: what it is and what values it takes ``, and the rule
+    naming it is written to require the team's setting, never a value;
+  - Real splits: each rule on a split is written at SHOULD naming both
+    sides' practices, citing a claim of each side, until the owner answers;
+    the text settles no split;
+  - Merge: two or more rules requiring the same practice are written as one
+    rule at the lowest strength among them; where one carves out a narrower
+    case, the narrower carve-out binds;
+- records every rule it renames or merges away in /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/planning/project-management/topics/project-record-linking/renames.json,
+  one `"old-name": "new-name"` entry each, the merged-away name mapping to the
+  survivor; a rule kept under its own name is not listed;
+- follows /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/cookbook/guidelines/cookbook/authoring/guideline-formatting/rules.md,
+  gf-roled-parts and gf-named-rules: an intro; a `## Rules` section of
+  named rules `- **kebab-name**: … MUST|SHOULD|MAY …`; how-to and example
+  sections; `## What a reviewer looks for`;
+  `## A complete review must establish`; `## A build must establish`;
+  `## Rationale`; `## References`; `## Change History`;
+- gives `## A build must establish` exactly one line per named rule,
+  `` - `rule-name`: … ``, and no line naming anything that is not a named
+  rule of `## Rules` (`cookr roles check` refuses a rule with no line and a
+  line naming no rule);
+- cites research exactly as `cookr validate` enforces it: every named rule
+  ends with one citation, `(claim: <id>)` or `(claims: <id>, <id>)`, with
+  nothing after it, not even a full stop; only one citation per rule;
+  every id is a claim `id` in research.json that some verdict names
+  (gf-rule-cites-research);
+- updates `summary` (160 characters or fewer), `tags`, `platforms` and `related` to match the new text, and leaves `version`, `modified` and Change History to stage 5's `cookr bump`.
+
+Edit only the draft and renames.json. Never edit research, the owner list,
+the routing or another topic.
+A finding you think is wrong is disputed, not obeyed: see the round sections
+below, when there are any.
+
+Verdicts:
+- record-has-unique-stable-id: supported (claims: bp-unique-id-to-reference, pg-prince2-unique-ids, ks-jira-key-names-target)
+- id-never-reused-or-renamed: supported (claims: bp-ids-never-reused, bp-identifier-does-not-change, pg-moved-records-keep-old-names, ev-stable-id-survives-key-change)
+- identifier-carries-no-status: supported (claims: bp-identifier-carries-no-status)
+- link-names-target-by-id: supported (claims: ks-github-autolink-backlink, ks-jira-key-names-target, ks-github-duplicate-of, ks-doorstop-child-links-parent)
+- typed-links-with-both-readings: supported (claims: ks-jira-typed-links-two-descriptions, ks-gitlab-bidirectional-links, ks-linear-relations, ks-sphinx-needs-incoming-outgoing, ks-adr-tools-reverse-link)
+- two-way-link-recorded-once-shown-both-ways: supported (claims: ks-two-way-link-shown-both-ways, ks-jira-typed-links-two-descriptions, ks-gitlab-bidirectional-links, ks-linear-relations, ks-github-autolink-backlink, ks-sphinx-needs-incoming-outgoing, bp-bidirectional-traceability)
+- link-instead-of-copy: supported (claims: pg-github-single-source-and-links)
+- blocked-record-names-its-blocker: supported (claims: pg-github-define-blockers, ks-github-dependencies, ks-linear-relations, ks-gitlab-bidirectional-links, ks-jira-typed-links-two-descriptions)
+- child-record-carries-parent-link: supported (claims: ks-github-sub-issues, ks-github-milestones, ks-github-closing-keywords, ks-doorstop-child-links-parent)
+- superseding-record-links-both-ways: supported (claims: bp-supersede-and-link-both, ks-adr-tools-reverse-link, bp-keep-old-record-mark-superseded)
+- realised-risk-links-to-its-issue: supported (claims: bp-risk-becomes-issue-linked, pg-prince2-risk-transfer-annotated, pg-prince2-integrated-register)
+- close-or-supersede-never-delete: supported (claims: pg-deleted-record-breaks-links, bp-keep-old-record-mark-superseded, pg-prince2-closed-not-removed, ks-linear-relations, ks-linear-duplicate-status)
+- check-links-for-dangling-targets: supported (claims: ks-dangling-link-checks, ks-doorstop-unknown-uid-error, ks-sphinx-needs-dead-links, pg-deleted-record-breaks-links)
+- mark-changed-links-suspect: supported (claims: ks-suspect-links)
+- report-unlinked-records: supported (claims: ks-unlinked-items-reported, ks-traceability-matrix, ev-missing-links-impede)
+- link-across-projects-qualifies-target: new (claims: ks-github-cross-repo-reference, ks-jira-key-names-target)
+- record-links-to-the-finding-that-raised-it: new (claims: ks-github-issue-from-comment, bp-bidirectional-traceability, pg-prince2-unique-ids)
+- duplicate-closed-with-link-to-original: new (claims: ks-github-duplicate-of, ks-linear-duplicate-status, ks-jira-typed-links-two-descriptions)
+- dangling-link-report-level: slot (claims: ks-doorstop-unknown-uid-error, ks-sphinx-needs-dead-links)
+
+Second-check corrections, refuted (criteria 3 applies to these claims):
+- ks-jira-key-names-target: refuted (quote-found yes, supports-claim partly); trust 76 -> 56; a rule citing it cannot carry MUST
+- bp-bidirectional-traceability: refuted (quote-found yes, supports-claim partly); trust 52 -> 32; a rule citing it cannot carry MUST
+
+Second-check corrections, citation dropped (the claim stands; its strength is unchanged):
+none
+
+Owner list:
+Only a real split reaches the owner: research settles strength (rule 2) and values (rule 4), and a contradicted or unsupported rule is replaced or returned (rule 3). Each split's rule stands at SHOULD naming both sides until the owner answers.
+
+## Real splits
+
+none
+
+## Open questions
+
+none
+
+Routing:
+The rules of `cookbook/guidelines/cookbook/authoring/rule-ownership-and-strength` settled these; write them as routed. Old text is an input, never evidence: no rule cites a prior claim.
+
+## Replace
+
+none
+
+## Leave out
+
+none
+
+## Slots
+
+- **dangling-link-report-level** (slot `dangling-link-severity`): declare `dangling-link-severity` in `## Slots` and write the rule naming it; no source fixes its value, so the team's lens sets it.
+  - from: Doorstop's validation reports, at error level, a link whose identifier names no known item. (Read the Docs (Doorstop documentation, v3.1); claim `ks-doorstop-unknown-uid-error`)
+  - from: Sphinx-Needs flags a link to a need that is referenced but not found, warning by default unless dead links are allowed for that link type. (Read the Docs (Sphinx-Needs 9.3.0 documentation); claim `ks-sphinx-needs-dead-links`)
+
+## Merge
+
+Two or more rules of this guideline that require the same practice are written as one rule, at the lowest strength among them; where one carves out a narrower case, the narrower carve-out binds. Each merged-away name goes in `renames.json`, mapping to the survivor (rule 8). `rule_merges.py` checks the strength.
+
+## Deduped questions
+
+none
