@@ -262,3 +262,35 @@ When carrying a lost sentence into a rule, every word added to the rule must be 
 - L3.33: Lossless failure: "**close-unplanned-work-definitively**: Work the team will not do SHOULD be closed as not planned, with an honest explanation, rather than left open. (claim: close-not-planned-definitively)" (moved to ['close-unplanned-work-definitively']): judged fail by independent judge (opus): The rule asks only for an explanation, dropping 'honest'. No rule or part requires the explanation to be honest (only the claim name close-unwanted-honestly).
 - L3.34: Lossless failure: "An issue record missing its identifier, description, impact, owner, status or next step, or a defect report without steps to reproduce, the expected result and the actual one." (moved to ['what-a-reviewer-looks-for']): judged fail by independent judge (opus): The reviewer list no longer flags a missing impact. Only the 'defect with no severity' line of what-a-reviewer-looks-for carries impact, for defects; none for other issues.
 - L3.35: Lossless failure: "No written escalation process, or an issue unresolved past the agreed time and not escalated." (moved to ['what-a-reviewer-looks-for']): judged fail by independent judge (opus): The reviewer now flags only an issue neither escalated nor justified, accepting justification in place of escalation. escalate-unresolved-after-time-limit carries the same alternative; none flags a merely justified issue.
+
+## Round 4 findings
+
+Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+- R4.1: R4.1: `rationale.md`, the quoted earlier text that this round added. It says it quotes the earlier text "word for word", but the rename pass that applied `renames.json` rewrote the old rule names inside those quotes. The quotes now name rules that did not exist in the earlier text. The guideline differs from `draft.md` at these points. Every instance:
+    - (1) In the earlier build bar, "`defect-has-severity-every-issue-has-status`: every issue has a severity and a status." The draft has `issue-has-severity-and-status`.
+    - (2) In the earlier build bar, "`link-issues-to-related-records`: an issue raised by a specialist finding links to that finding." The draft has `link-issues-to-findings`.
+    - (3) In the earlier introduction, "The rule `link-issues-to-related-records`, kept as the owner's text, uses its own term". The draft has `link-issues-to-findings`.
+    Two more instances of the same class sit in the paragraph before the quotes, which this round did not change:
+    - (4) "kept then as the owner's text under the name `link-issues-to-related-records`". This is L3.15.
+    - (5) "so `defect-has-severity-every-issue-has-status`, a MUST, is replaced by `defect-has-severity-every-issue-has-status` at SHOULD". This says a rule replaces itself.
+    Fix: write old rule names so the rename pass leaves them alone. The bold `**link-issues-to-findings**:` form survived where the backticked form did not, or the name can be plain text. Then check the converted folder against the draft, not only the draft.
+- R4.2: R4.2: `rationale.md`, the quoted earlier rules that this round added. They reproduce superseded rules in the named-rule form of a `rules` part. Each is a bold `**name**:` with an RFC 2119 keyword (SHOULD or MAY) and a claim citation. Inside the guideline, they cite claims that are not in research.json, and one cites a `-prior` claim. Criteria 2 says every cited claim exists, and criteria 5 says no rule may cite a `-prior` claim. Several also reuse a live rule's name with text that contradicts the live rule. Every instance:
+    - `**one-tracker-everyone-uses**`, which cites `pmbok-issue-log`, not in research.json.
+    - `**issue-records-minimum-fields**`, which cites `issue-log-minimum-fields`, not in research.json.
+    - `**every-issue-has-one-owner**`.
+    - `**severity-set-by-assessor-not-reporter**`, which cites `priority-inflation`, not in research.json.
+    - `**escalate-unresolved-after-time-limit**`, which cites `escalate-unresolved-after-time`, not in research.json.
+    - `**verify-resolution-before-close**`.
+    - `**communicate-resolution-to-stakeholders**`, which cites `communicate-resolution`, not in research.json.
+    - `**link-issues-to-findings**`, which cites `link-issues-to-findings-prior`.
+    The unbolded quotes of `identify-assess-severity-and-triage`, `escalate-critical-issues`, `close-duplicates-linking-canonical` and `close-unplanned-work-definitively` also carry SHOULD in an informative part, under live rule names.
+    The archive enters every compiled skill's reference files. `cookr lint` flags it as an archive of earlier rules, bars and steps (`document-the-process-not-a-conclusion`).
+    Fix: drop the verbatim archive. Settle each lost sentence through disputes.md, as the brief's lossless section directs. If any history stays in `rationale.md`, paraphrase it without the `**name**:` form, without keywords and without claim citations.
+- R4.3: R4.3: `rationale.md`. The added sentence "this research found no source for GitHub shipping neither field, for Linear having no severity" contradicts the earlier sentence of the same part, "GitHub, Jira and Linear ship no severity field". That earlier sentence is presented as this research's finding, in the paragraph on the contradicted rule. research.md and research.json support only Jira's having no severity field (claim `jira-priority-conflates-severity`). No claim covers GitHub or Linear.
+    Fix: make the earlier sentence say that Jira's default scheme ships no severity field (claim `jira-priority-conflates-severity`), and drop GitHub and Linear from it.
+- R4.4: R4.4: `rationale.md`, the text this round added. It refers to the review process, which a reader of the guideline cannot follow. Every instance:
+    - "as the round 2 review found";
+    - "This research and its routing replaced them";
+    - "the routing settled the two rules and the open questions, as said above".
+    Fix: name the claim alone, for example "claim `issue-has-one-owner` replaced it with one owner at all times until the issue is closed". Drop the references to reviews and routing.
