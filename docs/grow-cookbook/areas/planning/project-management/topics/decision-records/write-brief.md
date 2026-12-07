@@ -205,3 +205,14 @@ When carrying a lost sentence into a rule, every word added to the rule must be 
 
 - "Microsoft Azure Well-Architected, *Architecture decision record*: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record"
 - "Olaf Zimmermann, *ADR creation*: https://ozimmer.ch/practices/2023/04/03/ADRCreation.html"
+
+## Round 2 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed. A disputed lossless finding (an `L` id) is recorded in lossless.json in the same turn, never left for a review to accept: a `moved` entry with `follows` when the sentence left with a rule the routing returned or replaced, a `moved` entry with `revised` (its reason naming the claim ids that support the new wording) for a research-backed partial change, or a `dropped` entry whose reason names the claim ids for a removal.
+
+none
+
+Disputes so far (disputes.md):
+
+- lost-microsoft-reference: not lost but retitled for R1.3; the references line keeps the same URL under the source's own title, "Maintain an architecture decision record (ADR)", from the research.json citations of azure-append-only-supersede, azure-stored-openly, azure-justification-keeps-value and azure-start-at-onset; recorded in lossless.json as `moved` to references with `revised`.
+- lost-zimmermann-2023-reference: not lost but retitled for R1.3; the references line keeps the same URL under the source's own title, "How to create Architectural Decision Records (ADRs) — and how not to", from the research.json citations of zimmermann-single-template, zimmermann-detail-in-separate-documents, zimmermann-dummy-alternative and zimmermann-do-not-defer; recorded in lossless.json as `moved` to references with `revised`.
