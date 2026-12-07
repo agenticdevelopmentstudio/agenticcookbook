@@ -1,7 +1,7 @@
 
 - `record-decisions-with-full-context`: each record states the context, the decision and its consequences.
-- `capture-rationale-alternatives-and-decider`: each record gives the reason for its decision.
-- `decision-has-rationale-and-decider`: each record names who made the decision.
+- `record-states-rationale`: each record gives the reason for its decision.
+- `record-names-decider`: each record names who made the decision.
 - `record-states-decision-drivers`: each record states its decision drivers as explicit criteria, not criteria drawn only from the preferred option.
 - `record-decision-date`: each record carries the date it was made or last updated.
 - `record-status-lifecycle`: each record carries a status.
@@ -20,11 +20,11 @@
 - `match-decision-level-to-scope`: each decision was made at the level its scope calls for.
 - `review-record-before-acceptance`: each accepted record was reviewed at least once before acceptance.
 - `review-decision-log-regularly`: the team holds scheduled reviews of its decision records.
-- `decisions-findable-and-linked`: the log is stored openly, in a store that keeps its history.
+- `decision-log-stored-openly-with-history`: the log is stored openly, in a store that keeps its history.
 - `decision-log-has-an-index`: the log has an index listing every decision, referenced from the documentation's main page.
 - `decision-links-to-its-work`: each record links to the issues and code review that carry it out.
-- `acknowledge-contradicted-decisions`: no decision changes an earlier one without a new record naming it and saying why it changed, and the earlier record marked superseded.
-- `supersede-never-edit-accepted-records`: no accepted record was edited to change its decision.
-- `supersession-links-both-ways`: each superseded record's status links to its replacement. Each replacement names the record it supersedes.
+- `acknowledge-contradicted-decisions`: each record that adjusts an earlier decision includes the previous decision and the reason for the change.
+- `supersede-never-edit-accepted-records`: no accepted record was edited to change its decision; each changed decision is a new record.
+- `supersession-links-both-ways`: each superseded record's status marks it superseded and links to its replacement, and each replacement names the record it supersedes.
 - `keep-superseded-records-in-log`: every superseded record is still in the log, marked superseded.
 
