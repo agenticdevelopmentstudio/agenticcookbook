@@ -10,7 +10,7 @@
 ### Describing a risk
 
 - **describe-risk-as-cause-event-effect**: Each risk SHOULD be described in terms of its cause, the event that may happen and its effect (claims: prince2-risk-description-cause-event-effect, ilx-vague-or-duplicated-risks)
-- **no-duplicate-risk-entries**: Each risk entry SHOULD be specific and distinct from every other entry, with a risk recorded in slightly different forms merged into one entry (claims: ilx-vague-or-duplicated-risks, roam-eliminate-duplicates)
+- **no-duplicate-risk-entries**: Each risk entry SHOULD be specific and distinct from every other entry, not repeated in slightly different forms, so the register holds no duplicate risk entries (claims: ilx-vague-or-duplicated-risks, roam-eliminate-duplicates)
 - **risk-uniquely-identified**: Each risk record SHOULD carry an identifier unique in the register (claims: prince2-risk-identifier-unique, prince2-risk-refers-to-product, atlassian-risk-register-components)
 - **risk-names-what-it-concerns**: Each risk record SHOULD name the product or business process it concerns (claims: prince2-risk-refers-to-product, orange-book-register-holds-owners-and-links)
 - **risk-names-its-raiser**: Each risk record SHOULD name the person who raised it (claims: prince2-risk-author-field, prince2-capture-risks-when-identified)
@@ -42,7 +42,7 @@
 ### Response
 
 - **distinguish-immediate-action-from-monitoring**: A team SHOULD evaluate each risk against its agreed risk criteria to decide whether it needs definite action now or is watched, with any plan for a watched risk prepared now and carried out only if its trigger condition occurs (claims: iso-evaluation-decides-action, prince2-reduce-is-action-now, prince2-contingent-plans-wait, pmbok8-contingent-responses-on-trigger)
-- **response-from-team-vocabulary**: A team SHOULD choose each risk's response from its `risk-response-vocabulary` (claims: iso-treatment-options, prince2-response-categories, prince2-reduce-is-action-now, prince2-contingent-plans-wait, pmbok8-threat-responses-include-escalation, roam-four-categories)
+- **response-from-team-vocabulary**: A team SHOULD choose each risk's response from its `risk-response-vocabulary`, a defined set of response options, such as avoiding, reducing, sharing or retaining the risk, preparing a contingent plan, or escalating it (claims: iso-treatment-options, prince2-response-categories, prince2-reduce-is-action-now, prince2-contingent-plans-wait, pmbok8-threat-responses-include-escalation, roam-four-categories)
 - **weigh-response-cost-against-benefit**: A team SHOULD choose a risk's response by weighing what it gains toward the objectives against its cost, effort and disadvantages (claims: iso-select-treatment-by-cost-benefit, orange-book-treatment-cost-benefit)
 - **record-why-a-risk-is-accepted**: A risk the team accepts SHOULD carry the recorded reason it is accepted (claims: roam-record-acceptance-reason, iso-treatment-plan-names-responsible-and-timing)
 - **risk-becomes-issue-when-it-happens**: A risk whose event has happened SHOULD be closed in the risk register and raised as an issue, which needs management action now (claims: prince2-issue-is-event-that-happened, atlassian-raid-issues-need-immediate-attention, pmbok8-issue-already-happened, prince2-risk-status-field, orange-book-contingency-if-risks-crystallise)
@@ -57,5 +57,5 @@
 
 - **keep-risk-scoring-simple**: A team MAY score each risk simply, as its probability multiplied by its impact, rather than with a scoring model that needs excessive interpretation (claims: atlassian-probability-times-impact, ilx-overly-complex-scoring, pmbok8-quantitative-not-always-needed)
 - **track-risks-in-the-team-tracker**: A team MAY keep its risk register in the tracker it already works in, as a custom issue type or work type with structured fields such as impact or priority, or as part of an integrated log of risks, actions, decisions, assumptions and issues (claims: prince2-register-formats, github-custom-issue-types, github-custom-issue-fields, jira-work-types-customizable, atlassian-raid-in-jira, iso-record-and-report-outcomes, scrum-controls-risk-by-iteration)
-- **flag-project-at-risk**: A team MAY mark a project its risks threaten with a health indicator such as on track, at risk or off track (claim: linear-health-at-risk)
+- **flag-project-at-risk**: A team MAY mark a project its risks threaten with a health indicator, such as Linear's on track, at risk or off track, the project health indicator marking the project as a whole and not a single risk (claim: linear-health-at-risk)
 
