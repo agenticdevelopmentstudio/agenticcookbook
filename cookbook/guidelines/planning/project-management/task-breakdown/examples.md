@@ -7,7 +7,7 @@ A task too large and too vague to act on:
 Internet integration                       (estimate: 3 weeks)
 ```
 
-The same work broken down. Each task is small, names a visible action and carries a done test:
+The same work broken down. Each task is small, names a visible action and carries a done test. This one has been started, so it has its one assignee:
 
 ```text
 Title:     Add the "Sign in with GitHub" button to the login page
