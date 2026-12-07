@@ -233,3 +233,9 @@ When carrying a lost sentence into a rule, every word added to the rule must be 
 - L2.10: Lossless failure: "**no-duplicate-risk-entries**: Each risk entry SHOULD be specific and distinct from every other entry, not repeated in slightly different forms. (claim: ilx-vague-or-duplicated-risks)" (moved to ['no-duplicate-risk-entries']): the matched clause drops its negation (in 'Each risk entry SHOULD be specific and distinct from every other entry') | its negation (in 'with a risk recorded in slightly different forms merged into one entry')
 - L2.11: Lossless failure: "**risk-response-triage**: A team SHOULD choose each risk's response from a defined set of response options, such as avoiding, reducing, sharing or retaining the risk, preparing a contingent plan, or escalating it. (claims: iso-treatment-options, prince2-reduce-is-action-now, prince2-contingent-plans-wait, pmbok8-threat-responses-include-escalation, roam-four-categories)" (moved to ['response-from-team-vocabulary', 'distinguish-immediate-action-from-monitoring']): the matched clause drops the word(s) 'avoid' (in "A team SHOULD choose each risk's response from its `risk-response-vocabulary`")
 - L2.12: Lossless failure: "Checks that each risk was evaluated to act now or watch, that its response was chosen from the team's options by weighing cost against benefit, that escalation criteria exist, and that no risk beyond tolerance was accepted instead of escalated." (moved to ['a-complete-review-must-establish', 'keeping-a-risk-register']): the matched clause drops its negation; the word(s) 'instead' (in '`escalate-risks-beyond-tolerance`')
+
+## Round 3 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none

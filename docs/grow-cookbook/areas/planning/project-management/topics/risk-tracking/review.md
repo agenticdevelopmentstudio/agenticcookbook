@@ -6,28 +6,51 @@ none
 
 ## Checked
 
-- diff-2.md is empty. I reviewed the round's change from the placement commit 16f39169, which touches only slots.md, rules.md, a-build-must-establish.md, a-complete-review-must-establish.md, what-a-reviewer-looks-for.md and `rule_aliases` in artifact.json.
-- `## Slots` now declares the three routed slots by name: `risk-review-interval`, `risk-response-vocabulary` and `risk-tolerance-threshold`. No slot id collides with a rule name.
-- Each slot is named by its rule. `risk-review-cadence` reads "at its `risk-review-interval`", `response-from-team-vocabulary` reads "from its `risk-response-vocabulary`", and `escalate-risks-beyond-tolerance` reads "the team's `risk-tolerance-threshold`". Each rule's strength (SHOULD) and citations are unchanged.
-- The build-bar lines of the three rules, the review-bar slot line and the Escalation bullet of what-a-reviewer-looks-for.md all name the routed slots. The review bar now reads "`risk-review-cadence` against `risk-review-interval`", and the same pattern holds for the other two.
-- `rule_aliases` in artifact.json no longer maps the three slot ids. The five real renames remain, including `risk-response-triage` → `response-from-team-vocabulary`.
-- No rule fixes a slot's value. The changed text adds no new value.
+- The published folder matches draft.md. diff-3.md changes the intro, `no-duplicate-risk-entries`, `response-from-team-vocabulary`, `flag-project-at-risk`, steps 1 and 5 of keeping-a-risk-register, and the rationale (the closing sentence of its first paragraph, Strength, a new Settled questions paragraph, and Gaps).
+- `cookr roles lossless --base f7736c69 --draft` now reports `failures: []` and `missing: []`. All twelve round-2 lossless failures are gone, with 89 entries reworded and not yet judged. That is allowed under `--draft`, and stage 5 judges them.
 - `cookr roles check` returns ok: 36 rules, no findings.
-- The author kept the three slot entries in renames.json, and I checked why. owner_list.py `_status` resolves each slot verdict's `rule` (the slot name) through `resolve`, which reads renames.json and then `rule_aliases`. It returns `dropped` when no rule is found, then checks that the slot is declared and named in the rule's body. renames.json is the topic workspace's record and is not published, so these entries do not turn slot ids into rule aliases of the guideline.
+- `no-duplicate-risk-entries` is still SHOULD, with the same two citations (ilx-vague-or-duplicated-risks, roam-eliminate-duplicates). "not repeated in slightly different forms" is the ILX quote's wording.
+- `response-from-team-vocabulary` is still SHOULD with the same six citations. It still names `risk-response-vocabulary`. Its option list says "such as", so it does not fix the slot's value. Each listed option is in a cited claim: avoid, share and retain in iso-treatment-options; reduce in prince2-reduce-is-action-now; contingent plans in prince2-contingent-plans-wait; escalate in pmbok8-threat-responses-include-escalation.
+- `flag-project-at-risk` is still MAY with one citation. linear-health-at-risk says the indicator marks a project's or initiative's state, which supports "the project as a whole and not a single risk".
+- Step 1 of keeping-a-risk-register: "ships task, bug and feature types and allows up to 25 organisation issue types" matches github-custom-issue-types (its claim and its quote). The fields named (impact, probability, proximity, owner and actionee) are the record's own fields from the PRINCE2 claims, given as examples.
+- Step 5 matches the rules. It names every option above, escalation under the team's criteria, and "Accept no risk beyond tolerance instead of escalating it". That last sentence matches `escalate-risks-beyond-tolerance` and prince2-accept-not-beyond-tolerance.
+- Intro: issues are excluded and routed to issue-tracking, which covers issue severity and triage. `related` still lists issue-tracking, dependency-tracking and project-record-linking. The frontmatter summary (138 characters), tags and platforms still describe the text, and this round changed none of them.
+- Rationale Strength: "recommends" is PRINCE2's word in prince2-capture-risks-when-identified. "typically" is PRINCE2's field wording in prince2-proximity-field and prince2-risk-status-field. The earlier quoted "should be recorded", which no claim held, is gone. The scoring rule's evidence is described as a vendor guide (atlassian-probability-times-impact) and a training provider's view (ilx-overly-complex-scoring), with no study behind either. That is true of the PMBOK 8 commentary it also cites (pmbok8-quantitative-not-always-needed), so the sentence states nothing false.
+- Rationale Settled questions agrees with owner-list.md, which has no real splits and no open questions. Each question it closes points to a rule or slot that exists: `risk-review-interval`, `risk-response-vocabulary`, `record-opportunities-as-well-as-threats`, `risk-response-has-an-actionee` and `track-risks-in-the-team-tracker`.
+- Rationale Gaps: "no study measuring how review cadence or scoring, or any other register practice, affects register outcomes" agrees with research.md's limitations.
+- The changed text cites no `-prior` claim, adds no new rule and leaves every rule's strength unchanged.
 
 ## Rulings
 
-- R1.1: disputed-accepted — the slots, rules, bars, Escalation bullet and `rule_aliases` are fixed as asked. The author is right that the renames.json entries must stay: owner_list.py resolves each slot verdict's rule name through renames.json and would report `dropped` without them. The file is not published, so keeping the entries breaks nothing the finding objected to.
+- L2.1: fixed — intro reads "This guideline does not cover issues: a risk whose event has happened is raised as an issue under issue-tracking, the guideline that covers issue severity and triage"; lossless passes.
+- L2.2: fixed — keeping-a-risk-register step 1 now carries the small-team GitHub/Jira sentence with task, bug and feature, the 25-type limit and the impact, probability, proximity, owner and actionee fields; lossless passes.
+- L2.3: fixed — `flag-project-at-risk` now says the Linear indicator marks the project as a whole and not a single risk; lossless passes.
+- L2.4: fixed — step 5 lists reducing, contingent plans, avoiding, sharing, retaining and escalating under the team's escalation criteria, with benefit weighed against cost; lossless passes.
+- L2.5: fixed — rationale restores "will act on; a risk with none of these is just a line in a document"; lossless passes.
+- L2.6: fixed — Strength restores "not requirements" and PRINCE2's "recommends"/"typically" wording, now grounded in prince2-capture-risks-when-identified and the PRINCE2 field claims; lossless passes.
+- L2.7: fixed — Strength restores "a vendor guide and a training provider's view with no study behind either"; lossless passes.
+- L2.8: fixed — the new Settled questions paragraph carries all five questions and says how each is now settled, consistent with owner-list.md's empty open questions; lossless passes.
+- L2.9: fixed — Gaps restores "no study measuring how review cadence or scoring ... affects register outcomes"; lossless passes.
+- L2.10: fixed — `no-duplicate-risk-entries` restores "not repeated in slightly different forms", same strength and citations; lossless passes.
+- L2.11: fixed — `response-from-team-vocabulary` now names the defined set with avoiding, reducing, sharing, retaining, contingent plans and escalating as examples, still naming its slot without fixing it; lossless passes.
+- L2.12: fixed — step 5 adds "Accept no risk beyond tolerance instead of escalating it", matching `escalate-risks-beyond-tolerance`; lossless passes.
 
 ## Lint
 
-/lint-artifact on cookbook/guidelines/planning/project-management/risk-tracking (type guideline): Pass 24 | Warn 4 | Fail 0, RESULT: CLEAN. `cookr validate` reported nothing for this artifact.
-- The shared checks FM-01 through FM-13 all pass.
-- These guideline checks pass: GF-01, conformance and scope, GF-02 named rules, GF-03 RFC keywords, rule-cites-research, roled parts and `declare-values-left-to-implementer` (the three slots are declared and named), informative parts, references marked informative, heading levels and Change History. GF-04 is N/A.
-- WARN `no-subjective-terms`: "too many", "significant", "most capable" and "clear" in four rules.
-- WARN `keep-rule-lists-short`: the generated bar lists are long.
-- WARN `one-requirement-per-rule`: `distinguish-immediate-action-from-monitoring`, `risk-review-cadence` and `no-open-risk-without-review` each combine requirements.
-- WARN `change-history-explains-changes`: the 1.0.1 entry's "30 rules" count is stale (history is left for stage 5).
+/lint-artifact on cookbook/guidelines/planning/project-management/risk-tracking (guideline, v1.0.2), with checks from `cookbook/guidelines/cookbook/authoring/guideline-formatting/rules.md`: Pass 27 | Warn 3 | Fail 0. RESULT: CLEAN.
+- WARN FM-03 / FM-11a: the index entry and all three `related` UUIDs resolve. The repo-wide `cookr validate` fails on other topics' unknown claims, and its truncated table does not attribute any failure to this folder.
+- WARN gf-rule-cites-research: all 36 rules cite claims, and every cited claim exists in research.json (0 unknown). The warning is only that `cookr validate` could not be isolated to this folder.
+- WARN no-subjective-terms: "sufficiently" in `no-open-risk-without-review`.
+- All other checks pass:
+  - frontmatter, title and placeholders, and Change History
+  - summary, conformance and scope statements
+  - heading levels and roled parts
+  - informative parts marked as informative
+  - named kebab-case rules with RFC 2119 keywords
+  - rule-list lengths
+  - the three declared slots
+  - references marked informative
+  - the research folder
 
 lint: clean
 
