@@ -32,6 +32,26 @@ the claim to its citations, at the strength the claims allow); a lost
 sentence no cited claim can cover is disputed in disputes.md instead of added
 uncovered.
 
+Account for every sentence of the topic's base (the commit in
+{{topic_dir}}/base.txt; a new topic has none). Each one the draft does not
+carry is an entry of {{repo}}/{{artifact}}/lossless.json (create it as
+`{"base": "<that commit>"}` when it does not exist): a `moved` entry,
+`{"sentence", "to": [<rules or parts>]}`, naming what carries it reworded; a
+`follows` entry, `{"sentence", "follows": "<rule>", "reason"}`, for one that
+only restated a rule the routing returned or replaced; or, for a
+deliberate drop, a `dropped` entry, `{"sentence", "reason"}`, whose reason
+names its evidence: the sentence describes the guideline's own history or
+process (an earlier run, a changed rule, an answered question) rather than
+a practice; or research claims named by id refute it or leave it
+unsupported and no rule of the topic should carry it; or it rests on a
+source research.json lists as unreadable or unverified. A sentence stating
+a practice the research supports is never dropped: carry it. When a review
+accepts your dispute of a lossless finding, record that sentence as a
+`dropped` entry, its reason the dispute's evidence. Copy each sentence
+exactly as the brief's lost-sentence list or the base has it. Keep every entry already in lossless.json, and
+never write a `judged`, `retargeted` or `retargets` field: an independent
+judge rules on each entry later.
+
 Check your draft with cookr, run exactly as
 `{{cookr}} <command>`.
 
@@ -40,7 +60,9 @@ included; {{topic_dir}}/renames.json, only when a rule is renamed or merged
 away: a JSON object, one `"old-name": "new-name"` entry each, a merged-away
 name mapping to its survivor; and, only to dispute a finding,
 {{topic_dir}}/disputes.md (one line per disputed finding, `- <id>: <why it is
-wrong, citing the claim or rule>`, appended to what is there). Edit nothing
+wrong, citing the claim or rule>`, appended to what is there); and
+{{repo}}/{{artifact}}/lossless.json, only its entries, as above. Edit nothing
 else: no index, no triggers, no other artifact, no research. Then reply with
 the draft's path, one line per rule (its name and the claims it cites), each
-rename or merge, and any finding you disputed.
+rename or merge, any finding you disputed, and each `dropped` entry (the
+sentence and its reason).

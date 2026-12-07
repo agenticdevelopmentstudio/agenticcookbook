@@ -1,12 +1,12 @@
 ---
 name: grow-cookbook
-version: "1.5.0"
+version: "1.6.0"
 description: "Add or rewrite cookbook guidelines from research, one area at a time: plan the area, research each topic, write it with cited rules, review, integrate."
 argument-hint: "<plan|research|write|review|integrate> <area> [--workspace <dir>] [--topic <name>]"
 allowed-tools: Read, Glob, Grep, Edit, Write, Agent, Skill, Bash(command -v cookr), Bash(myteams *), Bash(git *), Bash(python3 *), Bash(~/.cache/grow-cookbook/cookr-venv/bin/python *), Bash(date *), Bash(mkdir *), Bash(cat *), Bash(cp *), Bash(mv *), Bash(rm *)
 ---
 
-# Grow Cookbook v1.5.0
+# Grow Cookbook v1.6.0
 
 The procedure for adding to the cookbook: an area is planned, each topic in it
 is researched, written as a roled guideline whose every rule cites its
@@ -49,9 +49,9 @@ runs every script, the devteam's included; a brief naming another venv for it ch
 
 ## Startup
 
-grow-cookbook v1.5.0
+grow-cookbook v1.6.0
 
-If `$ARGUMENTS` is `--version`, respond with exactly `grow-cookbook v1.5.0` and stop.
+If `$ARGUMENTS` is `--version`, respond with exactly `grow-cookbook v1.6.0` and stop.
 
 1. Check `$COOKR_PY`:
    ```
@@ -349,8 +349,10 @@ artifact again, which now holds the failed draft.
    ```
    $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/owner_list.py <repo>/<artifact> --draft A/topics/<topic>/draft.md --renames A/topics/<topic>/renames.json --out A/topics/<topic>/owner-list.md --routing-out A/topics/<topic>/routing.md
    $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/rule_merges.py <repo> <artifact> --base $(cat A/topics/<topic>/base.txt) --draft A/topics/<topic>/draft.md --renames A/topics/<topic>/renames.json
+   cookr roles lossless <artifact> --base $(cat A/topics/<topic>/base.txt) [--copy <folder>]... --draft > A/topics/<topic>/draft-lossless.json
+   $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/write_brief.py draft-lossless A/topics/<topic> --report A/topics/<topic>/draft-lossless.json
    ```
-   Exit 1 from either sends the draft back to step 4; it never goes to review.
+   Exit 1 from owner_list.py, rule_merges.py or `draft-lossless` (a lost sentence, listed in the brief) sends the draft back to step 4; it never goes to review.
 8. `cookr roles check <artifact>` must report no finding. **Next:** stage 4.
 
 ## Stage 4: Review each topic
@@ -410,21 +412,21 @@ artifact. **Before running stage 5, read
 `review_findings.py status` says `next: integrate`, or `next: owner` and its
 open findings are in `integrate.md`.
 
-1. Nothing the topic held is lost. The orchestrator writes the accounting;
-   one fresh judge rules on it.
+1. Nothing the topic held is lost. The orchestrator writes the accounting,
+   keeping the author's entries; one fresh judge rules on it.
    1. Run the check, with `--copy <folder>` for each folder in the topic's
       `fold`:
       ```
       cookr roles lossless <artifact> --base $(cat A/topics/<topic>/base.txt) [--copy <folder>]...
       ```
       Exit 0: on to step 2.
-   2. On exit 1 with `missing` sentences, write `<repo>/<artifact>/lossless.json`
-      yourself, then tune the targets until no tripwire fails:
+   2. On exit 1 with `missing` sentences, complete `<repo>/<artifact>/lossless.json`
+      (the author's entries kept), then tune the targets until no tripwire fails:
       ```
       cookr roles lossless <artifact> --base <base> [--copy <folder>]... --draft
       ```
-   3. For entries unjudged or stale, dispatch one fresh Opus judge that wrote
-      none of the topic, with the `lossless-judge` prompt:
+   3. For entries unjudged or stale (moved, obsolete, follows or `dropped`), dispatch one
+      fresh Opus judge that wrote none of the topic, with the `lossless-judge` prompt:
       ```
       $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/write_brief.py prompt lossless-judge --repo <repo> --cookr-py $COOKR_PY --set artifact=<artifact> --set base=<base> --set "copies=<' --copy <folder>' per fold, or empty>" --set "last_run=<the last run's output>"
       ```

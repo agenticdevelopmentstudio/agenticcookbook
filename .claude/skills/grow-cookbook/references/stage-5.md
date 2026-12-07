@@ -14,8 +14,8 @@ status` says `next: integrate`, or `next: owner` and its open findings are in
 
 ## Step 1: Nothing the topic held is lost
 
-1. Nothing the topic held is lost. The orchestrator writes the accounting;
-   one fresh judge rules on it.
+1. Nothing the topic held is lost. The orchestrator writes the accounting,
+   keeping the author's entries; one fresh judge rules on it.
    1. Run the check, with `--copy <folder>` for each folder in the topic's
       `fold` (from `stage_status.py`: every merged copy, the worklist copies
       whatever their `fold_check` and the existing topics other plans merge into
@@ -33,8 +33,10 @@ prior quote, whose rule (by name or alias) now cites research claims, is
 
 ### Step 1.2: lossless.json
 
-2. On exit 1 with `missing` sentences, write `<repo>/<artifact>/lossless.json`
-   yourself, as the orchestrator: `{"base": "<base>", "copies": [<the
+2. On exit 1 with `missing` sentences, complete `<repo>/<artifact>/lossless.json`
+   as the orchestrator. The author may have started it in stage 3 (its
+   `moved`, `follows` and `dropped` entries): keep every entry it wrote and
+   add the rest. Its shape: `{"base": "<base>", "copies": [<the
    folded copies>], "moved": [...], "obsolete": [...]}`, one `moved` entry
    per missing sentence, `{"sentence", "to": [<rule names or parts>]}`,
    naming the rules or
@@ -43,7 +45,11 @@ prior quote, whose rule (by name or alias) now cites research claims, is
    one `follows` entry, `{"sentence", "follows": "<rule>", "reason"}`,
    for a sentence of the topic's own base that only restates a rule this
    run's research returned or replaced (in the build bar, the reviewer's
-   list, the rationale or the examples), so it left with that rule. Tune the
+   list, the rationale or the examples), so it left with that rule. A
+   `dropped` entry, `{"sentence", "reason"}`, is a sentence of the topic's
+   own base the author removed on purpose, its reason naming its evidence;
+   only the author writes one, and only a judged pass accounts for it,
+   `--draft` or not. Tune the
    targets with `cookr roles lossless <artifact> --base <base>
    [--copy <folder>]... --draft` until no tripwire fails (a sentence's
    words mostly found in its targets). Never judge an entry yourself.
@@ -51,8 +57,8 @@ prior quote, whose rule (by name or alias) now cites research claims, is
 ### Step 1.3: the lossless judge
 
 3. When entries report `reworded, and no judged pass`, or a stale verdict
-   (`stale`: the text it judged has changed), or obsolete or follows and
-   unjudged,
+   (`stale`: the text it judged has changed), or obsolete, follows or
+   `dropped` and unjudged,
    dispatch one fresh Agent (`subagent_type: general-purpose`,
    `model: opus`) that wrote none of the topic, as the lossless judge,
    with the `lossless-judge` prompt:

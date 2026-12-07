@@ -6,6 +6,7 @@
     python3 write_brief.py append <topic-dir>
     python3 write_brief.py review <topic-dir> --repo R --cookr-py P --artifact A [--today D]
     python3 write_brief.py lossless <topic-dir> --report <roles-lossless-output.json>
+    python3 write_brief.py draft-lossless <topic-dir> --report <roles-lossless-draft-output.json>
 
 Every prompt the skill dispatches is a template in prompts/ with `{{name}}`
 placeholders; this fills it. Each fill carries today's date, the privacy line
@@ -60,6 +61,16 @@ after round N` listing them. The failure opens one round past the cap: the
 author fixes it, and the next scoped review, which lists it among the open
 findings, rules on it. Run twice on the same report it changes nothing; a
 report with no failure is refused (exit 1).
+
+`draft-lossless`, run in stage 3 after the step-7 checks pass, on the JSON
+output of `cookr roles lossless <artifact> --base <base> --draft`, catches
+lost sentences before review: each `missing` sentence (a base sentence in
+the draft nowhere that no entry accounts for) is listed in the brief under
+`## Lost sentences in the draft before round N` (N the next review round),
+replacing that section's earlier copy, and it exits 1, which sends the draft
+back to the author. Only `missing` counts: unjudged, stale or failed entries
+are stage 5's. With nothing missing it writes nothing and exits 0; a report
+with no `missing` list is refused (exit 5).
 
 `review` writes <topic-dir>/review-prompt.md for the next round: round 1 the
 full review, from round 2 the scoped re-review, given the earlier review-N.md
@@ -365,6 +376,58 @@ def record_lossless(tdir: Path, report: dict) -> dict:
     return {"round": n, "new": True, "findings": len(items), "file": str(path)}
 
 
+class LostInDraft(RuntimeError):
+    """The draft lost base sentences no entry accounts for: back to the author."""
+
+
+DRAFT_LOST = ("Each sentence below was in the topic at the base and is in the draft nowhere, and "
+              "lossless.json accounts for none of them. Account for every one before the draft goes "
+              "to review: carry it into a rule or part, or record it in lossless.json (a `moved` or "
+              "`follows` entry, or, for a deliberate drop, a `dropped` entry whose reason names its "
+              "evidence).")
+DRAFT_CITES = ("When carrying a lost sentence into a rule, every word added to the rule must be "
+               "covered by a claim the rule cites (add the claim to its citations, at the strength "
+               "the claims allow); a lost sentence no cited claim can cover is a `dropped` entry "
+               "whose reason names the claims that refute it or leave it unsupported, never added "
+               "uncovered.")
+
+
+def _replace_section(brief: str, head: str, section: str) -> str:
+    """`brief` with its `head` section (to the next `## ` heading or the end)
+    replaced by `section`, or with `section` appended when it has none."""
+    lines = brief.splitlines(keepends=True)
+    start = next((i for i, ln in enumerate(lines) if ln.rstrip("\n") == head), None)
+    if start is None:
+        return brief.rstrip("\n") + "\n\n" + section
+    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    rest = "".join(lines[end:])
+    return "".join(lines[:start]) + section + ("\n" + rest if rest else "")
+
+
+def draft_lossless(tdir: Path, report: dict) -> dict:
+    """Stage 3's check before review: the `missing` sentences of a
+    `cookr roles lossless --draft` report go into the brief under `## Lost
+    sentences in the draft before round <N>` (N the next review round), in
+    place of that section's earlier copy. Only `missing` counts: an unjudged
+    or failed entry is stage 5's. Raises LostInDraft when any is missing."""
+    missing = report.get("missing") if isinstance(report, dict) else None
+    if not isinstance(missing, list) or not all(isinstance(s, str) for s in missing):
+        raise Unreadable("the report is not `cookr roles lossless` JSON output: it has no `missing` list")
+    n = len(_saved(tdir, "review")) + 1
+    if not missing:
+        return {"round": n, "missing": 0}
+    head = f"## Lost sentences in the draft before round {n}"
+    section = "\n".join([head, "", DRAFT_LOST, "", DRAFT_CITES, ""]
+                        + [f"- \"{s}\"" for s in missing]) + "\n"
+    brief_path = tdir / "write-brief.md"
+    brief = brief_path.read_text(encoding="utf-8") if brief_path.exists() else ""
+    updated = _replace_section(brief, head, section)
+    if updated != brief:
+        brief_path.write_text(updated, encoding="utf-8")
+    raise LostInDraft(f"{len(missing)} base sentence(s) lost in the draft, none accounted for: "
+                      f"listed in {brief_path} under `{head[3:]}`; back to the author (stage 3 step 4)")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -393,6 +456,9 @@ def main(argv: list[str] | None = None) -> int:
     paths(p)
     p.add_argument("--artifact", required=True)
     p = sub.add_parser("lossless")
+    p.add_argument("topic_dir", type=Path)
+    p.add_argument("--report", type=Path, required=True)
+    p = sub.add_parser("draft-lossless")
     p.add_argument("topic_dir", type=Path)
     p.add_argument("--report", type=Path, required=True)
     args = ap.parse_args(argv)
@@ -430,6 +496,13 @@ def main(argv: list[str] | None = None) -> int:
             report = json.loads(args.report.read_text(encoding="utf-8"))
             print(json.dumps(record_lossless(args.topic_dir.resolve(), report)))
             return 0
+        if args.cmd == "draft-lossless":
+            try:
+                report = json.loads(args.report.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as e:
+                raise Unreadable(f"{args.report}: {e}") from e
+            print(json.dumps(draft_lossless(args.topic_dir.resolve(), report)))
+            return 0
         result = review(args.topic_dir.resolve(), args.repo, args.cookr_py, args.artifact, args.today)
         print(json.dumps({k: str(v) for k, v in result.items()}))
         return 0
@@ -438,6 +511,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     except NoFailure as e:
         print(f"error: {e}", file=sys.stderr)
+        return 1
+    except LostInDraft as e:
+        print(f"lost: {e}", file=sys.stderr)
         return 1
     except TooManyRounds as e:
         print(f"error: {e}", file=sys.stderr)

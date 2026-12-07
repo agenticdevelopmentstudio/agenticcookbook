@@ -289,6 +289,49 @@ def test_a_lossless_report_with_no_failure_is_refused(tmp_path):
         wb.record_lossless(tmp_path, {"failures": [], "missing": []})
 
 
+def test_lost_sentences_in_the_draft_go_back_to_the_author_before_review(tmp_path, capsys):
+    # 1.6.0: stage 3 runs `cookr roles lossless --draft` after step 7; each
+    # missing sentence goes into the brief and the draft goes back to step 4.
+    repo, tdir = _topic(tmp_path)
+    wb.write(tdir, str(repo), PY, ARTIFACT, kind="existing", today="2026-11-16")
+    before = (tdir / "write-brief.md").read_text(encoding="utf-8")
+    report = {"failures": [{"sentence": "Old.", "to": ["rules"], "unjudged": True, "reason": "unjudged"}],
+              "missing": ["Remove a flag within 30 days.", "Name every flag."]}
+    (tmp_path / "draft.json").write_text(json.dumps(report), encoding="utf-8")
+    assert wb.main(["draft-lossless", str(tdir), "--report", str(tmp_path / "draft.json")]) == 1
+    assert "2 base sentence(s) lost" in capsys.readouterr().err
+    brief = (tdir / "write-brief.md").read_text(encoding="utf-8")
+    assert brief.startswith(before.rstrip("\n"))
+    section = brief.split("## Lost sentences in the draft before round 1")[1]
+    assert "- \"Remove a flag within 30 days.\"" in section and "- \"Name every flag.\"" in section
+    assert "`dropped` entry whose reason names its evidence" in section
+    assert "Old." not in section                       # an unjudged entry is stage 5's, not a loss
+    with pytest.raises(wb.LostInDraft):                # the same report twice: the brief is unchanged
+        wb.draft_lossless(tdir, report)
+    assert (tdir / "write-brief.md").read_text(encoding="utf-8") == brief
+    with pytest.raises(wb.LostInDraft):                # a second trip replaces the section in place
+        wb.draft_lossless(tdir, {"failures": [], "missing": ["Name every flag."]})
+    again = (tdir / "write-brief.md").read_text(encoding="utf-8")
+    assert again.count("## Lost sentences in the draft before round 1") == 1
+    assert "Remove a flag within 30 days." not in again and "- \"Name every flag.\"" in again
+
+
+def test_a_draft_with_nothing_missing_passes_and_writes_nothing(tmp_path, capsys):
+    repo, tdir = _topic(tmp_path)
+    wb.write(tdir, str(repo), PY, ARTIFACT, kind="existing", today="2026-11-16")
+    before = (tdir / "write-brief.md").read_text(encoding="utf-8")
+    unjudged = {"failures": [{"sentence": "Gone.", "dropped": "history", "unjudged": True,
+                              "reason": "dropped, and no judged pass"}], "missing": []}
+    (tmp_path / "draft.json").write_text(json.dumps(unjudged), encoding="utf-8")
+    assert wb.main(["draft-lossless", str(tdir), "--report", str(tmp_path / "draft.json")]) == 0
+    assert json.loads(capsys.readouterr().out) == {"round": 1, "missing": 0}
+    assert (tdir / "write-brief.md").read_text(encoding="utf-8") == before
+    (tmp_path / "bad.json").write_text("error: no such artifact\n", encoding="utf-8")
+    assert wb.main(["draft-lossless", str(tdir), "--report", str(tmp_path / "bad.json")]) == 5
+    (tmp_path / "bad.json").write_text("{}", encoding="utf-8")
+    assert wb.main(["draft-lossless", str(tdir), "--report", str(tmp_path / "bad.json")]) == 5
+
+
 def _lint_round(tdir, lint: str, verdict: str = "fail") -> dict:
     _round(tdir, f"## Findings\n\n- one wrong\n\n## Lint\n\n{lint}\n\nverdict: {verdict}\n", "draft\n")
     return wb.append(tdir)

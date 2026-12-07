@@ -12,8 +12,9 @@ and, from round 2, `A/topics/<topic>/review.md`.
 `A/topics/<topic>/current.md` (an existing topic only),
 `A/topics/<topic>/draft.md`, `A/topics/<topic>/renames.json` (when the
 author renames or merges a rule), `A/topics/<topic>/disputes.md` (when the
-author disputes a finding), and the artifact folder, its `rule_aliases`
-included.
+author disputes a finding), `A/topics/<topic>/draft-lossless.json` (step
+7's lossless run), and the artifact folder, its `rule_aliases` and the
+author's `lossless.json` included.
 
 ## Step 1: The base
 
@@ -149,6 +150,21 @@ finding (`- <id>: <why, citing the claim or rule>`): a disputed finding is
 not obeyed; the next review rules on it. The author edits no research,
 no owner list and no other topic.
 
+The author accounts for every sentence of the topic's base (at
+`base.txt`): the draft carries it, or the author records it in
+`<repo>/<artifact>/lossless.json` (`{"base": "<base>", ...}`): a `moved`
+entry naming the rules or parts that carry it reworded, a `follows` entry
+for a sentence that left with a rule the research returned or replaced,
+or, for a deliberate drop, a `dropped` entry, `{"sentence", "reason"}`,
+whose reason names its evidence: the sentence describes the guideline's
+own history or process rather than a practice, or research claims named
+by id refute it or leave it unsupported, or it rests on a source
+research.json lists as unreadable or unverified. A dispute of a lossless
+finding that the review accepts is recorded the same way, as a `dropped`
+entry. The author keeps every entry already there and never writes a
+`judged`, `retargeted` or `retargets` field; only stage 5's judge rules,
+and a `dropped` entry passes only on its judged pass.
+
 ## Step 5: The draft into the source folder
 
 5. Put the draft in the topic's source folder, then delete the doc:
@@ -233,3 +249,17 @@ renames.json of the wrong shape), `renames-malformed` from `rule_merges.py`.
 Exit 1 from either script sends the draft
 back to step 4 with that problem appended to the brief; it never goes to
 review.
+
+Once both pass, catch lost sentences before review: save the output of
+`cookr roles lossless <artifact> --base <base> [--copy <folder>]... --draft`
+(the topic's `fold` copies, as in stage 5) to
+`A/topics/<topic>/draft-lossless.json`, whatever its exit code, and run
+`write_brief.py draft-lossless` on it. Only its `missing` sentences count:
+a base sentence in the draft nowhere that no entry accounts for. Each is
+listed in the brief under `## Lost sentences in the draft before round
+<N>`, by the script, never by hand (a second trip replaces that section),
+and the script exits 1, which sends the draft back to step 4 like a step-7
+problem. An unjudged, stale or failed entry is not missing: it waits for
+stage 5's judge, so a `dropped` entry goes to review unjudged. A report
+with no `missing` list (cookr exited 2) is refused, exit 5: fix the cause
+and run both again.

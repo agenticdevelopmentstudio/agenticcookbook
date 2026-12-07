@@ -49,8 +49,8 @@ def test_every_prompt_is_named_with_its_fill_line():
 
 def test_versions_agree():
     m = re.search(r'^version: "([\d.]+)"', SKILL, re.M)
-    assert m and m.group(1) == "1.5.0"
-    assert SKILL.count("v1.5.0") >= 3
+    assert m and m.group(1) == "1.6.0"
+    assert SKILL.count("v1.6.0") >= 3
     assert f"at least {stage_status.MINIMUM}" in SKILL and f"cookr, {stage_status.MINIMUM} or later" in SKILL
 
 
@@ -69,6 +69,10 @@ def test_rulings_are_in_the_procedure():
         ("references/stage-3.md", "`## Replace`"),                                  # 1.5.0: the routing
         ("references/stage-3.md", "cookr roles rename <artifact> --file"),          # 1.5.0: renames
         ("references/stage-5.md", "only thing that goes to the owner"),             # 1.5.0: owner-decides
+        ("SKILL.md", "write_brief.py draft-lossless A/topics/<topic>"),  # 1.6.0: lost sentences caught before review
+        ("references/stage-3.md", "Only its `missing` sentences count"),        # 1.6.0
+        ("references/stage-3.md", "a `dropped` entry"),                         # 1.6.0: a deliberate drop is judged
+        ("references/stage-5.md", "`dropped` and unjudged"),                    # 1.6.0
         ("SKILL.md", "writes the accounting"),                         # E
         ("references/stage-5.md", "--pin-for"),                                     # E
         ("SKILL.md", "one topic at a time, in the order of the plan's"), # F
