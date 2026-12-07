@@ -1,7 +1,6 @@
 
 ### Breaking the work down
 
-- **break-down-assign-and-prioritize-tasks**: Planning SHOULD break each backlog item too big to finish in hours to a couple of days into smaller tasks. (claims: refinement-breaks-down-and-sizes, decompose-to-one-day-or-less, github-break-large-issues, github-sub-issues-break-down-work, linear-break-up-large-estimates, small-tasks-hours-to-days, not-small-enough-is-the-pitfall)
 - **work-has-a-responsible-owner**: Each piece of work that is broken into tasks, such as a work package or a parent item, SHOULD have a person or team responsible for it. (claims: nasa-ram-assigns-responsibility, prince2-work-package-assigns-products, asana-work-package-owner)
 - **breakdown-covers-all-scope**: A breakdown SHOULD include all of the work in the project's scope, project management included. (claims: wbs-hundred-percent-rule, nasa-wbs-defines-all-work, nasa-wbs-includes-project-management)
 - **work-package-activities-add-up**: In a work breakdown structure, the activities in each work package SHOULD add up to all of the work needed to complete that work package. (claim: wbs-activities-add-up)
@@ -11,8 +10,7 @@
 
 ### Task size
 
-- **task-sized-hours-to-a-few-days**: A task SHOULD be small enough to finish in hours to a couple of days; a task of a week or more has not been broken down enough. (claims: decompose-to-one-day-or-less, small-tasks-hours-to-days, not-small-enough-is-the-pitfall, dora-small-batches)
-- **split-large-estimates**: A task estimated at a week or more SHOULD be broken into smaller tasks. (claims: linear-break-up-large-estimates, small-tasks-hours-to-days, not-small-enough-is-the-pitfall)
+- **task-sized-hours-to-a-few-days**: Planning SHOULD break each backlog item or task too big to finish in hours to a couple of days, including any task estimated at a week or more, into smaller tasks. (claims: refinement-breaks-down-and-sizes, decompose-to-one-day-or-less, github-break-large-issues, github-sub-issues-break-down-work, linear-break-up-large-estimates, small-tasks-hours-to-days, not-small-enough-is-the-pitfall, dora-small-batches)
 - **split-unestimable-tasks**: A task whose duration cannot be estimated, because the work behind it has not been thought through, SHOULD be broken into smaller tasks. (claims: large-chunky-tasks-hide-design, linear-break-up-large-estimates)
 - **story-fits-one-iteration**: A user story above the tasks SHOULD be small enough to finish within one iteration. (claims: stories-small-enough-for-an-iteration, pbi-done-within-one-sprint, stories-few-person-weeks)
 - **work-package-within-eighty-hours**: In a work breakdown structure, a lowest-level work package SHOULD be no more than about 80 hours of effort. (claims: wbs-eighty-hour-heuristic, asana-eight-eighty-rule)
@@ -44,9 +42,8 @@
 - **identify-blocked-tasks-and-blockers**: The team SHOULD identify each blocked task, and what blocks it, when it reviews its active work, as in a Daily Scrum. (claims: daily-scrum-identifies-impediments, kanban-review-active-items, linear-relations-remove-blockers)
 - **mark-blocked-tasks**: Where the tracker allows it, a blocked task SHOULD be marked as blocked, so it shows apart from work that is not waiting. (claims: github-blocked-icon, jira-flag-marks-blocked, linear-relations-remove-blockers)
 - **remove-identified-blockers**: The team SHOULD act to remove each blocker it identifies. (claims: kanban-unblock-blocked-work, scrum-master-removes-impediments, linear-relations-remove-blockers)
-- **blocked-task-references-blocker**: A blocked task SHOULD clearly define what blocks it: the someone or something else it is waiting on. (claims: github-define-blocked-by, waiting-for-names-whom, trackers-record-blocked-by-links, blocker-note-states-reason, jira-flag-with-reason)
+- **blocked-task-references-blocker**: A blocked task SHOULD carry, on the item itself, a brief note that names the cause of the block and clearly defines whom or what else it is waiting on. (claims: github-define-blocked-by, waiting-for-names-whom, trackers-record-blocked-by-links, blocker-note-states-reason, jira-flag-with-reason)
 - **blocker-links-the-blocking-item**: Where a blocked task waits on a tracked item, it SHOULD record that item as a "blocked by" link from the blocked task. (claims: trackers-record-blocked-by-links, github-define-blocked-by, jira-blocked-by-link, linear-relations-remove-blockers)
-- **blocker-states-reason**: A blocked task SHOULD carry, on the item itself, a brief note with enough text to name the cause of the block. (claims: blocker-note-states-reason, jira-flag-with-reason)
 - **blocker-records-dates**: A blocker note MAY record the date the block started and the date it was resolved. (claim: blocker-note-records-dates)
 - **keep-resolved-blockers**: Resolved blocker notes SHOULD be kept, not thrown away, so they can be clustered to improve the process. (claim: keep-resolved-blockers-for-clustering)
 

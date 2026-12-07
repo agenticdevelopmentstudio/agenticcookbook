@@ -1,13 +1,11 @@
 
-- `break-down-assign-and-prioritize-tasks`: every backlog item bigger than a task is broken into smaller tasks.
 - `work-has-a-responsible-owner`: every piece of broken-down work has a responsible person or team.
 - `breakdown-covers-all-scope`: the breakdown includes all of the work in scope, project management included.
 - `work-package-activities-add-up`: where a WBS is used, each work package's activities add up to all of its work.
 - `tasks-do-not-overlap`: no two tasks, or WBS elements, overlap in scope.
 - `split-into-vertical-slices`: each story or backlog item is split into vertical slices, not by architectural layer.
 - `doers-size-their-tasks`: every task's size was set by the people who will do it.
-- `task-sized-hours-to-a-few-days`: every task fits in hours to a couple of days, and none is a week or more.
-- `split-large-estimates`: no task estimated at a week or more is left unsplit.
+- `task-sized-hours-to-a-few-days`: every backlog item bigger than a task is broken into smaller tasks, every task fits in hours to a couple of days, none is a week or more, and no task estimated at a week or more is left unsplit.
 - `split-unestimable-tasks`: no task whose duration cannot be estimated is left unsplit.
 - `story-fits-one-iteration`: every user story fits within one iteration.
 - `work-package-within-eighty-hours`: where a WBS is used, every lowest-level work package is about 80 hours of effort or less.
@@ -27,9 +25,8 @@
 - `identify-blocked-tasks-and-blockers`: every blocked task, and what blocks it, is identified when active work is reviewed.
 - `mark-blocked-tasks`: where the tracker allows it, every blocked task is marked as blocked.
 - `remove-identified-blockers`: every identified blocker is acted on.
-- `blocked-task-references-blocker`: every blocked task defines whom or what it is waiting on.
+- `blocked-task-references-blocker`: every blocked task carries a brief note naming the cause and defines whom or what it is waiting on.
 - `blocker-links-the-blocking-item`: every blocked task that waits on a tracked item has a "blocked by" link to it.
-- `blocker-states-reason`: every blocked task carries a brief note naming the cause.
 - `blocker-records-dates`: where dates are recorded, a blocker note gives the start date and the resolved date.
 - `keep-resolved-blockers`: resolved blocker notes are kept.
 
