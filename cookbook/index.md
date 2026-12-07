@@ -2,11 +2,11 @@
 id: 00000000-0000-0000-0000-000000000001
 title: "Agentic Developer Cookbook"
 type: reference
-version: 4.3.3
+version: 4.3.4
 status: accepted
 language: en
 created: 2026-03-27
-modified: 2026-12-01
+modified: 2026-12-07
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
@@ -97,7 +97,7 @@ A library of principles, guidelines, ingredients, recipes, and workflows for bui
 | [Testing](guidelines/testing/) | 19 | Writing and structuring tests |
 | [Reviewing](guidelines/reviewing/) | 10 | Checking code quality, security, accessibility |
 | [Shipping](guidelines/shipping/) | 10 | Pre-commit, pre-PR, packaging |
-| [Cookbook](guidelines/cookbook/) | 18 | Writing cookbook content (recipes, skills, agents) |
+| [Cookbook](guidelines/cookbook/) | 17 | Writing cookbook content (recipes, skills, agents) |
 | [Researching](guidelines/researching/) | 5 | Gathering, verifying, and recording trustworthy research |
 | [Brainstorming](guidelines/brainstorming/) | 4 | Facilitating idea generation sessions with framing-techniques, divergent-techniques, convergent-techniques, and facilitation-without-anchoring |
 | [Storytelling](guidelines/storytelling/) | 6 | Writing narrative and explanatory content |
@@ -192,6 +192,7 @@ A library of principles, guidelines, ingredients, recipes, and workflows for bui
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 4.3.4 | 2026-12-07 | Mike Fullerton | Cookbook guideline count 18→17: the copy guidelines/cookbook/testing/properties-of-good-tests was folded into Testing's Properties of Good Tests |
 | 4.3.3 | 2026-12-01 | Mike Fullerton | Cookbook guideline count 17→18, with Rule Ownership and Strength |
 | 4.3.2 | 2026-11-24 | Mike Fullerton | Guideline counts match the tree: Planning 35→42, with the 7 project-management guidelines (Decision Records, Dependency Tracking, Issue Tracking, Milestone Scheduling, Project Record Linking, Risk Tracking, Task Breakdown), and Testing 15→19, with the 4 quality-assurance guidelines (E2E Test Authoring, Exploratory Testing Charters, Test Failure Triage, Test Impact Analysis) |
 | 4.3.1 | 2026-11-15 | Mike Fullerton | Guideline counts match the tree: Implementing 182, Reviewing 63; list Storytelling (6). The reviewer query-optimization twin was folded into its implementing topic |
