@@ -13,7 +13,7 @@
 - **identify-assess-severity-and-triage**: Each new issue SHOULD be triaged: reviewed and categorized by its kind, its owning area and its priority so that it can be actioned, by its own area or another, and, when it is a defect, given a severity by its impact. (claims: triage-identifies-categorizes-prioritizes, severity-describes-impact, triage-sets-severity-on-every-defect)
 - **triage-has-a-named-owner**: Someone SHOULD be explicitly responsible for triaging new issues, a named person or a rotation, so that every new issue is seen and prioritized. (claim: triage-has-named-owner)
 - **triage-new-issues-promptly**: A new issue SHOULD be triaged, or be under active investigation, within the team's `triage-time-limit` of being filed, and until then be visibly marked as awaiting triage, by a label or by an unset field that triagers look for. (claims: triage-within-time-bound, untriaged-is-visible)
-- **every-issue-has-one-owner**: Each defect SHOULD be assigned to exactly one person at all times until it is closed. (claim: issue-has-one-owner)
+- **every-defect-has-one-owner**: Each defect SHOULD be assigned to exactly one person at all times until it is closed. (claim: issue-has-one-owner)
 
 ### Severity
 
@@ -33,7 +33,7 @@
 - **critical-issue-owned-or-escalated**: An issue at the most severe level SHOULD be assigned to one owner within the team's `critical-issue-assignment-time`, or else be escalated. (claims: escalate-critical-full-attention, linear-sla-by-priority)
 - **escalation-path-documented**: A project SHOULD agree on its escalation process and write it down as part of planning how it will manage issues. (claims: escalation-procedure-documented, prince2-severity-to-role)
 - **escalation-level-set-by-severity**: An issue SHOULD be escalated to the level of authority its severity names, and SHOULD be escalated to the level above only when it exceeds the tolerance agreed for the level below. (claims: prince2-severity-to-role, critical-notifies-beyond-assignee, prince2-manage-by-exception)
-- **escalate-unresolved-after-time-limit**: A severe issue still open past an agreed point, such as the end of the release cycle or a time limit set by its priority, SHOULD be reviewed by management or have its staying open justified. (claims: open-severe-issues-reviewed-past-limit, linear-sla-by-priority, prince2-manage-by-exception)
+- **escalate-unresolved-after-time-limit**: A severe issue still open past the team's `severe-issue-review-point` SHOULD be reviewed by management or have its staying open justified. (claims: open-severe-issues-reviewed-past-limit, linear-sla-by-priority, prince2-manage-by-exception)
 
 ### Resolving issues
 
@@ -41,12 +41,12 @@
 - **record-resolution-reason**: A closed issue SHOULD record why it closed as one reason from a fixed set, such as fixed, won't fix, duplicate, cannot reproduce, by design or, for an ITIL problem with a documented root cause and workaround, known error. (claims: resolution-reason-from-fixed-set, itil-known-error)
 - **link-fix-change-to-issue**: The change that fixes an issue SHOULD be linked to the issue, as a GitHub pull request or commit with a closing keyword, or a Jira commit, branch or pull request carrying the issue key, does. (claim: link-fix-to-issue)
 - **verify-resolution-before-close**: A fix SHOULD be confirmed, by the reporter or a named verifier, before the issue is closed. (claims: verify-resolution, only-opener-closes)
-- **communicate-resolution-to-stakeholders**: Once an issue is resolved, the person who raised it MAY be told how it was resolved. (claims: tell-reporter-the-outcome, only-opener-closes)
+- **tell-reporter-the-resolution**: Once an issue is resolved, the person who raised it MAY be told how it was resolved. (claims: tell-reporter-the-outcome, only-opener-closes)
 
 ### Closing without a fix
 
 - **close-duplicates-linking-canonical**: A duplicate issue SHOULD be closed with a link to the original issue and its reporter told. (claims: close-duplicates-link-canonical, tracker-duplicate-closes-to-original)
 - **close-unplanned-work-definitively**: Work the team will not do SHOULD be closed as not planned, won't fix or canceled, with an explanation, rather than left open. (claims: close-as-not-planned, close-unwanted-honestly)
-- **close-unanswered-info-requests**: An issue whose reporter was asked for missing information, such as steps to reproduce, and did not answer within a wait the project sets MAY be closed as incomplete. (claims: close-unanswered-info-requests, spolsky-three-things)
+- **close-unanswered-info-requests**: An issue whose reporter was asked for missing information, such as steps to reproduce, and did not answer within the team's `info-request-wait` MAY be closed as incomplete. (claims: close-unanswered-info-requests, spolsky-three-things)
 - **keep-closed-issues-as-history**: Closed issues SHOULD remain in the tracker, searchable, as a historical record for lessons learned. (claims: closed-issues-kept-searchable, lessons-from-resolved-issues)
 

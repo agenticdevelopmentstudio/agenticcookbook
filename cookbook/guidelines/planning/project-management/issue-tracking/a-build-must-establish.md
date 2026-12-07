@@ -8,7 +8,7 @@
 - `identify-assess-severity-and-triage`: every new issue is categorized by kind, owning area and priority, and every new defect is given a severity by its impact.
 - `triage-has-a-named-owner`: a named person or rotation is responsible for triaging new issues.
 - `triage-new-issues-promptly`: new issues are triaged within the team's `triage-time-limit` and marked as awaiting triage until then.
-- `every-issue-has-one-owner`: every defect stays owned by exactly one person at all times until it closes.
+- `every-defect-has-one-owner`: every defect stays owned by exactly one person at all times until it closes.
 - `severity-kept-apart-from-priority`: severity and priority are separate fields.
 - `define-issue-severity-levels`: the team's `issue-severity-scale` is defined, small, described by impact, and apart from incident severity.
 - `severity-set-by-assessor-not-reporter`: severity is set by whoever assesses the issue, not its reporter.
@@ -22,14 +22,14 @@
 - `critical-issue-owned-or-escalated`: every critical issue is owned within the team's `critical-issue-assignment-time` or escalated.
 - `escalation-path-documented`: the escalation process is written down.
 - `escalation-level-set-by-severity`: every escalation goes to the level of authority the issue's severity names.
-- `escalate-unresolved-after-time-limit`: every severe issue open past the agreed point is reviewed by management or its staying open justified.
+- `escalate-unresolved-after-time-limit`: every severe issue open past the team's `severe-issue-review-point` is reviewed by management or its staying open justified.
 - `resolved-issue-references-resolution`: every resolved issue records how it was resolved.
 - `record-resolution-reason`: every closed issue records a resolution reason from a fixed set.
 - `link-fix-change-to-issue`: every fixing change is linked to its issue.
 - `verify-resolution-before-close`: every fix is confirmed by the reporter or a named verifier before its issue closes.
-- `communicate-resolution-to-stakeholders`: where the project tells the person who raised an issue, each resolution is communicated to them.
+- `tell-reporter-the-resolution`: where the project tells the person who raised an issue, each resolution is communicated to them.
 - `close-duplicates-linking-canonical`: every duplicate is closed with a link to the original issue and its reporter told.
 - `close-unplanned-work-definitively`: work the team will not do is closed as not planned, with an explanation.
-- `close-unanswered-info-requests`: where the project closes issues as incomplete, it does so only after the wait it sets has passed with no answer.
+- `close-unanswered-info-requests`: where the project closes issues as incomplete, it does so only after the team's `info-request-wait` has passed with no answer.
 - `keep-closed-issues-as-history`: closed issues remain in the tracker.
 
