@@ -65,7 +65,7 @@
 - **gf-research-folder**: A guideline SHOULD keep the research it was written from in the layout the team sets in `research-record-layout` (claims: agree-explicit-evidence-link, iom-evidence-and-gaps)
 - **conv-rationale-to-references**: A rule's reasons and background SHOULD be kept out of the rule's own statement and placed in the rationale and references parts (claims: diataxis-explanation-bounded, nasa-one-thought)
 - **conv-one-source-per-topic**: A guideline SHOULD NOT duplicate what existing documentation already says, so a topic is written once, in one guideline (claims: iso-avoid-duplication, w3c-reuse-not-rewrite)
-- **link-instead-of-repeating**: A guideline SHOULD link to material held in another document rather than contain it, so it does not duplicate what existing documentation already says and invokes a requirement defined elsewhere by reference, not by repetition (claims: iso-by-reference, diataxis-reference-links-out, w3c-reuse-not-rewrite)
+- **link-instead-of-repeating**: A guideline SHOULD link to material held in another document rather than contain it, invoking a requirement defined elsewhere by reference, not by repetition (claims: iso-by-reference, diataxis-reference-links-out)
 - **references-marked-normative-or-informative**: The references part MUST mark each reference as normative or informative (claim: rfc7322-references-marked)
 
 ### Change history

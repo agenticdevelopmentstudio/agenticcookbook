@@ -7,8 +7,26 @@
   "missing": [],
   "failures": [
     {
+      "sentence": "**Write the H1 and the summary next.** Copy the frontmatter `title` into the H1 word for word, then write the summary statement directly under it: the action a reader takes, first, in a paragraph that stands without the rest of the doc.",
+      "dropped": "its copy-the-title-into-the-H1 half is refuted by mdl-md025-front-matter-title and google-single-h1 (a frontmatter title already counts as the top-level heading, so an H1 copied from it gives the page two), and it restated gf-title-heading, which the routing replaced by single-h1; its summary half is carried by the Give the title once, then the summary how-to bullet and gf-summary-statement (rfc7322-abstract-required, rfc7322-order-required)",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
       "sentence": "**Choose the keyword from the evidence.** A rule reads truest at the strength of the weakest claim it cites: a claim that says must supports a MUST, and a claim that says should, or that a second check found only partly supported, supports a SHOULD.",
       "dropped": "describes the cookbook's own process for setting a rule's strength, which this guideline now leaves to adc.guideline.cookbook.authoring.rule-ownership-and-strength and links to; no claim in research.json states it (the base's own rationale said no claim in its research does), and the second-check wording it quotes is this team's process, not a practice of the topic",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "**Frontmatter is the document's metadata, and a schema can check it.** RFC 7322 lists the elements every RFC carries and marks the required ones, and xml2rfc v3 holds a document's metadata in a front element ahead of the abstract.",
+      "dropped": "its xml2rfc v3 half rests on a source research.json does not list (RFC 7991; no xml2rfc or rfc7991 claim), so no rule of the topic should carry it; its RFC 7322 half is carried by the Meta fields are a team's setting rationale bullet (rfc7322-required-elements) and gf-frontmatter-complete",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "JSON Schema's `required` names the fields an object must have, `additionalProperties: false` refuses one the format forbids, such as `domain`, and `enum` holds a field such as `type` to a fixed set; remark-lint-frontmatter-schema applies such a schema to Markdown frontmatter.",
+      "dropped": "its `enum` half rests on a page research.json does not list (JSON Schema's enumerated-values page; no enum claim) and stated the closed `type` set of gf-type-field, which the research left unsupported (gf-type-field-prior); its remark-lint-frontmatter-schema half rests on a source research.json does not list (no remark-lint claim); its `required` and `additionalProperties` half is carried by the Meta fields are a team's setting rationale bullet and gf-frontmatter-complete (json-schema-required, json-schema-additional-properties)",
       "unjudged": true,
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     },
@@ -324,7 +342,7 @@
     {
       "sentence": "`conv-one-source-per-topic`: the guideline does not repeat what existing documentation says.",
       "to": [
-        "link-instead-of-repeating"
+        "conv-one-source-per-topic"
       ]
     },
     {
@@ -369,6 +387,12 @@
       "sentence": "These examples are informative.",
       "to": [
         "examples"
+      ]
+    },
+    {
+      "sentence": "**Start from the frontmatter.** Fill every required field, set `type: guideline`, give the artifact a new UUID as its `id`, and leave `domain` out.",
+      "to": [
+        "how-to-keep-the-rules"
       ]
     },
     {
@@ -430,6 +454,14 @@
       ]
     },
     {
+      "sentence": "**Headings follow the documentation norms.** Google's style guide uses one unique level-1 heading per page and does not skip levels; markdownlint's MD025 treats a frontmatter title as the top-level heading, MD041 checks that a document has a title, and a custom rule can check what the built-ins lack, such as an H1 that equals the frontmatter title.",
+      "to": [
+        "rationale",
+        "single-h1",
+        "check-guidelines-automatically"
+      ]
+    },
+    {
       "sentence": "**The summary comes first and stands alone.** RFC 7322 requires every RFC to have an abstract, complete in itself, and Microsoft's style guide leads with what is most important, since the first screen is what is most likely to be read.",
       "to": [
         "rationale",
@@ -440,6 +472,14 @@
       "sentence": "Microsoft's style guide organises text into discrete components to support scanning, Google's gives every item of a list the same structure where it can, and Microsoft keeps a list to between two and, if possible, seven items.",
       "to": [
         "rationale"
+      ]
+    },
+    {
+      "sentence": "**A named rule can be referenced, checked and linked.** NASA's requirements checklist asks for one thought per statement, each uniquely referenceable, and flags a paragraph that holds both requirements and rationale; AGREE II asks that recommendations be specific and unambiguous.",
+      "to": [
+        "rationale",
+        "gf-named-rules",
+        "one-requirement-per-rule"
       ]
     },
     {
@@ -1205,28 +1245,6 @@
       }
     },
     {
-      "sentence": "**Start from the frontmatter.** Fill every required field, set `type: guideline`, give the artifact a new UUID as its `id`, and leave `domain` out.",
-      "follows": [
-        "gf-frontmatter-complete",
-        "gf-type-field",
-        "no-domain-field"
-      ],
-      "reason": "restates the prior fixed field list of gf-frontmatter-complete, which the routing returned as the required-meta-fields slot; the rule now names that slot; restates gf-type-field, which the research left unsupported (gf-type-field-prior) and the routing returned; restates no-domain-field, which the research left unsupported (no-domain-field-prior; no outside source speaks to the domain field) and the routing returned",
-      "routed": {
-        "gf-frontmatter-complete": "returned",
-        "gf-type-field": "returned",
-        "no-domain-field": "returned"
-      }
-    },
-    {
-      "sentence": "Leave `approved-by` and `approved-date` as `\"\"` until approval stamps them.",
-      "follows": "gf-frontmatter-complete",
-      "reason": "restates the prior fixed field list of gf-frontmatter-complete, which the routing returned as the required-meta-fields slot; the rule now names that slot",
-      "routed": {
-        "gf-frontmatter-complete": "returned"
-      }
-    },
-    {
       "sentence": "Set `triggers` to names from `guide/introduction/trigger-guide.md`, or `[]` when none fits.",
       "follows": "gf-triggers-field",
       "reason": "restates gf-triggers-field, which the research left unsupported (gf-triggers-field-prior) and the routing returned",
@@ -1297,28 +1315,6 @@
       }
     },
     {
-      "sentence": "**Frontmatter is the document's metadata, and a schema can check it.** RFC 7322 lists the elements every RFC carries and marks the required ones, and xml2rfc v3 holds a document's metadata in a front element ahead of the abstract.",
-      "follows": "gf-frontmatter-complete",
-      "reason": "restates the prior fixed field list of gf-frontmatter-complete, which the routing returned as the required-meta-fields slot; the rule now names that slot",
-      "routed": {
-        "gf-frontmatter-complete": "returned"
-      }
-    },
-    {
-      "sentence": "JSON Schema's `required` names the fields an object must have, `additionalProperties: false` refuses one the format forbids, such as `domain`, and `enum` holds a field such as `type` to a fixed set; remark-lint-frontmatter-schema applies such a schema to Markdown frontmatter.",
-      "follows": [
-        "gf-frontmatter-complete",
-        "no-domain-field",
-        "gf-type-field"
-      ],
-      "reason": "restates the prior fixed field list of gf-frontmatter-complete, which the routing returned as the required-meta-fields slot; the rule now names that slot; restates no-domain-field, which the research left unsupported (no-domain-field-prior; no outside source speaks to the domain field) and the routing returned; restates gf-type-field, which the research left unsupported (gf-type-field-prior) and the routing returned",
-      "routed": {
-        "gf-frontmatter-complete": "returned",
-        "gf-type-field": "returned",
-        "no-domain-field": "returned"
-      }
-    },
-    {
       "sentence": "Di\u00e1taxis's four forms of documentation are why the type is a closed set.",
       "follows": "gf-type-field",
       "reason": "restates gf-type-field, which the research left unsupported (gf-type-field-prior) and the routing returned",
@@ -1327,27 +1323,11 @@
       }
     },
     {
-      "sentence": "**Headings follow the documentation norms.** Google's style guide uses one unique level-1 heading per page and does not skip levels; markdownlint's MD025 treats a frontmatter title as the top-level heading, MD041 checks that a document has a title, and a custom rule can check what the built-ins lack, such as an H1 that equals the frontmatter title.",
-      "follows": "gf-title-heading",
-      "reason": "the rationale of the prior gf-title-heading (an H1 equal to the frontmatter title), which the routing replaced by single-h1 from google-single-h1, mdl-md025-single-title, mdl-md025-front-matter-title and mdl-md041-first-line-heading; the One title, one hierarchy rationale carries those claims",
-      "routed": {
-        "gf-title-heading": "replaced"
-      }
-    },
-    {
       "sentence": "The cookbook's own rule that requirements use the keywords, bold or uppercase, is kept for the owner: the W3C QA Framework requires a consistent, distinguishable style and gives the keywords as one technique for it.",
       "follows": "gf-rfc-keywords",
       "reason": "restates gf-rfc-keywords, contradicted at MUST (rfc8174-keywords-not-required, w3c-requirement-styles-vary) and replaced from those claims at SHOULD",
       "routed": {
         "gf-rfc-keywords": "replaced"
-      }
-    },
-    {
-      "sentence": "**A named rule can be referenced, checked and linked.** NASA's requirements checklist asks for one thought per statement, each uniquely referenceable, and flags a paragraph that holds both requirements and rationale; AGREE II asks that recommendations be specific and unambiguous.",
-      "follows": "gf-named-rules",
-      "reason": "the rationale of the prior gf-named-rules, which was contradicted and replaced from iso-list-item-unique-identifier, w3c-variability-identifier-per-item, w3c-optional-feature-designation and mdl-rule-names-and-aliases; its NASA and AGREE II halves are carried by the One clear, verifiable thought rationale (nasa-one-thought, agree-specific-unambiguous)",
-      "routed": {
-        "gf-named-rules": "replaced"
       }
     },
     {
@@ -1615,7 +1595,7 @@
   "counts": {
     "verbatim": 0,
     "reworded_judged": 0,
-    "reworded_unjudged": 96,
+    "reworded_unjudged": 99,
     "judged_fail": 0,
     "stale": 0,
     "obsolete_judged": 0,
@@ -1624,8 +1604,8 @@
     "replaced": 16,
     "retired": 0,
     "follows_judged": 0,
-    "follows_unjudged": 66,
+    "follows_unjudged": 60,
     "dropped_judged": 0,
-    "dropped_unjudged": 27
+    "dropped_unjudged": 30
   }
 }
