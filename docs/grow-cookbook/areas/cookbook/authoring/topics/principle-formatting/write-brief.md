@@ -250,3 +250,13 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
       - (c): limit `standard-one-source-per-topic` to one folder per topic, and leave linking to `standard-link-detail-not-copy`.
       - Map any name merged away in `renames.json`.
 - R1.3: `rules.md` `standard-roled-parts` says a principle "SHOULD give each part a role". `roles-intro-history-unroled` says the intro and change history "SHOULD NOT carry a role". The how-to already says "every part but the intro and the change history". The rule text contradicts its sibling rule, and the build line ("each part of a principle ... has a role") repeats the contradiction. **Fix:** write "each part but the intro and the change history" in `standard-roled-parts` and in its line in `a-build-must-establish.md`.
+
+## Round 2 findings
+
+Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+- R2.1: `rules.md`: the R1.2(b) change left two rules that both forbid copying style conventions into a principle's text. They require the same practice, and both are SHOULD.
+    - `pf-only-what-the-agent-lacks` keeps "its bullets SHOULD NOT copy in a common style convention the agent already knows".
+    - `pf-format-checks-tool-enforced` gained "copying in no style guide or rule a linter checks". It also gained the `rules-linter-not-style-guide` citation, whose quote is "Use a linter instead. Agent already knows common style conventions." So both rules now rest on the same reason, the agent already knowing common style conventions.
+    - The repeat also appears in `what-a-reviewer-looks-for.md`. Line 12 has "copied style conventions" and line 17 has "a style guide or a linter's job copied into the text". The paired lines in `a-complete-review-must-establish.md` (line 11, "whether it copies a style convention the agent knows") and `a-build-must-establish.md` carry the same split.
+    - **Fix:** state the style-convention prohibition in one rule, at SHOULD. Keep it in `pf-only-what-the-agent-lacks`, which cites `claude-code-already-knows`. Drop "style guide or" from `pf-format-checks-tool-enforced`, so that it reads "copying in no rule a linter checks", and keep `rules-linter-not-style-guide` there to back using a linter. In `what-a-reviewer-looks-for.md` line 17, write "a linter's job copied into the text" in place of "a style guide or a linter's job copied into the text".
