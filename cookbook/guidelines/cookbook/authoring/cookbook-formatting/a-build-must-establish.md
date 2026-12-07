@@ -1,52 +1,40 @@
 
 - `cf-valid-json`: `cookbook.json` parses as JSON
 - `manifest-is-utf8-without-bom`: `cookbook.json` is UTF-8 and does not begin with a byte order mark
-- `no-duplicate-member-names`: no object in `cookbook.json` repeats a member name, or the change says why
-- `cf-schema-valid`: `cookbook.json` validates against `references/cookbook.schema.json` with a real validator
-- `cf-required-identity-fields`: `format` (`2`), `id` and `rdid` are present
-- `cf-format-is-integer`: `format` is a whole number, not a semver string
-- `cf-uuid-format`: `id` is a valid UUID
-- `uuid-compared-not-parsed`: code compares UUIDs without regard to case and does not parse their fields, or says why
-- `cf-rdid-format`: `rdid` is one lowercase kebab-case segment
-- `cf-type-field`: a project manifest's `type` is `"cookbook"`
-- `cf-required-project-fields`: a project manifest has `type`, `name`, `version`, `description`, `author`, `license`, `created`, `modified` and `platforms`
-- `cf-dependencies-in-cookr-config`: no linked cookbook is listed in `cookbook.json`; they are `dependencies` in `.cookr.json`
-- `cf-semver-fields`: `version` is a semver string matching `^\d+\.\d+\.\d+$`
-- `version-is-semver`: every `version` is a Semantic Versioning 2.0.0 version with no leading zeroes, or the change says why
-- `released-version-is-immutable`: no released version's contents changed without a new `version`
-- `cf-structure-present`: a project manifest has `structure` with a `description`
-- `cf-structure-kind`: `structure.kind`, when present, is `app`, `library`, `plugin` or `widget`
-- `cf-library-tree-is-arrangement`: a `library` cookbook's directory tree is its arrangement of groups and components
-- `cf-library-tree-mirrors-code`: a `library` cookbook's tree mirrors its code's arrangement, or the change says why
-- `cf-library-elements-consistent`: a `library` cookbook's `structural-elements`, when present, does not contradict its tree
-- `cf-spec-paths-valid`: every `spec` resolves to an existing markdown file relative to the cookbook directory
-- `relative-paths-stay-inside-the-cookbook`: no relative path resolves outside the cookbook directory, or the change says why
-- `cf-source-domains`: every `source.id` is an ingredient's or recipe's UUID that resolves in its cookbook's `index.json`
-- `cf-no-circular-deps`: the `depends-on` graph has no cycle
-- `cf-code-roots`: `cookbook.json` has no `code` block
-- `cf-code-root-fields`: each root in `.cookr.json` names an existing `path` and a valid `platform`
-- `cf-code-root-coverage`: every source file under a root is covered by some artifact's implementations
-- `semantic-checks-in-code`: the checks the schema cannot express run in cookr's code, or the change says why
-- `report-every-error`: cookr reports every validation error, and a cycle by its nodes, or the change says why
-- `schema-dialect-2020-12`: the schema's root declares `"$schema": "https://json-schema.org/draft/2020-12/schema"`, or the change says why
-- `schema-has-stable-absolute-id`: the schema's root has an absolute-URI `$id`, and a new format version's schema sits beside the old one, or the change says why
-- `schema-required-identity`: the schema's top-level `required` lists `format`, `id` and `rdid`
-- `schema-format-const-2`: the schema pins `format` with `"const": 2`
-- `schema-id-uuid-pattern`: `id` has an anchored hex-and-dash UUID pattern, or the change says why
-- `schema-source-id-pattern`: `source.id` has an anchored pattern for a UUID, optionally after a cookbook UUID and a slash, or the change says why
-- `schema-rdid-pattern`: `rdid` has an anchored pattern admitting only a lowercase letter, then lowercase letters, digits and hyphens
-- `schema-version-pattern`: `version` is typed as the rule writes it
-- `schema-license-spdx`: `license` uses SPDX short identifiers, or the change says why
-- `schema-date-format`: `created` and `modified` are checked as RFC 3339 full-dates, or the change says why
-- `enable-format-assertion`: no field relies on `format` alone without format assertion on, or the change says why
-- `schema-closed-objects`: each object closed with `"additionalProperties": false` is closed to catch misspelt keys by choice, or the change says why
-- `closed-objects-keep-an-extension-point`: an extension point, when added, is open for other tools, and a closed object extended through `allOf`, when closed with `unevaluatedProperties`, sees its subschemas' properties
-- `validate-the-schema-strictly`: the schema compiles under strict checking, or the change says why
-- `schema-paths-are-strings`: `spec` and each `path` are strings holding relative-path references, or the change says why
-- `schema-structure-kind-enum`: `structure.kind` is typed as the rule writes it
-- `schema-depends-on-dot-paths`: `depends-on` is typed as the rule writes it
-- `depends-on-items-unique`: `depends-on`, when marked, carries `"uniqueItems": true`
-- `schema-has-positive-and-negative-tests`: the schema has positive test manifests, run with a real validator, or the change says why
-- `schema-association-declared`: a `$schema` member, when present, names the cookbook schema
-- `guideline-generated-from-schema`: generated schema rules, when generated, come from `references/cookbook.schema.json`
+- `no-duplicate-member-names`: no object in `cookbook.json` repeats a member name
+- `cf-schema-valid`: `cookbook.json` validates against the schema with a real JSON Schema validator
+- `cf-required-identity-fields`: every field of the team's `manifest-identity-fields` is in the manifest and in the schema's top-level `required`
+- `cf-format-is-integer`: `format` is an integer, the team's `manifest-format-version`, and not a semver string
+- `schema-format-const`: the schema pins `format` with `const` to the team's `manifest-format-version`
+- `cf-uuid-format`: `id` is an RFC 9562 UUID in its hyphenated hex form
+- `uuid-compared-not-parsed`: code compares UUIDs without regard to case and does not parse their fields
+- `schema-rdid-pattern`: the schema gives `rdid` the team's anchored `rdid-pattern`, and the manifest's `rdid` matches it
+- `cf-type-field`: a project cookbook's `type` is the team's `manifest-type-value`, pinned with `const`
+- `cf-required-project-fields`: a project cookbook's manifest carries every field of the team's `project-required-fields`, each in the schema's `required`
+- `version-is-semver`: every `version` is a Semantic Versioning 2.0.0 version with no leading zeroes
+- `schema-version-pattern`: the schema's `version` pattern rejects leading zeroes and admits pre-release and build metadata
+- `released-version-is-immutable`: no released version's contents changed; each change has a new `version`
+- `cf-structure-kind`: `structure.kind`, when present, is one of the team's `structure-kinds`, listed with `enum`
+- `spec-paths-are-relative`: every `spec` is a relative reference resolved against the cookbook directory
+- `relative-paths-stay-inside-the-cookbook`: every relative path, once canonicalized, lies inside the cookbook directory
+- `cf-no-circular-deps`: `depends-on` has no cycle, direct or indirect
+- `depends-on-items-unique`: where taken, each `depends-on` array is marked `"uniqueItems": true`
+- `semantic-checks-in-code`: cross-field, path and cycle checks are made in code, with no non-standard schema keyword
+- `report-every-error`: the checker reports every validation error, and a cycle by its nodes, first and last the same
+- `enable-format-assertion`: every `format` field is checked with format assertion on or carries a `pattern` too
+- `schema-declares-dialect`: the schema's root declares the team's `schema-dialect` with `$schema`
+- `schema-has-stable-absolute-id`: the schema's root `$id` is an absolute URI, and a new format version's schema sits beside the old one
+- `schema-patterns-are-anchored`: every `pattern` in the schema starts with `^` and ends with `$`
+- `schema-id-uuid-pattern`: the schema gives `id` an anchored hyphenated hex UUID pattern
+- `schema-source-id-pattern`: the schema gives `source.id` an anchored UUID pattern, optionally `<cookbook-uuid>/` first
+- `uuid-pattern-accepts-either-case`: every UUID pattern admits upper, lower and mixed case hex
+- `schema-license-spdx`: `license` is an SPDX standard short identifier
+- `schema-date-format`: the schema checks `created` and `modified` as RFC 3339 full-dates
+- `schema-closed-objects`: each `"additionalProperties": false` in the schema has a stated reason
+- `closed-objects-keep-an-extension-point`: where taken, the manifest has an open member for other tools, and a closed object extended through `allOf` uses `unevaluatedProperties`
+- `validate-the-schema-strictly`: the schema passes its meta-schema and compiles in strict mode
+- `schema-paths-are-strings`: `spec` and each `path` are typed as strings holding relative references
+- `schema-has-positive-and-negative-tests`: the schema validates its positive test manifests and fails its negative ones
+- `schema-association-declared`: where taken, `cookbook.json` names its schema with `$schema`
+- `guideline-generated-from-schema`: where taken, the schema rules are generated from the schema
 
