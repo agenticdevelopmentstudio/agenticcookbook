@@ -1,7 +1,7 @@
 
 This section is informative.
 
-**Why classify first.** The published triage processes read here, GitLab's, Mozilla's and Chromium's, all begin by sorting a failure into one of a few named classes, and GitLab's own guide says the investigation's result is what tells the triager what to do about the failure. GitLab's scoped labels hold one class per failure, and Treeherder classifies every new failure, infrastructure failures included. ISTQB adds that a reported anomaly may turn out to be a false positive or a change request rather than a defect, which is why the bug in the test and the stale test are classes of their own.
+**Why classify first.** GitLab's published triage process begins by sorting each failure into one of a few named classes, ISTQB has defect management analyze and classify each reported anomaly before a response is chosen, and GitLab's own guide says the investigation's result is what tells the triager what to do about the failure. GitLab's scoped labels hold one class per failure, and Treeherder classifies every new failure, infrastructure failures included. ISTQB adds that a reported anomaly may turn out to be a false positive or a change request rather than a defect, which is why the bug in the test and the stale test are classes of their own.
 
 **Why a flake verdict carries a MUST.** Every runner and CI analytics tool read here defines a flaky result as a pass and a fail on the same code: Playwright, Maven Surefire, Azure DevOps, Gradle Develocity, Trunk, Buildkite and CircleCI. Without that evidence a failure is not a flake under any of their definitions, and GitLab warns that a sporadic failure can as easily be application instability.
 

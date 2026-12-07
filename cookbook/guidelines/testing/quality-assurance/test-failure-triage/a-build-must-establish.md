@@ -12,15 +12,14 @@
 - `find-the-change-that-introduced-the-failure`: each new failure names the change that introduced it, or says why it is not yet known.
 - `evidence-states-what-was-observed`: each verdict keeps observed facts apart from speculation and judgment.
 - `bug-names-observed-misbehavior`: each product-bug verdict states actual against expected result, the steps to reproduce and the environment.
-- `flake-cites-history-or-race`: each flake verdict cites outcome history on unchanged code or a race in the error.
+- `flake-cites-same-code-history`: each flake verdict cites outcome history on unchanged code, such as a pass on retry or a failure and a pass on the same revision.
 - `environment-verdict-checks-outside-causes`: each environment verdict cites a check for a cause outside the test, such as a status page, a retry or subsequent runs.
 - `pass-on-retry-does-not-clear-a-bug`: no verdict treats a pass on retry as clearing the product code.
 - `record-flake-cause-category`: where used, each flake's cause category is recorded.
-- `verdict-states-confidence-and-its-basis`: each verdict states its confidence, its basis and its gaps.
+- `verdict-states-confidence-and-its-basis`: each verdict states its confidence, its basis and its gaps, and each uncertain verdict names the gaps that keep it open.
 - `confidence-on-team-scale`: each confidence is a level of the team's `confidence-scale` whose evidence requirement the verdict meets.
 - `verdict-states-how-reproducible`: each verdict says whether the failure reproduces at will, occasionally or not at all.
 - `verdict-names-what-would-change-it`: each verdict names what would change its uncertainty or the verdict.
-- `uncertain-names-missing-evidence`: each uncertain verdict names the knowledge gaps that keep it open.
 - `named-triage-rotation-owns-failures`: a person, rotation or responsible team is named to triage.
 - `disposition-decides-the-action`: each action taken on a failure follows from its disposition, settled before the action.
 - `revert-the-culprit-first`: each identified, revertible culprit change was reverted rather than fixed forward.
