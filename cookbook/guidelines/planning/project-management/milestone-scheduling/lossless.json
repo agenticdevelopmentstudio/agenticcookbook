@@ -95,8 +95,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Step 1 keeps each milestone a point in time, not a stretch of work, and adds completion conditions.",
-        "pin": "70b5240bc7a35fb3a8fc37377855642250157fac7f3e67583936c50e390104c8"
+        "note": "Step 1 keeps each milestone a point in time, not a stretch of work, and adds clear completion conditions.",
+        "pin": "756d3c84e8b1b76f118e1971bea64a32049848eab590f0f2bced3c428c373ce1"
       }
     },
     {
@@ -107,8 +107,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Step 5 keeps exporting the links and running the cycle check below; the prior quote of check-chains-by-topological-sort carries the topological sort of the exported links as the check at SHOULD, so together nothing is lost.",
-        "pin": "ff026fa4d2f41705560a7b03b59b555485f2b18bfd3ecc78e1377b2b1f4049f2"
+        "note": "Step 5 keeps exporting the links and running the cycle check below (for a topological sort, the team's cycle-check-method), and the prior quote of check-chains-by-topological-sort carries the topological sort of the exported links at SHOULD, so together nothing is lost.",
+        "pin": "080d03979ce3ce8606c823d1592393aac1f925e5038871567096eacc83a4d111"
       },
       "follows": "check-chains-by-topological-sort"
     },
@@ -120,8 +120,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Step 6 keeps computing the critical path, contingency as its own activities and the target ship date in one field, and adds that float is not contingency.",
-        "pin": "8a5b1e804b24378ee8759c004dfcb46c386589d40493498e7d0c05b95ab10a0c"
+        "note": "Step 6 keeps computing the critical path, contingency as its own activities and the target ship date in one field, and adds that float is not counted as contingency.",
+        "pin": "0bcb207b82f8991b64d50fba49a6293d30696085851ff35ff547e8ad69596f14"
       }
     },
     {
@@ -132,9 +132,10 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Step 7 keeps that a date moves only through change control and adds contingency allocation.",
-        "pin": "9ab0e6ff09147fad70e1c8f183f8d2ba9cc9919812af7e6a7ddb127e789ad22d"
-      }
+        "note": "Step 7 keeps that after the baseline a date moves through the team's change control, and adds contingency allocation; dropping 'only' is the level change the named claims support, since baseline-and-variance and contingency-under-change-control state the practice at should.",
+        "pin": "42c00c6b14d35c6219020ca2cae62116197d0a62bcf0c86021e40e4cffb1186a"
+      },
+      "revised": "The research puts the practice at should, not as an absolute: baseline-and-variance (the schedule is compared against a controlled baseline, should) and contingency-under-change-control (allocating contingency should follow a formal change process) support only SHOULD, as the rules keep-a-baseline-and-report-variance and contingency-under-change-control state, so step 7 carries the sentence without 'only'."
     },
     {
       "sentence": "Delivery dependencies on other teams are covered by [adc.guideline.planning.project-management.dependency-tracking](cookbook:3f978ba7-c8c1-4b53-8fda-12e5a6966b75), tasks and their blockers by [adc.guideline.planning.project-management.task-breakdown](cookbook:f264cc0b-45d3-4593-a437-7371610c5a8a), and the general convention for linking project records by its own guideline.",
@@ -564,8 +565,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Step 5 keeps identifying the blocking issue or concern (by linking or flagging it) and naming the at-risk milestone's risk, and adds raising blocked ones.",
-        "pin": "5c14a2399529a00874de9040c5eea47b0441d4fe0c330b34f5b7247d1e95aff0"
+        "note": "Step 5 keeps identifying the issue or concern behind each blocked milestone (by linking or flagging it) and naming each at-risk milestone's risk, and keeps raising the blocked ones.",
+        "pin": "8451666061cf211e432a671ca9bb8a55a8775d999bedc56ace1657d51a4e0ea1"
       }
     },
     {
@@ -701,6 +702,19 @@
         "note": "The reviewer still looks for a changed milestone date or salient change with no explanation or effect, plus undocumented statusing changes.",
         "pin": "86989709d32b78656f71ad9af11595029a7e430ac8d6456d2694e363d51b7305"
       }
+    },
+    {
+      "sentence": "Pick the status date: the date the update is as of, never simply today or the last save.",
+      "to": [
+        "taking-a-status-update"
+      ],
+      "revised": "The research puts the practice at should not, not as an absolute: status-date-not-view-date says the viewing date and the latest save date should not stand in for the status date, as the rule status-date-is-not-view-or-save-date states at SHOULD NOT, so step 1 carries the sentence with 'rather than' in place of 'never simply'.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Step 1 keeps picking the status date as the date the update is as of, not today or the last save; 'rather than' for 'never simply' is the should-not level that claim status-date-not-view-date supports (neither viewing date nor save date should substitute).",
+        "pin": "9bbf13c381c908e670859588c103f90a4569d4c70cc5655aa28ef0697085ac5c"
+      }
     }
   ],
   "follows": [
@@ -778,8 +792,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: critical-path-vs-critical-chain's trust basis says neither source states constant utilisation, and critical-path-vs-critical-chain and critical-chain-uses-buffers support the buffer-based build line that now replaces it.",
-        "pin": "0fc84e1da64b5b7abf752fa97a22400ae02a5d67a627e67ade857d1ebbc94a40"
+        "note": "True: critical-path-vs-critical-chain's trust basis says neither source states constant utilisation, and critical-path-vs-critical-chain and critical-chain-uses-buffers support the buffer-based alternative critical-chain-is-an-option now states.",
+        "pin": "8defe9837aa752ab9a43bef908d4872a9d5e2666bc31b0c4b8bdc59b6459985b"
       }
     },
     {
@@ -788,8 +802,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: research.json lists no NetworkX source and no claim rests on it; the longest-path practice itself stays in identify-the-critical-path and the example, which computes it from the topological order (claims topological-sort-detects-cycles, cpm-needs-activities-durations-dependencies).",
-        "pin": "81e3230eecd51280ca1035563610135049cd1a43d22ad35e575693f5a39b521a"
+        "note": "True: research.json lists no NetworkX source and no claim rests on it; the longest-path practice stays in identify-the-critical-path and the example computes it from the topological order (claims topological-sort-detects-cycles, cpm-needs-activities-durations-dependencies).",
+        "pin": "76e8f33fca48897ca23271d2763266d9db8449915114bdf5ce7417d62b07af8f"
       }
     },
     {
@@ -798,8 +812,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: research.json lists no NetworkX source and no claim rests on it; this line went with the NetworkX example, and the new example computes the longest path from the topological order.",
-        "pin": "f4f47d18e5fbf0d860775b46bd957b43c75f876c42c3956bbdd4b0d46900accc"
+        "note": "True: research.json lists no NetworkX source and no claim rests on it; this import went with the NetworkX example, replaced by one that computes the longest path from the topological order.",
+        "pin": "051b84168da8724e1f545d2844eb32890e204cae0154cda224d74e9a19cda4f8"
       }
     },
     {
@@ -808,8 +822,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: research.json lists no NetworkX source and no claim rests on it; this line went with the NetworkX example, and the new example computes the longest path from the topological order.",
-        "pin": "1504a94e614f2aa16d730a0f0dd62ecfa3a908be8e539e70875953f3d5db6a16"
+        "note": "True: research.json lists no NetworkX source and no claim rests on it; this line went with the NetworkX example, replaced by one that computes the longest path from the topological order.",
+        "pin": "4eb6d608127395cda7ff62dfaad300ea53dbc9e067fa84bdf6a03fe4f09c1a88"
       }
     },
     {
@@ -818,8 +832,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: research.json lists no NetworkX source and no claim rests on it; this line built the NetworkX graph, and the new example uses the same days map directly in its longest-path loop.",
-        "pin": "fb36f63f00ea6a9ac11392c12187c0bed07b358ec8f5003f0619b39d27fbdc47"
+        "note": "True: research.json lists no NetworkX source and no claim rests on it; this loop built the NetworkX graph, and the new example uses the same days map directly in its longest-path loop.",
+        "pin": "4a2b4f99eca81655ab48256f26cde23c65492391206360cf80709d04e9adc131"
       }
     },
     {
@@ -828,8 +842,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: research.json lists no NetworkX source and no claim rests on it; this line went with the NetworkX example, and the new example computes the longest path from the topological order.",
-        "pin": "b1164b3d4f366033f014996714080036a99e0f0ca18ec0eb057aa6ad7172739d"
+        "note": "True: research.json lists no NetworkX source and no claim rests on it; this line went with the NetworkX example, replaced by one that computes the longest path from the topological order.",
+        "pin": "eadb6b215269865d08eeb49001d121c071e0723dccae6a47e9f67fe39c0c9ffd"
       }
     },
     {
@@ -839,7 +853,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: research.json lists no NetworkX source and no claim rests on it; the new example prints the same path ['start', 'api-freeze', 'beta', 'launch'] from its own longest-path loop.",
-        "pin": "36eb0bb78fef9039bede2976fd69a6f78508551133810fad677cd1e178cab092"
+        "pin": "e69b0bcbab35085c6489601d55016536fb46ef32b8a6eb875b4787ffeff5d7ba"
       }
     },
     {
@@ -848,8 +862,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: the sentence reports an earlier research round's second check, the guideline's own process, not a practice; research.json's second-check notes touch only jira-flag-impediment and rolling-wave-near-term-detail, cited by no MUST rule (no second-check.md is in the folder, but research.json records the same).",
-        "pin": "2160de90e591bfc9ccc106ce392ee1bbbd44d1765152e5a181559585e4677342"
+        "note": "True: the sentence reports an earlier research round's second check, the guideline's own process, not a practice; research.json's second-check notes touch only jira-flag-impediment and rolling-wave-near-term-detail, cited by no MUST rule (research/ holds no second-check.md, but research.json records the same).",
+        "pin": "f72a1c3b082d8c2ed90dc94630f33fa775217c1f58ca6632c62de1b69729e4ef"
       }
     },
     {
@@ -859,7 +873,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the sentence closes the earlier round's second-check report, the guideline's own process, not a practice; the claims lowered this round are cited by no MUST rule.",
-        "pin": "4a2f219d2f42c8c2e21987b165c9914d48816b0e1e60331d16b64a20bfbcf959"
+        "pin": "2eba0a9a28e28a7146f4bc33e89976bd3ec32d102fc0880cd45a2f07bf318316"
       }
     },
     {
@@ -869,7 +883,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the sentence records that two rules were held for the owner, the guideline's own process; both are now SHOULD rules (explain-every-milestone-date-change, blocked-milestone-has-issue-or-concern) citing the named claims, all present in research.json.",
-        "pin": "b39d38fb567c2ddcbdef3a5479f0dd79266802df32cd5585ed4d7c4b28bdd00a"
+        "pin": "bfd568ab12b7d304035b2123b1ae1751deed0c047cb747f035c573517f6e41ee"
       }
     },
     {
@@ -878,8 +892,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: the sentence lists the owner's open questions on the earlier text, the guideline's process; research.json's open_questions is empty, and the practices it mentions are carried by no-hard-constraints-in-the-baseline and fix-the-date-flex-the-scope.",
-        "pin": "05651bea3acc0e0942751e6c04c3c774ea91460ef14e1b9dc269ce92c2f46517"
+        "note": "True: the sentence lists the owner's open questions on the earlier text, the guideline's process; research.json's open_questions is empty, and the practices it touches are carried by no-hard-constraints-in-the-baseline, identify-at-risk-or-blocked-milestones, explain-every-milestone-date-change, update-on-a-regular-cadence and fix-the-date-flex-the-scope.",
+        "pin": "a87b027fa2682869a457e515c640f28f2f0ef5650643f243fc678e020ced68a3"
       }
     },
     {
@@ -889,7 +903,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: research.json lists no NetworkX source and no claim rests on it; the reference went with the NetworkX example.",
-        "pin": "c87ca9e384eba5ef8586f034b2af2d1de492567f496799871d5e1278e9076180"
+        "pin": "145edf0cc38faf7402a309ea2979c4afb417aea65ef84c5904bf5aea21d49153"
       }
     },
     {
@@ -899,7 +913,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: research.json's sources hold SAFe's Roadmap article but not the PI Planning page, and no claim rests on PI Planning; the Roadmap reference is kept for claim safe-roadmap-commit-near-forecast-far.",
-        "pin": "bfcb056ef34c0cab710b2651ed85dce24e4b0efd523de1ded4cc5e14e2b8ae5c"
+        "pin": "2f84d3a80d4ea401138932e3705f54ebacc2da34310b50fba3711931ea38c4e2"
       }
     },
     {
@@ -909,7 +923,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim in research.json says how many software teams run a schedule risk analysis, and the MAY rests on margin-sizing-methods-vary and schedule-risk-analysis-sizes-contingency; the rest of the sentence (GAO for large programmes, most practice at SHOULD, risk analysis a MAY) is kept in rationale.",
-        "pin": "192f5dffa2e684baf305e7f6a48668f0fa4a52e54011fb65245c15bd66c65c0c"
+        "pin": "753f640eb0af6969b252518246a4d7c1bf48c44c56a7bbdb6e9aa3a1cff9c429"
       }
     },
     {
@@ -919,7 +933,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: critical-path-vs-critical-chain's trust basis says neither source states constant utilisation; critical-chain-is-an-option keeps the MAY and the contrast with critical path, now as the buffer-based alternative critical-path-vs-critical-chain and critical-chain-uses-buffers support.",
-        "pin": "e3913331a91fcb3588778ff95288ac3c0255a2151daee89af0cfccadf40b2a1b"
+        "pin": "bcdce474a875b30ab8594661f08aad5b3ce724012cd5dfa10d912ae0acef0c4e"
       }
     }
   ]

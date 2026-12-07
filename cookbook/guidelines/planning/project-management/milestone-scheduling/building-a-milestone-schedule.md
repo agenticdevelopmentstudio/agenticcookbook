@@ -7,5 +7,5 @@
 4. Leave the dates to the logic. Working copies take a hard constraint when the team is testing float or resources; the baseline and the official updates carry none, except one tied to an outside event that is named in the basis document.
 5. Run the team's `cycle-check-method` over the links; with a topological sort, export the links and run the cycle check below. Fix every cycle it reports, then run it again.
 6. Compute the critical path, add the contingency as its own activities, without counting float as contingency, and record the target ship date in one field.
-7. Save the result as the baseline. From then on a date moves only through the team's change control, and so does each allocation of contingency.
+7. Save the result as the baseline. From then on a date moves through the team's change control, and so does each allocation of contingency.
 
