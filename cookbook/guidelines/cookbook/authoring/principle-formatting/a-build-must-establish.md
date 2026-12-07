@@ -1,32 +1,28 @@
 
-- `pf-frontmatter-complete`: every meta field `guide/introduction/conventions.md` requires is present
+- `pf-frontmatter-complete`: every frontmatter field `guide/introduction/conventions.md` requires is present
 - `pf-summary-what-and-when`: the `summary` says what the principle is about and when it applies
-- `pf-single-title`: the document has one title, its top-level heading, a front-matter `title` counted as that heading
-- `pf-statement`: a concise statement paragraph of the principle's core idea, its most important point first, follows the title directly
-- `pf-statement-before-bullets`: the statement comes before the bullets
+- `pf-single-title`: the document has one title, its top-level heading, a frontmatter `title` counted as that heading
+- `pf-statement`: the paragraph directly after the title is the statement, leads with the most important point, and comes before any other heading and the bullets
 - `pf-key-guidance-first`: the most important bullets come first
 - `pf-actionable-guidance`: unless the statement is self-evident in practice, bullets give its practical applications
 - `pf-bullet-right-altitude`: each bullet is specific enough to guide a decision yet flexible enough to work as a heuristic
 - `pf-bullet-sentence-form`: each bullet is in the form the team's `bullet-sentence-form` setting names
-- `pf-bullet-list-shape`: the list holds two to seven short items of one structure
+- `pf-bullet-list-shape`: each list holds at least two items, no more than seven where it can, all of one structure
 - `pf-state-why`: the principle says why it holds
-- `pf-only-what-the-agent-lacks`: the principle holds only what the agent could not work out for itself
-- `pf-no-copied-conventions`: no bullet copies a common style convention the agent knows or a rule a linter checks
-- `pf-bullet-for-an-observed-gap`: each bullet answers a gap agents show without it
-- `pf-brevity`: the body, without frontmatter and change history, is concise and within the team's `principle-body-line-cap`, and detailed guidance is in guidelines
+- `pf-only-what-the-agent-lacks`: the text holds only guidance the agent could not work out for itself and no tool or linter checks
+- `pf-bullet-for-an-observed-gap`: each bullet answers a failure or missing context the agent shows when it runs the task without it
+- `pf-brevity`: the body, without frontmatter and change history, is within the team's `principle-body-line-cap`
 - `pf-always-loaded-budget`: a principle that loads on every task was sized with everything else always loaded, against the hosts' limits
 - `pf-change-history`: the file keeps a change history under a required heading a tool checks
 - `pf-history-row-per-version`: the history has an entry for every version
 - `pf-history-dated`: each history entry shows its version's date
 - `pf-history-newest-first`: the history lists the latest version first
 - `pf-format-checks-tool-enforced`: every check a script can decide is run by a schema, linter or CI
-- `pf-text-holds-untooled-guidance`: the principle's text holds only guidance no tool checks
 - `exceptionless-rules-enforced-outside-text`: each requirement that must hold every time is enforced outside the text
 - `no-conflicting-instructions`: no instruction contradicts another of the principle's or one loaded with it
 - `consistent-terminology`: each concept has one term, used throughout
 - `no-time-sensitive-content`: the principle holds nothing that will go out of date
-- `test-against-agent-behaviour`: the guidance was tested against what the agent does without it
-- `standard-roled-parts`: a principle added or rewritten gives each part a role
+- `standard-roled-parts`: a principle added or rewritten gives each part but the intro and the history a role
 - `standard-named-rules`: each rule of a roled principle is its own `- **kebab-name**: …` bullet of a `rules` part, with an RFC 2119 keyword
 - `standard-one-source-per-topic`: the topic is written once, in one folder
 - `standard-link-detail-not-copy`: detailed guidance lives in the artifact that owns it and is linked, not copied
