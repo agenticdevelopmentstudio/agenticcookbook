@@ -8,8 +8,8 @@
 - `may-is-optional-behavior`: no MAY item is treated as obligatory
 - `follow-must-address-should-checks`: every SHOULD check is addressed, or skipped with a documented reason, a skip leaving conformance at the MUST level
 - `approve-on-zero-fail`: approval metadata is stamped only after `/lint-artifact` reports zero FAIL findings
-- `failed-approval-reports-issues`: a failing lint run reports its issues instead of approving
-- `keywords-meaningful-only-in-uppercase`: every keyword is read by the document's declared convention; under RFC 8174 only the uppercase form carries its defined meaning and a lowercase one states no requirement
+- `failed-approval-reports-issues`: a failing run reports its issues without approving
+- `keywords-meaningful-only-in-uppercase`: every keyword is read by the document's declared convention; under RFC 8174 only the uppercase form carries its BCP 14 meaning and a lowercase one states no requirement, unless the document declares another convention
 - `lowercase-keyword-in-rule-text-flagged`: the linter flags a lowercase keyword word in a named rule's text for review
 - `state-the-keyword-interpretation`: the document states its keyword interpretation near its beginning
 - `missing-interpretation-warned`: the linter warns when keywords are present and the interpretation statement is missing
@@ -20,7 +20,7 @@
 - `keyword-sets-finding-severity`: each lint check's default severity follows its rule's keyword: FAIL for MUST, WARN for SHOULD, at most a note for MAY
 - `warn-findings-do-not-block`: by default a run with only WARN findings neither fails nor blocks approval
 - `one-keyword-per-requirement`: each requirement has one keyword in the form subject, keyword, operation, written actively
-- `use-core-keyword-subset`: rules limit themselves to MUST, MUST NOT, SHOULD, SHOULD NOT (the negative form of SHOULD) and MAY, using MUST rather than SHALL, with no other set's verbs mixed in
+- `use-core-keyword-subset`: rules use MUST, MUST NOT, SHOULD, SHOULD NOT and MAY, and MUST rather than SHALL, with no other set's verbs mixed in; the artifact uses one keyword set and never mixes 'must' and 'shall'
 - `no-mixed-case-negation`: no rule writes 'MUST not' or another uppercase keyword with a lowercase not
 - `no-may-not-for-prohibition`: no rule writes 'MAY NOT'; every prohibition is written MUST NOT
 - `keywords-only-where-required`: keywords appear only where a requirement needs one
