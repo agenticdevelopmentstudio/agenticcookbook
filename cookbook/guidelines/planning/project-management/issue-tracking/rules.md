@@ -13,7 +13,7 @@
 - **identify-assess-severity-and-triage**: Each new issue SHOULD be triaged: reviewed, categorized by kind, owning area and priority, given a severity assessed by its impact when it is a defect, and organized to be actioned by its own area or another (claims: triage-identifies-categorizes-prioritizes, severity-describes-impact, triage-sets-severity-on-every-defect)
 - **triage-has-a-named-owner**: Someone SHOULD be explicitly responsible for triaging new issues in each area, a named triage owner or a rotation of triagers, so that every incoming issue has someone who handles it (claim: triage-has-named-owner)
 - **triage-new-issues-promptly**: A new issue SHOULD be triaged, or be under active investigation, within the team's `triage-time-limit`, and until then be visibly marked as awaiting triage, by a label or by an unset default value that triagers look for (claims: triage-within-time-bound, untriaged-is-visible)
-- **every-issue-has-one-owner**: Each issue SHOULD be assigned to exactly one owner once it is triaged, and stay owned by one person at all times until it is closed (claims: issue-has-one-owner, triage-has-named-owner)
+- **every-issue-has-one-owner**: Each issue SHOULD be assigned to exactly one owner, and stay owned by one person at all times until it is closed (claim: issue-has-one-owner)
 
 ### Severity
 

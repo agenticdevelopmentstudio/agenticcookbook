@@ -8,7 +8,7 @@
 - `identify-assess-severity-and-triage`: every new issue is categorized, assessed for severity by impact when it is a defect, prioritized and organized to be actioned.
 - `triage-has-a-named-owner`: a named person or rotation is responsible for triaging new issues.
 - `triage-new-issues-promptly`: new issues are triaged within the team's `triage-time-limit` and marked as awaiting triage until then.
-- `every-issue-has-one-owner`: every triaged issue has exactly one owner until it closes.
+- `every-issue-has-one-owner`: every issue has exactly one owner until it closes.
 - `severity-kept-apart-from-priority`: severity and priority are separate fields.
 - `define-issue-severity-levels`: issue severity is graded on the team's `issue-severity-scale`, leveled by impact and apart from incident severity.
 - `severity-set-by-assessor-not-reporter`: severity is set by whoever assesses the issue, not its reporter.
