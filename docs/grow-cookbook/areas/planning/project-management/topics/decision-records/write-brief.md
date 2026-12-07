@@ -223,3 +223,9 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
       - Joel Parker Henderson's README (`https://raw.githubusercontent.com/joelparkerhenderson/...`)
       - RFC 7322 (`https://www.rfc-editor.org/rfc/rfc7322.txt`)
       - Atlassian's DACI decision template (`https://www.atlassian.com/software/confluence/templates/decision`)
+
+## Round 2 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none
