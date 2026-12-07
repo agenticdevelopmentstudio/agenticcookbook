@@ -14,8 +14,7 @@
 - `record-links-to-the-finding-that-raised-it`: every record raised from a comment, a finding or another item links to the item it was raised from.
 - `duplicate-closed-with-link-to-original`: every duplicate is marked as a duplicate with a link to the record it duplicates, and none has been deleted.
 - `close-or-supersede-never-delete`: no record that others link to has been deleted; it was closed or marked superseded.
-- `check-links-for-dangling-targets`: the links have been checked, and each link whose identifier names no record has been reported.
-- `dangling-link-report-level`: each link whose identifier names no record is reported at the level set in `dangling-link-severity`.
+- `check-links-for-dangling-targets`: the links have been checked, and each link whose identifier names no record has been reported, at the level set in `dangling-link-severity`.
 - `mark-changed-links-suspect`: where used, links whose ends changed, or that are new, were marked suspect and checked again.
 - `report-unlinked-records`: where used, the check reports records with no links.
 

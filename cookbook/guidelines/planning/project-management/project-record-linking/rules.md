@@ -8,7 +8,7 @@
 ### Writing links
 
 - **link-names-target-by-id**: A link from one record to another SHOULD name its target by the target's identifier. (claims: ks-github-autolink-backlink, ks-jira-key-names-target, ks-github-duplicate-of, ks-doorstop-child-links-parent)
-- **link-across-projects-qualifies-target**: A link to a record in another project SHOULD name that project as well as the target's identifier within it. (claims: ks-github-cross-repo-reference, ks-jira-key-names-target)
+- **link-across-projects-qualifies-target**: A link to a record in another project SHOULD name that project as well as the target's identifier within it. (claim: ks-github-cross-repo-reference)
 - **typed-links-with-both-readings**: A link SHOULD carry a type, such as relates to, blocks or duplicates, with a reading for each direction, such as "blocks" from one record and "is blocked by" from the other. (claims: ks-jira-typed-links-two-descriptions, ks-gitlab-bidirectional-links, ks-linear-relations, ks-sphinx-needs-incoming-outgoing, ks-adr-tools-reverse-link)
 - **two-way-link-recorded-once-shown-both-ways**: A two-way relationship between two records SHOULD be one relationship that is shown from both records, each in its own reading, and removing it SHOULD remove it from both. (claims: ks-two-way-link-shown-both-ways, ks-jira-typed-links-two-descriptions, ks-gitlab-bidirectional-links, ks-linear-relations, ks-github-autolink-backlink, ks-sphinx-needs-incoming-outgoing, bp-bidirectional-traceability)
 - **link-instead-of-copy**: A record SHOULD link to the record that holds a piece of information rather than copy that information, so the project keeps a single source of truth. (claim: pg-github-single-source-and-links)
@@ -25,8 +25,7 @@
 ### Keeping links valid
 
 - **close-or-supersede-never-delete**: A record that is no longer current SHOULD be closed or marked superseded rather than deleted, so the links to it keep leading to it. (claims: pg-deleted-record-breaks-links, bp-keep-old-record-mark-superseded, pg-prince2-closed-not-removed, ks-linear-relations, ks-linear-duplicate-status)
-- **check-links-for-dangling-targets**: The project's links SHOULD be checked for any link whose identifier names no existing record, and each such link SHOULD be reported. (claims: ks-dangling-link-checks, ks-doorstop-unknown-uid-error, ks-sphinx-needs-dead-links, pg-deleted-record-breaks-links)
-- **dangling-link-report-level**: A link check SHOULD report a link whose identifier names no existing record at the level the team sets in `dangling-link-severity`. (claims: ks-doorstop-unknown-uid-error, ks-sphinx-needs-dead-links)
+- **check-links-for-dangling-targets**: The project's links SHOULD be checked for any link whose identifier names no existing record, and each such link SHOULD be reported, at the level the team sets in `dangling-link-severity`. (claims: ks-dangling-link-checks, ks-doorstop-unknown-uid-error, ks-sphinx-needs-dead-links, pg-deleted-record-breaks-links)
 - **mark-changed-links-suspect**: A link check MAY mark a link suspect when the record at either end changes, or when the link is new, so the link is checked again before it is trusted. (claim: ks-suspect-links)
 - **report-unlinked-records**: A link check MAY report a record that has no links to or from any other record. (claims: ks-unlinked-items-reported, ks-traceability-matrix, ev-missing-links-impede)
 
