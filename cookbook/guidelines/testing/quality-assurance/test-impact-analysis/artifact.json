@@ -4,11 +4,11 @@
     "id": "e981def5-83d1-4c99-a5f3-3566270f618d",
     "title": "Test Impact Analysis",
     "type": "guideline",
-    "version": "1.0.2",
+    "version": "2.0.0",
     "status": "draft",
     "language": "en",
     "created": "2026-11-24",
-    "modified": "2026-11-24",
+    "modified": "2026-12-07",
     "author": "Mike Fullerton",
     "copyright": "2026 Mike Fullerton",
     "license": "MIT",
@@ -56,14 +56,14 @@
       "https://mill-build.org/blog/3-selective-testing.html"
     ],
     "approved-by": "approve-artifact v2.0.0",
-    "approved-date": "2026-11-24",
+    "approved-date": "2026-12-07",
     "triggers": [
       "pre-pr",
       "configuration"
     ]
   },
   "rule_aliases": {"each-selection-justified-by-diff": "record-why-each-test-was-selected", "every-changed-path-accounted-for": "select-from-every-changed-file", "fail-closed-is-stated": "log-each-fallback", "reasoning-cites-diff-contents": "select-by-dependency-graph-not-paths-alone", "shared-inputs-select-everything": "fail-closed-when-unsure"},
-  "synced": "3344db30359b5605",
+  "synced": "a01f660f0f6c5a79",
   "parts": [
     {"part": "intro"},
     {"part": "rules", "heading": "Rules", "role": "rules"},
