@@ -2,8 +2,8 @@
 ### Determinism and waiting
 
 - **write-deterministic-specs**: An E2E spec SHOULD behave deterministically, passing or failing the same way on every run of the same code. (claims: pg-android-nondeterministic-is-flaky, ev-fowler-nondeterminism-useless, ev-google-nonhermetic-not-deterministic)
-- **e2e-wait-on-conditions-not-time**: An E2E spec MUST NOT wait a fixed period of time, such as a sleep, a pause or a wait for a timeout, for the application to be ready. (claims: bp-pw-no-wait-for-timeout, ev-fowler-no-bare-sleeps, bp-cy-no-arbitrary-wait, ks-wdio-no-pause)
-- **e2e-wait-for-a-condition**: Where a spec has to wait, it SHOULD wait until a specific condition is met, through an action that auto-waits for actionability, an assertion that waits for its expected condition, or an explicit conditional wait, callback or poll, rather than pause for an arbitrary period. (claims: ks-pw-auto-wait-actionability, bp-pw-web-first-assertions-wait, bp-cy-wait-on-explicit-condition, pg-apple-wait-for-existence, pg-android-compose-wait-until, pg-android-uiautomator-built-in-wait, ev-fowler-no-bare-sleeps, ks-se-sleep-fails, pg-android-avoid-sleep)
+- **e2e-wait-on-conditions-not-time**: An E2E spec MUST NOT wait a fixed period of time, such as a sleep, a pause or a wait for a timeout, for the application to be ready. (claims: bp-pw-no-wait-for-timeout, ev-fowler-no-bare-sleeps)
+- **e2e-wait-for-a-condition**: Where a spec has to wait, it SHOULD wait until a specific condition is met, through an action that auto-waits for actionability, an assertion that waits for its expected condition, or an explicit conditional wait, callback or poll, rather than pause for an arbitrary period. (claims: ks-pw-auto-wait-actionability, bp-pw-web-first-assertions-wait, bp-cy-wait-on-explicit-condition, pg-apple-wait-for-existence, pg-android-compose-wait-until, pg-android-uiautomator-built-in-wait, ev-fowler-no-bare-sleeps, ks-se-sleep-fails, pg-android-avoid-sleep, bp-cy-no-arbitrary-wait, ks-wdio-no-pause)
 - **e2e-register-long-running-work**: A suite that uses Espresso MUST register each long-running operation of the app that Espresso does not know of, such as work on a background thread, as an idling resource. (claims: pg-android-must-register-idling-resource, pg-android-espresso-unaware-of-other-async)
 - **e2e-no-mixed-waits**: Where the tool has both implicit and explicit waits, as Selenium WebDriver does, a spec SHOULD NOT mix them. (claim: ks-se-no-mixed-waits)
 - **e2e-control-the-clock**: A spec that tests time-dependent behaviour SHOULD control time, through the tool's clock API or a wrapped system clock, rather than depend on real time. (claims: ks-pw-clock-api, ev-fowler-wrap-the-clock)
@@ -29,9 +29,8 @@
 ### Locators
 
 - **e2e-test-what-the-user-sees**: An E2E spec SHOULD verify what the end user sees and does, interacting with the product as a person would, not its implementation details. (claims: bp-pw-verify-end-user-behaviour, ev-tl-resemble-how-software-is-used, pg-apple-ui-test-as-a-person)
-- **e2e-locators-user-facing-first**: A spec SHOULD locate an element by a user-facing attribute, its role before any other, in preference to every other kind of locator. (claims: bp-pw-user-facing-attributes, pg-pw-role-locators-like-assistive-tech, ks-tl-byrole-top-preference, pg-aria-accessibility-tree, ev-kcd-byrole-number-one)
+- **e2e-locators-user-facing-first**: A spec SHOULD locate an element by a user-facing attribute, its role first and then its text, falling back to a test id only where role or text cannot locate the element or where a change to its text ought not to fail the test. (claims: bp-pw-user-facing-attributes, pg-pw-role-locators-like-assistive-tech, ks-tl-byrole-top-preference, pg-aria-accessibility-tree, ev-kcd-byrole-number-one, ks-tl-testid-last, ks-pw-test-id-when-no-role-or-text, bp-cy-contains-when-content-matters, ks-pw-test-id-resilient)
 - **e2e-role-locator-with-accessible-name**: A role locator SHOULD also pass the element's accessible name, so that it pinpoints the exact element. (claim: ks-pw-role-with-accessible-name)
-- **e2e-test-id-only-when-role-or-text-cannot-locate**: A spec SHOULD locate an element by a test id only where its role or text cannot locate it, or where a change to its text should not fail the test. (claims: ks-tl-testid-last, ks-pw-test-id-when-no-role-or-text, bp-cy-contains-when-content-matters, ks-pw-test-id-resilient)
 - **e2e-locate-by-test-id**: Where a spec locates an element by a test id, the test id MAY be a `data-*` attribute on the web, UIKit's `accessibilityIdentifier` on Apple platforms or an AutomationId in Windows UI Automation. (claims: bp-cy-data-attributes, pg-apple-accessibility-identifier, pg-ms-automationid-unique-among-siblings, ks-pw-test-id-resilient)
 - **e2e-compose-finders-over-semantics-tree**: A Compose UI test MAY select the nodes it acts on or asserts on with finders over the semantics tree. (claim: pg-android-compose-finders)
 - **e2e-scope-automation-id-by-container**: A Windows UI Automation locator that uses an AutomationId SHOULD scope it by the element's container. (claim: pg-ms-automationid-needs-container)
@@ -50,10 +49,10 @@
 
 ### Secrets
 
-- **e2e-no-secrets-in-source**: A change to E2E specs MUST NOT contain a secret, such as a credential, token or API key, in its source code, including its fixtures, comments and mocked responses, or in its build artifacts. (claims: pg-asvs-no-secrets-in-source, bp-cy-no-hardcoded-secrets)
+- **e2e-no-secrets-in-source**: A change to E2E specs MUST NOT contain a secret, such as a credential, token or API key, in its source code, including its fixtures, comments and mocked responses, or in its build artifacts. (claim: pg-asvs-no-secrets-in-source)
 - **e2e-credentials-from-environment**: A spec SHOULD take each secret it needs from outside the source code, such as from an environment variable or the CI platform's secret store. (claims: ks-pw-secrets-from-outside, bp-cy-secrets-in-ci-store)
 - **e2e-sensitive-files-git-ignored**: A local file that holds secrets or stored authentication state, such as an environment file or a saved browser-state file, SHOULD be git-ignored. (claims: ks-cy-env-json-gitignore, bp-cy-gitignore-secret-files, ks-pw-auth-dir-gitignore, ks-pw-auth-state-sensitive)
-- **e2e-secrets-kept-from-browser**: A spec SHOULD read each sensitive value through an API that keeps it from the browser context, such as Cypress's `cy.env()`, never exposing it to the browser. (claims: bp-cy-no-hardcoded-secrets, bp-cy-env-for-sensitive-values)
+- **e2e-secrets-kept-from-browser**: A spec SHOULD read each sensitive value through an API that keeps it from the browser context, such as Cypress's `cy.env()`, so that the value is not exposed to the browser context. (claims: bp-cy-no-hardcoded-secrets, bp-cy-env-for-sensitive-values)
 - **e2e-secrets-out-of-ci-logs**: An E2E run SHOULD keep every secret out of its CI log, including a value that an assertion or a failing command would print. (claims: pg-gh-mask-sensitive-values, pg-gh-review-logs-for-secrets, pg-owasp-secrets-never-logged, ks-cy-assertions-log-values)
 - **e2e-no-secrets-in-session-id**: A Cypress spec SHOULD keep passwords, tokens and other sensitive data out of the id of a `cy.session`, which Cypress shows in its Command Log. (claim: ks-cy-session-id-no-secrets)
 - **e2e-ci-artifacts-treated-as-sensitive**: The artifacts of an E2E run on CI, such as trace files, HTML reports and console logs, SHOULD be handled as carefully as the credentials and tokens they can contain. (claims: bp-pw-ci-artifacts-sensitive, ks-cy-assertions-log-values)
@@ -64,13 +63,13 @@
 
 ### Accounts and test data
 
-- **e2e-synthetic-data-not-real-user-data**: The fixtures and mocked responses of E2E specs SHOULD hold synthetic or fake data in place of production data about real people. (claims: pg-ico-synthetic-data, ev-tw-production-data-hold, ev-tw-test-systems-less-protected)
+- **e2e-synthetic-data-not-real-user-data**: The fixtures and mocked responses of E2E specs SHOULD hold synthetic or fake data in place of production data about real people. (claims: ev-tw-production-data-hold, ev-tw-test-systems-less-protected)
 - **e2e-dedicated-test-accounts**: A spec that signs in SHOULD sign in as a test account. (claims: ks-pw-account-per-worker, ks-pw-auth-state-sensitive)
 - **e2e-account-per-worker**: Tests that change server-side state and run in parallel SHOULD use a different test account for each parallel worker. (claims: ks-pw-account-per-worker, ks-pw-different-accounts-when-state-changes)
 
 ### What a spec asserts
 
-- **e2e-page-objects-hold-no-assertions**: Where a suite uses page objects, each page object SHOULD give a higher-level API to its page, holding the page's selectors, and make no verification or assertion except a check that its page, and possibly the page's critical elements, loaded. (claims: ks-se-pom-no-assertions, ks-se-pom-page-loaded-check, ev-fowler-no-assertions-in-page-objects, ks-pw-pom-higher-level-api)
+- **e2e-page-objects-hold-no-assertions**: Where a suite uses page objects, each page object SHOULD make no verification or assertion except a check that its page, and possibly the page's critical elements, loaded. (claims: ks-se-pom-no-assertions, ks-se-pom-page-loaded-check, ev-fowler-no-assertions-in-page-objects)
 - **e2e-focus-on-what-lower-levels-miss**: An E2E spec SHOULD assert only what lower-level tests cannot confirm, not repeating the edge cases and integrations that lower-level tests already cover. (claims: ev-vocke-no-repeat-lower-level, ev-vocke-push-tests-down, ev-google-larger-tests-cover-what-unit-tests-cannot)
 - **e2e-multiple-assertions-per-test**: An E2E test MAY make multiple assertions. (claim: bp-cy-multiple-assertions)
 - **rationale-cites-assertion-source**: A spec's rationale SHOULD trace each of its assertions to the element of the test basis it derives from. (claim: pg-istqb-traceability)

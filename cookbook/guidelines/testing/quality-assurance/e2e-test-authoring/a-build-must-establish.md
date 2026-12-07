@@ -18,9 +18,8 @@
 - `e2e-fix-flaky-tests`: each flaky test found is fixed, not kept passing by retries or quarantine.
 - `e2e-trace-on-ci-failure`: the suite records a trace of each E2E test that fails on CI.
 - `e2e-test-what-the-user-sees`: each spec checks what the end user sees and does.
-- `e2e-locators-user-facing-first`: each locator uses a user-facing attribute, role first, where one can locate the element.
+- `e2e-locators-user-facing-first`: each locator uses a user-facing attribute, role first, and a test id only where role or text cannot locate the element or a text change ought not to fail the test.
 - `e2e-role-locator-with-accessible-name`: each role locator passes the element's accessible name.
-- `e2e-test-id-only-when-role-or-text-cannot-locate`: each test-id locator is used only where role or text cannot locate the element or a text change ought not to fail the test.
 - `e2e-locate-by-test-id`: where used, each test id is a `data-*` attribute, UIKit's `accessibilityIdentifier` or an AutomationId.
 - `e2e-compose-finders-over-semantics-tree`: where used, Compose tests select nodes with finders over the semantics tree.
 - `e2e-scope-automation-id-by-container`: each AutomationId locator is scoped by its container.

@@ -12,7 +12,7 @@
     "author": "Mike Fullerton",
     "copyright": "2026 Mike Fullerton",
     "license": "MIT",
-    "summary": "E2E specs that test what a user sees: role-first locators, condition waits, isolated state, a stubbed network with few live specs, secrets out of source and logs.",
+    "summary": "E2E specs that test what users see: role-first locators, condition waits, isolated state, a mostly stubbed network, secrets out of source and logs.",
     "platforms": [
       "web",
       "ios",
@@ -107,8 +107,8 @@
       "pre-pr"
     ]
   },
-  "rule_aliases": {"e2e-do-not-repeat-lower-level-assertions": "e2e-focus-on-what-lower-levels-miss", "e2e-env-file-git-ignored": "e2e-sensitive-files-git-ignored", "e2e-stored-auth-state-git-ignored": "e2e-sensitive-files-git-ignored", "no-credentials-or-real-user-data": "e2e-no-secrets-in-source", "rationale-names-what-makes-assertion-correct": "rationale-cites-assertion-source"},
-  "synced": "a4dc0596d51f8d54",
+  "rule_aliases": {"e2e-do-not-repeat-lower-level-assertions": "e2e-focus-on-what-lower-levels-miss", "e2e-env-file-git-ignored": "e2e-sensitive-files-git-ignored", "e2e-stored-auth-state-git-ignored": "e2e-sensitive-files-git-ignored", "e2e-test-id-only-when-role-or-text-cannot-locate": "e2e-locators-user-facing-first", "no-credentials-or-real-user-data": "e2e-no-secrets-in-source", "rationale-names-what-makes-assertion-correct": "rationale-cites-assertion-source"},
+  "synced": "ca04e0cc1ea42699",
   "parts": [
     {"part": "intro"},
     {"part": "rules", "heading": "Rules", "role": "rules"},
