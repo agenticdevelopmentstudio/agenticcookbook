@@ -38,15 +38,8 @@
       "sentence": "`section-structure-machine-checked`: any tool check of the structure (heading list, required headings, frontmatter schema, ordered sections) passes",
       "to": [
         "section-structure-machine-checked",
-        "how-to-keep-the-rules",
-        "slots"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The targets keep that a tool may check the structure, but not that every check run passes; that is carried by if-frontmatter-complete, if-section-order, present-section-uses-specified-heading and a-build-must-establish, outside `to`.",
-        "pin": "78ff2635d7575c44878f1f82dc0677fe2120eca2d169e51c139f6748a3f52e94"
-      }
+        "a-build-must-establish"
+      ]
     },
     {
       "sentence": "`requirement-keywords-without-section-flagged`: any tool check for RFC 2119 keywords without a `## Behavioral Requirements` section passes",
@@ -182,13 +175,11 @@
     },
     {
       "sentence": "`accessibility-role`: a UI ingredient's `## Accessibility` gives the component's role or trait",
-      "to": "how-to-keep-the-rules",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "how-to-keep-the-rules is informative, so the build check that a UI ingredient's Accessibility gives the role is weakened; it is carried by accessibility-role and a-build-must-establish, outside `to`.",
-        "pin": "69f44205a50f5570d38991214d7b3b4d113f819a278c849587c3609f6e507029"
-      }
+      "to": [
+        "accessibility-role",
+        "a-build-must-establish",
+        "how-to-keep-the-rules"
+      ]
     },
     {
       "sentence": "`accessibility-role-from-apg`: where APG has a pattern for the component, the role given is that pattern's",
@@ -205,13 +196,11 @@
     },
     {
       "sentence": "`accessibility-label`: a UI ingredient's `## Accessibility` states the component's label requirements",
-      "to": "how-to-keep-the-rules",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "how-to-keep-the-rules is informative, so the build check that a UI ingredient's Accessibility states its label is weakened; it is carried by accessibility-label and a-build-must-establish, outside `to`.",
-        "pin": "2874f3116404f9539718978fd4efabe94ca9f84c1d471b92feade1f41bdbe7a0"
-      }
+      "to": [
+        "accessibility-label",
+        "a-build-must-establish",
+        "how-to-keep-the-rules"
+      ]
     },
     {
       "sentence": "`accessibility-state-announcements`: a UI ingredient's `## Accessibility` states how each change to the component's states is notified to assistive technologies",
@@ -354,13 +343,11 @@
     },
     {
       "sentence": "`tmpl-accessibility-options`: `## Accessibility Options` is an Option, Behavior table covering Reduce Motion, Increase Contrast, Differentiate Without Color and, where offered, Dynamic Type",
-      "to": "how-to-keep-the-rules",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "how-to-keep-the-rules is informative, so the SHOULD build check on the Option, Behavior table and its rows is weakened; the options are carried by tmpl-accessibility-options and a-build-must-establish, outside `to`.",
-        "pin": "69304cc228d9d25417d615320fa744fc8536e63ca511d069d2b6737050a720b8"
-      }
+      "to": [
+        "tmpl-accessibility-options",
+        "a-build-must-establish",
+        "how-to-keep-the-rules"
+      ]
     },
     {
       "sentence": "`tmpl-feature-flags-table`: every flag in `## Feature Flags` has its key and its default value",
@@ -439,13 +426,11 @@
     },
     {
       "sentence": "`tmpl-platform-notes-platforms`: each targeted platform the template lists has an entry",
-      "to": "how-to-keep-the-rules",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "how-to-keep-the-rules is informative, so the SHOULD check of an entry per targeted platform is weakened; it is carried by if-platform-notes and a-build-must-establish, outside `to`.",
-        "pin": "612efcbfc8bec24ccd869006584044a47b166fa7192d56aff3eadfef2ef1cf26"
-      }
+      "to": [
+        "if-platform-notes",
+        "a-build-must-establish",
+        "how-to-keep-the-rules"
+      ]
     },
     {
       "sentence": "`platform-notes-none-stated`: a platform with nothing to add says so in one line",
@@ -462,13 +447,11 @@
     },
     {
       "sentence": "**Approved**: yes | pending",
-      "to": "how-to-keep-the-rules",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "how-to-keep-the-rules is informative, so the requirement that a decision carry its Approved status is weakened; it is carried by tmpl-design-decisions-approved (and examples), outside `to`.",
-        "pin": "15f339e7f4f0c5842de79b6265dcf42b38736b04189ba9a8e0507ced7f689e14"
-      }
+      "to": [
+        "how-to-keep-the-rules",
+        "tmpl-design-decisions-approved",
+        "examples"
+      ]
     },
     {
       "sentence": "`tmpl-design-decisions-approved`: each decision carries its status: pending until its stakeholders agree, then yes",
@@ -650,19 +633,6 @@
         "verdict": "pass",
         "note": "The `to` targets together carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
         "pin": "4051438ae0e3221e7bc132b79ffccca1abfb724a721df19509e8d305a32b1567"
-      }
-    },
-    {
-      "sentence": "SHOULD, since `## Privacy` is itself optional in `if-section-order`.",
-      "to": [
-        "how-to-keep-the-rules",
-        "tmpl-privacy-fields"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The reason for the SHOULD, that `## Privacy` is itself optional, is not in tmpl-privacy-fields or how-to-keep-the-rules; no rule or part carries it.",
-        "pin": "d19ecab11bc4d359d2c5488f0a4d6853fb28ea039249a2368a40560b19127730"
       }
     },
     {
@@ -970,15 +940,8 @@
     {
       "sentence": "**requirement-keywords-without-section-flagged**: A tool MAY warn when an ingredient uses RFC 2119 keywords but has no `## Behavioral Requirements` section, as ReSpec warns when RFC 2119 keywords are present but the conformance section is missing. (claim: respec-conformance-lint)",
       "to": [
-        "requirement-keywords-without-section-flagged",
-        "what-a-reviewer-looks-for"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The rule keeps the tool warning, but its reason, as ReSpec warns when RFC 2119 keywords appear without a conformance section, is not in the rule or what-a-reviewer-looks-for; it is carried by how-to-keep-the-rules, outside `to`.",
-        "pin": "578dc8898cfee9cb399289c8a2252406db43b5513ba062b35b05ecc91333ed3f"
-      }
+        "requirement-keywords-without-section-flagged"
+      ]
     },
     {
       "sentence": "### Overview and Behavioral Requirements",
@@ -1031,16 +994,8 @@
     {
       "sentence": "**overview-states-why-to-use**: The `## Overview` SHOULD say why the component should be used. (claim: patternfly-usage-when-to-use)",
       "to": [
-        "a-complete-review-must-establish",
-        "overview-states-when-to-use",
-        "tmpl-states-table"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "a-complete-review-must-establish only names the rule, and overview-states-when-to-use and tmpl-states-table do not say the Overview says why to use the component; that is carried by overview-states-why-to-use, a-build-must-establish and what-a-reviewer-looks-for, outside `to`.",
-        "pin": "8e6d766036f7b87db7a2416d11aad7c3e97d1f2a2ada649fb6e2047a04c1e473"
-      }
+        "overview-states-why-to-use"
+      ]
     },
     {
       "sentence": "**if-behavioral-requirements**: The ingredient MUST have a `## Behavioral Requirements` section that states its conformance requirements.",
@@ -1443,13 +1398,10 @@
     },
     {
       "sentence": "**tmpl-design-decisions-approved**: Each decision in `## Design Decisions` SHOULD carry its status: pending (proposed) until its stakeholders agree, then yes (accepted). (claim: nygard-adr-status)",
-      "to": "tmpl-design-decisions-approved",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "tmpl-design-decisions-approved keeps proposed and accepted but loses the template's values pending and yes; these are carried by how-to-keep-the-rules and examples, outside `to`.",
-        "pin": "663c7128d822cd925f15dfc51397f1dc2ce333e94b872ed9c541ffdb8fe4eccf"
-      }
+      "to": [
+        "tmpl-design-decisions-approved",
+        "how-to-keep-the-rules"
+      ]
     },
     {
       "sentence": "### Versions and Change History",
@@ -1661,6 +1613,39 @@
         "note": "how-to-keep-the-rules keeps the out-of-scope line and example but drops 'and why'; no rule or part carries the reason requirement.",
         "pin": "ba434e82a829258c5e0901e90af682916520eeb7292f839a5432f6783fd05eb9"
       }
+    },
+    {
+      "sentence": "`short-required-core-labelled-optional-rest`: every section of the format is either required (unmarked in `if-section-order`; `## Appearance` and `## States` by UI ingredients only) or labelled optional (marked MAY there)",
+      "to": [
+        "short-required-core-labelled-optional-rest",
+        "if-appearance",
+        "if-states"
+      ],
+      "follows": "if-section-order"
+    },
+    {
+      "sentence": "An ingredient is a component spec laid out in one fixed order of named sections, from its frontmatter and title through Overview, Behavioral Requirements, Accessibility and Conformance Test Vectors to Compliance and Change History.",
+      "to": [
+        "intro"
+      ],
+      "follows": "if-section-order"
+    },
+    {
+      "sentence": "Frontmatter first, complete, `type: ingredient`, and the H1 equal to the `title`.",
+      "to": [
+        "if-frontmatter-complete",
+        "if-title-heading",
+        "if-section-order"
+      ],
+      "follows": "if-type-field"
+    },
+    {
+      "sentence": "States that include every state the component takes, hover and selected among them where they apply, with contrast holding in each.",
+      "to": [
+        "tmpl-states-table",
+        "appearance-contrast-in-all-states",
+        "slots"
+      ]
     }
   ],
   "follows": [
@@ -1728,19 +1713,6 @@
         "verdict": "pass",
         "note": "The sentence says nothing beyond the prior quote of the rule it follows.",
         "pin": "a4686c417fe11b62e8808e1490880579db6099dd648963f2fb62499ac488ada8"
-      }
-    },
-    {
-      "sentence": "`short-required-core-labelled-optional-rest`: every section of the format is either required (unmarked in `if-section-order`; `## Appearance` and `## States` by UI ingredients only) or labelled optional (marked MAY there)",
-      "follows": [
-        "if-section-order"
-      ],
-      "reason": "It restates which sections if-section-order marked required and which it marked MAY; if-section-order became the team's ingredient-section-order slot. The labelling practice itself is carried by the rule short-required-core-labelled-optional-rest.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The prior if-section-order quote says nothing of Appearance and States being required by UI ingredients only; that is carried by if-appearance and if-states.",
-        "pin": "137347b42eb0d11cbe91f8dbb186aed8101c99de96046112aec259064b9d4f85"
       }
     },
     {
@@ -1972,157 +1944,6 @@
         "verdict": "pass",
         "note": "The sentence says nothing beyond the prior quote of the rule it follows.",
         "pin": "606ac53c0bd50f4de96871cd84e50dea815d865c884d8128e71db1852e3e2661"
-      }
-    },
-    {
-      "sentence": "An ingredient is a component spec laid out in one fixed order of named sections, from its frontmatter and title through Overview, Behavioral Requirements, Accessibility and Conformance Test Vectors to Compliance and Change History.",
-      "follows": [
-        "if-section-order"
-      ],
-      "reason": "It restates if-section-order's fixed section order, which became the team's ingredient-section-order slot.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The prior gives the section order, but not that an ingredient is a component spec; that characterisation is carried by intro.",
-        "pin": "45553ad68ea2355aeb8776a8c1bdac771db5feeef7d07fc53ea73bdbbdfd1d9b"
-      }
-    },
-    {
-      "sentence": "`behavioral-requirements-named`: OASIS gives each test assertion a unique identifier that maps it to the statement it tests; a unique name does that for a requirement and its test vectors.",
-      "follows": "behavioral-requirements-named",
-      "reason": "Restates `behavioral-requirements-named`, which this run's research returned or replaced; it left with that rule.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The prior gives the reason (map each test vector to its requirement), but not the OASIS test-assertion identifier; no rule or part carries OASIS.",
-        "pin": "bd3a285522a422cf1cc8c4787fec6fdc390275ead23fbf46a4448456e8f2c9f2"
-      }
-    },
-    {
-      "sentence": "SHOULD, since the Committee Note only recommends universal uniqueness.",
-      "follows": [
-        "behavioral-requirements-named"
-      ],
-      "reason": "It gives the strength reason of behavioral-requirements-named's prior text, whose name form became the team's requirement-name-format slot.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The prior states SHOULD, not the reason that the Committee Note only recommends universal uniqueness; no rule or part carries it.",
-        "pin": "720d11ee7ffdb082990c8391fa1befdc98b6823d6939f62af2601cbb7be8d7a7"
-      }
-    },
-    {
-      "sentence": "`tmpl-accessibility-min-tap-target` keeps the template's 44×44pt word for word; which default the template should give is the owner's open question.",
-      "follows": "tmpl-accessibility-min-tap-target",
-      "reason": "Restates `tmpl-accessibility-min-tap-target`, which this run's research returned or replaced; it left with that rule.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The prior quotes the template's items, not that the template value is kept word for word or that the default is the owner's open question; no rule or part carries that.",
-        "pin": "f607fb0e88240c2726a069244f1391d44661094319005ab6c8461845464820e9"
-      }
-    },
-    {
-      "sentence": "`template-carries-test-vectors`: W3C suggests that the template for new proposals carry a section for test assertions, so every new spec starts with a place for them; SHOULD, since W3C gives it as advice.",
-      "follows": "template-carries-test-vectors",
-      "reason": "Restates `template-carries-test-vectors`, which this run's research returned or replaced; it left with that rule.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The prior gives the template rule and its purpose, not W3C's suggestion or that SHOULD follows from W3C's advice; no rule or part carries that reason.",
-        "pin": "33495b9945fd52115dd9c62fbeec112f90756779e38964683241f21d129a8f0c"
-      }
-    },
-    {
-      "sentence": "`tmpl-deep-linking-patterns` keeps the template's table word for word; whether its Apple row should show a universal link is the owner's open question.",
-      "follows": "tmpl-deep-linking-patterns",
-      "reason": "Restates `tmpl-deep-linking-patterns`, which this run's research returned or replaced; it left with that rule.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The prior quotes the template table, not that the Apple row's universal link is the owner's open question; no rule or part carries that.",
-        "pin": "0a59ff1e030bb0f055761e8dbfe2d28315f366f314c03fc13ffacdd1f5deb62f"
-      }
-    },
-    {
-      "sentence": "`tmpl-analytics-events`, `analytics-event-names-fit-platform-limits`: the template's table is kept word for word for the owner, who decides whether its names should use dots or underscores; where events go to Firebase Analytics, which accepts only letters, digits and underscores, the MUST rule governs, so `tmpl-analytics-events` is a SHOULD such an ingredient departs from.",
-      "follows": [
-        "tmpl-analytics-events"
-      ],
-      "reason": "It restates tmpl-analytics-events, which research contradicted (firebase-event-name-chars) and which this run replaced with analytics-event-names-default-to-platform-limits, written from firebase-event-name-chars and ga4-event-name-40-limit at SHOULD; the template's dotted names it keeps word for word are invalid on Firebase.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The prior quotes only the template table; the Firebase limit and that the MUST rule governs are carried by analytics-event-names-fit-platform-limits and rationale, and the owner's dots-or-underscores question by no part.",
-        "pin": "68484c982b3b2b720c932b90176b07d155421a266105f8dd38dc12236d4a9212"
-      }
-    },
-    {
-      "sentence": "`tmpl-approval-fields`: kept word for word as the template has it, for the owner, who decides whether the template keeps them; no source and no required-field list prescribes them, hence SHOULD.",
-      "follows": "tmpl-approval-fields",
-      "reason": "Restates `tmpl-approval-fields`, which this run's research returned or replaced; it left with that rule.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The prior gives the fields at SHOULD, not that no source or required list prescribes them or that the owner decides; no rule or part carries that.",
-        "pin": "e40796c325b3bde7c8d78a62ab0af4c320e8d167ea8052a4c0f833f14ef3893d"
-      }
-    },
-    {
-      "sentence": "`tmpl-compliance-link-form`: a test assertion names the precise statement it tests (OASIS), and a UUID is unique across space and time (RFC 9562), so a link by UUID survives a check's rename.",
-      "follows": "tmpl-compliance-link-form",
-      "reason": "Restates `tmpl-compliance-link-form`, which this run's research returned or replaced; it left with that rule.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The prior gives the UUID link form, not the OASIS and RFC 9562 reason that a UUID link survives a rename; no rule or part carries it.",
-        "pin": "544129701ef6eedf9145731e87ce37d4d058ff541a8c4586b3b25596bb27d3b5"
-      }
-    },
-    {
-      "sentence": "SHOULD, since a link by rdid still resolves.",
-      "follows": [
-        "tmpl-compliance-link-form"
-      ],
-      "reason": "It gives the strength reason of tmpl-compliance-link-form, which research found unsupported and returned to the team.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The prior states SHOULD, not the reason that a link by rdid still resolves; no rule or part carries it.",
-        "pin": "0006a543f1404a41bdbaa1423984f7ea957f32d488b869adf2fa75eeba71ac9b"
-      }
-    },
-    {
-      "sentence": "States that include every state the component takes, hover and selected among them where they apply, with contrast holding in each.",
-      "follows": "tmpl-states-table",
-      "reason": "Its 'hover and selected among them where they apply' is part of the value of the slot component-state-rows, which tmpl-states-table became and whose value returns to the team (review round 1, 'what a reviewer looks for'). The rest, every state the component takes with contrast holding in each, is carried by the reviewer line on States and by the rules tmpl-states-table and appearance-contrast-in-all-states.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The prior quotes the state table rule, not hover and selected or contrast in each state; those are carried by tmpl-states-table with the component-state-rows slot and appearance-contrast-in-all-states.",
-        "pin": "3a654c3c111bedef5aa78f97f0fa174b4f440c46133fba51c2f033c1ed14a3d4"
-      }
-    },
-    {
-      "sentence": "Frontmatter first, complete, `type: ingredient`, and the H1 equal to the `title`.",
-      "follows": "if-type-field",
-      "reason": "It restates if-type-field ('`type: ingredient`'), if-frontmatter-complete ('complete') and if-title-heading, which this run's research returned or replaced (review round 1, 'what a reviewer looks for': drop it and leave the field list to the ingredient-required-fields slot). Its 'frontmatter first' rests on Jekyll's front-matter page, a source research.json does not list. The H1 check is carried by the reviewer line 'An H1 that is not the same text as the frontmatter `title`', and the fields by the line on ingredient-required-fields.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The prior is if-type-field only; frontmatter first and complete and the H1 equal to the title are carried by if-frontmatter-complete, if-section-order and if-title-heading.",
-        "pin": "e295b3951081e4f63a2116a0c111c87519928e8c616d071c31747bf2c13a3ff3"
-      }
-    },
-    {
-      "sentence": "| `type: ingredient` | JSON Schema `const` | |",
-      "follows": "if-type-field",
-      "reason": "It checks the value of if-type-field, which this run's research returned to the team (review round 1, 'how to keep the rules'), and rests on JSON Schema's `const`, which research.json holds no claim of.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The prior is if-type-field only; checking it with a JSON Schema const is not in it, and no rule or part carries a const check.",
-        "pin": "e004e18a924aca3424f16aa3a2bbd485c2efa2fd527e8077fc1a1412072098b6"
       }
     }
   ],
@@ -2616,6 +2437,50 @@
         "note": "The reason names its evidence (history, or a source or claim research.json lacks or refutes), and that evidence checks out against research.json; the supported remainder is carried by the parts it names.",
         "pin": "738c692b82db2645251f34c876771da82a1cc37504c21084c9dd117856cd43fd"
       }
+    },
+    {
+      "sentence": "`behavioral-requirements-named`: OASIS gives each test assertion a unique identifier that maps it to the statement it tests; a unique name does that for a requirement and its test vectors.",
+      "reason": "It rests on OASIS test assertions, a source research.json holds no claim for, so research leaves its reason unsupported; the practice it explains, a unique name a test can cite, is carried by behavioral-requirements-named on act-required-items and qa-test-assertion-derived-from-requirements."
+    },
+    {
+      "sentence": "SHOULD, since the Committee Note only recommends universal uniqueness.",
+      "reason": "It gives the level reason of the prior behavioral-requirements-named from an OASIS Committee Note, which research.json holds no claim for; the rule's SHOULD now rests on act-required-items and qa-test-assertion-derived-from-requirements, so research leaves this reason unsupported."
+    },
+    {
+      "sentence": "`tmpl-accessibility-min-tap-target` keeps the template's 44×44pt word for word; which default the template should give is the owner's open question.",
+      "reason": "It tells the guideline's own process, an owner's open question about keeping the template's 44x44pt word for word, for a rule this run routed; the practice of per-platform sizes is carried by per-platform-target-sizes."
+    },
+    {
+      "sentence": "`template-carries-test-vectors`: W3C suggests that the template for new proposals carry a section for test assertions, so every new spec starts with a place for them; SHOULD, since W3C gives it as advice.",
+      "reason": "Research returned template-carries-test-vectors unsupported: research.json holds no claim that a template for new proposals carry a test-assertion section, so research leaves the sentence unsupported and no rule of the topic should carry it."
+    },
+    {
+      "sentence": "`tmpl-deep-linking-patterns` keeps the template's table word for word; whether its Apple row should show a universal link is the owner's open question.",
+      "reason": "It tells the guideline's own process, an owner's open question about keeping the template's deep-link table word for word, for a rule this run routed; the practice is carried by deep-links-use-verified-https-links."
+    },
+    {
+      "sentence": "`tmpl-analytics-events`, `analytics-event-names-fit-platform-limits`: the template's table is kept word for word for the owner, who decides whether its names should use dots or underscores; where events go to Firebase Analytics, which accepts only letters, digits and underscores, the MUST rule governs, so `tmpl-analytics-events` is a SHOULD such an ingredient departs from.",
+      "reason": "It tells the guideline's own process (the template's table kept word for word for the owner's decision), and firebase-event-name-chars refutes the template's dotted names; the practice is carried by analytics-event-names-fit-platform-limits and analytics-event-names-default-to-platform-limits."
+    },
+    {
+      "sentence": "`tmpl-approval-fields`: kept word for word as the template has it, for the owner, who decides whether the template keeps them; no source and no required-field list prescribes them, hence SHOULD.",
+      "reason": "It tells the guideline's own process (kept for the owner's decision); research.json's limitations record that no outside source speaks to approval fields, so research leaves the fields unsupported and no rule of the topic should carry them."
+    },
+    {
+      "sentence": "`tmpl-compliance-link-form`: a test assertion names the precise statement it tests (OASIS), and a UUID is unique across space and time (RFC 9562), so a link by UUID survives a check's rename.",
+      "reason": "It rests on OASIS and RFC 9562, sources research.json holds no claim for, and research.json's limitations record that no outside source speaks to the compliance link form; research leaves it unsupported and no rule of the topic should carry it."
+    },
+    {
+      "sentence": "SHOULD, since a link by rdid still resolves.",
+      "reason": "It gives the level reason of tmpl-compliance-link-form, which research.json's limitations record no outside source speaks to; research leaves it unsupported and no rule of the topic should carry it."
+    },
+    {
+      "sentence": "| `type: ingredient` | JSON Schema `const` | |",
+      "reason": "It checks the value of the type field, which research.json's limitations record no outside source speaks to, with JSON Schema's const, which research.json holds no claim for (json-schema-required and json-schema-prefixitems cover required fields and order only); research leaves it unsupported and no rule of the topic should carry it."
+    },
+    {
+      "sentence": "SHOULD, since `## Privacy` is itself optional in `if-section-order`.",
+      "reason": "It gives the level reason of the prior tmpl-privacy-fields from Privacy being optional in the prior if-section-order, whose order is now the team's ingredient-section-order setting; tmpl-privacy-fields' SHOULD now rests on apple-collect-definition and play-encryption-in-transit, and no claim makes Privacy optional, so research leaves this reason unsupported."
     }
   ]
 }

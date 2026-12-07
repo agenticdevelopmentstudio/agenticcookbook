@@ -13,7 +13,7 @@
 - **informative-sections-labelled**: A section that states no requirements MAY be marked non-normative with the line "This section is non-normative." (claims: respec-informative-class, act-change-history-non-normative)
 - **normative-and-informative-distinguished**: An ingredient SHOULD make clear which of its text is normative and which informative, so that a section marked non-normative states no requirement and uses no requirement keyword. (claims: qa-distinguish-normative-informative, qa-avoid-normative-language-informative)
 - **section-structure-machine-checked**: An ingredient's headings and section order MAY be checked by a tool such as a heading-structure lint rule, a custom lint rule or a schema. (claims: md043-heading-list, md043-wildcards, markdownlint-custom-rules, vale-occurrence, vale-script, respec-section-heading-lint, json-schema-required, json-schema-prefixitems)
-- **requirement-keywords-without-section-flagged**: A tool MAY warn when an ingredient uses RFC 2119 keywords but has no Behavioral Requirements section. (claim: respec-rfc2119-no-conformance)
+- **requirement-keywords-without-section-flagged**: A tool MAY warn when an ingredient uses RFC 2119 keywords but has no Behavioral Requirements section, as ReSpec warns when RFC 2119 keywords are present but the conformance section is missing. (claim: respec-rfc2119-no-conformance)
 
 ### Overview
 
