@@ -24,7 +24,7 @@
 - `decision-log-has-an-index`: the log has an index listing every decision, referenced from the documentation's main page.
 - `decision-links-to-its-work`: each record links to the issues and code review that carry it out.
 - `acknowledge-contradicted-decisions`: each record that adjusts an earlier decision includes the previous decision and the reason for the change.
-- `supersede-never-edit-accepted-records`: no accepted record was edited to change its decision; each changed decision is a new record.
+- `supersede-never-edit-accepted-records`: no accepted record was edited to change its decision; each changed decision is a new record, and only the old record's status was updated to point to it.
 - `supersession-links-both-ways`: each superseded record's status marks it superseded and links to its replacement, and each replacement names the record it supersedes.
 - `keep-superseded-records-in-log`: every superseded record is still in the log, marked superseded.
 

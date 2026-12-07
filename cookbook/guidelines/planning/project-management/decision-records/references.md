@@ -18,7 +18,13 @@ This section is informative; every reference below is informative, and none is n
 - The GitHub Blog, *Why write ADRs*: https://github.blog/engineering/architecture-optimization/why-write-adrs
 - PEP 1, *PEP Purpose and Guidelines*: https://peps.python.org/pep-0001/
 - Rust RFC template: https://github.com/rust-lang/rfcs/blob/master/0000-template.md
-- Atlassian, the DACI play and the Decisions blueprint: https://www.atlassian.com/team-playbook/plays/daci, https://confluence.atlassian.com/doc/decisions-blueprint-339739406.html
+- Atlassian, DACI decision template and Decisions blueprint: https://www.atlassian.com/software/confluence/templates/decision, https://confluence.atlassian.com/doc/decisions-blueprint-339739406.html
+- Atlassian, the DACI play: https://www.atlassian.com/team-playbook/plays/daci
+- The GDS Way, *Architecture decisions*: https://gds-way.digital.cabinet-office.gov.uk/standards/architecture-decisions.html
+- Design Practice Repository, *Y-statement ADR template*: https://github.com/socadk/design-practice-repository/blob/master/artifact-templates/DPR-ArchitecturalDecisionRecordYForm.md
+- Thoughtworks Technology Radar, *Lightweight Architecture Decision Records*: https://www.thoughtworks.com/radar/techniques/lightweight-architecture-decision-records
+- Joel Parker Henderson, *Architecture decision record*: https://raw.githubusercontent.com/joelparkerhenderson/architecture-decision-record/main/README.md
+- RFC 7322, *RFC Style Guide*: https://www.rfc-editor.org/rfc/rfc7322.txt
 - GitHub Docs, *Linking a pull request to an issue*: https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue
 - Atlassian Support, *Link work items* (Jira): https://support.atlassian.com/jira-software-cloud/docs/link-issues/
 - *The Scrum Guide*: https://scrumguides.org/scrum-guide.html
