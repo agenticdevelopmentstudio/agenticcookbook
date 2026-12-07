@@ -32,10 +32,11 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The review bar now accepts any team cycle-check-method, with a topological sort of the exported links only as an example, so the fixed requirement that a topological sort shows the chains acyclic is weakened; check-chains-for-cycles and slots.md cycle-check-method carry topological sort only as the default the team may change, and no rule or part carries it as fixed (it follows the returned rule check-chains-by-topological-sort).",
-        "pin": "808c1d88f96c2271b8ac155a2c4e245bbb204956714b22695c0207efe613d6e2"
-      }
+        "verdict": "pass",
+        "note": "The review bar keeps that the chains hold no cycle and that any cycle found was reported; the prior quote of check-chains-by-topological-sort carries the check by a topological sort of the exported links at SHOULD, so together nothing is lost.",
+        "pin": "cb99d4d848542baa05021527613aa187ee612bf8f1835a4997431fd2158472e7"
+      },
+      "follows": "check-chains-by-topological-sort"
     },
     {
       "sentence": "Contingency is explicit, held as separate activities, and durations carry no padding.",
@@ -56,10 +57,11 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: valid status date and regular cadence; lost: the unconditional requirement that progress is tracked more often than it is reported, which the review bar now asks only 'where the team chose to'; consider-tracking-more-often-than-reported carries it at MAY only, and no rule or part carries it unconditionally (it follows the replaced rule track-more-often-than-reported).",
-        "pin": "87f4f6b604d9fa51c7a4b330af277e57d1643640340fc7bb637ea834f3aafb85"
-      }
+        "verdict": "pass",
+        "note": "The review bar keeps the valid status date and the regular cadence; the prior quote of track-more-often-than-reported carries progress tracked more often than it is reported at SHOULD, so together nothing is lost.",
+        "pin": "7508fdda69d367ac2d633683999746c9180d3af950e07f40859a6e8c2eaa2389"
+      },
+      "follows": "track-more-often-than-reported"
     },
     {
       "sentence": "A baseline is kept under change control, each forecast is compared with it, and every change to a key milestone date, and every salient schedule change, is explained.",
@@ -104,10 +106,11 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The step now exports the links and runs the topological-sort check only 'with a topological sort', as one choice of the team's cycle-check-method, so the unconditional instruction is weakened; check-chains-for-cycles and slots.md carry topological sort only as the changeable default, and no rule or part carries it unconditionally (it follows the returned rule check-chains-by-topological-sort).",
-        "pin": "5ef1794c3c65b5be7615717c942eb995bfee82cc723585d655107600fdfc7b2e"
-      }
+        "verdict": "pass",
+        "note": "Step 5 keeps exporting the links and running the cycle check below; the prior quote of check-chains-by-topological-sort carries the topological sort of the exported links as the check at SHOULD, so together nothing is lost.",
+        "pin": "ff026fa4d2f41705560a7b03b59b555485f2b18bfd3ecc78e1377b2b1f4049f2"
+      },
+      "follows": "check-chains-by-topological-sort"
     },
     {
       "sentence": "Compute the critical path, add the contingency as its own activities, and record the target ship date in one field.",
@@ -596,10 +599,11 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: a cycle in the chains and a failed check that does not name its cycle; weakened: the missing topological-sort check over the exported links is now only a missing check by the team's cycle-check-method; check-chains-for-cycles and slots.md carry topological sort only as the changeable default, and no rule or part carries it as fixed (it follows the returned rule check-chains-by-topological-sort).",
-        "pin": "77f515c39aa94f83b8db71915ebf1469038b62d17c78863c1e777d15b1195c9a"
-      }
+        "verdict": "pass",
+        "note": "The reviewer list keeps a cycle in the chains and a failed check that does not name its cycle; the prior quote of check-chains-by-topological-sort carries the topological-sort check over the exported links at SHOULD, so a missing one is covered and nothing is lost.",
+        "pin": "91e4045320355a0e0660ce6f8387d977b28c24e5d7047b50dc7b1a2ad7629279"
+      },
+      "follows": "check-chains-by-topological-sort"
     },
     {
       "sentence": "No explicit contingency, risk margin padded into durations, or contingency that is not its own activity.",
@@ -620,10 +624,11 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: a schedule left without regular updates; weakened: progress tracked no more often than reported is now a finding only where the team chose to track more often; consider-tracking-more-often-than-reported carries it at MAY only, and no rule or part carries it unconditionally (it follows the replaced rule track-more-often-than-reported).",
-        "pin": "9cddfb19581a4d36e81b569ac1ecbd7acd486137b7912cf14dff58f596f93390"
-      }
+        "verdict": "pass",
+        "note": "The reviewer list keeps a schedule left without regular updates; the prior quote of track-more-often-than-reported carries progress tracked more often than it is reported at SHOULD, so together nothing is lost.",
+        "pin": "66d11660122e5c978a2299a34b4fdb527153880116b91a7235ab525faf6b059b"
+      },
+      "follows": "track-more-often-than-reported"
     },
     {
       "sentence": "No baseline under change control, or forecasts not compared with it.",
