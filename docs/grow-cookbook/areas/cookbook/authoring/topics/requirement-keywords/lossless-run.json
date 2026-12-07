@@ -1,0 +1,567 @@
+{
+  "folder": "cookbook/guidelines/cookbook/authoring/requirement-keywords",
+  "base": "b4b0dac67452d9cbce20f757133c7d0043293b2a",
+  "draft": false,
+  "copies": [],
+  "checked": 106,
+  "missing": [],
+  "failures": [
+    {
+      "sentence": "`should-is-recommendation`: every deviation from a SHOULD or SHOULD NOT was made only after its implications were weighed",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "weigh-before-deviating-from-should",
+        "weigh-before-doing-what-should-not-advises"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "weigh-before-deviating-from-should keeps weighing before deviating from a SHOULD at MUST, but weighing before deviating from a SHOULD NOT, which this MUST rule's build line required, is now only a SHOULD (weigh-before-doing-what-should-not-advises, what-a-reviewer-looks-for); no rule or part of the artifact carries it at MUST.",
+        "pin": "3d0f831c608e97b32bd7cf2899d647bed20ff09434239ecfc483548733287fd6"
+      },
+      "reason": "judged fail by independent judge (opus): weigh-before-deviating-from-should keeps weighing before deviating from a SHOULD at MUST, but weighing before deviating from a SHOULD NOT, which this MUST rule's build line required, is now only a SHOULD (weigh-before-doing-what-should-not-advises, what-a-reviewer-looks-for); no rule or part of the artifact carries it at MUST."
+    },
+    {
+      "sentence": "**should-is-recommendation**: A builder or reviewer MUST treat a rule's SHOULD as a recommendation, a preferred but not obligatory course, and its SHOULD NOT as a negative recommendation, a course deprecated but not prohibited; valid reasons to deviate can exist, and a builder who deviates MUST first understand and carefully weigh the full implications. (claims: rfc2119-should-recommendation, rfc2119-should-not-recommendation, iso-should-preferred)",
+      "to": [
+        "should-is-recommendation",
+        "weigh-before-deviating-from-should"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "should-is-recommendation keeps the treatment of SHOULD and SHOULD NOT and weigh-before-deviating-from-should keeps weighing before deviating from a SHOULD at MUST, but the MUST to weigh before deviating from a SHOULD NOT is weakened to SHOULD in weigh-before-doing-what-should-not-advises (also what-a-reviewer-looks-for); no rule or part carries it at MUST.",
+        "pin": "247b73311c38e291dc5bd81802b960428837ee5b8e4263e83839d75918096b4b"
+      },
+      "reason": "judged fail by independent judge (opus): should-is-recommendation keeps the treatment of SHOULD and SHOULD NOT and weigh-before-deviating-from-should keeps weighing before deviating from a SHOULD at MUST, but the MUST to weigh before deviating from a SHOULD NOT is weakened to SHOULD in weigh-before-doing-what-should-not-advises (also what-a-reviewer-looks-for); no rule or part carries it at MUST."
+    },
+    {
+      "sentence": "**no-mixed-case-negation-or-may-not**: A rule SHOULD NOT pair an uppercase keyword with a lowercase not, as in 'MUST not', and SHOULD NOT write 'MAY NOT', which is not a keyword and cannot express a prohibition; a prohibition is written MUST NOT. (claims: idnits-mixed-case-not, idnits-may-not, oasis-may-not-not-keyword, iso-no-may-not)",
+      "to": [
+        "no-mixed-case-negation",
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "no-mixed-case-negation keeps the SHOULD NOT on 'MUST not' and that a prohibition is written MUST NOT, and what-a-reviewer-looks-for checks for no 'MAY NOT', but the reason that 'MAY NOT' is not a keyword and cannot express a prohibition is in neither target; no-may-not-for-prohibition carries it (examples also marks MAY NOT as not a keyword).",
+        "pin": "d5c6055936c0ab6664b8781094ce3b11bc31644dcf5312b0a7253d9364a21424"
+      },
+      "reason": "judged fail by independent judge (opus): no-mixed-case-negation keeps the SHOULD NOT on 'MUST not' and that a prohibition is written MUST NOT, and what-a-reviewer-looks-for checks for no 'MAY NOT', but the reason that 'MAY NOT' is not a keyword and cannot express a prohibition is in neither target; no-may-not-for-prohibition carries it (examples also marks MAY NOT as not a keyword)."
+    }
+  ],
+  "obsolete": [],
+  "moved": [
+    {
+      "sentence": "`keywords-meaningful-only-in-uppercase`: every keyword meant to carry its BCP 14 meaning is uppercase, unless the document declares another convention",
+      "to": [
+        "keywords-meaningful-only-in-uppercase"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "keywords-meaningful-only-in-uppercase keeps that only the uppercase form carries the BCP 14 meaning unless the document declares another convention, at MUST.",
+        "pin": "5e2ca92aa46dc964f891f72f192eee5aa08b8aca4eb26b96c484b55d084603c4"
+      }
+    },
+    {
+      "sentence": "`use-core-keyword-subset`: rules use MUST, MUST NOT, SHOULD, SHOULD NOT and MAY, and MUST rather than SHALL",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The use-core-keyword-subset build-bar line keeps the five keywords and MUST rather than SHALL.",
+        "pin": "6da7a7ef0c570ba821c6de8c63ea21785d079d6c258eca27ef7238a36010c2fe"
+      }
+    },
+    {
+      "sentence": "`no-mixed-case-negation-or-may-not`: no rule writes 'MUST not' or 'MAY NOT'",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for checks, as a SHOULD rule, for no 'MUST not' and no 'MAY NOT'.",
+        "pin": "3d19425cc883608e609873ff8e3bf772890ef653486d03a57f2ff4dd55e15dcd"
+      }
+    },
+    {
+      "sentence": "`one-keyword-set-never-mixed`: the artifact uses one keyword set and never mixes 'must' and 'shall'",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The use-core-keyword-subset build-bar line keeps one keyword set and never mixing 'must' and 'shall'.",
+        "pin": "eb634f86126620019cf251c9a92ef1f22953f7980aa375833e4940416b43c7c2"
+      }
+    },
+    {
+      "sentence": "Every MUST rule is kept, with no exception: `gf-rfc-keywords`, `gf-rfc-keywords-uppercase`, `use-rfc-2119-keywords-for-behavioral-requirements`, `rule-uses-rfc-2119-keywords`, `must-is-absolute-requirement`, `should-is-recommendation`, `may-is-optional-behavior`, `follow-must-address-should-checks`, `approve-on-zero-fail`, `keywords-meaningful-only-in-uppercase`",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "follows": [
+        "gf-rfc-keywords",
+        "gf-rfc-keywords-uppercase",
+        "use-rfc-2119-keywords-for-behavioral-requirements",
+        "rule-uses-rfc-2119-keywords",
+        "follow-must-address-should-checks",
+        "approve-on-zero-fail"
+      ],
+      "routed": {
+        "approve-on-zero-fail": "replaced",
+        "follow-must-address-should-checks": "replaced",
+        "gf-rfc-keywords": "replaced",
+        "gf-rfc-keywords-uppercase": "returned",
+        "rule-uses-rfc-2119-keywords": "replaced",
+        "use-rfc-2119-keywords-for-behavioral-requirements": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps 'Every MUST rule is kept, with no exception', which covers the listed rules still at MUST; the listed rules that were replaced or returned are carried by their prior quotes.",
+        "pin": "33f52d9cf109b3a4e6eb8909f8e4603e6069ec05dcc8f73251c1945b7907f018"
+      }
+    },
+    {
+      "sentence": "Every SHOULD rule was checked, and is kept or the change says why not: `lowercase-keyword-in-rule-text-flagged`, `state-the-keyword-interpretation`, `state-how-keywordless-text-is-read`, `no-keywords-in-non-normative-text`, `keyword-sets-finding-severity`, `warn-findings-do-not-block`, `one-keyword-per-requirement`, `use-core-keyword-subset`, `no-mixed-case-negation-or-may-not`, `one-keyword-set-never-mixed`, `keywords-only-where-required`",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-complete-review-must-establish lists every named SHOULD rule (the old merged rules under their aliases no-mixed-case-negation, no-may-not-for-prohibition and use-core-keyword-subset) as checked and kept or explained.",
+        "pin": "853b11808bdcda18d8f32f65de73fe1f7be3bb9a4ce08d755bf781aed085e0cb"
+      }
+    },
+    {
+      "sentence": "`no-keywords-in-non-normative-text`: the W3C QA Framework, the W3C Manual of Style, WHATWG Infra and ETSI keep requirement language out of informative text.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps that the W3C QA Framework, Manual of Style and WHATWG Infra keep requirement language out of informative text; ETSI, no longer in the research, is the only name gone.",
+        "pin": "cc5e532e6cf3386792470571972f80a66eb7efe3de26740b5a0c624d70eacd59"
+      }
+    },
+    {
+      "sentence": "`keyword-sets-finding-severity`, `warn-findings-do-not-block`, `approve-on-zero-fail`: Vale, ESLint, markdownlint, SARIF, Bikeshed and GitHub code scanning all separate errors from warnings, and by default only errors fail a run.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps that the lint tools separate errors from warnings and by default only errors fail a run; Bikeshed's error levels are no longer in the research.",
+        "pin": "f56f58282b371dc1e8f12b786e6a9ad8bb3edfbbc521ce9f6b7ef97595a842de"
+      }
+    },
+    {
+      "sentence": "`one-keyword-per-requirement`, `use-core-keyword-subset`, `no-mixed-case-negation-or-may-not`, `one-keyword-set-never-mixed`: the W3C QA Framework, WHATWG Infra, IETF idnits, OASIS and ISO/IEC each narrow the forms a requirement can take so that it reads one way.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps that the QA Framework, WHATWG Infra and ISO/IEC narrow the forms of a requirement so it reads one way; idnits and OASIS left with their retired sources.",
+        "pin": "cec27ced1d89aa354a345cdca7ff1509688ff05ce052f96e93bb6f31c1bf0e55"
+      }
+    },
+    {
+      "sentence": "**must-is-absolute-requirement**: A builder or reviewer MUST treat a rule's MUST as an absolute requirement and its MUST NOT as an absolute prohibition, from which no deviation is permitted. (claims: rfc2119-must-absolute-requirement, rfc2119-must-not-absolute-prohibition, iso-shall-requirement)",
+      "to": [
+        "must-is-absolute-requirement"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "must-is-absolute-requirement is unchanged in text and level.",
+        "pin": "1e7647a12077dc53396c59da69cab0f648a1209e74e945a3aeb5ebf3c5241ddd"
+      }
+    },
+    {
+      "sentence": "**may-is-optional-behavior**: A builder or reviewer MUST treat a rule's MAY as marking an item RFC 2119 calls 'truly optional': a course of action permitted, not obligatory. (claims: rfc2119-may-truly-optional, iso-may-permission)",
+      "to": [
+        "may-is-optional-behavior"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "may-is-optional-behavior is unchanged in text and level.",
+        "pin": "74f6a68e4a99688b588a2c4a54f05272a0ca9348567d562018d4828f019d0654"
+      }
+    },
+    {
+      "sentence": "**keywords-meaningful-only-in-uppercase**: Where the cookbook follows BCP 14 as RFC 8174 states it, a reader MUST take only the UPPERCASE form of a keyword as carrying its defined meaning; the same word not capitalized has its normal English meaning and states no requirement, so changing a keyword's case is a material change to the requirement.",
+      "to": [
+        "keywords-meaningful-only-in-uppercase"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "keywords-meaningful-only-in-uppercase keeps the MUST, the RFC 8174 condition, the normal English meaning of lowercase and the case change being material.",
+        "pin": "7f50f3203998f22d538e932d9f0b70298e5fd423fb6a2948609902ed49e179ab"
+      }
+    },
+    {
+      "sentence": "A document that declares a different convention, as WHATWG Infra's willful violation of RFC 8174 gives the lowercase forms the same meaning, is read by its declaration. (claims: uppercase-only-meaning, lowercase-has-normal-english-meaning, oasis-uppercase-only, oasis-case-change-is-material, infra-willful-violation, infra-lowercase-equivalent)",
+      "to": [
+        "keywords-meaningful-only-in-uppercase"
+      ],
+      "verbatim": true
+    },
+    {
+      "sentence": "**lowercase-keyword-in-rule-text-flagged**: Where only UPPERCASE keywords carry meaning, the linter SHOULD flag a keyword word written in lowercase in a named rule's text for manual review, since a document rarely avoids every ordinary-sense use, a keyword used in its ordinary sense is an editorial error to reword, and fixing it by changing its case changes the requirement. (claims: sperberg-mcqueen-lowercase-misuse, fantasai-lowercase-misuse-is-editorial-error, oasis-case-change-is-material, bikeshed-accidental-2119, caceres-respec-defaults-bcp14, lint-unmarked-keyword-usage, eslint-warn-for-uncertain)",
+      "to": [
+        "lowercase-keyword-in-rule-text-flagged"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "lowercase-keyword-in-rule-text-flagged is unchanged in text, condition, level and reasons.",
+        "pin": "762c425ea92f26fc8064b7c36b38d5af8ce36f03f3ac08185696b5477abbb894"
+      }
+    },
+    {
+      "sentence": "**state-the-keyword-interpretation**: A document that uses the keywords SHOULD state their interpretation near its beginning, either by citing RFC 2119 with the BCP 14 boilerplate, which names the keywords and says they carry that meaning only in all capitals, or by specifying its own interpretation, as Bikeshed's generated conformance text declares its keywords are not in uppercase; a linter SHOULD warn when keywords are present and that statement is missing. (claims: state-the-interpretation, bcp14-boilerplate, idnits-boilerplate-check, respec-conformance-boilerplate, respec-warns-missing-conformance, bikeshed-lowercase-for-readability)",
+      "to": [
+        "state-the-keyword-interpretation",
+        "missing-interpretation-warned"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "state-the-keyword-interpretation keeps the SHOULD with both ways of stating it, and missing-interpretation-warned keeps the linter SHOULD warn.",
+        "pin": "4cf75208d65b075c6a8abf5565b52a37c68fc20d6abe17ee4564f70461488432"
+      }
+    },
+    {
+      "sentence": "**state-how-keywordless-text-is-read**: A document SHOULD state its requirements in one consistent style and tell readers which styles it uses and how to tell them apart, because normative text does not need a keyword: an 'is' statement or an algorithm step can be MUST-equivalent, and everything outside assertions, diagrams, examples and notes can be normative. (claims: qa-consistent-style-explain, keywords-not-required-for-normative-text, infra-no-keywords-in-non-normative, tab-keywordless-must-equivalent)",
+      "to": [
+        "state-how-keywordless-text-is-read",
+        "keep-one-requirement-style"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "state-how-keywordless-text-is-read keeps telling readers the styles with the full reason, and keep-one-requirement-style keeps one consistent style, both at SHOULD.",
+        "pin": "e878be6f55d413d398f64fdf4f2e9a80a37c3ba7d10152138759676c1e926007"
+      }
+    },
+    {
+      "sentence": "**no-keywords-in-non-normative-text**: Informative content, such as examples, notes and sections marked informative, SHOULD NOT use the keywords in any case; requirements belong only in normative text, and a linter MAY flag a keyword found in a non-normative section. (claims: qa-no-normative-language-in-informative, w3c-mos-no-keywords-informative, infra-lowercase-equivalent, etsi-requirements-only-normative, bikeshed-accidental-2119)",
+      "to": [
+        "no-keywords-in-non-normative-text",
+        "non-normative-keyword-flagged"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "no-keywords-in-non-normative-text keeps the SHOULD NOT in any case with its reason, and non-normative-keyword-flagged keeps the linter MAY.",
+        "pin": "7bb16439df680e842f51b345b11a209037882b69cdc1a990c8d027480d78f51d"
+      }
+    },
+    {
+      "sentence": "The level stays configurable per check. (claims: rfc2119-must-absolute-requirement, rfc2119-should-recommendation, rfc2119-may-truly-optional, qa-conformance-classes-by-level, sarif-error-level, sarif-warning-level, sarif-note-level, eslint-warn-for-uncertain, markdownlint-error-or-warning, respec-lint-severity, bikeshed-error-levels)",
+      "to": [
+        "keyword-sets-finding-severity"
+      ],
+      "verbatim": true
+    },
+    {
+      "sentence": "**warn-findings-do-not-block**: By default WARN findings SHOULD NOT fail a lint run or block approval; only FAIL findings do. (claims: vale-only-errors-nonzero, vale-minalertlevel-ci, eslint-warn-no-exit-code, eslint-max-warnings, markdownlint-cli2-exit-codes, github-check-fails-on-error, github-ruleset-blocks-merge, bikeshed-die-on-default-fatal)",
+      "to": [
+        "warn-findings-do-not-block"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "warn-findings-do-not-block is unchanged in text and level.",
+        "pin": "5a5c3392dfd939ff132d060a6817545a7d4f7106701cc0d58876bd591ce13c70"
+      }
+    },
+    {
+      "sentence": "**one-keyword-per-requirement**: Each requirement SHOULD take the form subject, one keyword, operation, in the active form 'X MUST do Y' rather than the passive 'X MUST be Y'. (claims: qa-subject-keyword-operation, w3c-wiki-active-form)",
+      "to": [
+        "one-keyword-per-requirement"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "one-keyword-per-requirement keeps the subject, keyword, operation form in the active voice at SHOULD.",
+        "pin": "d27ba7e6a55e5795d6d1442840e82b6c1e551f2a4480932765565667e51e0a7d"
+      }
+    },
+    {
+      "sentence": "**use-core-keyword-subset**: Rules SHOULD limit themselves to MUST, MUST NOT, SHOULD, SHOULD NOT (the negative form of SHOULD) and MAY, using MUST rather than SHALL. (claims: infra-core-subset, rfc2119-should-not-recommendation, plainlanguage-must-not-shall)",
+      "to": [
+        "use-core-keyword-subset",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "use-core-keyword-subset keeps the five RFC 2119 keywords and the absolute-requirement keyword over 'shall' at SHOULD, and the build-bar line names them and SHOULD NOT as the negative form of SHOULD.",
+        "pin": "3b63ef36f178b75f1289155a9dc09bcbea9207035796b59e7f34c06905a23b90"
+      }
+    },
+    {
+      "sentence": "**one-keyword-set-never-mixed**: An artifact SHOULD use one keyword set, the RFC 2119 set or the ISO/IEC verbal forms, and never mix the two, nor use 'must' and 'shall' together; the ISO/IEC forms are keywords by definition rather than typography, and work without capitals only because those verbs are never used in non-standard senses. (claims: oasis-never-mix-keyword-sets, iso-no-must-for-shall, plainlanguage-must-not-shall, oasis-iso-keywords-by-definition, sperberg-mcqueen-iso-avoids-nonstandard-senses)",
+      "to": [
+        "use-core-keyword-subset",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "use-core-keyword-subset keeps one keyword set (now narrowed to RFC 2119, a stronger choice), never mixing ISO/IEC verbs or 'must' with 'shall', and its reason, with the rationale, keeps why the ISO/IEC forms work without capitals.",
+        "pin": "29defd202a32a8ab3685fa3c9d4aa3f3dae58041d383ec1316aa4bd9452ba518"
+      }
+    },
+    {
+      "sentence": "Sources differ on formatting beyond case: the W3C Manual of Style asks for an em element with the rfc2119 class, and a spec editor recommends dropping that requirement. (claims: keywords-used-sparingly, sperberg-mcqueen-focus-attention, keywords-make-requirements-easy-to-spot, w3c-mos-uppercase-em, tab-drop-formatting-requirement, fantasai-styling-requirement)",
+      "to": [
+        "keywords-only-where-required"
+      ],
+      "verbatim": true
+    },
+    {
+      "sentence": "Checks that every requirement carries an RFC 2119 keyword, written in UPPERCASE where it is used normatively, since only the UPPERCASE form carries its defined meaning and bold adds none; that each keyword is read as RFC 2119 defines it; and that `/approve-artifact` stamps approval only at zero FAIL findings.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "follows": [
+        "gf-rfc-keywords",
+        "gf-rfc-keywords-uppercase",
+        "approve-on-zero-fail"
+      ],
+      "routed": {
+        "approve-on-zero-fail": "replaced",
+        "gf-rfc-keywords": "replaced",
+        "gf-rfc-keywords-uppercase": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps reading each keyword as RFC 2119 defines it, uppercase-only meaning with bold adding none, and zero-FAIL approval; the keyword-on-every-requirement and uppercase checks are carried by the prior quotes of gf-rfc-keywords and gf-rfc-keywords-uppercase.",
+        "pin": "58261797824242cc2af78dec04abe8f684ebea793e175891bd440e48dd6494a5"
+      }
+    },
+    {
+      "sentence": "For each SHOULD rule, checks whether the change keeps it or states why it skips it: the form subject, keyword, operation; the stated keyword interpretation; keywords kept out of informative text; one keyword set, with no 'MUST not' or 'MAY NOT'; and lint severity taken from the keyword.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps each listed SHOULD check: subject-keyword-operation form, stated interpretation, keywords out of informative text, one keyword set with no 'MUST not' or 'MAY NOT', and severity from the keyword.",
+        "pin": "05199273fb803b5674843d0b39244f611780b329b878dba902ecf42d8f1e2f96"
+      }
+    }
+  ],
+  "unused": [],
+  "returned": [
+    {
+      "sentence": "**gf-rfc-keywords-uppercase**: Keywords MUST be written in UPPERCASE when used normatively; bold adds no meaning, so a bold lowercase keyword states no requirement. (claims: uppercase-only-meaning, oasis-uppercase-only, oasis-case-change-is-material)",
+      "rule": "gf-rfc-keywords-uppercase"
+    }
+  ],
+  "replaced": [
+    {
+      "sentence": "**gf-rfc-keywords**: Requirements within the guideline MUST use RFC 2119 keywords (MUST, MUST NOT, SHOULD, SHOULD NOT, MAY) to indicate obligation levels. (claim: gf-rfc-keywords-prior)",
+      "rule": "gf-rfc-keywords",
+      "by": "gf-rfc-keywords"
+    },
+    {
+      "sentence": "**use-rfc-2119-keywords-for-behavioral-requirements**: An artifact MUST follow this convention: Use RFC 2119 keywords for all behavioral requirements: MUST, MUST NOT, SHOULD, SHOULD NOT and MAY. (claim: use-rfc-2119-keywords-for-behavioral-requirements-prior)",
+      "rule": "use-rfc-2119-keywords-for-behavioral-requirements",
+      "by": "gf-rfc-keywords"
+    },
+    {
+      "sentence": "**rule-uses-rfc-2119-keywords**: **Use RFC 2119 keywords** for requirements \u2014 MUST, MUST NOT, SHOULD, SHOULD NOT, MAY. (claim: rule-uses-rfc-2119-keywords-prior)",
+      "rule": "rule-uses-rfc-2119-keywords",
+      "by": "gf-rfc-keywords"
+    },
+    {
+      "sentence": "**follow-must-address-should-checks**: A builder or reviewer MUST follow every MUST check, and MUST address every SHOULD check unless there is a documented reason to skip it. (claims: rfc2119-must-absolute-requirement, rfc2119-should-recommendation, qa-indicate-levels, qa-conformance-classes-by-level)",
+      "rule": "follow-must-address-should-checks",
+      "by": "follow-must-address-should-checks"
+    },
+    {
+      "sentence": "**approve-on-zero-fail**: `/approve-artifact` MUST run `/lint-artifact` on a cookbook artifact and stamp the frontmatter with approval metadata only when it passes with zero FAIL findings; when it fails, it MUST report the issues and MUST NOT approve. (claims: vale-only-errors-nonzero, eslint-error-for-ci, github-check-fails-on-error, bikeshed-die-on)",
+      "rule": "approve-on-zero-fail",
+      "by": "approve-on-zero-fail"
+    }
+  ],
+  "retired": [
+    {
+      "sentence": "[W3C wiki: RfcKeywords](https://www.w3.org/wiki/RfcKeywords)",
+      "url": "https://www.w3.org/wiki/RfcKeywords"
+    },
+    {
+      "sentence": "[OASIS: Keyword Guidelines for OASIS Specifications and Standards](https://www.oasis-open.org/?p=3585)",
+      "url": "https://www.oasis-open.org/?p=3585"
+    },
+    {
+      "sentence": "[ETSI: What about requirements in ETSI deliverables?](https://portal.etsi.org/Services/editHelp/Search/FAQs/Requirements)",
+      "url": "https://portal.etsi.org/Services/editHelp/Search/FAQs/Requirements"
+    },
+    {
+      "sentence": "[plainlanguage.gov: Shall and must](https://raw.githubusercontent.com/GSA/plainlanguage.gov/main/_pages/guidelines/conversational/shall-and-must.md)",
+      "url": "https://raw.githubusercontent.com/GSA/plainlanguage.gov/main/_pages/guidelines/conversational/shall-and-must.md"
+    },
+    {
+      "sentence": "[fantasai: RFC2119 Styling (spec-prod 0016)](https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0016.html)",
+      "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0016.html"
+    },
+    {
+      "sentence": "[Marcos Caceres: Re: RFC2119 Styling (spec-prod 0024)](https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0024.html)",
+      "url": "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0024.html"
+    },
+    {
+      "sentence": "[ReSpec documentation](https://respec.org/docs/)",
+      "url": "https://respec.org/docs/"
+    },
+    {
+      "sentence": "[IETF idnits](https://raw.githubusercontent.com/ietf-tools/idnits/main/idnits)",
+      "url": "https://raw.githubusercontent.com/ietf-tools/idnits/main/idnits"
+    },
+    {
+      "sentence": "[Vale: Styles](https://vale.sh/docs/styles)",
+      "url": "https://vale.sh/docs/styles"
+    },
+    {
+      "sentence": "[Vale: MinAlertLevel](https://vale.sh/docs/keys/minalertlevel)",
+      "url": "https://vale.sh/docs/keys/minalertlevel"
+    },
+    {
+      "sentence": "[markdownlint](https://github.com/DavidAnson/markdownlint)",
+      "url": "https://github.com/DavidAnson/markdownlint"
+    },
+    {
+      "sentence": "[markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2)",
+      "url": "https://github.com/DavidAnson/markdownlint-cli2"
+    },
+    {
+      "sentence": "[GitHub: Triaging code scanning alerts in pull requests](https://docs.github.com/en/code-security/code-scanning/managing-code-scanning-alerts/triaging-code-scanning-alerts-in-pull-requests)",
+      "url": "https://docs.github.com/en/code-security/code-scanning/managing-code-scanning-alerts/triaging-code-scanning-alerts-in-pull-requests"
+    },
+    {
+      "sentence": "[GitHub: Editing your configuration of default setup](https://docs.github.com/en/code-security/code-scanning/managing-your-code-scanning-configuration/editing-your-configuration-of-default-setup)",
+      "url": "https://docs.github.com/en/code-security/code-scanning/managing-your-code-scanning-configuration/editing-your-configuration-of-default-setup"
+    }
+  ],
+  "follows": [
+    {
+      "sentence": "`gf-rfc-keywords`: every requirement in the guideline uses one of MUST, MUST NOT, SHOULD, SHOULD NOT or MAY",
+      "follows": "gf-rfc-keywords",
+      "reason": "The build-bar line of gf-rfc-keywords, which research contradicted and replaced; it restates only that rule's prior text.",
+      "routed": {
+        "gf-rfc-keywords": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The line says nothing beyond gf-rfc-keywords' prior quote that requirements in the guideline MUST use the five RFC 2119 keywords.",
+        "pin": "f9c65b7cfb447139d950fc4f321c750323d4056a2f0fa73715643c68e294ab36"
+      }
+    },
+    {
+      "sentence": "`gf-rfc-keywords-uppercase`: every keyword used normatively is written in UPPERCASE",
+      "follows": "gf-rfc-keywords-uppercase",
+      "reason": "The build-bar line of gf-rfc-keywords-uppercase, which became the slot keyword-case-convention; it restates only that rule's prior value, returned as the team's setting.",
+      "routed": {
+        "gf-rfc-keywords-uppercase": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The line says nothing beyond gf-rfc-keywords-uppercase's prior quote that keywords MUST be uppercase when used normatively.",
+        "pin": "0cbca3065d3586f1912240cfd8430a370104f6e092d8ab749b5fc88a156c8c20"
+      }
+    },
+    {
+      "sentence": "`use-rfc-2119-keywords-for-behavioral-requirements`: every behavioral requirement uses an RFC 2119 keyword",
+      "follows": "use-rfc-2119-keywords-for-behavioral-requirements",
+      "reason": "The build-bar line of use-rfc-2119-keywords-for-behavioral-requirements, which research contradicted and gf-rfc-keywords replaced; it restates only that rule's prior text.",
+      "routed": {
+        "use-rfc-2119-keywords-for-behavioral-requirements": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The line says nothing beyond the prior quote that every behavioral requirement MUST use an RFC 2119 keyword.",
+        "pin": "367563b6911e8e89b54cf99e444d44a8c4fca506fcf023dc4d72c1bc4e3ab5cf"
+      }
+    },
+    {
+      "sentence": "`rule-uses-rfc-2119-keywords`: every rule states its requirement with MUST, MUST NOT, SHOULD, SHOULD NOT or MAY",
+      "follows": "rule-uses-rfc-2119-keywords",
+      "reason": "The build-bar line of rule-uses-rfc-2119-keywords, which research contradicted and gf-rfc-keywords replaced; it restates only that rule's prior text.",
+      "routed": {
+        "rule-uses-rfc-2119-keywords": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The line says nothing beyond the prior quote to use the five RFC 2119 keywords for requirements.",
+        "pin": "44c12cb6af6273f97ca9fdc40167116ea9f21b7f2996dcce6681df025076a4c4"
+      }
+    },
+    {
+      "sentence": "`follow-must-address-should-checks`: every MUST check is followed, and every SHOULD check is addressed or skipped with a documented reason",
+      "follows": "follow-must-address-should-checks",
+      "reason": "The build-bar line of follow-must-address-should-checks, which research contradicted and replaced; it restates only that rule's prior text.",
+      "routed": {
+        "follow-must-address-should-checks": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The line says nothing beyond the prior quote that every MUST check is followed and every SHOULD check addressed unless a documented reason skips it.",
+        "pin": "f738990b411c0ad92b2c1eb78f0e5bee4c0a477c59064bc7d90acb4cd41ba997"
+      }
+    },
+    {
+      "sentence": "`approve-on-zero-fail`: approval metadata is stamped only after `/lint-artifact` reports zero FAIL findings, and a failing run reports its issues without approving",
+      "follows": "approve-on-zero-fail",
+      "reason": "The build-bar line of approve-on-zero-fail, which research contradicted and replaced; it restates only that rule's prior text.",
+      "routed": {
+        "approve-on-zero-fail": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The line says nothing beyond approve-on-zero-fail's prior quote: stamp only at zero FAIL findings, and report the issues without approving on failure.",
+        "pin": "3e2c50410043d513e7b7edad760d255967c50e0e626e9956b1080e142885ed79"
+      }
+    }
+  ],
+  "dropped": [],
+  "counts": {
+    "verbatim": 3,
+    "reworded_judged": 22,
+    "reworded_unjudged": 0,
+    "judged_fail": 3,
+    "stale": 0,
+    "obsolete_judged": 0,
+    "obsolete_unjudged": 0,
+    "returned": 1,
+    "replaced": 5,
+    "retired": 14,
+    "follows_judged": 6,
+    "follows_unjudged": 0,
+    "dropped_judged": 0,
+    "dropped_unjudged": 0
+  }
+}
