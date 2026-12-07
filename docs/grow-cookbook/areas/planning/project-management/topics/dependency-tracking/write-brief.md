@@ -214,3 +214,13 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
     - (4) The last tool bullet: "No tracker gives a dependency its own owner, need-by date or status". No claim says this. The research says only that the health set applies to projects (the trust basis of tracker-health-on-track-at-risk-off-track).
     - (5) Four reference URLs that are not research sources and that no claim cites: https://framework.scaledagile.com/pi-objectives/, https://kanbanguides.org/english/, https://prince2.wiki/Manage_by_exception and https://support.atlassian.com/jira-software-cloud/docs/configure-dependencies-in-jira-for-advanced-roadmaps/. They appear both in `meta.references` and in the matching `references.md` entries (Scaled Agile *PI Objectives*, the Kanban Guide's `english/` link, the first PRINCE2 Wiki link, and the Jira Plans configure page).
     - Fix: remove (1), (3) and (4). Cut (2) down to what jira-plans-off-track-dependencies holds: "Jira Plans and its Program board turn a dependency's arrow or chain icon red when it is off track". Drop the four URLs from both `meta.references` and `references.md`, or replace each with the research source it stands for: the research's own spellings of the LeSS and InfoQ URLs (https://less.works/less/framework/coordination-and-integration and https://www.infoq.com/articles/blockers-defects-process-improvement/), which `meta.references` now spells differently.
+
+## Round 2 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none
+
+Disputes so far (disputes.md):
+
+- R1.2: every item it lists (the step-5 automation sentence, the Jira Plans, RAID-log and "No tracker" sentences, and the four reference URLs) is a sentence or reference line of the current guideline itself (current.md lines 37-47, 110, 118-120, 199-204), kept only in informative parts (the how-to and the references) and carried by no rule; stage 5's lossless gate (`cookr roles lossless`) refuses to let a sentence of the topic's own base be dropped as obsolete, so removing them fails the topic, and since they set no requirement every rule is still written from the research alone (the one fix taken: `meta.references` now also spells the LeSS and InfoQ URLs as research.json does).
