@@ -1,42 +1,42 @@
 
 - `look-for-what-specs-cannot-anticipate`: the session targets what the specification and scripted tests do not cover.
-- `treat-documentation-as-unconfirmed`: each claim documentation makes about the product was challenged against the product before it was relied on.
+- `treat-documentation-as-unconfirmed`: each claim documentation makes about the product was checked against the product before it was relied on.
 - `exploration-designs-runs-and-learns-together`: tests were designed during the session from what earlier tests showed, not run from a fixed list.
-- `use-product-element-heuristics-and-tours`: where used, the coverage model or tour that chose the coverage is named.
+- `use-product-element-heuristics-and-tours`: where used, the heuristic or tour that chose the coverage is named.
 - `charter-states-target-resources-and-information-sought`: each charter states its target, resources and information sought.
-- `charter-may-carry-optional-contents`: where used, each further content of a charter is one the team's `charter-optional-fields` lists.
+- `charter-may-carry-optional-contents`: where used, each further field a charter carries is one the team lists in `charter-optional-fields`.
 - `charter-gives-direction-not-tests`: no charter lists the individual tests or test actions to run.
 - `charter-target-is-finishable`: each charter has a target focused enough that the tester can tell when it has been explored.
 - `split-large-areas-into-focused-charters`: each area too large for one charter is covered by several focused charters.
 - `charters-framed-with-stakeholders`: each charter traces to a question raised with the stakeholders who act on the results.
-- `charter-set-kept-open`: the set of charters is open to additions from anyone.
+- `charter-set-kept-open`: new questions raised by sessions were added to the set of charters.
 - `session-is-time-boxed`: each session ran as one uninterrupted block toward a stated goal, within a time box set beforehand.
-- `session-length-within-team-range`: where used, each time box is a length within the team's `session-time-box-length`.
+- `session-length-within-team-range`: where used, each time box has a length the team's `session-time-box-length` allows.
 - `abort-a-session-that-gets-nowhere`: where used, each aborted session is recorded as aborted and replaced by a different session.
 - `session-is-debriefed`: each session has a debrief covering past, results, obstacles, outlook and feelings.
-- `debrief-sets-next-charters`: each debrief records the charters for the next sessions, with any charter too large to finish narrowed or given more sessions.
+- `debrief-sets-next-charters`: each debrief records the charters set for the next sessions, with any charter too large to complete narrowed or given more sessions.
 - `dispatch-sessions-as-todo-charters`: where used, each to-do session sheet carries a charter and blank other sections.
-- `session-sheet-keeps-bugs-issues-and-notes`: each session's record keeps bugs, issues and notes in separate sections.
+- `session-sheet-keeps-bugs-issues-and-notes`: each session sheet keeps bugs, issues and notes in separate sections.
 - `session-sheet-records-steps-and-discoveries`: where used, the session sheet lists the steps followed and the discoveries made.
-- `session-notes-support-reproduction`: each session's notes, screenshots and logs show how each problem was found.
-- `record-sessions-with-a-session-tool`: where used, the tool's filed bugs, action logs, notes or session report are kept with the session.
-- `off-charter-work-logged-as-opportunity`: each session's record splits its time into on charter and on opportunity.
-- `divert-to-important-off-charter-problem`: where used, each off-charter problem pursued is recorded with its time counted as opportunity.
-- `off-charter-ideas-become-new-charters`: each tempting off-charter area and each idea for further testing is noted as a later charter.
-- `finding-has-summary-title`: each finding has a short summary title.
-- `report-anomaly-where-what-expected-repeatable`: each finding records where it was seen, what was observed, how repeatable it was, and what was expected unless that is common knowledge.
+- `session-notes-support-reproduction`: each session's notes, screenshots and logs show how each of its problems was found.
+- `record-sessions-with-a-session-tool`: where used, the tool's record of the session, such as its filed bugs, action logs, session report, notes or screen captures, is kept with the session.
+- `off-charter-work-logged-as-opportunity`: each session record splits its time into on charter and on opportunity.
+- `divert-to-important-off-charter-problem`: where used, each diversion to an off-charter problem is logged as opportunity time.
+- `off-charter-ideas-become-new-charters`: each tempting off-charter area is noted as a later charter.
+- `finding-has-summary-title`: each finding has a title that summarises its problem.
+- `report-anomaly-where-what-expected-repeatable`: each finding records where it was seen, what was observed, what was expected unless that is obvious, and how repeatable it was.
 - `finding-gives-steps-to-reproduce`: each finding whose steps are not obvious gives steps detailed enough for someone else to reproduce it, with any logs, screenshots or recordings.
-- `finding-records-environment`: each finding identifies the test object, its version and its environment.
-- `repeatability-states-retry`: each finding states whether reproduction was tried and with what steps.
-- `occasional-finding-carries-more-information`: each occasional finding carries information beyond its steps, such as other sightings and how often it appeared.
+- `finding-records-environment`: each finding identifies the test object and its environment.
+- `repeatability-states-retry`: each finding states whether and how reproduction was tried, and whether it reproduced at will, occasionally or not at all.
+- `occasional-finding-carries-more-information`: each occasional finding carries information beyond its steps, such as other sightings and frequency.
 - `one-problem-per-finding`: no finding reports more than one problem.
 - `finding-is-observed-not-inferred`: each finding rests on observed behaviour, with inference and speculation kept apart and no finding resting on opinion or documentation alone.
 - `finding-states-its-oracle`: each finding whose problem is not obvious names its oracle.
 - `no-vacuous-expected-result`: no finding carries a vacuous or common-knowledge expected result.
 - `oracle-strength-may-be-stated`: where used, each stated oracle strength is given beside its oracle.
-- `check-for-duplicate-before-filing`: where used, the existing bugs were searched for one with a similar title, or the bug was otherwise checked as not already reported, before it was filed.
-- `time-box-puzzling-bug-investigation`: where used, a puzzling bug was investigated for no more than about ten minutes before it was taken to a developer.
-- `clean-session-reports-coverage-and-gaps`: each session report states what was covered and how, what was not tested, how good the testing was, and why that was good enough.
+- `check-for-duplicate-before-filing`: where used, the duplicate search was run before the bug was filed.
+- `time-box-puzzling-bug-investigation`: where used, a puzzling bug was taken to a developer after about ten minutes.
+- `clean-session-reports-coverage-and-gaps`: each session report states what was covered and how, what was not tested, how good the testing was and why it was good enough.
 - `no-anomalies-said-plainly`: each session that found no problem says so explicitly.
-- `finding-can-become-automated-test`: where used, each automated test made from a finding names the finding.
+- `finding-can-become-automated-test`: where used, the automated test written from a finding is named beside it.
 

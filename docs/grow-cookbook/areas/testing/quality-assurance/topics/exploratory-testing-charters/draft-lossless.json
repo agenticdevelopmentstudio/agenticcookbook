@@ -1,0 +1,601 @@
+{
+  "folder": "cookbook/guidelines/testing/quality-assurance/exploratory-testing-charters",
+  "base": "f7736c6943a7d03f4426f4cf02638d12b705ddf8",
+  "draft": true,
+  "copies": [],
+  "checked": 225,
+  "missing": [],
+  "failures": [
+    {
+      "sentence": "The charter rules come from the ISTQB Test Analyst syllabus, which gives a charter the session's mission (scope, objectives, limitations, timelines, risks) and Hendrickson's \"Explore, With, To discover\" format, and lists the further contents a charter may hold, drawn from Ghazi et al.'s study.",
+      "dropped": "It rests on the ISTQB Advanced Test Analyst v4.0 syllabus, which research.json's limitations list as unreadable (the PDF refused automated download, HTTP 403; v3.1.2 was read instead), so it is not a researched source. Its further-contents list, drawn from Ghazi et al., is the prior charter-may-carry-optional-contents list the slot verdict replaced, and research.json's limitations record that no source was found for exit criteria or limitations as charter contents.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "The syllabus introduces that list with \"may contain but are not limited to\", so those contents are options here.",
+      "dropped": "It rests on the ISTQB Advanced Test Analyst v4.0 syllabus, which research.json's limitations list as unreadable (the PDF refused automated download, HTTP 403; v3.1.2 was read instead), so it is not a researched source.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Lyndsay's relay of Hendrickson's template, Bach's session-sheet section list and the HTSM and Bolton product-element accounts were each found by the second check to support only part of their claims, so the rules citing them stop short of MUST.",
+      "dropped": "It tells the guideline's own process: what an earlier run's second check found about the rules then written; the present rules cite the new research's claims, and their strengths follow its verdicts.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "The abort rule rests on the standing order to abort a session that gets nowhere; the second check found its quote covers the abort only, so the rule stops there.",
+      "dropped": "It tells the guideline's own process: an earlier run's second check limiting the abort rule; the abort rule's ground (ks-sbtm-abort) is kept in the rationale's session paragraph.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Five prior rules are kept as the owner's text, which the research could not support or found against: no source bounds a session by a step count, no testing source speaks to staying on one origin, the Rapid Software Testing guide makes the stated expectation conditional on the problem not being obvious, session-based test management encourages pursuing an important off-charter problem, and no source supports failing a clean session for keeping notes beside its result.",
+      "dropped": "It tells the guideline's own history: an earlier run that kept five prior rules as the owner's text; this run's research routed all five (session-has-hard-step-cap and stay-on-charter-origin unsupported, findings-stay-inside-charter, anomaly-carries-all-four-parts and clean-pass-reports-coverage contradicted), and owner-list.md holds no open question.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "The questions they raise are the owner's to settle.",
+      "dropped": "It tells the guideline's own process: an earlier run's questions left to the owner; this run's owner-list.md holds no split and no open question.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "ISTQB, *Certified Tester Advanced Level Test Analyst Syllabus v4.0*: https://www.istqb.org/wp-content/uploads/sdm-uploads/ISTQB-CTAL-TA-Syllabus-v4.0-EN-4.pdf",
+      "dropped": "It rests on the ISTQB Advanced Test Analyst v4.0 syllabus, which research.json's limitations list as unreadable (the PDF refused automated download, HTTP 403; v3.1.2 was read instead), so it is not a researched source. research.json's sources list v3.1.2, which the references cite instead.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Ghazi, Garigapati and Petersen, *Checklists to Support Test Charter Design in Exploratory Testing*: https://arxiv.org/abs/1704.00988",
+      "dropped": "A source research.json does not list: its sources name no Ghazi paper and no claim cites one. The base cited it for charter contents (exit criteria, entry criteria, limitations) that research.json's limitations record no source was found for, and the slot verdict on charter-may-carry-optional-contents (claims pg-at-charter-may-include, pg-at-charter-actor, pg-at-charter-setup, pg-at-charter-priority, pg-at-charter-activities, bp-gov-charter-environment, pg-ta-charter-focus-scope) replaced that list.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Ghazi, Petersen, Bjarnason and Runeson, *Exploratory Testing: One Size Doesn't Fit All*: https://arxiv.org/abs/1704.00537",
+      "dropped": "A source research.json does not list: its sources name no Ghazi paper and no claim cites one. The base cited it beside the Ghazi checklist study for charter contents that the present research grounds instead in the ISTQB Agile Tester and Test Analyst syllabi (pg-at-charter-may-include, pg-ta-charter-focus-scope) and Hendrickson via Lyndsay (ks-lyndsay-target).",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Hendrickson's lightweight format, as the ISTQB Test Analyst syllabus gives it, is \"Explore [target] With [resources] To discover [information]\".",
+      "dropped": "It attributes Hendrickson's format to the ISTQB Advanced Test Analyst v4.0 syllabus, which research.json's limitations list as unreadable (the PDF refused automated download, HTTP 403; v3.1.2 was read instead), and no claim ties the format to any ISTQB syllabus; the format itself is kept, quoted through Lyndsay (ks-lyndsay-target, ks-lyndsay-resources, ks-lyndsay-information), in the how-to's step 2 and in charter-states-target-resources-and-information-sought.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "The syllabus lists further optional contents: exit criteria, test ideas and techniques, entry criteria, the test environment and limitations (what the product must never do).",
+      "dropped": "It rests on the ISTQB Advanced Test Analyst v4.0 syllabus, which research.json's limitations list as unreadable (the PDF refused automated download, HTTP 403; v3.1.2 was read instead), so it is not a researched source. Its list is the prior charter-may-carry-optional-contents list the slot verdict replaced, and research.json's limitations record that no source was found for exit criteria or limitations as charter contents.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Stating what the system definitely cannot do lowers the chance of false-positive reports; naming the techniques to use can constrain the tester.",
+      "dropped": "It rests on the ISTQB Advanced Test Analyst v4.0 syllabus, which research.json's limitations list as unreadable (the PDF refused automated download, HTTP 403; v3.1.2 was read instead), so it is not a researched source. It explains the prior optional 'limitations' charter content, for which research.json's limitations record no source was found.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    }
+  ],
+  "obsolete": [],
+  "moved": [
+    {
+      "sentence": "`session-is-time-boxed`: each session ran as one uninterrupted block within a time box set beforehand.",
+      "to": [
+        "session-is-time-boxed",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`record-sessions-with-a-session-tool`: where used, the tool's filed bugs, action logs and session report are kept with the session.",
+      "to": [
+        "record-sessions-with-a-session-tool",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`report-anomaly-where-what-expected-repeatable`: each finding records where it was seen, what was observed, what was expected and how repeatable it was.",
+      "to": [
+        "report-anomaly-where-what-expected-repeatable",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`finding-gives-steps-to-reproduce`: each finding gives steps detailed enough for someone else to reproduce it, with any logs, screenshots or recordings.",
+      "to": [
+        "finding-gives-steps-to-reproduce",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`clean-session-reports-coverage-and-gaps`: each session report states what was covered and how, what was not tested, and why that was good enough.",
+      "to": [
+        "clean-session-reports-coverage-and-gaps",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "Each SHOULD rule is kept or its departure is stated: `look-for-what-specs-cannot-anticipate`, `treat-documentation-as-unconfirmed`, `exploration-designs-runs-and-learns-together`, `charter-states-target-resources-and-information-sought`, `charter-names-scope-cap-focus-and-exclusions`, `charter-gives-direction-not-tests`, `charter-target-is-finishable`, `split-large-areas-into-focused-charters`, `charters-framed-with-stakeholders`, `charter-set-kept-open`, `session-is-time-boxed`, `session-is-debriefed`, `session-sheet-keeps-bugs-issues-and-notes`, `off-charter-work-logged-as-opportunity`, `off-charter-ideas-become-new-charters`, `report-anomaly-where-what-expected-repeatable`, `finding-gives-steps-to-reproduce`, `finding-records-environment`, `repeatability-states-retry`, `occasional-finding-carries-more-information`, `one-problem-per-finding`, `finding-is-observed-not-inferred`, `finding-states-its-oracle`, `no-vacuous-expected-result`, `clean-session-reports-coverage-and-gaps`, `no-anomalies-said-plainly`.",
+      "to": "a-complete-review-must-establish",
+      "follows": "charter-names-scope-cap-focus-and-exclusions",
+      "routed": {
+        "charter-names-scope-cap-focus-and-exclusions": "replaced"
+      }
+    },
+    {
+      "sentence": "Each MAY rule is noted where it was used: `use-product-element-heuristics-and-tours`, `charter-may-carry-optional-contents`, `session-length-within-reported-range`, `abort-a-session-that-gets-nowhere`, `dispatch-sessions-as-todo-charters`, `session-sheet-records-steps-and-discoveries`, `record-sessions-with-a-session-tool`, `oracle-strength-may-be-stated`, `check-for-duplicate-before-filing`, `time-box-puzzling-bug-investigation`.",
+      "to": "a-complete-review-must-establish",
+      "follows": [
+        "charter-may-carry-optional-contents",
+        "session-length-within-reported-range"
+      ],
+      "routed": {
+        "charter-may-carry-optional-contents": "returned",
+        "session-length-within-reported-range": "returned"
+      }
+    },
+    {
+      "sentence": "Give every exploratory session a charter that names the target it explores, the resources it brings and the information it seeks, with its scope, its time budget, its focus areas in priority order and what it leaves alone.",
+      "to": "intro",
+      "follows": "charter-names-scope-cap-focus-and-exclusions",
+      "routed": {
+        "charter-names-scope-cap-focus-and-exclusions": "replaced"
+      }
+    },
+    {
+      "sentence": "Run the session as one time-boxed block, keep a session sheet with bugs, issues and notes apart, and debrief it.",
+      "to": "intro"
+    },
+    {
+      "sentence": "Report each finding from what was observed in the product, with where it was seen (its URL or path), what was observed, what was expected instead, the steps to reproduce it, the environment, why it is a problem, and how repeatable it was; and report what the session covered and left untested, also when it found nothing.",
+      "to": "intro",
+      "follows": "anomaly-carries-all-four-parts",
+      "routed": {
+        "anomaly-carries-all-four-parts": "replaced"
+      }
+    },
+    {
+      "sentence": "Following this guideline means keeping every MUST rule below, keeping each SHOULD rule or stating why a session departs from it, and using each MAY rule where it helps.",
+      "to": "intro",
+      "follows": [
+        "session-has-hard-step-cap",
+        "stay-on-charter-origin",
+        "findings-stay-inside-charter",
+        "anomaly-carries-all-four-parts",
+        "clean-pass-reports-coverage"
+      ],
+      "routed": {
+        "anomaly-carries-all-four-parts": "replaced",
+        "clean-pass-reports-coverage": "replaced",
+        "findings-stay-inside-charter": "replaced",
+        "session-has-hard-step-cap": "returned",
+        "stay-on-charter-origin": "returned"
+      }
+    },
+    {
+      "sentence": "Lyndsay treats a charter's duration as a budget rather than an estimate; Whittaker's advice to concentrate testing on the landmark features that draw users supports ranking the focus areas.",
+      "to": "rationale",
+      "follows": "charter-names-scope-cap-focus-and-exclusions",
+      "routed": {
+        "charter-names-scope-cap-focus-and-exclusions": "replaced"
+      }
+    },
+    {
+      "sentence": "No study backs any session length: ninety minutes is one team's practice and 10 to 120 minutes is one practitioner's range, so the length is a MAY.",
+      "to": "rationale",
+      "follows": "session-length-within-reported-range",
+      "routed": {
+        "session-length-within-reported-range": "returned"
+      }
+    },
+    {
+      "sentence": "These give the opportunity-time and new-charter rules.",
+      "to": "rationale"
+    },
+    {
+      "sentence": "The reporting rules come from Bolton's two stories, one of the product and one of the testing, the testing story covering how the product was operated and observed, what was not tested and why the work was good enough, and from the Heuristic Test Strategy Model, whose result of testing is an assessment told as a story including bugs and curios.",
+      "to": "rationale"
+    },
+    {
+      "sentence": "The research weighs this topic against a how-to bar of broad independent consensus and holds its recommendations at SHOULD.",
+      "to": "rationale"
+    },
+    {
+      "sentence": "Many of them gather several independent publishers: the steps-to-reproduce rule draws on ISTQB, Mozilla, Apple, Android, the Rapid Software Testing guide and Microsoft, and the time-box rule on ISTQB, session-based test management and Lyndsay.",
+      "to": "rationale"
+    },
+    {
+      "sentence": "Some rest on one publisher alone: the opportunity-time and to-do-sheet rules on session-based test management, the finishable-target, splitting, stakeholder and new-charter rules on Hendrickson, the documentation rule on Bolton, and the vacuous-expectation rule on the Rapid Software Testing guide.",
+      "to": "rationale"
+    },
+    {
+      "sentence": "**look-for-what-specs-cannot-anticipate**: An exploratory session SHOULD aim at what the specification and the scripted tests do not cover, such as hidden behaviours, interactions between features and untested areas. (claims: iso-et-hunts-hidden-properties, et-explores-untested-areas, et-complements-formal-techniques, htsm-cover-what-matters)",
+      "to": "look-for-what-specs-cannot-anticipate"
+    },
+    {
+      "sentence": "**treat-documentation-as-unconfirmed**: A tester SHOULD treat what documentation says about the product as unconfirmed until the product itself has been tried. (claim: bolton-documentation-is-rumour)",
+      "to": "treat-documentation-as-unconfirmed"
+    },
+    {
+      "sentence": "**exploration-designs-runs-and-learns-together**: Within a session the tester SHOULD design each next test from what the tests already run have shown about the product, rather than run a list of tests fixed before the session. (claims: iso-et-definition, et-explores-untested-areas, kaner-et-definition, et3-testing-definition)",
+      "to": "exploration-designs-runs-and-learns-together"
+    },
+    {
+      "sentence": "**use-product-element-heuristics-and-tours**: A tester MAY choose what a session covers with a coverage heuristic, such as the product elements structure, function, data, interfaces, platform, operations and time, or with a tour, such as the landmark tour that visits the features drawing users in a shuffled order. (claims: htsm-model-purpose, htsm-product-elements, bolton-time-added-to-product-elements, whittaker-landmark-tour, iso-experience-based-tours-attacks)",
+      "to": "use-product-element-heuristics-and-tours"
+    },
+    {
+      "sentence": "**charter-states-target-resources-and-information-sought**: A charter SHOULD state the target the session explores, the resources it brings to the target, and the information it seeks. (claims: charter-format-explore-with-to-discover, hendrickson-template-via-lyndsay, ast-charter-definition, sbtm-session-definition, ghazi-charter-checklists, ghazi-levels-of-exploration)",
+      "to": "charter-states-target-resources-and-information-sought"
+    },
+    {
+      "sentence": "**charter-gives-direction-not-tests**: A charter SHOULD give the session a direction without specifying the individual tests or test actions to run. (claims: hendrickson-direction-without-overspecifying, hendrickson-too-specific, charter-does-not-list-tests, charter-detail-trade-off)",
+      "to": "charter-gives-direction-not-tests"
+    },
+    {
+      "sentence": "**charter-target-is-finishable**: A charter SHOULD be focused enough that the tester can tell when its target has been explored. (claim: hendrickson-too-broad)",
+      "to": "charter-target-is-finishable"
+    },
+    {
+      "sentence": "**split-large-areas-into-focused-charters**: An area too large for one charter SHOULD be covered by several charters, each focused on one area or one kind of problem. (claims: hendrickson-multiple-focused-charters, hendrickson-too-broad)",
+      "to": "split-large-areas-into-focused-charters"
+    },
+    {
+      "sentence": "**charters-framed-with-stakeholders**: Charters SHOULD be framed with the stakeholders who will act on what the sessions find, aimed at the questions those stakeholders find most valuable. (claims: hendrickson-work-with-stakeholders, hendrickson-actionable-information)",
+      "to": "charters-framed-with-stakeholders"
+    },
+    {
+      "sentence": "**charter-set-kept-open**: A team SHOULD treat its set of charters as incomplete and add to it as sessions raise new questions. (claims: hendrickson-chartering-ongoing, lyndsay-charters-incomplete)",
+      "to": "charter-set-kept-open"
+    },
+    {
+      "sentence": "**session-is-time-boxed**: A session SHOULD run as one uninterrupted block of chartered testing within a time box set before it starts. (claims: session-is-chartered-time-box, sbtm-session-definition, charter-is-unit-of-work)",
+      "to": "session-is-time-boxed"
+    },
+    {
+      "sentence": "**abort-a-session-that-gets-nowhere**: A tester who cannot make progress on a session's charter MAY abort the session and run a different one. (claim: sbtm-abort-or-rescope)",
+      "to": "abort-a-session-that-gets-nowhere"
+    },
+    {
+      "sentence": "**session-is-debriefed**: Each session SHOULD be followed by a short debrief between the tester and those who will use its results, covering what happened, what was achieved, what got in the way, what still needs doing, and how the tester feels about the work. (claims: session-is-chartered-time-box, sbtm-debrief-each-session, sbtm-proof-debrief, sbtm-dropping-debriefs-hurt, et3-accountability)",
+      "to": "session-is-debriefed"
+    },
+    {
+      "sentence": "**dispatch-sessions-as-todo-charters**: A team MAY dispatch a session as a to-do session sheet that carries its charter and leaves every other section for the tester to fill. (claim: sbtm-todo-session-sheets)",
+      "to": "dispatch-sessions-as-todo-charters"
+    },
+    {
+      "sentence": "**session-sheet-keeps-bugs-issues-and-notes**: A session sheet SHOULD keep bugs (concerns about the product's quality), issues (questions or problems about the testing or the project) and notes (test ideas, risks, observations and anything else) in separate sections. (claims: sbtm-bugs-issues-notes, sbtm-session-sheet-sections, session-sheet-logs-questions-observations, bolton-risk-of-not-documenting)",
+      "to": "session-sheet-keeps-bugs-issues-and-notes"
+    },
+    {
+      "sentence": "**session-sheet-records-steps-and-discoveries**: A session sheet MAY record the steps the tester followed and the discoveries made. (claim: session-sheet-records-steps)",
+      "to": "session-sheet-records-steps-and-discoveries"
+    },
+    {
+      "sentence": "**record-sessions-with-a-session-tool**: A team MAY run sessions in a tool that files bugs from the session, records the actions that led to each, and exports a session report. (claims: azure-test-feedback-extension, azure-action-log-reproduce)",
+      "to": "record-sessions-with-a-session-tool"
+    },
+    {
+      "sentence": "**off-charter-work-logged-as-opportunity**: A session's record SHOULD report the time spent testing outside the charter as opportunity time, apart from the time spent on charter. (claim: sbtm-on-charter-vs-opportunity)",
+      "to": "off-charter-work-logged-as-opportunity"
+    },
+    {
+      "sentence": "**off-charter-ideas-become-new-charters**: An area that tempts the tester away from the charter SHOULD be noted as a charter for a later session. (claim: hendrickson-temptations-new-charters)",
+      "to": "off-charter-ideas-become-new-charters"
+    },
+    {
+      "sentence": "**report-anomaly-where-what-expected-repeatable**: Each finding SHOULD record where in the product it was seen, what was observed, what was expected instead, and how repeatable it was. (claims: defect-report-expected-and-actual, defect-report-identifies-object-and-environment, iso-incident-report-definition, mozilla-observed-and-expected, mozilla-reproducibility-at-will, apple-expected-results, bolton-peo-example, rst-seen-more-than-once, rst-frequency)",
+      "to": "report-anomaly-where-what-expected-repeatable"
+    },
+    {
+      "sentence": "**finding-gives-steps-to-reproduce**: A finding SHOULD give the steps that led to the problem, each described in enough detail for someone else to reproduce it, with any logs, screenshots or recordings captured. (claims: defect-report-enables-reproduction, defect-report-sufficient-information, mozilla-steps-most-important, apple-steps-to-reproduce, android-steps-to-reproduce, android-not-working-insufficient, rst-not-enough-to-reproduce, azure-action-log-reproduce)",
+      "to": "finding-gives-steps-to-reproduce"
+    },
+    {
+      "sentence": "**finding-records-environment**: A finding SHOULD identify the test object and the environment it was tested in, such as the hardware, operating system and browser. (claims: defect-report-identifies-object-and-environment, rst-environment)",
+      "to": "finding-records-environment"
+    },
+    {
+      "sentence": "**repeatability-states-retry**: A finding SHOULD state whether reproduction was tried and with what steps, and whether the problem reproduced at will, occasionally or not at all. (claims: rst-tried-to-reproduce, rst-seen-more-than-once, mozilla-reproducibility-at-will, rst-frequency)",
+      "to": "repeatability-states-retry"
+    },
+    {
+      "sentence": "**occasional-finding-carries-more-information**: A finding that reproduces only occasionally SHOULD carry more information than its steps, such as the other times it was seen and how often it appeared. (claims: mozilla-occasional-needs-more-info, rst-seen-more-than-once, rst-frequency)",
+      "to": "occasional-finding-carries-more-information"
+    },
+    {
+      "sentence": "**one-problem-per-finding**: Each finding SHOULD report one problem, with problems seen together reported as separate findings. (claims: apple-one-issue-per-report, rst-one-problem-per-report)",
+      "to": "one-problem-per-finding"
+    },
+    {
+      "sentence": "**finding-is-observed-not-inferred**: A finding SHOULD rest on behaviour observed in the product itself, with what was observed kept apart from any inference or speculation about it, and SHOULD NOT rest on an opinion or a document's statement alone. (claims: rst-grounded-in-observation, mozilla-facts-vs-speculation, bolton-peo-example, rst-unsupported-opinion, bolton-documentation-is-rumour, et3-testing-definition)",
+      "to": "finding-is-observed-not-inferred"
+    },
+    {
+      "sentence": "**finding-states-its-oracle**: A finding SHOULD say why the observed behaviour is a problem, naming its oracle, such as the specification, example, tool, preference or principle the product is inconsistent with, unless the problem is obvious. (claims: bolton-peo-problem, bolton-peo-oracle, rst-all-reports-based-on-oracle, rst-indicate-oracles-unless-obvious)",
+      "to": "finding-states-its-oracle"
+    },
+    {
+      "sentence": "**no-vacuous-expected-result**: A finding SHOULD NOT carry a vacuous or common-knowledge expected result, such as \"the product should give the correct result\" or \"the product doesn't crash\". (claims: rst-judicious-expected, rst-pedantic-reporting)",
+      "to": "no-vacuous-expected-result"
+    },
+    {
+      "sentence": "**oracle-strength-may-be-stated**: A finding MAY say how strong its oracle is, from authoritative to merely suggestive of a problem. (claim: bolton-oracles-vary-strength)",
+      "to": "oracle-strength-may-be-stated"
+    },
+    {
+      "sentence": "**check-for-duplicate-before-filing**: Before filing a finding as a bug, the tester MAY search the existing bugs for one with a similar title. (claim: azure-duplicate-search)",
+      "to": "check-for-duplicate-before-filing"
+    },
+    {
+      "sentence": "**time-box-puzzling-bug-investigation**: A tester MAY investigate a puzzling bug for no more than about ten minutes before checking in with a developer about it. (claim: rst-ten-minute-heuristic)",
+      "to": "time-box-puzzling-bug-investigation"
+    },
+    {
+      "sentence": "**clean-session-reports-coverage-and-gaps**: A session's report SHOULD state, whether or not it found problems, what was covered and how the product was configured, operated and observed, what was not tested, and why the testing done was good enough. (claims: bolton-story-of-untested, htsm-quality-story, htsm-cover-what-matters, sbtm-proof-debrief, bolton-two-stories)",
+      "to": "clean-session-reports-coverage-and-gaps"
+    },
+    {
+      "sentence": "**no-anomalies-said-plainly**: A session that found no problem SHOULD say so explicitly in its report rather than return an empty result. (claims: bolton-story-of-untested, htsm-quality-story, sbtm-proof-debrief, bolton-two-stories)",
+      "to": "no-anomalies-said-plainly"
+    },
+    {
+      "sentence": "Add the scope, the planned duration, the focus areas in priority order and what is out of scope.",
+      "to": "running-a-chartered-session",
+      "follows": "charter-names-scope-cap-focus-and-exclusions",
+      "routed": {
+        "charter-names-scope-cap-focus-and-exclusions": "replaced"
+      }
+    },
+    {
+      "sentence": "Set the time box and the step cap.",
+      "to": "running-a-chartered-session",
+      "follows": "session-has-hard-step-cap",
+      "routed": {
+        "session-has-hard-step-cap": "returned"
+      }
+    },
+    {
+      "sentence": "Design each next test from what the last ones showed, and stay on the site's own origin.",
+      "to": "running-a-chartered-session",
+      "follows": "stay-on-charter-origin",
+      "routed": {
+        "stay-on-charter-origin": "returned"
+      }
+    },
+    {
+      "sentence": "Write each finding: where it was seen, what was observed, what was expected instead, stated specifically rather than vacuously, and also why the behaviour is a problem where that is not obvious, the steps and data, the test object and environment, and whether it was retried and how often it happened.",
+      "to": "running-a-chartered-session"
+    },
+    {
+      "sentence": "Checks that each session has a charter stating its target, resources and information sought, with its scope, planned duration, ranked focus areas and what it leaves out, and that the charter gives direction without listing tests and is narrow enough to tell when it is done.",
+      "to": "what-a-reviewer-looks-for",
+      "follows": "charter-names-scope-cap-focus-and-exclusions",
+      "routed": {
+        "charter-names-scope-cap-focus-and-exclusions": "replaced"
+      }
+    },
+    {
+      "sentence": "Checks that the tester treated what documentation says as unconfirmed until the product was tried.",
+      "to": "what-a-reviewer-looks-for"
+    },
+    {
+      "sentence": "Checks that each session was time-boxed, kept within 25 browser steps per pass and on the site's own origin, recorded on a sheet with bugs, issues and notes apart, debriefed, and that off-charter time was logged as opportunity while out-of-charter anomalies were handled as the charter rules require.",
+      "to": "what-a-reviewer-looks-for",
+      "follows": [
+        "session-has-hard-step-cap",
+        "stay-on-charter-origin",
+        "findings-stay-inside-charter"
+      ],
+      "routed": {
+        "findings-stay-inside-charter": "replaced",
+        "session-has-hard-step-cap": "returned",
+        "stay-on-charter-origin": "returned"
+      }
+    },
+    {
+      "sentence": "Checks that each finding rests on observed behaviour, records where it was seen as a URL or path, what was observed and what was expected, gives steps to reproduce, the test object and environment, and the retries and frequency, reports one problem, says why it is a problem unless obvious, and carries no vacuous expected result.",
+      "to": "what-a-reviewer-looks-for",
+      "follows": "anomaly-carries-all-four-parts",
+      "routed": {
+        "anomaly-carries-all-four-parts": "replaced"
+      }
+    },
+    {
+      "sentence": "Checks that every session report, clean or not, states what was covered, how, what was not tested and why it was enough, and that a clean session says so plainly, is not padded with severity-free observations and is never returned as a silent empty result.",
+      "to": "what-a-reviewer-looks-for",
+      "follows": "clean-pass-reports-coverage",
+      "routed": {
+        "clean-pass-reports-coverage": "replaced"
+      }
+    }
+  ],
+  "unused": [],
+  "returned": [
+    {
+      "sentence": "**charter-may-carry-optional-contents**: A charter MAY also carry exit criteria, test ideas or techniques, entry criteria, the test environment, and limitations stating what the product must never do. (claims: charter-optional-contents, charter-states-what-product-must-never-do, ghazi-charter-checklists)",
+      "rule": "charter-may-carry-optional-contents"
+    },
+    {
+      "sentence": "**session-length-within-reported-range**: A team MAY set a session's time box anywhere from about 10 to about 120 minutes, the range practitioners report. (claims: session-length-range, sbtm-session-length-ninety-minutes)",
+      "rule": "session-length-within-reported-range"
+    },
+    {
+      "sentence": "**session-has-hard-step-cap**: This MUST hold: Hard cap: 25 browser steps per pass. (claim: session-has-hard-step-cap-prior)",
+      "rule": "session-has-hard-step-cap"
+    },
+    {
+      "sentence": "**stay-on-charter-origin**: This MUST hold: Stay on the site's own origin. (claim: stay-on-charter-origin-prior)",
+      "rule": "stay-on-charter-origin"
+    }
+  ],
+  "replaced": [
+    {
+      "sentence": "**charter-names-scope-cap-focus-and-exclusions**: A charter SHOULD state the session's scope, its planned duration as the time the team is prepared to spend rather than an estimate or a step count, its focus areas in priority order with the features users rely on most ranked highest, and the areas the session leaves out of scope. (claims: charter-mission-scope-limitations, charter-is-unit-of-work, whittaker-landmark-concentrate, sbtm-session-sheet-sections)",
+      "rule": "charter-names-scope-cap-focus-and-exclusions",
+      "by": "charter-may-carry-optional-contents"
+    },
+    {
+      "sentence": "**findings-stay-inside-charter**: This MUST hold: Findings stay inside the charter's ranked focus areas and respect its \"leave alone\" rules; an anomaly in an excluded area is reported as out-of-charter rather than raised as a finding. (claim: findings-stay-inside-charter-prior)",
+      "rule": "findings-stay-inside-charter",
+      "by": "divert-to-important-off-charter-problem"
+    },
+    {
+      "sentence": "**anomaly-carries-all-four-parts**: This MUST hold: Every reported anomaly carries all four parts: where (URL or path), what was seen, what was expected instead, and how repeatable it appeared.",
+      "rule": "anomaly-carries-all-four-parts",
+      "by": "report-anomaly-where-what-expected-repeatable"
+    },
+    {
+      "sentence": "An anomaly missing the expectation is a fail \u2014 without it there is no claim of wrongness. (claim: anomaly-carries-all-four-parts-prior)",
+      "rule": "anomaly-carries-all-four-parts",
+      "by": "report-anomaly-where-what-expected-repeatable"
+    },
+    {
+      "sentence": "**clean-pass-reports-coverage**: This MUST hold: A pass that found nothing says so plainly and reports the areas actually covered.",
+      "rule": "clean-pass-reports-coverage",
+      "by": "clean-session-reports-coverage-and-gaps"
+    },
+    {
+      "sentence": "Padding a clean pass with severity-free observations is a fail, and so is a silent empty result. (claim: clean-pass-reports-coverage-prior)",
+      "rule": "clean-pass-reports-coverage",
+      "by": "clean-session-reports-coverage-and-gaps"
+    }
+  ],
+  "retired": [],
+  "follows": [
+    {
+      "sentence": "`charter-names-scope-cap-focus-and-exclusions`: each charter states its scope, planned duration as a time budget, ranked focus areas and what is out of scope.",
+      "follows": "charter-names-scope-cap-focus-and-exclusions",
+      "reason": "A build-bar restatement of the contradicted rule charter-names-scope-cap-focus-and-exclusions, replaced by charter-may-carry-optional-contents.",
+      "routed": {
+        "charter-names-scope-cap-focus-and-exclusions": "replaced"
+      }
+    },
+    {
+      "sentence": "`charter-may-carry-optional-contents`: where used, each optional content (exit criteria, test ideas or techniques, entry criteria, environment, limitations) is stated in the charter.",
+      "follows": "charter-may-carry-optional-contents",
+      "reason": "A build-bar restatement of the prior charter-may-carry-optional-contents, whose prior list became the team's slot charter-optional-fields.",
+      "routed": {
+        "charter-may-carry-optional-contents": "returned"
+      }
+    },
+    {
+      "sentence": "`session-length-within-reported-range`: where used, each time box is between about 10 and about 120 minutes.",
+      "follows": "session-length-within-reported-range",
+      "reason": "A build-bar restatement of session-length-within-reported-range, whose prior range became the team's slot session-time-box-length.",
+      "routed": {
+        "session-length-within-reported-range": "returned"
+      }
+    },
+    {
+      "sentence": "`session-has-hard-step-cap`: no pass exceeds 25 browser steps.",
+      "follows": "session-has-hard-step-cap",
+      "reason": "A build-bar restatement of the unsupported rule session-has-hard-step-cap, returned to the team.",
+      "routed": {
+        "session-has-hard-step-cap": "returned"
+      }
+    },
+    {
+      "sentence": "`stay-on-charter-origin`: no step leaves the site's own origin.",
+      "follows": "stay-on-charter-origin",
+      "reason": "A build-bar restatement of the unsupported rule stay-on-charter-origin, returned to the team.",
+      "routed": {
+        "stay-on-charter-origin": "returned"
+      }
+    },
+    {
+      "sentence": "`findings-stay-inside-charter`: each anomaly in an excluded area is reported as out-of-charter, not raised as a finding.",
+      "follows": "findings-stay-inside-charter",
+      "reason": "A build-bar restatement of the contradicted rule findings-stay-inside-charter, replaced by divert-to-important-off-charter-problem.",
+      "routed": {
+        "findings-stay-inside-charter": "replaced"
+      }
+    },
+    {
+      "sentence": "`anomaly-carries-all-four-parts`: each reported anomaly carries where (URL or path), what was seen, what was expected and how repeatable it appeared.",
+      "follows": "anomaly-carries-all-four-parts",
+      "reason": "A build-bar restatement of the contradicted rule anomaly-carries-all-four-parts, replaced by report-anomaly-where-what-expected-repeatable.",
+      "routed": {
+        "anomaly-carries-all-four-parts": "replaced"
+      }
+    },
+    {
+      "sentence": "`clean-pass-reports-coverage`: each clean pass says so plainly and reports the areas covered, with no padding and no silent empty result.",
+      "follows": "clean-pass-reports-coverage",
+      "reason": "A build-bar restatement of the contradicted rule clean-pass-reports-coverage, replaced by clean-session-reports-coverage-and-gaps.",
+      "routed": {
+        "clean-pass-reports-coverage": "replaced"
+      }
+    },
+    {
+      "sentence": "Each MUST rule is kept, with no exception: `session-has-hard-step-cap`, `stay-on-charter-origin`, `findings-stay-inside-charter`, `anomaly-carries-all-four-parts`, `clean-pass-reports-coverage`.",
+      "follows": [
+        "session-has-hard-step-cap",
+        "stay-on-charter-origin",
+        "findings-stay-inside-charter",
+        "anomaly-carries-all-four-parts",
+        "clean-pass-reports-coverage"
+      ],
+      "reason": "The review bar's list of the five prior MUST rules, each routed this run (two unsupported, three contradicted); the topic holds no MUST rule now.",
+      "routed": {
+        "anomaly-carries-all-four-parts": "replaced",
+        "clean-pass-reports-coverage": "replaced",
+        "findings-stay-inside-charter": "replaced",
+        "session-has-hard-step-cap": "returned",
+        "stay-on-charter-origin": "returned"
+      }
+    },
+    {
+      "sentence": "Limitation: the product never charges a card twice for one order",
+      "follows": "charter-may-carry-optional-contents",
+      "reason": "An example line restating the prior charter-may-carry-optional-contents' 'limitations stating what the product must never do', which left with the rule's prior list for the team's slot.",
+      "routed": {
+        "charter-may-carry-optional-contents": "returned"
+      }
+    },
+    {
+      "sentence": "Keep each pass within the hard cap of 25 browser steps.",
+      "follows": "session-has-hard-step-cap",
+      "reason": "A how-to restatement of the unsupported rule session-has-hard-step-cap, returned to the team.",
+      "routed": {
+        "session-has-hard-step-cap": "returned"
+      }
+    },
+    {
+      "sentence": "Keep findings inside the charter's ranked focus areas and respect its \"leave alone\" rules: an anomaly in an excluded area is reported as out-of-charter rather than raised as a finding.",
+      "follows": "findings-stay-inside-charter",
+      "reason": "A how-to restatement of the contradicted rule findings-stay-inside-charter, replaced by divert-to-important-off-charter-problem.",
+      "routed": {
+        "findings-stay-inside-charter": "replaced"
+      }
+    },
+    {
+      "sentence": "A pass that found nothing says so plainly and reports the areas actually covered; it is neither padded with severity-free observations nor returned as a silent empty result.",
+      "follows": "clean-pass-reports-coverage",
+      "reason": "A how-to restatement of the contradicted rule clean-pass-reports-coverage, replaced by clean-session-reports-coverage-and-gaps.",
+      "routed": {
+        "clean-pass-reports-coverage": "replaced"
+      }
+    }
+  ],
+  "dropped": [],
+  "counts": {
+    "verbatim": 0,
+    "reworded_judged": 0,
+    "reworded_unjudged": 60,
+    "judged_fail": 0,
+    "stale": 0,
+    "obsolete_judged": 0,
+    "obsolete_unjudged": 0,
+    "returned": 4,
+    "replaced": 6,
+    "retired": 0,
+    "follows_judged": 0,
+    "follows_unjudged": 13,
+    "dropped_judged": 0,
+    "dropped_unjudged": 12
+  }
+}
