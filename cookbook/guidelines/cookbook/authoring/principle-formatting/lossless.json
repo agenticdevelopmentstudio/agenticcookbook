@@ -3,8 +3,12 @@
   "copies": [],
   "moved": [
     {
+      "sentence": "`pf-frontmatter-complete`: every meta field `guide/introduction/conventions.md` requires is present",
+      "to": "pf-frontmatter-complete"
+    },
+    {
       "sentence": "`pf-no-domain-field`: the frontmatter has no `domain` field",
-      "to": "examples"
+      "to": "pf-frontmatter-complete"
     },
     {
       "sentence": "`pf-type-field`: `type` is `principle`",
@@ -14,7 +18,7 @@
       "sentence": "`pf-title-heading`: the first H1 matches the frontmatter `title` exactly",
       "to": [
         "pf-single-title",
-        "how-to-keep-the-rules"
+        "rationale"
       ]
     },
     {
@@ -25,7 +29,13 @@
       "sentence": "`pf-statement`: a concise statement paragraph of the principle's core idea, typically one to three sentences, follows the H1 directly",
       "to": [
         "pf-statement",
-        "how-to-keep-the-rules",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "`pf-statement-before-bullets`: the statement comes before the bullets",
+      "to": [
+        "pf-statement",
         "a-build-must-establish"
       ]
     },
@@ -37,24 +47,48 @@
       ]
     },
     {
+      "sentence": "`pf-bullet-list-shape`: the list holds two to seven short items of one structure",
+      "to": [
+        "pf-bullet-list-shape",
+        "pf-state-why"
+      ]
+    },
+    {
+      "sentence": "`pf-only-what-the-agent-lacks`: the principle holds only what the agent could not work out for itself",
+      "to": [
+        "pf-only-what-the-agent-lacks",
+        "pf-state-why"
+      ]
+    },
+    {
+      "sentence": "`pf-no-copied-conventions`: no bullet copies a common style convention the agent knows or a rule a linter checks",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "rationale",
+        "standard-link-detail-not-copy"
+      ]
+    },
+    {
       "sentence": "`pf-bullet-for-a-repeated-mistake`: each bullet answers a mistake agents repeat without it",
       "to": [
         "rationale",
-        "pf-bullet-for-an-observed-gap"
+        "a-complete-review-must-establish"
       ]
     },
     {
       "sentence": "`pf-brevity`: the body, without frontmatter and Change History, is concise and within ~50 lines, and detailed guidance is in guidelines",
       "to": [
-        "pf-brevity",
-        "pf-state-why"
+        "a-build-must-establish",
+        "slots",
+        "what-a-reviewer-looks-for"
       ]
     },
     {
       "sentence": "`pf-change-history`: the file ends with a `## Change History` table whose columns are Version, Date, Author and Summary",
       "to": [
-        "how-to-keep-the-rules",
-        "slots"
+        "pf-change-history",
+        "examples",
+        "what-a-reviewer-looks-for"
       ]
     },
     {
@@ -65,7 +99,21 @@
       "sentence": "`pf-history-dated`: each history row shows its version's date",
       "to": [
         "pf-history-dated",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`pf-text-holds-untooled-guidance`: the principle's text holds only guidance no tool checks",
+      "to": [
+        "pf-only-what-the-agent-lacks",
         "how-to-keep-the-rules"
+      ]
+    },
+    {
+      "sentence": "`standard-roled-parts`: a principle added or rewritten gives each part a role",
+      "to": [
+        "standard-roled-parts",
+        "a-build-must-establish"
       ]
     },
     {
@@ -86,7 +134,6 @@
     {
       "sentence": "`roles-every-part-roled`: every other part of a roled principle has a role, each rule is named, and no `routes` or `hosts/` is set",
       "to": [
-        "how-to-keep-the-rules",
         "what-a-reviewer-looks-for",
         "pf-always-loaded-budget"
       ]
@@ -94,8 +141,7 @@
     {
       "sentence": "`roles-four-skills`: a roled principle compiles to a builder, a build-verifier, a reviewer and a review-verifier, each the intro plus its roles' parts",
       "to": [
-        "rationale",
-        "standard-roled-parts",
+        "a-build-must-establish",
         "how-to-keep-the-rules"
       ]
     },
@@ -103,15 +149,14 @@
       "sentence": "`roles-principle-skill-names`: the skills of `principles/t` are `principle-t` and `reviewing-principle-t`",
       "to": [
         "roles-principle-skill-names",
-        "how-to-keep-the-rules"
+        "pf-always-loaded-budget"
       ]
     },
     {
       "sentence": "`roles-principle-routing`: each skill has its own description and routes under its own use case, a principle's under `coding/reviewing/principles`",
       "to": [
         "standard-named-rules",
-        "pf-always-loaded-budget",
-        "consistent-terminology"
+        "rationale"
       ]
     },
     {
@@ -124,26 +169,29 @@
     {
       "sentence": "The first H1 was compared with the frontmatter `title`, and the body was checked for any other level-1 heading",
       "to": [
-        "rationale",
-        "how-to-keep-the-rules"
+        "how-to-keep-the-rules",
+        "pf-statement-before-bullets"
       ]
     },
     {
       "sentence": "The statement was confirmed to follow the H1 directly, to hold the core idea in typically one to three sentences, and to come before the bullets",
       "to": [
         "a-complete-review-must-establish",
-        "how-to-keep-the-rules"
+        "a-build-must-establish"
       ]
     },
     {
       "sentence": "Each bullet was read for being specific yet usable as a heuristic and for being a full sentence, the list for its length and shape, and the order for the most important bullets first",
-      "to": "a-complete-review-must-establish"
+      "to": [
+        "a-complete-review-must-establish",
+        "rationale"
+      ]
     },
     {
       "sentence": "Each bullet was weighed for whether the agent could work it out alone, whether it copies a convention or a lint rule, and whether it answers a mistake agents repeat",
       "to": [
         "a-complete-review-must-establish",
-        "rationale"
+        "what-a-reviewer-looks-for"
       ]
     },
     {
@@ -158,7 +206,7 @@
       "sentence": "The Change History was checked for being last, for its four columns, for a row per version, for a date on each row and for newest-first order",
       "to": [
         "a-complete-review-must-establish",
-        "how-to-keep-the-rules"
+        "rationale"
       ]
     },
     {
@@ -181,12 +229,23 @@
       "to": "examples"
     },
     {
-      "sentence": "Write the H1 as the frontmatter `title`, word for word, and use no other level-1 heading anywhere in the body.",
+      "sentence": "Start from the frontmatter block in `guide/introduction/conventions.md`, set `type: principle`, and write a `summary` that names the idea and the decisions it applies to.",
       "to": "how-to-keep-the-rules"
     },
     {
+      "sentence": "Write the H1 as the frontmatter `title`, word for word, and use no other level-1 heading anywhere in the body.",
+      "to": [
+        "how-to-keep-the-rules",
+        "pf-statement-before-bullets",
+        "examples"
+      ]
+    },
+    {
       "sentence": "Write the statement first, typically in one to three sentences, as the paragraph a reader who stops there still acts on.",
-      "to": "how-to-keep-the-rules"
+      "to": [
+        "how-to-keep-the-rules",
+        "rationale"
+      ]
     },
     {
       "sentence": "Write each bullet as a full sentence naming a concrete action, most important first.",
@@ -194,48 +253,109 @@
     },
     {
       "sentence": "Before adding a bullet, ask whether the agent already gets this right without it.",
+      "to": [
+        "how-to-keep-the-rules",
+        "a-complete-review-must-establish",
+        "pf-statement-before-bullets"
+      ]
+    },
+    {
+      "sentence": "Keep the reviewer for whether the statement holds the core idea and whether the bullets are actionable.",
+      "to": [
+        "how-to-keep-the-rules",
+        "intro"
+      ]
+    },
+    {
+      "sentence": "For a roled principle, give every part but the intro and the history one role with `cookr roles set`, then run `cookr roles check` to confirm the census and the four skills.",
+      "to": [
+        "how-to-keep-the-rules",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "Record each new version with `cookr bump <folder> --summary \"<what changed>\"`, which adds the dated row to the Change History.",
       "to": "how-to-keep-the-rules"
     },
     {
       "sentence": "Give it its required frontmatter with `type: principle`, one title, its core idea first with the reason it holds, then specific bullets, and a dated Change History, newest first.",
-      "to": "intro"
+      "to": [
+        "a-build-must-establish",
+        "how-to-keep-the-rules"
+      ]
+    },
+    {
+      "sentence": "Keep it to what the agent cannot work out for itself, size it against the always-loaded budget when it loads on every task, and leave every check a script can decide to a tool.",
+      "to": [
+        "intro",
+        "pf-always-loaded-budget"
+      ]
     },
     {
       "sentence": "`pf-frontmatter-complete`, `pf-no-domain-field`, `pf-type-field`: Standards-process documents such as PEPs require a fixed preamble, agent skill files require validated frontmatter, and JSON Schema's `required` and `const` and Astro's collection schemas, which error on a violation, make required fields, a fixed field set and a fixed type checkable by a tool, so the three rules stay MUST.",
       "to": [
         "pf-frontmatter-complete",
+        "rationale",
+        "pf-format-checks-tool-enforced"
+      ]
+    },
+    {
+      "sentence": "`pf-summary-what-and-when`: The Agent Skills specification loads only a skill's name and description at startup, and Anthropic's skill guidance asks that the description say what the skill does and when to use it.",
+      "to": [
+        "pf-summary-what-and-when",
         "rationale"
       ]
     },
     {
+      "sentence": "The sources state this as advice, so the rule is a SHOULD.",
+      "to": "rationale"
+    },
+    {
       "sentence": "`pf-title-heading`: Kept as written for the owner to decide.",
       "to": [
-        "pf-single-title",
-        "a-build-must-establish"
+        "how-to-keep-the-rules",
+        "standard-research-kept"
+      ]
+    },
+    {
+      "sentence": "No outside source requires the H1 to equal the frontmatter title.",
+      "to": [
+        "rationale",
+        "examples"
+      ]
+    },
+    {
+      "sentence": "With default settings MD041 accepts a front-matter title in place of an H1 without comparing the two, and MD025 counts a front-matter title as the H1 and flags a later `# Title`; a markdownlint custom rule, which receives the front-matter lines apart from the body, can make the comparison.",
+      "to": [
+        "rationale",
+        "how-to-keep-the-rules"
       ]
     },
     {
       "sentence": "`pf-single-title`: Google's style guide uses one level-1 heading per page, MD025 asks for a single H1 that is the title, and MD041 treats the first top-level heading as the title; a style guide and a linter's rationale are advice, so the rule is a SHOULD.",
       "to": [
-        "pf-single-title",
-        "rationale"
+        "rationale",
+        "pf-format-checks-tool-enforced"
       ]
     },
     {
       "sentence": "`pf-statement`: Kept as written for the owner to decide.",
       "to": [
-        "pf-statement",
-        "a-build-must-establish"
+        "how-to-keep-the-rules",
+        "standard-research-kept"
       ]
     },
     {
       "sentence": "NN/g's inverted pyramid, Microsoft's \"lead with what's most important\" and Google's weight on the opening sentence all support the statement first, PEP 1's ~200-word abstract supports a short opening, and readers welcome paragraphs of three to five sentences; each is a recommendation, not a requirement, so the outside evidence holds the rule at SHOULD.",
-      "to": "rationale"
+      "to": [
+        "rationale",
+        "a-complete-review-must-establish"
+      ]
     },
     {
       "sentence": "`pf-statement-before-bullets`, `pf-key-guidance-first`: Models use information at the start or end of a long context best (Lost in the Middle) and show a bias toward earlier instructions (IFScale), Microsoft finds the first screen the most read, and Google treats the opening sentence as the most important.",
       "to": [
-        "pf-statement-before-bullets",
+        "pf-statement",
         "pf-key-guidance-first",
         "rationale"
       ]
@@ -244,7 +364,8 @@
       "sentence": "The IFScale claim was only partly confirmed by the second check, and the others are advice, so both rules are SHOULD.",
       "to": [
         "rationale",
-        "a-complete-review-must-establish"
+        "pf-text-holds-untooled-guidance",
+        "pf-statement-before-bullets"
       ]
     },
     {
@@ -271,7 +392,7 @@
       "sentence": "`pf-only-what-the-agent-lacks`, `pf-no-copied-conventions`, `pf-bullet-for-a-repeated-mistake`: Anthropic's guidance keeps an always-loaded file to what the agent could not work out itself and asks for the smallest high-signal set of tokens; Cursor says to use a linter rather than copy style guides and to add a rule only when the agent repeats a mistake.",
       "to": [
         "pf-only-what-the-agent-lacks",
-        "pf-no-copied-conventions",
+        "pf-bullet-for-an-observed-gap",
         "rationale"
       ]
     },
@@ -279,15 +400,15 @@
       "sentence": "The skill-authoring claim was only partly confirmed, and the rest is advice, so the rules are SHOULD.",
       "to": [
         "rationale",
-        "pf-text-holds-untooled-guidance",
-        "standard-roled-parts"
+        "pf-text-holds-untooled-guidance"
       ]
     },
     {
       "sentence": "`pf-brevity`, `pf-always-loaded-budget`: `pf-brevity` is kept as written for the owner to decide: no source supports a ~50-line cap.",
       "to": [
-        "rationale",
-        "standard-research-kept"
+        "pf-brevity",
+        "pf-always-loaded-budget",
+        "rationale"
       ]
     },
     {
@@ -308,20 +429,24 @@
     },
     {
       "sentence": "These are recommendations, so the outside evidence holds them at SHOULD.",
-      "to": "rationale"
+      "to": [
+        "rationale",
+        "exceptionless-rules-enforced-outside-text"
+      ]
     },
     {
       "sentence": "`pf-format-checks-tool-enforced`, `pf-text-holds-untooled-guidance`: Docs-as-code writes documentation with the same tools as code; OpenAI reserves formatting and lint checks for CI; Anthropic puts what must happen every time into enforcement rather than prose; AGENTS.md shows that an agent reads the text whatever its headings. markdownlint (MD043, custom rules), Vale (`metric`, `occurrence`, `script`) and JSON Schema can decide the structural checks.",
       "to": [
+        "rationale",
         "pf-format-checks-tool-enforced",
-        "pf-text-holds-untooled-guidance",
-        "rationale"
+        "what-a-reviewer-looks-for"
       ]
     },
     {
       "sentence": "Several of these claims were only partly confirmed, so the rule is a SHOULD.",
       "to": [
         "a-complete-review-must-establish",
+        "rationale",
         "exceptionless-rules-enforced-outside-text"
       ]
     },
@@ -334,26 +459,48 @@
       ]
     },
     {
+      "sentence": "`standard-named-rules`: Headed bullets are easier for an agent to follow than dense paragraphs, Cursor splits large rules into composable ones, and Microsoft keeps list items short and of one structure.",
+      "to": [
+        "rationale",
+        "standard-named-rules",
+        "pf-always-loaded-budget"
+      ]
+    },
+    {
       "sentence": "`standard-one-source-per-topic`, `standard-link-detail-not-copy`: When two instructions contradict, Claude may pick either; Cursor references a canonical file instead of copying it; Diátaxis keeps instruction out of explanation because it belongs in its own place.",
       "to": [
-        "standard-one-source-per-topic",
-        "standard-link-detail-not-copy",
-        "rationale"
+        "rationale",
+        "pf-always-loaded-budget"
+      ]
+    },
+    {
+      "sentence": "`roles-intro-history-unroled`: The main point comes first and reaches every reader; a change history is written for people, not machines, and every line an agent always loads costs attention, so the history stays out of the skills.",
+      "to": [
+        "rationale",
+        "intro"
       ]
     },
     {
       "sentence": "`roles-vocabulary`, `roles-every-part-roled`, `roles-principle-skill-names`, `roles-principle-routing`: Kept as written for the owner to decide.",
       "to": [
         "roles-principle-skill-names",
-        "a-build-must-establish"
+        "rationale"
       ]
     },
     {
       "sentence": "They are the cookbook's own role mechanics, and no outside source bears on them.",
       "to": [
-        "how-to-keep-the-rules",
-        "rationale"
+        "rationale",
+        "how-to-keep-the-rules"
       ]
+    },
+    {
+      "sentence": "[Inverted Pyramid: Writing for Comprehension](https://www.nngroup.com/articles/inverted-pyramid/), Nielsen Norman Group",
+      "to": "references"
+    },
+    {
+      "sentence": "[PEP 1](https://raw.githubusercontent.com/python/peps/main/peps/pep-0001.rst), Python Software Foundation",
+      "to": "references"
     },
     {
       "sentence": "[Docs as code](https://www.writethedocs.org/guide/docs-as-code/), Write the Docs",
@@ -365,10 +512,21 @@
     },
     {
       "sentence": "Vale: [metric](https://vale.sh/docs/checks/metric), [occurrence](https://vale.sh/docs/checks/occurrence), [script](https://vale.sh/docs/checks/script)",
-      "to": "references"
+      "to": [
+        "rationale",
+        "references"
+      ]
     },
     {
       "sentence": "JSON Schema: [object](https://json-schema.org/understanding-json-schema/reference/object), [const](https://json-schema.org/understanding-json-schema/reference/const)",
+      "to": "references"
+    },
+    {
+      "sentence": "[Content collections](https://docs.astro.build/en/guides/content-collections/), Astro",
+      "to": "references"
+    },
+    {
+      "sentence": "[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) and [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), Anthropic",
       "to": "references"
     },
     {
@@ -384,7 +542,21 @@
       "to": "references"
     },
     {
+      "sentence": "[Adding repository custom instructions for GitHub Copilot](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions), GitHub",
+      "to": [
+        "references",
+        "rationale"
+      ]
+    },
+    {
       "sentence": "Google: [Headings and titles](https://developers.google.com/style/headings), [Paragraphs](https://developers.google.com/tech-writing/one/paragraphs)",
+      "to": [
+        "references",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "Microsoft: [Top 10 tips for Microsoft style and voice](https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice), [Scannable content](https://learn.microsoft.com/en-us/style-guide/scannable-content/), [Lists](https://learn.microsoft.com/en-us/style-guide/scannable-content/lists)",
       "to": "references"
     },
     {
@@ -395,7 +567,8 @@
       "sentence": "**pf-frontmatter-complete**: All required meta fields (the frontmatter of the compiled doc) MUST be present per `guide/introduction/conventions.md`. (claims: pep-preamble-required, skill-frontmatter-required, json-schema-required, astro-frontmatter-schema)",
       "to": [
         "pf-frontmatter-complete",
-        "rationale"
+        "examples",
+        "pf-always-loaded-budget"
       ]
     },
     {
@@ -408,26 +581,30 @@
     {
       "sentence": "**pf-single-title**: A principle SHOULD have exactly one level-1 heading, the first heading of the document, serving as its title. (claims: google-single-h1, md025-single-title, md041-title-heading)",
       "to": [
-        "pf-single-title",
-        "rationale"
+        "pf-title-heading",
+        "pf-format-checks-tool-enforced"
       ]
     },
     {
       "sentence": "**pf-statement-before-bullets**: A principle SHOULD put its statement before its bullets, since readers read the first screen and the opening sentence most and models use the start of their context best. (claims: lost-in-the-middle, ms-first-screen, google-opening-sentence)",
       "to": [
         "pf-statement-before-bullets",
-        "rationale"
+        "rationale",
+        "examples"
       ]
     },
     {
       "sentence": "**pf-key-guidance-first**: A principle SHOULD put the bullets that matter most before the rest, since the first screen is the most read, models use the start of their context best and they favour earlier instructions. (claims: lost-in-the-middle, ifscale-earlier-instructions, ms-first-screen)",
-      "to": "pf-key-guidance-first"
+      "to": [
+        "pf-key-guidance-first",
+        "rationale"
+      ]
     },
     {
       "sentence": "**pf-actionable-guidance**: When the statement alone is not self-evident in practice, the principle SHOULD include bullet points with practical applications of the idea, translating the statement into focused, actionable guidance. (claims: cursor-focused-actionable, claude-md-headers-and-bullets)",
       "to": [
         "pf-actionable-guidance",
-        "standard-named-rules"
+        "rationale"
       ]
     },
     {
@@ -448,7 +625,7 @@
       "sentence": "**pf-state-why**: A principle SHOULD say why it holds (the motivation, the constraints or the design decision behind it), not only what to do, so the agent can target its behaviour and a later reader need not blindly accept or blindly change it. (claims: prompting-explain-why, diataxis-explain-why, adr-motivation-lost)",
       "to": [
         "pf-state-why",
-        "pf-statement-before-bullets"
+        "pf-statement"
       ]
     },
     {
@@ -461,7 +638,7 @@
     {
       "sentence": "**pf-no-copied-conventions**: A principle SHOULD NOT copy in common style conventions the agent already knows or a linter can check. (claim: cursor-use-a-linter)",
       "to": [
-        "pf-no-copied-conventions",
+        "pf-only-what-the-agent-lacks",
         "rationale"
       ]
     },
@@ -503,15 +680,17 @@
     {
       "sentence": "**pf-text-holds-untooled-guidance**: A principle's text SHOULD hold only the guidance no tool can check, since the agent reads the text whatever its headings, so a required structure serves authors and tools, and formatting and lint checks belong to CI and enforcement rather than to the agent. (claims: agentsmd-any-headings, codex-lint-in-ci, claude-md-hooks-for-absolutes)",
       "to": [
-        "pf-text-holds-untooled-guidance",
-        "pf-always-loaded-budget"
+        "pf-only-what-the-agent-lacks",
+        "rationale",
+        "how-to-keep-the-rules"
       ]
     },
     {
       "sentence": "**standard-roled-parts**: A principle the cookbook adds or rewrites SHOULD give each part a role, so it compiles to a builder, a reviewer and their two verifiers, each skill loading only the parts its task needs. (claims: evaluator-optimizer, skills-lighter-than-always-loaded, agentskills-progressive-disclosure)",
       "to": [
         "standard-roled-parts",
-        "rationale"
+        "what-a-reviewer-looks-for",
+        "a-build-must-establish"
       ]
     },
     {
@@ -546,14 +725,14 @@
       "sentence": "**roles-principle-may-be-roled**: A principle MAY carry roles, as a guideline does, and is then compiled to skills whose bodies load only when a task calls for them. (claims: evaluator-optimizer, skills-lighter-than-always-loaded, agentskills-progressive-disclosure)",
       "to": [
         "roles-principle-may-be-roled",
-        "rationale"
+        "pf-always-loaded-budget"
       ]
     },
     {
       "sentence": "**roles-intro-history-unroled**: The intro and the history SHOULD NOT carry a role: the intro holds the main point, which every compiled skill gets, and the history is written for people, so none of the skills an agent loads gets it. (claims: changelog-for-humans, claude-md-every-line-costs, claude-md-only-what-agent-lacks, lead-with-main-point)",
       "to": [
         "roles-intro-history-unroled",
-        "rationale"
+        "intro"
       ]
     },
     {
@@ -568,8 +747,12 @@
       "to": [
         "examples",
         "what-a-reviewer-looks-for",
-        "rationale"
+        "pf-format-checks-tool-enforced"
       ]
+    },
+    {
+      "sentence": "A `summary` that names the topic but not when the principle applies",
+      "to": "what-a-reviewer-looks-for"
     },
     {
       "sentence": "An H1 that differs from the frontmatter `title`, a second level-1 heading, or a heading before the title",
@@ -578,14 +761,23 @@
     {
       "sentence": "A body that does not open with the statement, or a statement that is not the core idea or runs well past the typical one to three sentences",
       "to": [
-        "what-a-reviewer-looks-for",
         "rationale",
-        "pf-format-checks-tool-enforced"
+        "what-a-reviewer-looks-for"
+      ]
+    },
+    {
+      "sentence": "Bullets placed before the statement, or the most important bullets buried below the rest",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "pf-key-guidance-first"
       ]
     },
     {
       "sentence": "Bullets that are vague platitudes or brittle hard-coded steps, bullets that are fragments, or a list outside two to seven short items of one structure",
-      "to": "what-a-reviewer-looks-for"
+      "to": [
+        "what-a-reviewer-looks-for",
+        "a-build-must-establish"
+      ]
     },
     {
       "sentence": "Text the agent already knows: copied style conventions, lint rules, or bullets added for no mistake agents make",
@@ -605,20 +797,22 @@
     {
       "sentence": "A Change History that is not last, lacks the Version, Date, Author and Summary columns, skips a version, lacks a date, or lists the oldest first",
       "to": [
-        "how-to-keep-the-rules",
-        "what-a-reviewer-looks-for",
-        "a-build-must-establish"
+        "rationale",
+        "what-a-reviewer-looks-for"
       ]
     },
     {
       "sentence": "A check a script can decide left to prose or to the reviewer, or principle text spent on what a tool already checks",
-      "to": "what-a-reviewer-looks-for"
+      "to": [
+        "what-a-reviewer-looks-for",
+        "pf-text-holds-untooled-guidance"
+      ]
     },
     {
       "sentence": "Research missing from the principle's `research/` folder, or a named rule that cites no claim",
       "to": [
         "what-a-reviewer-looks-for",
-        "rationale"
+        "pf-text-holds-untooled-guidance"
       ]
     },
     {

@@ -320,3 +320,9 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
       - "it is sized against everything an agent always loads". `pf-always-loaded-budget` applies only to "principles that load on every task".
       - "its parts carry roles". `roles-principle-may-be-roled` is a MAY, and `standard-roled-parts` covers only a principle the cookbook adds or rewrites.
       - Fix: "follows with specific bullets, says why it holds", "when it loads on every task, it is sized against everything an agent always loads", and "a roled principle's parts carry roles so…" (or wording to the same effect).
+
+## Round 3 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none
