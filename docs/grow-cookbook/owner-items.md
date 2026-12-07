@@ -16,43 +16,47 @@ owner has already ruled on.
 ## Settled by the owner
 
 The owner accepted the eight rules of `rule-ownership-and-strength` as written on
-2026-12-01. That ruling settles each of that topic's open questions in favour of the rule
-as written. The sources are kept here so the ruling can be revisited.
+2026-12-01. That ruling settles each of the six questions below in favour of the rule as
+written. Each side names the claims, by id, in
+`cookbook/guidelines/cookbook/authoring/rule-ownership-and-strength/research/research.json`,
+so the ruling can be revisited.
 
 1. **Where an unsupported rule goes.**
-   - For the rule (returns to the team as its own policy): the owner's design; no external source.
-   - Against: GRADE makes no recommendation when confidence is too low (GRADE handbook 6.1.4);
-     GRADE good practice statements keep it, labelled ungraded; WHO requires unreviewed
-     recommendations to be updated by its evidence process.
-   - Ruled: returns to the team.
+   - For "returns to the team as its own policy": `owner-ruling-unsupported-rule-returns-to-team`
+     (the owner's ruling); `eslint-project-owns-configuration` (ESLint keeps a project's
+     settings in the project's own configuration).
+   - Against: `grade-no-recommendation-when-too-speculative` (GRADE makes no recommendation);
+     `gps-ungraded-statements-must-be-distinguishable` (GRADE keeps it, labelled ungraded);
+     `who-unreviewed-recommendations-updated` (WHO re-reviews it).
+   - Ruled: returns to the team (rule `unsupported-rule-returns-to-team`).
 2. **At which strength overlapping rules merge.**
-   - For the rule (the lower): GRADE takes the lowest certainty among critical outcomes as the
-     overall certainty (the nearest analogue, about certainty and not merging).
-   - Against: ISO/IEC Directives Part 2 use identical wording for identical provisions, which
-     implies re-deciding the merged rule on its own evidence.
-   - Ruled: the lower strength.
+   - For "the lower": `owner-ruling-overlapping-rules-merge-at-lower-strength`;
+     `grade-lowest-critical-outcome-sets-certainty` (GRADE takes the lowest certainty).
+   - Against: `iso-identical-wording-identical-provisions` (ISO/IEC: one provision, one
+     wording, which implies re-deciding the merged rule on its own evidence).
+   - Ruled: the lower strength (rule `overlapping-rules-merge-at-lower-strength`).
 3. **Whether a tool convention alone earns SHOULD.**
-   - For: RFC 2026 counts "generally accepted technical wisdom".
-   - Against: no source names a tool convention as a ground for a recommendation.
-   - Ruled: as written in strength-follows-evidence.
+   - For: `rfc2026-recommended-from-accepted-wisdom` (an IETF Recommended level may rest on
+     generally accepted technical wisdom).
+   - Against: `grade-expert-opinion-not-evidence` (GRADE does not count opinion as evidence).
+   - Ruled: it earns SHOULD (rule `strength-follows-evidence`).
 4. **Whether a deviation from a SHOULD needs a recorded reason.**
-   - For: RFC 9325 and RFC 2026 ask for documented or justified reasons.
-   - Against: RFC 2119 asks only that the implications be weighed.
-   - Ruled: a recorded reason.
-5. **What makes a rule name "overpromising".**
-   - For the rule's trigger (claims more than the rule requires or its bar can establish): no source.
-   - Against: RFC 9110 and ESLint rename only for other reasons (a registered alias, a replaced rule).
-   - Ruled: overpromising-name-renamed-with-alias stands as written. The trigger is the
-     contract's parked assumption (it claims more than its rule requires or its bar can
-     establish), which the owner can still reverse.
-6. **Whether a safety-duty MUST needs GRADE-style criteria or only a label.**
-   - For criteria: GRADE asks for a paradigmatic situation with low regret if later evidence disagrees.
-   - For the label alone: the rule as written.
-   - Ruled: the label.
-7. **Whether a team may differ from a MUST.**
-   - For "never": conventions.md; ISO/IEC 3.3.3 ties "no deviation" to claiming conformance.
-   - Against: RFC 2026 9.1 allows a recorded variance.
-   - Ruled: never, as conventions.md says.
+   - For: `rfc9325-differ-with-documented-reasons`; `rfc2026-variance-recorded`.
+   - Against: `rfc2119-should-weigh-before-differing` (RFC 2119 asks only that the
+     implications be weighed).
+   - Ruled: a recorded reason (rule `differ-from-should-with-reason`).
+5. **Whether a safety-duty MUST needs GRADE-style criteria or only a label.**
+   - For the label: `gps-ungraded-statements-must-be-distinguishable`; `gps-overuse-warned`.
+   - For criteria: `grade-strong-despite-low-evidence-paradigms` (GRADE's five paradigmatic
+     situations).
+   - Ruled: the label, used sparingly (rules `safety-must-labelled-ungraded`,
+     `safety-must-used-sparingly`).
+6. **Whether a team may differ from a MUST.**
+   - For "never": `owner-ruling-team-never-breaks-a-must`; `rfc2119-must-absolute`;
+     `iso-requirement-no-deviation-if-conformance-claimed`.
+   - Against: `rfc2026-variance-recorded` (the IETF allows a recorded variance even from a
+     requirement).
+   - Ruled: never (rule `team-never-breaks-a-must`).
 
 ## Settled by the rules, not the owner
 
@@ -68,6 +72,12 @@ These looked like owner items and were settled from the research. None is a spli
 - **ingredient-formatting** stopped on a review finding and was re-run to integration at 2.0.0.
 
 ## Not owner items
+
+- **What makes a rule name "overpromising".** No source defines the trigger, on either
+  side, so it is not a split between sources. Rule `overpromising-name-renamed-with-alias`
+  rests on `rfc9110-deprecated-alias` and `eslint-deprecated-rule-names-replacement` for the
+  rename itself; the trigger is an assumption parked in the rules-decide contract's
+  issues.md, which the owner can reverse there.
 
 - `cookbook/guidelines/cookbook/recipe-quality/template-conformance` has two uncited MUSTs
   (`must-open-body-with-h1`, `must-match-title-to-heading`). The topic is listed in
