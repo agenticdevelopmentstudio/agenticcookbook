@@ -1173,6 +1173,52 @@
         "note": "how-to-keep-the-rules, what-a-reviewer-looks-for and a-build-must-establish keep running the schema over test manifests with a validator and strict compilation.",
         "pin": "ed2d341ffc100d648be19d821a5b3913c7885dadbdc7ebe0a6989dc481360790"
       }
+    },
+    {
+      "sentence": "`schema-required-identity`: the schema's top-level `required` lists `format`, `id` and `rdid`",
+      "to": [
+        "cf-required-identity-fields",
+        "slots"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "cf-required-identity-fields has the schema list every manifest-identity-fields member in its top-level `required`, and slots sets that list to `format`, `id` and `rdid`; the unkeyed build check is kept at SHOULD.",
+        "pin": "bdddcaa92f178c062d7b5784b4277055529ea235ac81e0bb987cb310b8fe9cad"
+      }
+    },
+    {
+      "sentence": "`schema-format-const-2`: the schema pins `format` with `\"const\": 2`",
+      "to": [
+        "cf-format-is-integer",
+        "slots"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "cf-format-is-integer has the schema pin `format` with `const` to the manifest-format-version slot, which slots sets to `2`; the unkeyed build check is kept at SHOULD.",
+        "pin": "473290666a52d29750909848e4e36d1e6646c0c3316119baba0c9371bf54a9a4"
+      }
+    },
+    {
+      "sentence": "`schema-rdid-pattern`: `rdid` has an anchored pattern admitting only a lowercase letter, then lowercase letters, digits and hyphens",
+      "to": [
+        "schema-rdid-pattern",
+        "slots"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "schema-rdid-pattern has the schema give `rdid` the team's rdid-pattern, anchored with `^` and `$`, and slots sets it to `^[a-z][a-z0-9-]*$`, a lowercase letter followed only by lowercase letters, digits and hyphens; the unkeyed build check is kept at SHOULD.",
+        "pin": "d7f2fc4fbfe9e19770cc18258883cbff3bd895f2aa594ebec3ba8f51a5094d7e"
+      }
+    },
+    {
+      "sentence": "`schema-structure-kind-enum`: `structure.kind` is typed as the rule writes it",
+      "to": [
+        "cf-structure-kind",
+        "slots"
+      ]
     }
   ],
   "obsolete": [],
@@ -1387,39 +1433,6 @@
       }
     },
     {
-      "sentence": "`schema-required-identity`: the schema's top-level `required` lists `format`, `id` and `rdid`",
-      "follows": "schema-required-identity",
-      "reason": "Restates `schema-required-identity`, which this run's research returned or replaced; it left with that rule.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more: a requirement on the schema's top-level required list, which the prior quote (fields present in every manifest) lacks.",
-        "pin": "eeb7b740454f89c0ae0aba775139625b8ae75c272fbd3234218f95c8c4fefa81"
-      }
-    },
-    {
-      "sentence": "`schema-format-const-2`: the schema pins `format` with `\"const\": 2`",
-      "follows": "schema-format-const-2",
-      "reason": "Restates `schema-format-const-2`, which this run's research returned or replaced; it left with that rule.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more: that the schema pins format with const and the value 2, which the prior quote (format a whole number, not semver) lacks.",
-        "pin": "2dfb63ac957b5474c6c34a5c2904456935c894a37620d3e047e1a814d2f379aa"
-      }
-    },
-    {
-      "sentence": "`schema-rdid-pattern`: `rdid` has an anchored pattern admitting only a lowercase letter, then lowercase letters, digits and hyphens",
-      "follows": "schema-rdid-pattern",
-      "reason": "Restates `schema-rdid-pattern`, which this run's research returned or replaced; it left with that rule.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more: an anchored schema pattern and a leading lowercase letter, which the prior quote (one lowercase kebab-case segment) lacks.",
-        "pin": "c8ecd2a7fda669aa4636a73696f8037c6fafe3287f59eaab4ae04b0e56e47060"
-      }
-    },
-    {
       "sentence": "`schema-version-pattern`: `version` is typed as the rule writes it",
       "follows": "schema-version-pattern",
       "reason": "Restates `schema-version-pattern`, which this run's research returned or replaced; it left with that rule.",
@@ -1428,17 +1441,6 @@
         "verdict": "pass",
         "note": "The prior quote is the rule's own typing of version; the sentence says no more.",
         "pin": "b79d4aeed138a3e6aad00ca777d6e477ba8b1327500240ab430a04ba0aa76999"
-      }
-    },
-    {
-      "sentence": "`schema-structure-kind-enum`: `structure.kind` is typed as the rule writes it",
-      "follows": "schema-structure-kind-enum",
-      "reason": "Restates `schema-structure-kind-enum`, which this run's research returned or replaced; it left with that rule.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more: a schema typing of structure.kind as written in its rule (string, enum, description), which the prior quote (kind one of four values when present) lacks.",
-        "pin": "609872e8cae14ca90ec399bb394a563fcc25f53fe11969e6d76ac8b526b07bad"
       }
     }
   ]
