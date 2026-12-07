@@ -40,21 +40,20 @@
 - **status-date-is-not-view-or-save-date**: The date on which the schedule is viewed and its latest save date SHOULD NOT be used as its status date. (claim: status-date-not-view-date)
 - **reforecast-work-left-before-the-status-date**: An incomplete task or milestone SHOULD NOT be left un-progressed before the status date: each is shown as actually started with a completion forecast, actually completed, or re-forecast to a new start or completion date. (claim: reforecast-work-left-before-status-date)
 - **update-on-a-regular-cadence**: The schedule SHOULD be updated regularly, at a cadence set by the project's duration, complexity and risk. (claims: update-cadence-by-duration-complexity-risk, linear-update-reminders, kanban-unblock-and-review, schedules-are-halfhearted)
-- **consider-tracking-more-often-than-reported**: A program manager SHOULD consider tracking progress in the schedule more often than it is reported, for example weekly when the reporting period is monthly. (claim: consider-tracking-finer-than-reporting)
+- **consider-tracking-more-often-than-reported**: A team MAY track progress in the schedule more often than it reports it, for example weekly when the reporting period is monthly. (claim: consider-tracking-finer-than-reporting)
 
 ### Milestone status and date changes
 
-- **status-update-carries-status-and-target-date**: Each status update SHOULD carry a status, such as On track, At risk or Off track, and the status of the target date, while a date on an individual milestone stays optional. (claims: github-status-updates, linear-project-health-updates, linear-milestones-optional-date, schedule-narrative-explains-changes)
 - **keep-a-baseline-and-report-variance**: The team SHOULD keep a baseline schedule under change control and monitor each forecast against it, to reveal where a forecast milestone date differs from its baseline date and whether that variance affects downstream work. (claim: baseline-and-variance)
 - **find-variance-cause-and-impact**: A significant schedule variance SHOULD be analysed for its root cause and its impact on project completion, so that corrective action can be planned. (claim: variance-root-cause-and-impact)
-- **explain-every-milestone-date-change**: Each status update SHOULD give the status of the key milestone dates, the finish date included, and explain any change to them. (claims: schedule-narrative-explains-changes, linear-project-health-updates)
+- **explain-every-milestone-date-change**: Each status update SHOULD carry a status, such as On track, At risk or Off track, give the status of the key milestone dates, the finish date included, and explain any change to them, while a date on an individual milestone stays optional. (claims: schedule-narrative-explains-changes, linear-project-health-updates, github-status-updates, linear-milestones-optional-date)
 - **document-schedule-changes**: Every change made to the schedule during statusing SHOULD be documented, and each salient change justified along with its likely effect on later activities. (claim: schedule-narrative-explains-changes)
 
 ### At-risk and blocked milestones
 
 - **identify-at-risk-or-blocked-milestones**: Each status update SHOULD identify the milestones that are at risk or blocked, from the late and overdue work, off-track dependencies, blocking links and flags that statusing and the tracker show. (claims: regular-updates-reveal-late-work, jira-plan-dependencies, jira-timeline-warnings, jira-flag-impediment, github-issue-dependencies, linear-project-dependencies, linear-project-health-updates, github-status-updates)
 - **act-on-blocked-milestones**: The team SHOULD raise what blocks a milestone when it reviews its active work, and act to remove it. (claims: kanban-unblock-and-review, scrum-impediments)
-- **at-risk-milestone-names-its-risk**: A status update that reports a milestone at risk SHOULD name the risk or concern that puts it at risk. (claims: schedule-narrative-explains-changes, variance-root-cause-and-impact, linear-project-health-updates, github-status-updates, prince2-highlight-reports-issues, prince2-issue-includes-concern)
+- **at-risk-milestone-names-its-risk**: A status update that reports a milestone at risk SHOULD name the risk or concern that puts it at risk. (claims: schedule-narrative-explains-changes, variance-root-cause-and-impact, linear-project-health-updates, prince2-highlight-reports-issues, prince2-issue-includes-concern)
 - **blocked-milestone-has-issue-or-concern**: A blocked milestone SHOULD be recorded as blocked by the issue that blocks it, through a blocked-by link or a flag, where an issue is anything that could affect the project, a problem or a concern included; a comment giving the reason is suggested but not required. (claims: github-define-blocked-by-and-one-target-date, jira-flag-impediment, github-issue-dependencies, prince2-issue-includes-concern)
 
 ### Forecasting and committing to dates

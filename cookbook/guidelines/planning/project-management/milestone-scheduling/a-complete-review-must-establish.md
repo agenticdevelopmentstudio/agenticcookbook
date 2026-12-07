@@ -5,8 +5,8 @@
 - The dependency chains hold no cycle, as shown by the team's `cycle-check-method` over the links, and any cycle found was reported.
 - The critical path is identified as the longest path through the acyclic logic.
 - Contingency is explicit, held as separate activities, not counted from float and allocated through change control, and durations carry no padding.
-- Every update is taken against a valid status date, on a regular cadence, with no incomplete work left un-progressed before it, and tracking progress more often than it is reported was considered.
-- Every status update carries a status and the status of the target date.
+- Every update is taken against a valid status date, on a regular cadence, with no incomplete work left un-progressed before it.
+- Every status update carries a status and the status of the key milestone dates, the finish date included, while a milestone's own date stays optional.
 - A baseline is kept under change control, each forecast is compared with it, each significant variance is traced to its root cause and impact, and every change to a key milestone date, and every salient schedule change, is explained.
 - Every at-risk or blocked milestone is identified; every blocked one is recorded as blocked by a corresponding issue or concern and is raised and acted on; every at-risk one names its risk.
 - Forecast dates are drawn from history and carry a probability, and no date is committed before the uncertainty in its estimate has narrowed.

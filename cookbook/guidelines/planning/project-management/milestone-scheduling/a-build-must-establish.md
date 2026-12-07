@@ -26,11 +26,10 @@
 - `status-date-is-not-view-or-save-date`: no update uses the viewing date or the latest save date as its status date.
 - `reforecast-work-left-before-the-status-date`: no incomplete task or milestone sits un-progressed before the status date; each is started, completed or re-forecast.
 - `update-on-a-regular-cadence`: the schedule is updated on a regular cadence suited to the project's duration, complexity and risk.
-- `consider-tracking-more-often-than-reported`: tracking progress more often than it is reported was considered.
-- `status-update-carries-status-and-target-date`: every status update carries a status and the status of the target date.
+- `consider-tracking-more-often-than-reported`: where the team tracks progress more often than it reports it, progress is tracked in the schedule at that finer interval.
 - `keep-a-baseline-and-report-variance`: a baseline is kept under change control and each forecast milestone date is compared with its baseline date and its downstream effect.
 - `find-variance-cause-and-impact`: each significant variance has its root cause and its impact on completion stated.
-- `explain-every-milestone-date-change`: each status update gives the status of the key milestone dates, the finish date included, and explains each change to them.
+- `explain-every-milestone-date-change`: each status update carries a status, gives the status of the key milestone dates, the finish date included, and explains each change to them; a milestone's own date stays optional.
 - `document-schedule-changes`: every change made during statusing is documented, and each salient one is justified with its likely effect.
 - `identify-at-risk-or-blocked-milestones`: each status update identifies the at-risk and blocked milestones.
 - `act-on-blocked-milestones`: each blocked milestone is raised when active work is reviewed and acted on.
