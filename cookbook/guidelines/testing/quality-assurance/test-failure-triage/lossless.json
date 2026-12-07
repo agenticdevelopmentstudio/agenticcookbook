@@ -129,9 +129,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "flake-cites-same-code-history keeps the MUST, the same-code history and its examples and that seeming intermittent is not a flake verdict, but loses a race visible in the error as an alternative basis; no rule or part carries it (the how-to's Flake line says a race does not stand in for that history, and record-flake-cause-category's concurrency is a MAY label, not a basis).",
-        "pin": "721427bf46def7465a0d8813981746b7331d9be2059cc3bc1fc0adcc4343d674"
+        "verdict": "pass",
+        "note": "flake-cites-same-code-history keeps the MUST, the same-code history with its examples (a pass on retry, a failure and a pass on the same revision) and that seeming intermittent is not a flake verdict; only the race alternative goes, which the named claims support: every cited definition makes a flake differing outcomes on unchanged code, and bp-gitlab-e2e-sporadic-ambiguous says a race may be application instability.",
+        "pin": "ad5074db01f875a5169281f5bb6656d6469045d49ac15b636d0e3cc5e191bf29"
       },
       "revised": "The race-in-the-error alternative is removed, the same-code history kept: every runner and CI definition the research read makes a flake only differing outcomes on unchanged code (pg-azure-flaky-definition, ks-playwright-flaky-status, ks-surefire-rerun-flaky, ks-develocity-flaky-single-build, ks-trunk-same-commit-detection, ks-buildkite-same-sha, ks-circleci-flaky-same-commit, ev-google-2016-flaky-rate), and bp-gitlab-e2e-sporadic-ambiguous says a race may be application instability rather than test flakiness (production-code causes: ev-google-2017-production-nondeterminism, ev-eck-not-just-tests); no claim makes a race visible in the error a basis for a flake verdict."
     },
@@ -276,9 +276,9 @@
       "follows": "spec-rot-names-new-assertion",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "what-a-reviewer-looks-for keeps the evidence, product-bug, environment (as a check outside the test) and stale-test checks, and the prior quote of spec-rot-names-new-assertion carries naming the new assertion, but the flake check loses a visible race as an alternative basis; no rule or part carries it (the reviewer part now says a flake must not rest on a race alone).",
-        "pin": "324ac3db5d067b00bade6c5d63918d6136bae1d0e6da295823ec5ad28729a2bb"
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps the evidence check with log lines copied in, the product-bug check, the environment check (a check outside the test, which covers a cross-test signal and an infrastructure observation) and the stale-test intent check, and the prior quote of spec-rot-names-new-assertion carries naming the new assertion; the flake check drops only the visible-race alternative, as the named same-code definitions and bp-gitlab-e2e-sporadic-ambiguous support.",
+        "pin": "d3d3a25d2e783645d287a9faeb1b953f9c3102e79ff3d8241d99f6ed88ac1929"
       },
       "revised": "The race-in-the-error alternative is removed, the same-code history kept: every runner and CI definition the research read makes a flake only differing outcomes on unchanged code (pg-azure-flaky-definition, ks-playwright-flaky-status, ks-surefire-rerun-flaky, ks-develocity-flaky-single-build, ks-trunk-same-commit-detection, ks-buildkite-same-sha, ks-circleci-flaky-same-commit, ev-google-2016-flaky-rate), and bp-gitlab-e2e-sporadic-ambiguous says a race may be application instability rather than test flakiness (production-code causes: ev-google-2017-production-nondeterminism, ev-eck-not-just-tests); no claim makes a race visible in the error a basis for a flake verdict."
     },
@@ -303,9 +303,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "flake-cites-same-code-history and its build line keep that each flake verdict cites outcome history on unchanged code, but lose a race in the error as an alternative basis; no rule or part carries it as a basis (the how-to's Flake line now says a visible race does not stand in for that history).",
-        "pin": "a9923e34adfe7334a20452ae219daa509f0561b0d82df275d5b1557cffc290ab"
+        "verdict": "pass",
+        "note": "flake-cites-same-code-history and its build line keep that each flake verdict cites outcome history on unchanged code; dropping the race-in-the-error alternative is what the named claims support (all flake definitions rest on same-code outcomes, and bp-gitlab-e2e-sporadic-ambiguous says a race may be application instability).",
+        "pin": "721985e0472e788e7f27ae8a4aeb3eefb7fc21361e38f473076bea2529282228"
       },
       "revised": "The race-in-the-error alternative is removed, the same-code history kept: every runner and CI definition the research read makes a flake only differing outcomes on unchanged code (pg-azure-flaky-definition, ks-playwright-flaky-status, ks-surefire-rerun-flaky, ks-develocity-flaky-single-build, ks-trunk-same-commit-detection, ks-buildkite-same-sha, ks-circleci-flaky-same-commit, ev-google-2016-flaky-rate), and bp-gitlab-e2e-sporadic-ambiguous says a race may be application instability rather than test flakiness (production-code causes: ev-google-2017-production-nondeterminism, ev-eck-not-just-tests); no claim makes a race visible in the error a basis for a flake verdict."
     },
@@ -316,9 +316,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The how-to's Flake line keeps that the outcome differs on unchanged code and to cite that history, but loses citing the race as an alternative basis; no rule or part carries it (the line now says a visible race does not stand in for that history).",
-        "pin": "659656b56fd4da7b3ac73d3005cb1997843e8602cbe67f1fc4c3109feffec686"
+        "verdict": "pass",
+        "note": "The how-to's Flake line keeps that the outcome differs on unchanged code and to cite that history; it now says a visible race does not stand in for that history, which bp-gitlab-e2e-sporadic-ambiguous and the same-code flake definitions the revision names support.",
+        "pin": "d6370e3ead8cc30199fadf636132b5440a0f64812e0aeff4bdb2e34506f03641"
       },
       "revised": "The race-in-the-error alternative is removed, the same-code history kept: every runner and CI definition the research read makes a flake only differing outcomes on unchanged code (pg-azure-flaky-definition, ks-playwright-flaky-status, ks-surefire-rerun-flaky, ks-develocity-flaky-single-build, ks-trunk-same-commit-detection, ks-buildkite-same-sha, ks-circleci-flaky-same-commit, ev-google-2016-flaky-rate), and bp-gitlab-e2e-sporadic-ambiguous says a race may be application instability rather than test flakiness (production-code causes: ev-google-2017-production-nondeterminism, ev-eck-not-just-tests); no claim makes a race visible in the error a basis for a flake verdict."
     },
