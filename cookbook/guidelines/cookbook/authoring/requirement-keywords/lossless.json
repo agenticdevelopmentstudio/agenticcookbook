@@ -261,9 +261,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "no-mixed-case-negation keeps the SHOULD NOT on 'MUST not' and that a prohibition is written MUST NOT, and what-a-reviewer-looks-for checks for no 'MAY NOT', but the reason that 'MAY NOT' is not a keyword and cannot express a prohibition is in neither target; no-may-not-for-prohibition carries it (examples also marks MAY NOT as not a keyword).",
-        "pin": "d5c6055936c0ab6664b8781094ce3b11bc31644dcf5312b0a7253d9364a21424"
+        "verdict": "pass",
+        "note": "no-mixed-case-negation keeps the SHOULD NOT on an uppercase keyword with a lowercase not and that a prohibition is written MUST NOT; what-a-reviewer-looks-for lists, among the SHOULD rules each change keeps or skips with a reason, no 'MAY NOT', 'which is not a keyword and cannot express a prohibition', so the level, the ban and its reason are all kept.",
+        "pin": "09279aa7d4f1008b45c6b9a8bbeb1aceb934c375ec09c8b0cec818499e34f357"
       }
     },
     {
