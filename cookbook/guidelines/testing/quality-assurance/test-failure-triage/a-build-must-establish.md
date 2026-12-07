@@ -1,13 +1,13 @@
 
 - `named-triage-rotation-owns-failures`: a person, rotation or responsible team is named to triage.
 - `every-failure-gets-one-disposition`: each failure, infrastructure failures included, holds exactly one disposition at a time.
-- `disposition-from-fixed-set`: each disposition is one value of the team's fixed set of classes, in which a bug in the test code is a class apart from a product bug.
+- `disposition-from-fixed-set`: each disposition is one value of a fixed, named set of classes that covers a product bug, a bug in the test, a test made stale by an application change, a flake, an environment fault and a value that holds the failure open while it is investigated, with a bug in the test code a class apart from a product bug.
 - `never-force-a-verdict`: each failure the evidence does not settle is uncertain.
 - `gather-failure-artifacts-before-classifying`: the log lines, artifacts, history and run results were gathered before the disposition.
-- `evidence-states-what-was-observed`: each verdict states what was observed and where, with the relevant log lines copied in, apart from assumption and judgment.
-- `bug-names-observed-misbehavior`: each product-bug verdict states the actual against the expected result, the steps that reproduce it and the environment it was seen in.
+- `evidence-states-what-was-observed`: each verdict states what was observed and where, the test object and environment, with the relevant log lines copied in, apart from assumption and judgment.
+- `bug-names-observed-misbehavior`: each product-bug verdict states the actual against the expected result, the steps that reproduce it, and the test object and environment it was seen in.
 - `rerun-on-same-revision-before-calling-flake`: each flake was rerun on the same revision and configuration first.
-- `flake-cites-same-code-history`: each flake verdict cites outcome history on unchanged code.
+- `flake-cites-same-code-history`: each flake verdict cites a failure and a pass of the test on unchanged code.
 - `pass-on-retry-does-not-clear-a-bug`: no verdict treats a pass on retry as clearing the product code.
 - `distinguish-broken-from-flaky-by-failure-pattern`: no test failing on every run of one revision is called a flake.
 - `reproduce-in-the-failing-environment`: reproduction was tried in the environment where the failure happened.
@@ -16,7 +16,7 @@
 - `stale-test-distinguished-by-intended-behavior-change`: each stale-test verdict rests on a change meant to alter the checked behavior.
 - `find-the-change-that-introduced-the-failure`: each new failure names the change that introduced it, or says why it is not yet known.
 - `revert-the-culprit-first`: each identified culprit change was reverted where it could be, or the verdict says why it was not.
-- `verdict-states-how-reproducible`: each verdict says whether the failure reproduces at will, occasionally or not at all.
+- `verdict-states-how-reproducible`: each verdict says whether the failure reproduces at will, occasionally or not at all, and how often it has failed in its recent runs.
 - `verdict-states-confidence-and-its-basis`: each verdict states its confidence, its basis and its gaps, and each uncertain verdict names the missing evidence.
 - `confidence-on-team-scale`: each verdict's confidence is a level of the team's `confidence-scale` whose evidence requirement its evidence meets.
 - `verdict-names-what-would-change-it`: each verdict names what would change it or its uncertainty.
