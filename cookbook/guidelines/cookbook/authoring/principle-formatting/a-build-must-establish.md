@@ -1,41 +1,39 @@
 
 - `pf-frontmatter-complete`: every meta field `guide/introduction/conventions.md` requires is present
-- `pf-no-domain-field`: the frontmatter has no `domain` field
-- `pf-type-field`: `type` is `principle`
 - `pf-summary-what-and-when`: the `summary` says what the principle is about and when it applies
-- `pf-title-heading`: the first H1 matches the frontmatter `title` exactly
-- `pf-single-title`: the document has one level-1 heading, its first heading, which is the title
-- `pf-statement`: a concise statement paragraph of the principle's core idea, typically one to three sentences, follows the H1 directly
+- `pf-single-title`: the document has one title, its top-level heading, a front-matter `title` counted as that heading
+- `pf-statement`: a concise statement paragraph of the principle's core idea, its most important point first, follows the title directly
 - `pf-statement-before-bullets`: the statement comes before the bullets
 - `pf-key-guidance-first`: the most important bullets come first
 - `pf-actionable-guidance`: unless the statement is self-evident in practice, bullets give its practical applications
 - `pf-bullet-right-altitude`: each bullet is specific enough to guide a decision yet flexible enough to work as a heuristic
-- `pf-bullet-full-sentence`: each bullet is a full sentence, not a fragment
+- `pf-bullet-sentence-form`: each bullet is in the form the team's `bullet-sentence-form` setting names
 - `pf-bullet-list-shape`: the list holds two to seven short items of one structure
 - `pf-state-why`: the principle says why it holds
 - `pf-only-what-the-agent-lacks`: the principle holds only what the agent could not work out for itself
 - `pf-no-copied-conventions`: no bullet copies a common style convention the agent knows or a rule a linter checks
-- `pf-bullet-for-a-repeated-mistake`: each bullet answers a mistake agents repeat without it
-- `pf-brevity`: the body, without frontmatter and Change History, is concise and within ~50 lines, and detailed guidance is in guidelines
+- `pf-bullet-for-an-observed-gap`: each bullet answers a gap agents show without it
+- `pf-brevity`: the body, without frontmatter and change history, is concise and within the team's `principle-body-line-cap`, and detailed guidance is in guidelines
 - `pf-always-loaded-budget`: a principle that loads on every task was sized with everything else always loaded, against the hosts' limits
-- `pf-change-history`: the file ends with a `## Change History` table whose columns are Version, Date, Author and Summary
-- `pf-history-row-per-version`: the history has a row for every version
-- `pf-history-dated`: each history row shows its version's date
+- `pf-change-history`: the file keeps a change history under a required heading a tool checks
+- `pf-history-row-per-version`: the history has an entry for every version
+- `pf-history-dated`: each history entry shows its version's date
 - `pf-history-newest-first`: the history lists the latest version first
 - `pf-format-checks-tool-enforced`: every check a script can decide is run by a schema, linter or CI
 - `pf-text-holds-untooled-guidance`: the principle's text holds only guidance no tool checks
+- `exceptionless-rules-enforced-outside-text`: each requirement that must hold every time is enforced outside the text
+- `no-conflicting-instructions`: no instruction contradicts another of the principle's or one loaded with it
+- `consistent-terminology`: each concept has one term, used throughout
+- `no-time-sensitive-content`: the principle holds nothing that will go out of date
+- `test-against-agent-behaviour`: the guidance was tested against what the agent does without it
 - `standard-roled-parts`: a principle added or rewritten gives each part a role
 - `standard-named-rules`: each rule of a roled principle is its own `- **kebab-name**: …` bullet of a `rules` part, with an RFC 2119 keyword
 - `standard-one-source-per-topic`: the topic is written once, in one folder
 - `standard-link-detail-not-copy`: detailed guidance lives in the artifact that owns it and is linked, not copied
+- `link-detail-one-level-deep`: linked detail is reached directly, one level deep
 - `standard-research-kept`: the principle's research is in its folder's `research/`
-- `standard-research-cited`: each named rule cites the claims it stands on
 - `roles-principle-may-be-roled`: a roled principle compiles to skills like a roled guideline
-- `roles-vocabulary`: every role given is one of `rules`, `how-to`, `examples`, `review-focus`, `review-bar`, `build-bar`, `rationale` or `references`
 - `roles-intro-history-unroled`: neither the intro nor the history carries a role
-- `roles-every-part-roled`: every other part of a roled principle has a role, each rule is named, and no `routes` or `hosts/` is set
-- `roles-four-skills`: a roled principle compiles to a builder, a build-verifier, a reviewer and a review-verifier, each the intro plus its roles' parts
-- `roles-principle-skill-names`: the skills of `principles/t` are `principle-t` and `reviewing-principle-t`
-- `roles-principle-routing`: each skill has its own description and routes under its own use case, a principle's under `coding/reviewing/principles`
+- `roles-principle-skill-names`: the principle's skills follow one consistent naming pattern
 - `roles-rationale-references-linked`: `rationale` and `references` reach each skill's linked reference files, not its SKILL.md
 

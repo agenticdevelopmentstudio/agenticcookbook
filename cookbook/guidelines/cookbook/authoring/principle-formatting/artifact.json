@@ -12,7 +12,7 @@
     "author": "Mike Fullerton",
     "copyright": "2026 Mike Fullerton",
     "license": "MIT",
-    "summary": "How a cookbook principle is shaped: required frontmatter, one title, its main point and why first, actionable bullets, a dated history, and roled parts.",
+    "summary": "How a cookbook principle is shaped: complete frontmatter, one title, its main point and why first, actionable bullets, a dated history, slots and roled parts.",
     "platforms": [],
     "tags": [
       "principle",
@@ -23,7 +23,8 @@
     "depends-on": [],
     "related": [
       "dccc22a6-94f3-4cfc-8b30-bae18c56f6f0",
-      "2945503d-8e92-44ca-bc64-20285eb29296"
+      "2945503d-8e92-44ca-bc64-20285eb29296",
+      "99eb40d3-98a6-4213-9fee-f8a62694dba4"
     ],
     "references": [
       "https://www.nngroup.com/articles/inverted-pyramid/",
@@ -61,7 +62,19 @@
       "https://arxiv.org/abs/2307.03172",
       "https://research.trychroma.com/context-rot",
       "https://raw.githubusercontent.com/DavidAnson/markdownlint/main/doc/md013.md",
-      "https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions"
+      "https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions",
+      "https://developers.google.com/style/lists",
+      "https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/",
+      "https://www.writethedocs.org/guide/writing/docs-principles/",
+      "https://github.com/DavidAnson/markdownlint/blob/main/doc/md025.md",
+      "https://github.com/DavidAnson/markdownlint/blob/main/doc/md043.md",
+      "https://docs.vale.sh/topics/styles",
+      "https://json-schema.org/understanding-json-schema/reference/enum",
+      "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+      "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+      "https://docs.grok.com/build/agents-window/rules",
+      "https://www.trychroma.com/research/context-rot",
+      "https://www.humanlayer.dev/blog/writing-a-good-claude-md"
     ],
     "approved-by": "approve-artifact v2.0.0",
     "approved-date": "2026-11-21",
@@ -70,10 +83,12 @@
     ]
   },
   "names_hosts": "Cites agent hosts' published instruction budgets and guidance as the evidence for its rules.",
-  "synced": "b938c2a5cf529244",
+  "rule_aliases": {"pf-bullet-for-a-repeated-mistake": "pf-bullet-for-an-observed-gap", "pf-bullet-full-sentence": "pf-bullet-sentence-form", "pf-title-heading": "pf-single-title"},
+  "synced": "3584c6ea902c742a",
   "parts": [
     {"part": "intro"},
     {"part": "rules", "heading": "Rules", "role": "rules"},
+    {"part": "slots", "heading": "Slots", "role": "slots"},
     {"part": "how-to-keep-the-rules", "heading": "How to keep the rules", "role": "how-to"},
     {"part": "examples", "heading": "Examples", "role": "examples"},
     {"part": "what-a-reviewer-looks-for", "heading": "What a reviewer looks for", "role": "review-focus"},

@@ -1,4 +1,6 @@
 
+This part is informative: it shows a principle written to the rules.
+
 A short principle, shown as its compiled doc with the frontmatter cut to the fields the rules name (`#` marks the title and `##` the history; every other required field is present in the real file):
 
 ```text
@@ -25,5 +27,5 @@ behaviour nobody reviews, so it is the first to break unnoticed.
 | 1.0.0 | 2026-04-04 | Name | Initial creation |
 ```
 
-The title and the H1 match, the statement opens the body and says why, each bullet is a full sentence, the third links the detail rather than copying it, and the history has a dated row per version, newest first.
+The title and the H1 match, the statement opens the body and says why, each bullet is a full sentence (this cookbook's `bullet-sentence-form` setting), the third links the detail rather than copying it, and the history has a dated row per version, newest first. The compiled doc carries both a front-matter `title` and an H1, this cookbook's format, which `pf-single-title` counts as two titles.
 
