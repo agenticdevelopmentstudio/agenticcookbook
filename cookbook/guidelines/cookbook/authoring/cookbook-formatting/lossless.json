@@ -10,8 +10,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "a-build-must-establish keeps the check that no object repeats a member name, and a-complete-review-must-establish keeps it as a SHOULD that is kept or the review says why not.",
-        "pin": "f4b1308eba0f753896b867b25cc8e09e0e144e37f2295c6c55634be710c40d74"
+        "note": "a-build-must-establish keeps that no object in `cookbook.json` repeats a member name, and a-complete-review-must-establish keeps no-duplicate-member-names as a SHOULD that is kept or the review says why not.",
+        "pin": "e73b02885a7c7222263048ecb7ec26bcc032f9b1b781afc3a0074705c7505688"
       }
     },
     {
@@ -22,8 +22,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "a-build-must-establish keeps the check word for word, without the 'or says why' escape, which is the same or stronger; the review bar keeps the rule as a SHOULD.",
-        "pin": "85bfca15bff4b6130176765d02e9d500090002c5f9f8f4e092915e0178f5d9d3"
+        "note": "a-build-must-establish keeps the check word for word (code compares UUIDs without regard to case and does not parse their fields), without the escape, which is the same or stronger.",
+        "pin": "eb1e505b79f34c9ee9f26e03a3a99adf9e0c6bfac51c3b1c3b05fef115e8ee3d"
       }
     },
     {
@@ -35,8 +35,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "a-build-must-establish keeps Semantic Versioning 2.0.0 with no leading zeroes, and the review bar keeps the rule as a SHOULD that is kept or the review says why not.",
-        "pin": "6ec256f7eeada226115467d1a80a2e6c5755531a220523027044edaa29bb992a"
+        "note": "a-build-must-establish keeps every `version` a Semantic Versioning 2.0.0 version with no leading zeroes, and the review bar keeps version-is-semver as a SHOULD with its why-not escape.",
+        "pin": "88fdb66c951f53c25882830dc4d3b93acfc5c40b8b7223cf67500f50223a58cd"
       }
     },
     {
@@ -49,8 +49,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "how-to-keep-the-rules, what-a-reviewer-looks-for and the review bar keep it: every relative path stays inside the cookbook directory once canonicalized, at SHOULD with the reason-why-not escape.",
-        "pin": "a7993ef940acf7725d8dc429bf3f5f6d247231c745a224e5f5aa3175fd6c9426"
+        "note": "how-to-keep-the-rules, what-a-reviewer-looks-for and the review bar keep it: every relative path stays inside the cookbook directory once canonicalized, at SHOULD with the why-not escape.",
+        "pin": "9339b06d597b610e2afcb06319ad3f8445374ece445326ea14c01912446048de"
       }
     },
     {
@@ -75,8 +75,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The rule semantic-checks-in-code keeps at SHOULD that checks the schema cannot express run in the checking tool's code (cookr being such a tool), and the review bar keeps the why-not escape.",
-        "pin": "aa18e225d858782bde285751fc3eddfcb95a9edd637672298f08c05dc376235a"
+        "note": "The rule semantic-checks-in-code keeps at SHOULD that the checks standard JSON Schema cannot express run in the checking tool's code (cookr is that tool), and the review bar keeps the why-not escape.",
+        "pin": "b9c7111d8c3e5f402d24a2365270c3f14862c3c1612986f96e52028f8449bcbc"
       }
     },
     {
@@ -89,8 +89,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "report-every-error keeps every validation error and a cycle reported by its nodes, at SHOULD, made by the checking tool (cookr is one), and the review bar keeps the why-not escape.",
-        "pin": "206634984bd0cf62a9b5d50eb94b818529fe87d2c016b7bdcd330e39544c4e22"
+        "note": "report-every-error keeps at SHOULD every validation error and a cycle reported by its nodes, made by the checking tool (cookr, per the intro), a-build-must-establish restates it, and the review bar keeps the why-not escape.",
+        "pin": "81fc9f4b141784bb9d85065c4c24d175fe9bbcd27a19fb5e171c010c2deda688"
       }
     },
     {
@@ -103,8 +103,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "schema-has-stable-absolute-id keeps an absolute-URI root `$id` and a new format version's schema published beside the old one, both at SHOULD.",
-        "pin": "4be2571c843e0741f956cdeb0779dd0cba603376c122b1195170edb81ea268ee"
+        "note": "schema-has-stable-absolute-id keeps an absolute-URI root `$id` and a new format version's schema published beside the old one, both at SHOULD, and the review bar keeps the escape.",
+        "pin": "c6083cf00d96b6ba2f903d9838da39b56d165c08bde55a2442ff1047889a97fa"
       }
     },
     {
@@ -117,8 +117,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "schema-id-uuid-pattern keeps an anchored pattern for the hyphenated hex UUID form at SHOULD.",
-        "pin": "5ce6a59475770936042a11792b44c19f9d6114d13e6511f9ffbce407d95f893f"
+        "note": "schema-id-uuid-pattern keeps an anchored pattern for the hyphenated hex UUID form at SHOULD, and the review bar keeps the escape.",
+        "pin": "0f36e64b0c86826f0c7e51dca553be52cf13aca2c87aa9a4da943a83cccc2f08"
       }
     },
     {
@@ -131,8 +131,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "schema-source-id-pattern keeps an anchored UUID pattern, optionally after a cookbook UUID and a slash, at SHOULD.",
-        "pin": "7effa3a58a5659a85e64dac23a862b0a3d160cabdace0044872bd0c12249f3f5"
+        "note": "schema-source-id-pattern keeps an anchored UUID pattern for `source.id`, optionally after a cookbook UUID and a slash, at SHOULD, and the review bar keeps the escape.",
+        "pin": "7517f18a1ccc76eec52d87b4ec017a9591a0686c349260273837601c5f02ca62"
       }
     },
     {
@@ -146,7 +146,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "schema-license-spdx keeps `license` in SPDX standard short identifiers at SHOULD, and the review bar keeps the why-not escape.",
-        "pin": "68cc0f599ffaf7f2e6cd2830f2400c7718f4ac987b4ad737e091670632467bff"
+        "pin": "6f88d05cedbb384beb31168e5618fe172f670a7bda4c30039e0c26e972709c4e"
       }
     },
     {
@@ -158,8 +158,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "schema-date-format keeps checking `created` and `modified` as RFC 3339 full-dates at SHOULD.",
-        "pin": "567a25a11974541c5a0a17824fff4122e62fb51d90685d48ae14734f992feff9"
+        "note": "schema-date-format keeps checking `created` and `modified` as RFC 3339 full-dates at SHOULD, and the review bar keeps the escape.",
+        "pin": "ac1813757eb8166e98be7478cb908dbd67464569508b35c17a9acb8f3d64ab0d"
       }
     },
     {
@@ -172,8 +172,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "enable-format-assertion keeps at SHOULD that no field relies on `format` alone without assertion on, and the review bar keeps the why-not escape.",
-        "pin": "bc0a5fb80189fa59ea958981b649b63cc55d8dad6ae7ce00a6a39610f134aa68"
+        "note": "enable-format-assertion keeps at SHOULD that no field relies on `format` alone without assertion on, and the review bar and a-build-must-establish keep the check and its escape.",
+        "pin": "63afaa12ac4391ad0c0d8d8a684d7e2ac216aa79821a6caa66895f2b2e61d463"
       }
     },
     {
@@ -186,8 +186,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "schema-closed-objects keeps at SHOULD that each object closed with additionalProperties false is closed to catch misspelt keys, by choice for that object.",
-        "pin": "3ef5cf3204cfc26e73afd5bb72921ae9d6f444df79dc1f98cca02b96932316cb"
+        "note": "schema-closed-objects keeps at SHOULD that each object closed with `\"additionalProperties\": false` is closed to report a misspelt key, by choice for that object, and the review bar keeps the escape.",
+        "pin": "438ad5bb04f0afbd2be74e0f94e7f28a14b8bca6d2a5c45d92fc9b213fbf4286"
       }
     },
     {
@@ -199,9 +199,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The extended-through-allOf half is kept (extended-objects-use-unevaluatedproperties, at SHOULD), but none of the targets says an extension point, when added, is open for other tools; that half is carried by the rule closed-objects-keep-an-extension-point and its line in a-build-must-establish.",
-        "pin": "8b6b5570d844a8140c50a73140a2daf7c8247b1fce64ea0c75a3b17e1e17f9ca"
+        "verdict": "pass",
+        "note": "closed-objects-keep-an-extension-point and its a-build-must-establish line keep the open member for other tools where taken, and extended-objects-use-unevaluatedproperties keeps that `unevaluatedProperties` sees the properties its subschemas declare.",
+        "pin": "0b9163f777db7845a7e361008219804ba5d489d46ca6401fd3ad9084b8796263"
       }
     },
     {
@@ -214,8 +214,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "validate-the-schema-strictly keeps that the schema compiles strictly, at SHOULD, and adds the meta-schema check.",
-        "pin": "dcc4585612873474806cfcadb6fc3d81cbae1f5e08afff1ab30861f6aad0c273"
+        "note": "validate-the-schema-strictly keeps that the schema compiles strictly, at SHOULD, and adds the meta-schema check; the review bar keeps the escape.",
+        "pin": "3888b1e43598b88acf5243460acee8c84b4c4656e6cec00c6bb4bc60a2133c3e"
       }
     },
     {
@@ -224,11 +224,12 @@
         "schema-paths-are-strings",
         "a-complete-review-must-establish"
       ],
+      "revised": "'relative-path references' became 'relative references': research holds no claim excluding a leading `/` (rfc3986-relative-path-reference is not in research.json), and the claims schema-paths-are-strings cites, jsonschema-format-uri-reference, rfc3986-relative-reference and npm-main-relative-to-package-root, support typing `spec` and each `path` as strings holding relative references resolved against the cookbook directory; schema-paths-are-strings keeps that at SHOULD and a-complete-review-must-establish keeps 'or the review says why not'. The dropped entry for the rule's own sentence records the same change.",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "schema-paths-are-strings keeps at SHOULD that `spec` and each `path` are typed as strings holding relative references.",
-        "pin": "0517f966830e6260fdbff80dc589597448a239a76314df3903fc89996cdc0309"
+        "note": "schema-paths-are-strings keeps `spec` and each `path` as strings at SHOULD and the review bar keeps the why-not escape; the one change, 'relative-path references' to 'relative references', is what the named claims support (jsonschema-format-uri-reference, rfc3986-relative-reference, npm-main-relative-to-package-root), and research.json holds no claim excluding a leading `/`.",
+        "pin": "9725e26e3ddae87a67ea84dfa0d2666a5f0d62c64e4c2471c70bcdb26de4b105"
       }
     },
     {
@@ -239,9 +240,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "None of the targets types `depends-on`: schema-paths-are-strings covers `spec` and `path`, and guideline-generated-from-schema says nothing of `depends-on`'s type. No rule or part of the artifact carries the MUST to type `depends-on` as an array of strings (examples says only that each entry names an element by its dot-path); the rule schema-depends-on-dot-paths was returned to the team, and this entry does not follow it.",
-        "pin": "75dc8fbe25de518a11b013593474d612fa8e760f9f62e6d3028eb751144e3495"
+        "verdict": "pass",
+        "note": "Says nothing beyond schema-depends-on-dot-paths' prior quote, which types `depends-on` as the rule writes it (an array of strings).",
+        "pin": "1a38c4c7fc6b71cda82575ca17d792d01915a03a0270961701466f3879482004"
       },
       "follows": "schema-depends-on-dot-paths"
     },
@@ -268,8 +269,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "schema-has-positive-and-negative-tests keeps positive test manifests run with a real validator at SHOULD, and raises the negative ones to SHOULD.",
-        "pin": "34fe9d8b5eea96bae13aeb55e4fcbf6336bd534a46d5c4b7568cea73df5584a8"
+        "note": "schema-has-positive-and-negative-tests keeps positive test manifests run with a real validator at SHOULD, and the review bar keeps the escape.",
+        "pin": "b6e3406673c66a52ca5a229f660d2cc96622058aa1daffc75ba3fd35d33e1c8f"
       }
     },
     {
@@ -332,8 +333,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The review bar keeps cf-valid-json, manifest-is-utf8-without-bom, released-version-is-immutable and cf-no-circular-deps as MUST. Every other rule in the list is one the entry follows, and its prior quote states it at MUST, so the list is carried in full.",
-        "pin": "4a3b524eb928c2a9f3599946d7aa4e9314fdc27461b553453daaa8439349f6aa"
+        "note": "The review bar keeps cf-valid-json, manifest-is-utf8-without-bom, released-version-is-immutable and cf-no-circular-deps as MUST with no exception; every other rule listed is one the entry follows, and its prior quote states it at MUST.",
+        "pin": "a5e2f0056551b45369fee5628530a959f67d5b4c31659d698655b456645869fe"
       }
     },
     {
@@ -345,9 +346,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Every listed SHOULD rule is still checked in a-complete-review-must-establish (schema-dialect-2020-12 under its alias schema-declares-dialect) except `cf-library-tree-mirrors-code`, which no rule or part of the artifact carries. It was returned to the team, and this entry does not follow it.",
-        "pin": "df7a3dfc91aecee6ca6a5597543f28fd441808c97201e933354812c1a08f6efb"
+        "verdict": "pass",
+        "note": "a-complete-review-must-establish checks every listed SHOULD rule, kept or the review says why not (schema-dialect-2020-12 under its alias schema-declares-dialect), and cf-library-tree-mirrors-code leaves with its prior quote, a SHOULD.",
+        "pin": "d705f609eb874984c9c873f629424e4baa3d8dc4968eec62b8996f6351dd0238"
       },
       "follows": "cf-library-tree-mirrors-code"
     },
@@ -361,8 +362,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "a-complete-review-must-establish lists all four MAY rules as kept as written when taken.",
-        "pin": "5a95b8242d4915cc780df0e3d4d807d31e0753530260070e931cb74f1657d27a"
+        "note": "a-complete-review-must-establish keeps all four MAY rules as kept as written when taken.",
+        "pin": "33683a19ef53ddf2628dced0c81c335cc3203aa941fd89bd1464635883b6ce5c"
       }
     },
     {
@@ -380,6 +381,12 @@
           "pin": "6d94ab153ffcd44f135a2fd93c286fc7612ca0af90b81bfc5e1e6c1d2a3b100c"
         },
         "seal": "f7544c1dbc7a24b36e60357114a6e5f87b51eb8dac5f1b0df82fd52327f05e88"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "cf-required-identity-fields now says it outright: the smallest manifest, a source cookbook's, holds its identity fields and nothing else.",
+        "pin": "637184f30fbc52163d4cd674355adff5b2c4ebb3c15dcc097444b246ecc2a1b1"
       }
     },
     {
@@ -391,7 +398,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "The examples part keeps the app.ui / app.store cycle and its reported nodes, citing report-every-error.",
-        "pin": "d07a1e4f3e1c096fdfa49780f915d9fd78ce5ec32742677b65ca092cd19554b7"
+        "pin": "c17d60ee7d8a09794eb559f285999e0384e16780bb51c72173f4c1490d267a14"
       }
     },
     {
@@ -419,6 +426,12 @@
           "pin": "bb099912c41f8c1b9f297f01c3ecc82324b37d7dad1b199f4e241b6bbf164790"
         },
         "seal": "5888bd6ab2582b8b4284f72408f58cc61414569c1957f157aa2aaba5231e007f"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The intro keeps UTF-8 JSON checked against the schema at `references/cookbook.schema.json`, cf-required-project-fields keeps that a project cookbook adds its fields, and the prior quotes of cf-required-identity-fields and cf-structure-present carry the identity fields and the structure tree.",
+        "pin": "5dd7200166c05c10b8dd5a24cd257a5d5888e23f660c320109d7d351c7283adb"
       }
     },
     {
@@ -455,8 +468,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The rationale keeps all of it: Cargo warns on unused keys to catch typos, SchemaStore says not to close objects blindly, and a property a newer tool adds should not error.",
-        "pin": "548d9cbf27ca902f2b1c4c7d0e65ec8b801f52e3570fb42a760239434acad38a"
+        "note": "The rationale keeps all of it: Cargo warns on unused keys to catch typos, SchemaStore says not to close objects blindly, and a property a newer tool adds should not error; schema-closed-objects keeps the not-by-reflex choice.",
+        "pin": "871da718e6001e3401906387ec12a64f4f9c21dcc95584e1c913bbab5f388556"
       }
     },
     {
@@ -468,8 +481,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "closed-objects-keep-an-extension-point and the rationale keep that Cargo leaves package.metadata open for other tools' data, which it neither reads nor rejects.",
-        "pin": "0ccc990441a8044d16f4e569135b6ec9e018b6d81cf90f072187cc466088fc7d"
+        "note": "closed-objects-keep-an-extension-point and the rationale keep that Cargo leaves `package.metadata` open for other tools' data.",
+        "pin": "dc6f39ab0b45c867af72e80a1427923edbaecf24d2ab0f41f3a6cc5802ebff48"
       }
     },
     {
@@ -480,8 +493,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The rationale keeps it word for word, and extended-objects-use-unevaluatedproperties repeats it.",
-        "pin": "d8975703cb56ed661290fa2980c802b13cbf88af44a53d6e786c5c1b8b6e5024"
+        "note": "The rationale keeps it word for word, adding why `unevaluatedProperties` can.",
+        "pin": "2bcd9b9c87a41efd4f175872891f866aa02545a9a3b3a6e3453730863373923e"
       }
     },
     {
@@ -495,7 +508,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "The rationale keeps all of it: RFC 9562 obsoletes RFC 4122, the hyphenated hex form with letters in any case, and treating UUIDs as opaquely as possible.",
-        "pin": "409e9193e3dfbc55c90db67eb5e43c0db6be1568c8ddfdc60d79f71a7eb892ac"
+        "pin": "d43dc72b87117552e1bc0f13629e85844247cc31cd63245d569ba48627a5f4b1"
       }
     },
     {
@@ -507,8 +520,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The rationale keeps all of it: no leading zeroes, pre-release and build metadata allowed, and `^\\d+\\.\\d+\\.\\d+$` wrong both ways. version-is-semver adds the MAY for suffixes.",
-        "pin": "1417b0b24cb10d1e64a583021fc7cfa897d516c683be7a1c2bbe2a628bd42f95"
+        "note": "The rationale keeps all of it: no leading zeroes, pre-release and build metadata allowed, and `^\\d+\\.\\d+\\.\\d+$` wrong both ways; version-is-semver keeps the same.",
+        "pin": "9f9906e8ccc1c989eac8b8af11a2056f060902dc67677d89e680fc37f75ff201"
       }
     },
     {
@@ -533,7 +546,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "The rationale keeps it word for word, and cf-no-circular-deps gives the same reason.",
-        "pin": "5d2357e866bcc8e1cc153041897df0ba1688086d2e558e095e98ce649f4d3ffb"
+        "pin": "edf85ca045a98cbf8882bf595c1bc265f82d0dcc0fc6d89bdd697875b4dde60c"
       }
     },
     {
@@ -548,9 +561,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The rationale keeps that the type value, project fields, structure and kind values are the cookbook's own design. It drops the claim that the library layout, source provenance and code roots are its own design that no outside source requires (the prior quotes state those rules, not that claim), and it drops npm's 'only' ('requires `name` and `version` to publish a package' no longer says npm requires nothing more). No rule or part of the artifact carries either.",
-        "pin": "231b5d1989b6ada719efc5efe8525912e86c208e437d0479850991d40220d028"
+        "verdict": "pass",
+        "note": "The rationale keeps it nearly word for word: the type value, project fields, structure, kind values, a library cookbook's layout, source provenance and code roots are the cookbook's own design, and npm requires only `name` and `version`, only of a package it publishes.",
+        "pin": "2ce3e8596bee60a0e33d7bfe3e346ffb690f2c83040ae6be8541ba8145aeaa5a"
       }
     },
     {
@@ -562,7 +575,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "references keeps RFC 8259 with its link.",
-        "pin": "94795a22176c3e8726221ce1521b96874ab6361b02cf3fe78a6acae7eed3baa0"
+        "pin": "50aa41e53acd40346a52f6afb6a1396eccea603ef0bf2f61f953dcbf6f5b1578"
       }
     },
     {
@@ -573,8 +586,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "references keeps JSON Schema Core and Validation 2020-12 with both links.",
-        "pin": "c61cd304ba4a8b5361d52937022198d47a63ede376708916978841376581cb90"
+        "note": "references keeps JSON Schema Core and Validation, draft 2020-12, with both links.",
+        "pin": "2375d509b1f63e0238e7961f377def88cb923631a39a7ddc94ef5de6e7c2abe9"
       }
     },
     {
@@ -585,8 +598,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "references keeps the IETF JSON Schema draft -04 link.",
-        "pin": "ebb99eed8a4307b66da36eb13d08dca55b79048e423d2e9d4d658c602c80575f"
+        "note": "references keeps the IETF JSON Schema draft -04 with its link.",
+        "pin": "80847425ba8f46ed97df6670df60f48583935383843338460eaf3de288822b20"
       }
     },
     {
@@ -598,7 +611,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "references keeps Understanding JSON Schema: object with its link.",
-        "pin": "6dc623a3147b1a55d7bb7457b585e8806a8c89ddd6f4ad964e2333c41d3468f1"
+        "pin": "f9456797d76fe77ea45663629a61a3071d12621510258e031d9630f5df70d81b"
       }
     },
     {
@@ -609,8 +622,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "references keeps RFC 9562 with its link and still cites RFC 4122 by number, as the RFC it obsoletes.",
-        "pin": "be39b426b201e442ff6bca6b16431fe0d42eaac83bdd9a405c9a7f252dad855f"
+        "note": "references keeps RFC 9562 and RFC 4122, both with their links.",
+        "pin": "872b89c514e0842ef95fd5a9778e8eae545bf5937b9b451ad0dd109ee51179cc"
       }
     },
     {
@@ -622,7 +635,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "references keeps RFC 3986 with its link.",
-        "pin": "63f7e92a10a7b435a96c484c809b0f9e28a6eb43780888b740d0698af3b90afe"
+        "pin": "12c6b8e3d78e33a04bd04e2f3588aa8e7ea4f1a0e0efa42c45d6b8705f0991a9"
       }
     },
     {
@@ -634,7 +647,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "references keeps RFC 3339 with its link.",
-        "pin": "f0a5b33900092c0d616c0eae372b548b97da92b57c419aa3d213b5ea6fd441ba"
+        "pin": "c9ac57a9e982b686df69d92e93aee64fc08e5764fce9b293b47678f2821742d5"
       }
     },
     {
@@ -646,7 +659,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "references keeps Semantic Versioning 2.0.0 with its link.",
-        "pin": "e2ae5b1ac56880fac5ca0823b18b051d8dd41c7a0dd8db64394ac07c19e1fed5"
+        "pin": "0c936e9c647d348def2b191536836de7a2f990b345830b07a5199a173d906272"
       }
     },
     {
@@ -658,7 +671,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "references keeps the SPDX License List with its link.",
-        "pin": "dc796072b489cdabe03954cc655d9a9de3035645415cb777028850aabed3b0dd"
+        "pin": "9ca9c80e881baca26f28addbc5b8b5d808ea78ab21881910db829fe4b98e9c59"
       }
     },
     {
@@ -670,7 +683,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "references keeps python-jsonschema Schema Validation with its link.",
-        "pin": "3691fed5d53a1298434ef9f72b23aff4b8306772794fc3a88037428bdfae9005"
+        "pin": "00be5dc5fd089a31f1c52b10c4e72c1ceaa1738738704636e8acd82c5f3ff455"
       }
     },
     {
@@ -681,8 +694,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "references keeps Ajv's formats, strict mode and combining schemas pages with their links.",
-        "pin": "ef100077d939f863556a2cd376d852a7c28466987066ec8335822077a92a1624"
+        "note": "references keeps Ajv's format validation, strict mode and combining schemas pages with their links.",
+        "pin": "4c720d3bc9577e3f5e61605d4c6a2ea1666dcfb057a5a73b65db60768ac8d0de"
       }
     },
     {
@@ -694,7 +707,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "references keeps npm package.json with its link.",
-        "pin": "cc1e39a4702cfa896ec617f8568b6b230f116e331657c387ceb079a46a9965b9"
+        "pin": "96c7e1cf911e468ea5d179a08da7378a6623f76c7d34a9a4d2615706905622eb"
       }
     },
     {
@@ -706,7 +719,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "references keeps Bazel Dependencies with its link.",
-        "pin": "73f11ef95eecf571bdcb16eeeb14b6ca82a2c78e7cc70af0265f5a57f1d7cdc7"
+        "pin": "ece7fef88f6abfe4d57c2056d30a00defcdee2d7f016953db00460e086024110"
       }
     },
     {
@@ -718,7 +731,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "references keeps Python graphlib with its link.",
-        "pin": "cf9fe5be08463bb2b195554e7ca42c82a73554a05de6cf70fde24f2d8f144800"
+        "pin": "dc3fe9912ce8c987bc222a7e61090a621782b2154364dde8fd7971b02d7b3b7e"
       }
     },
     {
@@ -729,8 +742,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "references keeps VS Code JSON with its link.",
-        "pin": "9e82033fa44ba4bf76398924bacfbcb6c7ece5a22d0cfa2765b20c6852bdf8ec"
+        "note": "references keeps VS Code's JSON page with its link.",
+        "pin": "fa602b3cdc356c3d86b15dd28ee19012d8c73c10667ebe649a10da1eb1c493db"
       }
     },
     {
@@ -742,7 +755,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "references keeps SchemaStore CONTRIBUTING.md with its link.",
-        "pin": "fc9cb5f49f1e46e4f14086fc7151a38245e2451ed476af3904912b07efdef8cb"
+        "pin": "6149aa0a913113ff9f191aff508efe5260c869ba6644d933a3314c1c616413da"
       }
     },
     {
@@ -753,8 +766,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "references keeps JSON-Schema-Test-Suite with its link.",
-        "pin": "bac3b60864a8841d3754c69fdba2c68ef48b2f7d574ec5b980fc3b4f388648ae"
+        "note": "references keeps the JSON Schema Test Suite with its link.",
+        "pin": "f97ad46fe88da423da8b8616387c4a95e97ae035bbd5b308735ef3265808547c"
       }
     },
     {
@@ -766,7 +779,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "references keeps Cloudflare's JSON-powered documentation generator with its link.",
-        "pin": "1df92ed0a965e929e2d27b20b8a8f1d338446575d7dd683d1815a49ad6fcd77a"
+        "pin": "ee16f9b4c039ccd9640a39c95d57fcd78d2bbbe7c1254969857293a00cbd8bc1"
       }
     },
     {
@@ -779,7 +792,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "cf-valid-json keeps at MUST JSON text that conforms to the JSON grammar every conforming parser accepts, and the rationale ties it to RFC 8259.",
-        "pin": "47ce10e63f00fef709e068406c00de48503abacc641f4d98845a42a738e5ed1a"
+        "pin": "b88a3bed76728151c41029eac670099a1eb177fa2ab8f73829775228ca29d402"
       }
     },
     {
@@ -804,8 +817,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "no-duplicate-member-names keeps the SHOULD and the unpredictable behaviour. The rationale keeps that a schema validator sees only the member its parser kept.",
-        "pin": "3c12abdebcb820cd7c9e6678a407940913caa1d66a4592bd5dc7d032cefaba69"
+        "note": "no-duplicate-member-names keeps the SHOULD and the unpredictable behaviour; the rationale keeps that a schema validator sees only the member its parser kept.",
+        "pin": "e7f9028a744bb5531ded5225f41a6f2f0d87b05e581519d6bea70acdb2d2cb07"
       }
     },
     {
@@ -857,8 +870,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "relative-paths-stay-inside-the-cookbook keeps at SHOULD that every relative path (spec, resource path, context entry path), once its dot segments are resolved, lies inside the cookbook directory, never climbing out. The how-to and rationale back it.",
-        "pin": "d8994b74135a1671c3c082a5be78ae212d36117e3cbf99c983f9ed4c9b870ee5"
+        "note": "relative-paths-stay-inside-the-cookbook keeps at SHOULD that every relative path (`spec`, a resource's `path`, a context entry's `path`), once its dot segments are resolved, lies inside the cookbook directory and never climbs out; how-to-keep-the-rules resolves each against the cookbook directory.",
+        "pin": "adb8fb75b3ef9cd69d1abd1495cf6476aa8a0f440460d391d2239507b6e98038"
       }
     },
     {
@@ -884,8 +897,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The rationale and cf-no-circular-deps keep that circular dependencies make build ordering impossible.",
-        "pin": "685762bad6f28bef968b670eb5496d144bc914c8b8ad02ac38acf9ccecb4bfc3"
+        "note": "cf-no-circular-deps and the rationale keep that circular dependencies make build ordering impossible.",
+        "pin": "acb83b06444623803568bd88d5f40e150c90f9f804f21c9eb756e8b328ba4f0e"
       }
     },
     {
@@ -897,9 +910,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The rule semantic-checks-in-code keeps cross-field comparison, the depends-on cycle and path resolution, at SHOULD in the checking tool's code. It drops 'a `source.id` resolves' from the checks made in code, and neither intro nor report-every-error restores it. No rule or part of the artifact carries source.id resolution: cf-source-domains was returned to the team, and this entry does not follow it.",
-        "pin": "b60b34a6b0d1741c17353013ca20b4d235bdaea38767fb611105518580d76b4e"
+        "verdict": "pass",
+        "note": "semantic-checks-in-code keeps at SHOULD that a check standard JSON Schema cannot express (field comparison, a `depends-on` cycle, a path resolving) is made in the checking tool's code on the parsed manifest, not through a non-standard keyword such as Ajv's `$data`, and the intro names cookr's code as where it runs; cf-source-domains' prior quote carries that a `source.id` resolves.",
+        "pin": "0940a2037de5ec4896d976f5307c0174f74ad65dccdba45a889d6572519839ac"
       },
       "follows": "cf-source-domains"
     },
@@ -912,8 +925,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "report-every-error keeps both SHOULDs: every error and not only the first, and a cycle reported by its nodes with the first and last the same.",
-        "pin": "b71b8ddc59988e66fbabc48242ccd43dff571e93344abe81d6cb73ab51ad565a"
+        "note": "report-every-error keeps both SHOULDs word for word, every error and not only the first, and a cycle reported by its nodes with the first and last the same, said of the checking tool, which includes cookr.",
+        "pin": "2e5c3675997fe376606f6e5ae6fa7faf152bed58fe536bc90204c9b38b25d25b"
       }
     },
     {
@@ -926,7 +939,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "schema-has-stable-absolute-id keeps both SHOULDs: an absolute-URI root `$id` and a new format version's schema published beside the old one.",
-        "pin": "200ac9d1c83b030a8816222e03d1e05dc53db756e255c8e4907e8a30a4772059"
+        "pin": "901bdb803dfb7c019a8b99bac71d7a5e6a7715cfcc431b1767fff361a4bd4a13"
       }
     },
     {
@@ -988,8 +1001,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "enable-format-assertion keeps every clause at SHOULD: assertion on through python-jsonschema with its checker and packages or Ajv with ajv-formats, or a pattern too, and the reasons.",
-        "pin": "0f724fd8e83725a26dc5464fbc1dc1b93eb6e62ce9278c12826d2e0acd126abc"
+        "note": "enable-format-assertion keeps every clause at SHOULD: assertion on through python-jsonschema with a checker and its packages or Ajv with ajv-formats supplying `uuid`, `date` and `uri-reference`, or a `pattern` too, and both reasons.",
+        "pin": "54d7af0099a9067fe5f68a37d18ae3a598854881e72a1fbc49047de03017a615"
       }
     },
     {
@@ -1001,8 +1014,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "schema-closed-objects keeps the SHOULD and its typo-catching, not-by-reflex condition. The examples part keeps the list of objects the schema closes.",
-        "pin": "ea2b688f16c51d05fa99f033608c961a37908f460ff6a4d36adc0172677681b4"
+        "note": "schema-closed-objects keeps the SHOULD and its misspelt-key, not-by-reflex condition, and the examples part keeps the list of objects the schema closes.",
+        "pin": "844c027f036b38f76ab779d7c58ab3d2b9d91801c98b466b671999dff170d808"
       }
     },
     {
@@ -1014,8 +1027,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "closed-objects-keep-an-extension-point keeps the open-member MAY. extended-objects-use-unevaluatedproperties carries the allOf/unevaluatedProperties clause at SHOULD, which is stronger, with its reason.",
-        "pin": "22a4b098231daef79b36edf4ebff8dd869ce7a7dc6c5a6089e3958ea7f1c118a"
+        "note": "closed-objects-keep-an-extension-point keeps the open-member MAY with Cargo's `package.metadata` and the newer-tool reason, and extended-objects-use-unevaluatedproperties keeps the `allOf` MAY with its reason.",
+        "pin": "f12d183817246d3edfee798ff5c24a191f63c00fec470bfea3401b667c79e8af"
       }
     },
     {
@@ -1027,8 +1040,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "validate-the-schema-strictly keeps the SHOULD, the Ajv strict-mode default and the annotation behaviour of unknown keywords.",
-        "pin": "cad809d5476322e1e4272a16a0c21bfa2289fd52e9adf84216525fe2ed87a6bf"
+        "note": "validate-the-schema-strictly keeps the SHOULD, Ajv's strict-mode default and the annotation treatment of unknown keywords.",
+        "pin": "2d8c1de08e05469a11d53929508f6998db203e704b5048f6c7db77d1b61aaaa6"
       }
     },
     {
@@ -1041,7 +1054,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "depends-on-items-unique keeps the MAY and that a list naming one element twice fails.",
-        "pin": "5e6e4c7c64f21db37026e1b269f0d7365abee8e88e18df7abe0a94e5f2293425"
+        "pin": "5957de6de1ccddb062d7a0561b3a0b6b677727c41a777fd31ae714087bac4978"
       }
     },
     {
@@ -1053,8 +1066,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "schema-has-positive-and-negative-tests keeps positive tests at SHOULD, raises negative ones from MAY to SHOULD, keeps running them with a real validator, and keeps the MAY for the JSON Schema Test Suite.",
-        "pin": "3a0b5ec2693a02d18b962d25662702bffc1064db718697ffb9ab0919cfd63571"
+        "note": "schema-has-positive-and-negative-tests keeps positive tests at SHOULD, negative ones at MAY, every one run with a real validator, and the MAY for the JSON Schema Test Suite.",
+        "pin": "ee886ff68e820a772200b086dded08123a2e540964dc76f357d889156287e2c5"
       }
     },
     {
@@ -1092,9 +1105,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "how-to-keep-the-rules keeps spec resolution against the cookbook directory, stay-inside and no cycle. Lost: that each `spec` resolves to an existing markdown file, and that each `source.id` resolves in its cookbook's `index.json`; the intro and rationale do not restore either. No rule or part carries them: cf-spec-paths-valid and cf-source-domains left with the research, and this entry does not follow them.",
-        "pin": "34c93c43a44e76197608c71dc2891b5335b7cb7a9983109aa17a8dcff28c4d93"
+        "verdict": "pass",
+        "note": "how-to-keep-the-rules keeps the in-code checks: spec resolution against the cookbook directory, staying inside it and no cycle; the prior quotes of cf-spec-paths-valid and cf-source-domains carry the existing markdown file and the `source.id` resolving in `index.json`.",
+        "pin": "5519608187be4b4de716cff53f6938d34982e47730c7bf2f25d0ab730ee99261"
       },
       "follows": [
         "cf-spec-paths-valid",
@@ -1125,6 +1138,12 @@
           "pin": "13ad1769ac3e54830c2c24a615b271736ebae90c26c60458ead1e426de3f85cc"
         },
         "seal": "1c60278cc4b60b9539a98b9ac092f73de60eaa47188e9ab397f331a4306adb44"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "report-every-error now carries the lead-in: in Python, a checking tool built with python-jsonschema and the standard library's `graphlib` does both, python-jsonschema yielding every error and `graphlib` reporting a cycle by its nodes.",
+        "pin": "98c56f8c6c8d12c4fa88a4d74dd66e4fb20dcaee704501684389e86dd107d315"
       }
     },
     {
@@ -1149,8 +1168,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "how-to-keep-the-rules keeps checking the schema before any manifest, compiling strictly and running the positive and negative test manifests. validate-the-schema-strictly keeps that Ajv's strict mode is on by default.",
-        "pin": "3581017db269cd6eb614c04ff6f613ce28d145abcf3c2cdee4cb3b15fb91ebc4"
+        "note": "how-to-keep-the-rules keeps checking the schema before any manifest, compiling it strictly and running the positive and negative test manifests; validate-the-schema-strictly keeps that Ajv's strict mode is on by default.",
+        "pin": "1396f7f0844232398981f68139875d60591dad571d2deabdde70dd7ba4490abb"
       }
     },
     {
@@ -1162,8 +1181,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "how-to-keep-the-rules steps 1 and 2 keep it: read bytes, refuse the BOM, decode as UTF-8, catch a repeated name. The rationale keeps that this happens before the schema sees the parsed object.",
-        "pin": "3455ddc0db635dd8559b481fdebc93a3540449eb00fac41d46de94111d54a915"
+        "note": "how-to-keep-the-rules steps 1 and 2 keep reading bytes, refusing the BOM, decoding as UTF-8 and catching a repeated name; the rationale keeps that it is caught before the schema sees the parsed object.",
+        "pin": "6cc00683471a8e27acc303a8475052404d3160b79428169ae7c7e1bcdb87c5ac"
       }
     },
     {
@@ -1190,11 +1209,12 @@
         "what-a-reviewer-looks-for"
       ],
       "follows": "schema-rdid-pattern",
+      "revised": "The rdid clause's fixed value became the team's `rdid-pattern` slot (research: schema-rdid-pattern becomes slot `rdid-pattern`), so what-a-reviewer-looks-for flags an rdid pattern other than the team's `rdid-pattern`, anchored as npm-name-no-uppercase, npm-name-url-safe and understanding-anchor-patterns support; the prior value 'lowercase letters, digits and hyphens after a leading letter' leaves with schema-rdid-pattern's prior quote. The anchoring and 8-4-4-4-12 clauses are carried unchanged (jsonschema-pattern-not-anchored, understanding-anchor-patterns, rfc9562-hyphenated-hex-groups).",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "what-a-reviewer-looks-for keeps anchoring every pattern and the 8-4-4-4-12 UUID form. The schema-rdid-pattern prior keeps the rdid pattern of a leading lowercase letter, then lowercase letters, digits and hyphens.",
-        "pin": "1752a2cf50946f7356af984224e88cdb4f6f189dbc0ffe836a384afd6dae0285"
+        "note": "what-a-reviewer-looks-for keeps the anchoring and 8-4-4-4-12 checks unchanged and flags an rdid pattern other than the team's `rdid-pattern`; the slot's no-uppercase, URL-safe, anchored form is what npm-name-no-uppercase, npm-name-url-safe and understanding-anchor-patterns support, and the fixed value leaves with schema-rdid-pattern's prior quote.",
+        "pin": "e978c7e8d7664ec799610abb80f0e437229ab53d3b7e0e7b17ac910dc99563df"
       }
     },
     {
@@ -1206,7 +1226,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "a-build-must-establish's enable-format-assertion line keeps both halves.",
-        "pin": "86b431b5f0401e882fe9328d3844d2b1016b3b24a636adab698080b38990ebf1"
+        "pin": "baa322b923b882a204aa297b8a703e62b7cbab844682b614c3d570311a67b682"
       }
     },
     {
@@ -1218,20 +1238,23 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "what-a-reviewer-looks-for keeps both checks: the `^\\d+\\.\\d+\\.\\d+$` pattern that accepts leading zeroes and so does not keep the semver claim, and a released version changed without a new version.",
-        "pin": "e02aa5ccfe38098ac6a38f017269ff79a1ecda133c07c3faa21baa2204396928"
+        "note": "what-a-reviewer-looks-for keeps both checks: the `^\\d+\\.\\d+\\.\\d+$` pattern that accepts leading zeroes and so does not keep the semver claim, and a released version changed without a new `version`.",
+        "pin": "ba9da5c85c15af7c71eb54d1d273992d5a81ddb709707f92c5676d9e789d0a20"
       }
     },
     {
       "sentence": "Objects closed with `\"additionalProperties\": false` are closed for typo detection by choice; an object meant to be extended through `allOf`, if closed, is closed with `unevaluatedProperties` rather than `additionalProperties`, or the change says why.",
       "to": [
-        "what-a-reviewer-looks-for"
+        "what-a-reviewer-looks-for",
+        "schema-closed-objects",
+        "extended-objects-use-unevaluatedproperties"
       ],
+      "revised": "The allOf clause's strength changed: research supports closing an allOf-extended object with `unevaluatedProperties` only at MAY (understanding-additionalproperties-same-subschema, understanding-unevaluatedproperties-subschemas, jsonschema-additionalproperties-adjacent, jsonschema-unevaluatedproperties-annotations), so extended-objects-use-unevaluatedproperties is a MAY and the reviewer flags `additionalProperties` on such an object only where that rule is taken, with no 'or the change says why'. The typo-detection-by-choice clause is carried by schema-closed-objects (cargo-warns-unused-keys, schemastore-no-blind-additionalproperties-false, understanding-additionalproperties-false).",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "what-a-reviewer-looks-for keeps both: objects closed for typo detection by choice, and an allOf-extended object closed with unevaluatedProperties rather than additionalProperties unless a reason is given.",
-        "pin": "eb558401c34bcef1d848fb0930d7ca12dc71d364c4e63387bf921be1cd51e370"
+        "note": "what-a-reviewer-looks-for and schema-closed-objects keep closing for typo detection by choice; the `allOf` clause drops to MAY, flagged only where extended-objects-use-unevaluatedproperties is taken, which the named claims support since they describe the mechanism and none requires it.",
+        "pin": "72a55ce4977e19018409a56a3359a99a4180fd13a1fca5a0314e32e6e5fcac4b"
       }
     },
     {
@@ -1242,9 +1265,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "what-a-reviewer-looks-for keeps path existence, paths climbing out, cycles, field comparison, checks in code and reporting every failure, but drops 'cross-file `source.id` resolution'; uuid-compared-not-parsed does not restore it. No rule or part of the artifact carries it (cf-source-domains was returned, and this entry does not follow it).",
-        "pin": "48dab5661bf2db5f26eadbdb5c43aa547295bb6a72846ab8b95a36767fd78c2d"
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps path existence, paths climbing out, cycles, field comparison, checks in cookr's code and reporting every failure; cf-source-domains' prior quote carries cross-file `source.id` resolution.",
+        "pin": "d31414e1b6f01ea3dd03557b22dc9571a5de501145cf5a56c8a933e3a4b073bd"
       },
       "follows": "cf-source-domains"
     },
@@ -1262,11 +1285,12 @@
         "cf-code-roots",
         "cf-dependencies-in-cookr-config"
       ],
+      "revised": "The fixed values became team slots: `type` is the team's `manifest-type-value` (jsonschema-const-keyword), the project fields the team's `project-required-fields` (npm-name-version-required, jsonschema-required-keyword), and `structure.kind` one of the team's `structure-kinds` (jsonschema-enum-keyword), so what-a-reviewer-looks-for flags a `type` or `structure.kind` outside the team's settings and names no count of kinds; the prior four values, the library tree as arrangement and the `.cookr.json` placement leave with the followed rules' prior quotes.",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The prior quotes of the followed rules carry each project rule: type \"cookbook\", the project fields, structure with a description, the four kind values, the library tree as arrangement, and code roots and dependencies kept in .cookr.json. what-a-reviewer-looks-for keeps the check.",
-        "pin": "93da1e6b30c702aca363ce65070947962d0ad084fae75d0d84e987edd995e654"
+        "note": "what-a-reviewer-looks-for flags a missing project field and a `type` or `structure.kind` outside the team's settings, the slots jsonschema-const-keyword, jsonschema-required-keyword, jsonschema-enum-keyword and npm-name-version-required support; the description, four kinds, library arrangement and `.cookr.json` placement leave with the followed rules' prior quotes.",
+        "pin": "fa81754da6a38dd80ec5a399b38c1783289a65802ae1c9eb9d577d35c0e464a9"
       }
     },
     {
@@ -1280,7 +1304,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "a-build-must-establish, what-a-reviewer-looks-for and how-to-keep-the-rules keep all three: test manifests, a real validator, strict compilation.",
-        "pin": "040d5bdc43789bbdcce63e5e5ca8b6a1501613a72db0dcdbf395b67369216176"
+        "pin": "e83de5900ba9877835e2308b6a77b5cfb9cc5cdb9b14f0f2e0c0eb97fdee28fd"
       }
     },
     {
@@ -1290,9 +1314,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The target rationale does not type `structure.kind`. cf-structure-kind (the rule's alias) keeps an `enum` at SHOULD with the values left to the structure-kinds slot, so nothing in the artifact carries the MUST typing with the fixed values app, library, plugin and widget. schema-structure-kind-enum was returned to the team, and this entry does not follow it.",
-        "pin": "703657620e6cdf9dacd50f0dd4bb3c1b32577b03ac259dea80d47d56b484c9d7"
+        "verdict": "pass",
+        "note": "Says nothing beyond schema-structure-kind-enum's prior quote, which types `structure.kind` as the rule writes it.",
+        "pin": "7487a85ad79115e8697e5f9650d33c14c08ebfb0fc8c7f7946d1895ec109a0d6"
       },
       "follows": "schema-structure-kind-enum"
     }
@@ -1571,15 +1595,33 @@
   "dropped": [
     {
       "sentence": "It cannot make every check: standard JSON Schema has no way to compare one field with another, to look at the file system, or to read another file, so those checks run in code, as Cargo's packaging step checks a package by building it, beyond parsing its manifest.",
-      "reason": "Its Cargo comparison rests on cargo-package-verify-build, a claim research.json does not hold, from The Cargo Book's cargo package page, a source research.json does not list; the rest of the sentence, that standard JSON Schema cannot compare fields or read files so those checks run in code, now rests on jsonschema-no-core-keyword-loads-input, ajv-data-option and ajv-nonstandard-not-portable in semantic-checks-in-code and its rationale."
+      "reason": "Its Cargo comparison rests on cargo-package-verify-build, a claim research.json does not hold, from The Cargo Book's cargo package page, a source research.json does not list; the rest of the sentence, that standard JSON Schema cannot compare fields or read files so those checks run in code, now rests on jsonschema-no-core-keyword-loads-input, ajv-data-option and ajv-nonstandard-not-portable in semantic-checks-in-code and its rationale.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: research.json holds no cargo-package-verify-build claim and lists no Cargo cargo package page (its Cargo sources are the manifest, publishing and resolver pages), so the Cargo comparison is unsupported; the rest is carried word for word by the rationale and by semantic-checks-in-code, on the named claims, which research.json holds.",
+        "pin": "98dbd50543e48a355d61ac889baf43e767c37f237ad6a8b5e1fef323e4199091"
+      }
     },
     {
       "sentence": "[Cargo: the manifest format](https://doc.rust-lang.org/cargo/reference/manifest.html), [specifying dependencies](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html) and [cargo package](https://doc.rust-lang.org/cargo/commands/cargo-package.html)",
-      "reason": "Rests on sources research.json does not list (Cargo's specifying-dependencies and cargo package pages); the Cargo sources research read are the manifest format, publishing and dependency resolution pages, which references keeps and claims cargo-metadata-table-ignored, cargo-warns-unused-keys, cargo-version-three-numeric-parts, cargo-publish-permanent, cargo-license-spdx-expression and cargo-resolver-no-cycles cite."
+      "reason": "Rests on sources research.json does not list (Cargo's specifying-dependencies and cargo package pages); the Cargo sources research read are the manifest format, publishing and dependency resolution pages, which references keeps and claims cargo-metadata-table-ignored, cargo-warns-unused-keys, cargo-version-three-numeric-parts, cargo-publish-permanent, cargo-license-spdx-expression and cargo-resolver-no-cycles cite.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: research.json lists neither Cargo's specifying-dependencies nor its cargo package page, references keeps the manifest format page with the publishing and resolver pages research read, and all six named Cargo claims are in research.json; a references line states no practice.",
+        "pin": "b9513be9ff7db2b126ccb74ad75d175deff571db919fee6fafa7fe5207eaa57e"
+      }
     },
     {
       "sentence": "**schema-paths-are-strings**: The schema SHOULD type `spec`, a resource's `path` and a context entry's `path` as strings holding relative-path references (no leading `/`), resolved against the cookbook directory as a manifest's path is resolved against its manifest, and MAY mark them `\"format\": \"uri-reference\"`, the format that accepts relative references. (claims: rfc3986-relative-path-reference, cargo-path-relative-to-manifest, jsonschema-uri-reference-format)",
-      "reason": "Its 'relative-path references (no leading `/`)' and manifest-relative resolution rest on rfc3986-relative-path-reference and cargo-path-relative-to-manifest, claims research.json does not hold; schema-paths-are-strings now rests on jsonschema-format-uri-reference, rfc3986-relative-reference and npm-main-relative-to-package-root, none of which excludes a leading `/`, and relative-paths-stay-inside-the-cookbook (owasp-path-traversal, cwe22-canonicalize-path, cwe22-path-checked-against-directory) refuses any path that resolves outside the cookbook directory."
+      "reason": "Its 'relative-path references (no leading `/`)' and manifest-relative resolution rest on rfc3986-relative-path-reference and cargo-path-relative-to-manifest, claims research.json does not hold; schema-paths-are-strings now rests on jsonschema-format-uri-reference, rfc3986-relative-reference and npm-main-relative-to-package-root, none of which excludes a leading `/`, and relative-paths-stay-inside-the-cookbook (owasp-path-traversal, cwe22-canonicalize-path, cwe22-path-checked-against-directory) refuses any path that resolves outside the cookbook directory.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: research.json holds neither rfc3986-relative-path-reference nor cargo-path-relative-to-manifest, and no claim it holds excludes a leading `/`; the rest (strings, relative references resolved against the cookbook directory, MAY `uri-reference`) is carried by schema-paths-are-strings, and relative-paths-stay-inside-the-cookbook keeps paths inside the cookbook.",
+        "pin": "1a2a82d3532eec75133832c38bedb889fa4629c0cb5920c4bd1ebe52a7740357"
+      }
     }
   ]
 }
