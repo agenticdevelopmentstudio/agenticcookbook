@@ -2,11 +2,11 @@
 id: 7a3e1f2c-8b4d-4e6a-9c5f-1d2e3f4a5b6c
 title: "Conventions"
 type: reference
-version: 2.8.0
+version: 2.9.0
 status: accepted
 language: en
 created: 2026-03-27
-modified: 2026-12-06
+modified: 2026-12-07
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
@@ -81,7 +81,7 @@ triggers: []
 | `author` | Yes | Primary author name |
 | `copyright` | Yes | `YYYY Mike Fullerton` |
 | `license` | Yes | SPDX license identifier. Default: `MIT` |
-| `summary` | Yes | One-line description (~120 chars). Used in search results, tooltips, and index pages. |
+| `summary` | Yes | One line that says what the artifact covers and when it applies. It becomes the compiled skill's description, which cookr cuts at 1,024 characters, and is used in search results, tooltips, and index pages. |
 | `platforms` | Yes | List of platforms this content applies to. Empty list `[]` if universal. Values: `swift`, `kotlin`, `typescript`, `csharp`, `python`, `windows`, `macos`, `ios`, `web` |
 | `tags` | Yes | 1-5 lowercase tags for discoverability. Empty list `[]` if none. |
 | `depends-on` | Yes | UUIDs of content that should be read first (see Identity below). Empty list `[]` if none. |
@@ -110,6 +110,11 @@ directly, or compile a doc with `cookr compile`, edit it, fold it back with
 `cookr convert --update <path>`, then delete the doc. `cookr validate` fails while a compiled doc
 present beside its folder disagrees with it, and a committed compiled doc fails cookr's tests.
 The full format is in `docs/superpowers/specs/2026-10-03-artifact-source-folder.md`.
+
+A doc has one title. A principle's or guideline's compiled doc carries it as the front-matter
+`title` alone and leaves out `intro.md`'s `# Title`, because a front-matter title counts as the
+level-1 heading (principle-formatting `pf-single-title`, guideline-formatting `single-h1`).
+A compiled skill, and an ingredient's, recipe's or standard's doc, keeps the `# Title`.
 
 ### The Standard
 
@@ -531,6 +536,7 @@ A decision is `pending` while it is proposed, and `yes` once its stakeholders ag
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 2.9.0 | 2026-12-07 | Mike Fullerton | Matched to the principle-formatting and guideline-formatting research (Q12): a principle's or guideline's doc carries its title once, as the front-matter `title`; the summary says what and when, with no ~120-character size |
 | 2.8.0 | 2026-12-06 | Mike Fullerton | Matched to the guideline-formatting research (Q12): RFC 2119 keywords make a requirement easy to spot, but normative text does not need them (RFC 8174) |
 | 2.7.0 | 2026-12-06 | Mike Fullerton | The rules decide: the `slots` role and its two skills; the `slot` and `split` verdicts; contradicted rules replaced, unsupported rules returned to the team; `owner-decides` only for a real split, with `prior-rule-kept` and `unlabelled-owner-ruling`; a rule renamed only through `cookr roles rename`, its old name kept in `rule_aliases` |
 | 2.6.0 | 2026-12-01 | Mike Fullerton | Who Decides What: a short pointer naming the three layers (engine: mechanism; cookbook: claims about practice, decided by evidence; team: its contracts and settings); it and RFC 2119 Keywords link the researched rule-ownership-and-strength guideline as the authority |

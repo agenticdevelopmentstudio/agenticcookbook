@@ -1,6 +1,6 @@
 ---
 name: lint-artifact
-version: "2.0.2"
+version: "2.0.3"
 description: "Lint a cookbook artifact (principle, guideline, or recipe) against its type's formatting compliance checks. Auto-detects type from frontmatter."
 argument-hint: "[path-or-name]"
 allowed-tools: Read, Glob, Grep, Bash(wc *), Bash(git rev-parse *), Bash(python3 *), Bash(~/.cache/grow-cookbook/cookr-venv/bin/python *), Bash(command -v cookr), AskUserQuestion
@@ -8,22 +8,22 @@ context: fork
 model: sonnet
 ---
 
-# Lint Artifact v2.0.2
+# Lint Artifact v2.0.3
 
 Validate a cookbook artifact for structural completeness, frontmatter correctness, and convention compliance. Auto-detects the artifact type from the `type` frontmatter field and runs the corresponding checks: the named rules of its type's formatting guideline (`cookbook/guidelines/cookbook/authoring/<type>-formatting/rules.md`), or, for a recipe, `tbd/compliance/artifact-formatting/recipe-formatting.md` until it folds into template-conformance.
 
 ## Startup
 
-lint-artifact v2.0.2
+lint-artifact v2.0.3
 
-**Version check**: Read `${CLAUDE_SKILL_DIR}/SKILL.md` from disk and extract the `version:` field from frontmatter. Compare to this skill's version (2.0.2). If they differ, print:
+**Version check**: Read `${CLAUDE_SKILL_DIR}/SKILL.md` from disk and extract the `version:` field from frontmatter. Compare to this skill's version (2.0.3). If they differ, print:
 
-> Warning: This skill is running v2.0.2 but vA.B.C is installed. Restart the session to use the latest version.
+> Warning: This skill is running v2.0.3 but vA.B.C is installed. Restart the session to use the latest version.
 
 Then continue running.
 
 If `$ARGUMENTS` is `--version`, respond with exactly:
-> lint-artifact v2.0.2
+> lint-artifact v2.0.3
 
 Then stop.
 
@@ -129,7 +129,7 @@ These checks apply to every artifact regardless of type:
 | FM-08 | `copyright` includes year and name | Contains 4-digit year and a name | Missing or malformed |
 | FM-09 | `created` and `modified` are valid dates | ISO 8601 date format | Invalid format |
 | FM-10 | `summary` is non-empty | At least 10 characters | Empty or too short |
-| FM-11 | H1 heading matches `title` | First `# ` heading matches frontmatter `title` | Mismatch |
+| FM-11 | One title | A principle or guideline: the frontmatter `title` and no `# ` heading (pf-single-title, single-h1). A recipe: the first `# ` heading matches frontmatter `title` | A second title, or a recipe's H1 that does not match |
 | FM-11a | Links resolve | Every `depends-on`, `related`, `ingredients` value is a UUID (or `<cookbook-uuid>/<uuid>`) and every in-text `[<rdid>](cookbook:<uuid>)` resolves (`cookr validate`) | Unresolved link, or a format-1 URI link |
 | FM-12 | Change History section present | `## Change History` exists with at least one table row | Missing or empty |
 | FM-13 | No TODO/placeholder text | No `TODO`, `TBD`, `FIXME`, `placeholder`, `fill in` | Found placeholder text |
@@ -142,7 +142,7 @@ After shared checks, run the checks specific to the detected type. Read the comp
 
 | ID | Check | PASS | WARN/FAIL |
 |----|-------|------|-----------|
-| PF-01 | Statement paragraph after H1 | Concise statement (1-3 sentences) immediately follows H1 | FAIL if missing |
+| PF-01 | Statement paragraph after the frontmatter | Concise statement (1-3 sentences) opens the body | FAIL if missing |
 | PF-02 | Actionable guidance | Bullet points with practical applications present | WARN if missing |
 | PF-03 | Brevity | Body (excluding frontmatter and Change History) is under ~50 lines | WARN if exceeds |
 
@@ -150,7 +150,7 @@ After shared checks, run the checks specific to the detected type. Read the comp
 
 | ID | Check | PASS | WARN/FAIL |
 |----|-------|------|-----------|
-| GF-01 | Summary statement after H1 | Summary statement (1-3 sentences) immediately follows H1 | FAIL if missing |
+| GF-01 | Summary statement after the frontmatter | Summary statement (1-3 sentences) opens the body | FAIL if missing |
 | GF-02 | Structured guidance | Contains bullet points, tables, or subsections | FAIL if unstructured prose only |
 | GF-03 | RFC 2119 keywords in requirements | Requirements use MUST, SHOULD, MAY | WARN if missing |
 | GF-04 | Compliance section | `## Compliance` section present | WARN if missing when referenced by compliance checks |
