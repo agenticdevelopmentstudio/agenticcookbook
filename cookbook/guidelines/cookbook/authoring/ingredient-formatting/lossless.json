@@ -110,12 +110,23 @@
     },
     {
       "sentence": "`if-behavioral-requirements`: a `## Behavioral Requirements` section states the ingredient's conformance requirements",
-      "to": "intro",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "intro only names Behavioral Requirements as core; it does not say the section states the conformance requirements. Carried by rule if-behavioral-requirements and its a-build-must-establish line.",
-        "pin": "d98f5b0f67ee84eb2cc88cb76a73fc7c596e81c1859040e1c66c14801cae30a2"
+      "to": [
+        "if-behavioral-requirements",
+        "a-build-must-establish"
+      ],
+      "retargeted": {
+        "from": "intro",
+        "to": [
+          "if-behavioral-requirements",
+          "a-build-must-establish"
+        ],
+        "judged": {
+          "by": "independent judge (opus)",
+          "verdict": "fail",
+          "note": "intro only names Behavioral Requirements as core; it does not say the section states the conformance requirements. Carried by rule if-behavioral-requirements and its a-build-must-establish line.",
+          "pin": "d98f5b0f67ee84eb2cc88cb76a73fc7c596e81c1859040e1c66c14801cae30a2"
+        },
+        "seal": "c619cb7cb8385d3af0d05e1732b20967d481196e3cedbdb7d26eeb5da427024a"
       }
     },
     {
@@ -275,14 +286,27 @@
     {
       "sentence": "`test-vectors-table`: the vectors are a `| ID | Requirements | Input | Expected |` table",
       "to": [
-        "examples",
-        "rationale"
+        "test-vectors-table",
+        "tmpl-test-vector-id-format",
+        "test-vectors-map-to-requirements"
       ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The required table form `| ID | Requirements | Input | Expected |` is lost; examples only shows a similar table as informative sample text. Column content is carried separately by rules tmpl-test-vector-id-format, test-vectors-map-to-requirements and test-vectors-table, but none requires the table.",
-        "pin": "0a6669c415de265392d2ee8edfb5c79488bd27c00a2a8a012f340f8b2c898ca0"
+      "retargeted": {
+        "from": [
+          "examples",
+          "rationale"
+        ],
+        "to": [
+          "test-vectors-table",
+          "tmpl-test-vector-id-format",
+          "test-vectors-map-to-requirements"
+        ],
+        "judged": {
+          "by": "independent judge (opus)",
+          "verdict": "fail",
+          "note": "The required table form `| ID | Requirements | Input | Expected |` is lost; examples only shows a similar table as informative sample text. Column content is carried separately by rules tmpl-test-vector-id-format, test-vectors-map-to-requirements and test-vectors-table, but none requires the table.",
+          "pin": "0a6669c415de265392d2ee8edfb5c79488bd27c00a2a8a012f340f8b2c898ca0"
+        },
+        "seal": "2543c026725255bc62aecaae90709ce5c087f5684d57fbbe54de259bc41b3019"
       }
     },
     {
@@ -492,12 +516,23 @@
     },
     {
       "sentence": "`released-version-immutable`: no released version's contents were changed; every change is a new version",
-      "to": "a-build-must-establish",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "a-build-must-establish keeps \"no released version's content is changed\" but drops \"every change is a new version\". Carried by rule released-version-immutable.",
-        "pin": "7e249fa9bfc24d0c3e8bae73d7a4418906ea3cc561d7c4a21bfeda33b82b2423"
+      "to": [
+        "released-version-immutable",
+        "a-build-must-establish"
+      ],
+      "retargeted": {
+        "from": "a-build-must-establish",
+        "to": [
+          "released-version-immutable",
+          "a-build-must-establish"
+        ],
+        "judged": {
+          "by": "independent judge (opus)",
+          "verdict": "fail",
+          "note": "a-build-must-establish keeps \"no released version's content is changed\" but drops \"every change is a new version\". Carried by rule released-version-immutable.",
+          "pin": "7e249fa9bfc24d0c3e8bae73d7a4418906ea3cc561d7c4a21bfeda33b82b2423"
+        },
+        "seal": "5061d599bd611ae203c36a2675481d39c151cda648d481c23a98fb8e6d4e608a"
       }
     },
     {
@@ -2538,5 +2573,10 @@
         "pin": "544129701ef6eedf9145731e87ce37d4d058ff541a8c4586b3b25596bb27d3b5"
       }
     }
+  ],
+  "retargets": [
+    "`if-behavioral-requirements`: a `## Behavioral Requirements` section states the ingredient's conformance requirements",
+    "`test-vectors-table`: the vectors are a `| ID | Requirements | Input | Expected |` table",
+    "`released-version-immutable`: no released version's contents were changed; every change is a new version"
   ]
 }
