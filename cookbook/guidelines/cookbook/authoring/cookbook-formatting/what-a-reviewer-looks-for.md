@@ -15,7 +15,7 @@ This part is informative: it lists what a review of a manifest, its schema and i
 - A check the schema cannot make (path existence, paths climbing out with `..`, cycles, one field compared with another) made through a non-standard keyword rather than in cookr's code, a checker that reports the first failure rather than every failure, or a cycle reported without its nodes
 - A field that relies on `format` alone while the validator runs without format assertion, or a format whose checker package is silently missing
 - A schema with no `$schema`, a dialect other than the team's, an `$id` that is not an absolute URI, or a new format version's schema published over the old one
-- A `pattern` not anchored with `^` and `$`; a UUID pattern that does not match the 8-4-4-4-12 hex-and-dash form; an rdid pattern other than the team's `rdid-pattern`, which this cookbook's team sets to admit only lowercase letters, digits and hyphens after a leading letter
+- A `pattern` not anchored with `^` and `$`; a UUID pattern that does not match the 8-4-4-4-12 hex-and-dash form; an rdid pattern other than the team's `rdid-pattern`
 - A `license` that is not an SPDX identifier, or `created` and `modified` not checked as full-dates
 - `"additionalProperties": false` added to an object without a reason, where objects are closed for typo detection by choice; an object meant to be extended through `allOf` closed with `additionalProperties` rather than `unevaluatedProperties`, with no reason given
 - A schema not checked against its meta-schema or not compiled strictly, or that does not ship positive and negative test manifests run with a real validator

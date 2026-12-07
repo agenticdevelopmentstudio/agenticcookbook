@@ -1,5 +1,5 @@
 
-This part is informative: the fragments below show the rules applied, and the values in them are this cookbook's team settings.
+This part is informative: the fragments below show the rules applied, and the values in them illustrate one team's settings, which another team may set otherwise.
 
 The smallest manifest, a source cookbook's identity and nothing else, the team's `manifest-identity-fields` with a lower-case `id` (`cf-required-identity-fields`, `cf-format-is-integer`, `cf-uuid-format`, `schema-rdid-pattern`):
 

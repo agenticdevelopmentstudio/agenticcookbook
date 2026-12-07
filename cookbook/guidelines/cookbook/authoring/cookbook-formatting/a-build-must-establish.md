@@ -20,7 +20,7 @@
 - `depends-on-items-unique`: where taken, `depends-on` carries `"uniqueItems": true`
 - `semantic-checks-in-code`: cross-field, path and cycle checks are made in code, with no non-standard schema keyword
 - `report-every-error`: the checker reports every validation error, and a cycle by its nodes, first and last the same
-- `enable-format-assertion`: no field relies on `format` alone without format assertion on, as it is while the validator runs without format assertion, and no format's checker package is silently missing; each `format` field is checked with format assertion on or carries a `pattern` too
+- `enable-format-assertion`: no field relies on `format` alone without format assertion on, and no format's checker package is silently missing; each `format` field is checked with format assertion on or carries a `pattern` too
 - `schema-declares-dialect`: the schema's root declares the team's `schema-dialect` with `$schema`
 - `schema-has-stable-absolute-id`: the schema's root `$id` is an absolute URI, and a new format version's schema sits beside the old one
 - `schema-patterns-are-anchored`: every `pattern` in the schema starts with `^` and ends with `$`
