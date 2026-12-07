@@ -2,54 +2,41 @@
 
 ## Findings
 
-- **IF-R1-1** `artifact.json`, `meta.summary`: the summary is 163 characters, over the 160-character limit (criterion 6; template-conformance `must-keep-summary-single-line-and-short`). This is the only instance. Fix: shorten it, for example to "How a cookbook ingredient is laid out: frontmatter, title, the team's section order, what each section holds, per-platform target sizes, links and event names." (159 characters).
-- **IF-R1-2** `rules.md`: pairs of rules that require the same practice are left as separate rules (criterion 5, Merge). Every instance:
-  - `tmpl-analytics-events` (SHOULD) and `analytics-event-names-fit-platform-limits` (MUST) both require event names of letters, digits and underscores that start with a letter, and both cite `firebase-event-name-chars`. The second adds the 1–40 length and applies only to Firebase and Google Analytics.
-  - `if-platform-notes` ("considerations for each platform it targets") and `tmpl-platform-notes-platforms` ("an entry for each platform the ingredient targets") both require one Platform Notes entry per targeted platform, both at SHOULD.
-  - `accessibility-not-applicable-stated` and `inapplicable-section-stated-not-omitted` both require a one-line "nothing to say" statement in a required section, both at SHOULD. Accessibility is required by `if-accessibility` (MUST), so the first rule is just the second applied to one section.
-  - `tmpl-states-table` and `states-include-hover-and-selected` both set which states the States section covers, both at SHOULD (see also IF-R1-3).
-
-  Fix: write each group as one rule at the lowest strength among them, and list each merged-away name in renames.json, mapping to the rule that survives. For analytics, the Firebase/Google Analytics case is the narrower carve-out, so it binds: keep it at MUST, with the length limit, inside the merged rule, and keep the general naming form at SHOULD. Move the Accessibility example into `how-to-keep-the-rules.md`, which already carries it. Update the review-bar and build-bar lines to match.
-- **IF-R1-3** `rules.md`, `states-include-hover-and-selected`: the rule fixes part of the value that the routing made the slot `component-state-rows`. It requires hover and selected states whatever the team's setting says. The team's setting (Default, Pressed, Disabled, Focused, Loading, per routing.md) holds neither, so this rule and `tmpl-states-table` contradict each other (criterion 5: a rule fixing a slot's value). This is the only instance. Fix: merge it into `tmpl-states-table` (IF-R1-2), citing `hig-visionos-states`. Name hover and selected only as examples in the `component-state-rows` slot description, which already lists them. Record `states-include-hover-and-selected` → `tmpl-states-table` in renames.json.
-- **IF-R1-4** `rationale.md`, the "Each platform sets its own sizes" bullet: "Apple and Android both prefer verified web links to custom URL schemes" goes beyond the research. `android-app-links-verified` says only that App Links are deep links verified against the app's website; no claim says Android prefers them. Only Apple's preference is sourced (`apple-universal-links-recommended`). This is the only instance in the informative parts. Fix: "Apple strongly recommends universal links over custom URL schemes, which it names a potential attack vector, and Android verifies App Links against the app's own website."
-- **IF-R1-5** (sibling: `cookbook/guidelines/cookbook/recipe-quality/template-conformance`, for the orchestrator to route there; not this topic's to fix): two of the sibling's rules conflict with this guideline:
-  - `must-contain-template-sections-in-order` fixes the component-recipe section list and order at MUST. This guideline's `if-section-order` covers component recipes at SHOULD through the team's `ingredient-section-order` slot.
-  - `must-match-title-to-heading` holds title/H1 sync at MUST. The research supports SHOULD here (`if-title-heading`, from `respec-title-h1-sync`).
-
-  research.md already says template-conformance should drop its own list and point to this one. Fix, in the sibling: replace the fixed list with a reference to this guideline's slot, and bring the title rule into line with the research.
+none
 
 ## Checked
 
-- Every rule ends with exactly one citation, `(claim: …)` or `(claims: …)`, with nothing after it. Every cited id is a claim in research.json that some verdict names, and no rule cites a `-prior` claim (scripted check over all 69 rules).
-- Every `supported`, `new`, `contradicted` and `slot` verdict has a rule under its own name or is listed in renames.json: `accessibility-min-target-size` and `tmpl-accessibility-min-tap-target` → `per-platform-target-sizes`; `tmpl-deep-linking-patterns` → `deep-links-use-verified-https-links`; `component-recipe-sections-in-order` → `if-section-order`. artifact.json `rule_aliases` matches renames.json.
-- Every claim named by a `supported` or `new` verdict is cited by some rule. The one uncited claim, `act-implementations-optional`, belongs to the slot verdict `if-section-order`.
-- None of the seven unsupported rules (`if-applicability`, `tmpl-approval-fields`, `if-type-field`, `template-carries-test-vectors`, `if-logging`, `if-reference-implementations`, `tmpl-compliance-link-form`) appears in the guideline, as routed.
-- Strength:
-  - Each MUST rule matches the MUST strength research.md gives: `if-overview`, `if-behavioral-requirements`, `behavioral-requirements-keyword-levels`, `behavioral-requirements-one-style`, `security-and-privacy-considerations-stated`, `if-accessibility`, `accessibility-role`, `accessibility-label`, `accessibility-state-announcements`, `tmpl-feature-flags-table`, `analytics-event-names-fit-platform-limits` and `released-version-immutable` (MUST NOT).
-  - `security-and-privacy-considerations-stated` is MUST "for a spec with normative content". Every ingredient has such content under `if-behavioral-requirements`, so the unconditional wording holds.
-  - No MUST rule cites any of the four refuted claims (`rfc7322-order-strongly-recommended`, `wcag-target-size-aa`, `wcag-resize-text-200`, `hig-change-log`). The rules that cite them are at SHOULD.
-  - The MAY rules (`informative-sections-labelled`, `section-structure-machine-checked`, `requirement-keywords-without-section-flagged`, `tmpl-appearance-properties`, `disabled-state-exempt-from-contrast`) match the MAY strength research.md gives.
-- Each of the 14 contradicted rules is rewritten from its routed claims at SHOULD, in new words: `if-title-heading`, `if-appearance`, `if-states`, `if-test-vectors`, `if-edge-cases`, `if-configuration`, `accessibility-options-include-text-size` (with the watchOS 140 percent figure), `tmpl-analytics-events` (no dots, underscore form), `if-platform-notes`, `if-design-decisions`, `if-compliance`, `if-change-history`; `tmpl-accessibility-min-tap-target` and `tmpl-deep-linking-patterns` are merged into supported rules that are themselves at SHOULD.
-- Slots:
-  - All six slots are declared in `## Slots`, one item each: `ingredient-required-fields`, `ingredient-section-order`, `requirement-name-format`, `appearance-properties`, `component-state-rows`, `test-vector-id-format`.
-  - Each slot is named by its rule.
-  - No rule fixes a slot value except the case in IF-R1-3.
-  - The component-recipe subset is folded into `ingredient-section-order`.
-- The Android "8 dp apart" figure that research.md said to drop or source is absent.
-- The owner list holds no real splits or open questions, and the text settles none.
-- `## A build must establish` has exactly one line per named rule (69), and no line names anything else. `## A complete review must establish` lists every rule under its correct strength. `cookr roles check` is ok, with 69 rules and no findings.
-- The informative parts (intro, how-to, examples, reviewer focus, references) agree with the rules. Each says it is informative. The only keyword in them is the MUST inside a sample code block, which is labelled as sample text.
-- Frontmatter `tags`, `platforms` (empty, since this is cross-platform authoring) and `related` (UUIDs resolve; `cookr validate` reports nothing for this artifact) fit the new text. The version, modified date and history are left for stage 5, as the criteria require.
-- Checked against the recipe-quality guidelines as they apply to a guideline: keywords are in capitals with their defined meanings, values are cited where the platforms set them (contrast ratios, target sizes, event-name limits), and nothing contradicts another guideline except IF-R1-5.
+- `artifact.json` `meta.summary` is 159 characters and describes the new text.
+- `rules.md`: `tmpl-analytics-events`, `tmpl-platform-notes-platforms`, `accessibility-not-applicable-stated` and `states-include-hover-and-selected` are gone; each survivor (`analytics-event-names-fit-platform-limits`, `if-platform-notes`, `inapplicable-section-stated-not-omitted`, `tmpl-states-table`) is at SHOULD, the lowest strength of the rules merged into it.
+- `rule_merges.py` against base `b4b0dac6` with `renames.json` reports seven merges and no problems (no `merged-above-lower-strength`, no `merge-target-missing`).
+- `renames.json` and `artifact.json` `rule_aliases` both map all four merged-away names to their survivors.
+- Merged rules cite only claims of research.json: `analytics-event-names-fit-platform-limits` (firebase-event-name-chars, ga4-event-name-40-limit), `if-platform-notes` (hig-no-additional-tvos, hig-accessibility-no-additional, hig-control-size-table, android-touch-target-48dp, ms-touch-target-7-5mm), `inapplicable-section-stated-not-omitted` (adds hig-accessibility-no-additional), `tmpl-states-table` (hig-visionos-states, hig-press-state); none cites a `-prior` claim.
+- The merged analytics rule carries the narrower Firebase/Google Analytics 1-to-40 limit as its content, which firebase-event-name-chars and ga4-event-name-40-limit state.
+- `tmpl-states-table` no longer competes with a rule fixing hover and selected; the `component-state-rows` slot in `slots.md` names hover and selected only as examples.
+- `how-to-keep-the-rules.md` carries the no-user-interface Accessibility example, and the review bar (`what-a-reviewer-looks-for.md`) and build bar (`a-build-must-establish.md`) name it under `inapplicable-section-stated-not-omitted`.
+- `a-complete-review-must-establish.md`: `analytics-event-names-fit-platform-limits` moved from the MUST list to the SHOULD list; no merged-away name remains in any list.
+- `what-a-reviewer-looks-for.md` adds the States and Platform Notes lines for the merged rules, and the analytics line limits the 40-character bound to Firebase and Google Analytics, matching the rule.
+- `rationale.md` deep-link sentence now matches apple-universal-links-recommended ("strongly recommended"), apple-url-scheme-attack-vector and android-app-links-verified (verified against the app's own website); no Android preference is claimed.
+- `rationale.md` analytics sentence ("Google Analytics does not process an event whose name is longer") matches ga4-event-name-40-limit.
+- No merged-away rule name appears anywhere in the guideline's parts outside `rule_aliases`.
+
+## Rulings
+
+- R1.1: fixed — the summary is now 159 characters and describes the new text.
+- R1.2: disputed-accepted — the platform-notes, accessibility and states merges are made as asked; for analytics the author is right that `overlapping-rules-merge-at-lower-strength` (MUST, owner ruling 2026-12-01) puts the merged rule at the lower strength, SHOULD, so a MUST kept inside it would be a merge above the lower strength; the narrower Firebase/Google Analytics carve-out binds as the rule's content (the 1-to-40 limit), not as a stronger keyword.
+- R1.3: fixed — `states-include-hover-and-selected` is merged into `tmpl-states-table`, recorded in renames.json, and hover and selected appear only as examples in the `component-state-rows` slot.
+- R1.4: fixed — the rationale now says Apple strongly recommends universal links and Android verifies App Links against the app's website, as the cited claims state.
+- R1.5: routed — belongs to sibling `cookbook/guidelines/cookbook/recipe-quality/template-conformance`; that sibling has no topic folder yet (the `cookbook/recipe-quality` area is unplanned, and area-plan.md already records that it drops its component-recipe list when next written), so the orchestrator records it in that sibling's write-brief.md when the topic is opened.
 
 ## Lint
 
-/lint-artifact on `cookbook/guidelines/cookbook/authoring/ingredient-formatting` (cookr run as instructed): type guideline, checked against guideline-formatting. Pass 22, Warn 1, Fail 0.
+/lint-artifact on `cookbook/guidelines/cookbook/authoring/ingredient-formatting` (cookr run as prescribed):
 
-- PASS: FM-01 to FM-13, FM-11a, GF-01 to GF-03, gf-roled-parts, gf-named-rules, gf-rule-cites-research, gf-research-folder, single-h1 / no-skipped-heading-levels.
-- WARN: GF-04, no `## Compliance` section. The guideline carries review-bar and build-bar parts instead, as the guideline-formatting layout prescribes.
-- RESULT: CLEAN. `cookr validate` reports no errors on this artifact; the errors it reports elsewhere in the repo are on other artifacts.
+- Pass: 17 | Warn: 1 | Fail: 0
+- FM-01 through FM-13, FM-11a, GF-01, GF-02, GF-03: PASS (frontmatter present and complete, id `2c5ee8e0-9da5-4b44-9f87-51962abe76ab` indexed, type guideline, version 1.0.1, MIT, H1 matches title, links resolve, Change History has 2 rows, no placeholder text, summary paragraph, structured body, RFC 2119 keywords).
+- GF-04: WARN — no `## Compliance` section; the compiled v2 guideline has "What a reviewer looks for", "A complete review must establish" and "A build must establish" in its place, as expected.
+- RESULT: CLEAN — artifact passes all checks.
 
 lint: clean
 
-verdict: fail
+verdict: pass

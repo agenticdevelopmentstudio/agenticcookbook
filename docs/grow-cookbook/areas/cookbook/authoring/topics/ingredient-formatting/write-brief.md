@@ -366,3 +366,13 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
     - `must-contain-template-sections-in-order` fixes the component-recipe section list and order at MUST. This guideline's `if-section-order` covers component recipes at SHOULD through the team's `ingredient-section-order` slot.
     - `must-match-title-to-heading` holds title/H1 sync at MUST. The research supports SHOULD here (`if-title-heading`, from `respec-title-h1-sync`).
     research.md already says template-conformance should drop its own list and point to this one. Fix, in the sibling: replace the fixed list with a reference to this guideline's slot, and bring the title rule into line with the research.
+
+## Round 2 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none
+
+Disputes so far (disputes.md):
+
+- IF-R1-2: the analytics merge is made (`tmpl-analytics-events` into `analytics-event-names-fit-platform-limits`, the 1 to 40 limit for Firebase and Google Analytics kept inside it), but at SHOULD, not with a MUST kept inside the merged rule: `overlapping-rules-merge-at-lower-strength` (MUST, owner ruling 2026-12-01) puts a merged rule at the lower of the merged rules' strengths, SHOULD here (`tmpl-analytics-events`), and `rule_merges.py` reads a survivor's strength as its strongest keyword, so a MUST inside it is `merged-above-lower-strength`; the narrower Firebase and Google Analytics case binds as the merged rule's content (claims firebase-event-name-chars, ga4-event-name-40-limit), not as a stronger keyword; the other three merges of IF-R1-2 are made as asked
