@@ -222,18 +222,6 @@
       }
     },
     {
-      "sentence": "Above all, checks that no decision contradicts an earlier one without a new record that names it, that no accepted record was edited to change its decision, and that each superseded record's status links to its replacement.",
-      "to": [
-        "what-a-reviewer-looks-for"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "what-a-reviewer-looks-for keeps all three checks (now adding the reason and keeping the record in the log), but loses \"Above all\": no rule or part of this artifact ranks these checks first; that priority came from the MUST acknowledge-contradicted-decisions the routing replaced, so the sentence also follows that rule.",
-        "pin": "cb34383c3af0e63aff6e0f25d3e24c43742ce58538ffac04617328bcfa75e25f"
-      }
-    },
-    {
       "sentence": "Linking between project records in general belongs to project record linking; only the links between a decision and the decisions it supersedes are this guideline's.",
       "to": [
         "intro"
@@ -292,20 +280,15 @@
       "to": [
         "a-build-must-establish"
       ]
+    },
+    {
+      "sentence": "A Y-statement puts the context, the requirement, the chosen option, the rejected options and the accepted downside in one sentence.",
+      "to": [
+        "writing-a-decision-record"
+      ]
     }
   ],
   "follows": [
-    {
-      "sentence": "Following it means keeping every MUST rule below and keeping each SHOULD rule or stating why a record departs from it.",
-      "follows": "acknowledge-contradicted-decisions",
-      "reason": "The only MUST rule the sentence refers to was acknowledge-contradicted-decisions, which the routing replaced at SHOULD; with no MUST rule left, the intro now says following the guideline means keeping each SHOULD rule or stating the departure, and noting each MAY rule used.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Beyond the prior MUST rule, the sentence states the general bar of keeping each SHOULD rule or stating the departure, which the prior quote lacks; the intro carries that clause, so the sentence is a moved entry to intro that also follows acknowledge-contradicted-decisions.",
-        "pin": "63cf8eb6f30d66ebb812518ed990082ad38aa9e98c8b783ea5cb2b9680635c8c"
-      }
-    },
     {
       "sentence": "The MUST rule is kept, with no exception: `acknowledge-contradicted-decisions`: every decision that changes or reverses an earlier one is a new record that names it, and the earlier record is marked superseded.",
       "follows": "acknowledge-contradicted-decisions",
@@ -327,6 +310,16 @@
         "note": "It is the build line of the prior MUST rule and says nothing beyond it: a new record naming the earlier decision, the earlier one marked superseded.",
         "pin": "df3f6901d997b4f252d5ce6a0aee4f0db23426aa25d2f651e25b5637db420b71"
       }
+    },
+    {
+      "sentence": "Above all, checks that no decision contradicts an earlier one without a new record that names it, that no accepted record was edited to change its decision, and that each superseded record's status links to its replacement.",
+      "follows": "acknowledge-contradicted-decisions",
+      "reason": "Its three checks are carried by what-a-reviewer-looks-for (a new record that names the earlier decision and why it changed, no accepted record edited to change its decision, each superseded record's status linking to its replacement); its 'Above all' ranked them first only because acknowledge-contradicted-decisions was the guideline's one MUST rule, which the routing replaced at SHOULD, so no rule now outranks the others and the priority is not carried."
+    },
+    {
+      "sentence": "Following it means keeping every MUST rule below and keeping each SHOULD rule or stating why a record departs from it.",
+      "follows": "acknowledge-contradicted-decisions",
+      "reason": "Its clause 'keeping every MUST rule below' restated acknowledge-contradicted-decisions, the guideline's only MUST rule, which the routing replaced at SHOULD, so no MUST rule is left to keep; its clause 'keeping each SHOULD rule or stating why a record departs from it' is carried reworded by the intro ('Following it means keeping each SHOULD rule below or stating why a record departs from it, and noting where a MAY rule is used'). A moved entry to intro is refused by roles lossless because the intro's clause has no MUST, and none can be written there truthfully."
     }
   ],
   "dropped": [
@@ -348,16 +341,6 @@
         "verdict": "pass",
         "note": "True: madr-decision-makers-field's quote does not mark the field optional and no claim names consulted or informed metadata; drivers, considered options and their pros and cons are carried in step 2.",
         "pin": "0fb25ecf7c01459811f9d8e4504367ef55941d78bfafaf08dbd36e21137fc870"
-      }
-    },
-    {
-      "sentence": "A Y-statement puts the context, the requirement, the chosen option, the rejected options and the accepted downside in one sentence.",
-      "reason": "Unsupported: y-statement-neglected-alternatives supports only that a Y-statement records the alternatives not chosen, and y-statements-leaner that it is leaner than Nygard's sections; no claim gives its context, requirement and accepted-downside structure or its one-sentence form. Step 2 carries what the two claims support.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The evidence is not true: y-statement-neglected-alternatives itself claims the one-sentence form with context, concern, chosen option, neglected alternatives, quality and accepted downside; no rule or part states that structure (examples.md only shows one), and its supported practice is lost.",
-        "pin": "bde66d3a51236ffc90623a89a20f2bfc441b1dffaa93b0c09aad1741a9910f9f"
       }
     },
     {
