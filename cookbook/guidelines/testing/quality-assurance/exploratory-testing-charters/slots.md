@@ -1,0 +1,4 @@
+
+- `charter-optional-fields`: the contents a team's charters may carry beyond the target, resources and information sought; it takes a list, possibly empty, of fields such as those the sources name: the actor, the intended user; the setup that needs to be in place before execution starts; the charter's priority, from its user story or risk level; activities, ideas of what the actor may do; the test environment; the mission scope, the parts of the system the session looks at; where to focus; what is in and out of scope; the resources committed; and a planned duration, stated as the time the team is prepared to spend rather than an estimate of how long the work takes.
+- `session-time-box-length`: the length a session's time box takes, in minutes; it takes one length, such as 90, or a range, such as 60 to 120; the sources report lengths from about 10 to about 120 minutes.
+
