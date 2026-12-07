@@ -231,3 +231,12 @@ When carrying a lost sentence into a rule, every word added to the rule must be 
 
 - "**must-not-share-mutable-state**: Tests MUST NOT share mutable state (each test arranges its own)"
 - "**must-not-depend-on-execution-order**: Tests MUST NOT depend on execution order"
+
+## Round 2 findings
+
+Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+- R2.1: The text changed this round says twice that the shuffled-run rule lives only in properties-of-good-tests and is not restated here. Yet this guideline still states `run-tests-in-random-order`, which it must keep because the verdict is `new`. Both statements contradict the rule beside them (recipe-quality completeness/clarity):
+    - `rules.md`, the paragraph under **Isolation and order**: "…[properties-of-good-tests], which also holds the checks that shuffle a suite's order and set the shuffle's seed. This guideline does not restate those rules: shared mutable state and order dependence appear here only as causes…". The next bullet is `run-tests-in-random-order`, a shuffled-run-with-seed rule.
+    - `intro.md`, second paragraph: properties-of-good-tests "sets out … and the shuffled runs that find order-dependent tests; this guideline names them only as causes of flakiness and links there for the rules". The shuffled runs are not only named as a cause here. They are a rule here.
+    Fix: in both places, limit "not restated" to isolation and order independence (shared mutable state, order dependence). Then say that this guideline keeps `run-tests-in-random-order`, at the MAY that properties-of-good-tests gives shuffled runs (`check-order-independence-with-shuffled-runs`, `reproduce-shuffled-runs-from-seed`), because this topic's research also asks that the seed be reported or set. `rationale.md`'s **Isolation and order** bullet already says this correctly.
