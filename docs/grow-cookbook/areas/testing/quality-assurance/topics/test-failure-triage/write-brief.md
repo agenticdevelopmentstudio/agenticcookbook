@@ -264,3 +264,16 @@ Each sentence below was in the topic at the base and is in the draft nowhere, an
 When carrying a lost sentence into a rule, every word added to the rule must be covered by a claim the rule cites (add the claim to its citations, at the strength the claims allow); a lost sentence no cited claim can cover is a `dropped` entry whose reason names the claims that refute it or leave it unsupported, never added uncovered.
 
 - "This guideline covers how any team that tests a product triages a failed automated test: who triages it, what evidence is gathered first, which disposition the failure is given, what separates each disposition from the others, and how the verdict states its evidence and its confidence."
+
+## Round 3 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none
+
+Disputes so far (disputes.md):
+
+- L2.1: The lost part, "or a race in the error" as an alternative basis for a flake verdict, has no claim that can cover it. research.md holds the rule at MUST only on definitional grounds: every runner and CI vendor read defines a flake as a pass and a fail on the same code (pg-azure-flaky-definition, ks-playwright-flaky-status, ks-surefire-rerun-flaky, ks-develocity-flaky-single-build, ks-trunk-same-commit-detection, ks-buildkite-same-sha, ks-circleci-flaky-same-commit), and "without that same-code evidence, a failure is not a flake by any of these definitions". bp-gitlab-e2e-sporadic-ambiguous refutes a race as a basis: "Sporadic failures could mean test flakiness OR application instability (race conditions, timing issues)", so a race in the error may be a product bug. ks-gitlab-unhealthy-categories and ev-luo-root-causes only name races or concurrency as a cause category, which record-flake-cause-category carries at MAY. Adding the race to `flake-cites-same-code-history` would put an uncovered alternative into a MUST rule; the how-to's Flake line now says why a race does not stand in for same-code history.
+- L2.9: The same lost part as L2.1, "or a race visible in the error", in the prior rule's full text; disputed on the same evidence (research.md's definitional MUST resting on same-code history alone, and bp-gitlab-e2e-sporadic-ambiguous, which says a sporadic race may be application instability). Everything else in the sentence is carried by `flake-cites-same-code-history`.
+- L2.11: The same lost part as L2.1, "cite ... the race", in the how-to's Flake line; disputed on the same evidence. The how-to's Flake line now names the race and says, from bp-gitlab-e2e-sporadic-ambiguous, that it does not stand in for the same-code history.
+- L2.12: Only its "or a visible race" part is disputed, on the evidence given for L2.1 (research.md's definitional MUST on same-code history; bp-gitlab-e2e-sporadic-ambiguous). The other two losses are restored: `evidence-states-what-was-observed` now requires a verdict to state what was observed and where, with the relevant log lines copied in, adding bp-istqb-defect-report-contents (test object and environment, relevant logs) to its citations at SHOULD, and the review focus and its build line say the same.
