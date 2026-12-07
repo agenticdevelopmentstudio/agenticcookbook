@@ -39,13 +39,6 @@
       }
     },
     {
-      "sentence": "`released-version-is-immutable`: no released version's contents changed without a new `version`",
-      "to": [
-        "released-version-is-immutable",
-        "what-a-reviewer-looks-for"
-      ]
-    },
-    {
       "sentence": "`cf-library-elements-consistent`: a `library` cookbook's `structural-elements`, when present, does not contradict its tree",
       "to": [
         "spec-paths-are-relative",
@@ -192,15 +185,10 @@
     {
       "sentence": "`closed-objects-keep-an-extension-point`: an extension point, when added, is open for other tools, and a closed object extended through `allOf`, when closed with `unevaluatedProperties`, sees its subschemas' properties",
       "to": [
-        "closed-objects-keep-an-extension-point",
+        "extended-objects-use-unevaluatedproperties",
+        "what-a-reviewer-looks-for",
         "intro"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "closed-objects-keep-an-extension-point keeps the open member for other tools and unevaluatedProperties seeing subschema properties for an allOf-extended closed object.",
-        "pin": "c56ea9f77e11f5bf9847febebccf0c700a1dddc40b6da14000c411b9cd4098d0"
-      }
+      ]
     },
     {
       "sentence": "`validate-the-schema-strictly`: the schema compiles under strict checking, or the change says why",
@@ -332,75 +320,12 @@
       }
     },
     {
-      "sentence": "A review passes when it establishes every item above.",
-      "to": [
-        "enable-format-assertion",
-        "how-to-keep-the-rules",
-        "what-a-reviewer-looks-for"
-      ]
-    },
-    {
       "sentence": "The smallest manifest, a source cookbook's identity and nothing else:",
-      "to": "rationale"
-    },
-    {
-      "sentence": "\"id\": \"8f14e45f-ceea-4e7a-9e3b-2c1d0a7b6f55\",",
-      "to": "examples"
-    },
-    {
-      "sentence": "Versions against `version-is-semver`:",
-      "to": [
-        "version-is-semver",
-        "cf-schema-valid"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "A lead-in to the version table; version-is-semver carries what it introduces.",
-        "pin": "c8b255d326a5403b62bc6da356e93c116fcfe60353976bd1501fde0a55411eff"
-      }
-    },
-    {
-      "sentence": "| `version` | Semantic Versioning 2.0.0 |",
-      "to": "version-is-semver",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "A table header naming Semantic Versioning 2.0.0 for version; version-is-semver carries it.",
-        "pin": "8c22c1193ced846915852cf436e993716de98384b7cccf5e52832a9eddd97a20"
-      }
-    },
-    {
-      "sentence": "|---|---|",
-      "to": "what-a-reviewer-looks-for",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "A table separator row with no content.",
-        "pin": "1a14a6dfde01cbaf7b701e5c5efa74bcdcec9cb7cf9070fbf4f0eb29bf1851b1"
-      }
-    },
-    {
-      "sentence": "| `1.2.3` | a normal version |",
-      "to": "rationale"
-    },
-    {
-      "sentence": "| `01.2.3` | not a version: a leading zero, which `^\\d+\\.\\d+\\.\\d+$` still accepts |",
-      "to": [
-        "rationale",
-        "schema-version-pattern"
-      ]
-    },
-    {
-      "sentence": "| `1.2` | not a version: two numeric parts |",
-      "to": "version-is-semver"
+      "to": "cf-type-field"
     },
     {
       "sentence": "A `depends-on` cycle, reported by its nodes (`report-every-error`): an element `app.ui` that depends on `app.store`, which depends on `app.ui`, gives `['app.ui', 'app.store', 'app.ui']`.",
-      "to": [
-        "report-every-error",
-        "rationale"
-      ]
+      "to": "examples"
     },
     {
       "sentence": "A cookbook's `cookbook.json` is UTF-8 JSON that validates against `references/cookbook.schema.json` and carries the cookbook's identity (`format`, `id`, `rdid`); a project cookbook adds the fields and the structure tree it assembles.",
@@ -418,28 +343,7 @@
     },
     {
       "sentence": "The schema checks the shape; cookr's code checks what a schema cannot, such as paths that resolve and a `depends-on` graph without cycles, and reports every error it finds.",
-      "to": [
-        "how-to-keep-the-rules",
-        "a-build-must-establish"
-      ]
-    },
-    {
-      "sentence": "A cookbook that fails JSON parsing cannot be processed by any tooling, and JSON Schema is defined over JSON documents, so parsing comes first.",
-      "to": [
-        "rationale",
-        "how-to-keep-the-rules"
-      ]
-    },
-    {
-      "sentence": "JSON exchanged between systems outside a closed ecosystem must be UTF-8 with no byte order mark; a shared cookbook leaves the repository it was written in, so it is not a closed ecosystem.",
-      "to": "rationale"
-    },
-    {
-      "sentence": "Schema validation catches structural errors (missing fields, wrong types, unknown properties) before any semantic checks run.",
-      "to": [
-        "rationale",
-        "how-to-keep-the-rules"
-      ]
+      "to": "intro"
     },
     {
       "sentence": "It cannot make every check: standard JSON Schema has no way to compare one field with another, to look at the file system, or to read another file, so those checks run in code, as Cargo's packaging step checks a package by building it, beyond parsing its manifest.",
@@ -447,17 +351,6 @@
         "how-to-keep-the-rules",
         "rationale",
         "semantic-checks-in-code"
-      ]
-    },
-    {
-      "sentence": "A validator that stops at the first error makes the author fix a manifest one error at a time; python-jsonschema yields every error, and graphlib names the cycle it finds.",
-      "to": "rationale"
-    },
-    {
-      "sentence": "`format` is an annotation unless the validator asserts it: the 2020-12 format-annotation vocabulary requires format evaluation to be off by default, python-jsonschema checks formats only with a format checker hooked in, and Ajv ships without the specification's formats.",
-      "to": [
-        "rationale",
-        "enable-format-assertion"
       ]
     },
     {
@@ -471,24 +364,12 @@
       }
     },
     {
-      "sentence": "JSON Schema 2020-12 says unknown keywords should be treated as annotations, so a misspelt keyword in the schema constrains nothing unless the schema is compiled strictly.",
-      "to": [
-        "rationale",
-        "validate-the-schema-strictly"
-      ]
-    },
-    {
       "sentence": "Closed objects catch misspelt keys, which is why Cargo warns on unused keys; SchemaStore's maintainers warn against closing objects by reflex, because a property a newer tool adds then becomes an error.",
       "to": [
         "rationale",
-        "schema-closed-objects"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "rationale keeps Cargo warning on unused keys to catch typos and SchemaStore's warning against blind closing because a newer tool's property should not error; schema-closed-objects keeps not-by-reflex.",
-        "pin": "a9c070f3024490a0ea794ba87107e9607dc8fe966ec50416fc42d24a94d61d85"
-      }
+        "schema-closed-objects",
+        "examples"
+      ]
     },
     {
       "sentence": "Cargo keeps an ignored `package.metadata` table for other tools.",
@@ -505,7 +386,7 @@
     },
     {
       "sentence": "`additionalProperties` sees only the properties declared beside it, so a closed object cannot be extended through `allOf`; `unevaluatedProperties` can.",
-      "to": "closed-objects-keep-an-extension-point"
+      "to": "rationale"
     },
     {
       "sentence": "RFC 9562 obsoletes RFC 4122 and represents a UUID as the hex-and-dash string, in upper, lower or mixed case, and recommends treating UUIDs as opaquely as possible.",
@@ -543,14 +424,6 @@
         "note": "released-version-is-immutable keeps it at MUST NOT.",
         "pin": "18925f5bc442de1ae41f3ed6c98a668e9dba40e608178d0e799c14e64cc2343d"
       }
-    },
-    {
-      "sentence": "Broken spec paths mean the agent cannot find the spec to implement, and a path's `..` segments can carry it outside the cookbook unless it is checked.",
-      "to": [
-        "rationale",
-        "relative-paths-stay-inside-the-cookbook",
-        "what-a-reviewer-looks-for"
-      ]
     },
     {
       "sentence": "Circular dependencies make build ordering impossible: a complete build order exists only for a graph without cycles.",
@@ -770,29 +643,15 @@
       "sentence": "**manifest-is-utf8-without-bom**: The file MUST be encoded in UTF-8 and MUST NOT begin with a byte order mark (U+FEFF). (claims: rfc8259-utf8-exchange, rfc8259-no-bom)",
       "to": [
         "manifest-is-utf8-without-bom",
-        "rationale",
-        "uuid-compared-not-parsed"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "manifest-is-utf8-without-bom keeps MUST UTF-8 and MUST NOT begin with a byte order mark.",
-        "pin": "65c2b3ac29a2b9b1e03f1dba7626d683f69e39179cae88128ca941f725c4d170"
-      }
+        "how-to-keep-the-rules"
+      ]
     },
     {
       "sentence": "**no-duplicate-member-names**: The member names within each object of the file SHOULD be unique: software that reads an object with duplicate names behaves unpredictably, and a schema validator sees only the member its parser kept. (claims: rfc8259-names-should-be-unique, rfc8259-duplicate-names-unpredictable)",
       "to": [
         "no-duplicate-member-names",
-        "closed-objects-keep-an-extension-point",
-        "a-build-must-establish"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Lost from the targets: the reason that a schema validator sees only the member its parser kept; how-to-keep-the-rules (step 2: a parser that keeps the last duplicate hides the first from the schema) carries it, the rule keeps SHOULD and the unpredictable-behaviour reason.",
-        "pin": "c1aa0601af34fea813fa595166b48beb9699739dfc7bfef5b0550308c04e60dc"
-      }
+        "rationale"
+      ]
     },
     {
       "sentence": "**uuid-compared-not-parsed**: Tools SHOULD treat the `id` and every `source.id` UUID as opaque: compare them without regard to letter case, and not parse their fields for meaning. (claims: rfc9562-treat-uuids-opaquely, rfc9562-mixed-case, rfc4122-lowercase-output)",
@@ -953,15 +812,8 @@
       "sentence": "**schema-closed-objects**: Where the schema closes an object with `\"additionalProperties\": false` (as it closes the top-level object, `context`, `structural-element`, `source`, `resource` and `context-entry`), it SHOULD be to report a misspelt key rather than ignore it, a choice made for that object and not by reflex. (claims: cargo-warns-unused-keys, schemastore-stricter-checking-for-typos, schemastore-dont-blindly-close)",
       "to": [
         "schema-closed-objects",
-        "rationale",
-        "how-to-keep-the-rules"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Lost: the list of objects the schema closes (the top-level object, context, structural-element, source, resource and context-entry); no rule or part of the artifact carries it.",
-        "pin": "8cd13e68e7816e63aab311649635191801381774e5639fd0a474a66ed20dddcc"
-      }
+        "examples"
+      ]
     },
     {
       "sentence": "**closed-objects-keep-an-extension-point**: The schema MAY leave the manifest an open member for other tools' data, which cookr neither reads nor rejects, as Cargo leaves its `package.metadata` table open, so a property a newer tool adds need not be an error; a closed object meant to be extended through `allOf` MAY be closed with `unevaluatedProperties`, which sees the properties its subschemas declare, where `additionalProperties` sees only those declared beside it. (claims: cargo-metadata-ignored, schemastore-new-properties-should-not-error, additionalproperties-same-subschema, unevaluatedproperties-sees-subschemas)",
@@ -1113,43 +965,28 @@
     },
     {
       "sentence": "Every `pattern` is anchored with `^` and `$`; the UUID patterns match the 8-4-4-4-12 hex-and-dash form; the rdid pattern admits only lowercase letters, digits and hyphens after a leading letter.",
-      "to": [
-        "rationale",
-        "slots",
-        "a-build-must-establish"
-      ]
+      "to": "what-a-reviewer-looks-for"
     },
     {
       "sentence": "No field relies on `format` alone while the validator runs without format assertion, and no format's checker package is silently missing.",
-      "to": "rationale"
+      "to": "a-build-must-establish"
     },
     {
       "sentence": "`version` checks: a semver claim that the `^\\d+\\.\\d+\\.\\d+$` pattern does not keep (it accepts leading zeroes); a released version whose contents changed without a new `version`.",
       "to": [
-        "a-build-must-establish",
-        "rationale"
+        "what-a-reviewer-looks-for",
+        "a-build-must-establish"
       ]
     },
     {
       "sentence": "Objects closed with `\"additionalProperties\": false` are closed for typo detection by choice; an object meant to be extended through `allOf`, if closed, is closed with `unevaluatedProperties` rather than `additionalProperties`, or the change says why.",
-      "to": [
-        "closed-objects-keep-an-extension-point",
-        "schema-closed-objects",
-        "rationale"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Weakened: the old reviewer check required an allOf-extended closed object to use unevaluatedProperties or explain why, but the targets carry it only as a MAY; what-a-reviewer-looks-for (flags one extended with additionalProperties) and a-build-must-establish carry the check.",
-        "pin": "453679ef991d780f3f9ba038eff22bdc2a446733a9ab81dfccee6f1dbc85985e"
-      }
+      "to": "what-a-reviewer-looks-for"
     },
     {
       "sentence": "Checks the schema cannot make (path existence, paths climbing out with `..`, cycles, cross-file `source.id` resolution, one field compared with another) live in cookr's code and report every failure, not the first.",
       "to": [
-        "rationale",
-        "how-to-keep-the-rules",
-        "a-build-must-establish"
+        "what-a-reviewer-looks-for",
+        "uuid-compared-not-parsed"
       ]
     },
     {
@@ -1215,10 +1052,7 @@
     },
     {
       "sentence": "`schema-structure-kind-enum`: `structure.kind` is typed as the rule writes it",
-      "to": [
-        "cf-structure-kind",
-        "slots"
-      ]
+      "to": "rationale"
     }
   ],
   "obsolete": [],
