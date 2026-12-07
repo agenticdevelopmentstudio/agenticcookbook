@@ -4,8 +4,7 @@
 - `no-duplicate-member-names`: no object in `cookbook.json` repeats a member name
 - `cf-schema-valid`: `cookbook.json` validates against the schema with a real JSON Schema validator
 - `cf-required-identity-fields`: every field of the team's `manifest-identity-fields` is in the manifest and in the schema's top-level `required`
-- `cf-format-is-integer`: `format` is an integer, the team's `manifest-format-version`, and not a semver string
-- `schema-format-const`: the schema pins `format` with `const` to the team's `manifest-format-version`
+- `cf-format-is-integer`: `format` is an integer, the team's `manifest-format-version`, and not a semver string, and the schema pins it with `const`
 - `cf-uuid-format`: `id` is an RFC 9562 UUID in its hyphenated hex form
 - `uuid-compared-not-parsed`: code compares UUIDs without regard to case and does not parse their fields
 - `schema-rdid-pattern`: the schema gives `rdid` the team's anchored `rdid-pattern`, and the manifest's `rdid` matches it

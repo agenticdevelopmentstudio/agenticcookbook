@@ -9,8 +9,7 @@
 ### Identity and version
 
 - **cf-required-identity-fields**: Every manifest SHOULD carry each field the team's `manifest-identity-fields` setting names, and the schema SHOULD list each of them in its top-level `required`, because a declared property is optional unless `required` names it. (claims: npm-name-version-required, jsonschema-required-keyword, understanding-properties-not-required-by-default)
-- **cf-format-is-integer**: The manifest's format version, `format`, SHOULD be an integer kept apart from the cookbook's semver `version`, set to the team's `manifest-format-version`. (claim: npm-lockfileversion-integer)
-- **schema-format-const**: The schema SHOULD pin `format` to the team's `manifest-format-version` with `const`. (claims: jsonschema-const-keyword, npm-lockfileversion-integer)
+- **cf-format-is-integer**: The manifest's format version, `format`, SHOULD be an integer kept apart from the cookbook's semver `version`, set to the team's `manifest-format-version` and pinned in the schema with `const`. (claims: npm-lockfileversion-integer, jsonschema-const-keyword)
 - **cf-uuid-format**: The manifest's `id` SHOULD be a UUID as RFC 9562 defines it, the RFC that obsoletes RFC 4122, written in its string form: groups of 8, 4, 4, 4 and 12 hex digits joined by single hyphens. (claims: rfc9562-obsoletes-4122, rfc9562-hyphenated-hex-groups)
 - **uuid-compared-not-parsed**: Tools SHOULD treat the `id` and every `source.id` UUID as opaque: compare them without regard to the case of their hex letters, and not parse their fields for meaning. (claims: rfc9562-treat-uuids-opaquely, rfc9562-avoid-parsing-uuids, rfc9562-case-insensitive-hex)
 - **schema-rdid-pattern**: The schema SHOULD give `rdid` the team's `rdid-pattern`, a pattern anchored with `^` and `$` that admits no uppercase letter and only URL-safe characters, so every manifest's `rdid` matches it. (claims: npm-name-no-uppercase, npm-name-url-safe, understanding-anchor-patterns)
