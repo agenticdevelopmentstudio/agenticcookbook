@@ -28,3 +28,12 @@ A pull request description that links the fix and closes the issue on merge, on 
 Fixes #412
 ```
 
+One team's slot settings, taken from the values its sources' projects use for themselves:
+
+```text
+triage-time-limit:              one week (Mozilla)
+issue-severity-scale:           S1 to S4, as in the table above
+stale-issue-age:                90 days (Kubernetes)
+critical-issue-assignment-time: two business days (Mozilla, for S1)
+```
+

@@ -12,18 +12,21 @@
     "author": "Mike Fullerton",
     "copyright": "2026 Mike Fullerton",
     "license": "MIT",
-    "summary": "Track project issues to close: triage each, assess severity apart from priority, give each one owner, escalate critical ones, record how it was resolved.",
+    "summary": "Track issues to close: triage each in the team's time, severity apart from priority, one owner, escalate by severity, record and verify the resolution.",
     "platforms": [],
     "tags": [
       "issue-tracking",
       "triage",
       "severity",
+      "escalation",
       "project-management"
     ],
     "depends-on": [],
     "related": [
       "2041fbd9-d210-485e-9a3a-b2d8295ed924",
-      "86671e07-24b3-476c-88be-91ed8f83eb30"
+      "86671e07-24b3-476c-88be-91ed8f83eb30",
+      "a55182ef-3144-407c-b64a-6377f37f5c63",
+      "23e55c7c-c16e-40d1-88a0-4b51148d2660"
     ],
     "references": [
       "https://www.atlassian.com/agile/software-development/bug-triage",
@@ -54,16 +57,33 @@
       "https://scrumguides.org/scrum-guide.html",
       "https://kanbanguides.org/english/",
       "https://www.joelonsoftware.com/2000/11/08/painless-bug-tracking/",
-      "https://api.openalex.org/works/doi:10.1109/tse.2019.2944608"
+      "https://api.openalex.org/works/doi:10.1109/tse.2019.2944608",
+      "https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "https://handbook.gitlab.com/handbook/product-development/how-we-work/issue-triage/",
+      "https://gcc.gnu.org/bugs/management.html",
+      "https://firefox-source-docs.mozilla.org/bug-mgmt/guides/priority.html",
+      "https://firefox-source-docs.mozilla.org/bug-mgmt/guides/bug-types.html",
+      "https://bugzilla.readthedocs.io/en/latest/using/understanding.html",
+      "https://docs.github.com/en/issues/tracking-your-work-with-issues/administering-issues/marking-issues-or-pull-requests-as-a-duplicate",
+      "https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses",
+      "https://support.atlassian.com/jira/kb/best-practices-on-using-the-resolution-field-in-jira-cloud/",
+      "https://confluence.atlassian.com/servicedeskcloud/managing-problems-with-your-it-service-desk-817562149.html",
+      "https://www.atlassian.com/itsm/problem-management",
+      "https://www.prince2.wiki/management-products/issue-register/",
+      "https://www.prince2.wiki/practices/issues/",
+      "https://www.prince2.wiki/principles/manage-by-exception/",
+      "https://opensource.guide/best-practices/"
     ],
     "approved-by": "approve-artifact v2.0.0",
     "approved-date": "2026-11-24",
     "triggers": []
   },
-  "synced": "96673735d38a922f",
+  "rule_aliases": {"issue-has-severity-and-status": "defect-has-severity-every-issue-has-status"},
+  "synced": "a5061d2ee205128d",
   "parts": [
     {"part": "intro"},
     {"part": "rules", "heading": "Rules", "role": "rules"},
+    {"part": "slots", "heading": "Slots", "role": "slots"},
     {"part": "triaging-a-new-issue", "heading": "Triaging a new issue", "role": "how-to"},
     {"part": "closing-an-issue", "heading": "Closing an issue", "role": "how-to"},
     {"part": "examples", "heading": "Examples", "role": "examples"},
