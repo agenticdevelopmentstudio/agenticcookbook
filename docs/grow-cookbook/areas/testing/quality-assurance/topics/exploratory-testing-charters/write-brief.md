@@ -228,3 +228,9 @@ none
 Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
 
 - R1.1: `rules.md`, rule `finding-gives-steps-to-reproduce`: the rule cites `bp-rst-steps-if-not-obvious` ("A report gives steps to reproduce when they are not obvious") but requires steps from every finding with no condition, so it does not follow from that claim at the strength it states. The routing names this claim for the replacement of the contradicted `anomaly-carries-all-four-parts`, and research.md gives "steps only if those steps are not obvious" as one reason that rule was contradicted. Its sibling rules keep their carve-outs: `finding-states-its-oracle` has "unless the problem is obvious" and `report-anomaly-where-what-expected-repeatable` has "except where that expectation is common knowledge". This is the only rule that drops the condition of a claim it cites. The matching lines repeat the unconditional wording: the `a-build-must-establish.md` line for `finding-gives-steps-to-reproduce`, step 8 of `running-a-chartered-session.md` ("the steps and data"), and the `what-a-reviewer-looks-for.md` Findings bullet ("steps too thin for someone else to reproduce"). Fix: add the carve-out to the rule, for example "A finding SHOULD give the steps that led to the problem, unless they are obvious, each described …", and carry the same condition into the build-bar line and step 8. The other way to fix it is to remove `bp-rst-steps-if-not-obvious` from the rule's citation.
+
+## Round 2 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none
