@@ -1,0 +1,354 @@
+{
+  "base": "f7736c6943a7d03f4426f4cf02638d12b705ddf8",
+  "moved": [
+    {
+      "sentence": "**defect-has-severity-every-issue-has-status**: Every issue SHOULD carry a status, and every defect SHOULD carry a severity. (claims: triage-sets-severity-on-every-defect, status-tracks-to-resolution)",
+      "to": [
+        "defect-has-severity-every-issue-has-status"
+      ]
+    },
+    {
+      "sentence": "**keep-priority-scale-small**: A tracker's fields and priority levels SHOULD be kept few, as Linear's five fixed priority values are, because extra fields and finer levels make issues harder to file and to rank for little return. (claims: avoid-extra-fields, linear-priority-five-levels)",
+      "to": [
+        "keep-priority-scale-small"
+      ]
+    },
+    {
+      "sentence": "**triage-has-a-named-owner**: Someone SHOULD be explicitly responsible for triaging new issues, a named person or a rotation, so that every new issue is seen and prioritized. (claim: triage-has-named-owner)",
+      "to": [
+        "triage-has-a-named-owner"
+      ]
+    },
+    {
+      "sentence": "**severity-kept-apart-from-priority**: An issue's severity (its impact) and its priority (the order in which it is fixed) SHOULD be kept in separate fields, because one field for both conflates impact with scheduling. (claims: severity-separate-from-priority, mozilla-bugzilla-severity-priority-fields, google-issue-tracker-priority-and-severity, jira-priority-conflates-severity)",
+      "to": [
+        "severity-kept-apart-from-priority"
+      ]
+    },
+    {
+      "sentence": "**severity-change-needs-rationale**: A project MAY require each change to an issue's severity to carry a comment giving the reason for it. (claim: severity-change-needs-rationale)",
+      "to": [
+        "severity-change-needs-rationale"
+      ]
+    },
+    {
+      "sentence": "**track-resolution-status**: An issue's status SHOULD move through a defined workflow from open to a closed state, and the issue SHOULD be actively managed on the way, its blockers removed. (claims: status-tracks-to-resolution, scrum-impediments-removed, kanban-active-management)",
+      "to": [
+        "track-resolution-status"
+      ]
+    },
+    {
+      "sentence": "**escalation-path-documented**: A project SHOULD agree on its escalation process and write it down as part of planning how it will manage issues. (claim: escalation-procedure-documented)",
+      "to": [
+        "escalation-path-documented"
+      ]
+    },
+    {
+      "sentence": "**resolved-issue-references-resolution**: When an issue is resolved, how it was resolved SHOULD be recorded on the issue itself, so that no closed issue reads as unresolved. (claims: record-resolution, jira-resolution-field-unresolved)",
+      "to": [
+        "resolved-issue-references-resolution"
+      ]
+    },
+    {
+      "sentence": "**record-resolution-reason**: A closed issue SHOULD record why it closed as one reason from a fixed set, such as fixed, won't fix, duplicate, cannot reproduce, by design or, for an ITIL problem with a documented root cause and workaround, known error. (claims: resolution-reason-from-fixed-set, itil-known-error)",
+      "to": [
+        "record-resolution-reason"
+      ]
+    },
+    {
+      "sentence": "**keep-closed-issues-as-history**: Closed issues SHOULD remain in the tracker as a historical record for lessons learned. (claim: keep-closed-as-history)",
+      "to": [
+        "keep-closed-issues-as-history"
+      ]
+    }
+  ],
+  "follows": [
+    {
+      "sentence": "`issue-has-severity-and-status`: every issue has a severity and a status.",
+      "follows": "issue-has-severity-and-status",
+      "reason": "restates the routed rule, whose research verdict sets the new wording"
+    },
+    {
+      "sentence": "`triage-new-issues-promptly`: new issues are triaged within the stated time and marked as awaiting triage until then.",
+      "follows": "triage-new-issues-promptly",
+      "reason": "restates the routed rule, whose research verdict sets the new wording"
+    },
+    {
+      "sentence": "`define-issue-severity-levels`: the project's severity scale is defined, small, and leveled by impact alone.",
+      "follows": "define-issue-severity-levels",
+      "reason": "restates the routed rule, whose research verdict sets the new wording"
+    },
+    {
+      "sentence": "`flag-stale-issues`: where the project flags stale issues, an issue with no activity for the set time is flagged.",
+      "follows": "flag-stale-issues",
+      "reason": "restates the routed rule, whose research verdict sets the new wording"
+    },
+    {
+      "sentence": "`critical-issue-owned-or-escalated`: every critical issue is owned within the stated time or escalated.",
+      "follows": "critical-issue-owned-or-escalated",
+      "reason": "restates the routed rule, whose research verdict sets the new wording"
+    },
+    {
+      "sentence": "Severity and priority are separate fields, severity follows a defined scale judged by impact, and it was set by an assessor rather than the reporter.",
+      "follows": "define-issue-severity-levels",
+      "reason": "restates the routed rule, whose research verdict sets the new wording"
+    },
+    {
+      "sentence": "Every new issue reviewed was triaged within the stated time by a named triager or rotation, was marked as awaiting triage until then, and has exactly one owner.",
+      "follows": "triage-new-issues-promptly",
+      "reason": "restates the routed rule, whose research verdict sets the new wording"
+    },
+    {
+      "sentence": "Every critical issue reviewed got immediate attention and a notice beyond the triage queue, and was owned within the stated time or escalated.",
+      "follows": "critical-issue-owned-or-escalated",
+      "reason": "restates the routed rule, whose research verdict sets the new wording"
+    },
+    {
+      "sentence": "Assess its severity from its impact on the project's defined scale, whoever filed it and whether or not it is a regression.",
+      "follows": "define-issue-severity-levels",
+      "reason": "restates the routed rule, whose research verdict sets the new wording"
+    },
+    {
+      "sentence": "A critical issue gets an owner within the project's stated time, or is escalated by the documented path.",
+      "follows": "critical-issue-owned-or-escalated",
+      "reason": "restates the routed rule, whose research verdict sets the new wording"
+    },
+    {
+      "sentence": "One field standing for both severity and priority, or a severity scale with undefined levels, or levels judged by something other than impact, such as being a regression.",
+      "follows": "define-issue-severity-levels",
+      "reason": "restates the routed rule, whose research verdict sets the new wording"
+    },
+    {
+      "sentence": "New issues that no named person or rotation triages, untriaged issues that look the same as triaged ones, or issues left untriaged past the stated time.",
+      "follows": "triage-new-issues-promptly",
+      "reason": "restates the routed rule, whose research verdict sets the new wording"
+    },
+    {
+      "sentence": "An issue with no owner or more than one, or a critical issue left without an owner past the stated time and not escalated.",
+      "follows": "critical-issue-owned-or-escalated",
+      "reason": "restates the routed rule, whose research verdict sets the new wording"
+    }
+  ],
+  "dropped": [
+    {
+      "sentence": "`issue-records-minimum-fields`: every issue record carries its identifier, description, impact, owner, status and next steps or target date, and every defect gives steps to reproduce, expected and actual results.",
+      "reason": "unsupported in part: prince2-issue-register gives the identifier, description, status, owner, decisions and actions, and no claim gives an impact summary or a target date; the practice, as supported, is kept in issue-records-minimum-fields"
+    },
+    {
+      "sentence": "`link-issues-to-findings`: an issue raised by a specialist finding links to that finding.",
+      "reason": "no claim covers specialist findings (its only basis was the prior claim link-issues-to-findings-prior); references-between-records supports linking an issue to related records, kept in link-issues-to-related-records"
+    },
+    {
+      "sentence": "`identify-assess-severity-and-triage`: every new issue is categorized, assessed for severity by impact, prioritized and decided on.",
+      "reason": "'decided on' is unsupported (triage-identifies-categorizes-prioritizes says triaged issues are actioned) and severity applies to defects only (task-may-have-no-severity); the supported practice is kept in identify-assess-severity-and-triage"
+    },
+    {
+      "sentence": "`every-issue-has-one-owner`: every triaged issue has exactly one owner until it closes.",
+      "reason": "narrowed by issue-has-one-owner, which holds one owner at all times, not only once triaged; kept in every-issue-has-one-owner"
+    },
+    {
+      "sentence": "`escalate-critical-issues`: every critical issue gets immediate attention and a notice beyond the triage queue.",
+      "reason": "critical-notifies-beyond-assignee raises the issue beyond its assignee, not beyond a triage queue; kept in escalate-critical-issues"
+    },
+    {
+      "sentence": "`escalate-unresolved-after-time-limit`: every issue unresolved past the agreed time is escalated by the agreed procedure.",
+      "reason": "open-severe-issues-reviewed-past-limit covers severe issues only and allows review by management or a justification, not escalation of every issue; kept in escalate-unresolved-after-time-limit"
+    },
+    {
+      "sentence": "`verify-resolution-before-close`: every fix is confirmed by the reporter, a named verifier or a test before its issue closes.",
+      "reason": "'a test' is unsupported: verify-resolution and only-opener-closes name a person, the reporter or a named verifier; kept in verify-resolution-before-close"
+    },
+    {
+      "sentence": "`communicate-resolution-to-stakeholders`: where the project tells stakeholders, each resolution is communicated to them.",
+      "reason": "tell-reporter-the-outcome supports telling the person who raised the issue, not stakeholders at large; kept in communicate-resolution-to-stakeholders"
+    },
+    {
+      "sentence": "The escalation process is written down, and every issue unresolved past the agreed time was escalated by it.",
+      "reason": "open-severe-issues-reviewed-past-limit covers severe issues and allows review or justification, not escalation of every unresolved issue; the review bar follows escalate-unresolved-after-time-limit"
+    },
+    {
+      "sentence": "Confirm the fix, by the reporter, a named verifier or a test, as the project has chosen.",
+      "reason": "'a test' is unsupported: verify-resolution and only-opener-closes name the reporter or a named verifier; the how-to step now names those"
+    },
+    {
+      "sentence": "Tell its stakeholders how it was resolved, where the project does so.",
+      "reason": "tell-reporter-the-outcome supports telling the person who raised the issue, not stakeholders; the how-to step now says so"
+    },
+    {
+      "sentence": "A severity scale, here Mozilla's, which levels by impact, breadth, data loss and workaround (Atlassian uses three levels, Critical, Major and Minor; the scale a project adopts is its own choice):",
+      "reason": "Atlassian's three levels are in no claim (severity-levels-defined gives Mozilla's and GitLab's scales) and that Atlassian page is not among research.json's sources"
+    },
+    {
+      "sentence": "The rule `link-issues-to-findings`, kept as the owner's text, uses its own term: a *specialist finding* is a finding reported by a specialist reviewer, one of a team of reviewers that each check one subject, such as security or accessibility.",
+      "reason": "the guideline's own history: the term served only link-issues-to-findings, now link-issues-to-related-records, which cites references-between-records for related records in general"
+    },
+    {
+      "sentence": "Triage is the regular step that identifies, categorizes and prioritizes new issues and decides who works them; Atlassian, Kubernetes and Chromium describe it the same way, and Mozilla, Linear and Chromium all give it an explicit owner, often a rotation.",
+      "reason": "Chromium and the Atlassian bug-triage page are not among research.json's sources; the rationale is rewritten from triage-identifies-categorizes-prioritizes and triage-has-named-owner"
+    },
+    {
+      "sentence": "Mozilla and Atlassian each split a single priority field in two because one field conflated impact with scheduling.",
+      "reason": "the Atlassian realigning blog is not among research.json's sources and no claim states that split; the rationale now rests on severity-separate-from-priority and jira-priority-conflates-severity"
+    },
+    {
+      "sentence": "The trackers differ: Bugzilla and Google Issue Tracker carry both fields, Jira ships only priority with descriptions that read as severity, GitHub ships neither by default (teams add them as labels or a project field), and Linear has a fixed five-level priority and no severity.",
+      "reason": "no claim states that GitHub ships neither field or that Linear has no severity; only jira-priority-conflates-severity and severity-separate-from-priority apply, and the rationale now rests on them"
+    },
+    {
+      "sentence": "Mozilla's four levels and Atlassian's three share the same criteria (data loss, breadth of impact and whether a workaround exists), which is why the rules ask for a defined scale but leave the scale to the project.",
+      "reason": "Atlassian's three levels are in no claim (severity-levels-defined gives Mozilla's and GitLab's scales); the rationale is rewritten from severity-levels-defined"
+    },
+    {
+      "sentence": "A peer-reviewed study finds that people filing issues inflate their priority, and Mozilla says severity should not be set by people filing bugs.",
+      "reason": "research.json limitations: no source was found for filers inflating their priority, and the openalex study is not among the sources; severity-set-by-assessor supports the practice, kept"
+    },
+    {
+      "sentence": "Mozilla, Kubernetes, Chromium and Google all give the most severe issues immediate attention, and Mozilla and Linear raise a notice beyond the triage queue: Mozilla notifies Release Management and the component's triage owner of S1 and S2 bugs, and Linear sends the assignee an urgent notice.",
+      "reason": "Chromium is not among research.json's sources and critical-notifies-beyond-assignee gives Mozilla and GitLab, not Linear; the rationale is rewritten from escalate-critical-full-attention and critical-notifies-beyond-assignee"
+    },
+    {
+      "sentence": "The CDC's issue-management guidance, which quotes the PMBOK Guide, asks for a documented escalation process and escalation of issues left unresolved too long; Linear ties deadlines to priority.",
+      "reason": "research.json limitations: PMBOK could not be read (403), and the CDC newsletter is not among the sources; the escalation rationale rests on escalation-procedure-documented and open-severe-issues-reviewed-past-limit"
+    },
+    {
+      "sentence": "Jira, GitHub, Google Issue Tracker and FogBugz all record why an issue closed from a fixed set of reasons, and in Jira an issue with no resolution reads as Unresolved.",
+      "reason": "FogBugz is in no claim (resolution-reason-from-fixed-set gives Jira, GitHub and Google Issue Tracker); the rationale is rewritten from resolution-reason-from-fixed-set and jira-resolution-field-unresolved"
+    },
+    {
+      "sentence": "Spolsky's rule is that only the person who opened a bug closes it; Jira and Google use a verifier and Atlassian a test, so the rules name all three and leave the choice to the project.",
+      "reason": "'a test' is unsupported (verify-resolution and only-opener-closes name a person) and the Atlassian page is not among the sources; the rationale is rewritten from those claims"
+    },
+    {
+      "sentence": "Kubernetes, Linear, GitHub and Google all close a duplicate against its original.",
+      "reason": "Google is in neither close-duplicates-link-canonical nor tracker-duplicate-closes-to-original; the rationale is rewritten from those claims"
+    },
+    {
+      "sentence": "Several rules rest on one source: the severity-change comment (Mozilla), the escalation process, keeping closed issues and communicating resolutions (the CDC newsletter, from 2012), and the defect report's three parts (Spolsky).",
+      "reason": "the guideline's own history: the CDC newsletter and the single-source notes it lists are no longer in research.json's sources, and every rule now cites its own claims"
+    },
+    {
+      "sentence": "PMBOK, ITIL 4 and ISO 21502 are paywalled, so PMBOK is known here through the CDC newsletter and ITIL's known error through Atlassian.",
+      "reason": "research.json limitations name PMBOK (403) and ISO 21502 (unreachable) as unread, no claim cites them, and the CDC newsletter is not among the sources"
+    },
+    {
+      "sentence": "Two rules are kept in their earlier wording for the owner to decide.",
+      "reason": "the guideline's own history: the research routed both owner-text rules (issue-has-severity-and-status replaced, link-issues-to-findings renamed to link-issues-to-related-records)"
+    },
+    {
+      "sentence": "No source covers linking issues to specialist findings: trackers link an issue to related issues, pull requests, incidents and changes, which is the general linking convention of [adc.guideline.planning.project-management.project-record-linking](cookbook:23e55c7c-c16e-40d1-88a0-4b51148d2660). \"Every issue has severity and status\" is contradicted as worded: status holds for every issue, but severity holds for defects, and GitHub, Jira and Linear ship no severity field.",
+      "reason": "the guideline's own history, superseded by the research verdicts: references-between-records now supports linking related records, and issue-has-severity-and-status was replaced by defect-has-severity-every-issue-has-status (task-may-have-no-severity)"
+    },
+    {
+      "sentence": "Which severity scale to adopt, whether tasks and enhancements carry a severity, the escalation time limit and its target, who confirms a fix, and whether priority is required are open for the owner.",
+      "reason": "the guideline's own history: research.json's open_questions is empty, and the four slots plus task-may-have-no-severity and verify-resolution settle these questions"
+    },
+    {
+      "sentence": "Atlassian, [Bug triage: A guide to efficient bug management](https://www.atlassian.com/agile/software-development/bug-triage), [Realigning priority categorization in our public bug repository](https://www.atlassian.com/blog/development/realigning-priority-categorization-public-bug-repository) and [Problem management process](https://www.atlassian.com/itsm/problem-management/process)",
+      "reason": "its source is no longer among research.json's sources; the research's own sources replace this reference list"
+    },
+    {
+      "sentence": "Atlassian, [What are work item statuses, priorities, and resolutions?](https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-statuses-priorities-and-resolutions/), [Configuring statuses, resolutions, and priorities](https://confluence.atlassian.com/servicedeskcloud/configuring-statuses-resolutions-and-priorities-1097176115.html) and [Reference work items in your development spaces](https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/)",
+      "reason": "Configuring statuses, resolutions, and priorities (confluence.atlassian.com) is not among research.json's sources; the references part is rebuilt from research.json's sources, which keep this line's other pages"
+    },
+    {
+      "sentence": "Kubernetes, [Issue Triage Guidelines](https://raw.githubusercontent.com/kubernetes/community/master/contributors/guide/issue-triage.md)",
+      "reason": "this raw.githubusercontent.com URL is not among research.json's sources, which read the same guide at kubernetes.dev/docs/guide/issue-triage; the references part is rebuilt from those sources"
+    },
+    {
+      "sentence": "The Chromium Projects, [Triage Best Practices](https://www.chromium.org/for-testers/bug-reporting-guidelines/triage-best-practices/)",
+      "reason": "its source is no longer among research.json's sources; the research's own sources replace this reference list"
+    },
+    {
+      "sentence": "Mozilla, [Triage for Bugzilla](https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html), [Defect Severity](https://firefox-source-docs.mozilla.org/bug-mgmt/guides/severity.html), [BMO/UserGuide/BugFields](https://wiki.mozilla.org/BMO/UserGuide/BugFields) and Emma Humphries, [Changes to the Firefox Bug Triage Process](https://groups.google.com/g/mozilla.tools.bmo/c/uAZpsT_vd64)",
+      "reason": "Emma Humphries' groups.google.com post is not among research.json's sources; the references part is rebuilt from research.json's sources, which keep this line's other pages"
+    },
+    {
+      "sentence": "Linear, [Triage](https://linear.app/docs/triage), [How to manage unplanned work](https://linear.app/docs/triage-manage-unplanned-work) and [Issue properties](https://linear.app/docs/issue-property)",
+      "reason": "How to manage unplanned work (linear.app/docs/triage-manage-unplanned-work) is not among research.json's sources; the references part is rebuilt from research.json's sources, which keep this line's other pages"
+    },
+    {
+      "sentence": "GitHub, [Closing an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/administering-issues/closing-an-issue), [Linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue), [About issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues), [Managing labels](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels), [Best practices for Projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects) and [REST API endpoints for issues](https://docs.github.com/en/rest/issues/issues)",
+      "reason": "Managing labels, Best practices for Projects and REST API endpoints for issues are not among research.json's sources; the references part is rebuilt from research.json's sources, which keep this line's other pages"
+    },
+    {
+      "sentence": "Daniel Vitek, U.S.",
+      "reason": "split by the sentence splitter from the CDC reference line; the CDC newsletter is not among research.json's sources"
+    },
+    {
+      "sentence": "CDC, [Issues Management (CDC Unified Process Project Management Newsletter)](https://stacks.cdc.gov/view/cdc/78626/cdc_78626_DS1.pdf)",
+      "reason": "its source is no longer among research.json's sources; the research's own sources replace this reference list"
+    },
+    {
+      "sentence": "Brad Bigelow, PeopleCert, [PRINCE2 7 Issues: not every issue equals a change](https://www.peoplecert.org/news-and-announcements/prince2-7-issues)",
+      "reason": "its source is no longer among research.json's sources; the research's own sources replace this reference list"
+    },
+    {
+      "sentence": "Gavidia-Calderon, Sarro, Harman and Barr, [The Assessor's Dilemma: Improving Bug Repair via Empirical Game Theory](https://api.openalex.org/works/doi:10.1109/tse.2019.2944608) (abstract)",
+      "reason": "its source is no longer among research.json's sources; the research's own sources replace this reference list"
+    },
+    {
+      "sentence": "**one-tracker-everyone-uses**: Every project, whatever its size, SHOULD keep its issues in one tracker or issue log that everyone on the team uses, with filing kept light enough that people do not go around it. (claims: bug-database-everyone-uses, pmbok-issue-log)",
+      "reason": "narrowed by the research: pmbok-issue-log is no claim (research.json limitations: PMBOK could not be read, 403); bug-database-everyone-uses and prince2-issue-register support the practice, kept in one-tracker-everyone-uses without 'whatever its size'"
+    },
+    {
+      "sentence": "**issue-covers-more-than-defects**: The tracker MAY hold as an issue anything that could affect the project, not only a defect: a problem, a concern, an opportunity, a request for change, something off-specification or a matter not yet settled, raised by any stakeholder. (claims: prince2-issue-broad, pmbok-issue-log)",
+      "reason": "narrowed by the research: pmbok-issue-log is no claim (research.json limitations: PMBOK could not be read, 403); prince2-issue-broad and issue-tracks-more-than-bugs support the practice, kept in issue-covers-more-than-defects without 'a matter not yet settled'"
+    },
+    {
+      "sentence": "**issue-records-minimum-fields**: An issue record SHOULD carry at least a unique identifier, a description, a summary of its impact, its owner, its current status and its next steps or target date, and a defect's description SHOULD give the steps to reproduce it, what was expected and what was seen instead. (claims: issue-log-minimum-fields, spolsky-three-things)",
+      "reason": "unsupported in part: issue-log-minimum-fields is no claim, and prince2-issue-register gives no impact summary or target date; the supported fields are kept in issue-records-minimum-fields"
+    },
+    {
+      "sentence": "**link-issues-to-findings**: A team SHOULD do this: link issues to specialist findings when applicable (claim: link-issues-to-findings-prior)",
+      "reason": "its only basis was the prior claim link-issues-to-findings-prior; references-between-records supports linking related records, kept in link-issues-to-related-records"
+    },
+    {
+      "sentence": "**identify-assess-severity-and-triage**: Each new issue SHOULD be triaged: identified, categorized by kind and owning area, assessed for severity by its impact, prioritized, and decided on whether, when and by whom it is worked. (claims: triage-identifies-categorizes-prioritizes, severity-describes-impact, triage-sets-severity-on-every-defect, linear-triage-inbox)",
+      "reason": "'decided on' and linear-triage-inbox are unsupported (no such claim; triage-identifies-categorizes-prioritizes), and severity applies to defects only (task-may-have-no-severity); kept in identify-assess-severity-and-triage"
+    },
+    {
+      "sentence": "**every-issue-has-one-owner**: Each issue SHOULD be assigned to exactly one owner once it is triaged, and stay owned by one person until it is closed. (claim: issue-has-one-owner)",
+      "reason": "narrowed by issue-has-one-owner, which holds one owner at all times until closed, not from triage; kept in every-issue-has-one-owner"
+    },
+    {
+      "sentence": "**severity-set-by-assessor-not-reporter**: An issue's severity SHOULD be set by those who assess the issue, not by the person who filed it, because people filing issues inflate the priority of their own. (claim: priority-inflation)",
+      "reason": "research.json limitations: no source was found for the inflation reason (priority-inflation is no claim); severity-set-by-assessor supports the practice, kept in severity-set-by-assessor-not-reporter"
+    },
+    {
+      "sentence": "**escalate-critical-issues**: An issue at the most severe level SHOULD get the immediate attention of anyone who can reasonably help, and a notice beyond the triage queue, as Mozilla notifies Release Management of its S1 and S2 bugs. (claims: escalate-critical-full-attention, critical-notifies-beyond-assignee)",
+      "reason": "critical-notifies-beyond-assignee raises the issue beyond its assignee, not a triage queue; kept in escalate-critical-issues"
+    },
+    {
+      "sentence": "**escalate-unresolved-after-time-limit**: An issue that stays unresolved past an agreed time, which trackers tie to its priority, SHOULD be escalated by the agreed escalation procedure. (claim: escalate-unresolved-after-time)",
+      "reason": "escalate-unresolved-after-time is no claim; open-severe-issues-reviewed-past-limit covers severe issues and allows review or justification; kept in escalate-unresolved-after-time-limit"
+    },
+    {
+      "sentence": "**link-fix-change-to-issue**: The change that fixes an issue SHOULD be linked to the issue, as a GitHub pull request or commit with a closing keyword, a Jira commit message carrying the issue key, or a Jira Service Management problem linked to its fixing change does. (claim: link-fix-to-issue)",
+      "reason": "the Jira Service Management problem-to-change example is not in link-fix-to-issue; kept in link-fix-change-to-issue"
+    },
+    {
+      "sentence": "**verify-resolution-before-close**: A fix SHOULD be confirmed, by the reporter, a named verifier or a test, before the issue is closed. (claim: verify-resolution)",
+      "reason": "'a test' is unsupported: verify-resolution and only-opener-closes name the reporter or a named verifier; kept in verify-resolution-before-close"
+    },
+    {
+      "sentence": "**communicate-resolution-to-stakeholders**: Once an issue is resolved, its stakeholders MAY be told how it was resolved. (claim: communicate-resolution)",
+      "reason": "communicate-resolution is no claim; tell-reporter-the-outcome supports telling the person who raised it, not stakeholders; kept in communicate-resolution-to-stakeholders"
+    },
+    {
+      "sentence": "**close-duplicates-linking-canonical**: A duplicate issue SHOULD be closed with a link to the original issue and its reporter told, since important issues are often filed again. (claims: close-duplicates-link-canonical, duplicates-refiled)",
+      "reason": "research.json limitations: no source was found that important issues are often filed again (duplicates-refiled is no claim); close-duplicates-link-canonical supports the practice, kept"
+    },
+    {
+      "sentence": "**close-unplanned-work-definitively**: Work the team will not do SHOULD be closed as not planned, with an honest explanation, rather than left open. (claim: close-not-planned-definitively)",
+      "reason": "close-not-planned-definitively is no claim; close-as-not-planned and close-unwanted-honestly ask for an explanation, not an 'honest' one; kept in close-unplanned-work-definitively"
+    },
+    {
+      "sentence": "An issue record missing its identifier, description, impact, owner, status or next step, or a defect report without steps to reproduce, the expected result and the actual one.",
+      "reason": "unsupported in part: prince2-issue-register gives no impact or next step; the review focus now names the supported fields"
+    },
+    {
+      "sentence": "No written escalation process, or an issue unresolved past the agreed time and not escalated.",
+      "reason": "open-severe-issues-reviewed-past-limit covers severe issues and allows review or justification, not escalation of every unresolved issue; the review focus now says so"
+    }
+  ]
+}

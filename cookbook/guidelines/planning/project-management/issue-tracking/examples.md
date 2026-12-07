@@ -1,5 +1,5 @@
 
-This part is informative. A severity scale, here Mozilla's, which levels by impact, breadth, data loss and workaround (the earlier research found Atlassian using three levels, Critical, Major and Minor; the scale a project adopts is its own choice):
+This part is informative. A severity scale, here Mozilla's, which levels by impact, breadth, data loss and workaround (the scale a project adopts is its own, its `issue-severity-scale`):
 
 | Level | Meaning |
 |-------|---------|
@@ -26,14 +26,5 @@ A pull request description that links the fix and closes the issue on merge, on 
 
 ```text
 Fixes #412
-```
-
-One team's slot settings, taken from the values its sources' projects use for themselves:
-
-```text
-triage-time-limit:              one week (Mozilla)
-issue-severity-scale:           S1 to S4, as in the table above
-stale-issue-age:                90 days (Kubernetes)
-critical-issue-assignment-time: two business days (Mozilla, for S1)
 ```
 
