@@ -137,80 +137,195 @@
     {
       "sentence": "`must-be-isolated`: the suite passes when run in a randomized order",
       "to": [
-        "a-build-must-establish"
-      ]
+        "a-build-must-establish",
+        "should-be-isolated",
+        "a-complete-review-must-establish"
+      ],
+      "retargeted": {
+        "from": [
+          "a-build-must-establish"
+        ],
+        "to": [
+          "a-build-must-establish",
+          "should-be-isolated",
+          "a-complete-review-must-establish"
+        ],
+        "judged": {
+          "by": "independent judge (opus)",
+          "verdict": "fail",
+          "note": "Weakened: the build bar now asks that the suite pass in a randomized order only 'where used' (check-order-independence-with-shuffled-runs, a MAY rule), so nothing in the build bar requires it unconditionally. Order independence is carried at SHOULD by the rule should-be-isolated in rules ('passes or fails the same way whatever order the tests run in') and by a-complete-review-must-establish's should-be-isolated line; the build bar's should-be-isolated line names only the cause (relying on another test having run first).",
+          "pin": "914ecbc34762de02f46be2e07eb0ca6addd043c9eb50f8d90d3e4a24ba7bacc7"
+        },
+        "seal": "68cdb5020da6c50dd1e8da7667b880bfd6912978b86e32972bd7b7c31151692e"
+      }
     },
     {
       "sentence": "`must-be-composable`: a subset of the tests, run alone, passes",
       "to": [
-        "a-build-must-establish"
-      ]
+        "a-build-must-establish",
+        "should-be-isolated"
+      ],
+      "retargeted": {
+        "from": [
+          "a-build-must-establish"
+        ],
+        "to": [
+          "a-build-must-establish",
+          "should-be-isolated"
+        ],
+        "judged": {
+          "by": "independent judge (opus)",
+          "verdict": "fail",
+          "note": "Weakened: the build bar now asks that a subset run alone passes only 'where used' (check-isolation-with-subset-runs, a MAY rule). Passing the same way in a subset or alone is carried at SHOULD by the rule should-be-isolated in rules ('whether it runs in its full suite, in a subset or on its own'); no bar line carries it unconditionally.",
+          "pin": "b0620858d069b7e913c3e195f5d105daa3c6d7c4ca9f44fecaff5ef8d84b30fa"
+        },
+        "seal": "5e45f306e54f5c550bf242baa069f178d92bf742e91556480d6837f779978117"
+      }
     },
     {
       "sentence": "`must-be-deterministic`: repeated runs of the suite give the same result",
       "to": [
-        "a-build-must-establish"
-      ]
+        "a-build-must-establish",
+        "should-be-isolated",
+        "a-complete-review-must-establish"
+      ],
+      "retargeted": {
+        "from": [
+          "a-build-must-establish"
+        ],
+        "to": [
+          "a-build-must-establish",
+          "should-be-isolated",
+          "a-complete-review-must-establish"
+        ],
+        "judged": {
+          "by": "independent judge (opus)",
+          "verdict": "fail",
+          "note": "Weakened: the build bar now asks that repeated runs give the same result only 'where used' (check-determinism-with-repeated-runs, a MAY rule). Same result on every run is carried at SHOULD by the rule should-be-deterministic in rules ('however many times it is run') and by a-complete-review-must-establish's should-be-deterministic line ('every test produces the same result every time'); the build bar's should-be-deterministic line names only uncontrolled clock, random or outside state.",
+          "pin": "bb905513dc0d6628c83b54c7376dd47a6f688672c4e65b1a496c958c3426bfb4"
+        },
+        "seal": "ae987e31f8c1a0e144974f42669f1a77e45dea541d3f802c667ef8fa95db0968"
+      }
     },
     {
       "sentence": "`must-isolate-test-vectors`: every test vector is independent: none shares mutable state with or depends on the order of another",
       "to": [
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build bar's should-isolate-test-vectors line keeps every vector independent, sharing no mutable state and depending on no other's order, word for word; the added 'a note says why' keeps the unkeyed line at SHOULD.",
+        "pin": "ad8244316cf979578502b5cfc08009e0f31c623ac01d1cbd66fc1b28d08dd364"
+      }
     },
     {
       "sentence": "`must-make-expected-results-deterministic`: every expected result is unambiguous, with one output per input",
       "to": [
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build bar's should-make-expected-results-deterministic line keeps 'every expected result is unambiguous, with one output per input' word for word, at SHOULD with a noted exception.",
+        "pin": "31ebe16ae765a1a861c958562047bbe50060c308b5be34522f47277580094496"
+      }
     },
     {
       "sentence": "`must-make-vectors-readable`: every vector states what it tests and its expected outcome",
       "to": [
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build bar's should-make-vectors-readable line keeps 'every vector states what it tests and its expected outcome' word for word, at SHOULD with a noted exception.",
+        "pin": "60571ad5f9f1fc205369e4e009a232ba534498b8647f36ffcd55fb51590c7827"
+      }
     },
     {
       "sentence": "`must-isolate-test-vectors`: no shared mutable state or ordering dependency exists between any two test vectors",
       "to": [
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar's should-isolate-test-vectors line keeps 'no shared mutable state or ordering dependency exists between any two test vectors' word for word, at SHOULD with the artifact saying why.",
+        "pin": "f9c6cf7e1ebcf18676344fca207ee4892837c5c1c5604b9d1b5036797b205b2a"
+      }
     },
     {
       "sentence": "`must-make-expected-results-deterministic`: every expected result is unambiguous and the same input always produces the same output",
       "to": [
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar's should-make-expected-results-deterministic line keeps unambiguous results and same input, same output word for word, at SHOULD with the artifact saying why.",
+        "pin": "73de85d56f689f28d7a7c1a174fa1e71f786cba9d6bdf7f0173c9d413148d2d7"
+      }
     },
     {
       "sentence": "`must-make-vectors-readable`: every vector clearly communicates what it tests and what the expected outcome is",
       "to": [
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar's should-make-vectors-readable line keeps that every vector clearly communicates what it tests and its expected outcome, word for word, at SHOULD with the artifact saying why.",
+        "pin": "87ebec72c7b7bd72ca6bc46615d71476e889f0f9b9b22cc36e57d9ae7d98d8b9"
+      }
     },
     {
       "sentence": "When writing test vectors in cookbook artifacts (ingredients and recipes), each test vector should exhibit these properties — adapted from Kent Beck's Test Desiderata.",
       "to": [
         "intro"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The intro keeps the scope (test vectors in cookbook artifacts, ingredients and recipes), the 'should exhibit' level and the attribution to Beck's Test Desiderata; 'these properties' now names the test-vector rules below, which are the same properties.",
+        "pin": "f5fcd9ea58dedb4caf6b57e2766ae2c1acdbdfba0ac19c4c9a3f435152e76e2b"
+      }
     },
     {
       "sentence": "**should-verify-behavior-not-internals**: **Behavioral** — test vectors SHOULD verify what the component does, not how it does it internally",
       "to": [
         "should-verify-behavior-not-internals"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps the sentence word for word at SHOULD; only claim ids were added.",
+        "pin": "4ab050519f738dde038e59888b5e64df1eba0832a8c0ff75d710f93ac61dac12"
+      }
     },
     {
       "sentence": "**should-target-one-behavior-per-vector**: **Specific** — each vector SHOULD target one behavior or edge case; a failure points to exactly one cause",
       "to": [
         "should-target-one-behavior-per-vector"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps one behavior or edge case per vector and a failure pointing to exactly one cause, word for word at SHOULD; only claim ids were added.",
+        "pin": "981b73890d47f5cbaebfa65143acbbae94a93484d9cf90be5069bc02ad46ddd8"
+      }
     },
     {
       "sentence": "**should-make-vector-set-predictive**: **Predictive** — the set of test vectors SHOULD be sufficient to catch real bugs; if all vectors pass, the implementation is likely correct",
       "to": [
         "should-make-vector-set-predictive"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps the vector set sufficient to catch real bugs and the 'likely correct' reading, word for word at SHOULD; only claim ids were added.",
+        "pin": "6ed0a5d492979b87e49151c8c8ae3b7294f462b3a9fd85894828f0bd3fe6e09c"
+      }
     }
   ],
   "obsolete": [],
@@ -218,37 +333,84 @@
     {
       "sentence": "`should-be-fast`: test timings show milliseconds per unit test and seconds per integration test, or a note says why not",
       "follows": "should-be-fast",
-      "reason": "Restates the prior should-be-fast figures (should-be-fast-prior), which the research returned to the team as the test-speed-budget slot: no source fixes a figure (beck-fast, dotnet-fast-milliseconds, bazel-large-timeout, google-small-tests-single-process); the build-bar line now checks each test against the team's test-speed-budget."
+      "reason": "Restates the prior should-be-fast figures (should-be-fast-prior), which the research returned to the team as the test-speed-budget slot: no source fixes a figure (beck-fast, dotnet-fast-milliseconds, bazel-large-timeout, google-small-tests-single-process); the build-bar line now checks each test against the team's test-speed-budget.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior should-be-fast quote: the same milliseconds-per-unit and seconds-per-integration figures at SHOULD, with timings as the evidence and a noted exception.",
+        "pin": "6a5165a5304b28d4f2ac0bac5b0c68b1a4c254feb675419e4463339ab35fa25d"
+      }
     },
     {
       "sentence": "`should-be-fast`: unit tests run in milliseconds and integration tests in seconds, or the code says why not",
       "follows": "should-be-fast",
-      "reason": "Restates the prior should-be-fast figures, returned to the team as the test-speed-budget slot (beck-fast, dotnet-fast-milliseconds, bazel-large-timeout); the review-bar line now checks each test against the team's test-speed-budget."
+      "reason": "Restates the prior should-be-fast figures, returned to the team as the test-speed-budget slot (beck-fast, dotnet-fast-milliseconds, bazel-large-timeout); the review-bar line now checks each test against the team's test-speed-budget.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior should-be-fast quote: the same figures at SHOULD, with the code saying why for an exception.",
+        "pin": "3bbe890e2fdbd5b1e57cf1a925300658df8d6f11d5a864827f893ab8e5968d5b"
+      }
     },
     {
       "sentence": "`should-be-fast`: a unit test taking more than milliseconds, or an integration test more than seconds",
       "follows": "should-be-fast",
-      "reason": "Restates the prior should-be-fast figures, returned to the team as the test-speed-budget slot (beck-fast, dotnet-fast-milliseconds, bazel-large-timeout); the look-for line now names a test over the team's test-speed-budget."
+      "reason": "Restates the prior should-be-fast figures, returned to the team as the test-speed-budget slot (beck-fast, dotnet-fast-milliseconds, bazel-large-timeout); the look-for line now names a test over the team's test-speed-budget.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "A look-for restatement of the prior should-be-fast figures as their breach; it adds no requirement, value or scope.",
+        "pin": "0d8bcef7ef26a51b2f0a4dea2927df81745c84ca5d6684ffffc260b6bcc73230"
+      }
     },
     {
       "sentence": "`must-be-isolated`: no test shares mutable state or depends on execution order",
       "follows": "must-be-isolated",
-      "reason": "Restates must-be-isolated at MUST, which the research replaced at SHOULD (beck-isolated-order-independent, junit-unit-tests-not-order-dependent, google-hermetic-order, fowler-keep-tests-isolated); the review-bar line for should-be-isolated keeps these words and adds where the code says why one departs."
+      "reason": "Restates must-be-isolated at MUST, which the research replaced at SHOULD (beck-isolated-order-independent, junit-unit-tests-not-order-dependent, google-hermetic-order, fowler-keep-tests-isolated); the review-bar line for should-be-isolated keeps these words and adds where the code says why one departs.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Restates the prior must-be-isolated quote (no shared mutable state, no dependence on execution order) and adds nothing.",
+        "pin": "cfa9a40a2ee511defa40a7e701b42cebc660f041f8da948d54085eaec9181df1"
+      }
     },
     {
       "sentence": "`must-be-composable`: every test can run in any subset and any order",
       "follows": "must-be-composable",
-      "reason": "Restates must-be-composable's prior definition, which the research replaced: Beck's Composable is testing dimensions of variability separately and combining the results (beck-composable-definition); running in any subset or order is now part of should-be-isolated (first-same-in-suite-or-alone, beck-isolated-order-independent) and is probed by check-isolation-with-subset-runs (go-run, jest-testnamepattern)."
+      "reason": "Restates must-be-composable's prior definition, which the research replaced: Beck's Composable is testing dimensions of variability separately and combining the results (beck-composable-definition); running in any subset or order is now part of should-be-isolated (first-same-in-suite-or-alone, beck-isolated-order-independent) and is probed by check-isolation-with-subset-runs (go-run, jest-testnamepattern).",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Restates the prior must-be-composable quote (runnable in any subset and any order) and adds nothing.",
+        "pin": "ca7f65851623cc7104af933a871d56bca3bb686e3321a8d9f3d94de1afaaf24e"
+      }
     },
     {
       "sentence": "`must-be-composable`: a test that fails when run alone, in a subset, or in a different order",
       "follows": "must-be-composable",
-      "reason": "Restates must-be-composable's prior definition, replaced by Beck's own (beck-composable-definition); a test that fails alone, in a subset or in another order is now a breach of should-be-isolated (first-same-in-suite-or-alone, beck-isolated-order-independent), and the look-for line for should-be-composable names the new meaning."
+      "reason": "Restates must-be-composable's prior definition, replaced by Beck's own (beck-composable-definition); a test that fails alone, in a subset or in another order is now a breach of should-be-isolated (first-same-in-suite-or-alone, beck-isolated-order-independent), and the look-for line for should-be-composable names the new meaning.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The breach of the prior must-be-composable quote: running alone is a subset of one, so failing alone, in a subset or in another order adds nothing beyond 'runnable in any subset and any order'.",
+        "pin": "3de3b8624ccd7df053a51f4a600e656b2d9d903de32b749708b73d4df0998309"
+      }
     },
     {
       "sentence": "`must-be-deterministic`: every test produces the same result every time",
       "follows": "must-be-deterministic",
-      "reason": "Restates must-be-deterministic at MUST, which the research replaced at SHOULD (beck-deterministic, dotnet-repeatable, google-speed-and-determinism); the review-bar line for should-be-deterministic keeps these words and adds where the code says why one departs."
+      "reason": "Restates must-be-deterministic at MUST, which the research replaced at SHOULD (beck-deterministic, dotnet-repeatable, google-speed-and-determinism); the review-bar line for should-be-deterministic keeps these words and adds where the code says why one departs.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Restates the prior must-be-deterministic quote (same result every time) and adds nothing.",
+        "pin": "9f53c3406b50171523c40a7105f24f2976914a7e0b4e7b0b979d19d023d82825"
+      }
     }
+  ],
+  "retargets": [
+    "`must-be-isolated`: the suite passes when run in a randomized order",
+    "`must-be-deterministic`: repeated runs of the suite give the same result",
+    "`must-be-composable`: a subset of the tests, run alone, passes"
   ]
 }
