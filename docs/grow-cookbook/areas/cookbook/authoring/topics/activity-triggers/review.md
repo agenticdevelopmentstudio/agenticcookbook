@@ -2,46 +2,34 @@
 
 ## Findings
 
-- `cookbook/guidelines/cookbook/authoring/activity-triggers/rules.md`, rule `log-loaded-guidelines` (the only instance): no rule cites a claim that a `supported` verdict names. The `log-loaded-guidelines` verdict names `cc-hooks-instructionsloaded-observability` ("The InstructionsLoaded hook fires on eager and lazy loads, including path-matched rules, and exists for observability only", trust 78). No rule in the guideline cites it; only `rationale.md` uses it ("fires on eager and lazy loads alike and is for observability only, so the log is a debugging aid, never a gate"), and nothing in Rules carries that point. A check of every claim named by a `supported`, `new`, `slot` or `contradicted` verdict against every rule's citations found no other uncited claim. Fix: cite it in `log-loaded-guidelines`, which becomes `(claims: cc-instructionsloaded-log, cc-hooks-instructionsloaded-observability)`, and state what it covers in the rule, at SHOULD: the log covers eager loads and lazy ones (path-matched rules included), and it is for observability, not a gate on loading.
-- `rules.md`, unmerged overlaps: some rules require a practice that another rule already requires, and they are still separate rules (criteria 5, and `same-wording-same-provision` in rule-ownership-and-strength). Every instance:
-  - `trigger-change-history` already requires a history note recording "the date it entered the vocabulary and any later changes" (from `z3919-history-note-date-added`: "the record of changes, if any"). `significant-changes-in-history-note` ("A significant change … SHOULD be recorded in its history note") repeats that practice for one kind of change. `rename-dated-in-history-note` ("the date of the rename SHOULD be recorded in its history note") repeats it for a rename, and `trigger-change-dated-with-person` already requires every change to be dated. All three are SHOULD.
-  - `triggers-field-in-meta` ("A guideline SHOULD declare its triggers in a `triggers` field of its own frontmatter") already requires everything `guideline-declares-activities` ("Each guideline SHOULD declare the activities it serves") requires, since a guideline's triggers are the activities it serves. The second rule adds only its reasons. Both are SHOULD, and `triggers-field-in-meta` cites a subset of the other rule's claims.
-
-  Fix: merge each group into one rule at SHOULD (the lowest strength in each group), keeping the narrower terms, and carry every claim the merged rules cited. For the first group, `trigger-change-history` would require a history note with the date of entry and each later significant change to the value's meaning, form or scope, a rename included, dated. For the second, the survivor would require a guideline to declare the activities it serves in a `triggers` field of its frontmatter, with the selection reasons and description claims kept. Add each merged-away name to `renames.json` and to `artifact.json` `rule_aliases`. Remove its lines from `a-build-must-establish.md` and `a-complete-review-must-establish.md`, and update the `rationale.md` and `changing-the-vocabulary.md` references to it.
+none
 
 ## Checked
 
-- Ruling on the undecided point: `escalating-checkpoint-pattern`, `pre-commit-checklist` and `pre-pr-audit` may keep citing `fowler-two-stage-pipeline`. It is the one claim the second check refuted (trust 66 -> 46, "supports-claim partly": the quote backs only the fast first stage, though "the claim is true of the article"). Criteria 3 sets one consequence for a refuted claim: it cannot carry MUST. All three rules are SHOULD, so the strength rule holds. Criteria 4 lets a rule cite any claim a verdict names except a `-prior` claim, and this claim is named by the verdicts of all three rules. The text these rules take from the claim stays within what the claim states. `escalating-checkpoint-pattern`'s "a slower second stage after its fast first stage" is the claim's own content. `pre-commit-checklist`'s fast commit stage is the half the quote does back, together with `fowler-keep-build-fast`. `pre-pr-audit`'s requirement stands on `git-pre-push-prevents`, `precommit-pre-push-stage` and `github-required-status-checks` without it. This is no finding, and no rule may be raised to MUST on it.
-- Citations: all 55 rules end with exactly one `(claim:`/`(claims:` citation with nothing after it. Every cited id exists in research.json and is named by some verdict, and none is a `-prior` claim. `report-recall-and-precision` cites `manning-precision-recall-trade-off` from the unsupported `tune-recall-first` verdict, which criteria 4 allows, and it cites that claim only for the trade-off, not for recall-first tuning.
-- Strength: each rule is at or below its weakest cited claim. The five MUST rules (`trigger-one-meaning`, `trigger-single-canonical-label`, `trigger-values-not-redundant`, `retire-assesses-impact`, `retired-value-marked-retrieval-only`) rest only on Z39.19 "must" quotes and on SKOS S14, trust 80-85, none of them refuted. Rules from Z39.19 "should" clauses are SHOULD. Rules from "may" or tool conventions are SHOULD or MAY (`administrative-changes-in-change-note`, `history-note-records-succession`, `old-value-matched-not-shown`, `one-for-one-retag-automatically`, `filter-only-when-corpus-outgrows-context`, `query-union-of-triggers`, `check-cost-proportional-to-stakes`, `indexing-experiments-expose-vocabulary-problems`).
-- Verdict coverage: every `supported`, `new`, `slot` and `contradicted` verdict's rule is in Rules under its own name or under the name renames.json maps it to. None of the seven `unsupported` rules (`trigger-index-location`, `regenerate-index-after-change`, `trigger-index-not-hand-edited`, `order-specific-to-general`, `triggers-guideline-only`, `triggers-empty-until-classified`, `tune-recall-first`) is in the guideline, which is correct.
-- Contradicted rules: `canonical-values-only` and `triggers-from-canonical-taxonomy` are rewritten from `z3919-nominate-candidate-term`, `z3919-candidates-not-admitted` and `z3919-editor-reviews-candidates` at SHOULD. Neither keeps its prior MUST wording or cites a `-prior` claim.
-- Slots: `## Slots` declares `triggers-per-guideline` and `pre-commit-set-size`, each with what it is and the values it takes. `few-focused-triggers` and `pre-commit-checklist` name their slot and fix no value. Writing "the cookbook team sets …" in the slot part matches the cookbook-formatting slots ("This cookbook's team sets it to …").
-- Owner list: no real splits and no open questions, so the text has no split to leave open.
-- Renames: renames.json has six entries, each mapping to a rule in Rules, and no old name remains as a rule. `artifact.json` `rule_aliases` matches renames.json.
-- Bars: `a-build-must-establish.md` has exactly one line per named rule (55), with no extra or duplicate lines. `a-complete-review-must-establish.md` lists every MUST, SHOULD and MAY rule under its strength. `cookr roles check` is ok, with 55 rules and no findings.
-- Structure (template-conformance, guideline-formatting): intro, Rules, Slots, three how-to parts, Examples, What a reviewer looks for, A complete review must establish, A build must establish, Rationale, References and Change History. Every part has a role, and the informative parts say so.
-- Frontmatter: `summary` is 151 characters and describes the new text. `tags` and `related` match the new text. Each `related` UUID resolves in cookbook/index.json (context-and-memory-management, requirement-keywords, rule-ownership-and-strength). The guideline's own `triggers` (`recipe-authoring`, `artifact-authoring`, `skill-authoring`) and the example values (`schema-design`, `database-operations`, `performance-optimization`, `writing-tests`, `api-integration`, `ui-implementation`) are all in `guide/introduction/trigger-guide.md`, so the examples follow `canonical-values-only`.
-- How-to, examples and reviewer parts agree with the rules. They use slot names, not values, and set no MUST that the rules lack. The `pre-pr` example is labelled as a possibility.
-- `cookr validate` reports "All 401 artifacts passed deterministic checks" and that all source folders compile. Its failures (bad-alias, prior-rule-kept, undeclared-slot, rule-cites-nothing) are all in `guidelines/testing…` and `guidelines/imple…` topics, and none in activity-triggers.
-- Sibling topics: no finding about a sibling topic.
+- `rules.md` `log-loaded-guidelines` now cites `(claims: cc-instructionsloaded-log, cc-hooks-instructionsloaded-observability)`. Both claims exist in research.json. The added text (eager and lazy loads, path-matched loads included, observability, never a gate that blocks or decides a load) follows the hook quote ("fires at session start for eagerly loaded files and again later when files are lazily loaded … conditional rules with `paths:` frontmatter match … doesn't support blocking or decision control … for observability purposes"). It stays at SHOULD.
+- `rules.md` `trigger-change-history` merges `significant-changes-in-history-note` and `rename-dated-in-history-note` at SHOULD, the strength of all three. It carries every claim the merged rules cited: `z3919-history-note-date-of-entry`, `z3919-history-note-date-added`, `skos-primer-historynote`, `z3919-scope-changes-history-notes` and `z3919-modified-term-history-and-use-reference`. Each is a should or a description, and the second check refuted none of them. "Meaning, form or scope" follows `skos-primer-historynote` and `z3919-scope-changes-history-notes`, and the dated rename or modification follows `z3919-modified-term-history-and-use-reference`.
+- `rules.md` `guideline-declares-activities` absorbs `triggers-field-in-meta` at SHOULD and keeps all five claims (`cc-rules-paths-frontmatter`, `copilot-applyto`, `cursor-description-decides`, `skills-bp-description-critical`, `skill-creator-description-primary`). The two removed claims were a subset, so none was dropped.
+- `rename-keeps-old-value-as-alias` still cites `z3919-modified-term-history-and-use-reference` for the USE reference. The merge moved only the dating half into `trigger-change-history`.
+- `renames.json` and `artifact.json` `rule_aliases` both map `triggers-field-in-meta` to `guideline-declares-activities`, and `significant-changes-in-history-note` and `rename-dated-in-history-note` to `trigger-change-history`.
+- `a-build-must-establish.md`, `a-complete-review-must-establish.md` and `rationale.md` no longer name the three merged-away rules. Their lines for the surviving rules describe the merged text. `changing-the-vocabulary.md` names none of them. The only other mentions are in `lossless.json`, which records earlier drafts.
+- `cookr roles check` reports ok with 52 rules and no findings.
+- Frontmatter `summary`, `tags` and `related` still describe the guideline; the merges change none of them.
+
+## Rulings
+
+- R1.1: fixed — `log-loaded-guidelines` cites `cc-hooks-instructionsloaded-observability` and states, at SHOULD, that the log covers eager and lazy loads (path-matched included) and is for observability, not a gate.
+- R1.2: fixed — both groups are merged at SHOULD into `trigger-change-history` and `guideline-declares-activities`. Every claim is carried, the narrower terms are kept, and the merged-away names are in `renames.json` and `rule_aliases`. They are gone from the build and review bars and from the rationale.
 
 ## Lint
 
-/lint-artifact v2.0.2 on `cookbook/guidelines/cookbook/authoring/activity-triggers` (guideline v1.0.1), run with cookr as prescribed: CLEAN, with 65 pass, 5 warn and 0 fail.
+/lint-artifact on `cookbook/guidelines/cookbook/authoring/activity-triggers` (guideline v1.0.1, checked against `cookbook/guidelines/cookbook/authoring/guideline-formatting/rules.md`):
 
-- Shared checks FM-01 to FM-13 (FM-11a included): all pass. The frontmatter fields, UUID, semver, MIT license, summary, H1, index entry and Change History are all present, with no placeholders.
-- Guideline checks GF-01 to GF-04: all pass. GF-04 does not apply because the guideline has no Compliance section.
-- Named formatting rules: 47 of 52 pass, and 5 WARN:
-  - `keep-rule-lists-short`: four rule groups hold more than seven rules.
-  - `one-requirement-per-rule`: some rules hold more than one requirement, for example `canonical-values-only`.
-  - `conv-rationale-to-references`: many rules give their reasons inline.
-  - `no-subjective-terms`: some rules use words such as "small", "high-signal", "focused" and "fast enough".
-  - `change-history-explains-changes`: the 1.0.1 row does not say what changed. Change History is stage 5's, so this is not a finding.
-- `cookr validate` reports nothing for this artifact. Its overall failure comes from other topics' rule-cites-nothing findings.
-
-A lint WARN is not an error.
+- Pass: 23 | Warn: 2 | Fail: 0. RESULT: CLEAN.
+- The checks that passed: FM-01 to FM-13 and FM-11a, GF-01 to GF-03, conformance-statement, guideline-defines-scope, gf-roled-parts, gf-named-rules, declare-values-left-to-implementer, informative-part-says-so, references-marked-normative-or-informative and gf-change-history.
+- [WARN] no-subjective-terms: `review-tests-the-vocabulary` uses "adequate selection".
+- [WARN] scope-holds-no-requirements: the intro puts the scope and the conformance statement in one paragraph.
+- `cookr validate` reported nothing for this artifact.
 
 lint: clean
 
-verdict: fail
+verdict: pass
