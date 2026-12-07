@@ -8,7 +8,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "a-build-must-establish keeps it word for word, and present-section-uses-specified-heading holds it at SHOULD.",
-        "pin": "5f7d9c912bf3165657103bdce580e33fb9a43afa763354cf8b2494508bdeb1d0"
+        "pin": "764f1f49f9286cc7c65ea811d3852bc4f4497b0312529407891ac57c7ad7f30a"
       }
     },
     {
@@ -58,8 +58,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "a-build-must-establish and how-to-keep-the-rules keep the tool check, and a-build-must-establish's if-behavioral-requirements line (MUST in the rules) means a conforming ingredient carries the section, so the check passes.",
-        "pin": "fde4940294a2728f043da52b4dc214beda20db0fa971240e284007a0e3319154"
+        "note": "a-build-must-establish and how-to-keep-the-rules keep the tool check for RFC 2119 keywords without the section, and the build bar's if-behavioral-requirements line (MUST) makes the section present, so the check passes.",
+        "pin": "10a40780184c662714d42422decc5a0b60cdba7133a366169ba9cc3b9133b078"
       }
     },
     {
@@ -71,8 +71,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "if-overview requires, at MUST, a brief description of what the component is, and a-build-must-establish restates it.",
-        "pin": "5672af5af13eca9b6b31ee9210edbd6f0c9f8b371a72f63515d2df58a972cd7a"
+        "note": "if-overview requires at MUST a brief description of what the component is, and a-build-must-establish restates it.",
+        "pin": "e5f0be63f0a71e5250544fdfd2b55c896e5537b5a02fa17686817938569f566c"
       }
     },
     {
@@ -124,7 +124,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "if-behavioral-requirements (MUST) and a-build-must-establish keep a Behavioral Requirements section stating what conformance requires.",
-        "pin": "98eb3d6d416fc6c5de73623778582098ee59ff5bab24e608fbe0e2054bad8384"
+        "pin": "7573e27e130a93b828b2e40b90d6e4cfd6a1d402a52fab3af417300189800e93"
       }
     },
     {
@@ -133,8 +133,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "a-build-must-establish keeps the line word for word, backed by behavioral-requirements-keyword-levels at MUST.",
-        "pin": "92f0f9d73af736ba800556b2aad7d83acfd303e67dfe32729406dc226a7f3503"
+        "note": "a-build-must-establish keeps the line word for word, and behavioral-requirements-keyword-levels holds it at MUST.",
+        "pin": "57c465d65e3705fdb1c5cf92f776258c3276ff8fbb50d9f15297508e3040e87b"
       }
     },
     {
@@ -157,8 +157,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "a-build-must-establish keeps 4.5:1 text and 3:1 icon contrast in every interactive state; the disabled-state exemption beside it matches the cited Fluent and WCAG sources, under which a disabled control is not an interactive state held to the ratios.",
-        "pin": "277749c725b45f5b9afec9fcd30b4d84ff0776609c675641331bd913be8f89ed"
+        "note": "a-build-must-establish keeps 4.5:1 text and 3:1 icon contrast in every interactive state (adding boundaries); the disabled exemption matches fluent-disabled-exempt, which says a disabled control is not interactive.",
+        "pin": "ab08589ea2cb87ac0236b5056b6652ddcd4e628249b30e8fc5cc4b12aa6052af"
       }
     },
     {
@@ -178,7 +178,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "a-build-must-establish keeps it, and if-accessibility holds it at MUST.",
-        "pin": "eb4551c9a46ac7a1109ad8190da20ae7a888c7535a4f715d42baed97acb66f5a"
+        "pin": "4affecbc54a8839c966f9e3b818ec48bb7df56c6e88bdaf546d188e5abe6f091"
       }
     },
     {
@@ -191,8 +191,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "accessibility-role (MUST) requires the role each user interface part exposes, and a-build-must-establish and how-to-keep-the-rules keep 'role or trait' and its UI scope.",
-        "pin": "2c762233f3be4b5a8324181fca541e80bff493dfacff167ee959b483d602d925"
+        "note": "accessibility-role (MUST) asks the role of each user interface part, and a-build-must-establish and how-to-keep-the-rules keep 'role or trait' and the UI-ingredient scope.",
+        "pin": "f74a16123aa922db86c99fa9fbc801457de34e582d3b11ba1da48911074f5402"
       }
     },
     {
@@ -218,8 +218,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "accessibility-label (MUST) requires how each user interface part gets its accessible name, its label, and the build bar and how-to keep the UI scope.",
-        "pin": "bbe0cb1590e4b8132508e57e71f6d354aa995ac070df1750b5748379c3a59b95"
+        "note": "accessibility-label (MUST) asks how each user interface part gets its accessible name, and a-build-must-establish keeps the UI scope and the word label.",
+        "pin": "f46f048ab9ddb30a5b26c9647693e75a83532aa103e9cb92cd997bbaa3bb0fb0"
       }
     },
     {
@@ -257,8 +257,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "accessibility-keyboard-interaction keeps it at SHOULD, for each operable part, and the build bar restates it.",
-        "pin": "c61cd00c3047a4b39d2dae9ce00c9a2275716d2eef4763c49986169c9a962761"
+        "note": "accessibility-keyboard-interaction keeps it at SHOULD for each operable part, and a-build-must-establish restates it in the Accessibility section.",
+        "pin": "319b975236cf9428a7c35a70f2329b1bf37b697879a33b1aa8f1028e901fa64e"
       }
     },
     {
@@ -270,8 +270,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The `to` targets together carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
-        "pin": "d3029fbe3829c0ce23adb272bfc62c8d33fb92ec22c2775810ece383084b032c"
+        "note": "per-platform-target-sizes keeps a minimum target size per targeted platform from that platform's own guidelines at SHOULD, and what-a-reviewer-looks-for flags one value for all.",
+        "pin": "92528d666568e414dd736ba4e65b387e55163033553529dcf340a1daf393a67c"
       }
     },
     {
@@ -345,8 +345,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The `to` targets together carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
-        "pin": "29c3fe418affaed08649d5dacfba540f705c1ec87a597f968cb9c74a1aa32388"
+        "note": "what-a-reviewer-looks-for flags deep links that are not verified https links, and rationale 'Verified links' names universal links on Apple platforms and App Links on Android.",
+        "pin": "a1500fa860c24d07b81d72c37ed8962148cc096bd104d80e05287c24cad857a7"
       }
     },
     {
@@ -381,8 +381,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The `to` targets together carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
-        "pin": "7851cc3f71302990e3f986dd232aa31d4fdeef71edd3710906cdc0aaeec8bb7d"
+        "note": "analytics-event-names-fit-platform-limits keeps the Firebase name limits at MUST (also for Google Analytics), and what-a-reviewer-looks-for checks them.",
+        "pin": "09b8ed0a0b9e3dbb8bd7b019b1b64958436bbf726b81ce36878f303d14c9dfee"
       }
     },
     {
@@ -395,7 +395,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "tmpl-privacy-fields (SHOULD) and a-build-must-establish keep data collected, storage, transmission and retention.",
-        "pin": "9c52283664f422f676f2765d9debc90910d3a99b017e459ff1121ddf96fda169"
+        "pin": "0f7e7095e442673cf8a6e78e21a12a958ecb3773bcae2071a7740ace9408e1b4"
       }
     },
     {
@@ -434,8 +434,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "tmpl-logging-subsystem-category keeps Apple's meanings for subsystem and category; scoping them to Apple platforms is what apple-log-subsystem, apple-log-category and apple-log-any-convention, Apple-only documentation, support.",
-        "pin": "9981d1d88f45c3c0fae25525444f2912eaf9b16767d66254a2a4ed11f042bea9"
+        "note": "tmpl-logging-subsystem-category keeps Apple's meanings for subsystem and category; its narrowing to Apple platforms is what apple-log-subsystem, apple-log-category and apple-log-any-convention, Apple-only documentation, support.",
+        "pin": "46ebd7af288707b5e044934b3e8df22fb3f99bf79ff4261f59216d34281c366a"
       },
       "revised": "the subsystem and category meanings bind where the Logging section names them on Apple platforms: apple-log-subsystem, apple-log-category and apple-log-any-convention are Apple Logger documentation only, and no claim gives the two terms a meaning on another platform"
     },
@@ -449,8 +449,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "if-platform-notes asks an entry for each platform the ingredient targets, a scope at least as wide as the template's listed platforms, which how-to-keep-the-rules names.",
-        "pin": "b3322f89184640d8a6d9742bcd7b9774639772e4ac0674471b80b3adaacbec8b"
+        "note": "if-platform-notes asks an entry for each targeted platform, a scope at least as wide as the template's list, which how-to-keep-the-rules still names; a-build-must-establish restates it.",
+        "pin": "a44f7a3f006840333e0c1a9ac0cd9ec3d0ee0b730f04422df2b66bac4fbb8f8a"
       }
     },
     {
@@ -525,8 +525,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "a-build-must-establish keeps it, and released-version-immutable holds it at MUST; rationale gives the reason.",
-        "pin": "1308a6b7c1e117fe3121fb0e796e8744af1796b3f5fa61aa511e1161fd602fb3"
+        "note": "a-build-must-establish keeps that no released version is modified and a change is a new version, released-version-immutable holds it at MUST, and rationale gives the reason.",
+        "pin": "bb9567da260ad42a2f730b14ebf0631f32242750ca0d1d197dbcb8e7c86a6fcc"
       }
     },
     {
@@ -663,8 +663,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "rationale keeps the sentence word for word, and tmpl-accessibility-options carries the practice.",
-        "pin": "689fa8cef56efaa40c5928a03a8af9f8df92b6b9ceecdf1fc279a521a1a6951e"
+        "note": "rationale 'Display options' keeps the sentence word for word, and tmpl-accessibility-options carries the practice.",
+        "pin": "3f575f97110f2ea9490a7e66dbcfd95c839a08d49fa4a26eed40314bb95d5033"
       }
     },
     {
@@ -1075,8 +1075,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "behavioral-requirements-one-style keeps it at MUST, word for word in substance.",
-        "pin": "9e38baba228ef3764a7fc85068c50e0ce621fdd939032da56be79ad2dd2d8c57"
+        "note": "behavioral-requirements-one-style keeps it at MUST in substance, and a-build-must-establish restates it.",
+        "pin": "39a3cc57d6f6341f90677209eb44adc703b4431367aa2874852fced92f294172"
       }
     },
     {
@@ -1146,8 +1146,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The `to` targets together carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
-        "pin": "91e5bae77edd555e148aefff7cbf5ad3f9effe2b10207cb951fd14c28863b13d"
+        "note": "accessibility-role-from-apg keeps it at SHOULD with its APG condition, and what-a-reviewer-looks-for checks it; the button example is illustration only.",
+        "pin": "c92451eeec9b2d2368906b75ce92da6be96fce05f126ad90e86e9e0cee9e250a"
       }
     },
     {
@@ -1210,7 +1210,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "a-build-must-establish's 'Test vectors, edge cases and scope' group carries the heading's grouping.",
-        "pin": "4239395bc481cd3446f704eeacfb2af9d58ea339da707894b867c9095e764aa6"
+        "pin": "d1a5de708d5ad95376e4f76a6f63947668894e9ccb9a5bf6b00e8faee8a67ba5"
       }
     },
     {
@@ -1341,8 +1341,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The `to` targets together carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
-        "pin": "6baff655f763d3adb64d566b4b7307851fbdfd24512d4194a6104b55803519cb"
+        "note": "tmpl-privacy-fields keeps the four fields and the collected definition at SHOULD, how-to-keep-the-rules keeps 'rather than processed ephemerally, in memory only', and what-a-reviewer-looks-for keeps 'even when the answer is none'.",
+        "pin": "a3e16d24faa4c3445de3bbf8cb7ce4cb63d957246e3712e048800d5bbad30eab"
       }
     },
     {
@@ -1397,8 +1397,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "if-platform-notes asks an entry for each targeted platform (wider than the template's list) at SHOULD, and how-to-keep-the-rules keeps the template's platforms and the reason that each platform's sizes differ.",
-        "pin": "f2a0cf4a0266bcb9b4eae79b8443d40e943494dee07572bd8cde131b174bb029"
+        "note": "if-platform-notes asks an entry for each targeted platform at SHOULD, and how-to-keep-the-rules keeps the template's platforms and the reason that Apple, Android and Windows set their own sizes.",
+        "pin": "07565ae46eabc2b974342523871cccec2cbd999797671ef8de9d13d74b5fc4e7"
       }
     },
     {
@@ -1447,8 +1447,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The `to` targets together carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
-        "pin": "25f8fb39690ea30dadc10bedebf1036f3b39297c1fbb9bda5245c9e123eec4bb"
+        "note": "The heading's subject, versions and the Change History, is carried by if-change-history.",
+        "pin": "ba308f7fb91a44de1d2c350a5ffbc84c66559a00f611b90443cb3a234de8e461"
       }
     },
     {
@@ -1488,8 +1488,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "what-a-reviewer-looks-for and the if-section-order prior together carry order, heading and level, and the one-line none.",
-        "pin": "cdf5aa8962842fe984d7be51d2d915ec5999e29080364eece5db6253a4aa087e"
+        "note": "what-a-reviewer-looks-for flags sections out of the prescribed order, off their specified heading and level, or left empty without a one-line none; the order itself follows if-section-order's prior.",
+        "pin": "60f72a87ea6e78e00163e7ef9759b62aa91727441453c63fa249a02a25211636"
       }
     },
     {
@@ -1498,8 +1498,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The `to` targets together carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
-        "pin": "23741807941bf1b0f7d54206766ba6e9e98501a10525c022267d5064753b4556"
+        "note": "what-a-reviewer-looks-for flags an Overview that does not say what the component is, when to use it, when not to, or how it helps users, which is the why.",
+        "pin": "d40c47540c683bd5b95dd4975b3cb8dfa54f3e2a150e61af49a1004b13f204d9"
       }
     },
     {
@@ -1510,8 +1510,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The `to` targets together carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
-        "pin": "8f130e7ac193216720c6bd3d0b68fa12fb2b530e79a4afdd9557aee485c755b9"
+        "note": "what-a-reviewer-looks-for keeps one style, names, RFC 2119 levels, and vectors pairing input with outcome, naming requirements and covering passed, failed and inapplicable.",
+        "pin": "d5e1113fadbdd7f73f8a6977be125fa8458c4dd52eec037922ec3fb22e2a9010"
       }
     },
     {
@@ -1520,8 +1520,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "what-a-reviewer-looks-for keeps role, label, state announcements, keyboard interaction, per-platform target size and the infrastructure out-of-scope line; dropping 'why' is supported, as qa-define-scope, rfc8126-no-actions-statement and hig-accessibility-no-additional ask only the statement and research.json holds no RFC 3552 claim.",
-        "pin": "37ffa64e0cc2eef4ea907e567562dc91ca96dabdcc0f758d193aab60d82fa5bd"
+        "note": "what-a-reviewer-looks-for keeps role, label, state announcements, keyboard interaction, per-platform target size and the infrastructure out-of-scope line; dropping 'why' is supported, as qa-define-scope, rfc8126-no-actions-statement and hig-accessibility-no-additional ask only the statement.",
+        "pin": "c530dccb00a916884ec41b80329a8b0d506d799dda4fed4af51c2c97c8279c1d"
       },
       "revised": "qa-define-scope supports stating what is out of scope, not why; the base's reason requirement rested on RFC 3552, for which research.json holds no claim, and rfc8126-no-actions-statement and hig-accessibility-no-additional ask only for the one-line statement"
     },
@@ -1541,8 +1541,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The `to` targets together carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
-        "pin": "93609cc92ad20bca4197172eb0072817abb3d34f6811ec248cfd87c0f614e4d6"
+        "note": "what-a-reviewer-looks-for keeps verified https deep links, Firebase (and Google Analytics) event-name limits, Apple's subsystem and category meaning and an entry per targeted platform.",
+        "pin": "35d4cce27cc7be3275ee9dc2382bce43f15a5ad21d9a9c4c32a7c2fca0aa759a"
       }
     },
     {
@@ -1551,8 +1551,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The `to` targets together carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
-        "pin": "47e03e965df9fe329e5861a30fbaf5e8d71e12277f8cc3f2bceadbb1c1d2e170"
+        "note": "what-a-reviewer-looks-for keeps what is collected, kept, transmitted and whether it is encrypted in transit, even when the answer is none.",
+        "pin": "e23c8c13ce439b4f15367e488c60efb149739931269508b71cd79ed9fd3a3764"
       }
     },
     {
@@ -1564,8 +1564,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "what-a-reviewer-looks-for and tmpl-design-decisions-approved keep the status and the inapplicable row, and the UUID link form is the prior of tmpl-compliance-link-form, which it follows.",
-        "pin": "91e6909eab17d73dd6f36e19e9af82460d5956d7c8314f0f866e295012b34c99"
+        "note": "what-a-reviewer-looks-for and tmpl-design-decisions-approved keep decision status and the inapplicable row, and the UUID link form is the prior of tmpl-compliance-link-form, which it follows.",
+        "pin": "92dcb6dc22a550cfca67cc45e0cd5b41c11e21162fbee4e40daf22f1c34c5755"
       },
       "follows": "tmpl-compliance-link-form"
     },
@@ -1577,8 +1577,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The `to` targets together carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
-        "pin": "25cadc704a911c5c783f2071fe65b9932625e18e2faa258cb52f0f62e5501874"
+        "note": "what-a-reviewer-looks-for keeps a row per version with ISO 8601 dates and no released version edited in place.",
+        "pin": "d625abefdbded8e15e61a7ca84aabf54d9a585b62e0f05ed729c823968c467d4"
       }
     },
     {
@@ -2026,8 +2026,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The sentence lists the base's MUST rules, a set this run changed (history), and the practice, every MUST rule kept with no exception, is carried by a-complete-review-must-establish's first line.",
-        "pin": "574060b2d2364025042e97d95e48682b88a20f79a8fa1f0548fd1539c1bf39e4"
+        "note": "History: it lists the base's MUST rules, a set this run changed; every MUST rule kept with no exception is carried by a-complete-review-must-establish's first line.",
+        "pin": "8481493f11301e6defe7c4a0d5d5eb2d8d74db52134d03c91aa324462d9141cf"
       }
     },
     {
@@ -2037,7 +2037,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json's limitations record that no source states why a format orders its sections and it holds no claim from the design-doc author; the supported half is in rationale 'A short required core'.",
-        "pin": "0858f5f704d8c961ad00036b0f5ee66cdf94b2ffd59b9562887eb7b02cc3be33"
+        "pin": "1b7cbc0a3cde9501a66735e561ce1dc7c93bf09cf13083bd9310c3cbe1a86188"
       }
     },
     {
@@ -2047,7 +2047,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json holds no PatternFly source or claim; the heading-check reason is carried by rationale 'Fixed headings' on md043-mismatch-triggers and respec-section-heading-lint.",
-        "pin": "2c3c11191307fff04efdc46f2d800ae28345c573cf37e95d1a9343c5e3640cd3"
+        "pin": "c0833a44bb110d259d52d750333723828152ba29e85711423e912fce3f526dd6"
       }
     },
     {
@@ -2057,7 +2057,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json holds no PatternFly claim, and the SHOULD now rests on md043-mismatch-triggers and respec-section-heading-lint per rationale 'Fixed headings'.",
-        "pin": "d32de6203cf4d18877317ccd88987f0fb0a14527f2f58ed1ecd5ae6ba75a3e0f"
+        "pin": "4879db44806fa099019a034e6ce54deb04947abea8e4a3407979826def965550"
       }
     },
     {
@@ -2067,7 +2067,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json's only Google Play claim is about encryption in transit; the IANA and Apple halves are carried by rationale 'Say nothing in one line'.",
-        "pin": "5b966fea98d4f87b9bcd20db96d00b2148d9aab76341c89769abc1577e84324e"
+        "pin": "a8cfbd46e1378baa8a061b4cac693e40881a40eeea9421158a50c67f09022e20"
       }
     },
     {
@@ -2077,7 +2077,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json holds no claim that GOV.UK drops empty sections; the RFC Editor half is carried by rationale 'Say nothing in one line' (rfc7322-editor-removes-empty-iana).",
-        "pin": "e740dc86ce247d393b0fc5fed75b80aa381dd62cae815f85ef0716504a826eab"
+        "pin": "3129984e10a428194e06f43159fbb05880cd9a010f8de6411bdd01e71fd091db"
       }
     },
     {
@@ -2087,7 +2087,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json holds no RFC 3552 claim, and out-of-scope-cases-stated now stands at MUST on qa-define-scope, refuting the SHOULD.",
-        "pin": "7c9528374cf10988b5b22b55179819aebfb1aaae28a81da675802e2f42879f65"
+        "pin": "b62987b861366622f4ec3605ad33b376108a945c8435cc4254aee77c32fd358c"
       }
     },
     {
@@ -2097,7 +2097,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json holds no PatternFly claim and none gives the 'choose the right component' reason; the GOV.UK and Carbon half is in rationale 'Choosing the component'.",
-        "pin": "27df9a969e24d3217b6bab33ba7f695e4e0a1df40c57cc75114b624271b72c37"
+        "pin": "777721f03e24d8942dbb907379fea0223f0da0e278038435b9891aa53afa8925"
       }
     },
     {
@@ -2107,7 +2107,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "No GOV.UK claim in research.json says only the description is required; the SHOULD now rests on the page-layout claims.",
-        "pin": "86ac3f121285edec067c4520836821f9cf964d7082cb49cf173dc876f954da0a"
+        "pin": "d0dcdd52a28d4fbf755e84221840bb3ef96b7455ec7025df884d2594a5af8897"
       }
     },
     {
@@ -2117,7 +2117,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "No claim gives the 'unreadable in that state' reason; the Fluent ratios are carried by appearance-contrast-in-all-states and rationale 'Contrast in every state'.",
-        "pin": "4dc23e668b6ea6f0782e791832894134a86bd7b5c1fe20780c5ff36d496b0ea9"
+        "pin": "25bea1a57f88b07b85b525d7aef806c831b0a2852e04ca62d486bdbe7bacdebf"
       }
     },
     {
@@ -2127,7 +2127,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json holds no Flutter or Fluent state-list claim and its limitations record Material's state list is not cited; the press, hover and selected states are carried by if-states, tmpl-states-table and rationale 'A row per state'.",
-        "pin": "65b9469edc0df11dfb6d55bde34f4e47a12f41ba8ba2a1376a59f578215f6a2b"
+        "pin": "c8c73fc7ac65a3ce3f3ddb95685978c24db0740082b587e3c902ac24747d9f4a"
       }
     },
     {
@@ -2137,7 +2137,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json holds no OASIS source or claim; the W3C half and ACT identifier are carried by rationale 'Tests from requirements'.",
-        "pin": "4b7c553a376a4f9ac717d71c78bbd06e875168cc3591452dbcdb4443555012fb"
+        "pin": "88cef929c4fc18822f28223a3aa67aa4b593b5bf497d2b35ae6ac3f62e509aa1"
       }
     },
     {
@@ -2147,7 +2147,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json holds no OASIS claim; the W3C good-practice SHOULD is carried by rationale 'Tests from requirements' and the three rules at SHOULD.",
-        "pin": "5056f34108f0b4e4536669a92a5fd2cf39e7a3f48d8fb60c94d8e67a72012c8d"
+        "pin": "f229ab55ae14c794818b8aa2666f0fee649c8e39e08d9f74a215bf859dac6139"
       }
     },
     {
@@ -2157,7 +2157,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json holds no EARL source or claim; act-examples-outcomes' trust basis does say its MUST binds ACT rules only, and rationale 'Three outcomes' carries the ACT half.",
-        "pin": "114ce2f39aae68751eaec0551439ee9cd74571ffdec4bb6d5609d64a9b294421"
+        "pin": "8cb4e0871f673d9701e7d174d040fac8008deb35988934a2df8223e6ae8949fb"
       }
     },
     {
@@ -2167,7 +2167,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "android-app-links-verified says only that App Links are verified, and no claim says Android recommends them; the Apple half is carried by deep-links-use-verified-https-links and rationale 'Verified links'.",
-        "pin": "42a6385c5a9d971e97829e0e1392f8cc097570e2cea8b064f5cc5fea13075780"
+        "pin": "8913d9d0e00e1dc7da6587fb4b986914332b5a0b9d2dab4e7b5777bc91db7492"
       }
     },
     {
@@ -2177,7 +2177,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "No claim in research.json covers Google Play defining ephemeral processing; the rest is in rationale 'The stores' privacy questions'.",
-        "pin": "d7de187056f626d9b3231b6835f1ed4c46fa71fcba0430a986a8f4a2d75b52fd"
+        "pin": "5cf10c50d565af387251fc2bd2e49f73d7c90b33921b114321b52df1230123d4"
       }
     },
     {
@@ -2186,8 +2186,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it.",
-        "pin": "c2c7de18c88e02b20e31f0b6fa3928c0e799f4c58a101f95b99fa8486fa4318a"
+        "note": "research.json lists no RFC 3552 source and holds no claim from it, and no rule or part draws on it.",
+        "pin": "d2fd3d33e62f378cb209091cea75e9fa20481f502ecbbe4bf9dd44773d622069"
       }
     },
     {
@@ -2196,8 +2196,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it.",
-        "pin": "5645da135e5b230e018a933de871a601cee5f1b1dae305d35b64bb8c2afc727d"
+        "note": "research.json lists no EARL source and holds no claim from it, and no rule or part draws on it.",
+        "pin": "4bd996219e0d187b257b39bccb4c030af1f9ffff82c0a6ca085d5d30aa6bd914"
       }
     },
     {
@@ -2206,8 +2206,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it.",
-        "pin": "98687c8bde86837bb4687b1bec7155cb1e9b58165a81213da7e64d3dcb9d9c43"
+        "note": "research.json lists no OASIS source and holds no claim from it, and no rule or part draws on it.",
+        "pin": "51b1fea4a1686cf3de7eafd527ebf550c7155cc4c393517f91cda9d2e52dea9f"
       }
     },
     {
@@ -2216,8 +2216,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it. Its only use was tmpl-compliance-link-form, which research returned unsupported.",
-        "pin": "92905979b530636c721f55ea1cc231e1127d17c78241d4a266ed2c837fda0831"
+        "note": "research.json lists no RFC 9562 source and holds no claim from it; its only use was tmpl-compliance-link-form, whose verdict is unsupported.",
+        "pin": "685580a9c65a2ddfd8267c075583ad8b97659df6402264e41b0890860111e50f"
       }
     },
     {
@@ -2226,8 +2226,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it.",
-        "pin": "a2d179743a532d8225c6e29b6b665f56d17bd59dcba06227ddc1f596412ddf50"
+        "note": "research.json lists no PatternFly source and holds no claim from it, and no rule or part draws on it.",
+        "pin": "c0bde3e64fd8194c64435fe110aeae70a772f4347286c01f3195ff2662193468"
       }
     },
     {
@@ -2236,8 +2236,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it. Its limitations record Material's state list is not cited.",
-        "pin": "ac4655908958e66860d85675aefe2d32abda23908e9e893e9e3ffb07787f4d0b"
+        "note": "research.json lists no Material Checkbox source, and its limitations record that Material's state list is not cited.",
+        "pin": "a968caecf4ec52f3b3965b1d5616d1cf60e11bcf3bf161f1ae7d1c8e7a17c946"
       }
     },
     {
@@ -2246,8 +2246,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it.",
-        "pin": "d9cf8a65c66c9bcda33cb933306f2390e50926a8b6943b456d2828034b75cdc1"
+        "note": "research.json lists no Flutter source and holds no claim from it, and no rule or part draws on it.",
+        "pin": "427c0f9c8f7a6e4fb1041272629aba099b5b361c9d039f0740f05437cf705730"
       }
     },
     {
@@ -2256,8 +2256,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it.",
-        "pin": "1e62d11d0b5cc37c7a14fa47467b29e6a1239cb5207b0eff0ba01ac9a9cddbc8"
+        "note": "research.json lists no Design Docs at Google source and holds no claim from it, and no rule or part draws on it.",
+        "pin": "809cfe06e74e8d8c4255a17ef0330b8c6ed6866c7435840fc74625d0b86ee136"
       }
     },
     {
@@ -2267,7 +2267,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json's limitations record the '8 dp apart' figure as seen only in a search snippet (unverified), and wcag-target-size-aa's second check notes the omitted exceptions; every other figure is carried by per-platform-target-sizes and the per-platform table in how-to-keep-the-rules.",
-        "pin": "04f96e932d24d76d8130fc172f9768322ac8ad283a84f92f18efda36f82e7893"
+        "pin": "7add0ad957ab064bb5cb0b8b76753d0a1989acb5cf5ace9a2100baec93f02d96"
       }
     },
     {
@@ -2277,7 +2277,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json holds no RFC 3552 claim, so 'and why' is unsupported; stating it out of scope is carried by out-of-scope-cases-stated and inapplicable-section-stated-not-omitted.",
-        "pin": "20f1cdd903e5f95ad6a3c7515e3b3340c1c89ed09824e699c16e0048cd7ea268"
+        "pin": "a585e503d23e8cad9586817b9cccc771273f4ecd030177fc1faf3be7c741cf38"
       }
     },
     {
@@ -2287,7 +2287,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json holds no RFC 3552 claim, so 'and why' is unsupported; stating what is out of scope is carried by out-of-scope-cases-stated at MUST, and how-to-keep-the-rules still names Edge Cases as one place for it.",
-        "pin": "53fed1244f06b0e263efb0a5861bdab7e059c80169b1639b4a7fd92d53b7376b"
+        "pin": "97a0ee3b95f7e65f8bd55f18864a9dc52e9aed5c33424e31c4427cbe8af0824a"
       }
     },
     {
@@ -2297,7 +2297,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json holds no RFC 3552 claim, so 'and why' is unsupported; the statement itself is carried by out-of-scope-cases-stated and inapplicable-section-stated-not-omitted.",
-        "pin": "a8e552ddab181e763b2bf5c742b9899f0091eefda27e902f614087276e569958"
+        "pin": "4de8a1ad0526cbb2f767e4102cf6b31a33d3301d2e18b8822ade8a80549a7de8"
       }
     },
     {
@@ -2307,7 +2307,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json holds no RFC 3552 claim, and qa-define-scope sets out-of-scope-cases-stated at MUST; the statement is carried by that rule and how-to-keep-the-rules keeps Edge Cases as a place for it.",
-        "pin": "0ffe558becb8c85a4cf80d54bf5aca31e240a6d91a40faae4b92bdf705992a77"
+        "pin": "077cffa84378b9d5a0b608770283ce8e1beef1b3a8f34b041a937edc1182d90b"
       }
     },
     {
@@ -2317,7 +2317,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json holds no RFC 3552 claim; out-of-scope-cases-stated and assumptions-and-limitations-stated carry the rest.",
-        "pin": "d799faccb0f7e54222abf22ca42d434c7331d119d9a986c7f7742c082ba338d5"
+        "pin": "7da05cf0b694b344bcc74994167027cb198db3dda411da8eb8166ade16e1f6f5"
       }
     },
     {
@@ -2327,7 +2327,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json neither lists Apple's Logger page nor holds apple-logger-optional; Apple's meanings and the other-platforms point are carried by tmpl-logging-subsystem-category and rationale 'Context for log messages'.",
-        "pin": "ffb4e17ae0ffe0a30318543b09f6e1d890ac5c6cf88e6f30937db44d48087ce7"
+        "pin": "147e174094aec2b91dfb4c6428164ed2e116a526b9a7f31bb500c67ae69513b9"
       }
     },
     {
@@ -2337,7 +2337,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json neither lists Apple's Logger page nor holds apple-logger-optional; the meanings are carried by tmpl-logging-subsystem-category (Apple platforms, as its claims support) and the template line by how-to-keep-the-rules.",
-        "pin": "0b67d442f90d9a381a685eff7ef4a5bc2979f911a6a40edd6426b95aeba779ed"
+        "pin": "c9587dff60e8fe2db7a19d8ab492e1a5e2c375d0fcdd513faf559492b53dabe9"
       }
     },
     {
@@ -2347,7 +2347,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "The required-section list is the ingredient-section-order slot's value (if-section-order's verdict is slot), and the cited ids are absent from research.json; the labelling practice is carried by short-required-core-labelled-optional-rest and the UI scope by if-appearance and if-states.",
-        "pin": "38f440dc2566d068b2f1d8536dc296717f537b204e86e6f8b83d4d4a692cd1f1"
+        "pin": "fd3a9b8195cc963493785b5f3408774e6537ae008f6b314f9e462e9d14390eb9"
       }
     },
     {
@@ -2356,8 +2356,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it.",
-        "pin": "26627fa28848a3fb389fbc72551ccf29ebeea636f7b82d96be99d13ce20c51ab"
+        "note": "research.json lists no Jekyll front-matter source and holds no claim from it.",
+        "pin": "b39099cf11d6d22237e76ff41fc44e6360bdc1d993b6214b46240dbe76e9a541"
       }
     },
     {
@@ -2366,8 +2366,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it. Which sections a UI ingredient carries is in if-appearance and if-states.",
-        "pin": "69e725eab91bf6538dea1fa59c72877b201fe41481276aaa8e9fc1d9ac689420"
+        "note": "research.json lists no JSON Schema Validation source (if/then/else) and holds no claim from it; UI-only sections are stated by if-appearance and if-states.",
+        "pin": "fb6ca449e9d6dbf3286539de4b83d3cf95c5a8d041d78b6f564461fed225783d"
       }
     },
     {
@@ -2376,8 +2376,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it. The H1/title match is if-title-heading's.",
-        "pin": "fa58a24f815bb24ffeed5fd0ec3a667258f099d84b74f6432e30bbc0fd1ebbbd"
+        "note": "research.json lists no markdownlint MD041 source and holds no claim from it; the H1/title match is if-title-heading's.",
+        "pin": "abb2cd97b0e49b025287d2537f58eee64f5612680e8e6ddba284f5606439208d"
       }
     },
     {
@@ -2386,8 +2386,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it.",
-        "pin": "e485bf28840ec28f42a533ff84e08a6a4a68d8c7aafc8b070b985e0e9ce56a3b"
+        "note": "research.json lists no markdownlint MD025 source and holds no claim from it.",
+        "pin": "e188970bcd53e1e327743e9ddbde03e7a9de5350a6e3f84e105e0e216c32ba65"
       }
     },
     {
@@ -2396,8 +2396,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it.",
-        "pin": "92ecfcb35927bbab8c55c24629bb79f9bafe44335579a16cf80616125b51a69f"
+        "note": "research.json lists no MD025 source and holds no claim from it; no rule or part cites it.",
+        "pin": "ccd882748b277af11d36cebf01f78063ff83e777d19a996b400a8a59c52e0241"
       }
     },
     {
@@ -2406,8 +2406,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it.",
-        "pin": "814d1c07bef54aa052fca74e3f5d16574ff065cf3d90b6e19c0043d78adf5b9b"
+        "note": "research.json lists no MD041 source and holds no claim from it; no rule or part cites it.",
+        "pin": "4bad724c74bc689fc7118f7cfd587ce74a3b1ce3869bdc0e0a47d99aae5f3113"
       }
     },
     {
@@ -2416,8 +2416,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it.",
-        "pin": "e82f17a20ea689c9822c6c85de8cfb4b7c095e4bacb81f4ed80a0550e5a7dad0"
+        "note": "research.json lists no JSON Schema Validation spec as a source and holds no claim from it; no rule or part cites it.",
+        "pin": "c6512e427ca7674bbc12382595168248c0f3df04bd2bc450004277109de3334b"
       }
     },
     {
@@ -2426,8 +2426,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it.",
-        "pin": "59f8812264b99288c06de232892f8eda89b24bd557ef009c5f6b15c5b52af691"
+        "note": "research.json lists no JSON Schema Core spec as a source and holds no claim from it; no rule or part cites it.",
+        "pin": "61faaa6465333ae56fc4e7528654ddc06fdc29e14e80c459ab4d53e70cf57637"
       }
     },
     {
@@ -2436,8 +2436,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it.",
-        "pin": "0202a06eb8dbf3db24bd0346d6445b31bc2efc7eac111fc722c628de1b382d46"
+        "note": "research.json lists no Jekyll Front Matter source and holds no claim from it; no rule or part cites it.",
+        "pin": "dd0167d29a242abd7b65583eb4c0c08ad0e6daa3fdfb8762470ef6715602e525"
       }
     },
     {
@@ -2446,8 +2446,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it. OpenFeature itself stays referenced through the openfeature.dev page research.json lists.",
-        "pin": "f6fe25311781049314dfddf9eefcf34d7e62502dca9befcfd4854c31f5dd236c"
+        "note": "research.json lists the openfeature.dev page, not the GitHub spec page, and holds no claim from the latter; no rule or part cites it.",
+        "pin": "1d1bb33da4be569d87002237b81bf625d8b9dc83f3588b04e441fbf93c1135fd"
       }
     },
     {
@@ -2456,8 +2456,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it.",
-        "pin": "c4a0b41b9a146e9723f6be9849d042ab017f8631765f098d18369ab9f7fc5aa5"
+        "note": "research.json lists no GOV.UK component documentation template source and holds no claim from it; no rule or part cites it.",
+        "pin": "3efbe1a81329d1b7328881c395825fb0ec932cfd0135a331993c4e2d09c0e614"
       }
     },
     {
@@ -2466,8 +2466,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it. Dynamic Type and text size cite the HIG Accessibility page.",
-        "pin": "10f0c81720d83e017a71a7cbd5dd9d3e5e73d8d159fb75db642a459a0658c8a9"
+        "note": "research.json lists no HIG Typography source and holds no claim from it; Dynamic Type cites the HIG Accessibility page.",
+        "pin": "2ec1fd9a692ccc22cec006662960b97d2d50d8efdcc22ed6ce6256515f3bae3b"
       }
     },
     {
@@ -2476,8 +2476,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it. The log claims cite 'Generating log messages from your code'.",
-        "pin": "1d10496fbd9d971ed4b64e55d05f2cab8c6fbd6bbfbdfb011ca00e12c8090214"
+        "note": "research.json lists Apple's 'Generating log messages' page, not the Logger page, and holds no claim from the latter.",
+        "pin": "52b2a963556b0e350a9a1a0d75fedc307631da7a9b37c1b217e5dc54bda3d3fd"
       }
     },
     {
@@ -2486,8 +2486,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it. The event-name claim cites the FirebaseAnalytics page.",
-        "pin": "fbfa0f9ea5ad1e99b54d5fefa0885236033dea26bbba6bf7332075b31682d4b2"
+        "note": "research.json lists the FirebaseAnalytics page, not FirebaseAnalytics.Event, and holds no claim from the latter.",
+        "pin": "3d649e6becfde2304aca15c5211e2a36ca20551d7d8ef2c5144418e25f48b015"
       }
     },
     {
@@ -2496,8 +2496,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reason's evidence checks out: research.json lists no such source and holds no claim from it, and no rule or part of the artifact draws on it. The media features cite MDN.",
-        "pin": "6976610e0b332869fa645131cbbcb0b06f59b2f4d4ed968d053839ba95c11579"
+        "note": "research.json lists no Media Queries Level 5 source and holds no claim from it; the media features cite MDN.",
+        "pin": "527600bb175249c7fec3edc07af2c746ee3bfe76cb5d5e9dbae7c636a73f9e24"
       }
     },
     {
@@ -2507,7 +2507,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json holds none of the cited claim ids and no GOV.UK claim that its template hides empty fields; keeping the line in the source, as the RFC Editor case shows, is carried by inapplicable-section-stated-not-omitted and how-to-keep-the-rules.",
-        "pin": "b06afa07ee7bbff288cbfb4382bfcdbf9250a2d007f791e00f8db301f569d498"
+        "pin": "ee4531866bd73f8235a307a3aa52a477dedafb1c2a1c0df3b65d7a7b851a9ffc"
       }
     },
     {
@@ -2517,7 +2517,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json holds no OASIS claim; the unique name a test can cite is carried by behavioral-requirements-named on act-required-items and qa-test-assertion-derived-from-requirements.",
-        "pin": "c2e0b0c03506ef328e763cfcc5abbd05a0a31c41a832d07993cfc4f0901a4850"
+        "pin": "4c7950159dfaaa09d79e1090f7750eb9d170f84b3e0e2a747b21f428b4a74134"
       }
     },
     {
@@ -2527,7 +2527,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json holds no OASIS claim; behavioral-requirements-named's SHOULD rests on act-required-items and qa-test-assertion-derived-from-requirements.",
-        "pin": "208ebb1fac33aec5ec94160a3d14e3815317e4760de8e3f696d941934f6f8f92"
+        "pin": "dace87717d8169f707239135d55c65cc816279527c6333f1f22a96e44e43981d"
       }
     },
     {
@@ -2537,7 +2537,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "It records the guideline's own process (an owner's open question on a routed rule); per-platform sizes are carried by per-platform-target-sizes.",
-        "pin": "b19001ec20d4be8eac55fd6391acb35bc3d3b3b3a314981ef952aae0757c734a"
+        "pin": "5fbec7fb8b661b1c3878ffe26ae5ba3f526769c6b3ed5c4e963f65f5cd2b7b3f"
       }
     },
     {
@@ -2547,7 +2547,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json's verdict for template-carries-test-vectors is unsupported and no claim asks a proposal template to carry a test-assertion section.",
-        "pin": "21dfc85926c408f8c661fc8e3ffe0af37df81fc3deb6e5d95a98b2ae77ae54ee"
+        "pin": "1ffcebbd5f4ff24009c3f2ed5b2296d5255637ef404a7454a183dcc3b47df70f"
       }
     },
     {
@@ -2557,7 +2557,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "It records the guideline's own process (an owner's open question on a routed rule); the practice is carried by deep-links-use-verified-https-links.",
-        "pin": "b158e7d652f930e511ad45fe576761a1641b27e6c8f642cd7ff72f6a2237d62a"
+        "pin": "d8f0821128ee9fa6513a3a45dff1c7a851c39b3afaaa5fb1fc4a3d4f85fa3a22"
       }
     },
     {
@@ -2567,7 +2567,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "It records the guideline's own process, and firebase-event-name-chars refutes dotted names; the practice is carried by the two analytics-event-names rules.",
-        "pin": "e85abbb4a85896bf56b7a772712db26ccc237f165b16230ccb08ad00aacbe991"
+        "pin": "d410dde725ad29e987bc4e795c3553eb5fadf53bf1a37b6a87b993c8aec50d62"
       }
     },
     {
@@ -2577,7 +2577,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "It records the guideline's own process, and research.json's limitations record that no outside source speaks to approval fields (verdict unsupported).",
-        "pin": "9706668876b5835464c90c547a5b57c2eaced102723ad72da28517118f8e51cc"
+        "pin": "aacef19ed606b2636ad11bda7fb1bae8015d8f862452323256b6bba045da3f5b"
       }
     },
     {
@@ -2587,7 +2587,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json holds no OASIS or RFC 9562 claim and its limitations record that no source speaks to the compliance link form (verdict unsupported).",
-        "pin": "a81dddf677d546b4b0e9b42a9935c519cb15bf3910b1a4c258355a82064c4096"
+        "pin": "415113c99c78568b195f8540120afb073a49e96095d68253a0da8baefcd1645e"
       }
     },
     {
@@ -2597,7 +2597,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json's limitations record that no source speaks to the compliance link form, whose verdict is unsupported.",
-        "pin": "d87c3c57b95b226bdb06986333e3472878ce85979ca764813ca289d50794ae8f"
+        "pin": "e6c5d6890b07eabff21c4a730b2a6dc20a6f5d12b25e5399a8031c9ff518871d"
       }
     },
     {
@@ -2607,7 +2607,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "research.json's limitations record that no source speaks to a type field (if-type-field unsupported), and it holds no JSON Schema const claim.",
-        "pin": "c192f1369f331fd939d13dcce6246c3206a673699b0b6d40345ad30467d72667"
+        "pin": "5ca1948eb3afdd25c016d7ab335f621eae8fd61672062952a993241d13857e0f"
       }
     },
     {
@@ -2617,7 +2617,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "if-section-order is now the team's slot and no claim makes Privacy optional; tmpl-privacy-fields' SHOULD rests on apple-collect-definition and play-encryption-in-transit.",
-        "pin": "4acd994e63461d6915c1af3306df7ba1bed63f54a3c3d18df90014381ed5ffea"
+        "pin": "f0ab4fbde0736e670f70ca48f2e483de1486d143976bc14ad7a8c8985f051d60"
       }
     },
     {
@@ -2627,7 +2627,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "None of the named claims (hig-reduce-motion through mdn-prefers-contrast) nor any other research claim gives Accessibility Options a table layout, so the Option, Behavior form is unsupported and, as with tmpl-states-table and tmpl-localization-table, no rule should fix it; the four options with Dynamic Type on Apple platforms stay at SHOULD in tmpl-accessibility-options and its build line.",
-        "pin": "2111991c77f4b9ac8701b1ee0027c05ac6b6036d06c8544f70954d6c5a718e34"
+        "pin": "c3388cf57baac844650ffedd7c23a87cbf62a66e5cca6dc83dcc3244d0063578"
       }
     },
     {
@@ -2637,7 +2637,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "Only the `| Option | Behavior |` table form is dropped, and no research claim supports a layout for the section; tmpl-accessibility-options keeps at SHOULD every option with its meaning (motion disableable unless essential, higher-contrast scheme, more than colour, Dynamic Type on Apple platforms) and the web media features, citing the hig-/mdn-/wcag- ids that replace the base's claim ids.",
-        "pin": "da88ad29eae5a12a8ec1b9f4cfb864563acef3cc723357acf68633c53284e738"
+        "pin": "0999d03709b2531beccbf66331e3cb52a37a724b89edb627446282bb9bb66f31"
       }
     }
   ]
