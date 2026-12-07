@@ -191,10 +191,6 @@
       }
     },
     {
-      "sentence": "`standard-one-source-per-topic`: the topic is written once, in one folder",
-      "to": "standard-one-source-per-topic"
-    },
-    {
       "sentence": "`standard-link-detail-not-copy`: detailed guidance lives in the artifact that owns it and is linked, not copied",
       "to": "standard-link-detail-not-copy",
       "judged": {
@@ -650,39 +646,6 @@
       }
     },
     {
-      "sentence": "Vale: [metric](https://vale.sh/docs/checks/metric), [occurrence](https://vale.sh/docs/checks/occurrence), [script](https://vale.sh/docs/checks/script)",
-      "to": [
-        "rationale",
-        "references"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Vale's metric and occurrence checks are kept in the rationale, but the Vale `script` check is lost: no rule or part of this artifact carries it (References lists only Vale styles).",
-        "pin": "897ff25d6bffa67dade63297faf36c2027312c54ca5eba0b6f74c93d8af3a666"
-      }
-    },
-    {
-      "sentence": "JSON Schema: [object](https://json-schema.org/understanding-json-schema/reference/object), [const](https://json-schema.org/understanding-json-schema/reference/const)",
-      "to": "references",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "JSON Schema's object page is kept in References, but the `const` page is lost: no rule or part of this artifact carries `const` (enum stands in its place).",
-        "pin": "bb427bf0d603d76c6fcef20835bedb79174aee26995c6316d6798eba24f176e8"
-      }
-    },
-    {
-      "sentence": "[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) and [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), Anthropic",
-      "to": "references",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Effective context engineering is kept in References, but Building effective agents is lost: no rule or part of this artifact carries it.",
-        "pin": "458f0d18c63debe3ad7aafe18e14e286038ed8ceddffeee7bee9a6cdcfc334f5"
-      }
-    },
-    {
       "sentence": "[How Claude remembers your project](https://code.claude.com/docs/en/memory) and [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices), Anthropic",
       "to": [
         "references",
@@ -1125,6 +1088,146 @@
         "note": "The reviewer part and pf-format-checks-tool-enforced keep a decidable check left to prose or the reviewer and text spent on a tool's job.",
         "pin": "524d621ecce2e3b417993f11388a194eb41a951cbb58512ecf9d104e0d7c4bf4"
       }
+    },
+    {
+      "sentence": "The Change History was checked for being last, for its four columns, for a row per version, for a date on each row and for newest-first order",
+      "to": [
+        "a-complete-review-must-establish",
+        "rationale",
+        "what-a-reviewer-looks-for"
+      ],
+      "follows": "pf-change-history",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the pf-change-history prior quote: a row per version, a date on each row and newest-first order, which pf-history-row-per-version, pf-history-dated, pf-history-newest-first and the review bar carry.",
+        "pin": "fec07ad3b1f61e478dc309c9fe30e018ce98015643418855e405b92f1d108291"
+      }
+    },
+    {
+      "sentence": "For a roled principle: the role of every part, the unroled intro and history, every rule's name, keyword and citation, the absence of `routes` and `hosts/`, the placement of `rationale` and `references`, and the four skills' names and routes were checked",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "follows": [
+        "roles-vocabulary",
+        "roles-every-part-roled",
+        "roles-four-skills",
+        "roles-principle-routing",
+        "roles-principle-skill-names",
+        "standard-research-cited"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the prior quotes: the unroled intro and history and the placement of rationale and references, which roles-intro-history-unroled, roles-rationale-references-linked and the review bar's roled line carry.",
+        "pin": "37bff6497647c4787bac22f65b32ce614f803ae9625ef8c940c0da91a675074d"
+      }
+    },
+    {
+      "sentence": "Write the H1 as the frontmatter `title`, word for word, and use no other level-1 heading anywhere in the body.",
+      "to": [
+        "pf-single-title",
+        "how-to-keep-the-rules",
+        "a-build-must-establish"
+      ],
+      "follows": "pf-title-heading",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the pf-title-heading prior quote: no other level-1 heading anywhere in the body, which pf-single-title carries.",
+        "pin": "7302111e8f4a7bb33b7d0f4cc673a196fd081fa11575978409a596593e96d81a"
+      }
+    },
+    {
+      "sentence": "For a roled principle, give every part but the intro and the history one role with `cookr roles set`, then run `cookr roles check` to confirm the census and the four skills.",
+      "to": [
+        "how-to-keep-the-rules"
+      ],
+      "follows": "roles-four-skills",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the roles-four-skills prior quote: roling every part but the intro and history with cookr roles set and confirming the census with cookr roles check, which how-to-keep-the-rules, standard-roled-parts and roles-intro-history-unroled carry.",
+        "pin": "212a44c2a0dd7bc5329a1633c8b3f637ab8c8d1870c3271fa89415f1ab5c84d1"
+      }
+    },
+    {
+      "sentence": "**standard-roled-parts**: A principle the cookbook adds or rewrites SHOULD give each part a role, so it compiles to a builder, a reviewer and their two verifiers, each skill loading only the parts its task needs. (claims: evaluator-optimizer, skills-lighter-than-always-loaded, agentskills-progressive-disclosure)",
+      "to": [
+        "standard-roled-parts",
+        "rationale"
+      ],
+      "follows": "roles-four-skills",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the roles-four-skills prior quote: an added or rewritten principle SHOULD give each part a role and each skill loads only the parts its task needs, which standard-roled-parts carries.",
+        "pin": "7ce96f55fc5a7f65b74e96699a5b93bbdb5c2a6b2b111a44687aa3ab10d3652b"
+      }
+    },
+    {
+      "sentence": "A body past ~50 lines, or principles whose always-loaded total is not weighed against the hosts' limits",
+      "to": [
+        "pf-always-loaded-budget",
+        "what-a-reviewer-looks-for"
+      ],
+      "follows": "pf-brevity",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the pf-brevity prior quote: weighing the always-loaded total against the hosts' limits, which pf-always-loaded-budget and the reviewer part carry.",
+        "pin": "44390750172f5d345a86d2d543ef600bcf017858c3b40bb7b7ebc046abb762a8"
+      }
+    },
+    {
+      "sentence": "A Change History that is not last, lacks the Version, Date, Author and Summary columns, skips a version, lacks a date, or lists the oldest first",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "rationale",
+        "a-complete-review-must-establish"
+      ],
+      "follows": "pf-change-history",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the pf-change-history prior quote: a skipped version, a missing date and oldest first, which pf-history-row-per-version, pf-history-dated, pf-history-newest-first and the reviewer part carry.",
+        "pin": "0d9e70e23e8e6684dfa0f41f0a5d2a089204b318ca792964e6da44bb917d2f11"
+      }
+    },
+    {
+      "sentence": "Research missing from the principle's `research/` folder, or a named rule that cites no claim",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "rationale"
+      ],
+      "follows": "standard-research-cited",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the standard-research-cited prior quote: research missing from research/, which standard-research-kept and the reviewer part carry.",
+        "pin": "77538259d039dcd07865e0de29bdeabe3523eafff99d6719e7518017a52d0ab6"
+      }
+    },
+    {
+      "sentence": "In a roled principle: a part with no role or an unknown role, an intro or history that carries one, a rule bullet that is not `- **kebab-name**: …` with an RFC 2119 keyword, a rule with no claim cited, `routes` or `hosts/` set, `rationale` or `references` placed in a SKILL.md, or skill names and routes that differ from the ones the rules give",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "rationale"
+      ],
+      "follows": [
+        "roles-vocabulary",
+        "roles-every-part-roled",
+        "roles-principle-routing",
+        "roles-principle-skill-names",
+        "standard-research-cited"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the prior quotes: an intro or history carrying a role and rationale or references placed in a SKILL.md, which roles-intro-history-unroled, roles-rationale-references-linked and the reviewer part carry.",
+        "pin": "ace27a5ab0f5bc63ce707ea07be81fc9e2d4d294446291e4454371b7f91035f0"
+      }
     }
   ],
   "follows": [
@@ -1294,68 +1397,6 @@
       }
     },
     {
-      "sentence": "The Change History was checked for being last, for its four columns, for a row per version, for a date on each row and for newest-first order",
-      "follows": "pf-change-history",
-      "reason": "replaced: contradicted; keepachangelog-entry-per-version and markdownlint-md043-required-headings support a change history under a required heading, and no claim fixes its position or its Version, Date, Author and Summary columns",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the pf-change-history prior quote: a row per version, a date on each row and newest-first order, which pf-history-row-per-version, pf-history-dated, pf-history-newest-first and the review bar carry.",
-        "pin": "fec07ad3b1f61e478dc309c9fe30e018ce98015643418855e405b92f1d108291"
-      }
-    },
-    {
-      "sentence": "For a roled principle: the role of every part, the unroled intro and history, every rule's name, keyword and citation, the absence of `routes` and `hosts/`, the placement of `rationale` and `references`, and the four skills' names and routes were checked",
-      "follows": [
-        "roles-vocabulary",
-        "roles-every-part-roled",
-        "roles-four-skills",
-        "roles-principle-routing",
-        "roles-principle-skill-names",
-        "standard-research-cited"
-      ],
-      "reason": "returned: research.json's verdict for it is unsupported, its only claim being roles-vocabulary-prior, so it is left out; it is the cookbook's own role mechanics, which no claim addresses; returned: research.json's verdict for it is unsupported, its only claim being roles-every-part-roled-prior, so it is left out; it is the cookbook's own role mechanics, which no claim addresses; returned: research.json's verdict for it is unsupported, its only claim being roles-four-skills-prior, so it is left out; it is the cookbook's own role mechanics, which no claim addresses; returned: research.json's verdict for it is unsupported, its only claim being roles-principle-routing-prior, so it is left out; it is the cookbook's own role mechanics, which no claim addresses; replaced: skills-consistent-naming supports one consistent naming pattern, not the fixed names `principle-t` and `reviewing-principle-t`; returned: research.json's verdict for it is unsupported, its only claim being standard-research-cited-prior, so it is left out; the per-recommendation evidence standards were unreadable (research.json limitations)",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the prior quotes: the unroled intro and history and the placement of rationale and references, which roles-intro-history-unroled, roles-rationale-references-linked and the review bar's roled line carry.",
-        "pin": "37bff6497647c4787bac22f65b32ce614f803ae9625ef8c940c0da91a675074d"
-      }
-    },
-    {
-      "sentence": "Write the H1 as the frontmatter `title`, word for word, and use no other level-1 heading anywhere in the body.",
-      "follows": "pf-title-heading",
-      "reason": "replaced: contradicted by markdownlint-md025-front-matter-title, markdownlint-md025-single-title and google-unique-h1; no claim asks for an H1 repeating the front-matter title, so pf-single-title asks for one title, a front-matter title counted as the H1",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the pf-title-heading prior quote: no other level-1 heading anywhere in the body, which pf-single-title carries.",
-        "pin": "7302111e8f4a7bb33b7d0f4cc673a196fd081fa11575978409a596593e96d81a"
-      }
-    },
-    {
-      "sentence": "For a roled principle, give every part but the intro and the history one role with `cookr roles set`, then run `cookr roles check` to confirm the census and the four skills.",
-      "follows": "roles-four-skills",
-      "reason": "returned: research.json's verdict for it is unsupported, its only claim being roles-four-skills-prior, so it is left out; it is the cookbook's own role mechanics, which no claim addresses",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the roles-four-skills prior quote: roling every part but the intro and history with cookr roles set and confirming the census with cookr roles check, which how-to-keep-the-rules, standard-roled-parts and roles-intro-history-unroled carry.",
-        "pin": "212a44c2a0dd7bc5329a1633c8b3f637ab8c8d1870c3271fa89415f1ab5c84d1"
-      }
-    },
-    {
-      "sentence": "`pf-change-history`, `pf-history-row-per-version`, `pf-history-dated`, `pf-history-newest-first`: `pf-change-history` is kept as written for the owner to decide; Keep a Changelog recommends an entry for every version, each dated, the latest first, and MD043 can require a final `## Change History` heading.",
-      "follows": "pf-change-history",
-      "reason": "replaced: contradicted; keepachangelog-entry-per-version and markdownlint-md043-required-headings support a change history under a required heading, and no claim fixes its position or its Version, Date, Author and Summary columns",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the pf-change-history prior quote: Keep a Changelog's entry per version, dated, latest first and MD043 requiring the heading, which the rationale's change-history bullet carries.",
-        "pin": "4707ca69664fc0209e69af7659041ec59d91bd1110e71e3adaa93073069eae56"
-      }
-    },
-    {
       "sentence": "They are the cookbook's own role mechanics, and no outside source bears on them.",
       "follows": [
         "roles-vocabulary",
@@ -1372,17 +1413,6 @@
       }
     },
     {
-      "sentence": "**standard-roled-parts**: A principle the cookbook adds or rewrites SHOULD give each part a role, so it compiles to a builder, a reviewer and their two verifiers, each skill loading only the parts its task needs. (claims: evaluator-optimizer, skills-lighter-than-always-loaded, agentskills-progressive-disclosure)",
-      "follows": "roles-four-skills",
-      "reason": "returned: research.json's verdict for it is unsupported, its only claim being roles-four-skills-prior, so it is left out; it is the cookbook's own role mechanics, which no claim addresses",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the roles-four-skills prior quote: an added or rewritten principle SHOULD give each part a role and each skill loads only the parts its task needs, which standard-roled-parts carries.",
-        "pin": "7ce96f55fc5a7f65b74e96699a5b93bbdb5c2a6b2b111a44687aa3ab10d3652b"
-      }
-    },
-    {
       "sentence": "A body that does not open with the statement, or a statement that is not the core idea or runs well past the typical one to three sentences",
       "follows": "pf-statement",
       "reason": "replaced: contradicted; pf-statement is rewritten from ms-lead-with-most-important, nng-most-important-first-two-paragraphs and google-heading-followed-by-content, and no claim fixes the statement's length",
@@ -1391,56 +1421,6 @@
         "verdict": "pass",
         "note": "The prior quote holds the statement directly after the H1 as the core idea in typically 1-3 sentences; the sentence says no more.",
         "pin": "18f9576bf36ed87fe9f5672d9784a7d9c1acd4da1540ce7931763508a3e15fdf"
-      }
-    },
-    {
-      "sentence": "A body past ~50 lines, or principles whose always-loaded total is not weighed against the hosts' limits",
-      "follows": "pf-brevity",
-      "reason": "returned as the slot principle-body-line-cap: no claim fixes a ~50-line cap (ms-be-brief, claude-md-under-200-lines, humanlayer-under-300-lines and skills-body-under-500-lines give other budgets), so pf-brevity names the slot",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the pf-brevity prior quote: weighing the always-loaded total against the hosts' limits, which pf-always-loaded-budget and the reviewer part carry.",
-        "pin": "44390750172f5d345a86d2d543ef600bcf017858c3b40bb7b7ebc046abb762a8"
-      }
-    },
-    {
-      "sentence": "A Change History that is not last, lacks the Version, Date, Author and Summary columns, skips a version, lacks a date, or lists the oldest first",
-      "follows": "pf-change-history",
-      "reason": "replaced: contradicted; keepachangelog-entry-per-version and markdownlint-md043-required-headings support a change history under a required heading, and no claim fixes its position or its Version, Date, Author and Summary columns",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the pf-change-history prior quote: a skipped version, a missing date and oldest first, which pf-history-row-per-version, pf-history-dated, pf-history-newest-first and the reviewer part carry.",
-        "pin": "0d9e70e23e8e6684dfa0f41f0a5d2a089204b318ca792964e6da44bb917d2f11"
-      }
-    },
-    {
-      "sentence": "Research missing from the principle's `research/` folder, or a named rule that cites no claim",
-      "follows": "standard-research-cited",
-      "reason": "returned: research.json's verdict for it is unsupported, its only claim being standard-research-cited-prior, so it is left out; the per-recommendation evidence standards were unreadable (research.json limitations)",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the standard-research-cited prior quote: research missing from research/, which standard-research-kept and the reviewer part carry.",
-        "pin": "77538259d039dcd07865e0de29bdeabe3523eafff99d6719e7518017a52d0ab6"
-      }
-    },
-    {
-      "sentence": "In a roled principle: a part with no role or an unknown role, an intro or history that carries one, a rule bullet that is not `- **kebab-name**: …` with an RFC 2119 keyword, a rule with no claim cited, `routes` or `hosts/` set, `rationale` or `references` placed in a SKILL.md, or skill names and routes that differ from the ones the rules give",
-      "follows": [
-        "roles-vocabulary",
-        "roles-every-part-roled",
-        "roles-principle-routing",
-        "roles-principle-skill-names",
-        "standard-research-cited"
-      ],
-      "reason": "returned: research.json's verdict for it is unsupported, its only claim being roles-vocabulary-prior, so it is left out; it is the cookbook's own role mechanics, which no claim addresses; returned: research.json's verdict for it is unsupported, its only claim being roles-every-part-roled-prior, so it is left out; it is the cookbook's own role mechanics, which no claim addresses; returned: research.json's verdict for it is unsupported, its only claim being roles-principle-routing-prior, so it is left out; it is the cookbook's own role mechanics, which no claim addresses; replaced: skills-consistent-naming supports one consistent naming pattern, not the fixed names `principle-t` and `reviewing-principle-t`; returned: research.json's verdict for it is unsupported, its only claim being standard-research-cited-prior, so it is left out; the per-recommendation evidence standards were unreadable (research.json limitations)",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the prior quotes: an intro or history carrying a role and rationale or references placed in a SKILL.md, which roles-intro-history-unroled, roles-rationale-references-linked and the reviewer part carry.",
-        "pin": "ace27a5ab0f5bc63ce707ea07be81fc9e2d4d294446291e4454371b7f91035f0"
       }
     }
   ],
@@ -1693,6 +1673,46 @@
         "verdict": "pass",
         "note": "True: Microsoft's Scannable content page is not among the sources; Top 10 tips and Lists are in References.",
         "pin": "499b493c8f76f617c8a42c839118380c2d962f50709739cd5fe0f0f044ef41fb"
+      }
+    },
+    {
+      "sentence": "`pf-change-history`, `pf-history-row-per-version`, `pf-history-dated`, `pf-history-newest-first`: `pf-change-history` is kept as written for the owner to decide; Keep a Changelog recommends an entry for every version, each dated, the latest first, and MD043 can require a final `## Change History` heading.",
+      "reason": "Describes the prior run's process, not a practice: `pf-change-history` \"kept as written for the owner to decide\" no longer holds, since research.json's verdict on it is contradicted and the routing replaced it from keepachangelog-entry-per-version, keepachangelog-date-displayed and markdownlint-md043-required-headings. The practice the sentence reports is carried, not dropped: pf-history-row-per-version (keepachangelog-entry-per-version), pf-history-dated (keepachangelog-date-displayed), pf-history-newest-first (keepachangelog-latest-first), pf-change-history (markdownlint-md043-required-headings: a history under a required heading) and the rationale's change-history bullet. Its \"final\" heading is answered, not carried as a rule: no claim fixes the history's position (markdownlint-md043-required-headings checks a required list of headings, not their order at the end), and the rationale's change-history bullet now says no source fixes its place last in the file.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the pf-change-history prior quote: Keep a Changelog's entry per version, dated, latest first and MD043 requiring the heading, which the rationale's change-history bullet carries.",
+        "pin": "4707ca69664fc0209e69af7659041ec59d91bd1110e71e3adaa93073069eae56"
+      }
+    },
+    {
+      "sentence": "Vale: [metric](https://vale.sh/docs/checks/metric), [occurrence](https://vale.sh/docs/checks/occurrence), [script](https://vale.sh/docs/checks/script)",
+      "reason": "Its Vale `script` link is unsupported by the research: research.json's 27 `sources` name only Vale's styles page (https://docs.vale.sh/topics/styles), and no claim of research.json rests on the `script` check (the Vale claims are vale-occurrence, vale-metric and vale-existence), so no rule or part of the topic should cite it as a source. The rest is carried: the metric and occurrence checks by pf-format-checks-tool-enforced (vale-metric, vale-occurrence) and the rationale's tool-checks bullet, and Vale as a source by References.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Vale's metric and occurrence checks are kept in the rationale, but the Vale `script` check is lost: no rule or part of this artifact carries it (References lists only Vale styles).",
+        "pin": "897ff25d6bffa67dade63297faf36c2027312c54ca5eba0b6f74c93d8af3a666"
+      }
+    },
+    {
+      "sentence": "JSON Schema: [object](https://json-schema.org/understanding-json-schema/reference/object), [const](https://json-schema.org/understanding-json-schema/reference/const)",
+      "reason": "Its JSON Schema `const` link is unsupported by the research: research.json's 27 `sources` name only JSON Schema's object and enum pages, and no claim of research.json rests on `const` (a field's fixed values are checked by json-schema-enum), so no rule or part of the topic should cite it as a source. The object page is carried in References and by pf-format-checks-tool-enforced (json-schema-required, json-schema-no-additional-properties).",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "JSON Schema's object page is kept in References, but the `const` page is lost: no rule or part of this artifact carries `const` (enum stands in its place).",
+        "pin": "bb427bf0d603d76c6fcef20835bedb79174aee26995c6316d6798eba24f176e8"
+      }
+    },
+    {
+      "sentence": "[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) and [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), Anthropic",
+      "reason": "Its \"Building effective agents\" link is unsupported by the research: research.json's 27 `sources` do not name https://www.anthropic.com/engineering/building-effective-agents and no claim of research.json rests on it (the base's evaluator-optimizer claim is not among research.json's claims; standard-roled-parts now rests on skills-progressive-disclosure, skills-metadata-at-startup and claude-md-skills-load-on-demand), so no rule or part of the topic should cite it as a source. \"Effective context engineering for AI agents\" is carried in References.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Effective context engineering is kept in References, but Building effective agents is lost: no rule or part of this artifact carries it.",
+        "pin": "458f0d18c63debe3ad7aafe18e14e286038ed8ceddffeee7bee9a6cdcfc334f5"
       }
     }
   ],

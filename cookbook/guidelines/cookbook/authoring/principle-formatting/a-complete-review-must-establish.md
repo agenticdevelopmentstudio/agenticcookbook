@@ -15,6 +15,6 @@ This part is informative: it lists what a complete review of a principle covers.
 - The change history was checked for a required heading, an entry per version, a date on each entry and newest-first order
 - Each format check was checked for a tool that decides it, any left to prose or review, or copied into the text as a linter's job, was reported, and each exceptionless requirement was checked for enforcement outside the text
 - The principle's `research/` folder was checked for being present
-- For a roled principle: the role of every part but the intro and the change history, the unroled intro and change history, every rule's name and keyword, the placement of `rationale` and `references`, and the skills' names for one consistent pattern were checked
+- For a roled principle: the role of every part but the intro and the change history, the unroled intro and change history, every rule's name and keyword, the placement of `rationale` and `references`, and the four skills' names for one consistent pattern were checked
 - Each finding names the rule it breaks
 
