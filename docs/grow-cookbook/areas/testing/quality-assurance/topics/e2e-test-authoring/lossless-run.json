@@ -1,0 +1,1492 @@
+{
+  "folder": "cookbook/guidelines/testing/quality-assurance/e2e-test-authoring",
+  "base": "f7736c6943a7d03f4426f4cf02638d12b705ddf8",
+  "draft": false,
+  "copies": [],
+  "checked": 237,
+  "missing": [
+    "`e2e-isolate-test-state`: each test passes when run alone and relies on no state another test left.",
+    "`hermetic-specs-mock-the-api`: each hermetic spec stubs its network responses through the tool's interception API or a test double.",
+    "It does not cover whether E2E runs at all and which journeys it covers, which belong to the testing workflow; which E2E tool a TypeScript project uses, which belongs to comprehensive unit testing; how many E2E tests a suite holds, which belongs to the test pyramid; the properties every good test has, which belong to properties of good tests; preventing flaky tests of every kind, which belongs to flaky test prevention; contracts between services, which belong to contract testing; preview environments, which belong to ephemeral preview environments; quarantining a flaky test, which belongs to flaky test quarantine; or classifying a failed test, which belongs to test failure triage.",
+    "Playwright's API reference says never to wait for timeout, because tests that wait for time are inherently flaky, and Fowler says never to use bare sleeps; those two sources are why the fixed-wait rule is a MUST NOT.",
+    "Espresso is the one platform that requires a mechanism: its documentation says each long-running operation it does not know of must be registered as an idling resource, which is why that rule alone among the waiting rules is a MUST.",
+    "Playwright, Cypress, Selenium and Fowler all ask for isolation in recommending words (\"should\", \"do not\"), and the claims on browser contexts and fixtures were refuted in part, so the isolation rules are SHOULD. [adc.guideline.testing.properties-of-good-tests](cookbook:e5af9ba5-f484-40c3-9738-470090f5241c) states isolation and determinism as MUST, and [adc.guideline.testing.flaky-test-prevention](cookbook:05d00147-5c49-42d8-bdbd-cf8fd7dc2379) states as MUST NOT that tests share mutable state, depend on execution order or have their flakiness ignored; this guideline's research supports SHOULD for the E2E forms of those rules (`write-deterministic-specs`, `e2e-isolate-test-state`, `e2e-no-shared-test-data` and `e2e-fix-flaky-tests`), and does not settle which strength the cookbook holds.",
+    "Recording a trace for CI failures is Playwright's best-practice advice, a recommendation from one tool owner, so it is a SHOULD.",
+    "The locator rules are SHOULD, or MAY, for reasons that differ by rule.",
+    "`e2e-test-what-the-user-sees`, `e2e-avoid-dom-structure-locators`, `e2e-prefer-unique-id-to-css-to-xpath` and `e2e-scope-automation-id-by-container` cite no claim the second check refuted; they are SHOULD because their sources recommend rather than require: Playwright says tests \"should verify\" what the end user sees and calls CSS and XPath \"not recommended\" because the DOM changes, Fowler and Kent C.",
+    "Role locators find elements by their explicit and implicit accessibility attributes, in Playwright's `getByRole`, and Testing Library makes its role queries the top preference for just about everything; WAI-ARIA is cited only for what the accessibility tree and the accessible name are.",
+    "`e2e-locate-by-test-id` is a MAY: it cites `pg-apple-accessibility-identifier`, refuted in part, and the sources disagree on where test ids rank, Playwright calling them the most resilient way of testing and Testing Library recommending them only where no role or text match fits.",
+    "Which comes first is the owner's decision, so the rules prefer user-facing attributes and test ids alike to structural locators and rank neither above the other.",
+    "`e2e-compose-finders-over-semantics-tree` is a MAY because Android's documentation describes Compose's finders without prescribing them, and its claim was refuted in part.",
+    "It calls real-server tests great for the critical paths of an application and helpful around the happy path of a feature, and it lists, as a downside of stubbing, that there is no guarantee the stubbed responses match the actual data the server sends.",
+    "That rule is a SHOULD because Cypress writes \"typically\" and two of its claims were refuted in part; how many real-server specs a suite keeps belongs to the test pyramid and to the owner.",
+    "GitHub Actions passes no secrets, other than `GITHUB_TOKEN`, to the runner when a workflow is triggered from a forked repository, which is the reason a suite on GitHub Actions may gate a live spec that needs them; the claim covers GitHub Actions only.",
+    "Keeping credentials out of the repository is a MUST because OWASP ASVS 2.10.4 requires that passwords, secrets and API keys not be included in source code or stored in source repositories; fixtures, comments and mocked responses are all in the repository.",
+    "The rule keeps its prior name, `no-credentials-or-real-user-data`, because rule names stay stable, but its real-user-data half is now `e2e-synthetic-data-not-real-user-data`, at SHOULD: it rests on the ICO's data-minimisation guidance, which does not name testing, and on Thoughtworks' Hold on production data in test environments, not on a test-specific requirement.",
+    "Playwright and Cypress pass secrets in from environment variables and git-ignore stored auth state and env files, in recommending words, so those rules are SHOULD; GitHub's advice to be careful that secrets are not printed in a workflow's log, and Cypress's to keep sensitive data out of a `cy.session` id because its Command Log shows that id, are recommendations too.",
+    "OWASP's Secrets Management Cheat Sheet lists creating standard test secrets, used universally across the organisation, among its general approaches to detecting secrets, community guidance that is not a test requirement, so that rule is a MAY.",
+    "Its advice to separate production and development secrets says only \"consider\", so that rule is a MAY too.",
+    "Page objects that make no assertions come from Selenium, which says they never should, and from Fowler, who states it as his preference and accepts assertions that check a page's invariants; the rule keeps that exception, and it is a SHOULD because Fowler's claim was refuted in part.",
+    "The rule `rationale-names-what-makes-assertion-correct` keeps its prior text, which makes an untraced rationale a fail; no source makes it one, and whether it stays a MUST or becomes a SHOULD is the owner's decision.",
+    "Several other questions are the owner's and are left open here: whether a test id may be a first-choice locator, since Playwright calls test ids the most resilient way of testing while Testing Library recommends them only when no role or text match fits; whether hermetic is the default for every spec and how many live specs a suite keeps; how live specs are selected and gated; whether CI retries are allowed for E2E specs and how many; whether keeping real user data out of a change is a MUST; and whether page objects are recommended, allowed or left to the team, since Cypress lists sharing page objects as an anti-pattern while Selenium and Playwright's fixture guide build on them.",
+    "OWASP, *Application Security Verification Standard 4.0.3*, requirement 2.10.4, and *Secrets Management Cheat Sheet*: https://raw.githubusercontent.com/OWASP/ASVS/v4.0.3/4.0/en/0x11-V2-Authentication.md, https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+    "**e2e-locators-user-facing-first**: A spec SHOULD locate an element by a user-facing attribute, such as its role and accessible name, its label or its text, or by an explicit contract, such as a test id, in preference to a locator that depends on the DOM structure. (claims: pg-pw-prioritize-user-facing, pg-pw-getbyrole, pg-tl-byrole-top, pg-pw-testid-resilient, ks-wdio-role-selector, pg-aria-accessibility-tree, pg-aria-accessible-name, pg-pw-css-xpath-not-recommended)",
+    "**e2e-locate-by-test-id**: A spec MAY locate an element by a test id: a `data-*` attribute on the web, UIKit's `accessibilityIdentifier` or an AutomationId in Windows UI Automation. (claims: pg-pw-testid-resilient, pg-tl-testid-last, ks-cy-data-attributes, pg-apple-accessibility-identifier, pg-ms-automationid)",
+    "**hermetic-specs-mock-the-api**: A hermetic spec SHOULD guarantee the responses it needs by stubbing the network through the test tool's interception API, such as route mocks or HAR replay, or through a test double. (claims: bp-pw-use-network-api, ks-pw-mock-api, ks-pw-har-replay, ks-cy-stub-majority, ks-se-eliminate-external-services, pg-android-espresso-intents-hermetic, ev-fowler-test-double-remote)",
+    "**no-credentials-or-real-user-data**: A change to E2E specs MUST NOT contain credentials, tokens or API keys: not in fixtures, not in comments, not in mocked responses. (claim: bp-asvs-no-secrets-in-repo)",
+    "**e2e-account-per-worker**: Tests that change server-side state SHOULD use one test account per parallel worker. (claim: ks-pw-account-per-worker)",
+    "**e2e-do-not-repeat-lower-level-assertions**: An E2E spec SHOULD NOT re-test the conditional logic and edge cases that lower-level tests already cover. (claim: ev-vocke-no-retest-lower-level)",
+    "A rationale that argues the assertion is sensible, without citing what makes it correct, is a fail. (claim: rationale-names-what-makes-assertion-correct-prior)",
+    "Checks that locators use a user-facing attribute or a test id rather than the DOM structure, with no ranking between the two, that an AutomationId is scoped by its container, and that no locator is a CSS or XPath path through the DOM.",
+    "Checks that hermetic specs stub the network through the tool's interception API or a test double, that no spec exercises a third party the team does not control, that the suite stubs the network in the main alongside true end-to-end specs against the real server, that live specs run against a stable environment, and that on GitHub Actions a live spec needing secrets is gated from fork-triggered workflows where the team does so.",
+    "Testing Library's `find*` queries wait for an element that may not be there yet.",
+    "Playwright's `page.route` and `routeFromHAR`, Cypress's `cy.intercept` stubs, Espresso-Intents and a test double for remote services all guarantee the response the spec needs."
+  ],
+  "failures": [
+    {
+      "sentence": "`e2e-synthetic-data-not-real-user-data`: fixtures, comments and mocked responses hold synthetic data, not real user data.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "rationale does not state the requirement, and comments are lost from its scope: rule e2e-synthetic-data-not-real-user-data, a-build-must-establish and writing-a-spec carry synthetic data for fixtures and mocked responses only; only what-a-reviewer-looks-for's unscoped 'data is synthetic' could reach comments.",
+        "pin": "ceb7890fddef5f336430bfcdd85d671362cdedfa748e8829007fc88f71009efe"
+      },
+      "reason": "judged fail by independent judge (opus): rationale does not state the requirement, and comments are lost from its scope: rule e2e-synthetic-data-not-real-user-data, a-build-must-establish and writing-a-spec carry synthetic data for fixtures and mocked responses only; only what-a-reviewer-looks-for's unscoped 'data is synthetic' could reach comments."
+    },
+    {
+      "sentence": "`rationale-names-what-makes-assertion-correct`: each new assertion's rationale names the feature doc, plan or commit it derives from.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "writing-a-spec",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Weakened from MUST to SHOULD and the commit is lost as a source: rationale-cites-assertion-source (SHOULD, test basis), writing-a-spec (feature doc or plan) and what-a-reviewer-looks-for carry the rest; no rule or part carries it at MUST or names a commit.",
+        "pin": "c9a090642bffd63be27bc4606a6c085e1fa29b1e3dc05f38d273706b8780b937"
+      },
+      "reason": "judged fail by independent judge (opus): Weakened from MUST to SHOULD and the commit is lost as a source: rationale-cites-assertion-source (SHOULD, test basis), writing-a-spec (feature doc or plan) and what-a-reviewer-looks-for carry the rest; no rule or part carries it at MUST or names a commit."
+    },
+    {
+      "sentence": "Each MUST and MUST NOT rule is kept, with no exception: `e2e-wait-on-conditions-not-time`: no spec waits a fixed time for the application to be ready; `e2e-register-long-running-work`: a suite that uses Espresso registers each long-running operation Espresso does not know of as an idling resource; `no-credentials-or-real-user-data`: the change holds no credentials, tokens or API keys in its fixtures, comments or mocked responses; `rationale-names-what-makes-assertion-correct`: each new assertion's rationale names the feature doc, plan or commit it derives from.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The MUST on rationale-names-what-makes-assertion-correct is lost: a-complete-review-must-establish lists only three MUST items and the rule now sits in rationale-cites-assertion-source at SHOULD; no rule or part keeps it a MUST.",
+        "pin": "23fcce55880f12391f9436295a4f2d1aab3899c260a8b27a122c68166578fa1b"
+      },
+      "reason": "judged fail by independent judge (opus): The MUST on rationale-names-what-makes-assertion-correct is lost: a-complete-review-must-establish lists only three MUST items and the rule now sits in rationale-cites-assertion-source at SHOULD; no rule or part keeps it a MUST."
+    },
+    {
+      "sentence": "The same wait, written against the rules and then kept:",
+      "to": [
+        "e2e-lint-for-fixed-waits",
+        "e2e-live-environment-held-stable",
+        "write-deterministic-specs"
+      ],
+      "lead_in": true,
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The three rules named carry nothing of this lead-in to the examples table; examples carries it ('The same steps, written against the rules and then kept:').",
+        "pin": "bd3565471fdcca9a96f54f68e9470eee9c4d9fe7d49c7e2f8b32f5f025a0afbc"
+      },
+      "reason": "judged fail by independent judge (opus): The three rules named carry nothing of this lead-in to the examples table; examples carries it ('The same steps, written against the rules and then kept:')."
+    },
+    {
+      "sentence": "Non-deterministic tests are useless, in Fowler's words, and E2E tests are where non-determinism shows: Vocke calls them notoriously flaky.",
+      "to": [
+        "rationale",
+        "what-a-reviewer-looks-for",
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Vocke's point that E2E tests are notoriously flaky, where non-determinism shows, is lost; rationale keeps only Fowler's and Android's words, and no rule or part carries it.",
+        "pin": "5c953b02340a29283432e92d7530e1d43c58671edaed06c67a180cbe7652b6be"
+      },
+      "reason": "judged fail by independent judge (opus): Vocke's point that E2E tests are notoriously flaky, where non-determinism shows, is lost; rationale keeps only Fowler's and Android's words, and no rule or part carries it."
+    },
+    {
+      "sentence": "Android, Selenium, WebdriverIO and Cypress reject sleeps too, but in recommending words, and several of the claims behind the rule on what to wait on instead (Playwright's web-first assertions, Cypress's arbitrary-wait anti-pattern, WebdriverIO's pauses and Apple's `waitForExistence(timeout:)`) were refuted in part by the second check, so that rule is a SHOULD.",
+      "to": [
+        "rationale",
+        "writing-a-spec",
+        "e2e-wait-for-a-condition"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "rationale keeps that Android, Selenium, WebdriverIO and Cypress recommend rather than forbid, but drops the second check's partial refutation of the wait-on-condition claims as a reason for SHOULD; no rule or part carries it.",
+        "pin": "3547b0c8520b6b3d929f28a511a6d260ecb866e8cc7d75f20188f4e1257e2bf7"
+      },
+      "reason": "judged fail by independent judge (opus): rationale keeps that Android, Selenium, WebdriverIO and Cypress recommend rather than forbid, but drops the second check's partial refutation of the wait-on-condition claims as a reason for SHOULD; no rule or part carries it."
+    },
+    {
+      "sentence": "Controlling the clock is a SHOULD because Playwright's claim was refuted in part and Fowler's wrap-the-clock advice is a practitioner's.",
+      "to": [
+        "rationale",
+        "what-a-reviewer-looks-for",
+        "e2e-set-up-state-programmatically"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Nothing says why controlling the clock is a SHOULD (Playwright's claim refuted in part, Fowler's advice a practitioner's); no rule or part carries this reason.",
+        "pin": "37e5143b3108567357c683ca5a3a82ab9ad3069c65791bcc947e6b1a7412abcb"
+      },
+      "reason": "judged fail by independent judge (opus): Nothing says why controlling the clock is a SHOULD (Playwright's claim refuted in part, Fowler's advice a practitioner's); no rule or part carries this reason."
+    },
+    {
+      "sentence": "Isolation lets each test run alone; Selenium adds that a new driver per test makes parallel runs simpler, and Playwright runs tests in parallel by default.",
+      "to": [
+        "rationale",
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "rationale keeps that isolation lets each test run alone, but loses Selenium's point that a new driver per test makes parallel runs simpler and that Playwright runs tests in parallel by default; no rule or part carries it.",
+        "pin": "c4ad187b08bb703e1d6d35d4d5667b83a9eb4fa4f6a7eac95857afe68d3b6a91"
+      },
+      "reason": "judged fail by independent judge (opus): rationale keeps that isolation lets each test run alone, but loses Selenium's point that a new driver per test makes parallel runs simpler and that Playwright runs tests in parallel by default; no rule or part carries it."
+    },
+    {
+      "sentence": "Retries are offered by Playwright and Android, and both treat a test that passes on retry as flaky rather than passed; Android adds that flaky tests are always fixed.",
+      "to": [
+        "rationale",
+        "e2e-fix-flaky-tests"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Android treating a test that passes on retry as flaky is lost; rationale attributes that only to Playwright (and Cypress detecting flakiness), and no rule or part carries Android's part.",
+        "pin": "e0d9f71f60e6c66cfffe8b143fb96b8c23579c813f513369e872d3ad51139bf1"
+      },
+      "reason": "judged fail by independent judge (opus): Android treating a test that passes on retry as flaky is lost; rationale attributes that only to Playwright (and Cypress detecting flakiness), and no rule or part carries Android's part."
+    },
+    {
+      "sentence": "Dodds say tests that manipulate HTML elements or query by selector are brittle and lose confidence, Selenium calls a well-written CSS selector \"the preferred method\" where unique IDs are unavailable, and Microsoft says an AutomationId \"typically needs container and scope information to be useful\", being unique only among its siblings.",
+      "to": [
+        "rationale",
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Dodds's claim that querying by selector is brittle and loses confidence is lost (rationale now credits only Fowler with brittleness), as is Selenium's 'preferred method' wording on CSS where unique IDs are unavailable; Microsoft's point is kept. No rule or part carries the Dodds claim.",
+        "pin": "36b90236ff0312d641af3ebb3305134ab3ef00ceb807bc880e004137ab454eb4"
+      },
+      "reason": "judged fail by independent judge (opus): Dodds's claim that querying by selector is brittle and loses confidence is lost (rationale now credits only Fowler with brittleness), as is Selenium's 'preferred method' wording on CSS where unique IDs are unavailable; Microsoft's point is kept. No rule or part carries the Dodds claim."
+    },
+    {
+      "sentence": "`e2e-locators-user-facing-first` rests on Playwright's recommendation to prioritise user-facing attributes and explicit contracts, a recommendation in its own words; it also cites `ks-wdio-role-selector`, `pg-aria-accessibility-tree` and `pg-aria-accessible-name`, which the second check refuted in part, so it could not be a MUST in any case.",
+      "to": [
+        "rationale",
+        "e2e-locators-user-facing-first",
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "rationale keeps Playwright's user-facing priority and that the rule could not be a MUST, but loses the reason given: ks-wdio-role-selector and the ARIA claims refuted in part, and 'explicit contracts'; no rule or part carries it.",
+        "pin": "2d19722b720a9f74b1dccb4f886d7c3bd76ffc31ca4afaa10b3fd15377c3dd35"
+      },
+      "reason": "judged fail by independent judge (opus): rationale keeps Playwright's user-facing priority and that the rule could not be a MUST, but loses the reason given: ks-wdio-role-selector and the ARIA claims refuted in part, and 'explicit contracts'; no rule or part carries it."
+    },
+    {
+      "sentence": "WebdriverIO's selector guide notes that a role plus a name keeps matching when class names, test ids or the DOM structure change.",
+      "to": [
+        "rationale",
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "WebdriverIO's note that a role plus a name keeps matching when class names, test ids or the DOM structure change is lost; rationale and writing-a-spec only say WebdriverIO wants selectors resilient to DOM changes. No rule or part carries it.",
+        "pin": "83ac06d3d2f25d07bfe32e1b42f723cb62bcab00e875e79fceaa5c6932c2ed40"
+      },
+      "reason": "judged fail by independent judge (opus): WebdriverIO's note that a role plus a name keeps matching when class names, test ids or the DOM structure change is lost; rationale and writing-a-spec only say WebdriverIO wants selectors resilient to DOM changes. No rule or part carries it."
+    },
+    {
+      "sentence": "Stubbing the network is how Playwright, Cypress, Selenium, Android and Fowler make a spec deterministic against servers it does not control.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "rationale credits stubbing to Playwright, WebdriverIO and Selenium; Android (Espresso-Intents) as a source is lost and determinism is restated as independence. No rule or part carries Android's part.",
+        "pin": "3234f5e6969d7c3e5a27876941c6466358de63cb20ec3cc0f1f7ee3c84e59cbe"
+      },
+      "reason": "judged fail by independent judge (opus): rationale credits stubbing to Playwright, WebdriverIO and Selenium; Android (Espresso-Intents) as a source is lost and determinism is restated as independence. No rule or part carries Android's part."
+    },
+    {
+      "sentence": "Signing in as test accounts rests on Playwright's authentication guide, which speaks of the test account a stored state could impersonate and of one testing account per parallel worker for tests that modify server-side state; the per-worker claim was refuted in part, so both rules are SHOULD.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "rationale keeps that test accounts come from Playwright's authentication guide, but loses the impersonation point and the reason both rules are SHOULD (the per-worker claim refuted in part); no rule or part carries them.",
+        "pin": "ae1e22d29f99f3bdb7a1c558039fa9861260f3854d15ae033cdcd62df3f65733"
+      },
+      "reason": "judged fail by independent judge (opus): rationale keeps that test accounts come from Playwright's authentication guide, but loses the impersonation point and the reason both rules are SHOULD (the per-worker claim refuted in part); no rule or part carries them."
+    },
+    {
+      "sentence": "Not repeating lower-level assertions in E2E comes from Vocke's practical test pyramid, a practitioner source, so those rules are SHOULD; how many E2E tests a suite holds belongs to the test pyramid.",
+      "to": [
+        "rationale",
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The reason the rule is SHOULD (Vocke is a practitioner source) is lost; rationale keeps only the sources, and intro keeps that suite size belongs to the test pyramid. No rule or part carries the reason.",
+        "pin": "935a206f50e84452498f87b6401709a010adc46a5bc40cef67c130d44151a875"
+      },
+      "reason": "judged fail by independent judge (opus): The reason the rule is SHOULD (Vocke is a practitioner source) is lost; rationale keeps only the sources, and intro keeps that suite size belongs to the test pyramid. No rule or part carries the reason."
+    },
+    {
+      "sentence": "Android Developers, *Big test stability*, *Espresso idling resources*, *Espresso*, *Testing APIs (Compose)* and *UI Automator*: https://developer.android.com/training/testing/instrumented-tests/stability, https://developer.android.com/training/testing/espresso/idling-resource, https://developer.android.com/training/testing/espresso, https://developer.android.com/develop/ui/compose/testing/apis, https://developer.android.com/training/testing/other-components/ui-automator",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The Android *Espresso* page (https://developer.android.com/training/testing/espresso) is lost; the other four are kept. No rule or part, nor the artifact's reference list, carries it.",
+        "pin": "753239011f651aef76522355fc46b1e0cee59d8520ada5afb39c16a5123a0546"
+      },
+      "reason": "judged fail by independent judge (opus): The Android *Espresso* page (https://developer.android.com/training/testing/espresso) is lost; the other four are kept. No rule or part, nor the artifact's reference list, carries it."
+    },
+    {
+      "sentence": "**e2e-secrets-kept-from-browser**: A spec SHOULD NOT hand a secret to the browser as a configuration value. (claim: ks-cy-env-values-exposed)",
+      "to": [
+        "rationale",
+        "e2e-do-not-test-what-you-do-not-control"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Neither target states the requirement: rationale only mentions 'the SHOULD on keeping secrets from the browser' and e2e-do-not-test-what-you-do-not-control is unrelated. Rule e2e-secrets-kept-from-browser carries it (with a-build-must-establish and what-a-reviewer-looks-for).",
+        "pin": "48bd694d597169e1816231ad4344daad81b37954f194dc03e87506911e8c29e4"
+      },
+      "reason": "judged fail by independent judge (opus): Neither target states the requirement: rationale only mentions 'the SHOULD on keeping secrets from the browser' and e2e-do-not-test-what-you-do-not-control is unrelated. Rule e2e-secrets-kept-from-browser carries it (with a-build-must-establish and what-a-reviewer-looks-for)."
+    },
+    {
+      "sentence": "**e2e-synthetic-data-not-real-user-data**: The fixtures, comments and mocked responses of a change to E2E specs SHOULD hold synthetic or fake data in place of real user data. (claims: bp-ico-synthetic-minimisation, ev-thoughtworks-prod-data, ev-thoughtworks-weak-test-security)",
+      "to": [
+        "rationale",
+        "e2e-synthetic-data-not-real-user-data"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Comments are lost from the scope: rule e2e-synthetic-data-not-real-user-data now covers only fixtures and mocked responses (as do a-build-must-establish and writing-a-spec); only what-a-reviewer-looks-for's unscoped 'data is synthetic' could reach comments.",
+        "pin": "9d82392e456658fb9f144d8bb0611650180d9b5ddc7252930273329ed0acee0b"
+      },
+      "reason": "judged fail by independent judge (opus): Comments are lost from the scope: rule e2e-synthetic-data-not-real-user-data now covers only fixtures and mocked responses (as do a-build-must-establish and writing-a-spec); only what-a-reviewer-looks-for's unscoped 'data is synthetic' could reach comments."
+    },
+    {
+      "sentence": "Above all, checks that the change contains no credentials, tokens or API keys anywhere, fixtures, comments and mocked responses included; that secrets come from outside the source and are kept from the CI log, from `cy.session` ids and from the browser; that env files and stored auth state are git-ignored; that data is synthetic and specs sign in as test accounts; and that each new assertion's rationale names the feature doc, plan or commit it derives from.",
+      "to": "what-a-reviewer-looks-for",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The commit is lost as a source an assertion's rationale may name, and the rationale check is moved out of 'Above all'; what-a-reviewer-looks-for keeps the rest. No rule or part names a commit.",
+        "pin": "eab91f56513b04462ff5aca3398f66f48d87ac16385f6bf5a29e219044998dbe"
+      },
+      "reason": "judged fail by independent judge (opus): The commit is lost as a source an assertion's rationale may name, and the rationale check is moved out of 'Above all'; what-a-reviewer-looks-for keeps the rest. No rule or part names a commit."
+    },
+    {
+      "sentence": "Start from the behaviour the user sees, and from the feature doc or plan that says what it should be.",
+      "to": [
+        "rationale",
+        "e2e-reset-state-before-each-test",
+        "examples"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "None of the targets says it; writing-a-spec carries it (step 1: start from the behaviour the user sees and from the feature doc or plan).",
+        "pin": "03f631ac145930a68b91a3e975e3ff45c6ed76f139f73d021f86d25924c9d885"
+      },
+      "reason": "judged fail by independent judge (opus): None of the targets says it; writing-a-spec carries it (step 1: start from the behaviour the user sees and from the feature doc or plan)."
+    },
+    {
+      "sentence": "In Playwright that is `getByRole` with a name, `getByLabel`, `getByText` or `getByTestId`; in Testing Library the `*ByRole` queries.",
+      "to": "writing-a-spec",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "getByLabel is lost as a Playwright user-facing locator (getByTestId by name too, though test ids are still described); no rule or part carries getByLabel.",
+        "pin": "e15928343a2071e76c440e4bd51bd6b6770a5c865871ca1dfab43ed59ae7ba2a"
+      },
+      "reason": "judged fail by independent judge (opus): getByLabel is lost as a Playwright user-facing locator (getByTestId by name too, though test ids are still described); no rule or part carries getByLabel."
+    },
+    {
+      "sentence": "Which of user-facing attributes and test ids comes first is left to the owner.",
+      "to": [
+        "rationale",
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The statement that the order of user-facing attributes and test ids is left to the owner is gone, replaced by a role-first ranking; no rule or part carries it.",
+        "pin": "5fa3469b5c8abd76e30de63985a3ec3f29e4e9adeaf213e4b23c4154f05c2bd3"
+      },
+      "reason": "judged fail by independent judge (opus): The statement that the order of user-facing attributes and test ids is left to the owner is gone, replaced by a role-first ranking; no rule or part carries it."
+    },
+    {
+      "sentence": "**Playwright** auto-waits before actions, has web-first assertions that wait for their condition, gives each test its own storage and cookies, runs tests in parallel by default, mocks HTTP and HTTPS and replays HAR files matched strictly on URL and method, controls the clock, tags tests, splits tests into projects with filters and their own settings, reports a test that passed only on retry as flaky, and records traces.",
+      "to": [
+        "writing-a-spec",
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Lost from the Playwright line: runs tests in parallel by default, mocks HTTP and HTTPS, HAR files matched strictly on URL and method, and projects with filters; no rule or part carries them.",
+        "pin": "92a9b872fab85fb79cfc231e38ed7f2b022458f4fd41a65be65fb5a9db7a32a7"
+      },
+      "reason": "judged fail by independent judge (opus): Lost from the Playwright line: runs tests in parallel by default, mocks HTTP and HTTPS, HAR files matched strictly on URL and method, and projects with filters; no rule or part carries them."
+    },
+    {
+      "sentence": "**WebdriverIO** notes that a role plus a name keeps matching when class names, test ids or the DOM structure change, calls fixed pauses a bad idea, and retries its assertions.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "WebdriverIO's note that a role plus a name keeps matching when class names, test ids or the DOM structure change is lost; no rule or part carries it.",
+        "pin": "fe22529081c8a9ae7903f2e6152959ff6dd487da08c1970fe8731364cb8cdb6a"
+      },
+      "reason": "judged fail by independent judge (opus): WebdriverIO's note that a role plus a name keeps matching when class names, test ids or the DOM structure change is lost; no rule or part carries it."
+    },
+    {
+      "sentence": "**Android** Espresso synchronises with the UI through idling resources, Espresso-Intents stubs intents for hermetic testing, Compose finders select nodes in the semantics tree, and UI Automator resets an app by clearing its data.",
+      "to": [
+        "writing-a-spec",
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Lost: Espresso-Intents stubs intents for hermetic testing, and UI Automator resets an app by clearing its data; no rule or part carries either.",
+        "pin": "dfe80c8213c88cc14ac83768c1f67dfa19864c3d3f6baffe24daa350f793147c"
+      },
+      "reason": "judged fail by independent judge (opus): Lost: Espresso-Intents stubs intents for hermetic testing, and UI Automator resets an app by clearing its data; no rule or part carries either."
+    }
+  ],
+  "obsolete": [],
+  "moved": [
+    {
+      "sentence": "`e2e-wait-on-conditions-not-time`: no spec waits a fixed time for the application to be ready.",
+      "to": "a-complete-review-must-establish",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-complete-review-must-establish keeps it among the MUST items: no spec waits a fixed period of time for the application to be ready.",
+        "pin": "62a3c0cb1be532a69d4106bbd6fd435590dcfa26a2ebd569865a44f539bf2592"
+      }
+    },
+    {
+      "sentence": "`e2e-fresh-browser-session-per-test`: each test runs in its own browser session, with its own storage and cookies.",
+      "to": "e2e-fresh-browser-session-per-test",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-fresh-browser-session-per-test keeps a fresh browser session per test with its own cookies and storage, at SHOULD.",
+        "pin": "3e8f6fe840f1ab3e57c1233a7998caf16c0b5a60b3162ba2ca73d5704cf577f0"
+      }
+    },
+    {
+      "sentence": "`e2e-reset-state-before-each-test`: state is reset before each test runs.",
+      "to": "what-a-reviewer-looks-for",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for checks that each test's state is reset before it runs.",
+        "pin": "cd8d797cf594d98e937561428b43c88ad9865d6aa8916a8c955fe4d271c4aff8"
+      }
+    },
+    {
+      "sentence": "`e2e-set-up-state-programmatically`: login and application state are set up programmatically, not through the browser.",
+      "to": "what-a-reviewer-looks-for",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for checks that state is set up programmatically, which excludes setting it up through the browser.",
+        "pin": "d6599349c02cbb12ba572ad664f2754358dc05a35d13f82990532032073f0114"
+      }
+    },
+    {
+      "sentence": "`e2e-fix-flaky-tests`: each flaky test found is fixed, not left passing on retry.",
+      "to": "a-build-must-establish",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-build-must-establish keeps it and widens it: each flaky test found is fixed, not kept passing by retries or quarantine.",
+        "pin": "d2a100efb1b5a390f4508e3a48ecd014a613bc355f059fa18cf8fa8b0cfcbd26"
+      }
+    },
+    {
+      "sentence": "`e2e-trace-on-ci-failure`: the suite records a trace for each E2E test that fails on CI.",
+      "to": "e2e-trace-on-ci-failure",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-trace-on-ci-failure keeps a trace for each E2E test that fails on CI, at SHOULD.",
+        "pin": "6b2b2f15380d2a0f995dad4d326e75e94e5802ef766086db58268e33edca97f3"
+      }
+    },
+    {
+      "sentence": "`e2e-locators-user-facing-first`: each locator uses a user-facing attribute or an explicit contract such as a test id, not the DOM structure, where one fits.",
+      "to": [
+        "rationale",
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps user-facing locators over the DOM structure and is stricter, ranking role first and a test id as the fallback.",
+        "pin": "325ba2029ebcc7dde9d9f6c1c895e8d9965d25bc65fc8d8f8b8437d8e7d75a25"
+      }
+    },
+    {
+      "sentence": "`e2e-avoid-dom-structure-locators`: no locator is a CSS or XPath path through the DOM structure.",
+      "to": "a-complete-review-must-establish",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-complete-review-must-establish names e2e-avoid-dom-structure-locators among the SHOULD rules, and that rule excludes CSS and XPath paths through the DOM.",
+        "pin": "b5c4d887a88247fafc4e43abe4cf71407565aadf279fbe8ae6258fa8292129c3"
+      }
+    },
+    {
+      "sentence": "`e2e-do-not-test-what-you-do-not-control`: no spec exercises an external site or third-party server the team does not control.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for checks that no spec exercises a site or server the team does not control.",
+        "pin": "29c87990e8ba0c8982a38603f6e6449e74344b473c44b7c1aec0439d7e160d57"
+      }
+    },
+    {
+      "sentence": "`e2e-hermetic-by-default-live-for-critical-paths`: the suite stubs the network in the main, alongside true end-to-end specs against the real server.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for checks that the suite stubs most specs and keeps true end-to-end specs, the same mix.",
+        "pin": "59dffc12827b9de77a5b4d26436d8501ac1063da07cb36acbf5744f9ca3bff5f"
+      }
+    },
+    {
+      "sentence": "`no-credentials-or-real-user-data`: the change holds no credentials, tokens or API keys, in fixtures, comments or mocked responses.",
+      "to": [
+        "e2e-no-secrets-in-source",
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-no-secrets-in-source keeps the MUST NOT on credentials, tokens and API keys, fixtures, comments and mocked responses included, and adds build artifacts.",
+        "pin": "9b15860abd6988f18e47b3bde061c06a6fec41e3f3893e62819fe805bf36b6fd"
+      }
+    },
+    {
+      "sentence": "`e2e-env-file-git-ignored`: each local env file holding sensitive values is git-ignored.",
+      "to": "what-a-reviewer-looks-for",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for checks that env files are git-ignored.",
+        "pin": "e207a2d5b6893e420284d6f32a67c585fb48c629376efa8226f6de7e3de25989"
+      }
+    },
+    {
+      "sentence": "`e2e-stored-auth-state-git-ignored`: stored authentication state lives in a git-ignored directory.",
+      "to": "what-a-reviewer-looks-for",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for checks that stored auth state is git-ignored, the same effect as keeping it in a git-ignored directory.",
+        "pin": "0fbb3639c5675a5e0f2b294ffcb7781cc6dbce3b04e563dd0dfe0a09259f3154"
+      }
+    },
+    {
+      "sentence": "`e2e-secrets-kept-from-browser`: no secret is handed to the browser as a configuration value.",
+      "to": [
+        "e2e-secrets-kept-from-browser",
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-secrets-kept-from-browser keeps sensitive values from being exposed to the browser context, at SHOULD, which covers handing one over as a configuration value.",
+        "pin": "c36329edff209b4b4c2ad20e4d66a56c6db5598654afdee06777b3871f921b88"
+      }
+    },
+    {
+      "sentence": "`e2e-secrets-out-of-ci-logs`: no secret a spec uses is printed in the CI log.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for and a-build-must-establish keep secrets out of the CI log.",
+        "pin": "0ce78978f8881154df9fbf3756ed9ac49dbef280921b1cc1c97a3a002d5e9db1"
+      }
+    },
+    {
+      "sentence": "`e2e-account-per-worker`: tests that change server-side state use one test account per parallel worker.",
+      "to": "writing-a-spec",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "writing-a-spec keeps one test account per parallel worker where tests change server-side state.",
+        "pin": "a45884fe2a1af5ad6b49d423710678b7f049f0c43299a3b9d02310eeaa653b51"
+      }
+    },
+    {
+      "sentence": "`e2e-page-objects-hold-no-assertions`: no page object makes a verification or assertion other than a check of its page's own invariants.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "e2e-page-objects-hold-no-assertions"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-page-objects-hold-no-assertions and what-a-reviewer-looks-for keep no assertions in page objects, with a narrower exception (a page-loaded check), which is stricter.",
+        "pin": "382a3d14431026aeab94936ca7d04bfe617019e71ee84295018675d9dfaef0a8"
+      }
+    },
+    {
+      "sentence": "`e2e-do-not-repeat-lower-level-assertions`: no E2E spec re-tests logic and edge cases lower-level tests cover.",
+      "to": "e2e-focus-on-what-lower-levels-miss",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-focus-on-what-lower-levels-miss keeps it: assert only what lower-level tests cannot confirm, not repeating what they already cover.",
+        "pin": "d9a56685c4cff5accfa77dc5613250c28b1fd2d4c0459c8b6ac044c1fd9ae9b3"
+      }
+    },
+    {
+      "sentence": "`e2e-focus-on-what-lower-levels-miss`: each E2E spec covers behaviour lower-level tests could not.",
+      "to": "a-complete-review-must-establish",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-complete-review-must-establish names e2e-focus-on-what-lower-levels-miss, which keeps E2E specs to what lower-level tests cannot confirm.",
+        "pin": "c4dcec99d7231a696b2d18d9595ea149212dca4d38131479ca85167ad0029177"
+      }
+    },
+    {
+      "sentence": "`rationale-cites-assertion-source`: each spec's rationale cites the feature doc or plan its assertions derive from.",
+      "to": [
+        "a-complete-review-must-establish",
+        "writing-a-spec"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-complete-review-must-establish names rationale-cites-assertion-source, and writing-a-spec defines the test basis as the requirement, feature doc or plan the assertion derives from.",
+        "pin": "485ca7e6e39bd19e9b6f28a2d59dbdc7edda85e6672c8c40e9a30aebf64b98ea"
+      }
+    },
+    {
+      "sentence": "Each SHOULD and SHOULD NOT rule is kept or its departure is stated: `write-deterministic-specs`, `e2e-wait-for-a-condition`, `e2e-no-mixed-waits`, `e2e-control-the-clock`, `e2e-isolate-test-state`, `e2e-fresh-browser-session-per-test`, `e2e-no-shared-test-data`, `e2e-control-database-data`, `e2e-reset-state-before-each-test`, `e2e-set-up-state-programmatically`, `e2e-fixtures-give-only-what-test-needs`, `e2e-retries-surface-flakiness`, `e2e-fix-flaky-tests`, `e2e-trace-on-ci-failure`, `e2e-test-what-the-user-sees`, `e2e-locators-user-facing-first`, `e2e-scope-automation-id-by-container`, `e2e-avoid-dom-structure-locators`, `e2e-prefer-unique-id-to-css-to-xpath`, `hermetic-specs-mock-the-api`, `e2e-do-not-test-what-you-do-not-control`, `e2e-hermetic-by-default-live-for-critical-paths`, `e2e-live-environment-held-stable`, `e2e-credentials-from-environment`, `e2e-env-file-git-ignored`, `e2e-stored-auth-state-git-ignored`, `e2e-secrets-kept-from-browser`, `e2e-secrets-out-of-ci-logs`, `e2e-no-secrets-in-session-id`, `e2e-synthetic-data-not-real-user-data`, `e2e-dedicated-test-accounts`, `e2e-account-per-worker`, `e2e-page-objects-hold-no-assertions`, `e2e-do-not-repeat-lower-level-assertions`, `e2e-focus-on-what-lower-levels-miss`, `rationale-cites-assertion-source`.",
+      "to": [
+        "a-complete-review-must-establish",
+        "e2e-focus-on-what-lower-levels-miss"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-complete-review-must-establish lists every one of these SHOULD rules, the two merged ones under their aliases' targets e2e-sensitive-files-git-ignored and e2e-focus-on-what-lower-levels-miss.",
+        "pin": "a2c61c24854a8e4e13572515a13047be00696693d53e51cfeab58911086583c6"
+      }
+    },
+    {
+      "sentence": "Each MAY rule is noted where it was used: `e2e-locate-by-test-id`, `e2e-compose-finders-over-semantics-tree`, `e2e-select-live-specs-by-tag-or-project`, `e2e-gate-live-specs-needing-secrets`, `e2e-standard-test-secrets`, `e2e-separate-production-secrets`, `e2e-link-assertion-source-in-annotation`.",
+      "to": "a-complete-review-must-establish",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-complete-review-must-establish lists all seven MAY rules among its MAY items.",
+        "pin": "c15b2b77167e94b87a9c4e999621f6f5a8d44985acebf0403681691f0c6c4c38"
+      }
+    },
+    {
+      "sentence": "| `page.locator('div.form > div:nth-child(3) > button')` | `page.getByRole('button', { name: 'Save' })` or `page.getByTestId('save')` |",
+      "to": "examples",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "examples keeps the row with the role locator; the dropped getByTestId alternative follows the stricter role-first rule, not a lost requirement.",
+        "pin": "07509c7616bfac29cf6781c98d83759f0c25817447be0ba2da0dd5fb08293003"
+      }
+    },
+    {
+      "sentence": "Write each end-to-end (E2E) spec to test what a user sees and does, locating elements by user-facing attributes or a test id rather than by the DOM structure, and never waiting a fixed time: wait on a condition instead.",
+      "to": "intro",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "intro keeps testing what the user sees, avoiding the DOM structure and waiting on a condition, with a stricter role-first ordering.",
+        "pin": "1f33adf17c1cb5a204aaa3b5dff00bbcd559f6eea265ab0df0df565887cdaf10"
+      }
+    },
+    {
+      "sentence": "Keep every test's state isolated and set up programmatically, stub the network in the main alongside true end-to-end specs for the critical paths, and never commit credentials or tokens; take secrets from outside the source, use synthetic data and test accounts, and trace each assertion to the feature doc or plan it derives from.",
+      "to": [
+        "intro",
+        "writing-a-spec"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "intro keeps isolation, programmatic setup, a mostly stubbed network with live critical-path specs, no secret in source, secrets from outside, synthetic data, test accounts and tracing; writing-a-spec defines the test basis as the feature doc or plan.",
+        "pin": "6c859d2ed8a9fc341c52cc081ec6a57ef0a890479586568c08370c6528b0d62e"
+      }
+    },
+    {
+      "sentence": "This guideline covers how an E2E spec is written, for any team that tests a product through its user interface on the web, Apple platforms, Android or Windows: the locators it uses and avoids, how it waits, how it keeps each test's state isolated, when it stubs the network and when it runs against a live environment and how the two are kept apart, how it gets test accounts and secrets, and how it states the rationale for what it asserts.",
+      "to": "intro",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "intro keeps the same scope list, adding retries, flaky tests and traces.",
+        "pin": "d518cd39b7d6d04c85bf130020f7022b6caa39988aa2890ef7baee4484115f00"
+      }
+    },
+    {
+      "sentence": "Following it means keeping every MUST and MUST NOT rule below, and keeping each SHOULD and SHOULD NOT rule or stating why a spec departs from it.",
+      "to": "intro",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "intro keeps it and adds noting each MAY rule where used.",
+        "pin": "5b5c2aa02e1074dbaad8b373cc50f51471dbb2144d842dc6b9d00af97505ed85"
+      }
+    },
+    {
+      "sentence": "Selenium explains the failure: the code cannot know how long it needs to wait.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps it: Selenium explains the failure, that the code cannot know how long to wait.",
+        "pin": "fd33ca24fb1816d7e298f175e16d1b1936fdef5c272c5190eea00bcf61f2ff03"
+      }
+    },
+    {
+      "sentence": "Setting state up through an API instead of the browser, Cypress and Selenium say, makes tests faster and more stable.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps it and adds Playwright as a source.",
+        "pin": "1f5e46e197ea6b27754d0ebebeb162e021019dac603f0ca263df27ab91d1c21e"
+      }
+    },
+    {
+      "sentence": "Quarantining a flaky test belongs to flaky test quarantine.",
+      "to": "intro",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "intro sends quarantine to flaky-test-quarantine.",
+        "pin": "255ec2cf9322d411155e30dc209bc2d54391cf09d4d8fcdb131cb0ecde8ea37d"
+      }
+    },
+    {
+      "sentence": "Selenium's own order, unique IDs then CSS then XPath, is kept for the structural locator a spec falls back to.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "e2e-prefer-unique-id-to-css-to-xpath"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-prefer-unique-id-to-css-to-xpath and what-a-reviewer-looks-for keep Selenium's order for the structural fallback.",
+        "pin": "0db3e83a7526aaab225e4144859c7314f9fe6bf00630bce891396af4f48f65ff"
+      }
+    },
+    {
+      "sentence": "Cypress suggests a mix: typically one true end-to-end test, with the rest stubbed.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps Cypress's mix: typically one true end-to-end test, the rest stubbed.",
+        "pin": "4c3c839623a3d24a8b6c4726c952833249e1ec3aa9a2999bef1fdcd9838b5e3a"
+      }
+    },
+    {
+      "sentence": "The tools show three ways to separate live from hermetic runs and prefer none, so that rule is a MAY.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps it: three ways, none preferred, so a MAY.",
+        "pin": "7edb9d48e22c81d7f1df1884193ff10a2f01cb5056b8472c4ce50797c1b40609"
+      }
+    },
+    {
+      "sentence": "Tracing an assertion to the feature doc or plan it derives from rests on ISTQB, which calls traceability between the test basis and test cases important; that supports a SHOULD, and `rationale-cites-assertion-source` says so.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps it: ISTQB traceability supports a SHOULD and no more.",
+        "pin": "7c7637d481def411b10a1ea4c98f425191abbe00cb479ed06fcd3709586cbdc3"
+      }
+    },
+    {
+      "sentence": "Playwright annotations carry a type and a description into the reporter, which is why linking the source in an annotation is offered as a MAY.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps it, naming the HTML report.",
+        "pin": "a1484db9d71295255980d493ff6a7575a1df5a5748d02b7a34f12d5238c3e1c7"
+      }
+    },
+    {
+      "sentence": "Apple publishes no text on locator priority or on fixed sleeps beyond `waitForExistence(timeout:)`.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps it.",
+        "pin": "d197fd43cbfe321e7b428ec383fb10ff7a0b67cb994d55c07c8f9f553dc7a99d"
+      }
+    },
+    {
+      "sentence": "Playwright, *Best Practices*, *Page* (`waitForTimeout`), *Auto-waiting*, *Locators*, *Mock APIs*, *Isolation*, *Fixtures*, *Clock*, *Retries*, *Annotations*, *Projects*, *Parameterize tests* and *Authentication*: https://playwright.dev/docs/best-practices, https://playwright.dev/docs/api/class-page, https://playwright.dev/docs/actionability, https://playwright.dev/docs/locators, https://playwright.dev/docs/mock, https://playwright.dev/docs/browser-contexts, https://playwright.dev/docs/test-fixtures, https://playwright.dev/docs/clock, https://playwright.dev/docs/test-retries, https://playwright.dev/docs/test-annotations, https://playwright.dev/docs/test-projects, https://playwright.dev/docs/test-parameterize, https://playwright.dev/docs/auth",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references lists every Playwright page named here, and more.",
+        "pin": "f053a2abc4186c90fe3de96a5c55f55886ce50c42968dde88d1e8c9c98aec792"
+      }
+    },
+    {
+      "sentence": "Cypress, *Best Practices*, *Network Requests*, *Environment Variables* and *session*: https://docs.cypress.io/app/core-concepts/best-practices, https://docs.cypress.io/app/guides/network-requests, https://docs.cypress.io/app/guides/environment-variables, https://docs.cypress.io/api/commands/session",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references lists all four Cypress pages, and more.",
+        "pin": "66ee9332e0f981be5f9d84a4218d6f5319002a0ffff6de91dc71e62f5b6f7bf6"
+      }
+    },
+    {
+      "sentence": "WebdriverIO, *Selectors* and *Best Practices*: https://webdriver.io/docs/selectors/, https://webdriver.io/docs/bestpractices/",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references lists both WebdriverIO pages, and more.",
+        "pin": "a50ea95efc9fd03a9be2bbb725b76f98e473d1348ca7cce2f6cde34a2ac10801"
+      }
+    },
+    {
+      "sentence": "Selenium, *Tips on working with locators*, *Waiting Strategies*, *Avoid Sharing State*, *Generating application state*, *Mock External Services* and *Page object models*: https://www.selenium.dev/documentation/test_practices/encouraged/locators/, https://www.selenium.dev/documentation/webdriver/waits/, https://www.selenium.dev/documentation/test_practices/encouraged/avoid_sharing_state/, https://www.selenium.dev/documentation/test_practices/encouraged/generating_application_state/, https://www.selenium.dev/documentation/test_practices/encouraged/mock_external_services/, https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references lists all six Selenium pages, and more.",
+        "pin": "47a58f42fc3785c59af143d38ba263f0c5aecfa11e93341d37d8fccf143d2506"
+      }
+    },
+    {
+      "sentence": "Testing Library, *About Queries*: https://testing-library.com/docs/queries/about/",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references lists Testing Library's About Queries.",
+        "pin": "8fd821e2427d5972cd5e9c1ae8e2fe073a80e7c6201dea73e1ffc4b977acf2dc"
+      }
+    },
+    {
+      "sentence": "GitHub Docs, *Using secrets in GitHub Actions*: https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references lists GitHub's Using secrets in GitHub Actions.",
+        "pin": "dd909f2ecd3501a99b58dd7af824c14906bf800b9118467913c51cd6e7749919"
+      }
+    },
+    {
+      "sentence": "**write-deterministic-specs**: An E2E spec SHOULD be deterministic, so that it does not pass on some runs and fail on others. (claims: ev-fowler-nondeterminism-useless, bp-pw-wait-for-timeout-flaky, ks-se-sleep-fails, bp-pw-tests-fully-isolated)",
+      "to": [
+        "write-deterministic-specs",
+        "e2e-wait-for-a-condition",
+        "e2e-retries-surface-flakiness"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule write-deterministic-specs keeps it at SHOULD: pass or fail the same way on every run.",
+        "pin": "20c44ba67ed735566308cea8da23f8559313344beecb75b0fda661cef633fb4c"
+      }
+    },
+    {
+      "sentence": "**e2e-wait-on-conditions-not-time**: An E2E spec MUST NOT wait a fixed time, such as a sleep, a pause or a wait for a timeout, for the application to be ready. (claims: bp-pw-wait-for-timeout-flaky, ev-fowler-no-bare-sleeps)",
+      "to": "e2e-wait-on-conditions-not-time",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-wait-on-conditions-not-time keeps the MUST NOT, word for word in substance.",
+        "pin": "7bfce9071aac24f9d509124ac0889bbb52e8bb6cf1ce2c94258efdcf359b711e"
+      }
+    },
+    {
+      "sentence": "**e2e-wait-for-a-condition**: Where a spec has to wait, it SHOULD wait until a specific condition is met, through an action that auto-waits for actionability, an assertion that retries until its condition holds, or an explicit wait for an element or state. (claims: pg-android-wait-until, pg-android-avoid-sleep, ks-pw-auto-wait-actionability, bp-pw-web-first-assertions, ks-wdio-auto-retry-assertions, ks-wdio-no-pause, bp-cy-no-arbitrary-wait, pg-apple-wait-for-existence, pg-android-espresso-sync, ev-kcd-find-for-async)",
+      "to": [
+        "e2e-wait-for-a-condition",
+        "writing-a-spec"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-wait-for-a-condition keeps it at SHOULD, with e2e-use-retrying-assertions carrying assertions that retry until their condition holds.",
+        "pin": "ba9bca7e78fac5b6ee3766f157392d95a2ffd2f9e1c039cae8d655c52dad01f1"
+      }
+    },
+    {
+      "sentence": "**e2e-register-long-running-work**: A suite that uses Espresso MUST register each long-running operation of the app that Espresso does not know of as an idling resource. (claim: pg-android-idling-resources)",
+      "to": "e2e-register-long-running-work",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-register-long-running-work keeps the MUST.",
+        "pin": "7c5a6412cac420afdddba73232c8f85ae0d9f88d1890ff6e0f508abf11a6b6a8"
+      }
+    },
+    {
+      "sentence": "**e2e-no-mixed-waits**: Where the tool has both implicit and explicit waits, as Selenium WebDriver does, a spec SHOULD NOT mix them. (claim: ks-se-no-mix-waits)",
+      "to": "e2e-no-mixed-waits",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-no-mixed-waits keeps it unchanged.",
+        "pin": "5b19f1a78ed06afdd483ed9a35c98a5477f9b500f43bd4620925f7a1765e2871"
+      }
+    },
+    {
+      "sentence": "**e2e-control-the-clock**: A spec that tests time-dependent behaviour SHOULD control the clock, through the tool's clock API or a wrapped system clock, rather than depend on real time. (claims: bp-pw-clock-control, ev-fowler-wrap-clock)",
+      "to": "e2e-control-the-clock",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-control-the-clock keeps it at SHOULD.",
+        "pin": "c2f7526f1afba4989e5b91a31a256e865347005e2a382fba9c0276392699267f"
+      }
+    },
+    {
+      "sentence": "**e2e-isolate-test-state**: Each E2E test SHOULD run independently of every other test and still pass, relying on no state another test left. (claims: bp-pw-tests-fully-isolated, bp-cy-tests-independent, ev-fowler-isolated, ks-pw-parallel-default)",
+      "to": [
+        "e2e-isolate-test-state",
+        "e2e-reset-state-before-each-test"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-isolate-test-state keeps running alone and passing without relying on another test, at SHOULD, and adds any order.",
+        "pin": "adc5c10c8ec662f0c1ffc8073eecb4dd926e97737c97ac849b4819822d75f40a"
+      }
+    },
+    {
+      "sentence": "**e2e-fresh-browser-session-per-test**: Each test SHOULD get its own browser session, such as a new browser context or a new driver instance, with its own storage and cookies. (claims: ks-pw-browser-context-isolation, ks-se-new-driver-per-test)",
+      "to": "e2e-fresh-browser-session-per-test",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-fresh-browser-session-per-test keeps it at SHOULD.",
+        "pin": "b99b915cdb8693e7eaf01fc056351f45eb783c28fe8a512dff4fdad6b86e1785"
+      }
+    },
+    {
+      "sentence": "**e2e-no-shared-test-data**: Tests SHOULD NOT share test data. (claim: ks-se-no-shared-data)",
+      "to": "e2e-no-shared-test-data",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-no-shared-test-data keeps it unchanged.",
+        "pin": "825493c1c5ddfe120f467b67b47d87d94bd933af26f4fd0f10e1d6c559bac49a"
+      }
+    },
+    {
+      "sentence": "**e2e-control-database-data**: A spec that works with a database SHOULD control the data in it. (claim: bp-pw-control-database-data)",
+      "to": "e2e-control-database-data",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-control-database-data keeps it unchanged.",
+        "pin": "23ff0a244b7bf1e4d2b07fef31fc43f55803d7387ed0fa79ec370841bcb247c5"
+      }
+    },
+    {
+      "sentence": "**e2e-reset-state-before-each-test**: State SHOULD be reset before each test runs, such as by clearing the app's data, rather than cleaned up after it. (claims: bp-cy-clean-state-before, pg-android-uiautomator-clear-data)",
+      "to": [
+        "e2e-reset-state-before-each-test",
+        "writing-a-spec"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-reset-state-before-each-test keeps reset before rather than cleanup after, at SHOULD; the clearing example is illustrative and writing-a-spec gives others.",
+        "pin": "3cedcb5feab9561c909c693b471701dac36337ac3a1d72cce9797f8b40b241e8"
+      }
+    },
+    {
+      "sentence": "**e2e-set-up-state-programmatically**: A spec SHOULD log in and set up the application's state programmatically, such as through an API, rather than through the browser. (claims: bp-cy-programmatic-login, ks-se-api-login)",
+      "to": "e2e-set-up-state-programmatically",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-set-up-state-programmatically keeps programmatic login and setup over the user interface, at SHOULD.",
+        "pin": "2a6f8c45f7c971a69c0e3897853cc3a596c08eef1924dc6ee824c273436df978"
+      }
+    },
+    {
+      "sentence": "**e2e-fixtures-give-only-what-test-needs**: Where a suite uses fixtures, each fixture SHOULD give the test everything it needs and nothing else. (claim: ks-pw-fixtures-isolated)",
+      "to": [
+        "e2e-fixtures-give-only-what-test-needs",
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-fixtures-give-only-what-test-needs keeps everything the test needs and nothing else, at SHOULD.",
+        "pin": "f721bde5883006124030f4f78f954304b222769e97ea8b1bbeadfc13731b59cb"
+      }
+    },
+    {
+      "sentence": "**e2e-retries-surface-flakiness**: Where a run retries failed E2E tests, a test that failed first and passed on retry SHOULD be reported as flaky, not as passed. (claim: ks-pw-retries-flaky)",
+      "to": "e2e-retries-surface-flakiness",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-retries-surface-flakiness keeps it at SHOULD.",
+        "pin": "ed54babfb4d3c642b0149a34319fba51ee83c7ff3eb88684e5bb83aa67321305"
+      }
+    },
+    {
+      "sentence": "**e2e-fix-flaky-tests**: A flaky E2E test SHOULD be fixed, even where retries let the run pass. (claims: pg-android-retries-fix, ev-fowler-nondeterminism-useless)",
+      "to": [
+        "e2e-fix-flaky-tests",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-fix-flaky-tests keeps it at SHOULD, and widens it to raised rerun counts and quarantine.",
+        "pin": "0571b4c6411e7f8d73f577188eeff57a2b10aaa787b517407626714ebc3ed2df"
+      }
+    },
+    {
+      "sentence": "**e2e-trace-on-ci-failure**: A suite SHOULD record a trace for each E2E test that fails on CI, to debug the failure from instead of videos and screenshots. (claim: bp-pw-trace-viewer-on-ci)",
+      "to": "e2e-trace-on-ci-failure",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-trace-on-ci-failure keeps it, reason included.",
+        "pin": "cf8e98148545b8c672279a5dd9c374f33195aff914129fa062f714202c6f6c10"
+      }
+    },
+    {
+      "sentence": "**e2e-test-what-the-user-sees**: An E2E spec SHOULD verify what the end user sees and does, interacting with the product as a person would, not its implementation details. (claims: bp-pw-test-user-visible-behavior, pg-tl-guiding-principle, pg-apple-ui-test-as-person)",
+      "to": "e2e-test-what-the-user-sees",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-test-what-the-user-sees is unchanged.",
+        "pin": "f517cc56a1ec01dcdfde1dd858b758e3591079678e9215c747ad451e987e95b0"
+      }
+    },
+    {
+      "sentence": "**e2e-compose-finders-over-semantics-tree**: A Compose UI test MAY select the nodes it acts on or asserts on with finders over the semantics tree. (claim: pg-android-compose-semantics)",
+      "to": "e2e-compose-finders-over-semantics-tree",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-compose-finders-over-semantics-tree is unchanged.",
+        "pin": "6b91b5f907995e2f922624cf5c201d46c179e4e06d77fd27546a039a08472a8b"
+      }
+    },
+    {
+      "sentence": "**e2e-scope-automation-id-by-container**: A Windows UI Automation locator that uses an AutomationId SHOULD scope it by the element's container. (claims: pg-ms-automationid-scope, pg-ms-automationid)",
+      "to": "e2e-scope-automation-id-by-container",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-scope-automation-id-by-container is unchanged.",
+        "pin": "2b8f4d94eef6fac8aa5a28e9e2eae04a37fc3ded078fee359134a10bf041b9fa"
+      }
+    },
+    {
+      "sentence": "**e2e-avoid-dom-structure-locators**: A spec SHOULD NOT locate elements by CSS or XPath selectors that depend on the DOM structure, or by manipulating HTML elements directly. (claims: pg-pw-css-xpath-not-recommended, ks-cy-brittle-selectors, ev-fowler-po-brittle, ev-kcd-queryselector)",
+      "to": [
+        "e2e-avoid-dom-structure-locators",
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-avoid-dom-structure-locators keeps CSS and XPath paths and direct HTML manipulation at SHOULD NOT, and adds styling-coupled classes.",
+        "pin": "f8c52b9663fe25a07d938854baef911b1f8e907a5503324512dfc0c07dd366de"
+      }
+    },
+    {
+      "sentence": "**e2e-prefer-unique-id-to-css-to-xpath**: Where a spec falls back to a structural locator, it SHOULD prefer a unique ID, then a well-written CSS selector, to XPath. (claim: ks-se-locator-preference)",
+      "to": "e2e-prefer-unique-id-to-css-to-xpath",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-prefer-unique-id-to-css-to-xpath keeps the order.",
+        "pin": "a46cdc39be329e6a19d92bbdc19b477862119e34054365464e4741ae070c0fa9"
+      }
+    },
+    {
+      "sentence": "**e2e-do-not-test-what-you-do-not-control**: An E2E spec SHOULD NOT exercise external sites or third-party servers the team does not control. (claims: bp-pw-only-test-what-you-control, ks-se-eliminate-external-services)",
+      "to": [
+        "e2e-do-not-test-what-you-do-not-control",
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-do-not-test-what-you-do-not-control keeps it at SHOULD NOT.",
+        "pin": "8a1c26f0222f13f42b6b7b92ebd2112b48a5f2d94f47ad22fbb5976bcafcec78"
+      }
+    },
+    {
+      "sentence": "**e2e-hermetic-by-default-live-for-critical-paths**: A suite SHOULD stub the network in the main, mixed with true end-to-end specs against the real server, which suit the critical paths of the application. (claims: ks-cy-stub-majority, ks-cy-real-server-critical-paths, ks-cy-stub-drift, bp-pw-use-network-api, ev-vocke-e2e-flaky)",
+      "to": [
+        "e2e-hermetic-by-default-live-for-critical-paths",
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-hermetic-by-default-live-for-critical-paths keeps stubbing in most specs with true end-to-end specs for the critical paths, at SHOULD.",
+        "pin": "f3caaa1ada825194b765e7bd29fe4d6dd2e98f407cc8e63df45bf3236334b984"
+      }
+    },
+    {
+      "sentence": "**e2e-live-environment-held-stable**: A spec that runs against a live staging environment SHOULD run against one that is kept from changing. (claim: bp-pw-stable-staging)",
+      "to": "e2e-live-environment-held-stable",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-live-environment-held-stable is unchanged.",
+        "pin": "e76ca0195e8c8060da9979cd493b61ea9686eaee64e58a70a80f1654c582e967"
+      }
+    },
+    {
+      "sentence": "**e2e-select-live-specs-by-tag-or-project**: A suite MAY keep its live specs apart from its hermetic ones by a tag filtered at run time, by a project with its own test filter and settings, or by an environment variable that switches the target. (claims: ks-pw-tags-grep, ks-pw-projects-filter, ks-pw-projects-environments, ks-pw-env-staging-switch)",
+      "to": "e2e-select-live-specs-by-tag-or-project",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-select-live-specs-by-tag-or-project keeps the three MAY options.",
+        "pin": "dc21755b4f70a0da6c3689229f25cc15fe6848ac99f75eb223eae9d5dac019e9"
+      }
+    },
+    {
+      "sentence": "**e2e-gate-live-specs-needing-secrets**: A suite run on GitHub Actions MAY gate a live spec that needs repository secrets by where the run comes from, so that it does not run on a workflow triggered from a forked repository, which is passed no secrets other than `GITHUB_TOKEN`. (claim: ks-gha-secrets-forks)",
+      "to": "e2e-gate-live-specs-needing-secrets",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-gate-live-specs-needing-secrets keeps it, the fork reason included.",
+        "pin": "cc5aa4bbf6f59f282c5a74bf22f60c231c68dd275d67a30431714fb53b681969"
+      }
+    },
+    {
+      "sentence": "**e2e-credentials-from-environment**: A spec SHOULD get the secrets it needs from outside the source code, such as from environment variables or the CI's secret store. (claims: bp-pw-env-secrets, bp-asvs-no-secrets-in-repo)",
+      "to": [
+        "e2e-credentials-from-environment",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-credentials-from-environment keeps it at SHOULD.",
+        "pin": "f4a352e1b8c802a48e9898ae83e7083f1b8bc46a61e28145b75739eca1e918cb"
+      }
+    },
+    {
+      "sentence": "**e2e-env-file-git-ignored**: A local environment file that holds sensitive values SHOULD be git-ignored. (claim: ks-cy-env-gitignore)",
+      "to": "e2e-sensitive-files-git-ignored",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-sensitive-files-git-ignored keeps a local environment file holding secrets git-ignored, at SHOULD.",
+        "pin": "6171aad2e5e1f55077f5ac6d3e5a479905c1d8b602100b940ab47445914e77db"
+      }
+    },
+    {
+      "sentence": "**e2e-stored-auth-state-git-ignored**: Stored authentication state, such as a saved browser-state file, SHOULD be kept in a git-ignored directory. (claims: ks-pw-auth-gitignore, ks-pw-auth-state-sensitive)",
+      "to": "e2e-sensitive-files-git-ignored",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-sensitive-files-git-ignored keeps stored authentication state, such as a saved browser-state file, git-ignored at SHOULD.",
+        "pin": "4a3fdb73205bbf33c2e4453775daaaeae7bddaa34fa399d9cc79b939bdb149a3"
+      }
+    },
+    {
+      "sentence": "**e2e-secrets-out-of-ci-logs**: A spec SHOULD keep its secrets from being printed in the CI log. (claim: ks-gha-dont-print)",
+      "to": "e2e-secrets-out-of-ci-logs",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-secrets-out-of-ci-logs keeps it at SHOULD and widens it to values an assertion or failing command would print.",
+        "pin": "b7d97978804f19ceab2741d1f03b48201b867d399ae6412c8ca26d6ab7bef474"
+      }
+    },
+    {
+      "sentence": "**e2e-no-secrets-in-session-id**: A Cypress spec SHOULD keep passwords, tokens and other sensitive data out of the id of a `cy.session`, which Cypress shows in its Command Log. (claim: ks-cy-session-no-passwords-in-id)",
+      "to": [
+        "e2e-no-secrets-in-session-id",
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-no-secrets-in-session-id is unchanged.",
+        "pin": "af2cc331000b938eefea8c6af3335a83757bbd44c3ce58624e46150e64a4fca4"
+      }
+    },
+    {
+      "sentence": "**e2e-dedicated-test-accounts**: A spec that signs in SHOULD sign in as a test account. (claims: ks-pw-account-per-worker, ks-pw-auth-state-sensitive)",
+      "to": "e2e-dedicated-test-accounts",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-dedicated-test-accounts is unchanged.",
+        "pin": "c59324b018539bf8d5cbcaf2cc9834775390b020e868a5de86939fa4f5da3cff"
+      }
+    },
+    {
+      "sentence": "**e2e-standard-test-secrets**: An organisation MAY create standard test secrets and use them universally across the organisation. (claim: bp-owasp-standard-test-secrets)",
+      "to": "e2e-standard-test-secrets",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-standard-test-secrets is unchanged.",
+        "pin": "3a95e1c6569544e068dc27595b2695dec6d20b37644de672b115bb32fd6d74d7"
+      }
+    },
+    {
+      "sentence": "**e2e-separate-production-secrets**: A team MAY keep its production secrets in a separate secret-management solution from its development secrets. (claim: bp-owasp-separate-prod-dev)",
+      "to": "e2e-separate-production-secrets",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-separate-production-secrets is unchanged.",
+        "pin": "1b90b78a7ad3f0a85609baaa0810436be579e7859ab52d85e344a7aeae423e80"
+      }
+    },
+    {
+      "sentence": "**e2e-page-objects-hold-no-assertions**: Where a suite uses page objects, the page objects SHOULD make no verifications or assertions other than checks of their page's own invariants; the test makes them. (claims: ks-se-po-no-assertions, ev-fowler-po-no-assertions)",
+      "to": [
+        "e2e-page-objects-hold-no-assertions",
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-page-objects-hold-no-assertions keeps no assertions in page objects at SHOULD, with a narrower page-loaded exception, which is stricter.",
+        "pin": "c2f8720969dbd66ef03e22a4e0f6980b14a203e0e0f36fb09aa3b808f988210d"
+      }
+    },
+    {
+      "sentence": "**e2e-focus-on-what-lower-levels-miss**: An E2E spec SHOULD focus on the part of the behaviour that lower-level tests could not cover. (claim: ev-vocke-focus-uncovered)",
+      "to": [
+        "rationale",
+        "e2e-focus-on-what-lower-levels-miss"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-focus-on-what-lower-levels-miss keeps it at SHOULD.",
+        "pin": "1c791ebbfebb3ed72df81194c7e33b6263748e2a8256213875276c3b97d532e2"
+      }
+    },
+    {
+      "sentence": "**rationale-cites-assertion-source**: A spec's rationale SHOULD cite the feature doc or plan that each of its assertions derives from. (claim: bp-istqb-traceability)",
+      "to": [
+        "rationale-cites-assertion-source",
+        "rationale",
+        "writing-a-spec"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule rationale-cites-assertion-source keeps it at SHOULD; writing-a-spec defines the test basis as the feature doc or plan.",
+        "pin": "3f2eb8c9bf718aaedb7303d1e7f0c8f3219c45394b9b209612a7995faa5648a6"
+      }
+    },
+    {
+      "sentence": "**e2e-link-assertion-source-in-annotation**: A test MAY carry the link to the source of its assertions as an annotation, so that the link appears in the test report. (claim: ks-pw-annotations)",
+      "to": "e2e-link-assertion-source-in-annotation",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-link-assertion-source-in-annotation is unchanged.",
+        "pin": "3c7f194cff0949f126db9d9c59b53235524c16911fe02a367931233f452df3c5"
+      }
+    },
+    {
+      "sentence": "Checks that no spec waits a fixed time and that every wait is on a condition, that a suite using Espresso registers the app's long-running work as idling resources, that Selenium specs do not mix implicit and explicit waits, and that time-dependent behaviour runs on a controlled clock.",
+      "to": "what-a-reviewer-looks-for",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps every one of these checks, and adds assertions that wait.",
+        "pin": "245f6c7e99aa68036a1bb9cbbc937b2e4678922ca8735147a87d13308b828788"
+      }
+    },
+    {
+      "sentence": "Checks that each test runs alone, with its own browser session and its own data, its state reset before it runs and set up programmatically, and its fixtures giving it only what it needs.",
+      "to": "what-a-reviewer-looks-for",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps every one of these checks, and adds any order.",
+        "pin": "452e9fc57adc2bc36b311521e2269cf8277730a8c9e563dfde904d7d0724037d"
+      }
+    },
+    {
+      "sentence": "Checks too that page objects hold no assertions beyond checks of their page's own invariants, that the E2E spec does not repeat what lower-level tests cover, that a test passing only on retry is reported as flaky and fixed, and that CI failures come with a recorded trace.",
+      "to": "what-a-reviewer-looks-for",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps each check, with page objects held to a stricter page-loaded exception.",
+        "pin": "38d42082fc7e369e7a32cef4f8bc36e9bbcdc0ce1f5c0bea952a18ccdbccd964"
+      }
+    },
+    {
+      "sentence": "Leave the conditional logic and edge cases to the unit and integration tests that already cover them; the E2E spec covers what those tests could not.",
+      "to": "writing-a-spec",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "writing-a-spec keeps it: leave what unit and integration tests cover to them; the E2E spec covers what they could not.",
+        "pin": "986b73c30ce4e2dab9bcafa605762a959335b0ae60b2f0bcacd8a64e836af62d"
+      }
+    },
+    {
+      "sentence": "Locate each element by something that holds when the DOM changes: a user-facing attribute or an explicit contract.",
+      "to": [
+        "rationale",
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps locating by user-facing attributes over the DOM structure, more strictly, and rationale keeps the DOM-change reason.",
+        "pin": "6961817d56402234bfe2b0267d95befe2d1769eb1386673bcec1c0400ae9aee5"
+      }
+    },
+    {
+      "sentence": "A test id is a `data-testid` or other `data-*` attribute on the web, UIKit's `accessibilityIdentifier`, or an AutomationId on Windows, scoped by its container.",
+      "to": "writing-a-spec",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "writing-a-spec keeps the test-id forms on each platform, scoped by container.",
+        "pin": "84cdae72a7efa3e7d7ef6828e90a7293eb33c05114ed08d28cb1c920950fd2a7"
+      }
+    },
+    {
+      "sentence": "Playwright's actions auto-wait for actionability and its web-first assertions wait until the expected condition is met; WebdriverIO's assertions retry the same way.",
+      "to": "writing-a-spec",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "writing-a-spec keeps it.",
+        "pin": "20a8ee926fbf0b6d62e91f5558080d2245c621e9ac00fdcdcbf34d3e9d2b5148"
+      }
+    },
+    {
+      "sentence": "In Apple UI tests `waitForExistence(timeout:)` waits for an element to exist; with Espresso, register the app's long-running work as idling resources; on Android generally, wait until a specific condition is met.",
+      "to": "writing-a-spec",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "writing-a-spec keeps Apple's and Espresso's waits, and its 'Wait on conditions' step with rule e2e-wait-for-a-condition covers Android generally.",
+        "pin": "e6ad251b7240f45d3cbae0a332caa82829f46e3dc899a7b7e2e6312a39cd4277"
+      }
+    },
+    {
+      "sentence": "In Selenium pick explicit waits or implicit waits, not both.",
+      "to": "e2e-no-mixed-waits",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-no-mixed-waits keeps it.",
+        "pin": "a5e87a9a1f1dc9db2eb3492642c0d8ccb2a08c1a279164a3c81c10cea910bc46"
+      }
+    },
+    {
+      "sentence": "Playwright gives each test its own storage and cookies; Selenium creates a new WebDriver instance per test.",
+      "to": "writing-a-spec",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "writing-a-spec keeps it: a browser context per test in Playwright is its own storage and cookies, and Selenium's new WebDriver per test.",
+        "pin": "5062cb56d03f71d9669b42a9a25f75446b24d816bd1d3bf83d0393842cd1646c"
+      }
+    },
+    {
+      "sentence": "Reset state before the test, not after it, and log in through an API or a saved, git-ignored auth state rather than through the login form, except in the spec that tests the login form.",
+      "to": "writing-a-spec",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "writing-a-spec keeps it word for word in substance.",
+        "pin": "d71960d077086d4bbfa27b712a62057e20239783379ab790d6bd06e5d5a21053"
+      }
+    },
+    {
+      "sentence": "Mix in true end-to-end specs against the real server, which suit the critical paths, and run them against a staging environment that is kept from changing.",
+      "to": "what-a-reviewer-looks-for",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps true end-to-end specs for the critical paths and live specs on a stable environment.",
+        "pin": "dfdc640a2f1d3e0d95cd0794a6079263e4722bf032643db96df8c9db93ad1c56"
+      }
+    },
+    {
+      "sentence": "Keep live specs apart from hermetic ones by a tag and `--grep`, by a separate project with its own filter and retries, or by an environment variable that selects the target; the sources prefer none of these.",
+      "to": "writing-a-spec",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "writing-a-spec keeps the three options and that the sources prefer none; a project's own settings include its filter and retries.",
+        "pin": "c5c9d2db33087d0aff425b72706e91bb73dd74773371366f0c172e9f6c605402"
+      }
+    },
+    {
+      "sentence": "On GitHub Actions, a workflow triggered from a fork is passed no secrets other than `GITHUB_TOKEN`.",
+      "to": "e2e-gate-live-specs-needing-secrets",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-gate-live-specs-needing-secrets keeps it.",
+        "pin": "ac89be653c00c0134e3c5ca37efb3b9f20d9d5c670a0cf1c35832d084a821cf4"
+      }
+    },
+    {
+      "sentence": "Take credentials from environment variables or the CI's secret store, keep any local env file and stored auth state out of git, keep secrets from being printed in the CI log and out of values handed to the browser, and keep them out of `cy.session` ids.",
+      "to": [
+        "e2e-secrets-out-of-ci-logs",
+        "e2e-secrets-kept-from-browser",
+        "writing-a-spec"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "writing-a-spec step 7 keeps env vars or the CI secret store, env file and stored auth state out of git, and secrets out of cy.session ids; rules e2e-secrets-out-of-ci-logs and e2e-secrets-kept-from-browser keep, at SHOULD and in general terms, secrets out of the CI log and out of the browser context.",
+        "pin": "cc0b3dcf8377c1ef479277d1cf05b990b9226febc3b6eb650c99228084cf1275"
+      },
+      "retargeted": true
+    },
+    {
+      "sentence": "Record traces for CI failures, and debug from the trace.",
+      "to": "e2e-trace-on-ci-failure",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-trace-on-ci-failure keeps recording traces for CI failures and debugging from them.",
+        "pin": "f124bb09891b9fd686a605ddae77ea8bded5fc9fe963d46ef52ffb121af90e49"
+      }
+    },
+    {
+      "sentence": "**Cypress** stubs responses with `cy.intercept`, recommends `data-*` attributes as selectors, lists arbitrary waits and brittle selectors as anti-patterns, keeps its env file out of git, and shows a session's id in its Command Log.",
+      "to": [
+        "rationale",
+        "writing-a-spec"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "writing-a-spec's Cypress line keeps cy.intercept stubbing, data-* selectors, arbitrary waits and brittle (id, class, tag) targeting as anti-patterns, and the session id in the Command Log; rationale keeps that Cypress git-ignores the env file.",
+        "pin": "5ae3af80dedf095ead288712f1344c718ff04e9aead888fa15d4fc36f75b5a09"
+      },
+      "retargeted": true
+    },
+    {
+      "sentence": "**Selenium** offers implicit and explicit waits, recommends a new driver per test, no shared test data, logging in by API and mocking external services, and keeps assertions out of page objects.",
+      "to": "writing-a-spec",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "writing-a-spec's Selenium line keeps each point, logging in by API as state set up by API.",
+        "pin": "5490463de43024f1551e049faaf9e2c0036db1faa0fb2d8c3029e05bf13d971c"
+      }
+    },
+    {
+      "sentence": "It ranks unique IDs, then a well-written CSS selector, above XPath; this guideline applies that order to the structural locator a spec falls back to.",
+      "to": [
+        "e2e-prefer-unique-id-to-css-to-xpath",
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule e2e-prefer-unique-id-to-css-to-xpath and what-a-reviewer-looks-for keep the order and its use for the structural fallback.",
+        "pin": "2997be7ac6c811d036ad2e79d70f5bc8532c0de46c3a6191cebaa971e7037619"
+      }
+    }
+  ],
+  "unused": [],
+  "returned": [],
+  "replaced": [
+    {
+      "sentence": "**rationale-names-what-makes-assertion-correct**: A spec's rationale MUST keep this true: The rationale names the feature doc, plan, or commit the new assertion derives from.",
+      "rule": "rationale-names-what-makes-assertion-correct",
+      "by": "rationale-cites-assertion-source"
+    }
+  ],
+  "counts": {
+    "verbatim": 0,
+    "reworded_judged": 99,
+    "reworded_unjudged": 0,
+    "judged_fail": 25,
+    "stale": 0,
+    "obsolete_judged": 0,
+    "obsolete_unjudged": 0,
+    "returned": 0,
+    "replaced": 1
+  }
+}
