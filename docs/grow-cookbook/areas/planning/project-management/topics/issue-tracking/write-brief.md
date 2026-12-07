@@ -207,3 +207,9 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
     1. Telling the reporter about a duplicate. **close-duplicates-linking-canonical** requires at SHOULD that a duplicate be closed "and its reporter told". **communicate-resolution-to-stakeholders** says at MAY that the person who raised an issue may be told "which issue it duplicates". Both rest on the same Kubernetes quote ("If a duplicate is found, let the issue reporter know, reference the original issue, and close the duplicate"), which `close-duplicates-link-canonical` and `tell-reporter-the-outcome` both cite.
     2. Explaining a decline. **close-unplanned-work-definitively** requires at SHOULD that work the team will not do be closed "with an explanation". **communicate-resolution-to-stakeholders** says at MAY that the reporter may be told "why it was declined".
     As written, a reader gets SHOULD and MAY for the same act. Under criterion 5 the narrower carve-out binds, so the duplicate rule and the not-planned rule hold at SHOULD. Fix: remove "including why it was declined or which issue it duplicates" from **communicate-resolution-to-stakeholders**, so it covers only the general notice of how an issue was resolved, or state there that duplicates and declined work are covered at SHOULD by those two rules. Keep the citation `(claims: tell-reporter-the-outcome, only-opener-closes)`, and check that its build-bar line still matches.
+
+## Round 2 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none
