@@ -1,12 +1,11 @@
 
 - `named-triage-rotation-owns-failures`: a person, rotation or responsible team is named to triage.
 - `every-failure-gets-one-disposition`: each failure, infrastructure failures included, holds exactly one disposition at a time.
-- `disposition-from-fixed-set`: each disposition is one value of the team's fixed set of classes.
+- `disposition-from-fixed-set`: each disposition is one value of the team's fixed set of classes, in which a bug in the test code is a class apart from a product bug.
 - `never-force-a-verdict`: each failure the evidence does not settle is uncertain.
 - `gather-failure-artifacts-before-classifying`: the log lines, artifacts, history and run results were gathered before the disposition.
 - `evidence-states-what-was-observed`: each verdict keeps what was observed apart from assumption and judgment.
 - `bug-names-observed-misbehavior`: each product-bug verdict states the actual against the expected result, the steps that reproduce it and the environment it was seen in.
-- `broken-test-kept-apart-from-product-bug`: each failure caused by the test code itself has its own disposition, not a product bug.
 - `rerun-on-same-revision-before-calling-flake`: each flake was rerun on the same revision and configuration first.
 - `flake-cites-same-code-history`: each flake verdict cites outcome history on unchanged code.
 - `pass-on-retry-does-not-clear-a-bug`: no verdict treats a pass on retry as clearing the product code.

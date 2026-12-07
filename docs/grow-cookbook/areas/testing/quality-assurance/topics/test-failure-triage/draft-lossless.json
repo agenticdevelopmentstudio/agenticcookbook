@@ -19,8 +19,20 @@
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     },
     {
+      "sentence": "A *finding* is one failure's triage verdict.",
+      "dropped": "It describes the guideline's own history: it defined a term used only by the rules kept as the owner's text (triage-changes-nothing, which the routing replaced with disposition-decides-the-action); no rule or bar part of the topic uses the term, so no rule should carry it.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
       "sentence": "In Labuschagne et al.'s study of 61 Java projects on Travis CI, 18% of test-suite executions failed, 13% of those failures were flaky, and of the rest 74% were bugs in the system under test and 26% incorrect or obsolete tests.",
       "dropped": "It rests on Labuschagne et al.'s study, which no research claim cites and research.json does not name, so the research leaves its figures unsupported; no rule rests on them.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Treeherder, Firebase Test Lab and Trunk each ship a fixed set of outcomes, which is why every failure gets exactly one disposition from a fixed set.",
+      "dropped": "No research claim says Treeherder, Firebase Test Lab or Trunk ship a fixed outcome set: the Treeherder claims (bp-firefox-regression-or-intermittent, bp-firefox-new-failures-all), the Firebase claim (pg-firebase-inconclusive-infra) and the Trunk claim (ks-trunk-broken-over-flaky) say other things, so the research leaves it unsupported; the practice itself is carried by every-failure-gets-one-disposition and disposition-from-fixed-set from bp-gitlab-failure-labels and ks-gitlab-scoped-labels-exclusive.",
       "unjudged": true,
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     },
@@ -678,6 +690,6 @@
     "follows_judged": 0,
     "follows_unjudged": 17,
     "dropped_judged": 0,
-    "dropped_unjudged": 46
+    "dropped_unjudged": 48
   }
 }
