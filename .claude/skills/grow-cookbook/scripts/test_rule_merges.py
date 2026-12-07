@@ -30,13 +30,17 @@ def rules_md(rules: dict[str, str], header: bool = False) -> str:
 MANIFEST = {"format": 2, "parts": [{"part": "intro"}, {"part": "rules", "heading": "Rules", "role": "rules"}]}
 
 
-def run(tmp: Path, capsys, base: dict, draft: dict, renames: dict | None):
+def run(tmp: Path, capsys, base: dict, draft: dict, renames: dict | None,
+        aliases: dict | None = None):
     git(tmp, "init", "-q")
     (tmp / ART).mkdir(parents=True, exist_ok=True)
     (tmp / ART / "artifact.json").write_text(json.dumps(MANIFEST), encoding="utf-8")
     (tmp / ART / "rules.md").write_text(rules_md(base), encoding="utf-8")
     git(tmp, "add", ".")
     git(tmp, "commit", "-q", "-m", "base")
+    if aliases is not None:              # recorded after the base, as `cookr roles rename` does
+        (tmp / ART / "artifact.json").write_text(json.dumps({**MANIFEST, "rule_aliases": aliases}),
+                                                 encoding="utf-8")
     (tmp / "draft.md").write_text("# T\n\n" + rules_md(draft, header=True), encoding="utf-8")
     argv = [str(tmp), ART, "--base", "HEAD", "--draft", str(tmp / "draft.md")]
     if renames is not None:
@@ -85,10 +89,8 @@ def test_merge_by_keeping_a_name_checks_strength(tmp_path, capsys):
 
 
 def test_a_merge_recorded_only_as_aliases_is_checked(tmp_path, capsys):
-    (tmp_path / ART).mkdir(parents=True)
-    (tmp_path / ART / "artifact.json").write_text(
-        json.dumps({"format": 2, "rule_aliases": {"a": "ab", "b": "ab"}}), encoding="utf-8")
-    code, out = run(tmp_path, capsys, BASE, {"ab": "Teams MUST do a and b."}, None)
+    code, out = run(tmp_path, capsys, BASE, {"ab": "Teams MUST do a and b."}, None,
+                    aliases={"a": "ab", "b": "ab"})
     assert code == 1
     assert out["merges"] == [{"survivor": "ab", "from": ["a", "b"], "strength": "MUST", "lowest": "SHOULD"}]
 
@@ -164,7 +166,7 @@ def test_a_base_that_is_no_commit_is_a_json_problem(tmp_path, capsys):
 
 # --- f7: a legacy topic's unnamed rules are named by research ---
 
-def _legacy(tmp: Path, quotes: dict[str, str]) -> None:
+def _legacy(tmp: Path, quotes: dict[str, str], verdicts: dict[str, str] | None = None) -> None:
     git(tmp, "init", "-q")
     (tmp / ART).mkdir(parents=True)
     (tmp / ART / "artifact.json").write_text(json.dumps(MANIFEST), encoding="utf-8")
@@ -173,7 +175,8 @@ def _legacy(tmp: Path, quotes: dict[str, str]) -> None:
     (tmp / ART / "research" / "research.json").write_text(json.dumps({
         "claims": [{"id": f"{n}-prior", "source_type": "prior cookbook text", "claim": q, "quote": q}
                    for n, q in quotes.items()],
-        "verdicts": [{"rule": n, "verdict": "contradicted", "claims": [f"{n}-prior"]} for n in quotes]}),
+        "verdicts": [{"rule": n, "verdict": (verdicts or {}).get(n, "supported"), "claims": [f"{n}-prior"]}
+                     for n in quotes]}),
         encoding="utf-8")
 
 
@@ -196,6 +199,38 @@ def test_a_merge_of_unnamed_legacy_rules_at_the_lower_strength_is_clean(tmp_path
                          {"a": "logs", "b": "logs"})
     assert rule_merges.main(argv) == 0
     assert json.loads(capsys.readouterr().out)["merges"][0]["from"] == ["a", "b"]
+
+
+def test_a_contradicted_rule_sets_no_floor_for_its_survivor(tmp_path, capsys):
+    # 1.7.1: the contradicted rule's prior SHOULD is old text, not evidence (rule 3 replaces it
+    # at the strength its claims support); the live MUST it merges into keeps the floor.
+    _legacy(tmp_path, LEGACY, {"a": "contradicted"})
+    argv = _commit_draft(tmp_path, {"b": "Logs MUST be structured and carry an id."}, {"a": "b"})
+    assert rule_merges.main(argv) == 0
+    assert json.loads(capsys.readouterr().out) == {"merges": [
+        {"survivor": "b", "from": ["a", "b"], "strength": "MUST", "lowest": "MUST", "replaced": ["a"]}],
+        "problems": []}
+
+
+def test_the_live_rules_still_floor_a_merge_with_a_contradicted_one(tmp_path, capsys):
+    _legacy(tmp_path, {"a": "Logs MUST be structured.", "b": "Logs MAY carry an id.",
+                       "c": "Logs SHOULD be JSON."}, {"c": "contradicted"})
+    argv = _commit_draft(tmp_path, {"logs": "Logs MUST be structured, JSON, with an id."},
+                         {"a": "logs", "b": "logs", "c": "logs"})
+    assert rule_merges.main(argv) == 1
+    assert json.loads(capsys.readouterr().out)["problems"] == [
+        {"kind": "merged-above-lower-strength", "survivor": "logs", "from": ["a", "b", "c"],
+         "strength": "MUST", "lowest": "MAY", "replaced": ["c"]}]
+
+
+def test_a_merge_of_only_contradicted_rules_has_no_floor(tmp_path, capsys):
+    _legacy(tmp_path, LEGACY, {"a": "contradicted", "b": "contradicted"})
+    argv = _commit_draft(tmp_path, {"logs": "Logs MUST be structured and carry an id."},
+                         {"a": "logs", "b": "logs"})
+    assert rule_merges.main(argv) == 0
+    assert json.loads(capsys.readouterr().out)["merges"] == [
+        {"survivor": "logs", "from": ["a", "b"], "strength": "MUST", "lowest": None,
+         "replaced": ["a", "b"]}]
 
 
 def test_a_rule_named_in_a_part_wins_over_its_research_quote(tmp_path):

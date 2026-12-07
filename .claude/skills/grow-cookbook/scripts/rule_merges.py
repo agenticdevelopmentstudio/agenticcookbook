@@ -19,7 +19,12 @@ by `cookr roles rename --file renames.json`) give it, else its own name; one
 whose survivor the draft lacks is not a merge and is ignored. A survivor
 that two or more base rules map to is a merge. Rule strength is its strongest
 upper-case RFC 2119 keyword (MUST/SHALL/REQUIRED 3, SHOULD/RECOMMENDED 2,
-MAY/OPTIONAL 1, none 0). Problems:
+MAY/OPTIONAL 1, none 0). A base rule research.json's verdicts call
+`contradicted` is merged but never sets the floor: rule 3 replaces it from its
+research claims at the strength they support (rule 2), and its old text is no
+evidence of strength (`old-text-is-input-not-evidence`), so its prior keyword
+binds no survivor; such a merge lists it under `replaced`, and the floor is the
+weakest of the others (with none, there is no floor). Problems:
 
 - `merged-above-lower-strength`: the survivor is stronger than the weakest
   rule merged into it;
@@ -121,8 +126,23 @@ def research_rules(folder: Path) -> dict[str, str]:
     return out
 
 
+def contradicted_rules(folder: Path) -> set[str]:
+    """The rules research.json's verdicts call `contradicted`; none without research.json."""
+    path = folder / "research" / "research.json"
+    if not path.is_file():
+        return set()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as e:
+        raise Unreadable(f"{path} is no JSON: {e}") from e
+    if not isinstance(data, dict):
+        raise Unreadable(f"{path} is no JSON object")
+    return {v["rule"] for v in data.get("verdicts", [])
+            if isinstance(v, dict) and isinstance(v.get("rule"), str) and v.get("verdict") == "contradicted"}
+
+
 def build(base: dict[str, str], draft: dict[str, str], renames: dict[str, str],
-          aliases: dict[str, str] | None = None) -> dict:
+          aliases: dict[str, str] | None = None, replaced: set[str] | None = None) -> dict:
     problems = [{"kind": "merge-target-missing", "old": old, "survivor": new}
                 for old, new in sorted(renames.items()) if new not in draft]
     groups: dict[str, list[str]] = {}
@@ -136,11 +156,15 @@ def build(base: dict[str, str], draft: dict[str, str], renames: dict[str, str],
             continue
         names = sorted(names)
         own = strength(draft[survivor])
-        lowest = min(strength(base[n]) for n in names)
+        gone = [n for n in names if n in (replaced or set())]
+        floor = [strength(base[n]) for n in names if n not in gone]
+        lowest = min(floor) if floor else 0
         entry = {"survivor": survivor, "from": names,
-                 "strength": LABELS[own], "lowest": LABELS[lowest]}
+                 "strength": LABELS[own], "lowest": LABELS[lowest] if floor else None}
+        if gone:
+            entry["replaced"] = gone
         merges.append(entry)
-        if own > lowest:
+        if floor and own > lowest:
             problems.append({"kind": "merged-above-lower-strength", **entry})
     return {"merges": merges, "problems": problems}
 
@@ -169,11 +193,12 @@ def main(argv: list[str] | None = None) -> int:
     aliases = recorded_aliases(args.repo / args.artifact)
     try:
         base = base_rules(args.repo, args.artifact, args.base)
+        replaced = contradicted_rules(args.repo / args.artifact.rstrip("/"))
     except Unreadable as e:
         print(json.dumps({"merges": [], "problems": [{"kind": "base-unreadable", "detail": str(e)}]},
                          indent=2, ensure_ascii=False))
         return 1
-    result = build(base, draft, renames, aliases)
+    result = build(base, draft, renames, aliases, replaced)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 1 if result["problems"] else 0
 

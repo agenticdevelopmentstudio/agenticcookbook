@@ -248,8 +248,11 @@ topic's unnamed bullet or prose rule, with its prior claim's quote), and
 maps each to its survivor through `renames.json` and the aliases. For a
 survivor two or more base rules map to, its strongest keyword ranks no
 higher than the weakest of theirs (MUST 3, SHOULD 2, MAY 1):
-`merged-above-lower-strength` when it does, `merge-target-missing` for a
-rename to no rule of the draft. Malformed input is a problem too, never a
+`merged-above-lower-strength` when it does. A base rule research calls
+`contradicted` sets no floor (1.7.1): rule 3 replaces it at the strength its
+claims support, and its old keyword is no evidence; the merge lists it under
+`replaced`, and the weakest of the others is the floor.
+`merge-target-missing` is a rename to no rule of the draft. Malformed input is a problem too, never a
 traceback: `malformed-input` from `owner_list.py` (research.json or
 renames.json of the wrong shape), `renames-malformed` from `rule_merges.py`.
 Exit 1 from either script sends the draft
