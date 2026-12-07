@@ -260,3 +260,9 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
     - `pf-format-checks-tool-enforced` gained "copying in no style guide or rule a linter checks". It also gained the `rules-linter-not-style-guide` citation, whose quote is "Use a linter instead. Agent already knows common style conventions." So both rules now rest on the same reason, the agent already knowing common style conventions.
     - The repeat also appears in `what-a-reviewer-looks-for.md`. Line 12 has "copied style conventions" and line 17 has "a style guide or a linter's job copied into the text". The paired lines in `a-complete-review-must-establish.md` (line 11, "whether it copies a style convention the agent knows") and `a-build-must-establish.md` carry the same split.
     - **Fix:** state the style-convention prohibition in one rule, at SHOULD. Keep it in `pf-only-what-the-agent-lacks`, which cites `claude-code-already-knows`. Drop "style guide or" from `pf-format-checks-tool-enforced`, so that it reads "copying in no rule a linter checks", and keep `rules-linter-not-style-guide` there to back using a linter. In `what-a-reviewer-looks-for.md` line 17, write "a linter's job copied into the text" in place of "a style guide or a linter's job copied into the text".
+
+## Round 3 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none
