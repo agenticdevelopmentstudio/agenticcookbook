@@ -334,6 +334,24 @@ def test_a_draft_with_nothing_missing_passes_and_writes_nothing(tmp_path, capsys
     assert wb.main(["draft-lossless", str(tdir), "--report", str(tmp_path / "bad.json")]) == 5
 
 
+def test_a_topic_grown_again_starts_its_lossless_accounting_afresh(tmp_path):
+    # f2: the last run's lossless.json, committed with the artifact, names an
+    # old base; round 1's `write` moves it aside so the author starts anew.
+    repo, tdir = _topic(tmp_path)
+    acct = repo / ARTIFACT / "lossless.json"
+    old = {"base": "b4b0dac", "moved": [{"sentence": "Old.", "to": ["rules"], "judged": {"verdict": "pass"}}]}
+    acct.write_text(json.dumps(old), encoding="utf-8")
+    (tdir / "base.txt").write_text("c0ffee1\n", encoding="utf-8")
+    wb.write(tdir, str(repo), PY, ARTIFACT, kind="existing", today="2026-11-16")
+    assert not acct.exists()
+    assert json.loads((tdir / wb.PREVIOUS_LOSSLESS).read_text(encoding="utf-8")) == old
+    # this run's own accounting, for its own base, is kept by a restart
+    mine = {"base": "c0ffee1", "moved": []}
+    acct.write_text(json.dumps(mine), encoding="utf-8")
+    wb.write(tdir, str(repo), PY, ARTIFACT, kind="existing", today="2026-11-16", restart_run=True)
+    assert json.loads(acct.read_text(encoding="utf-8")) == mine
+
+
 def test_a_resolved_draft_lossless_section_leaves_the_brief(tmp_path):
     # f1: a later report with nothing for a section removes that round's
     # earlier copy, so the author is never told a resolved item is still open.

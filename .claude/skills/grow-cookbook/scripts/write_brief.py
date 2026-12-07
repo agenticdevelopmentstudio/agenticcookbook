@@ -45,6 +45,10 @@ runs. Everything
 before anything moves: a failure (exit 5) moves nothing. `write` keeps every
 `## From <topic>'s review` section already in write-brief.md (a finding a
 sibling's review routed here), verbatim, at the end of the rebuilt brief.
+When the artifact's lossless.json (committed by an earlier run of the topic)
+names another base than the topic's base.txt, or none, `write` moves it to
+<topic-dir>/lossless-previous.json, so this run's author starts the
+accounting afresh against this run's base.
 
 `append`, run after each review, saves draft.md as draft-N.md and review.md as
 review-N.md (N = the round) and appends `## Round N findings` to the brief:
@@ -221,6 +225,25 @@ def restart(tdir: Path) -> Path | None:
     return run
 
 
+PREVIOUS_LOSSLESS = "lossless-previous.json"
+
+
+def _stale_lossless(tdir: Path, repo: str, artifact: str) -> Path | None:
+    """The artifact's lossless.json when it was written for another base than
+    the topic's base.txt (a topic grown again, its last run's accounting
+    committed with it), else None. A file with no readable `base` is stale."""
+    acct = Path(repo) / artifact / "lossless.json"
+    base_txt = tdir / "base.txt"
+    if not acct.is_file() or not base_txt.is_file():
+        return None
+    base = base_txt.read_text(encoding="utf-8").strip()
+    try:
+        old = json.loads(acct.read_text(encoding="utf-8")).get("base")
+    except (ValueError, AttributeError):
+        old = None
+    return None if isinstance(old, str) and old.strip() == base else acct
+
+
 def write(tdir: Path, repo: str, cookr_py: str, artifact: str, kind: str = "existing",
           today: str | None = None, restart_run: bool = False) -> Path:
     started = [p for stem in ("review", "lossless") for _, p in _saved(tdir, stem)]
@@ -238,6 +261,7 @@ def write(tdir: Path, repo: str, cookr_py: str, artifact: str, kind: str = "exis
         routing = owner_list.render_routing(tdir.name, routed)
         refuted, dropped = _corrections(tdir)
         kept = _from_sections(path.read_text(encoding="utf-8")) if path.exists() else []
+        stale = _stale_lossless(tdir, repo, artifact)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
         raise Unreadable(f"cannot build the brief, nothing changed: {type(e).__name__}: {e}") from e
     text = fill("write-brief", common(repo, cookr_py, today, artifact=artifact, topic=tdir.name,
@@ -249,6 +273,9 @@ def write(tdir: Path, repo: str, cookr_py: str, artifact: str, kind: str = "exis
         text = text.rstrip("\n") + "\n\n" + "\n".join(kept)
     if restart_run:
         restart(tdir)
+    if stale is not None:
+        # The last run's accounting is for another base: this run starts its own.
+        stale.rename(tdir / PREVIOUS_LOSSLESS)
     (tdir / "owner-list.md").write_text(owner, encoding="utf-8")
     (tdir / "routing.md").write_text(routing, encoding="utf-8")
     path.write_text(text, encoding="utf-8")
