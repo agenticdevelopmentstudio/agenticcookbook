@@ -1,5 +1,5 @@
 
-This part is informative. A severity scale, here Mozilla's, which levels by impact, breadth, data loss and workaround (Atlassian uses three levels, Critical, Major and Minor; the scale a project adopts is its own choice):
+This part is informative. A severity scale, here Mozilla's, which levels by impact, breadth, data loss and workaround (the earlier research found Atlassian using three levels, Critical, Major and Minor; the scale a project adopts is its own choice):
 
 | Level | Meaning |
 |-------|---------|
