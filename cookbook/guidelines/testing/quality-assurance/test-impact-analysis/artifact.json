@@ -12,7 +12,7 @@
     "author": "Mike Fullerton",
     "copyright": "2026 Mike Fullerton",
     "license": "MIT",
-    "summary": "Choosing the tests to run for a change: select along the dependency graph, run everything when unsure, keep a full run behind it, and record why.",
+    "summary": "Choosing the tests a change runs: follow the dependency graph from every changed file, select everything when unsure, keep a full run behind it, record why.",
     "platforms": [],
     "tags": [
       "testing",
@@ -29,7 +29,8 @@
     ],
     "references": [
       "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/test-impact-analysis",
-      "https://nx.dev/ci/features/affected",
+      "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/qa.ft.4-balance-developer-feedback-and-test-coverage-using-advanced-test-selection.html",
+      "https://nx.dev/docs/features/ci-features/affected",
       "https://turborepo.dev/docs/reference/run",
       "https://bazel.build/query/language",
       "https://github.com/bazel-contrib/target-determinator",
@@ -38,11 +39,12 @@
       "https://docs.develocity.ai/predictive-test-selection/",
       "https://docs.gradle.org/current/userguide/java_testing.html",
       "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks",
       "https://docs.gitlab.com/ci/yaml/",
       "https://source.android.com/docs/core/tests/development/test-mapping",
       "https://developer.apple.com/documentation/xcode/organizing-tests-to-improve-feedback",
       "https://engineering.fb.com/2018/11/21/developer-tools/predictive-test-selection/",
-      "https://arxiv.org/abs/1810.05286",
+      "https://arxiv.org/pdf/1810.05286",
       "https://web.eecs.umich.edu/~xwangsd/courses/w23/readings/googletest.pdf",
       "https://mpapad.github.io/publications/pdfs/ICSE-SEIP2019.pdf",
       "https://users.ece.utexas.edu/~gligoric/papers/abstracts/GligoricETAL15Ekstazi.txt",
@@ -60,10 +62,12 @@
       "configuration"
     ]
   },
-  "synced": "16a9dd8b11e99995",
+  "rule_aliases": {"each-selection-justified-by-diff": "record-why-each-test-was-selected", "every-changed-path-accounted-for": "select-from-every-changed-file", "fail-closed-is-stated": "log-each-fallback", "reasoning-cites-diff-contents": "select-by-dependency-graph-not-paths-alone"},
+  "synced": "163e548610e177b6",
   "parts": [
     {"part": "intro"},
     {"part": "rules", "heading": "Rules", "role": "rules"},
+    {"part": "slots", "heading": "Slots", "role": "slots"},
     {"part": "selecting-tests-for-a-change", "heading": "Selecting tests for a change", "role": "how-to"},
     {"part": "examples", "heading": "Examples", "role": "examples"},
     {"part": "what-a-reviewer-looks-for", "heading": "What a reviewer looks for", "role": "review-focus"},
