@@ -116,3 +116,8 @@ edited by hand.
   - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/principle-formatting/rules.md`
 - **standard-research-cited** (unsupported): "Each named rule of a principle SHOULD cite the claims it stands on, so the motivation behind each rule stays recoverable."
   - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/principle-formatting/rules.md`
+
+## requirement-keywords — `guidelines/cookbook/authoring/requirement-keywords`
+
+- **gf-rfc-keywords-uppercase** (slot `keyword-case-convention`, the team's setting): "Keywords MUST be written in UPPERCASE when used normatively; bold adds no meaning, so a bold lowercase keyword states no requirement."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/requirement-keywords/rules.md`
