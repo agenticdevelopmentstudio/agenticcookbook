@@ -1,0 +1,601 @@
+{
+  "folder": "cookbook/guidelines/planning/project-management/risk-tracking",
+  "base": "f7736c6943a7d03f4426f4cf02638d12b705ddf8",
+  "draft": true,
+  "copies": [],
+  "checked": 143,
+  "missing": [],
+  "failures": [
+    {
+      "sentence": "It does not cover issues: a risk that has happened is raised as an issue under [adc.guideline.planning.project-management.issue-tracking](cookbook:f77eeffe-2699-4028-9195-4bfc23c75e91), which covers issue severity and triage.",
+      "to": [
+        "intro"
+      ],
+      "reason": "the matched clause drops its negation (in 'which also covers issue severity and triage.')"
+    },
+    {
+      "sentence": "A small team can define a Risk issue type in GitHub (which ships task, bug and feature and allows up to 25 organisation types) or Jira, with fields for impact, probability, proximity, owner and actionee.",
+      "to": [
+        "keeping-a-risk-register"
+      ],
+      "reason": "'keeping-a-risk-register' holds 52% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Linear's project health indicator marks a project, not a single risk.",
+      "to": [
+        "flag-project-at-risk",
+        "a-complete-review-must-establish"
+      ],
+      "reason": "the matched clause drops its negation; the number(s) 1 (in 'at risk')"
+    },
+    {
+      "sentence": "Then choose a response, weighing its benefit against its cost: reduce it now, prepare a contingent plan that waits for its trigger, avoid, share or retain it, or escalate it if its exposure exceeds tolerance under the team's escalation criteria.",
+      "to": [
+        "keeping-a-risk-register",
+        "distinguish-immediate-action-from-monitoring",
+        "a-complete-review-must-establish"
+      ],
+      "reason": "the matched clause drops the word(s) 'avoid' (in \"Evaluate it against the team's criteria.\")"
+    },
+    {
+      "sentence": "A risk with one owner, a clear description and a planned review is one somebody will act on; a risk with none of these is a line in a document.",
+      "to": [
+        "rationale",
+        "risk-has-single-named-owner"
+      ],
+      "reason": "the matched clause drops its negation (in 'A risk with one owner')"
+    },
+    {
+      "sentence": "The rules are recommendations, not requirements, because the sources state them that way: ISO 31000 uses \"should\", PRINCE2 \"recommends\" and lists the register's fields under what \"should be recorded\", and the Orange Book and NAO give guidance rather than mandates.",
+      "to": [
+        "rationale"
+      ],
+      "reason": "the matched clause drops its negation (in 'Strength.') | its SHOULD (in 'PRINCE2 \"recommends\" and lists the register\\'s fields as what is typically recorded')"
+    },
+    {
+      "sentence": "Scoring and keeping the register in a tracker are options: the scoring rule rests on a vendor guide and a training provider's view with no study behind it, and the trackers offer custom types and fields rather than a risk record.",
+      "to": [
+        "rationale"
+      ],
+      "reason": "the matched clause drops its negation (in 'the scoring rule rests on a vendor guide and practitioner views')"
+    },
+    {
+      "sentence": "Several questions are the owner's and are left open here: which review cadence the rule names, or whether the team sets its own; which response vocabulary the cookbook adopts, ISO 31000's, PRINCE2's, PMBOK 8's or ROAM's; whether opportunities, positive risks, are in this topic's scope; whether a separate actionee is required beside the owner; and which tracker mapping a small team is recommended.",
+      "to": [
+        "rationale"
+      ],
+      "reason": "'rationale' holds 46% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "The research found no study measuring how review cadence or scoring affects register outcomes; the support is standards and practitioner consensus.",
+      "to": [
+        "rationale"
+      ],
+      "reason": "'rationale' holds 44% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "**no-duplicate-risk-entries**: Each risk entry SHOULD be specific and distinct from every other entry, not repeated in slightly different forms. (claim: ilx-vague-or-duplicated-risks)",
+      "to": [
+        "no-duplicate-risk-entries"
+      ],
+      "reason": "the matched clause drops its negation (in 'Each risk entry SHOULD be specific and distinct from every other entry') | its negation (in 'with a risk recorded in slightly different forms merged into one entry')"
+    },
+    {
+      "sentence": "**risk-response-triage**: A team SHOULD choose each risk's response from a defined set of response options, such as avoiding, reducing, sharing or retaining the risk, preparing a contingent plan, or escalating it. (claims: iso-treatment-options, prince2-reduce-is-action-now, prince2-contingent-plans-wait, pmbok8-threat-responses-include-escalation, roam-four-categories)",
+      "to": [
+        "response-from-team-vocabulary",
+        "distinguish-immediate-action-from-monitoring"
+      ],
+      "reason": "the matched clause drops the word(s) 'avoid' (in \"A team SHOULD choose each risk's response from its `risk-response-vocabulary`\")"
+    },
+    {
+      "sentence": "Checks that each risk was evaluated to act now or watch, that its response was chosen from the team's options by weighing cost against benefit, that escalation criteria exist, and that no risk beyond tolerance was accepted instead of escalated.",
+      "to": [
+        "a-complete-review-must-establish",
+        "keeping-a-risk-register"
+      ],
+      "reason": "the matched clause drops its negation; the word(s) 'instead' (in '`escalate-risks-beyond-tolerance`')"
+    }
+  ],
+  "obsolete": [],
+  "moved": [
+    {
+      "sentence": "`surface-new-risks-continually`: the team has a recurring point, such as its daily meeting, where new risks and impediments are raised.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`owner-most-capable-of-managing`: each owner is the person most capable of managing the risk.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`no-owner-holds-too-many-risks`: no one person holds too many risks.",
+      "to": [
+        "no-owner-holds-too-many-risks",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`no-concern-open-without-review`: every open risk has been reviewed and revised as it changed.",
+      "to": [
+        "a-complete-review-must-establish",
+        "keeping-a-risk-register"
+      ]
+    },
+    {
+      "sentence": "`keep-register-up-to-date`: the register is current.",
+      "to": [
+        "keep-register-up-to-date"
+      ]
+    },
+    {
+      "sentence": "`risk-review-cadence`: the team has a planned review cadence, with responsibility defined, built into its normal management flow.",
+      "to": [
+        "risk-review-cadence"
+      ]
+    },
+    {
+      "sentence": "`check-register-at-each-review`: each review checked the register for new or revised risks.",
+      "to": [
+        "check-register-at-each-review"
+      ]
+    },
+    {
+      "sentence": "`distinguish-immediate-action-from-monitoring`: each risk is marked as needing action now or watched.",
+      "to": [
+        "a-build-must-establish",
+        "a-complete-review-must-establish"
+      ]
+    },
+    {
+      "sentence": "`risk-response-triage`: each risk's response comes from the team's defined options.",
+      "to": [
+        "response-from-team-vocabulary",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`agree-escalation-criteria`: clear escalation criteria are agreed.",
+      "to": [
+        "agree-escalation-criteria"
+      ]
+    },
+    {
+      "sentence": "`escalate-risks-beyond-tolerance`: every risk beyond tolerance was escalated, not accepted.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`track-risks-in-the-team-tracker`: where used, the register is a custom issue type with fields, or part of an integrated log.",
+      "to": [
+        "track-risks-in-the-team-tracker",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "Each SHOULD rule is kept or its departure is stated: `risk-identification-and-attention-flagging`, `surface-new-risks-continually`, `record-risk-when-identified`, `describe-risk-as-cause-event-effect`, `no-duplicate-risk-entries`, `risk-uniquely-identified`, `link-concerns-to-related-elements`, `concern-has-status-and-raiser`, `risk-has-active-or-closed-status`, `status-shows-response-progress`, `keep-risk-status-history`, `record-risk-proximity`, `risk-has-single-named-owner`, `owner-most-capable-of-managing`, `no-owner-holds-too-many-risks`, `risk-response-has-an-actionee`, `no-concern-open-without-review`, `keep-register-up-to-date`, `risk-review-cadence`, `check-register-at-each-review`, `distinguish-immediate-action-from-monitoring`, `risk-response-triage`, `weigh-response-cost-against-benefit`, `agree-escalation-criteria`, `escalate-risks-beyond-tolerance`, `risk-becomes-issue-when-it-happens`.",
+      "to": [
+        "a-complete-review-must-establish"
+      ]
+    },
+    {
+      "sentence": "This section is informative; the entry below is an illustration, not a template the guideline requires.",
+      "to": [
+        "examples"
+      ]
+    },
+    {
+      "sentence": "A risk entry kept as a tracker issue:",
+      "to": [
+        "track-risks-in-the-team-tracker",
+        "flag-overdue-risk-reviews"
+      ],
+      "lead_in": true
+    },
+    {
+      "sentence": "Next review: sprint review, 2026-11-28",
+      "to": [
+        "examples"
+      ]
+    },
+    {
+      "sentence": "Identify a project's risks early, from anyone, and record each one in a register as soon as it is seen: described as cause, event and effect, with its raiser, its status, the product it concerns and one named owner.",
+      "to": [
+        "intro"
+      ]
+    },
+    {
+      "sentence": "Decide for each risk whether it needs action now or is watched, choose its response by weighing cost against benefit, review the register on a planned cadence so no open risk goes stale, escalate what exceeds tolerance, and close a risk that has happened into an issue.",
+      "to": [
+        "a-complete-review-must-establish",
+        "intro"
+      ]
+    },
+    {
+      "sentence": "This guideline covers how a delivery team identifies, records, owns, reviews, responds to and closes project risks and open concerns, in a risk register, a RAID log or the team's tracker.",
+      "to": [
+        "intro"
+      ]
+    },
+    {
+      "sentence": "Technical risks of one practice, such as backup and recovery or feature flags, belong to their own guidelines.",
+      "to": [
+        "intro"
+      ]
+    },
+    {
+      "sentence": "Following it means keeping each SHOULD rule below or stating why a register departs from it; the MAY rules are options.",
+      "to": [
+        "intro"
+      ]
+    },
+    {
+      "sentence": "PRINCE2 also allows a separate register, a tool entry, or one part of an integrated register of risks, actions, decisions, assumptions, issues and lessons, the shape a RAID log takes.",
+      "to": [
+        "keeping-a-risk-register"
+      ]
+    },
+    {
+      "sentence": "When anyone spots a risk, at a Daily Scrum, a review or in passing, add it at once with its own identifier.",
+      "to": [
+        "keeping-a-risk-register"
+      ]
+    },
+    {
+      "sentence": "Write the description as cause, event and effect, check that it is not an existing entry in other words, and record the raiser, the product it concerns and how soon the event is expected (imminent, within the stage, within the project or beyond it).",
+      "to": [
+        "keeping-a-risk-register",
+        "record-risk-proximity"
+      ]
+    },
+    {
+      "sentence": "Agree its owner, the one person most capable of managing it, checking that person does not already hold too many risks, and name the actionee who will carry out the response.",
+      "to": [
+        "keeping-a-risk-register",
+        "a-complete-review-must-establish"
+      ]
+    },
+    {
+      "sentence": "Score it simply if the team scores at all; Atlassian's register uses probability times impact.",
+      "to": [
+        "keeping-a-risk-register"
+      ]
+    },
+    {
+      "sentence": "At each planned review, a stage end, a progress review, a regular risk meeting or a fixed interval the team has set, walk every open risk, update its status and exposure, add new risks, escalate those beyond tolerance, and close what no longer applies.",
+      "to": [
+        "keeping-a-risk-register",
+        "risk-review-cadence"
+      ]
+    },
+    {
+      "sentence": "When a risk's event happens, close the risk and raise an issue for it, carrying its owner and its contingency plan across.",
+      "to": [
+        "keeping-a-risk-register"
+      ]
+    },
+    {
+      "sentence": "A register is only as useful as it is current.",
+      "to": [
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "The National Audit Office names stale registers and missing ownership among the reasons government risks go unmanaged, and practitioner guidance lists static records, vague or duplicated entries, unclear accountability and over-complex scoring as the common failures.",
+      "to": [
+        "rationale",
+        "risk-has-single-named-owner",
+        "intro"
+      ]
+    },
+    {
+      "sentence": "Several rules rest on PRINCE2 alone, such as the raiser, proximity and status-history fields, and several secondary claims were only partly supported by their quotes on a second check, so none carries more than SHOULD.",
+      "to": [
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "The Scrum Guide prescribes no register at all and controls risk through short iterations, which is why a team using it may keep a lighter register than PRINCE2 describes.",
+      "to": [
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "ISO 31000 and PRINCE2 were read from third-party copies, and PMBOK 8 only through its public errata and a secondary summary.",
+      "to": [
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "HM Treasury, *The Orange Book: Management of Risk \u2013 Principles and Concepts*: https://www.gov.uk/government/publications/orange-book/the-orange-book-management-of-risk-principles-and-concepts",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "Project Management Institute, *PMBOK Guide Eighth Edition errata*: https://www.pmi.org/-/media/pmi/documents/public/pdf/pmbok-standards/pg8-errata---second-printing.pdf",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "William Meller, *Inside PMBOK 8: Risk Performance Domain*: https://projectmanagementcompass.substack.com/p/inside-pmbok-8-risk-performance-domain",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "Open Practice Library, *ROAM Boards*: https://openpracticelibrary.com/practice/roam-boards/",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "*The Kanban Guide* (2025): https://kanbanguides.org/english/",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "Linear, *Initiative and project updates*: https://linear.app/docs/initiative-and-project-updates",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "Atlassian, *Risk register*: https://www.atlassian.com/work-management/project-management/risk-register",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "Atlassian, *How to create a RAID log*: https://www.atlassian.com/agile/project-management/raid-log",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "National Audit Office, *Overcoming challenges to managing risks in government* (2023): https://www.nao.org.uk/wp-content/uploads/2023/12/overcoming-challenges-to-managing-risks-in-government.pdf",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "### Recording a risk",
+      "to": [
+        "keep-risk-status-history"
+      ]
+    },
+    {
+      "sentence": "**risk-identification-and-attention-flagging**: A team SHOULD identify the risks to its objectives, whether or not their sources are under its control. (claim: iso-identify-risks-whatever-their-source)",
+      "to": [
+        "identify-risks-from-any-source"
+      ]
+    },
+    {
+      "sentence": "**surface-new-risks-continually**: A team SHOULD keep looking for new risks and impediments throughout the project, such as at its daily meeting. (claims: scrum-daily-identifies-impediments, pmbok8-monitoring-never-stops)",
+      "to": [
+        "surface-new-risks-continually"
+      ]
+    },
+    {
+      "sentence": "**record-risk-when-identified**: Each risk SHOULD be entered in the register as soon as it is identified, whoever on the project or among its stakeholders raised it. (claim: prince2-capture-risks-when-identified)",
+      "to": [
+        "record-risk-when-identified"
+      ]
+    },
+    {
+      "sentence": "**describe-risk-as-cause-event-effect**: Each risk SHOULD be described in terms of its cause, the event that may happen and its effect. (claim: prince2-risk-description-cause-event-effect)",
+      "to": [
+        "describe-risk-as-cause-event-effect"
+      ]
+    },
+    {
+      "sentence": "**risk-uniquely-identified**: Each risk record SHOULD carry an identifier unique in the register. (claim: prince2-risk-refers-to-product)",
+      "to": [
+        "risk-uniquely-identified"
+      ]
+    },
+    {
+      "sentence": "**link-concerns-to-related-elements**: Each risk record SHOULD name the product or business process it concerns. (claims: prince2-risk-refers-to-product, orange-book-register-holds-owners-and-links)",
+      "to": [
+        "risk-names-what-it-concerns"
+      ]
+    },
+    {
+      "sentence": "**concern-has-status-and-raiser**: Each risk record SHOULD name its author, the person who raised it. (claim: prince2-risk-author-field)",
+      "to": [
+        "risk-names-its-raiser"
+      ]
+    },
+    {
+      "sentence": "**risk-has-active-or-closed-status**: Each risk record SHOULD carry a status that shows whether the risk is active or closed. (claim: prince2-risk-status-field)",
+      "to": [
+        "risk-has-active-or-closed-status"
+      ]
+    },
+    {
+      "sentence": "**status-shows-response-progress**: Each risk's status SHOULD show whether its response actions are complete, ongoing or pending. (claims: prince2-status-shows-action-taken, ilx-current-status)",
+      "to": [
+        "status-shows-response-progress"
+      ]
+    },
+    {
+      "sentence": "**keep-risk-status-history**: The register SHOULD keep the history of each risk's status. (claim: prince2-register-records-status-and-history)",
+      "to": [
+        "keep-risk-status-history"
+      ]
+    },
+    {
+      "sentence": "**record-risk-proximity**: Each risk record SHOULD state how soon its event is expected to happen, such as imminent, within the stage, within the project or beyond it. (claim: prince2-proximity-field)",
+      "to": [
+        "record-risk-proximity"
+      ]
+    },
+    {
+      "sentence": "**risk-has-single-named-owner**: Each risk SHOULD have exactly one named owner, responsible for its management and escalation, a complex risk that spans parts of the organisation or delivery partners included. (claims: prince2-single-risk-owner, roam-single-owner, atlassian-risk-register-components, nao-lack-of-ownership, nao-clarity-of-ownership-complex-risks, ilx-lack-of-accountability, orange-book-first-line-ownership)",
+      "to": [
+        "risk-has-single-named-owner"
+      ]
+    },
+    {
+      "sentence": "**owner-most-capable-of-managing**: A risk's owner SHOULD be the person most capable of managing it. (claim: prince2-owner-and-actionee-agreed)",
+      "to": [
+        "owner-most-capable-of-managing"
+      ]
+    },
+    {
+      "sentence": "**no-owner-holds-too-many-risks**: A team SHOULD NOT allocate too many risks to any one person. (claim: prince2-owner-and-actionee-agreed)",
+      "to": [
+        "no-owner-holds-too-many-risks"
+      ]
+    },
+    {
+      "sentence": "**risk-response-has-an-actionee**: Each risk response SHOULD name its actionee, the person or people who will carry it out. (claims: prince2-risk-actionee, iso-treatment-plan-names-responsible-and-timing, ilx-owner-and-actionee, pmbok8-unassigned-response-is-a-wish)",
+      "to": [
+        "risk-response-has-an-actionee"
+      ]
+    },
+    {
+      "sentence": "**no-concern-open-without-review**: Each open risk, a risk that no treatment can sufficiently reduce included, SHOULD be kept under ongoing review and revised as it changes. (claims: iso-untreatable-risk-kept-under-review, orange-book-regularly-reviewed, orange-book-continuous-monitoring, pmbok8-monitoring-never-stops)",
+      "to": [
+        "no-open-risk-without-review",
+        "a-complete-review-must-establish"
+      ]
+    },
+    {
+      "sentence": "**keep-register-up-to-date**: The risk register SHOULD be kept up to date. (claim: nao-registers-up-to-date)",
+      "to": [
+        "keep-register-up-to-date"
+      ]
+    },
+    {
+      "sentence": "**risk-review-cadence**: A team SHOULD plan when its risks are formally reviewed, with responsibility for the review clearly defined and the review built into its normal management flow, such as stage boundaries, progress reviews or team reviews. (claims: prince2-risk-timing-set-in-approach, iso-monitoring-planned-with-responsibilities, orange-book-risk-in-normal-management-flow, atlassian-regular-risk-meeting, nao-monthly-review-example, ilx-static-records, kanban-review-active-items-age)",
+      "to": [
+        "risk-review-cadence"
+      ]
+    },
+    {
+      "sentence": "**check-register-at-each-review**: At each planned review, a team SHOULD check the register for new or revised risks. (claim: prince2-review-register-at-progress-reviews)",
+      "to": [
+        "check-register-at-each-review"
+      ]
+    },
+    {
+      "sentence": "**flag-overdue-risk-reviews**: A tracker MAY mark a record that is overdue for its update, so a stale entry is visible. (claim: linear-overdue-updates-flagged)",
+      "to": [
+        "flag-overdue-risk-reviews"
+      ]
+    },
+    {
+      "sentence": "### Response and escalation",
+      "to": [
+        "record-opportunities-as-well-as-threats"
+      ]
+    },
+    {
+      "sentence": "**distinguish-immediate-action-from-monitoring**: A team SHOULD evaluate each risk against its agreed risk criteria to decide whether it needs definite action now or is watched, with any plan for a watched risk prepared now and carried out only if its trigger condition occurs. (claims: iso-evaluation-decides-action, prince2-reduce-is-action-now, prince2-contingent-plans-wait, pmbok8-contingent-responses-on-trigger)",
+      "to": [
+        "distinguish-immediate-action-from-monitoring"
+      ]
+    },
+    {
+      "sentence": "**weigh-response-cost-against-benefit**: A team SHOULD choose a risk's response by weighing what it gains toward the objectives against its cost, effort and disadvantages. (claim: iso-select-treatment-by-cost-benefit)",
+      "to": [
+        "weigh-response-cost-against-benefit"
+      ]
+    },
+    {
+      "sentence": "**agree-escalation-criteria**: A team SHOULD agree clear criteria for when a risk is escalated. (claims: orange-book-timely-escalation, nao-escalation-criteria-immediate-action)",
+      "to": [
+        "agree-escalation-criteria"
+      ]
+    },
+    {
+      "sentence": "**escalate-risks-beyond-tolerance**: A risk whose exposure exceeds or threatens the agreed tolerance SHOULD be escalated in good time rather than accepted. (claims: orange-book-timely-escalation, nao-escalation-criteria-immediate-action, prince2-escalate-when-tolerance-threatened, prince2-accept-not-beyond-tolerance, nao-monthly-review-example)",
+      "to": [
+        "escalate-risks-beyond-tolerance"
+      ]
+    },
+    {
+      "sentence": "**risk-becomes-issue-when-it-happens**: A risk whose event has happened SHOULD be closed in the risk register and raised as an issue, which needs management action now. (claims: prince2-issue-is-event-that-happened, atlassian-raid-issues-need-immediate-attention, pmbok8-issue-already-happened, orange-book-contingency-if-risks-crystallise, prince2-risk-status-field)",
+      "to": [
+        "risk-becomes-issue-when-it-happens"
+      ]
+    },
+    {
+      "sentence": "**keep-risk-scoring-simple**: A team MAY score each risk simply, as its probability multiplied by its impact, rather than with a scoring model that needs excessive interpretation. (claims: atlassian-probability-times-impact, ilx-overly-complex-scoring)",
+      "to": [
+        "keep-risk-scoring-simple"
+      ]
+    },
+    {
+      "sentence": "**track-risks-in-the-team-tracker**: A team MAY keep its risk register in the tracker it already works in, as a custom issue type with structured fields such as impact or priority, or as part of an integrated log of risks, actions, decisions, assumptions and issues. (claims: prince2-register-formats, github-custom-issue-types, github-custom-issue-fields, iso-record-and-report-outcomes)",
+      "to": [
+        "track-risks-in-the-team-tracker"
+      ]
+    },
+    {
+      "sentence": "**flag-project-at-risk**: A team MAY mark a project its risks threaten with a health indicator such as on track, at risk or off track. (claim: linear-health-at-risk)",
+      "to": [
+        "flag-project-at-risk"
+      ]
+    },
+    {
+      "sentence": "Checks that the team looks for risks beyond its own control and keeps surfacing new ones, and that every known risk is in the register, entered as soon as it was seen.",
+      "to": [
+        "a-complete-review-must-establish",
+        "surface-new-risks-continually",
+        "record-risk-when-identified"
+      ]
+    },
+    {
+      "sentence": "Checks that each entry has its own identifier, a cause, event and effect description distinct from every other entry, the product it concerns, its raiser, a status that shows whether it is active or closed and how far its response has got, a kept status history and its proximity.",
+      "to": [
+        "a-complete-review-must-establish",
+        "keeping-a-risk-register"
+      ]
+    },
+    {
+      "sentence": "Checks that each risk has one named owner who is the person most capable of managing it, that no one holds too many risks, and that each response names its actionee.",
+      "to": [
+        "risk-response-has-an-actionee",
+        "no-owner-holds-too-many-risks",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "Checks that the team has a planned review cadence with a named responsibility, that the register is checked for new or revised risks at each review, that no open risk has gone unreviewed and the register is current, and that a risk whose event happened was closed and raised as an issue.",
+      "to": [
+        "a-complete-review-must-establish",
+        "check-register-at-each-review",
+        "risk-becomes-issue-when-it-happens"
+      ]
+    },
+    {
+      "sentence": "Notes whether the team scores risks simply, keeps the register in its tracker, and flags project health or overdue updates.",
+      "to": [
+        "a-complete-review-must-establish",
+        "keeping-a-risk-register"
+      ]
+    }
+  ],
+  "unused": [],
+  "returned": [],
+  "replaced": [],
+  "counts": {
+    "verbatim": 0,
+    "reworded_judged": 0,
+    "reworded_unjudged": 77,
+    "judged_fail": 0,
+    "stale": 0,
+    "obsolete_judged": 0,
+    "obsolete_unjudged": 0,
+    "returned": 0,
+    "replaced": 0
+  }
+}
