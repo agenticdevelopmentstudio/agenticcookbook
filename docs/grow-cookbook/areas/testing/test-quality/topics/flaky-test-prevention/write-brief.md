@@ -240,3 +240,9 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
     - `rules.md`, the paragraph under **Isolation and order**: "…[properties-of-good-tests], which also holds the checks that shuffle a suite's order and set the shuffle's seed. This guideline does not restate those rules: shared mutable state and order dependence appear here only as causes…". The next bullet is `run-tests-in-random-order`, a shuffled-run-with-seed rule.
     - `intro.md`, second paragraph: properties-of-good-tests "sets out … and the shuffled runs that find order-dependent tests; this guideline names them only as causes of flakiness and links there for the rules". The shuffled runs are not only named as a cause here. They are a rule here.
     Fix: in both places, limit "not restated" to isolation and order independence (shared mutable state, order dependence). Then say that this guideline keeps `run-tests-in-random-order`, at the MAY that properties-of-good-tests gives shuffled runs (`check-order-independence-with-shuffled-runs`, `reproduce-shuffled-runs-from-seed`), because this topic's research also asks that the seed be reported or set. `rationale.md`'s **Isolation and order** bullet already says this correctly.
+
+## Round 3 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed. A disputed lossless finding (an `L` id) is recorded in lossless.json in the same turn, never left for a review to accept: a `moved` entry with `follows` when the sentence left with a rule the routing returned or replaced, a `moved` entry with `revised` (its reason naming the claim ids that support the new wording) for a research-backed partial change, or a `dropped` entry whose reason names the claim ids for a removal.
+
+none
