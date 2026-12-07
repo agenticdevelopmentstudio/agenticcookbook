@@ -236,3 +236,13 @@ Nothing the topic held may be lost. Restore each sentence below in the draft, or
 When carrying a lost sentence into a rule, every word added to the rule must be covered by a claim the rule cites (add the claim to its citations, at the strength the claims allow); a lost sentence no cited claim can cover is disputed in disputes.md instead of added uncovered.
 
 - L3.1: Lossless failure: "The rule `rationale-names-what-makes-assertion-correct` keeps its prior text, which makes an untraced rationale a fail; no source makes it one, and whether it stays a MUST or becomes a SHOULD is the owner's decision.": judged fail by independent judge (opus): Beyond the prior quote it says no source makes an untraced rationale a fail (rationale carries that) and that MUST versus SHOULD is the owner's decision (nothing carries it).
+
+## Round 4 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none
+
+Disputes so far (disputes.md):
+
+- L3.1: The sentence is not to be restored, because it states no practice: it records the guideline's own process, that a rule "keeps its prior text" and that its strength is "the owner's decision". This run answered both. research.json gives `rationale-names-what-makes-assertion-correct` the verdict `contradicted`, so the routing (Replace) rewrote it from `pg-istqb-traceability` as `rationale-cites-assertion-source` instead of keeping the prior text, and no rule may keep its prior wording or cite `rationale-names-what-makes-assertion-correct-prior`. The owner list has no real split and no open question, so the strength is settled by research (rule 2 of `rule-ownership-and-strength`): `pg-istqb-traceability` was refuted in part by the second check, so it cannot carry MUST, and the rule stands at SHOULD. No claim says the strength is the owner's, so putting that clause into a rule would add words no cited claim covers. Its one practice-shaped clause, that no source makes an untraced rationale a fail, is already in rationale. The judge failed the old `follows` entry because nothing carries the owner clause, and that is correct: nothing should carry it. The entry is now a `dropped` entry, with this process evidence as its reason.
