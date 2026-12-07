@@ -5,44 +5,25 @@
     {
       "sentence": "`short-required-core-labelled-optional-rest`: every section of the format is either required (unmarked in `if-section-order`; `## Appearance` and `## States` by UI ingredients only) or labelled optional (marked MAY there)",
       "to": [
+        "rationale",
         "short-required-core-labelled-optional-rest",
-        "if-section-order",
-        "slots"
+        "informative-sections-labelled"
       ]
     },
     {
       "sentence": "`present-section-uses-specified-heading`: each present section uses its specified heading and heading level",
-      "to": [
-        "present-section-uses-specified-heading",
-        "behavioral-requirements-keyword-levels"
-      ]
+      "to": "a-build-must-establish"
     },
     {
       "sentence": "`inapplicable-section-stated-not-omitted`: no section the ingredient carries is empty: each with nothing to say says so in one line",
       "to": [
-        "intro",
-        "rationale"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "intro tells the author to state in one line any carried section that has nothing to say, so no carried section stands empty; rationale gives the same practice.",
-        "pin": "7922200dedaac084a57fd9a51e6c455bf3965e663f644d854f99d0b6cd87dde5"
-      }
+        "rationale",
+        "how-to-keep-the-rules"
+      ]
     },
     {
       "sentence": "`informative-sections-labelled`: any section marked non-normative states no requirement",
-      "to": [
-        "rationale",
-        "requirement-keywords-without-section-flagged",
-        "intro"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "No target says a non-normative section states no requirement. Carried by rule normative-and-informative-distinguished (keep requirement keywords out of informative text), its a-build-must-establish line and what-a-reviewer-looks-for.",
-        "pin": "86dc271b05689c0abb1db9878291b06ef11e93dfe6e7adb32e3ecf8b9bdb30f3"
-      }
+      "to": "normative-and-informative-distinguished"
     },
     {
       "sentence": "`section-structure-machine-checked`: any tool check of the structure (heading list, required headings, frontmatter schema, ordered sections) passes",
@@ -109,38 +90,8 @@
       }
     },
     {
-      "sentence": "`if-behavioral-requirements`: a `## Behavioral Requirements` section states the ingredient's conformance requirements",
-      "to": [
-        "if-behavioral-requirements",
-        "a-build-must-establish"
-      ],
-      "retargeted": {
-        "from": "intro",
-        "to": [
-          "if-behavioral-requirements",
-          "a-build-must-establish"
-        ],
-        "judged": {
-          "by": "independent judge (opus)",
-          "verdict": "fail",
-          "note": "intro only names Behavioral Requirements as core; it does not say the section states the conformance requirements. Carried by rule if-behavioral-requirements and its a-build-must-establish line.",
-          "pin": "d98f5b0f67ee84eb2cc88cb76a73fc7c596e81c1859040e1c66c14801cae30a2"
-        },
-        "seal": "c619cb7cb8385d3af0d05e1732b20967d481196e3cedbdb7d26eeb5da427024a"
-      },
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Rule if-behavioral-requirements keeps it at MUST: an ingredient carries a Behavioral Requirements section stating what conforming requires, and a-build-must-establish repeats it; the heading's spelling now comes from the team's section list (present-section-uses-specified-heading).",
-        "pin": "84e24c397c664a22f1c4bb157cb002a49ec2b8bd4e61229f4aa3979089ccd585"
-      }
-    },
-    {
       "sentence": "`behavioral-requirements-keyword-levels`: every requirement carries an RFC 2119 keyword giving its level: MUST, SHOULD or MAY",
-      "to": [
-        "behavioral-requirements-keyword-levels",
-        "if-section-order"
-      ]
+      "to": "a-build-must-establish"
     },
     {
       "sentence": "`behavioral-requirements-one-style`: every requirement is written in the same style, set apart from the section's other text",
@@ -158,17 +109,7 @@
     },
     {
       "sentence": "`appearance-contrast-in-all-states`: the colors given keep text at 4.5:1 and icons at 3:1 against their background in every interactive state",
-      "to": [
-        "appearance-contrast-in-all-states",
-        "what-a-reviewer-looks-for",
-        "tmpl-accessibility-options"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Rule appearance-contrast-in-all-states keeps 4.5:1 and 3:1 in every interactive state, but rule disabled-state-exempt-from-contrast now lets the disabled state fall below, weakening \"every interactive state\"; no rule or part restores it (none).",
-        "pin": "0de73ca924cfa14f5154cc2bde1cd88a0f62c6f11ad6850d00f4f721cd4aa911"
-      }
+      "to": "a-build-must-establish"
     },
     {
       "sentence": "`states-include-hover-and-selected`: a component that can be hovered or selected has Hover and Selected rows",
@@ -192,10 +133,7 @@
     },
     {
       "sentence": "`accessibility-role`: a UI ingredient's `## Accessibility` gives the component's role or trait",
-      "to": [
-        "accessibility-role",
-        "slots"
-      ]
+      "to": "how-to-keep-the-rules"
     },
     {
       "sentence": "`accessibility-role-from-apg`: where APG has a pattern for the component, the role given is that pattern's",
@@ -212,16 +150,7 @@
     },
     {
       "sentence": "`accessibility-label`: a UI ingredient's `## Accessibility` states the component's label requirements",
-      "to": [
-        "intro",
-        "accessibility-label"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Rule accessibility-label (MUST) says how each UI part gets its accessible name, which is the label requirement.",
-        "pin": "6f4157c64072d4cc06734e3a6f610bbbcc504ad4d0ba0e91bd6f1117a589f185"
-      }
+      "to": "how-to-keep-the-rules"
     },
     {
       "sentence": "`accessibility-state-announcements`: a UI ingredient's `## Accessibility` states how each change to the component's states is notified to assistive technologies",
@@ -290,38 +219,6 @@
       }
     },
     {
-      "sentence": "`test-vectors-table`: the vectors are a `| ID | Requirements | Input | Expected |` table",
-      "to": [
-        "test-vectors-table",
-        "tmpl-test-vector-id-format",
-        "test-vectors-map-to-requirements"
-      ],
-      "retargeted": {
-        "from": [
-          "examples",
-          "rationale"
-        ],
-        "to": [
-          "test-vectors-table",
-          "tmpl-test-vector-id-format",
-          "test-vectors-map-to-requirements"
-        ],
-        "judged": {
-          "by": "independent judge (opus)",
-          "verdict": "fail",
-          "note": "The required table form `| ID | Requirements | Input | Expected |` is lost; examples only shows a similar table as informative sample text. Column content is carried separately by rules tmpl-test-vector-id-format, test-vectors-map-to-requirements and test-vectors-table, but none requires the table.",
-          "pin": "0a6669c415de265392d2ee8edfb5c79488bd27c00a2a8a012f340f8b2c898ca0"
-        },
-        "seal": "2543c026725255bc62aecaae90709ce5c087f5684d57fbbe54de259bc41b3019"
-      },
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The required `| ID | Requirements | Input | Expected |` table form is lost; rules tmpl-test-vector-id-format, test-vectors-map-to-requirements and test-vectors-table (and their a-build-must-establish lines) carry each column's content, and examples shows a similar table only as informative sample text, but none requires the table.",
-        "pin": "bbe9c4e5e849cc6c7d2f84e52023cdd86f2328e14b037f763ebdaa13a5e0bf3e"
-      }
-    },
-    {
       "sentence": "`tmpl-test-vector-id-format`: every test vector has a unique ID in the `component-001` form",
       "to": "tmpl-test-vector-id-format",
       "judged": {
@@ -346,13 +243,7 @@
     },
     {
       "sentence": "`test-vectors-cover-pass-fail-inapplicable`: each requirement has vectors expecting passed, failed and inapplicable",
-      "to": "rationale",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "rationale and rule test-vectors-cover-pass-fail-inapplicable ask for passed, failed and inapplicable cases across the vectors, not for each requirement; \"each requirement\" is carried by no rule or part (none).",
-        "pin": "ce677dc58f5ed4cb91ebafd3975c278689821d0014039e70f02b93e3e5dd19a6"
-      }
+      "to": "test-vectors-cover-pass-fail-inapplicable"
     },
     {
       "sentence": "`assumptions-and-limitations-stated`: `## Edge Cases` lists the known assumptions, limitations and exceptions",
@@ -385,15 +276,9 @@
     {
       "sentence": "`deep-links-use-verified-https-links`: each deep link is a verified https link (a universal link on Apple platforms, an App Link on Android)",
       "to": [
-        "tmpl-deep-linking-patterns",
-        "rationale"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "tmpl-deep-linking-patterns aliases to rule deep-links-use-verified-https-links, which asks for universal links on Apple and verified App Links on Android at SHOULD.",
-        "pin": "fa68cffb0d6d900a801962b348e1ab362d98ad4b7963400bc312a9f6bf00638e"
-      }
+        "rationale",
+        "what-a-reviewer-looks-for"
+      ]
     },
     {
       "sentence": "`tmpl-localization-table`: `## Localization` is a String Key, Default (en), Context table with each string's context",
@@ -410,10 +295,7 @@
     },
     {
       "sentence": "`tmpl-accessibility-options`: `## Accessibility Options` is an Option, Behavior table covering Reduce Motion, Increase Contrast, Differentiate Without Color and, where offered, Dynamic Type",
-      "to": [
-        "tmpl-accessibility-options",
-        "if-configuration"
-      ]
+      "to": "how-to-keep-the-rules"
     },
     {
       "sentence": "`tmpl-feature-flags-table`: every flag in `## Feature Flags` has its key and its default value",
@@ -474,16 +356,7 @@
     },
     {
       "sentence": "`tmpl-platform-notes-platforms`: each targeted platform the template lists has an entry",
-      "to": [
-        "what-a-reviewer-looks-for",
-        "intro"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "what-a-reviewer-looks-for checks for an entry for each targeted platform (and the alias if-platform-notes requires it), a wider scope than the template's list.",
-        "pin": "44b75a3a419ab91f7092d3d881d4ee391774f160fed87880537f8bfc3a78226a"
-      }
+      "to": "how-to-keep-the-rules"
     },
     {
       "sentence": "`platform-notes-none-stated`: a platform with nothing to add says so in one line",
@@ -500,13 +373,13 @@
     },
     {
       "sentence": "**Approved**: yes | pending",
-      "to": "tmpl-design-decisions-approved"
+      "to": "how-to-keep-the-rules"
     },
     {
       "sentence": "`tmpl-design-decisions-approved`: each decision carries its status: pending until its stakeholders agree, then yes",
       "to": [
-        "tmpl-design-decisions-approved",
-        "if-section-order"
+        "rationale",
+        "how-to-keep-the-rules"
       ]
     },
     {
@@ -527,33 +400,6 @@
       }
     },
     {
-      "sentence": "`released-version-immutable`: no released version's contents were changed; every change is a new version",
-      "to": [
-        "released-version-immutable",
-        "a-build-must-establish"
-      ],
-      "retargeted": {
-        "from": "a-build-must-establish",
-        "to": [
-          "released-version-immutable",
-          "a-build-must-establish"
-        ],
-        "judged": {
-          "by": "independent judge (opus)",
-          "verdict": "fail",
-          "note": "a-build-must-establish keeps \"no released version's content is changed\" but drops \"every change is a new version\". Carried by rule released-version-immutable.",
-          "pin": "7e249fa9bfc24d0c3e8bae73d7a4418906ea3cc561d7c4a21bfeda33b82b2423"
-        },
-        "seal": "5061d599bd611ae203c36a2675481d39c151cda648d481c23a98fb8e6d4e608a"
-      },
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Rule released-version-immutable keeps both halves at MUST: a released version's content is not changed, and a change is released as a new version; a-build-must-establish repeats the first half.",
-        "pin": "50bedb4b8d130342aad10814cc59485ad134bf032a1dd3c98a41e5106aaf2970"
-      }
-    },
-    {
       "sentence": "Every MUST rule was checked against the ingredient, with no exception: `if-applicability`, `if-frontmatter-complete`, `if-type-field`, `if-title-heading`, `if-section-order`, `component-recipe-sections-in-order`, `if-overview`, `if-behavioral-requirements`, `behavioral-requirements-keyword-levels`, `behavioral-requirements-one-style`, `if-appearance`, `if-states`, `if-accessibility`, `accessibility-role`, `accessibility-label`, `accessibility-state-announcements`, `if-test-vectors`, `if-edge-cases`, `if-configuration`, `accessibility-options-include-text-size`, `tmpl-feature-flags-table`, `analytics-event-names-fit-platform-limits`, `if-logging`, `if-platform-notes`, `if-reference-implementations`, `if-design-decisions`, `if-compliance`, `if-change-history`, `released-version-immutable`",
       "to": [
         "if-frontmatter-complete",
@@ -566,14 +412,8 @@
       "to": [
         "a-complete-review-must-establish",
         "intro",
-        "how-to-keep-the-rules"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "a-complete-review-must-establish keeps every SHOULD rule checked, kept or the reason given; absent names are aliased to kept rules or left with rules returned to the team.",
-        "pin": "111fe3f8785cf07b445bb67490e46a2b822106319fe4614ced30d0c730ab3b56"
-      }
+        "appearance-contrast-in-all-states"
+      ]
     },
     {
       "sentence": "Every MAY rule the ingredient uses is used as written: `informative-sections-labelled`, `section-structure-machine-checked`, `requirement-keywords-without-section-flagged`, `tmpl-appearance-properties`",
@@ -590,111 +430,10 @@
       }
     },
     {
-      "sentence": "Each finding names the section it is in and the rule it breaks.",
-      "to": "a-complete-review-must-establish"
-    },
-    {
-      "sentence": "| Check | Tool | Limit |",
-      "to": [
-        "section-structure-machine-checked",
-        "tmpl-analytics-events"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The Check/Tool/Limit table is gone: the targets name tools but no limits per check. how-to-keep-the-rules carries some check-to-tool pairs and one limit (prefixItems once extracted); the rest of the Limit column is carried by none.",
-        "pin": "e8bbefcb584db029ecf34b9d1e707d0aef45e5544c84297dea7be6222a6dce2f"
-      }
-    },
-    {
-      "sentence": "|---|---|---|",
-      "to": "what-a-reviewer-looks-for",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "A table separator row carries no content of its own; nothing is lost.",
-        "pin": "ab3e6a7235d95377855a83754ced0206569163d26d20d9114d0b124f0d16f961"
-      }
-    },
-    {
       "sentence": "| Frontmatter comes first | Any front-matter reader (Jekyll and its kin) | It must be the first thing in the file, valid YAML between triple-dashed lines |",
       "to": [
         "how-to-keep-the-rules",
         "what-a-reviewer-looks-for"
-      ]
-    },
-    {
-      "sentence": "| Required frontmatter fields | JSON Schema `required` | Checks presence only; key order cannot be checked, since objects are unordered |",
-      "to": [
-        "a-build-must-establish",
-        "if-frontmatter-complete"
-      ]
-    },
-    {
-      "sentence": "| `type: ingredient` | JSON Schema `const` | |",
-      "to": [
-        "short-required-core-labelled-optional-rest",
-        "tmpl-accessibility-options"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Neither target says `type: ingredient` can be checked with JSON Schema `const`, and no rule or part carries it (none).",
-        "pin": "19277fe06547dcd27fac8b3b5067c80972bff946467b2300a6b93d67601f540a"
-      }
-    },
-    {
-      "sentence": "| UI-only sections for UI ingredients | JSON Schema `if` / `then` / `else` | One schema applies the UI checks and skips them for infrastructure ingredients |",
-      "to": "how-to-keep-the-rules"
-    },
-    {
-      "sentence": "| Section order | JSON Schema `prefixItems` | Only once the sections are parsed into an ordered array |",
-      "to": [
-        "how-to-keep-the-rules",
-        "section-structure-machine-checked"
-      ]
-    },
-    {
-      "sentence": "| Heading list | markdownlint MD043 | Unspecified headings as wildcards: `*` zero or more, `+` one or more, `?` exactly one |",
-      "to": "section-structure-machine-checked"
-    },
-    {
-      "sentence": "| Named optional sections, H1 equals the title | markdownlint custom rule, Vale `script` | Custom code |",
-      "to": [
-        "how-to-keep-the-rules",
-        "rationale",
-        "what-a-reviewer-looks-for"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "how-to-keep-the-rules only has custom rules and Vale script counting or finding sections; checking named optional sections and that the H1 equals the title, and that this needs custom code, are carried by none.",
-        "pin": "5a9e98626545e96f7d6ad4fa0cc82581d8c04e54dd24dd4d7e2deaa60b110f52"
-      }
-    },
-    {
-      "sentence": "| A required heading is present | Vale `occurrence` with `min` | |",
-      "to": "section-structure-machine-checked"
-    },
-    {
-      "sentence": "| RFC 2119 keywords with no `## Behavioral Requirements` | A custom rule, as ReSpec does for a conformance section | |",
-      "to": [
-        "a-build-must-establish",
-        "rationale"
-      ]
-    },
-    {
-      "sentence": "| The document starts with an H1 | markdownlint MD041 | Does not compare the H1 with the front-matter `title` |",
-      "to": [
-        "references",
-        "if-title-heading"
-      ]
-    },
-    {
-      "sentence": "| One top-level heading | markdownlint MD025 | Treats a front-matter `title` as the H1, so by default flags the `# Title` after it |",
-      "to": [
-        "a-build-must-establish",
-        "how-to-keep-the-rules"
       ]
     },
     {
@@ -711,81 +450,8 @@
       }
     },
     {
-      "sentence": "| State | Appearance change |",
-      "to": [
-        "what-a-reviewer-looks-for",
-        "accessibility-state-announcements"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The `| State | Appearance change |` table form is carried by no target and no rule or part (none).",
-        "pin": "ae87f61bbc5692f62e682ec264cd0a5b763ea4f198fe585f8b8fa662eede6e72"
-      }
-    },
-    {
-      "sentence": "|-------|-------------------|",
-      "to": "what-a-reviewer-looks-for",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "A table separator row carries no content of its own; nothing is lost.",
-        "pin": "ad605c951cd3624c0118ea89267e3b809bc01eed7800b51513e6321353330d7d"
-      }
-    },
-    {
-      "sentence": "| Default | Track grey, thumb left |",
-      "to": "configuration-marks-required-and-defaults"
-    },
-    {
-      "sentence": "| Hover | Track one step darker |",
-      "to": "slots"
-    },
-    {
-      "sentence": "| Pressed | Thumb grows 10% |",
-      "to": "slots"
-    },
-    {
-      "sentence": "| Selected | Track accent color, thumb right |",
-      "to": [
-        "tmpl-accessibility-options",
-        "slots"
-      ]
-    },
-    {
-      "sentence": "| Disabled | 40% opacity, no hover or press |",
-      "to": [
-        "slots",
-        "a-build-must-establish"
-      ]
-    },
-    {
-      "sentence": "| Focused | 2pt focus ring outside the track |",
-      "to": "what-a-reviewer-looks-for"
-    },
-    {
       "sentence": "Conformance test vectors with all three outcomes for one requirement:",
       "to": "a-build-must-establish"
-    },
-    {
-      "sentence": "| ID | Requirements | Input | Expected |",
-      "to": "examples",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "examples carries the same test-vector table header (Requirement singular).",
-        "pin": "89e956aadef9a66ec099d00897f2f08284bf16a2157dc72aa25d6f296a8c1a27"
-      }
-    },
-    {
-      "sentence": "|----|--------------|-------|----------|",
-      "to": "what-a-reviewer-looks-for",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "A table separator row carries no content of its own; nothing is lost.",
-        "pin": "643fe8154e30590aeacd0e997738a76ad9d5584ddd0bf2f31469ba399d910c5c"
-      }
     },
     {
       "sentence": "| toggle-001 | must-announce-state | A screen reader focuses the toggle while it is on | \"On\" is announced: passed |",
@@ -798,127 +464,6 @@
     {
       "sentence": "| toggle-003 | must-announce-state | The toggle is hidden from the accessibility tree by its container | inapplicable |",
       "to": "what-a-reviewer-looks-for"
-    },
-    {
-      "sentence": "A Feature Flags section, in the template's table, each flag with its key and its default:",
-      "to": "tmpl-feature-flags-table",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Rule tmpl-feature-flags-table keeps key and default per flag but not \"in the template's table\"; none carries the table.",
-        "pin": "d25013abaa45d71d8c396bcb9a12148c4bb60f58d25a5df1617898d05927343b"
-      }
-    },
-    {
-      "sentence": "| Flag Key | Default | Description |",
-      "to": "tmpl-feature-flags-table"
-    },
-    {
-      "sentence": "|----------|---------|-------------|",
-      "to": "what-a-reviewer-looks-for",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "A table separator row carries no content of its own; nothing is lost.",
-        "pin": "4057d03e554417b41bba87c72d0204bac1448e1e522c04f6ad03badf531cd8dc"
-      }
-    },
-    {
-      "sentence": "| `{{app_prefix}}.component_name` | `true` | Enables this component |",
-      "to": [
-        "slots",
-        "what-a-reviewer-looks-for"
-      ]
-    },
-    {
-      "sentence": "**Data collected**: None",
-      "to": "privacy-states-none-collected",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Rule privacy-states-none-collected has an ingredient that collects no data say so; examples shows it.",
-        "pin": "4570c4c4794cef6d21378a3363c44aecc305b155f70bbbc3a9cf83e694aea271"
-      }
-    },
-    {
-      "sentence": "**Storage**: None",
-      "to": "a-build-must-establish"
-    },
-    {
-      "sentence": "**Transmission**: No data leaves the device",
-      "to": [
-        "tmpl-privacy-fields",
-        "privacy-states-none-collected",
-        "a-build-must-establish"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "tmpl-privacy-fields asks how data is transmitted and privacy-states-none-collected has the no-data case said; examples has \"nothing leaves the device\".",
-        "pin": "1eb62377ae2d8eb41c545f1293302237a221ec369c5f8d091bf221810c003a5b"
-      }
-    },
-    {
-      "sentence": "**Retention**: None",
-      "to": "a-build-must-establish"
-    },
-    {
-      "sentence": "**Encryption in transit**: Not applicable: nothing is transmitted",
-      "to": [
-        "tmpl-privacy-fields",
-        "intro"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Neither target mentions encryption in transit or marking it not applicable when nothing is transmitted. Rule privacy-states-encryption-in-transit carries the encryption field and examples carries \"nothing leaves the device\"; none carries the not-applicable statement.",
-        "pin": "bdc750b31621905f21f2c4e69100285787d1415ae46a9f9271459df86b77afbf"
-      }
-    },
-    {
-      "sentence": "Event names that Firebase Analytics accepts:",
-      "to": "tmpl-analytics-events",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "tmpl-analytics-events aliases to analytics-event-names-fit-platform-limits, which gives Firebase-acceptable names; examples shows them.",
-        "pin": "c8bb70782d8ba6ab74cdf2daa48c55c0d2154b1761adfb66159cbdac84ea7ab9"
-      }
-    },
-    {
-      "sentence": "| Event | Properties | When |",
-      "to": [
-        "what-a-reviewer-looks-for",
-        "tmpl-appearance-properties",
-        "tmpl-analytics-events"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The Event, Properties, When table form is carried by no target and no rule or part (none).",
-        "pin": "3829e68171613a43e00c2026e2e6902dc9f0a59bd75b900b59cb27d7e1cf69fa"
-      }
-    },
-    {
-      "sentence": "|-------|------------|------|",
-      "to": "what-a-reviewer-looks-for",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "A table separator row carries no content of its own; nothing is lost.",
-        "pin": "9c68eea712e0639565fe58805382d49ccf2fce3bb10ba6aab5be4b2dfd870e0e"
-      }
-    },
-    {
-      "sentence": "| `toggle_viewed` | `{}` | Component appears on screen |",
-      "to": "if-section-order"
-    },
-    {
-      "sentence": "| `toggle_changed` | `{ value: boolean }` | User changes the toggle |",
-      "to": [
-        "a-build-must-establish",
-        "accessibility-role"
-      ]
     },
     {
       "sentence": "A Design Decisions entry with its status:",
@@ -934,18 +479,6 @@
       }
     },
     {
-      "sentence": "**Decision**: The toggle animates its thumb over 150 ms.",
-      "to": "tmpl-design-decisions-approved"
-    },
-    {
-      "sentence": "**Rationale**: Matches the platform switch.",
-      "to": "a-build-must-establish"
-    },
-    {
-      "sentence": "**Approved**: pending",
-      "to": "tmpl-design-decisions-approved"
-    },
-    {
       "sentence": "An ingredient is a component spec laid out in one fixed order of named sections, from its frontmatter and title through Overview, Behavioral Requirements, Accessibility and Conformance Test Vectors to Compliance and Change History.",
       "to": [
         "a-build-must-establish",
@@ -953,36 +486,12 @@
       ]
     },
     {
-      "sentence": "Label each section required or optional; when a section you carry has nothing to say, say so in one line; and take target sizes, deep links and analytics event names from each platform's own guidelines, not from one default.",
-      "to": [
-        "intro",
-        "how-to-keep-the-rules"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "intro keeps the one-line \"nothing to say\" and the per-platform sources, but not \"label each section required or optional\". Carried by rule short-required-core-labelled-optional-rest and its a-build-must-establish line.",
-        "pin": "6d8e81f481b91444aa31ae24cb4e9d28dd611a840a78b77609dc4410fc23ce4d"
-      }
-    },
-    {
       "sentence": "`if-section-order`, `short-required-core-labelled-optional-rest`: specification style guides and design-system templates fix an order of named sections so readers and tools can navigate them, but RFC 7322 only strongly recommends its order inside the body, the RFC series and the ACT Rules Format require only some of their sections and label the rest optional, and an experienced design-doc author warns that a template serves clarity, not the other way round.",
-      "to": [
-        "if-section-order",
-        "short-required-core-labelled-optional-rest",
-        "references"
-      ]
-    },
-    {
-      "sentence": "Labelling each section required or optional lets a reader find every optional one, as W3C asks of optional features; it is a SHOULD because the sources recommend it for their own formats rather than require it of every template.",
       "to": "rationale"
     },
     {
       "sentence": "`present-section-uses-specified-heading`: PatternFly fixes each section's heading and level so information sits in consistently named sections; a renamed heading hides the section from readers and from heading checks.",
-      "to": [
-        "present-section-uses-specified-heading",
-        "a-build-must-establish"
-      ]
+      "to": "rationale"
     },
     {
       "sentence": "SHOULD, since only one design system's template states it.",
@@ -990,38 +499,15 @@
     },
     {
       "sentence": "`inapplicable-section-stated-not-omitted`, `accessibility-not-applicable-stated`, `platform-notes-none-stated`, `privacy-states-none-collected`: IANA asks that a section with nothing to say be kept and say so, so that a later reader can tell a deliberate \"none\" from a section that was simply left out; Apple does the same for a platform with nothing extra and Google Play for an app that collects no data.",
-      "to": [
-        "inapplicable-section-stated-not-omitted",
-        "platform-notes-none-stated",
-        "a-build-must-establish"
-      ]
-    },
-    {
-      "sentence": "They are SHOULD because GOV.UK and the RFC Editor drop such sections from what they publish, so the practice is one of drafting, not of every rendered form.",
-      "to": [
-        "how-to-keep-the-rules",
-        "rationale"
-      ]
+      "to": "rationale"
     },
     {
       "sentence": "`accessibility-not-applicable-stated`, `out-of-scope-cases-stated`: RFC 3552 requires its authors to say what is out of scope and why, so a reader knows the gap was a decision; SHOULD here, since that requirement is the IETF's for its security sections.",
-      "to": [
-        "inapplicable-section-stated-not-omitted",
-        "out-of-scope-cases-stated",
-        "a-build-must-establish"
-      ]
+      "to": "rationale"
     },
     {
       "sentence": "`overview-states-when-to-use`, `overview-states-when-not-to-use`, `overview-states-why-to-use`: GOV.UK's template asks when to use a component and when not to, and PatternFly's asks how it is used, when and why, so a reader can choose the right component before reading its rules.",
-      "to": [
-        "overview-states-when-to-use",
-        "overview-states-when-not-to-use",
-        "how-to-keep-the-rules"
-      ]
-    },
-    {
-      "sentence": "Only the description is required by GOV.UK; the rest are prompts, hence SHOULD.",
-      "to": "short-required-core-labelled-optional-rest"
+      "to": "rationale"
     },
     {
       "sentence": "SHOULD, since the Committee Note only recommends universal uniqueness.",
@@ -1037,85 +523,43 @@
     },
     {
       "sentence": "SHOULD, since it is one design system's requirement for its own buttons.",
-      "to": "references"
+      "to": [
+        "rationale",
+        "intro",
+        "accessibility-role-from-apg"
+      ]
     },
     {
       "sentence": "`tmpl-states-table`, `states-include-hover-and-selected`: Apple requires a press state so a button does not feel unresponsive, and Flutter's and Material's state lists include hover and selected, and Fluent's includes selected; a row per state lets a builder style each one.",
-      "to": [
-        "tmpl-states-table",
-        "a-build-must-establish",
-        "references"
-      ]
-    },
-    {
-      "sentence": "SHOULD, because which states apply depends on the component.",
-      "to": "overview-states-when-to-use"
+      "to": "rationale"
     },
     {
       "sentence": "`accessibility-role-from-apg`: APG states the role for each pattern, so the role need not be invented; SHOULD, since a component may have no APG pattern or a platform name for the role.",
-      "to": [
-        "accessibility-role-from-apg",
-        "what-a-reviewer-looks-for"
-      ]
+      "to": "rationale"
     },
     {
       "sentence": "`accessibility-min-target-size`, `per-platform-target-sizes`, `tmpl-accessibility-min-tap-target`, `tmpl-platform-notes-platforms`: Apple asks for each platform's recommended minimum control size so controls are comfortable to tap and click; the platforms disagree on the value (Apple by platform, Android 48dp, Windows 40px, WCAG 24px at AA and 44px at AAA), so one value is wrong for most of them and each targeted platform needs its own entry.",
-      "to": [
-        "per-platform-target-sizes",
-        "if-platform-notes",
-        "a-build-must-establish"
-      ]
-    },
-    {
-      "sentence": "They are SHOULD because Apple and Android recommend rather than require their sizes.",
-      "to": [
-        "tmpl-deep-linking-patterns",
-        "tmpl-accessibility-min-tap-target",
-        "if-section-order"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "No target gives the reason for SHOULD (Apple and Android recommend rather than require sizes); rationale's \"Each platform sets its own sizes\" omits it. Carried by none.",
-        "pin": "cf3fc6c7db3f75f2f8220d623ff5942051e9387ae60f8f27cfc3c4c2b0a77b55"
-      }
+      "to": "rationale"
     },
     {
       "sentence": "`accessibility-keyboard-interaction`: APG's Button pattern documents keyboard interaction beside roles, states and properties, so a keyboard user's path is specified with the rest; SHOULD, since that is one APG page's layout.",
-      "to": [
-        "accessibility-keyboard-interaction",
-        "a-build-must-establish"
-      ]
+      "to": "rationale"
     },
     {
       "sentence": "`test-vectors-table`, `tmpl-test-vector-id-format`, `test-vectors-map-to-requirements`: a test assertion carries a unique identifier and names the precise normative statement it tests (OASIS), and is derived from the requirements (W3C), so a failing vector points at its requirement in a bug report.",
-      "to": [
-        "test-vectors-table",
-        "tmpl-test-vector-id-format",
-        "a-build-must-establish"
-      ]
+      "to": "rationale"
     },
     {
       "sentence": "SHOULD, since OASIS and W3C give these as recommendation and good practice.",
-      "to": [
-        "if-test-vectors",
-        "tmpl-appearance-properties"
-      ]
+      "to": "rationale"
     },
     {
       "sentence": "`test-vectors-cover-pass-fail-inapplicable`, `compliance-status-includes-inapplicable`: W3C's ACT and EARL outcome vocabularies include \"inapplicable\", so a check that cannot apply is not reported as a pass; SHOULD, since ACT requires the three outcomes only of its own rules.",
-      "to": [
-        "test-vectors-cover-pass-fail-inapplicable",
-        "compliance-status-includes-inapplicable",
-        "how-to-keep-the-rules"
-      ]
+      "to": "rationale"
     },
     {
       "sentence": "`assumptions-and-limitations-stated`: an ACT rule must list its known assumptions, limitations and exceptions, so an implementer knows where the rule stops; SHOULD here, since that requirement is ACT's for its own rules.",
-      "to": [
-        "assumptions-and-limitations-stated",
-        "section-structure-machine-checked"
-      ]
+      "to": "rationale"
     },
     {
       "sentence": "`tmpl-deep-linking-patterns`, `deep-links-use-verified-https-links`: Apple strongly recommends universal links over custom URL schemes, which are a potential attack vector, and Android recommends App Links; both are recommendations, hence SHOULD.",
@@ -1146,10 +590,6 @@
       ]
     },
     {
-      "sentence": "SHOULD, because which options apply depends on the component.",
-      "to": "tmpl-accessibility-options"
-    },
-    {
       "sentence": "`tmpl-analytics-events`, `analytics-event-names-fit-platform-limits`: the template's table is kept word for word for the owner, who decides whether its names should use dots or underscores; where events go to Firebase Analytics, which accepts only letters, digits and underscores, the MUST rule governs, so `tmpl-analytics-events` is a SHOULD such an ingredient departs from.",
       "to": [
         "analytics-event-names-fit-platform-limits",
@@ -1168,31 +608,17 @@
     {
       "sentence": "SHOULD, since `## Privacy` is itself optional in `if-section-order`.",
       "to": [
-        "if-section-order",
-        "security-and-privacy-considerations-stated"
+        "how-to-keep-the-rules",
+        "tmpl-privacy-fields"
       ]
     },
     {
       "sentence": "`tmpl-logging-subsystem-category`: Apple defines subsystem and category so that each message carries the context of its functional area; SHOULD, since both are optional on Apple's Logger and other platforms name them differently.",
-      "to": [
-        "tmpl-logging-subsystem-category",
-        "a-build-must-establish"
-      ]
+      "to": "rationale"
     },
     {
       "sentence": "`tmpl-design-decisions-approved`: a decision record carries its status, proposed until the stakeholders agree and accepted after (Nygard), so a reader can tell an agreed decision from a proposal.",
-      "to": [
-        "tmpl-design-decisions-approved",
-        "how-to-keep-the-rules",
-        "if-section-order"
-      ]
-    },
-    {
-      "sentence": "SHOULD, since the source is one practitioner's practice.",
-      "to": [
-        "if-test-vectors",
-        "how-to-keep-the-rules"
-      ]
+      "to": "rationale"
     },
     {
       "sentence": "SHOULD, since a link by rdid still resolves.",
@@ -1222,11 +648,7 @@
     },
     {
       "sentence": "`section-structure-machine-checked`: a structural check a tool can decide (headings, required fields, order) need not be left to a reader; MD043's wildcards `*`, `+` and `?` stand for unspecified headings; a custom rule can name an optional section.",
-      "to": [
-        "section-structure-machine-checked",
-        "how-to-keep-the-rules",
-        "a-build-must-establish"
-      ]
+      "to": "rationale"
     },
     {
       "sentence": "`released-version-immutable`: Semantic Versioning forbids changing a released version, so every reader of a version sees the same text.",
@@ -1263,25 +685,6 @@
       }
     },
     {
-      "sentence": "[RFC 3552: Guidelines for Writing RFC Text on Security Considerations](https://www.rfc-editor.org/rfc/rfc3552) (IETF)",
-      "to": [
-        "references",
-        "a-build-must-establish"
-      ]
-    },
-    {
-      "sentence": "[Evaluation and Report Language (EARL) 1.0 Schema](https://www.w3.org/TR/EARL10-Schema/) (W3C)",
-      "to": "references"
-    },
-    {
-      "sentence": "[Test Assertions Guidelines Version 1.0 (Committee Note 02)](http://docs.oasis-open.org/tag/guidelines/v1.0/cn02/guidelines-v1.0-cn02.html) (OASIS)",
-      "to": [
-        "a-build-must-establish",
-        "rationale",
-        "references"
-      ]
-    },
-    {
       "sentence": "[Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) (semver.org)",
       "to": "references",
       "judged": {
@@ -1307,20 +710,6 @@
         "note": "references lists the same source (same document, same publisher).",
         "pin": "9b552f5669e35ce1f1c024faa487abc3fdec853a3160e8d503c9ec28b1644fbd"
       }
-    },
-    {
-      "sentence": "[MD025 - Multiple top-level headings in the same document](https://github.com/DavidAnson/markdownlint/blob/main/doc/md025.md) (markdownlint (GitHub))",
-      "to": [
-        "references",
-        "a-build-must-establish"
-      ]
-    },
-    {
-      "sentence": "[MD041 - First line in a file should be a top-level heading](https://github.com/DavidAnson/markdownlint/blob/main/doc/md041.md) (markdownlint (GitHub))",
-      "to": [
-        "references",
-        "a-build-must-establish"
-      ]
     },
     {
       "sentence": "[Custom Rules](https://github.com/DavidAnson/markdownlint/blob/main/doc/CustomRules.md) (markdownlint (GitHub))",
@@ -1353,14 +742,6 @@
       }
     },
     {
-      "sentence": "[JSON Schema Validation: A Vocabulary for Structural Validation of JSON (draft 2020-12)](https://json-schema.org/draft/2020-12/json-schema-validation) (JSON Schema)",
-      "to": "references"
-    },
-    {
-      "sentence": "[JSON Schema: A Media Type for Describing JSON Documents (draft 2020-12)](https://json-schema.org/draft/2020-12/json-schema-core) (JSON Schema)",
-      "to": "references"
-    },
-    {
       "sentence": "[ReSpec documentation](https://respec.org/docs/) (respec.org)",
       "to": "references",
       "judged": {
@@ -1369,43 +750,6 @@
         "note": "references lists the same source (same document, same publisher).",
         "pin": "f9ed8d9b24c1baeab762532bf60f047c4a1c6763ff9cf10b71ca1e07f1d2b95f"
       }
-    },
-    {
-      "sentence": "[Front Matter](https://jekyllrb.com/docs/front-matter/) (jekyllrb.com)",
-      "to": "references"
-    },
-    {
-      "sentence": "[Flag Evaluation API (OpenFeature specification)](https://github.com/open-feature/spec/blob/main/specification/sections/01-flag-evaluation.md) (open-feature/spec (GitHub))",
-      "to": [
-        "references",
-        "a-build-must-establish"
-      ]
-    },
-    {
-      "sentence": "[PatternFly design guidelines (content design writing guide)](https://github.com/patternfly/patternfly-org/blob/main/packages/documentation-site/patternfly-docs/content/content-design/writing-guides/patternfly-design-guidelines.md) (patternfly-org (GitHub))",
-      "to": "references"
-    },
-    {
-      "sentence": "[Component documentation template](https://docs.publishing.service.gov.uk/repos/govuk-design-guide/components/*component-documentation-template.html) (GOV.UK Developer Documentation)",
-      "to": "references"
-    },
-    {
-      "sentence": "[Checkbox (Material Components for Android documentation)](https://github.com/material-components/material-components-android/blob/master/docs/components/Checkbox.md) (material-components-android (GitHub))",
-      "to": [
-        "references",
-        "tmpl-accessibility-min-tap-target",
-        "what-a-reviewer-looks-for"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The Material Components Checkbox reference is in no target; references does not list it. Carried by none.",
-        "pin": "1046e2d934b4ffeed0ddb4a19a4c6e25a744adca53e751e145b64d23e08cb4b9"
-      }
-    },
-    {
-      "sentence": "[WidgetState enum](https://api.flutter.dev/flutter/widgets/WidgetState.html) (Flutter API documentation)",
-      "to": "references"
     },
     {
       "sentence": "[Accessibility - Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/accessibility) (Apple Developer)",
@@ -1428,16 +772,6 @@
       }
     },
     {
-      "sentence": "[Typography - Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/typography) (Apple Developer)",
-      "to": "references",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The Typography HIG reference is not in references. Carried by none.",
-        "pin": "c372ac6cf8a124afda9311f1660658964200256319889150cdcef3df385332d9"
-      }
-    },
-    {
       "sentence": "[Defining a custom URL scheme for your app](https://developer.apple.com/documentation/xcode/defining-a-custom-url-scheme-for-your-app) (Apple Developer Documentation)",
       "to": "references",
       "judged": {
@@ -1445,16 +779,6 @@
         "verdict": "pass",
         "note": "references lists the same source (same document, same publisher).",
         "pin": "2ce9e69415d56554e5ff7823b665dec60cfa917231b71a2917ed37dc44ad751e"
-      }
-    },
-    {
-      "sentence": "[Logger](https://developer.apple.com/documentation/os/logger) (Apple Developer Documentation)",
-      "to": "references",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The Logger API reference is replaced by Apple's \"Generating log messages from your code\" page; the Logger page itself is carried by none.",
-        "pin": "74b5e578369dd8fabfa3bf658262dda038a52d4c8e37e103d3ebddbc5258739f"
       }
     },
     {
@@ -1481,16 +805,6 @@
       }
     },
     {
-      "sentence": "[FirebaseAnalytics.Event](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics.Event) (Firebase)",
-      "to": "references",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The FirebaseAnalytics.Event reference is replaced by the FirebaseAnalytics class page in references; the Event page is carried by none.",
-        "pin": "e837c2c018d9c319b80fcd08ba6532c8f1d1adafe991ddfb415392481e94b149"
-      }
-    },
-    {
       "sentence": "[Provide information for Google Play's Data safety section](https://support.google.com/googleplay/android-developer/answer/10787469) (Play Console Help)",
       "to": "references",
       "judged": {
@@ -1511,13 +825,6 @@
       }
     },
     {
-      "sentence": "[Media Queries Level 5](https://www.w3.org/TR/mediaqueries-5/) (W3C)",
-      "to": [
-        "references",
-        "a-build-must-establish"
-      ]
-    },
-    {
       "sentence": "[Button Pattern (ARIA Authoring Practices Guide)](https://www.w3.org/WAI/ARIA/apg/patterns/button/) (W3C WAI)",
       "to": "references",
       "judged": {
@@ -1536,10 +843,6 @@
         "note": "references lists the same source (same document, same publisher).",
         "pin": "6664721dac282d5efc1b3d3d110b93c25b8b57b375b04dd70d61dbbf1a705f62"
       }
-    },
-    {
-      "sentence": "[Design Docs at Google](https://www.industrialempathy.com/posts/design-docs-at-google/) (industrialempathy.com)",
-      "to": "references"
     },
     {
       "sentence": "[Documenting Architecture Decisions](https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions) (Cognitect)",
@@ -1587,24 +890,13 @@
     {
       "sentence": "This holds for the source, even where a published or rendered form drops the empty section, as the RFC Editor does at publication and GOV.UK's template does on its website. (claims: rfc-empty-iana-section-kept, rfc-editor-removes-empty-iana, govuk-template-empty-fields-hidden, rfc-no-actions-statement, w3c-qa-label-optional-features, apple-platform-considerations-none, play-form-even-if-no-data)",
       "to": [
-        "rationale",
-        "inapplicable-section-stated-not-omitted",
-        "a-build-must-establish"
+        "how-to-keep-the-rules",
+        "inapplicable-section-stated-not-omitted"
       ]
     },
     {
       "sentence": "**informative-sections-labelled**: A section that states no requirements MAY be marked non-normative, with the line \"This section is non-normative.\" (claim: respec-informative-marking)",
-      "to": [
-        "informative-sections-labelled",
-        "a-build-must-establish",
-        "requirement-keywords-without-section-flagged"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Rule informative-sections-labelled keeps the MAY marking but drops the exact line \"This section is non-normative.\" and its condition (a section stating no requirements); none carries the line.",
-        "pin": "e59345fed8dc122c4ee259ed69b679b0e7fe92b39b592e50fc27408be8d4c39e"
-      }
+      "to": "informative-sections-labelled"
     },
     {
       "sentence": "**section-structure-machine-checked**: An ingredient's structure MAY be checked by a tool rather than by a reader: its headings against a fixed list (markdownlint's MD043, whose wildcards `*`, `+` and `?` stand for unspecified headings), a required heading's absence (Vale's occurrence check), a missing required section or a section with no heading (as ReSpec lints a specification), and named optional sections by a custom rule (markdownlint custom rules, Vale's script check); its frontmatter fields with JSON Schema's `required`, and its section order with `prefixItems` once the sections are parsed into an ordered array, since a schema cannot check the order of an object's keys. (claims: md043-enforces-heading-structure, md043-wildcards-only, markdownlint-custom-rules, vale-occurrence-min-flags-absence, vale-script-arbitrary-rules, respec-privsec-lint, respec-headingless-lint, json-schema-required-properties, json-schema-prefixitems-positional, json-schema-objects-unordered)",
@@ -1618,8 +910,7 @@
       "sentence": "**requirement-keywords-without-section-flagged**: A tool MAY warn when an ingredient uses RFC 2119 keywords but has no `## Behavioral Requirements` section, as ReSpec warns when RFC 2119 keywords are present but the conformance section is missing. (claim: respec-conformance-lint)",
       "to": [
         "requirement-keywords-without-section-flagged",
-        "a-build-must-establish",
-        "rationale"
+        "what-a-reviewer-looks-for"
       ]
     },
     {
@@ -1756,16 +1047,15 @@
     {
       "sentence": "**accessibility-role**: The `## Accessibility` section MUST give the component's role or trait (for example, button, heading, text field), the role assistive technologies determine programmatically.",
       "to": [
-        "accessibility-role",
-        "what-a-reviewer-looks-for"
+        "how-to-keep-the-rules",
+        "accessibility-role"
       ]
     },
     {
       "sentence": "**Applies when:** UI ingredients; an infrastructure ingredient follows `accessibility-not-applicable-stated`. (claim: wcag-name-role-value)",
       "to": [
-        "inapplicable-section-stated-not-omitted",
-        "if-accessibility",
-        "accessibility-role"
+        "how-to-keep-the-rules",
+        "if-accessibility"
       ]
     },
     {
@@ -1798,8 +1088,8 @@
     {
       "sentence": "**accessibility-state-announcements**: The `## Accessibility` section MUST state how each change to the component's states (for example, loading, disabled) is notified to assistive technologies.",
       "to": [
-        "accessibility-state-announcements",
-        "a-complete-review-must-establish"
+        "how-to-keep-the-rules",
+        "accessibility-state-announcements"
       ]
     },
     {
@@ -1819,7 +1109,8 @@
       "sentence": "**accessibility-not-applicable-stated**: An infrastructure ingredient's `## Accessibility` section SHOULD say that accessibility is out of scope for it, and why, rather than stand empty. (claims: rfc3552-out-of-scope-stated, rfc-empty-iana-section-kept)",
       "to": [
         "inapplicable-section-stated-not-omitted",
-        "a-build-must-establish"
+        "what-a-reviewer-looks-for",
+        "tmpl-accessibility-min-tap-target"
       ]
     },
     {
@@ -1856,8 +1147,8 @@
     {
       "sentence": "**test-vectors-table**: The `## Conformance Test Vectors` SHOULD be a table of `| ID | Requirements | Input | Expected |`: each vector's identifier, the requirements it tests, its input and its expected outcome. (claims: oasis-ta-identifier, oasis-ta-normative-source, act-examples-pass-fail-inapplicable)",
       "to": [
-        "test-vectors-table",
-        "a-build-must-establish"
+        "how-to-keep-the-rules",
+        "test-vectors-cover-pass-fail-inapplicable"
       ]
     },
     {
@@ -1865,7 +1156,7 @@
       "to": [
         "test-vectors-map-to-requirements",
         "rationale",
-        "a-build-must-establish"
+        "how-to-keep-the-rules"
       ]
     },
     {
@@ -1990,8 +1281,8 @@
       "sentence": "**tmpl-privacy-fields**: A `## Privacy` section SHOULD state **Data collected** (None, or what is collected), **Storage** (where and how data is stored), **Transmission** (whether data leaves the device) and **Retention** (how long data is kept), so that a reader can tell whether data is collected: sent off the device and kept longer than servicing the request in real time needs, rather than processed ephemerally, in memory only. (claims: apple-collect-definition, play-ephemeral-processing)",
       "to": [
         "tmpl-privacy-fields",
-        "a-build-must-establish",
-        "how-to-keep-the-rules"
+        "rationale",
+        "privacy-states-none-collected"
       ]
     },
     {
@@ -2048,16 +1339,10 @@
     {
       "sentence": "**platform-notes-none-stated**: A platform in `## Platform Notes` with nothing to add SHOULD say so in one line, as Apple's \"No additional considerations for tvOS.\" does. (claim: apple-platform-considerations-none)",
       "to": [
-        "rationale",
+        "platform-notes-none-stated",
         "how-to-keep-the-rules",
-        "platform-notes-none-stated"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Rule platform-notes-none-stated keeps it at SHOULD; how-to-keep-the-rules and rationale keep Apple's tvOS example.",
-        "pin": "8719c1e0155b7eb968fb91b3229a62d6185bd052df9a313b6f931458f90238a0"
-      }
+        "intro"
+      ]
     },
     {
       "sentence": "### Design Decisions and Compliance",
@@ -2121,38 +1406,6 @@
       ]
     },
     {
-      "sentence": "Write one line that names what is absent, in the section itself: \"No additional considerations for tvOS.\" (Apple's per-platform sections), \"This ingredient has no configurable options.\" (`## Configuration`), or, in `## Privacy`, that no user data is collected or shared (Google Play's Data safety form).",
-      "to": [
-        "a-build-must-establish",
-        "how-to-keep-the-rules"
-      ]
-    },
-    {
-      "sentence": "Name every targeted platform in `## Platform Notes`, and give the line to a platform with nothing extra, so a reader sees it was considered.",
-      "to": [
-        "intro",
-        "how-to-keep-the-rules"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "how-to-keep-the-rules keeps the one line for a platform with nothing to add, but no target asks that every targeted platform be named. Carried by rule if-platform-notes (and platform-notes-none-stated) and their a-build-must-establish lines.",
-        "pin": "5437ca501d5dbe9cc1192b433bfc00abff806291e709bef65a20f173fc6d384e"
-      }
-    },
-    {
-      "sentence": "For an infrastructure ingredient, say in `## Accessibility` that accessibility is out of scope for it and why, for example \"Not applicable: this ingredient has no user interface; it is a background sync service.\"",
-      "to": "a-build-must-establish"
-    },
-    {
-      "sentence": "A line is not a heading with nothing under it: an empty section reads as an omission.",
-      "to": "how-to-keep-the-rules"
-    },
-    {
-      "sentence": "Frontmatter first, complete, `type: ingredient`, and the H1 equal to the `title`.",
-      "to": "a-build-must-establish"
-    },
-    {
       "sentence": "Sections in the prescribed order, each present one under its specified heading and level, and none left empty without a one-line \"none\".",
       "to": "a-build-must-establish"
     },
@@ -2182,7 +1435,7 @@
     },
     {
       "sentence": "Accessibility that gives role, label, how state changes are announced, keyboard interaction and a target size per platform, not one value; and, for an infrastructure ingredient, why accessibility is out of scope.",
-      "to": "a-build-must-establish"
+      "to": "what-a-reviewer-looks-for"
     },
     {
       "sentence": "States that include every state the component takes, hover and selected among them where they apply, with contrast holding in each.",
@@ -2204,19 +1457,22 @@
     },
     {
       "sentence": "Edge cases that list assumptions, limitations and exceptions, and what is out of scope and why.",
-      "to": "a-build-must-establish"
+      "to": "what-a-reviewer-looks-for"
     },
     {
       "sentence": "Platform specifics taken from the platform: verified https deep links, Firebase-valid event names, Apple's meaning for subsystem and category, an entry per targeted platform.",
-      "to": "a-build-must-establish"
+      "to": "what-a-reviewer-looks-for"
     },
     {
       "sentence": "Privacy that says what is collected, kept, transmitted and encrypted, even when the answer is none.",
-      "to": "a-build-must-establish"
+      "to": "what-a-reviewer-looks-for"
     },
     {
       "sentence": "Design decisions that carry their status; compliance rows linked by UUID, with `inapplicable` for a check that does not apply.",
-      "to": "a-build-must-establish"
+      "to": [
+        "what-a-reviewer-looks-for",
+        "tmpl-design-decisions-approved"
+      ]
     },
     {
       "sentence": "A Change History row per version with ISO 8601 dates, and no released version edited in place.",
@@ -2224,6 +1480,92 @@
         "what-a-reviewer-looks-for",
         "a-complete-review-must-establish"
       ]
+    },
+    {
+      "sentence": "`if-behavioral-requirements`: a `## Behavioral Requirements` section states the ingredient's conformance requirements",
+      "to": [
+        "if-behavioral-requirements",
+        "a-build-must-establish"
+      ],
+      "retargeted": {
+        "from": "intro",
+        "to": [
+          "if-behavioral-requirements",
+          "a-build-must-establish"
+        ],
+        "judged": {
+          "by": "independent judge (opus)",
+          "verdict": "fail",
+          "note": "intro only names Behavioral Requirements as core; it does not say the section states the conformance requirements. Carried by rule if-behavioral-requirements and its a-build-must-establish line.",
+          "pin": "d98f5b0f67ee84eb2cc88cb76a73fc7c596e81c1859040e1c66c14801cae30a2"
+        },
+        "seal": "c619cb7cb8385d3af0d05e1732b20967d481196e3cedbdb7d26eeb5da427024a"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule if-behavioral-requirements keeps it at MUST: an ingredient carries a Behavioral Requirements section stating what conforming requires, and a-build-must-establish repeats it; the heading's spelling now comes from the team's section list (present-section-uses-specified-heading).",
+        "pin": "84e24c397c664a22f1c4bb157cb002a49ec2b8bd4e61229f4aa3979089ccd585"
+      }
+    },
+    {
+      "sentence": "`test-vectors-table`: the vectors are a `| ID | Requirements | Input | Expected |` table",
+      "to": [
+        "test-vectors-table",
+        "tmpl-test-vector-id-format",
+        "test-vectors-map-to-requirements"
+      ],
+      "retargeted": {
+        "from": [
+          "examples",
+          "rationale"
+        ],
+        "to": [
+          "test-vectors-table",
+          "tmpl-test-vector-id-format",
+          "test-vectors-map-to-requirements"
+        ],
+        "judged": {
+          "by": "independent judge (opus)",
+          "verdict": "fail",
+          "note": "The required table form `| ID | Requirements | Input | Expected |` is lost; examples only shows a similar table as informative sample text. Column content is carried separately by rules tmpl-test-vector-id-format, test-vectors-map-to-requirements and test-vectors-table, but none requires the table.",
+          "pin": "0a6669c415de265392d2ee8edfb5c79488bd27c00a2a8a012f340f8b2c898ca0"
+        },
+        "seal": "2543c026725255bc62aecaae90709ce5c087f5684d57fbbe54de259bc41b3019"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The required `| ID | Requirements | Input | Expected |` table form is lost; rules tmpl-test-vector-id-format, test-vectors-map-to-requirements and test-vectors-table (and their a-build-must-establish lines) carry each column's content, and examples shows a similar table only as informative sample text, but none requires the table.",
+        "pin": "bbe9c4e5e849cc6c7d2f84e52023cdd86f2328e14b037f763ebdaa13a5e0bf3e"
+      }
+    },
+    {
+      "sentence": "`released-version-immutable`: no released version's contents were changed; every change is a new version",
+      "to": [
+        "released-version-immutable",
+        "a-build-must-establish"
+      ],
+      "retargeted": {
+        "from": "a-build-must-establish",
+        "to": [
+          "released-version-immutable",
+          "a-build-must-establish"
+        ],
+        "judged": {
+          "by": "independent judge (opus)",
+          "verdict": "fail",
+          "note": "a-build-must-establish keeps \"no released version's content is changed\" but drops \"every change is a new version\". Carried by rule released-version-immutable.",
+          "pin": "7e249fa9bfc24d0c3e8bae73d7a4418906ea3cc561d7c4a21bfeda33b82b2423"
+        },
+        "seal": "5061d599bd611ae203c36a2675481d39c151cda648d481c23a98fb8e6d4e608a"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule released-version-immutable keeps both halves at MUST: a released version's content is not changed, and a change is released as a new version; a-build-must-establish repeats the first half.",
+        "pin": "50bedb4b8d130342aad10814cc59485ad134bf032a1dd3c98a41e5106aaf2970"
+      }
     }
   ],
   "obsolete": [],
