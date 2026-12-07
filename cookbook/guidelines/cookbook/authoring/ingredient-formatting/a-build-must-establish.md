@@ -4,24 +4,24 @@
 - `if-frontmatter-complete`: the frontmatter holds every field the team's `ingredient-required-fields` setting lists.
 - `if-title-heading`: the H1 and the frontmatter `title` are the same text.
 - `if-section-order`: the sections follow the order the team's `ingredient-section-order` setting gives.
-- `short-required-core-labelled-optional-rest`: the section list keeps few sections required and labels the rest optional.
-- `present-section-uses-specified-heading`: each section carried uses the heading the list specifies.
-- `inapplicable-section-stated-not-omitted`: a required section with nothing to say, such as Accessibility for a component with no user interface, is kept with one line saying so.
-- `informative-sections-labelled`: an informative section may open with a non-normative label.
-- `normative-and-informative-distinguished`: normative and informative text are told apart, with no requirement keywords in informative text.
-- `section-structure-machine-checked`: the headings and order may be checked by a tool.
-- `requirement-keywords-without-section-flagged`: keywords with no requirements section may be flagged.
+- `short-required-core-labelled-optional-rest`: the section list keeps few sections required and labels every section either required or optional, so every optional section can be found.
+- `present-section-uses-specified-heading`: each present section uses its specified heading and heading level.
+- `inapplicable-section-stated-not-omitted`: a section carried with nothing to say, such as Accessibility for a component with no user interface, says so in one line and is kept in the source.
+- `informative-sections-labelled`: a section that states no requirements may be marked "This section is non-normative."
+- `normative-and-informative-distinguished`: normative and informative text are told apart, and any section marked non-normative states no requirement and uses no requirement keyword.
+- `section-structure-machine-checked`: the heading list, required headings, frontmatter schema and ordered sections may be checked by a tool.
+- `requirement-keywords-without-section-flagged`: RFC 2119 keywords with no `## Behavioral Requirements` section may be flagged by a tool.
 
 ### Overview and requirements
 
-- `if-overview`: an Overview describes the component and its scope.
+- `if-overview`: an Overview describes what the component is and the scope it covers.
 - `overview-states-when-to-use`: the Overview says when to use the component.
 - `overview-states-when-not-to-use`: the Overview says when not to use it and, where known, what to use instead.
-- `overview-states-why-to-use`: the Overview says in one line how the component helps users.
+- `overview-states-why-to-use`: the Overview says why the component should be used, in one line on how it helps users.
 - `component-research-summarized`: the research behind the component is summarised.
 - `if-behavioral-requirements`: a Behavioral Requirements section states what conformance requires.
-- `behavioral-requirements-keyword-levels`: each requirement states its level with an RFC 2119 keyword.
-- `behavioral-requirements-one-style`: the requirements share one style.
+- `behavioral-requirements-keyword-levels`: every requirement carries an RFC 2119 keyword giving its level: MUST, SHOULD or MAY.
+- `behavioral-requirements-one-style`: every requirement is written in the same style, set apart from the section's other text.
 - `behavioral-requirements-named`: each requirement has a unique name in the team's `requirement-name-format`.
 - `deprecated-features-identified`: each deprecated feature is identified.
 - `security-and-privacy-considerations-stated`: the security and privacy considerations are stated.
@@ -30,30 +30,30 @@
 
 - `if-appearance`: a visual component's ingredient names its parts and their visual properties in writing.
 - `tmpl-appearance-properties`: values may be given for each property in the team's `appearance-properties`.
-- `appearance-contrast-in-all-states`: text reaches 4.5:1 and icons and boundaries 3:1 in every interactive state.
+- `appearance-contrast-in-all-states`: the colours given keep text at 4.5:1 and icons and boundaries at 3:1 against their background in every interactive state.
 - `disabled-state-exempt-from-contrast`: a disabled state may fall below those ratios.
 - `if-states`: an interactive component's ingredient documents its states, a press state among them.
 - `tmpl-states-table`: the States section covers each state in the team's `component-state-rows` that the component takes.
 - `if-accessibility`: an Accessibility section is present.
-- `accessibility-role`: each part's role is given.
+- `accessibility-role`: each part's role, the one assistive technologies determine programmatically, is given.
 - `accessibility-role-from-apg`: the role matches the APG pattern where one exists.
 - `accessibility-label`: how each part gets its accessible name is given.
-- `accessibility-state-announcements`: how state changes and status messages are exposed is given.
+- `accessibility-state-announcements`: how each change of state, such as loading or disabled, is notified, and how status messages are exposed, is given.
 - `accessibility-keyboard-interaction`: the keyboard interaction for each operable part is given.
 - `accessibility-focus-order-documented`: the flow of focus is documented.
 - `per-platform-target-sizes`: a minimum target size is given per targeted platform, from that platform's guidelines.
-- `tmpl-accessibility-options`: the response to reduce-motion, increase-contrast and text-size settings, and meaning beyond colour, are given.
+- `tmpl-accessibility-options`: the response to Reduce Motion, Increase Contrast, Differentiate Without Color and, on Apple platforms, Dynamic Type is documented.
 - `accessibility-options-include-text-size`: text enlarges to 200 percent, 140 percent on watchOS, without loss.
 
 ### Test vectors, edge cases and scope
 
 - `if-test-vectors`: a Conformance Test Vectors section of sample tests is present.
 - `tmpl-test-vector-id-format`: each vector has a unique ID in the team's `test-vector-id-format`.
-- `test-vectors-table`: each vector pairs an input with its expected outcome.
-- `test-vectors-map-to-requirements`: each vector names the requirement it checks.
-- `test-vectors-cover-pass-fail-inapplicable`: the vectors include passed, failed and inapplicable outcomes.
+- `test-vectors-table`: each vector gives its identifier, the requirements it tests, its input and its expected outcome.
+- `test-vectors-map-to-requirements`: each vector names the named requirements it tests.
+- `test-vectors-cover-pass-fail-inapplicable`: each requirement has vectors expecting passed, failed and inapplicable.
 - `if-edge-cases`: an Edge Cases section defines how errors are handled.
-- `assumptions-and-limitations-stated`: assumptions, limitations and known issues are stated.
+- `assumptions-and-limitations-stated`: the known assumptions, limitations, exceptions and known issues are listed.
 - `out-of-scope-cases-stated`: what is out of scope is stated.
 
 ### Configuration, platforms and links
@@ -66,22 +66,22 @@
 
 ### Logging, localization, flags, analytics and privacy
 
-- `tmpl-logging-subsystem-category`: an Apple Logging section names its subsystem and category.
+- `tmpl-logging-subsystem-category`: any subsystem named is a large functional area and any category a component or module within it.
 - `tmpl-localization-table`: each string has its key, default English text and context.
 - `tmpl-feature-flags-table`: each flag has its key and default.
-- `analytics-event-names-fit-platform-limits`: event names use letters, digits and underscores, start with a letter, and run 1 to 40 characters where sent to Firebase or Google Analytics.
+- `analytics-event-names-fit-platform-limits`: every event name has only letters, digits and underscores, starting with a letter, and at most 40 characters where sent to Firebase or Google Analytics.
 - `tmpl-privacy-fields`: data collected, storage, transmission and retention are given.
-- `privacy-states-none-collected`: an ingredient that collects nothing says so.
+- `privacy-states-none-collected`: the Privacy section of an ingredient that collects no data says that none is collected.
 - `privacy-states-encryption-in-transit`: whether collected data is encrypted in transit is said.
 
 ### Decisions, compliance and history
 
 - `if-design-decisions`: significant decisions are recorded as short records.
-- `tmpl-design-decisions-approved`: each decision carries its status.
+- `tmpl-design-decisions-approved`: each decision carries its status, proposed until its stakeholders agree, then accepted.
 - `if-compliance`: a Compliance section reports each check's outcome.
-- `compliance-status-includes-inapplicable`: each outcome is passed, failed or inapplicable.
+- `compliance-status-includes-inapplicable`: a check that does not apply is reported inapplicable, not passed.
 - `if-change-history`: a non-normative Change History records a version per merged change.
 - `change-history-iso-dates`: each date is YYYY-MM-DD.
 - `change-history-latest-first`: the latest version is listed first.
-- `released-version-immutable`: no released version's content is changed.
+- `released-version-immutable`: no released version's contents are modified; a modification is released as a new version.
 

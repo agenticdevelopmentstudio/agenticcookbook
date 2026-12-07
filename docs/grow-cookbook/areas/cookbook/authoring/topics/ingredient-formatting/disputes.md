@@ -1,1 +1,31 @@
 - IF-R1-2: the analytics merge is made (`tmpl-analytics-events` into `analytics-event-names-fit-platform-limits`, the 1 to 40 limit for Firebase and Google Analytics kept inside it), but at SHOULD, not with a MUST kept inside the merged rule: `overlapping-rules-merge-at-lower-strength` (MUST, owner ruling 2026-12-01) puts a merged rule at the lower of the merged rules' strengths, SHOULD here (`tmpl-analytics-events`), and `rule_merges.py` reads a survivor's strength as its strongest keyword, so a MUST inside it is `merged-above-lower-strength`; the narrower Firebase and Google Analytics case binds as the merged rule's content (claims firebase-event-name-chars, ga4-event-name-40-limit), not as a stronger keyword; the other three merges of IF-R1-2 are made as asked
+- L2.1: which sections are unmarked or MAY, and Appearance and States for UI ingredients only, are values of the `ingredient-section-order` slot (IF-R1-3, declare-values-left-to-implementer); `short-required-core-labelled-optional-rest` keeps the labelling of every section as required or optional, and no cited claim fixes a section list
+- L2.124: as L2.1: the rule now says every section is labelled required or optional so every optional one can be found (rfc7322-required-sections-marked, qa-identify-optional-features), and the named sections and their marks stay in the slot; the old claims (rfc3552-*, w3c-qa-label-optional-features) are not in the research
+- L2.4: requiring a tool check of the structure to "pass" adds a requirement no claim states: md043-heading-list, vale-occurrence and json-schema-required describe what a tool can check, so `section-structure-machine-checked` stays MAY, its check list restored in the how-to and build-bar
+- L2.5: as L2.4: respec-rfc2119-no-conformance says ReSpec warns, not that the check must pass; `requirement-keywords-without-section-flagged` stays MAY, its ReSpec comparison restored in the how-to
+- L2.6: "briefly" is a subjective term no-subjective-terms bars from a rule and no claim measures; "describes what the component is" is carried in `if-overview`
+- L2.131: as L2.6: `if-overview` keeps "describes what the component is and the scope it covers" (rfc7322-introduction-required, qa-define-scope), without "brief"
+- L2.10: Hover and Selected rows for every hoverable or selectable component are slot values (`component-state-rows`, IF-R1-3); hig-visionos-states covers visionOS only and the Flutter and Material claims are not in the research; `tmpl-states-table` covers each listed state the component takes, and the example shows a toggle's Hover and Selected rows
+- L2.136: as L2.10
+- L2.11: "or trait" and "a UI ingredient's" are not covered by wcag-name-role-value, which speaks of role; `accessibility-role` keeps the programmatically determined role, and the how-to carries the trait, the example roles and the UI-only scope as informative text
+- L2.137: as L2.11: the example list (button, heading, text field) is informative and kept in the how-to, not in the MUST rule (examples-are-non-normative)
+- L2.12: the "and why" an infrastructure ingredient gives is not covered by any claim `inapplicable-section-stated-not-omitted` cites (the RFC 3552 claim is not in the research); the rule keeps the one-line statement and the how-to carries the out-of-scope line and its reason
+- L2.140: as L2.12; `accessibility-not-applicable-stated` was merged into `inapplicable-section-stated-not-omitted` in round 1 (renames.json)
+- L2.14: the `component-001` ID form is the `test-vector-id-format` slot's value (IF-R1-3); `tmpl-test-vector-id-format` names the slot and the example shows a `toggle-001` form
+- L2.17: placing the assumptions in `## Edge Cases` is a section-list choice no claim makes (act-assumptions asks only that they be listed); `assumptions-and-limitations-stated` lists them and the how-to names Edge Cases as one place for them
+- L2.145: as L2.17
+- L2.18: the "and why" of `out-of-scope-cases-stated` and its Edge Cases placement are not covered by qa-define-scope (the RFC 3552 claim is not in the research); the how-to and rationale carry both as informative text
+- L2.146: as L2.18
+- L2.23: play-encryption-in-transit speaks of collected data, not of all data leaving the device; `privacy-states-encryption-in-transit` keeps "collected data" at SHOULD
+- L2.152: as L2.23
+- L2.26: pending and yes are the template's words; nygard-adr-status gives proposed and accepted, which `tmpl-design-decisions-approved` uses; the how-to maps pending to proposed and yes to accepted, and the example shows the template's "**Approved**: pending"
+- L2.155: as L2.26
+- L2.28: the old MUST list names rules left out in rounds 1 and 2 (`if-applicability`, `if-type-field`, `if-logging`, `if-reference-implementations`, among others) or renamed (renames.json), and research set other strengths; the review-bar lists the current 11 MUST rules
+- L2.71: the strength reason no longer holds: `present-section-uses-specified-heading` now stands on md043-heading-list, md043-mismatch-triggers and respec-section-heading-lint, not on one design system's template
+- L2.79: the strength reason no longer holds: `appearance-contrast-in-all-states` now cites WCAG and Carbon besides Fluent; it stays SHOULD by its weakest claim, not because one design system states it
+- L2.94: the template's analytics table is no longer kept word for word and no MUST governs Firebase names: `tmpl-analytics-events` was merged into `analytics-event-names-fit-platform-limits` at SHOULD (IF-R1-2, overlapping-rules-merge-at-lower-strength)
+- L2.149: as L2.94 and IF-R1-2: the Firebase case binds as the merged SHOULD rule's content, not as a MUST
+- L2.96: Privacy's being optional is now a value of the `ingredient-section-order` slot (IF-R1-3), not a fixed fact of `if-section-order`, so it cannot be the reason for the strength
+- L2.100: the compliance link form (`tmpl-compliance-link-form`) was left out as unsupported in round 1; no rule remains for "a link by rdid still resolves" to explain
+- L2.108: RFC 9562 supported only the compliance UUID link form, which was left out; no rule or rationale now uses it
+- L2.170: "compliance rows linked by UUID" names the left-out `tmpl-compliance-link-form` (see L2.100); the rest of the sentence is restored in the review focus

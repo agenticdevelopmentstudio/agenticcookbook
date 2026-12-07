@@ -1,7 +1,7 @@
 
 # Ingredient Formatting
 
-An ingredient is a component spec: give it the frontmatter fields and the sections the team lists, in the team's order, under the headings the team names, and state in one line any carried section that has nothing to say. Overview, Behavioral Requirements and Accessibility are the core every ingredient carries, together with its security and privacy considerations; take target sizes, deep links and analytics event names from each platform's own guidelines, not from one default.
+An ingredient is a component spec laid out in the order of named sections the team sets, from its frontmatter and title through Overview, Behavioral Requirements, Accessibility and Conformance Test Vectors to Compliance and Change History, under the headings the team names. Label each section required or optional; when a section you carry has nothing to say, say so in one line; and take target sizes, deep links and analytics event names from each platform's own guidelines, not from one default. Overview, Behavioral Requirements and Accessibility are the core every ingredient carries, together with its security and privacy considerations.
 
 An ingredient conforms to this guideline when it keeps every MUST rule in `## Rules` and keeps each SHOULD rule or records why it does not; the keywords mean what [adc.guideline.cookbook.authoring.requirement-keywords](cookbook:456f23bd-4523-47e8-9541-073ac046f2ad) says they mean. `## Rules` is the normative part, and `## Slots` declares the settings its rules name. The reviewer and build parts restate the rules as checks, and every other part is informative.
 
