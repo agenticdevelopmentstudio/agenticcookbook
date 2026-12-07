@@ -20,17 +20,17 @@
 - `owned-risk-still-needs-a-response`: no risk is marked handled on the strength of its owner alone; each handled risk has a chosen, assigned response.
 - `no-open-risk-without-review`: every open risk, including one no treatment can reduce, was covered at the latest review, and no risk left review while it was still open.
 - `keep-register-up-to-date`: each entry reflects the latest information on its risk, including changes made between reviews.
-- `risk-review-cadence`: the team's reviews happen at its `risk-review-cadence`, with responsibility defined, inside its normal management flow.
+- `risk-review-cadence`: the team's reviews happen at its `risk-review-interval`, with responsibility defined, inside its normal management flow.
 - `check-register-at-each-review`: each review included a check of the register for risks new or changed since the previous review.
 - `keep-register-visible-and-shared`: the team and its stakeholders can see the register where they work.
 - `flag-overdue-risk-reviews`: where used, a record overdue for update is marked as such.
 - `distinguish-immediate-action-from-monitoring`: each risk is marked as needing action now or watched, and a watched risk's plan names its trigger.
-- `response-from-team-vocabulary`: each risk's response comes from the team's `response-from-team-vocabulary`.
+- `response-from-team-vocabulary`: each risk's response comes from the team's `risk-response-vocabulary`.
 - `weigh-response-cost-against-benefit`: each response was chosen by weighing its benefit against its cost.
 - `record-why-a-risk-is-accepted`: each accepted risk records the reason it was accepted.
 - `risk-becomes-issue-when-it-happens`: each risk whose event happened is closed and raised as an issue.
 - `agree-escalation-criteria`: clear escalation criteria and triggers were agreed before they were needed.
-- `escalate-risks-beyond-tolerance`: every risk beyond the team's `escalate-risks-beyond-tolerance` was escalated, not accepted.
+- `escalate-risks-beyond-tolerance`: every risk beyond the team's `risk-tolerance-threshold` was escalated, not accepted.
 - `escalate-early-without-blame`: each risk that met the escalation criteria was escalated when it met them, not held for a later review, and no escalation was recorded as a failure.
 - `keep-risk-scoring-simple`: where used, scores are probability times impact.
 - `track-risks-in-the-team-tracker`: where used, the register is a custom issue or work type with fields, or part of an integrated log.
