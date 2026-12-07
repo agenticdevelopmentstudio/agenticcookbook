@@ -1817,7 +1817,13 @@
     },
     {
       "sentence": "The rule `rationale-names-what-makes-assertion-correct` keeps its prior text, which makes an untraced rationale a fail; no source makes it one, and whether it stays a MUST or becomes a SHOULD is the owner's decision.",
-      "reason": "It is the guideline's own process: it reports that a rule kept its prior text and that its strength was a question left to the owner. Both are history this run answered: research.json gives rationale-names-what-makes-assertion-correct the verdict contradicted, so the routing replaced it from pg-istqb-traceability rather than keep its prior text, and the owner list holds no real split and no open question, so its strength is not the owner's decision; pg-istqb-traceability was refuted in part by the second check, so it carries no MUST, and rationale-cites-assertion-source states the practice at SHOULD. That no source makes an untraced rationale a fail is carried in rationale. The sentence states no practice of its own."
+      "reason": "It is the guideline's own process: it reports that a rule kept its prior text and that its strength was a question left to the owner. Both are history this run answered: research.json gives rationale-names-what-makes-assertion-correct the verdict contradicted, so the routing replaced it from pg-istqb-traceability rather than keep its prior text, and the owner list holds no real split and no open question, so its strength is not the owner's decision; pg-istqb-traceability was refuted in part by the second check, so it carries no MUST, and rationale-cites-assertion-source states the practice at SHOULD. That no source makes an untraced rationale a fail is carried in rationale. The sentence states no practice of its own.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: it is process (the rule keeping prior text, strength left to the owner), which research.json settles (verdict contradicted, pg-istqb-traceability refuted in part, no open questions); the practice is carried at SHOULD by rationale-cites-assertion-source, and rationale keeps that no source makes an untraced rationale a fail.",
+        "pin": "a1a6afb8a82a2d8fcabcdb695fd31616259ce608d3e986560fca648f0528b9a9"
+      }
     }
   ],
   "retargets": [
