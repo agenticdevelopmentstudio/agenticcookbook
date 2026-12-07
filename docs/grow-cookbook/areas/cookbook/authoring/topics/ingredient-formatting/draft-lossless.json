@@ -13,80 +13,34 @@
         "a-build-must-establish",
         "how-to-keep-the-rules"
       ],
+      "revised": "The four options, and Dynamic Type only where offered, are carried at SHOULD by tmpl-accessibility-options and its build line, supported by hig-reduce-motion, wcag-animation-interactions, hig-increase-contrast, hig-more-than-color, wcag-use-of-color, hig-dynamic-type, mdn-prefers-reduced-motion and mdn-prefers-contrast. The Option, Behavior table form is not: none of those claims, nor any claim in research.json, speaks to the section's table layout, so the rule asks for the options' documentation and How to keep the rules gives the template's table informatively.",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
         "note": "tmpl-accessibility-options keeps the four options at SHOULD, but the Option, Behavior table form is lost at that level: only how-to-keep-the-rules and examples, both informative, carry the table; no rule carries it.",
         "pin": "30761709b493a3fdacf68a3944c1d06a3fdbe0760a74fe8e9ce0b873ae14cb3c"
       },
-      "reason": "judged fail by independent judge (opus): tmpl-accessibility-options keeps the four options at SHOULD, but the Option, Behavior table form is lost at that level: only how-to-keep-the-rules and examples, both informative, carry the table; no rule carries it."
-    },
-    {
-      "sentence": "**Approved**: yes | pending",
-      "to": [
-        "how-to-keep-the-rules",
-        "examples"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "how-to-keep-the-rules and examples keep the '**Approved**: yes | pending' form only informatively, weaker than the build-bar check; tmpl-design-decisions-approved carries the status itself at SHOULD (proposed until agreed, then accepted), and no rule carries the literal field.",
-        "pin": "f79ced9f80e96ce6f384b36486d75d8db66be9508a07939448bdc1ebfb8da989"
-      },
-      "reason": "judged fail by independent judge (opus): how-to-keep-the-rules and examples keep the '**Approved**: yes | pending' form only informatively, weaker than the build-bar check; tmpl-design-decisions-approved carries the status itself at SHOULD (proposed until agreed, then accepted), and no rule carries the literal field."
-    },
-    {
-      "sentence": "Every SHOULD rule was checked, and each one the ingredient does not keep is named with the reason given: `tmpl-approval-fields`, `short-required-core-labelled-optional-rest`, `present-section-uses-specified-heading`, `inapplicable-section-stated-not-omitted`, `overview-states-when-to-use`, `overview-states-when-not-to-use`, `overview-states-why-to-use`, `behavioral-requirements-named`, `appearance-contrast-in-all-states`, `tmpl-states-table`, `states-include-hover-and-selected`, `accessibility-role-from-apg`, `accessibility-min-target-size`, `accessibility-not-applicable-stated`, `accessibility-keyboard-interaction`, `per-platform-target-sizes`, `tmpl-accessibility-min-tap-target`, `test-vectors-table`, `tmpl-test-vector-id-format`, `test-vectors-map-to-requirements`, `test-vectors-cover-pass-fail-inapplicable`, `template-carries-test-vectors`, `assumptions-and-limitations-stated`, `out-of-scope-cases-stated`, `tmpl-deep-linking-patterns`, `deep-links-use-verified-https-links`, `tmpl-localization-table`, `tmpl-accessibility-options`, `tmpl-analytics-events`, `tmpl-privacy-fields`, `privacy-states-none-collected`, `privacy-states-encryption-in-transit`, `tmpl-logging-subsystem-category`, `tmpl-platform-notes-platforms`, `platform-notes-none-stated`, `tmpl-design-decisions-approved`, `tmpl-compliance-link-form`, `compliance-status-includes-inapplicable`, `change-history-iso-dates`",
-      "to": [
-        "a-complete-review-must-establish",
-        "intro",
-        "appearance-contrast-in-all-states"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "a-complete-review-must-establish keeps 'every SHOULD rule checked, kept or the reason given' with the current list (aliases resolved, out-of-scope-cases-stated now MUST), but the checks of tmpl-approval-fields, template-carries-test-vectors and tmpl-compliance-link-form are lost: those rules were returned and the entry carries no follows for them, and no rule or part carries them.",
-        "pin": "3e1d92ad0d82739db985ff96be57684263c3bbc5a8433db48fb88968235aede9"
-      },
-      "reason": "judged fail by independent judge (opus): a-complete-review-must-establish keeps 'every SHOULD rule checked, kept or the reason given' with the current list (aliases resolved, out-of-scope-cases-stated now MUST), but the checks of tmpl-approval-fields, template-carries-test-vectors and tmpl-compliance-link-form are lost: those rules were returned and the entry carries no follows for them, and no rule or part carries them."
+      "stale": true,
+      "unjudged": true,
+      "reason": "revised, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a revision passes only judged, draft or not)"
     },
     {
       "sentence": "**tmpl-accessibility-options**: An `## Accessibility Options` section SHOULD document which accessibility display options the component responds to, in a table of `| Option | Behavior |` with rows for Reduce Motion (fewer automatic and repetitive animations, and motion triggered by interaction can be disabled unless it is essential), Increase Contrast (a higher-contrast color scheme), Differentiate Without Color (information conveyed by more than color alone) and, on Apple platforms that offer it, Dynamic Type (text the person resizes); on the web, Reduce Motion and Increase Contrast are read with the `prefers-reduced-motion` and `prefers-contrast` media features. (claims: apple-reduce-motion, apple-increase-contrast, apple-more-than-color, wcag-use-of-color, apple-dynamic-type, mq5-prefers-reduced-motion, mq5-prefers-contrast, wcag-animation-from-interactions)",
       "to": [
         "tmpl-accessibility-options",
         "a-build-must-establish",
-        "references"
+        "how-to-keep-the-rules"
       ],
+      "revised": "The options, their meanings and the web media features are carried at SHOULD by tmpl-accessibility-options, supported by hig-reduce-motion, wcag-animation-interactions, hig-increase-contrast, hig-more-than-color, wcag-use-of-color, hig-dynamic-type, mdn-prefers-reduced-motion and mdn-prefers-contrast, the ids research.json holds for the sources the base sentence cited. 'in a table of | Option | Behavior |' is not: no claim speaks to the section's table layout, so the table is kept only in How to keep the rules, informatively.",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
         "note": "tmpl-accessibility-options keeps the options, their meanings and the web media features at SHOULD, but drops 'in a table of | Option | Behavior |': no rule carries the table form; only how-to-keep-the-rules and examples carry it, informatively.",
         "pin": "007fe94dd5cc45db5c438efc9cac3a0cb5558a59d7c925a8f79cfabc014b3837"
       },
-      "reason": "judged fail by independent judge (opus): tmpl-accessibility-options keeps the options, their meanings and the web media features at SHOULD, but drops 'in a table of | Option | Behavior |': no rule carries the table form; only how-to-keep-the-rules and examples carry it, informatively."
-    },
-    {
-      "sentence": "Frontmatter first, complete, `type: ingredient`, and the H1 equal to the `title`.",
-      "to": [
-        "if-frontmatter-complete",
-        "if-title-heading",
-        "if-section-order"
-      ],
-      "follows": [
-        "if-title-heading",
-        "if-type-field"
-      ],
-      "routed": {
-        "if-title-heading": "replaced",
-        "if-type-field": "returned"
-      },
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "if-frontmatter-complete keeps complete frontmatter and the follows priors keep `type: ingredient` and the H1 equal to the title, but 'frontmatter first' is lost: if-section-order now gives only the team's order, the entry does not follow if-section-order (whose prior lists YAML frontmatter first), and only the informative intro mentions it.",
-        "pin": "594630f24d9619f869b2c6b06ee3cfa30f39ada227faf0df6e33dc61f0ae8428"
-      },
-      "reason": "judged fail by independent judge (opus): if-frontmatter-complete keeps complete frontmatter and the follows priors keep `type: ingredient` and the H1 equal to the title, but 'frontmatter first' is lost: if-section-order now gives only the team's order, the entry does not follow if-section-order (whose prior lists YAML frontmatter first), and only the informative intro mentions it."
+      "stale": true,
+      "unjudged": true,
+      "reason": "revised, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a revision passes only judged, draft or not)"
     }
   ],
   "obsolete": [],
@@ -576,6 +530,24 @@
       }
     },
     {
+      "sentence": "**Approved**: yes | pending",
+      "to": [
+        "how-to-keep-the-rules",
+        "examples"
+      ],
+      "follows": "if-design-decisions",
+      "routed": {
+        "if-design-decisions": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "how-to-keep-the-rules and examples keep the '**Approved**: yes | pending' form only informatively, weaker than the build-bar check; tmpl-design-decisions-approved carries the status itself at SHOULD (proposed until agreed, then accepted), and no rule carries the literal field.",
+        "pin": "f79ced9f80e96ce6f384b36486d75d8db66be9508a07939448bdc1ebfb8da989"
+      },
+      "stale": true
+    },
+    {
       "sentence": "`tmpl-design-decisions-approved`: each decision carries its status: pending until its stakeholders agree, then yes",
       "to": [
         "rationale",
@@ -623,6 +595,31 @@
         "note": "a-build-must-establish keeps it, and released-version-immutable holds it at MUST; rationale gives the reason.",
         "pin": "1308a6b7c1e117fe3121fb0e796e8744af1796b3f5fa61aa511e1161fd602fb3"
       }
+    },
+    {
+      "sentence": "Every SHOULD rule was checked, and each one the ingredient does not keep is named with the reason given: `tmpl-approval-fields`, `short-required-core-labelled-optional-rest`, `present-section-uses-specified-heading`, `inapplicable-section-stated-not-omitted`, `overview-states-when-to-use`, `overview-states-when-not-to-use`, `overview-states-why-to-use`, `behavioral-requirements-named`, `appearance-contrast-in-all-states`, `tmpl-states-table`, `states-include-hover-and-selected`, `accessibility-role-from-apg`, `accessibility-min-target-size`, `accessibility-not-applicable-stated`, `accessibility-keyboard-interaction`, `per-platform-target-sizes`, `tmpl-accessibility-min-tap-target`, `test-vectors-table`, `tmpl-test-vector-id-format`, `test-vectors-map-to-requirements`, `test-vectors-cover-pass-fail-inapplicable`, `template-carries-test-vectors`, `assumptions-and-limitations-stated`, `out-of-scope-cases-stated`, `tmpl-deep-linking-patterns`, `deep-links-use-verified-https-links`, `tmpl-localization-table`, `tmpl-accessibility-options`, `tmpl-analytics-events`, `tmpl-privacy-fields`, `privacy-states-none-collected`, `privacy-states-encryption-in-transit`, `tmpl-logging-subsystem-category`, `tmpl-platform-notes-platforms`, `platform-notes-none-stated`, `tmpl-design-decisions-approved`, `tmpl-compliance-link-form`, `compliance-status-includes-inapplicable`, `change-history-iso-dates`",
+      "to": [
+        "a-complete-review-must-establish",
+        "intro",
+        "appearance-contrast-in-all-states"
+      ],
+      "follows": [
+        "tmpl-approval-fields",
+        "template-carries-test-vectors",
+        "tmpl-compliance-link-form"
+      ],
+      "routed": {
+        "template-carries-test-vectors": "returned",
+        "tmpl-approval-fields": "returned",
+        "tmpl-compliance-link-form": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "a-complete-review-must-establish keeps 'every SHOULD rule checked, kept or the reason given' with the current list (aliases resolved, out-of-scope-cases-stated now MUST), but the checks of tmpl-approval-fields, template-carries-test-vectors and tmpl-compliance-link-form are lost: those rules were returned and the entry carries no follows for them, and no rule or part carries them.",
+        "pin": "3e1d92ad0d82739db985ff96be57684263c3bbc5a8433db48fb88968235aede9"
+      },
+      "stale": true
     },
     {
       "sentence": "Every MAY rule the ingredient uses is used as written: `informative-sections-labelled`, `section-structure-machine-checked`, `requirement-keywords-without-section-flagged`, `tmpl-appearance-properties`",
@@ -1646,6 +1643,31 @@
         "note": "how-to-keep-the-rules keeps the out-of-scope line and its example; dropping 'and why' is supported, the named claims asking only the statement and research.json holding no RFC 3552 claim.",
         "pin": "d3be33b9debb54c72ca0e844eda1351a1a43cb2816cca342e59478c82f7fc134"
       }
+    },
+    {
+      "sentence": "Frontmatter first, complete, `type: ingredient`, and the H1 equal to the `title`.",
+      "to": [
+        "if-frontmatter-complete",
+        "if-title-heading",
+        "if-section-order"
+      ],
+      "follows": [
+        "if-title-heading",
+        "if-type-field",
+        "if-section-order"
+      ],
+      "routed": {
+        "if-section-order": "returned",
+        "if-title-heading": "replaced",
+        "if-type-field": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "if-frontmatter-complete keeps complete frontmatter and the follows priors keep `type: ingredient` and the H1 equal to the title, but 'frontmatter first' is lost: if-section-order now gives only the team's order, the entry does not follow if-section-order (whose prior lists YAML frontmatter first), and only the informative intro mentions it.",
+        "pin": "594630f24d9619f869b2c6b06ee3cfa30f39ada227faf0df6e33dc61f0ae8428"
+      },
+      "stale": true
     },
     {
       "sentence": "Sections in the prescribed order, each present one under its specified heading and level, and none left empty without a one-line \"none\".",
@@ -3157,9 +3179,9 @@
   "counts": {
     "verbatim": 0,
     "reworded_judged": 126,
-    "reworded_unjudged": 0,
-    "judged_fail": 5,
-    "stale": 0,
+    "reworded_unjudged": 3,
+    "judged_fail": 0,
+    "stale": 5,
     "obsolete_judged": 0,
     "obsolete_unjudged": 0,
     "returned": 61,
@@ -3170,6 +3192,6 @@
     "dropped_judged": 60,
     "dropped_unjudged": 0,
     "revised_judged": 11,
-    "revised_unjudged": 0
+    "revised_unjudged": 2
   }
 }

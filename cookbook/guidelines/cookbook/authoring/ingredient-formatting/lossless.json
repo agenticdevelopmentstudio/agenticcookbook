@@ -374,7 +374,8 @@
         "verdict": "fail",
         "note": "tmpl-accessibility-options keeps the four options at SHOULD, but the Option, Behavior table form is lost at that level: only how-to-keep-the-rules and examples, both informative, carry the table; no rule carries it.",
         "pin": "30761709b493a3fdacf68a3944c1d06a3fdbe0760a74fe8e9ce0b873ae14cb3c"
-      }
+      },
+      "revised": "The four options, and Dynamic Type only where offered, are carried at SHOULD by tmpl-accessibility-options and its build line, supported by hig-reduce-motion, wcag-animation-interactions, hig-increase-contrast, hig-more-than-color, wcag-use-of-color, hig-dynamic-type, mdn-prefers-reduced-motion and mdn-prefers-contrast. The Option, Behavior table form is not: none of those claims, nor any claim in research.json, speaks to the section's table layout, so the rule asks for the options' documentation and How to keep the rules gives the template's table informatively."
     },
     {
       "sentence": "`tmpl-feature-flags-table`: every flag in `## Feature Flags` has its key and its default value",
@@ -491,7 +492,8 @@
         "verdict": "fail",
         "note": "how-to-keep-the-rules and examples keep the '**Approved**: yes | pending' form only informatively, weaker than the build-bar check; tmpl-design-decisions-approved carries the status itself at SHOULD (proposed until agreed, then accepted), and no rule carries the literal field.",
         "pin": "f79ced9f80e96ce6f384b36486d75d8db66be9508a07939448bdc1ebfb8da989"
-      }
+      },
+      "follows": "if-design-decisions"
     },
     {
       "sentence": "`tmpl-design-decisions-approved`: each decision carries its status: pending until its stakeholders agree, then yes",
@@ -554,7 +556,12 @@
         "verdict": "fail",
         "note": "a-complete-review-must-establish keeps 'every SHOULD rule checked, kept or the reason given' with the current list (aliases resolved, out-of-scope-cases-stated now MUST), but the checks of tmpl-approval-fields, template-carries-test-vectors and tmpl-compliance-link-form are lost: those rules were returned and the entry carries no follows for them, and no rule or part carries them.",
         "pin": "3e1d92ad0d82739db985ff96be57684263c3bbc5a8433db48fb88968235aede9"
-      }
+      },
+      "follows": [
+        "tmpl-approval-fields",
+        "template-carries-test-vectors",
+        "tmpl-compliance-link-form"
+      ]
     },
     {
       "sentence": "Every MAY rule the ingredient uses is used as written: `informative-sections-labelled`, `section-structure-machine-checked`, `requirement-keywords-without-section-flagged`, `tmpl-appearance-properties`",
@@ -1334,14 +1341,15 @@
       "to": [
         "tmpl-accessibility-options",
         "a-build-must-establish",
-        "references"
+        "how-to-keep-the-rules"
       ],
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
         "note": "tmpl-accessibility-options keeps the options, their meanings and the web media features at SHOULD, but drops 'in a table of | Option | Behavior |': no rule carries the table form; only how-to-keep-the-rules and examples carry it, informatively.",
         "pin": "007fe94dd5cc45db5c438efc9cac3a0cb5558a59d7c925a8f79cfabc014b3837"
-      }
+      },
+      "revised": "The options, their meanings and the web media features are carried at SHOULD by tmpl-accessibility-options, supported by hig-reduce-motion, wcag-animation-interactions, hig-increase-contrast, hig-more-than-color, wcag-use-of-color, hig-dynamic-type, mdn-prefers-reduced-motion and mdn-prefers-contrast, the ids research.json holds for the sources the base sentence cited. 'in a table of | Option | Behavior |' is not: no claim speaks to the section's table layout, so the table is kept only in How to keep the rules, informatively."
     },
     {
       "sentence": "**tmpl-feature-flags-table**: A `## Feature Flags` section MUST give each flag its key and its default value. (claim: openfeature-flag-key-and-default)",
@@ -1717,7 +1725,8 @@
       ],
       "follows": [
         "if-title-heading",
-        "if-type-field"
+        "if-type-field",
+        "if-section-order"
       ],
       "judged": {
         "by": "independent judge (opus)",
