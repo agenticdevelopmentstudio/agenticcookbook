@@ -554,3 +554,60 @@ When carrying a lost sentence into a rule, every word added to the rule must be 
 - L2.169: Lossless failure: "Privacy that says what is collected, kept, transmitted and encrypted, even when the answer is none." (moved to a-build-must-establish): 'a-build-must-establish' holds 20% of its content words; at least 80% needed
 - L2.170: Lossless failure: "Design decisions that carry their status; compliance rows linked by UUID, with `inapplicable` for a check that does not apply." (moved to a-build-must-establish): 'a-build-must-establish' holds 25% of its content words; at least 80% needed
 - L2.171: Lossless failure: "A Change History row per version with ISO 8601 dates, and no released version edited in place." (moved to ['what-a-reviewer-looks-for', 'a-complete-review-must-establish']): ['what-a-reviewer-looks-for', 'a-complete-review-must-establish'] holds 69% of its content words; at least 80% needed
+
+## Round 3 findings
+
+Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+- R3.1: **IF-R3-1** `rationale.md`, the "Verified links" bullet (changed by diff-3): "Android recommends App Links, verified against the app's own website; both are recommendations, hence SHOULD" is a factual error against `android-app-links-verified`, which says only that App Links are deep links verified against the app's website. No claim says Android recommends them. This brings back the wording IF-R1-4 removed in round 1. It is the only instance. Fix: "Apple strongly recommends universal links over custom URL schemes, which are a potential attack vector, and Android verifies App Links against the app's own website; SHOULD, as Apple's recommendation." Restating the old L2.90 sentence is not the fix. Dispute L2.90 instead.
+- R3.2: **IF-R3-2** A rule stands below the strength its cited claims support. Each of these cites only claims that say "must" or "requires", yet stands at SHOULD. The brief sets a rule at the strength of its weakest cited claim, and none of these claims is refuted. Every instance:
+    - `appearance-contrast-in-all-states`: `fluent-contrast-all-states` says "must pass", `wcag-contrast-text` and `wcag-contrast-non-text` say must (AA), and `carbon-text-contrast-except-disabled` says "requires". The rationale ("Contrast in every state") gives no reason for SHOULD.
+    - `out-of-scope-cases-stated`: `qa-define-scope` says "must define its scope". `if-overview` cites the same claim at MUST. The rationale's SHOULD reason rests on RFC 3552, which has no claim.
+    - `test-vectors-cover-pass-fail-inapplicable`: `act-examples-outcomes` says "must have one or more examples for passed, failed, and inapplicable".
+    - `tmpl-test-vector-id-format`: `act-required-items` says "must consist of … Rule Identifier". `if-overview` cites the same claim at MUST. The SHOULD reason in "Tests from requirements" rests on OASIS, which has no claim.
+    - `if-compliance`: its only claim is `act-examples-outcomes` (must).
+    - `compliance-status-includes-inapplicable`: its only claim is `act-examples-outcomes` (must). The rationale discounts it because "ACT requires the three outcomes only of its own rules", but `if-overview` gets no such discount for `act-required-items` and `qa-define-scope`.
+    Fix: raise each rule to MUST. Otherwise, cite a researched claim that sets it at SHOULD, or dispute the rule in disputes.md with the brief's reason.
+- R3.3: **IF-R3-3** `rationale.md`, bullets rewritten by diff-3: the rationale credits sources that have no claim in `research/research.json`, so the reasons they give are not backed by the research. The cookr lint's LLM pass raises the same point (`cite-the-claim-not-the-document`). Every instance:
+    - "A short required core": "an experienced design-doc author warns that a template serves clarity" (Design Docs at Google; no claim).
+    - "Fixed headings": "PatternFly fixes each section's heading and level" (no PatternFly claim).
+    - "Say nothing in one line": "Google Play for an app that collects no data" (`play-encryption-in-transit` covers only encryption in transit).
+    - "Gaps as decisions": "RFC 3552 requires its authors to say what is out of scope and why" (no RFC 3552 claim; disputes.md, L2.12, concedes this).
+    - "Choosing the component": "PatternFly's asks how it is used, when and why" (no PatternFly claim).
+    - "A row per state": "Flutter's and Material's state lists include hover and selected" (no Flutter or Material state claim).
+    - "Tests from requirements": "(OASIS)" and "OASIS and W3C give these as recommendation", the bullet's whole SHOULD reason (no OASIS claim).
+    - "Three outcomes": "W3C's ACT and EARL outcome vocabularies" (no EARL claim).
+    Fix: credit only researched claims (for example, `rfc7322-editor-removes-empty-iana` or the `govuk-*` and `hig-*` claims), or add claims for these sources to the research. Cut a sentence no claim can carry.
+
+Disputes so far (disputes.md):
+
+- L2.1: which sections are unmarked or MAY, and Appearance and States for UI ingredients only, are values of the `ingredient-section-order` slot (IF-R1-3, declare-values-left-to-implementer); `short-required-core-labelled-optional-rest` keeps the labelling of every section as required or optional, and no cited claim fixes a section list
+- L2.124: as L2.1: the rule now says every section is labelled required or optional so every optional one can be found (rfc7322-required-sections-marked, qa-identify-optional-features), and the named sections and their marks stay in the slot; the old claims (rfc3552-*, w3c-qa-label-optional-features) are not in the research
+- L2.4: requiring a tool check of the structure to "pass" adds a requirement no claim states: md043-heading-list, vale-occurrence and json-schema-required describe what a tool can check, so `section-structure-machine-checked` stays MAY, its check list restored in the how-to and build-bar
+- L2.5: as L2.4: respec-rfc2119-no-conformance says ReSpec warns, not that the check must pass; `requirement-keywords-without-section-flagged` stays MAY, its ReSpec comparison restored in the how-to
+- L2.6: "briefly" is a subjective term no-subjective-terms bars from a rule and no claim measures; "describes what the component is" is carried in `if-overview`
+- L2.131: as L2.6: `if-overview` keeps "describes what the component is and the scope it covers" (rfc7322-introduction-required, qa-define-scope), without "brief"
+- L2.10: Hover and Selected rows for every hoverable or selectable component are slot values (`component-state-rows`, IF-R1-3); hig-visionos-states covers visionOS only and the Flutter and Material claims are not in the research; `tmpl-states-table` covers each listed state the component takes, and the example shows a toggle's Hover and Selected rows
+- L2.136: as L2.10
+- L2.11: "or trait" and "a UI ingredient's" are not covered by wcag-name-role-value, which speaks of role; `accessibility-role` keeps the programmatically determined role, and the how-to carries the trait, the example roles and the UI-only scope as informative text
+- L2.137: as L2.11: the example list (button, heading, text field) is informative and kept in the how-to, not in the MUST rule (examples-are-non-normative)
+- L2.12: the "and why" an infrastructure ingredient gives is not covered by any claim `inapplicable-section-stated-not-omitted` cites (the RFC 3552 claim is not in the research); the rule keeps the one-line statement and the how-to carries the out-of-scope line and its reason
+- L2.140: as L2.12; `accessibility-not-applicable-stated` was merged into `inapplicable-section-stated-not-omitted` in round 1 (renames.json)
+- L2.14: the `component-001` ID form is the `test-vector-id-format` slot's value (IF-R1-3); `tmpl-test-vector-id-format` names the slot and the example shows a `toggle-001` form
+- L2.17: placing the assumptions in `## Edge Cases` is a section-list choice no claim makes (act-assumptions asks only that they be listed); `assumptions-and-limitations-stated` lists them and the how-to names Edge Cases as one place for them
+- L2.145: as L2.17
+- L2.18: the "and why" of `out-of-scope-cases-stated` and its Edge Cases placement are not covered by qa-define-scope (the RFC 3552 claim is not in the research); the how-to and rationale carry both as informative text
+- L2.146: as L2.18
+- L2.23: play-encryption-in-transit speaks of collected data, not of all data leaving the device; `privacy-states-encryption-in-transit` keeps "collected data" at SHOULD
+- L2.152: as L2.23
+- L2.26: pending and yes are the template's words; nygard-adr-status gives proposed and accepted, which `tmpl-design-decisions-approved` uses; the how-to maps pending to proposed and yes to accepted, and the example shows the template's "**Approved**: pending"
+- L2.155: as L2.26
+- L2.28: the old MUST list names rules left out in rounds 1 and 2 (`if-applicability`, `if-type-field`, `if-logging`, `if-reference-implementations`, among others) or renamed (renames.json), and research set other strengths; the review-bar lists the current 11 MUST rules
+- L2.71: the strength reason no longer holds: `present-section-uses-specified-heading` now stands on md043-heading-list, md043-mismatch-triggers and respec-section-heading-lint, not on one design system's template
+- L2.79: the strength reason no longer holds: `appearance-contrast-in-all-states` now cites WCAG and Carbon besides Fluent; it stays SHOULD by its weakest claim, not because one design system states it
+- L2.94: the template's analytics table is no longer kept word for word and no MUST governs Firebase names: `tmpl-analytics-events` was merged into `analytics-event-names-fit-platform-limits` at SHOULD (IF-R1-2, overlapping-rules-merge-at-lower-strength)
+- L2.149: as L2.94 and IF-R1-2: the Firebase case binds as the merged SHOULD rule's content, not as a MUST
+- L2.96: Privacy's being optional is now a value of the `ingredient-section-order` slot (IF-R1-3), not a fixed fact of `if-section-order`, so it cannot be the reason for the strength
+- L2.100: the compliance link form (`tmpl-compliance-link-form`) was left out as unsupported in round 1; no rule remains for "a link by rdid still resolves" to explain
+- L2.108: RFC 9562 supported only the compliance UUID link form, which was left out; no rule or rationale now uses it
+- L2.170: "compliance rows linked by UUID" names the left-out `tmpl-compliance-link-form` (see L2.100); the rest of the sentence is restored in the review focus
