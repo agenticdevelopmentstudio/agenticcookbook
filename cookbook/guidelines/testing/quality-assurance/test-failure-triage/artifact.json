@@ -12,14 +12,15 @@
     "author": "Mike Fullerton",
     "copyright": "2026 Mike Fullerton",
     "license": "MIT",
-    "summary": "Triaging a failed test: gather evidence and rerun, give each failure one disposition from a fixed set, keep observation from inference, and state confidence.",
+    "summary": "Triaging a failed test: gather evidence, rerun on the same code, give one disposition from a fixed set, cite what was observed, state confidence, then act.",
     "platforms": [],
     "tags": [
       "testing",
       "triage",
       "flaky",
       "ci",
-      "failure-classification"
+      "failure-classification",
+      "culprit-finding"
     ],
     "depends-on": [],
     "related": [
@@ -76,7 +77,7 @@
     "triggers": []
   },
   "rule_aliases": {"environment-cites-cross-test-signal": "environment-verdict-checks-outside-causes", "flake-cites-history-or-race": "flake-cites-same-code-history", "high-confidence-needs-reproduction-and-mechanism": "confidence-on-team-scale", "triage-changes-nothing": "disposition-decides-the-action", "uncertain-names-missing-evidence": "verdict-states-confidence-and-its-basis"},
-  "synced": "4b8bcb03504f1a85",
+  "synced": "0e4fd703f3f48756",
   "parts": [
     {"part": "intro"},
     {"part": "rules", "heading": "Rules", "role": "rules"},

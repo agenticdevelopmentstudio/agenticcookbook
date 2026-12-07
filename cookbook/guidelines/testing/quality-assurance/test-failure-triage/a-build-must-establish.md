@@ -1,28 +1,28 @@
 
-- `every-failure-gets-one-disposition`: each failure put to triage, infrastructure failures included, carries exactly one disposition.
-- `disposition-from-fixed-set`: each disposition is one value of a fixed set covering product bug, bug in the test, stale test, flake, environment fault and a value that holds the failure open.
-- `never-force-a-verdict`: each failure the evidence does not settle is uncertain.
-- `broken-test-kept-apart-from-product-bug`: no failure caused by a bug in the test code is called a product bug.
-- `stale-test-distinguished-by-intended-behavior-change`: each stale-test verdict rests on a change meant to alter the checked behavior.
-- `separate-infrastructure-outcomes-from-test-failures`: each infrastructure-caused failure, such as a canceled run, an infrastructure error or many unrelated tests failing at once, is an environment fault, not a product bug or a flake.
-- `gather-failure-artifacts-before-classifying`: the log lines, artifacts, history and run results were gathered before the disposition.
-- `rerun-on-same-revision-before-calling-flake`: each flake was rerun on the same revision and configuration first.
-- `reproduce-in-the-failing-environment`: reproduction was tried in the environment where the failure happened.
-- `distinguish-broken-from-flaky-by-failure-pattern`: no test failing on every run of one revision is called a flake.
-- `find-the-change-that-introduced-the-failure`: each new failure names the change that introduced it, or says why it is not yet known.
-- `evidence-states-what-was-observed`: each verdict states what was observed and where, apart from inference.
-- `bug-names-observed-misbehavior`: each product-bug verdict states actual against expected result, the steps to reproduce and the environment.
-- `flake-cites-same-code-history`: each flake verdict cites outcome history on unchanged code, such as a pass on retry or a failure and a pass on the same revision.
-- `environment-verdict-checks-outside-causes`: each environment verdict cites a check for a cause outside the test, such as a signal across unrelated tests, a status page, a retry or subsequent runs.
-- `pass-on-retry-does-not-clear-a-bug`: no verdict treats a pass on retry as clearing the product code.
-- `record-flake-cause-category`: where used, each flake's cause category is recorded.
-- `verdict-states-confidence-and-its-basis`: each verdict states its confidence, its basis and its gaps, and each uncertain verdict names the gaps that keep it open.
-- `confidence-on-team-scale`: each confidence is a level of the team's `confidence-scale` whose evidence requirement the verdict meets.
-- `verdict-states-how-reproducible`: each verdict says whether the failure reproduces at will, occasionally or not at all.
-- `verdict-names-what-would-change-it`: each verdict names what would change its uncertainty or the verdict.
 - `named-triage-rotation-owns-failures`: a person, rotation or responsible team is named to triage.
-- `disposition-decides-the-action`: each action taken on a failure follows from its disposition, settled before the action.
-- `revert-the-culprit-first`: each identified, revertible culprit change was reverted rather than fixed forward.
-- `time-box-solo-investigation`: where used, solo root-cause hunting is limited to a set time before help is sought.
+- `every-failure-gets-one-disposition`: each failure, infrastructure failures included, holds exactly one disposition at a time.
+- `disposition-from-fixed-set`: each disposition is one value of the team's fixed set of classes.
+- `never-force-a-verdict`: each failure the evidence does not settle is uncertain.
+- `gather-failure-artifacts-before-classifying`: the log lines, artifacts, history and run results were gathered before the disposition.
+- `evidence-states-what-was-observed`: each verdict keeps what was observed apart from assumption and judgment.
+- `bug-names-observed-misbehavior`: each product-bug verdict states the actual against the expected result, the steps that reproduce it and the environment it was seen in.
+- `broken-test-kept-apart-from-product-bug`: each failure caused by the test code itself has its own disposition, not a product bug.
+- `rerun-on-same-revision-before-calling-flake`: each flake was rerun on the same revision and configuration first.
+- `flake-cites-same-code-history`: each flake verdict cites outcome history on unchanged code.
+- `pass-on-retry-does-not-clear-a-bug`: no verdict treats a pass on retry as clearing the product code.
+- `distinguish-broken-from-flaky-by-failure-pattern`: no test failing on every run of one revision is called a flake.
+- `reproduce-in-the-failing-environment`: reproduction was tried in the environment where the failure happened.
+- `separate-infrastructure-outcomes-from-test-failures`: each infrastructure-caused failure is an environment fault, not a bug or flake.
+- `environment-verdict-checks-outside-causes`: each environment verdict cites evidence outside the test's scope, such as a failure not tied to one test, a status-dashboard outage or passing subsequent runs.
+- `stale-test-distinguished-by-intended-behavior-change`: each stale-test verdict rests on a change meant to alter the checked behavior.
+- `find-the-change-that-introduced-the-failure`: each new failure names the change that introduced it, or says why it is not yet known.
+- `revert-the-culprit-first`: each identified culprit change was reverted where it could be, or the verdict says why it was not.
+- `verdict-states-how-reproducible`: each verdict says whether the failure reproduces at will, occasionally or not at all.
+- `verdict-states-confidence-and-its-basis`: each verdict states its confidence, its basis and its gaps, and each uncertain verdict names the missing evidence.
+- `confidence-on-team-scale`: each verdict's confidence is a level of the team's `confidence-scale` whose evidence requirement its evidence meets.
+- `verdict-names-what-would-change-it`: each verdict names what would change it or its uncertainty.
+- `disposition-decides-the-action`: each action taken on a failure follows from its disposition, settled first.
+- `time-box-solo-investigation`: where used, the solo search for a root cause ended in a request for help when its time ran out.
+- `record-flake-cause-category`: where used, each flake's cause category is recorded.
 - `known-failure-marked-expected-with-reason`: where used, each expected-failure mark carries its reason.
 
