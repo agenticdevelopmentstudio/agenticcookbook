@@ -119,8 +119,9 @@ PROMPTS = ("research", "second-check", "write-brief", "author", "review-full", "
            "lossless-judge")
 PRIVACY = ("Privacy: put no personal names, email addresses or project details in any web "
            "search or fetch; search for the topic only.")
-FRONTMATTER = ("updates `summary` (160 characters or fewer), `tags`, `platforms` and `related` "
-               "to match the new text, and leaves `version`, `modified` and Change History to "
+FRONTMATTER = ("updates `summary` (one line that says what the new text covers and when it applies, "
+               "with no size limit: cookr cuts it at 1,024 characters), `tags`, `platforms` and "
+               "`related` to match the new text, and leaves `version`, `modified` and Change History to "
                "stage 5's `cookr bump`.")
 _SLOT = re.compile(r"\{\{([a-z_]+)\}\}")
 

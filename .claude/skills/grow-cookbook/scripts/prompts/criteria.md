@@ -33,9 +33,11 @@ Review criteria. Stage 4 reviews against exactly these, and the author writes to
      where one carves out a narrower case, the narrower carve-out binds;
    - a slot is declared in `## Slots` and named by its rule: a rule fixing a
      value the routing made a slot is a finding.
-6. Frontmatter: the author updates `summary` (160 characters or fewer,
-   describing the new text), `tags`, `platforms` and `related` to match the
-   new guideline. `version`, `modified` and Change History are left for stage
+6. Frontmatter: the author updates `summary` (one line that says what the
+   new text covers and when it applies, as conventions.md has it), `tags`,
+   `platforms` and `related` to match the new guideline. The summary has no
+   size limit (cookr cuts the compiled description at 1,024 characters): its
+   length is never a finding. `version`, `modified` and Change History are left for stage
    5's `cookr bump`: a stale version, modified date or history is never a
    finding.
 7. One topic at a time: a finding about a sibling topic's guideline names the

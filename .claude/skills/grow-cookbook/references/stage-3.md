@@ -40,8 +40,9 @@ lossless check would compare the topic with itself.
   with the criteria's item 3, its one source, on which claims cannot
   carry MUST; every verdict; the second check's corrections, per claim,
   split into refuted claims and claims that only lost a citation; the
-  frontmatter rule (the author updates `summary`, 160 characters or
-  fewer, `tags`, `platforms` and `related` to match the new text, and
+  frontmatter rule (the author updates `summary`, one line that says
+  what the new text covers and when it applies, with no size limit since
+  cookr cuts it at 1,024 characters, `tags`, `platforms` and `related` to match the new text, and
   leaves `version`, `modified` and Change History to stage 5's
   `cookr bump`); the owner list; and the routing. `write` keeps every `## From
   <topic>'s review` section already in the brief (a finding a sibling's

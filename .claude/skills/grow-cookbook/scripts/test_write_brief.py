@@ -334,6 +334,20 @@ def test_a_draft_with_nothing_missing_passes_and_writes_nothing(tmp_path, capsys
     assert wb.main(["draft-lossless", str(tdir), "--report", str(tmp_path / "bad.json")]) == 5
 
 
+def test_the_summary_rule_matches_the_conventions(tmp_path):
+    # f7: conventions.md 2.9.0 sets no size on `summary` (cookr cuts it at
+    # 1,024); the criteria and the brief's frontmatter rule say the same.
+    conventions = (HERE.parents[3] / "guide" / "introduction" / "conventions.md").read_text(encoding="utf-8")
+    row = next(ln for ln in conventions.splitlines() if ln.startswith("| `summary` |"))
+    assert "1,024 characters" in row and "when it applies" in row
+    repo, tdir = _topic(tmp_path)
+    brief = " ".join(wb.write(tdir, str(repo), PY, ARTIFACT, kind="existing",
+                              today="2026-11-16").read_text(encoding="utf-8").split())
+    assert "160 characters" not in brief
+    assert "1,024 characters" in wb.FRONTMATTER and "when it applies" in wb.FRONTMATTER
+    assert "its length is never a finding" in brief and "cuts the compiled description at 1,024" in brief
+
+
 def test_append_refuses_a_round_once_the_topic_stopped(tmp_path):
     # f5: under the cap (5), but the extra round failed: no round 4.
     repo, tdir = _topic(tmp_path)
