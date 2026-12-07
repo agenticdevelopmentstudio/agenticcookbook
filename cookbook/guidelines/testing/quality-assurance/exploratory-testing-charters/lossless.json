@@ -34,6 +34,7 @@
         "repeatability-states-retry",
         "a-build-must-establish"
       ],
+      "revised": "The expected result is now recorded unless it is obvious: bp-rst-indicate-oracles asks a report to say why the behaviour is a bug \"unless it is obvious\" and not to state silly expectations such as \"the product should not crash\", and bp-rst-pedantic names a common-knowledge expectation pedantic reporting. The routing replaced anomaly-carries-all-four-parts from these claims and merged it with report-anomaly-where-what-expected-repeatable into report-anomaly-where-observed-expected, so the narrower carve-out binds; pg-ctfl-defect-report-expected-actual lists expected results only among what a defect report typically includes.",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
@@ -47,6 +48,7 @@
         "finding-gives-steps-to-reproduce",
         "a-build-must-establish"
       ],
+      "revised": "The steps are now given where they are not obvious: bp-rst-steps-if-not-obvious (\"Provide steps to reproduce if those steps are not obvious\") is named by finding-gives-steps-to-reproduce's own supported verdict and by the routing's replacement of anomaly-carries-all-four-parts, and where two rules require the same practice the narrower carve-out binds.",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
@@ -117,6 +119,7 @@
       "sentence": "Report each finding from what was observed in the product, with where it was seen (its URL or path), what was observed, what was expected instead, the steps to reproduce it, the environment, why it is a problem, and how repeatable it was; and report what the session covered and left untested, also when it found nothing.",
       "to": "intro",
       "follows": "anomaly-carries-all-four-parts",
+      "revised": "The steps are now given where they are not obvious: bp-rst-steps-if-not-obvious (\"Provide steps to reproduce if those steps are not obvious\") is named by finding-gives-steps-to-reproduce's own supported verdict and by the routing's replacement of anomaly-carries-all-four-parts, and where two rules require the same practice the narrower carve-out binds. The expected result likewise stands unless it is obvious (bp-rst-indicate-oracles, bp-rst-pedantic).",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
@@ -176,6 +179,7 @@
     {
       "sentence": "The reporting rules come from Bolton's two stories, one of the product and one of the testing, the testing story covering how the product was operated and observed, what was not tested and why the work was good enough, and from the Heuristic Test Strategy Model, whose result of testing is an assessment told as a story including bugs and curios.",
       "to": "rationale",
+      "revised": "The Heuristic Test Strategy Model attribution and the \"curios\" are gone: research.json holds no claim of the Heuristic Test Strategy Model on reporting (its claims ks-htsm-patterns, ks-htsm-product-elements, ks-htsm-time, ks-htsm-challenge-claims and ev-htsm-cover-what-matters are about choosing tests, coverage and challenging claims) and no claim names curios. The reporting story now rests on Bolton's claims ev-framing-tell-story, ev-going-product-story, ev-going-configured-operated, ev-going-coverage and ev-going-how-good.",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
@@ -196,6 +200,7 @@
     {
       "sentence": "Many of them gather several independent publishers: the steps-to-reproduce rule draws on ISTQB, Mozilla, Apple, Android, the Rapid Software Testing guide and Microsoft, and the time-box rule on ISTQB, session-based test management and Lyndsay.",
       "to": "rationale",
+      "revised": "Microsoft and Lyndsay are no longer named: the research verdict for finding-gives-steps-to-reproduce names pg-ctfl-defect-report-reproduction, pg-mozilla-steps-most-important, pg-apple-steps, pg-android-steps and bp-rst-steps-if-not-obvious and no Microsoft claim (ks-azure-action-log describes a tool feature and backs record-sessions-with-a-session-tool), and the verdict for session-is-time-boxed names pg-ctfl-session-time-box, ks-sbtm-session-defined and bp-gov-timebox-focus, GOV.UK in Lyndsay's place, and no Lyndsay claim (ks-lyndsay-session-10-120 backs the session-time-box-length slot).",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
@@ -206,6 +211,7 @@
     {
       "sentence": "Some rest on one publisher alone: the opportunity-time and to-do-sheet rules on session-based test management, the finishable-target, splitting, stakeholder and new-charter rules on Hendrickson, the documentation rule on Bolton, and the vacuous-expectation rule on the Rapid Software Testing guide.",
       "to": "rationale",
+      "revised": "The new-charter and documentation rules no longer rest on one publisher: off-charter-ideas-become-new-charters now also cites bp-gov-ideas-further-testing (GOV.UK) beside ks-hend-temptations-new-charters, and treat-documentation-as-unconfirmed cites ks-htsm-challenge-claims beside ev-bolton-docs-rumour, so the rationale now says they draw on Hendrickson and GOV.UK, and on Bolton and the Heuristic Test Strategy Model.",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
@@ -409,6 +415,7 @@
         "report-anomaly-where-observed-expected",
         "repeatability-states-retry"
       ],
+      "revised": "The expected result is now recorded unless it is obvious: bp-rst-indicate-oracles asks a report to say why the behaviour is a bug \"unless it is obvious\" and not to state silly expectations such as \"the product should not crash\", and bp-rst-pedantic names a common-knowledge expectation pedantic reporting. The routing replaced anomaly-carries-all-four-parts from these claims and merged it with report-anomaly-where-what-expected-repeatable into report-anomaly-where-observed-expected, so the narrower carve-out binds; pg-ctfl-defect-report-expected-actual lists expected results only among what a defect report typically includes.",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
@@ -419,6 +426,7 @@
     {
       "sentence": "**finding-gives-steps-to-reproduce**: A finding SHOULD give the steps that led to the problem, each described in enough detail for someone else to reproduce it, with any logs, screenshots or recordings captured. (claims: defect-report-enables-reproduction, defect-report-sufficient-information, mozilla-steps-most-important, apple-steps-to-reproduce, android-steps-to-reproduce, android-not-working-insufficient, rst-not-enough-to-reproduce, azure-action-log-reproduce)",
       "to": "finding-gives-steps-to-reproduce",
+      "revised": "The steps are now given where they are not obvious: bp-rst-steps-if-not-obvious (\"Provide steps to reproduce if those steps are not obvious\") is named by finding-gives-steps-to-reproduce's own supported verdict and by the routing's replacement of anomaly-carries-all-four-parts, and where two rules require the same practice the narrower carve-out binds.",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
@@ -582,6 +590,7 @@
     {
       "sentence": "Write each finding: where it was seen, what was observed, what was expected instead, stated specifically rather than vacuously, and also why the behaviour is a problem where that is not obvious, the steps and data, the test object and environment, and whether it was retried and how often it happened.",
       "to": "running-a-chartered-session",
+      "revised": "The expected result is now recorded unless it is obvious: bp-rst-indicate-oracles asks a report to say why the behaviour is a bug \"unless it is obvious\" and not to state silly expectations such as \"the product should not crash\", and bp-rst-pedantic names a common-knowledge expectation pedantic reporting. The routing replaced anomaly-carries-all-four-parts from these claims and merged it with report-anomaly-where-what-expected-repeatable into report-anomaly-where-observed-expected, so the narrower carve-out binds; pg-ctfl-defect-report-expected-actual lists expected results only among what a defect report typically includes. The steps are now given where they are not obvious: bp-rst-steps-if-not-obvious (\"Provide steps to reproduce if those steps are not obvious\") is named by finding-gives-steps-to-reproduce's own supported verdict and by the routing's replacement of anomaly-carries-all-four-parts, and where two rules require the same practice the narrower carve-out binds.",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
@@ -629,6 +638,7 @@
       "sentence": "Checks that each finding rests on observed behaviour, records where it was seen as a URL or path, what was observed and what was expected, gives steps to reproduce, the test object and environment, and the retries and frequency, reports one problem, says why it is a problem unless obvious, and carries no vacuous expected result.",
       "to": "what-a-reviewer-looks-for",
       "follows": "anomaly-carries-all-four-parts",
+      "revised": "The steps are now given where they are not obvious: bp-rst-steps-if-not-obvious (\"Provide steps to reproduce if those steps are not obvious\") is named by finding-gives-steps-to-reproduce's own supported verdict and by the routing's replacement of anomaly-carries-all-four-parts, and where two rules require the same practice the narrower carve-out binds.",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
