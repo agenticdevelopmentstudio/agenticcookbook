@@ -1,0 +1,912 @@
+{
+  "folder": "cookbook/guidelines/planning/project-management/dependency-tracking",
+  "base": "acd6422c8de2c268565d6ffdaf21f51f24769036",
+  "draft": true,
+  "copies": [],
+  "checked": 164,
+  "missing": [],
+  "failures": [
+    {
+      "sentence": "`identify-dependencies-during-planning`: the dependencies were identified in planning with the other teams, stakeholders and partners, inbound ones included.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "reason": "'a-complete-review-must-establish' holds 0% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "`stale-status-is-a-signal`: a dependency whose status update is overdue is treated as stale, and its status is reconciled before it is relied on again.",
+      "to": [
+        "stale-status-is-a-signal"
+      ],
+      "reason": "'stale-status-is-a-signal' holds 67% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "`plan-for-late-dependency-delivery`: the plan does not rely on a delivery before it can be evaluated, and allows for it arriving late, broken or incomplete.",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "reason": "the matched clause drops its negation; the word(s) 'before' (in 'and relies on it only once it can be evaluated.')"
+    },
+    {
+      "sentence": "For `reduce-dependencies-before-tracking`, the team structure was considered for dependencies it could remove; the check asks no more than the rule, so it does not require that any one dependency was removed.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "reason": "'a-complete-review-must-establish' holds 41% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "The same dependency as a RAID-log entry:",
+      "to": [
+        "examples"
+      ],
+      "reason": "a lead-in maps to the rules it introduced"
+    },
+    {
+      "sentence": "| Dependency | Identity team delivers the token-refresh endpoint | External | Priya (mobile) | Sam (identity), in the identity team's log | 2026-12-15 | Blocked | Waiting on security review | 4 days |",
+      "to": [
+        "examples"
+      ],
+      "reason": "the matched clause drops the number(s) 4d (in '| 2026-12-15 | Blocked | Waiting on security review | 4 |')"
+    },
+    {
+      "sentence": "Review them at regular points, flag a blocked or at-risk one where everyone can see it, link it to the work it holds up, plan for it arriving late, and escalate one the team cannot resolve through a named forum or by exception, or as soon as it is forecast to miss its need-by date; where possible, organise teams so the dependency is not there to track.",
+      "to": [
+        "intro"
+      ],
+      "reason": "'intro' holds 76% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "It does not cover software dependencies such as libraries and operating-system frameworks, the ordering of milestones and the critical path, which belong to milestone scheduling ([adc.guideline.planning.project-management.milestone-scheduling](cookbook:023d4c91-d797-4e82-880c-a4ad7906a54a)), the blocked tasks inside a team's own work, which belong to task breakdown ([adc.guideline.planning.project-management.task-breakdown](cookbook:f264cc0b-45d3-4593-a437-7371610c5a8a)), or the general convention for linking project records, which belongs to project record linking ([adc.guideline.planning.project-management.project-record-linking](cookbook:23e55c7c-c16e-40d1-88a0-4b51148d2660)).",
+      "to": [
+        "intro"
+      ],
+      "reason": "the matched clause drops the number(s) 4593 (in '[adc.guideline.planning.project-management.project-record-linking](cookbook:23e55c7c-c16e-40d1-88a0-4b51148d2660)')"
+    },
+    {
+      "sentence": "The usual failures with dependencies are that a dependency is never identified, that nobody agrees who owns it, and that what is needed, and by when, cannot be pinned down early.",
+      "to": [
+        "rationale"
+      ],
+      "reason": "'rationale' holds 75% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "A dependency is easily confused with an assumption, and one obvious to some people is invisible to others, which is why an assumed delivery is tested until it can be stated as a dependency.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "reason": "'what-a-reviewer-looks-for' holds 59% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "A blocked dependency's reason rests on the practitioners and on Jira's flag comment, so it is a recommendation; the count of days blocked is an option, so that it matches task breakdown's `blocker-records-dates`; and keeping resolved blockers is a recommendation, because Leopold and Magennis say it emphatically (\"DON'T THROW THE BLOCKER POST-ITS AWAY!\"), which matches task breakdown's `keep-resolved-blockers`.",
+      "to": [
+        "rationale"
+      ],
+      "reason": "'rationale' holds 47% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "A record nobody updates goes stale, which is why the rules ask for regular review, a preset status list and a stale status treated as a warning.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "reason": "'a-complete-review-must-establish' holds 6% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Most rules are recommendations because the sources are: APM, the University of Essex and Atlassian write \"should\", \"needs\" and \"consider\", and none makes any field mandatory for every dependency.",
+      "to": [
+        "rationale"
+      ],
+      "reason": "'rationale' holds 40% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "The earlier text held two MUST rules, each kept with no exception: `dependency-has-type-and-status`: every dependency has a type and a status; `blocked-dependency-linked-to-affected-work`: every blocked or at-risk dependency is linked to the milestones or todos it affects.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "reason": "'what-a-reviewer-looks-for' holds 59% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "The two MUST rules were the prior text kept for the owner: the research supports a type and status on each dependency, and a link from a blocked dependency to the work it affects, only at SHOULD, and whether they stay must-hold checks was the owner's decision, which the routing has now settled at SHOULD, so both are written afresh from the research at SHOULD.",
+      "to": [
+        "rationale"
+      ],
+      "reason": "'rationale' holds 49% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "A second check found several claims only partly supported by their quotes, among them the RAID-log fields, the internal-and-external classes, the Azure Boards and Jira Plans markers and the regular-review points, which is a further reason no rule here is a MUST; review \"when a change is proposed\" and an intermediate class between projects of one organisation are left out of the rules because their quotes do not hold them.",
+      "to": [
+        "rationale"
+      ],
+      "reason": "'rationale' holds 39% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Several other questions the previous version left open for the owner are now settled by the research: which status vocabulary a dependency uses (the trackers' On track, At risk and Off track for projects, plus Blocked, or another set) is the team's own `dependency-status-vocabulary` setting; what a dependency's type means (internal or external, inward or outward, mandatory or discretionary, or what it is on) is the team's own `dependency-type-vocabulary` setting; when a blocked or at-risk dependency is escalated (at a review cadence, once its need-by date is forecast to be missed, or at a named forum) is answered by `escalate-when-forecast-to-miss-need-by-date` for a forecast miss and by the team's `blocked-dependency-escalation-threshold` for a blocked one; and whether a dependency at risk is also entered in the risk register or stays only in the dependency record is answered by `at-risk-dependency-logged-as-risk`, which registers it on the risk log ([adc.guideline.planning.project-management.risk-tracking](cookbook:a55182ef-3144-407c-b64a-6377f37f5c63)).",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "reason": "'what-a-reviewer-looks-for' holds 41% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "No source fixes a type vocabulary, a status vocabulary, a review cadence or an escalation threshold, so each is a slot; PRINCE2 sets its tolerances per project and stage and gives only examples.",
+      "to": [
+        "rationale"
+      ],
+      "reason": "the matched clause drops its negation (in 'so the type vocabulary is a slot too.') | the word(s) 'only' (in 'GovS 002 and PRINCE2 set escalation by tolerances that the levels above fix per project')"
+    },
+    {
+      "sentence": "The internal-or-external mark of `map-internal-and-external-dependencies` classifies a dependency by whether it is under the team's control; the type the team's `dependency-type-vocabulary` gives it may use that scheme or another.",
+      "to": [
+        "map-internal-and-external-dependencies"
+      ],
+      "reason": "'map-internal-and-external-dependencies' holds 56% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "The advice to plan for a late, broken or incomplete delivery rests on one Microsoft engineer's account from 2008, which notes that most teams assume the opposite; a second check found its quote does not hold the advice to scout the delivery through intermediate drops, so the rule leaves that out and stands at SHOULD only.",
+      "to": [
+        "rationale"
+      ],
+      "reason": "'rationale' holds 56% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "An interview study of 17 interviews at two fintech companies, a preliminary qualitative result, found dependencies on support functions and external entities to be the main sources of delay, which is why the mapping rule names support functions beside vendors.",
+      "to": [
+        "rationale"
+      ],
+      "reason": "the matched clause drops the number(s) 17 (in 'A preliminary interview study at two fintech companies found dependencies on support functions and external entities caused the most delay')"
+    },
+    {
+      "sentence": "The advice to remove dependencies rather than manage them comes from LeSS, Team Topologies and DORA, which organise teams so they do not wait on each other; LeSS reads a felt need for a Scrum of Scrums as a sign of unnecessary dependency.",
+      "to": [
+        "rationale"
+      ],
+      "reason": "'rationale' holds 44% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "A practitioner teaching model, reported second-hand and naming no study, holds that each added team dependency lowers the chance of on-time completion; the research uses it for that direction only.",
+      "to": [
+        "rationale"
+      ],
+      "reason": "'rationale' holds 55% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "The PMBOK Guide, ISO 21502 and ISO 31000 could not be read, so no rule rests on them.",
+      "to": [
+        "rationale"
+      ],
+      "reason": "the matched clause drops the number(s) 21502 (in 'ISO 31000 and the PRINCE2 manual could not be read')"
+    },
+    {
+      "sentence": "PRINCE2 was reached only through secondary sources, APM's quotation of it and prince2.wiki, which the internal-and-external and escalation rules use.",
+      "to": [
+        "rationale"
+      ],
+      "reason": "'rationale' holds 56% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "The Kanban Guide requires items in the workflow to be actively managed, unblocking blocked work included.",
+      "to": [
+        "escalate-unresolved-blocked-dependency"
+      ],
+      "reason": "'escalate-unresolved-blocked-dependency' holds 9% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "In planning, ask the other teams, stakeholders and partners what the work waits on; they know of hidden dependencies.",
+      "to": [
+        "recording-and-tracking-a-dependency"
+      ],
+      "reason": "'recording-and-tracking-a-dependency' holds 55% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "A delivery the team only assumes, such as a vendor's feature by a certain date, gets an owner who verifies it until it can be written in this form.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "reason": "'what-a-reviewer-looks-for' holds 47% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "APM's guidance also documents the dependency's source and specification, and has the two sides sign off an agreement of commitments and responsibility.",
+      "to": [
+        "dependency-confirmed-by-other-side"
+      ],
+      "reason": "'dependency-confirmed-by-other-side' holds 44% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Give it an owner, and send it to the owner of the other project or team so it is confirmed there and appears in their dependency log too.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "reason": "'a-complete-review-must-establish' holds 0% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "A tracker's single-select field holds such a list, and a date field holds the need-by date.",
+      "to": [
+        "intro"
+      ],
+      "reason": "'intro' holds 46% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "GitHub recommends automating updates so the project stays current.",
+      "to": [
+        "dependency-status-values"
+      ],
+      "reason": "'dependency-status-values' holds 0% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Review the dependencies at the meetings the team already holds: status meetings, steering reviews, sprint planning, the Daily Scrum.",
+      "to": [
+        "slots"
+      ],
+      "reason": "'slots' holds 57% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "When it cannot be cleared locally, take it to the forum the method names, or straight to the other team, once it reaches the team's `blocked-dependency-escalation-threshold`.",
+      "to": [
+        "escalate-unresolved-blocked-dependency"
+      ],
+      "reason": "'escalate-unresolved-blocked-dependency' holds 47% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Until a delivery is in a form the team can evaluate, plan the work as if it may arrive late, broken or incomplete.",
+      "to": [
+        "plan-for-late-dependency-delivery"
+      ],
+      "reason": "'plan-for-late-dependency-delivery' holds 58% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Its project dependencies draw blocking relationships on the timeline, a violated one in red.",
+      "to": [
+        "recording-and-tracking-a-dependency"
+      ],
+      "reason": "'recording-and-tracking-a-dependency' holds 78% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "**Jira** marks a blocked item with the Flagged field, whose one value is Impediment, visible to everyone in the space, with an optional comment.",
+      "to": [
+        "recording-and-tracking-a-dependency"
+      ],
+      "reason": "'recording-and-tracking-a-dependency' holds 40% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Jira Plans treats work-item links as Blocks dependencies, draws an off-track dependency in red on its dependencies view and program board, calculating off-track from the schedule, and can show only the off-track ones.",
+      "to": [
+        "flag-at-risk-or-blocked-dependencies"
+      ],
+      "reason": "'flag-at-risk-or-blocked-dependencies' holds 62% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "**A RAID log** records an owner, a due date and a status for each entry by hand, but links nothing.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "reason": "'a-complete-review-must-establish' holds 8% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "No tracker gives a dependency its own owner, need-by date or status; these come from the item's or the project's fields.",
+      "to": [
+        "rationale"
+      ],
+      "reason": "'rationale' holds 73% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Linear's and GitHub's health values (On track, At risk, Off track) apply to projects, not to single dependencies.",
+      "to": [
+        "slots"
+      ],
+      "reason": "the matched clause drops its negation; the number(s) 1 (in 'named by `dependency-status-values`')"
+    },
+    {
+      "sentence": "University of Essex, *Dependency management*: https://www.essex.ac.uk/staff/strategic-project-delivery/dependency-management",
+      "to": [
+        "intro"
+      ],
+      "reason": "'intro' holds 40% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Atlassian, *RAID log* and *Project management dependencies*: https://www.atlassian.com/agile/project-management/raid-log, https://www.atlassian.com/agile/project-management/project-management-dependencies",
+      "to": [
+        "at-risk-dependency-logged-as-risk"
+      ],
+      "reason": "'at-risk-dependency-logged-as-risk' holds 40% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "IEEE Computer Society, *How to Properly Map Out Project Dependencies For Better Management*: https://www.computer.org/publications/tech-news/trends/mapping-project-dependencies/",
+      "to": [
+        "intro"
+      ],
+      "reason": "'intro' holds 27% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "*The Kanban Guide*: https://kanbanguides.org/english/, and its May 2025 edition: https://kanbanguides.org/the-kanban-guide/2025.5/",
+      "to": [
+        "references"
+      ],
+      "reason": "the matched clause drops the number(s) 2025 (in '2025.5 edition')"
+    },
+    {
+      "sentence": "**identify-dependencies-during-planning**: A team SHOULD identify its dependencies during planning, together with the other teams, stakeholders and partners who know of hidden ones, and including the inbound dependencies other projects raise (claims: identify-dependencies-in-planning-with-others, safe-pi-planning-identifies-dependencies)",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "reason": "'a-complete-review-must-establish' holds 5% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "**test-assumed-dependency**: A delivery the team assumes another party will make SHOULD be given an owner who verifies the assumption and tests it until it is defined as a dependency, stated as what a named source delivers by the date the team needs it, rather than left assumed and taken as known to everyone (claims: test-assumed-dependency, dependency-statement-with-need-by-date, never-assume-everyone-knows)",
+      "to": [
+        "test-assumed-dependency"
+      ],
+      "reason": "'test-assumed-dependency' holds 62% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "**stale-status-is-a-signal**: A dependency whose status update is overdue SHOULD be treated as a sign that its record is stale, and its status reconciled before the record is relied on again (claim: linear-update-reminders-and-staleness)",
+      "to": [
+        "stale-status-is-a-signal"
+      ],
+      "reason": "'stale-status-is-a-signal' holds 63% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "**flag-at-risk-or-blocked-dependencies**: A blocked or at-risk dependency, such as one a plan marks off track, SHOULD be flagged where everyone working on the affected work can see it, such as by a blocked-by link with a Blocked icon or flag on the board, a Jira Impediment flag, a red off-track or conflict marker on a plan, or a red mark on the blocked item (claims: github-issue-dependencies-blocked-icon, linear-blocked-by-flags, jira-flag-impediment, jira-plans-off-track-dependencies, azure-delivery-plans-dependency-conflicts, leopold-red-blocker-sticker-days-blocked)",
+      "to": [
+        "flag-at-risk-or-blocked-dependencies"
+      ],
+      "reason": "the matched clause drops the number(s) 1 (in 'a red off-track')"
+    },
+    {
+      "sentence": "**analyse-resolved-blockers**: A team MAY cluster its resolved dependency blockers by internal and external causes, then by what they have in common, tallying their blocked days, to find which kinds of blocker recur and cost most (claim: cluster-blockers-internal-external)",
+      "to": [
+        "analyse-resolved-blockers"
+      ],
+      "reason": "'analyse-resolved-blockers' holds 77% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "**at-risk-dependency-logged-as-risk**: A dependency assessed as a risk to the project, or threatened such as by lateness, SHOULD be registered on the risk log and acknowledged as a source of risk with a management plan, such as mitigation or contingency (claims: at-risk-dependency-entered-as-risk, threats-reviewed-against-milestones)",
+      "to": [
+        "intro"
+      ],
+      "reason": "'intro' holds 58% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "**escalate-when-forecast-to-miss-need-by-date**: A dependency SHOULD be escalated as soon as it is forecast to miss its need-by date, such as when a plan or timeline marks it off track, in conflict or violated, rather than only once the date has passed (claims: prince2-manage-by-exception, azure-delivery-plans-dependency-conflicts, jira-plans-off-track-dependencies, linear-project-dependency-violated)",
+      "to": [
+        "escalate-when-forecast-to-miss-need-by-date"
+      ],
+      "reason": "the matched clause drops the word(s) 'only' (in 'rather than once the date has passed')"
+    },
+    {
+      "sentence": "**plan-for-late-dependency-delivery**: A team SHOULD plan for what another group delivers to it arriving late, broken or lacking important functionality, taking no dependency on that delivery until it is in a form the team can evaluate for utility and quality (claim: gunnerson-plan-for-late-dependency)",
+      "to": [
+        "plan-for-late-dependency-delivery"
+      ],
+      "reason": "the matched clause drops its negation; the word(s) 'until' (in 'relying on that delivery only once the team can evaluate it for utility and quality')"
+    },
+    {
+      "sentence": "**reduce-dependencies-before-tracking**: Teams and their technical architecture SHOULD be organised to minimise the dependencies between teams before the dependencies that remain are tracked, so that each can complete its work without waiting on another (claims: reduce-dependencies-by-team-design, less-minimise-dependencies-feature-teams, each-dependency-halves-on-time-chance)",
+      "to": [
+        "minimise-dependencies-between-teams"
+      ],
+      "reason": "'minimise-dependencies-between-teams' holds 68% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "`dependency-type-vocabulary`: the scheme a dependency's type is taken from, named by `dependency-has-type-and-status`; it takes one type scheme or a combination, such as internal, intra and external, inward and outward, mandatory and discretionary, finish-to-start and the other sequencing types, or the team's own list.",
+      "to": [
+        "slots"
+      ],
+      "reason": "'slots' holds 75% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "`dependency-status-vocabulary`: the short preset list a dependency's status is taken from, named by `dependency-status-values`; it takes a list that holds a value marking a dependency as blocked, such as a RAID log's Monitoring, In review, In progress and Blocked, the trackers' health set On track, At risk and Off track plus Blocked, Jira's single Impediment flag beside the item's own status, or the team's own list.",
+      "to": [
+        "slots"
+      ],
+      "reason": "'slots' holds 74% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Above all, checks that every blocked or at-risk dependency is flagged where the team can see it and linked to the issues, milestones and deliverables it holds up, that a blocked dependency's record says why it is blocked, that resolved blockers are kept, that a dependency threatening the project is handled as a risk with a plan and reviewed against milestones, that a blocked dependency the team cannot clear has been escalated through a named forum or by exception once it reached the team's `blocked-dependency-escalation-threshold`, that a dependency forecast to miss its need-by date was escalated then, not after the date, and that the plan does not rely on a delivery the team cannot yet evaluate.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "reason": "the matched clause drops its negation; the word(s) 'after' (in 'and a need-by date agreed with its source.')"
+    }
+  ],
+  "obsolete": [],
+  "moved": [
+    {
+      "sentence": "`map-internal-and-external-dependencies`: each dependency is recorded and marked internal or external.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ]
+    },
+    {
+      "sentence": "`test-assumed-dependency`: each assumed delivery has an owner verifying it, until it is stated as a dependency with its source and need-by date.",
+      "to": [
+        "a-build-must-establish",
+        "dependency-owner-agreed-on-both-sides"
+      ]
+    },
+    {
+      "sentence": "`dependency-owner-agreed-on-both-sides`: each dependency has an agreed owner of its management actions.",
+      "to": [
+        "dependency-owner-agreed-on-both-sides"
+      ]
+    },
+    {
+      "sentence": "`dependency-confirmed-by-other-side`: each dependency was communicated to the other side's owner, who confirmed it and tracks it in its own log.",
+      "to": [
+        "rationale",
+        "dependency-confirmed-by-other-side"
+      ]
+    },
+    {
+      "sentence": "`need-by-date-agreed-with-source`: each need-by date was agreed with the dependency's source.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`dependency-status-values`: each status comes from the team's `dependency-status-vocabulary`, a short preset list that includes a blocked value.",
+      "to": [
+        "slots",
+        "what-a-reviewer-looks-for"
+      ]
+    },
+    {
+      "sentence": "`track-dependency-availability-and-status`: each dependency's status is tracked for its whole life.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`review-dependencies-at-regular-points`: the dependencies are reviewed at regular points, at the team's `dependency-review-cadence`.",
+      "to": [
+        "review-dependencies-at-regular-points"
+      ]
+    },
+    {
+      "sentence": "`include-dependencies-in-status-reports`: dependencies appear in the standard status reports.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ]
+    },
+    {
+      "sentence": "`report-dependency-changes`: each change to a dependency reached the people it affects.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ]
+    },
+    {
+      "sentence": "`blocked-dependency-linked-to-affected-work`: each blocked or at-risk dependency is linked to the issues, milestones and deliverables it holds up.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ]
+    },
+    {
+      "sentence": "`record-blocker-reason`: each blocked dependency's record says why it is blocked.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ]
+    },
+    {
+      "sentence": "`analyse-resolved-blockers`: where used, resolved blockers are clustered by cause.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`at-risk-dependency-logged-as-risk`: each dependency threatening the project is on the risk log as a risk with a management plan.",
+      "to": [
+        "intro",
+        "at-risk-dependency-logged-as-risk"
+      ]
+    },
+    {
+      "sentence": "`at-risk-dependency-reviewed-against-milestones`: each dependency threatening the project is reviewed for its effect on milestones.",
+      "to": [
+        "intro"
+      ]
+    },
+    {
+      "sentence": "`escalate-unresolved-blocked-dependency`: each blocked dependency the team could not resolve was escalated through a named forum or by exception, once it reached the team's `blocked-dependency-escalation-threshold`.",
+      "to": [
+        "escalate-unresolved-blocked-dependency"
+      ]
+    },
+    {
+      "sentence": "`coordinate-directly-with-the-other-team`: where used, the team coordinated directly with the team it depends on.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`reduce-dependencies-before-tracking`: the teams and their technical architecture are organised to minimise the dependencies between teams.",
+      "to": [
+        "minimise-dependencies-between-teams"
+      ]
+    },
+    {
+      "sentence": "No rule is a MUST in this version: `dependency-has-type-and-status`, that every dependency has a type and a status, and `blocked-dependency-linked-to-affected-work`, that every blocked or at-risk dependency is linked to the issues, milestones and deliverables it holds up, are SHOULD rules, each kept or its departure stated.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "Each SHOULD rule is kept or its departure is stated: `identify-dependencies-during-planning`, `map-internal-and-external-dependencies`, `test-assumed-dependency`, `dependency-has-type-and-status`, `dependency-owner-agreed-on-both-sides`, `dependency-confirmed-by-other-side`, `dependency-has-need-by-date`, `need-by-date-agreed-with-source`, `dependency-status-values`, `track-dependency-availability-and-status`, `review-dependencies-at-regular-points`, `stale-status-is-a-signal`, `include-dependencies-in-status-reports`, `report-dependency-changes`, `flag-at-risk-or-blocked-dependencies`, `blocked-dependency-linked-to-affected-work`, `record-blocker-reason`, `keep-resolved-dependency-blockers`, `at-risk-dependency-logged-as-risk`, `at-risk-dependency-reviewed-against-milestones`, `escalate-unresolved-blocked-dependency`, `escalate-when-forecast-to-miss-need-by-date`, `plan-for-late-dependency-delivery`, `reduce-dependencies-before-tracking`.",
+      "to": [
+        "a-complete-review-must-establish"
+      ]
+    },
+    {
+      "sentence": "Each MAY rule is noted where it was used: `count-days-dependency-blocked`, `analyse-resolved-blockers`, `coordinate-directly-with-the-other-team`, `rescope-to-remove-difficult-dependency`.",
+      "to": [
+        "a-complete-review-must-establish"
+      ]
+    },
+    {
+      "sentence": "| Category | Description | Internal or external | Owner | Confirmed by | Need-by | Status | Blocked because | Days blocked |",
+      "to": [
+        "examples",
+        "what-a-reviewer-looks-for"
+      ]
+    },
+    {
+      "sentence": "The blocked item it holds up, in a tracker: the offline sign-in issue is \"blocked by\" the token-refresh issue, carries the board's Blocked icon, and is linked to the release milestone it affects.",
+      "to": [
+        "examples"
+      ]
+    },
+    {
+      "sentence": "Find the delivery dependencies a team waits on during planning, with the teams that know of them, test each assumed delivery until it is a stated dependency, and record each one with an agreed owner, a need-by date, a type and a status, the type and the status taken from the team's own short preset lists.",
+      "to": [
+        "intro",
+        "slots",
+        "recording-and-tracking-a-dependency"
+      ]
+    },
+    {
+      "sentence": "This guideline covers how any delivery team identifies, records, reviews, flags and escalates its delivery dependencies: what it waits on from other teams, vendors, approvals, tasks and decisions, inside or outside its control.",
+      "to": [
+        "intro"
+      ]
+    },
+    {
+      "sentence": "The rules answer each in turn: find dependencies in planning with the people who know of them, agree an owner and have the other side confirm the dependency, and state a need-by date agreed with the source.",
+      "to": [
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "The trackers all link a blocked item to its blocker and flag it visibly, which is the basis of the flagging rule.",
+      "to": [
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "Escalating a dependency once it is forecast to miss its need-by date follows PRINCE2's exception, which arises when a deviation beyond tolerance is forecast, and the trackers that mark an off-track, conflicting or violated dependency in red before the date passes.",
+      "to": [
+        "rationale",
+        "need-by-date-agreed-with-source"
+      ]
+    },
+    {
+      "sentence": "APM limits re-scoping a project to remove a dependency to extreme circumstances.",
+      "to": [
+        "rescope-to-remove-difficult-dependency",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "The Scrum Guide has no dependency record; it treats a blocker as an impediment.",
+      "to": [
+        "rationale",
+        "keep-resolved-dependency-blockers"
+      ]
+    },
+    {
+      "sentence": "SAFe's PI Planning does this for a whole release train, and its planning board shows feature delivery dates against their dependencies.",
+      "to": [
+        "recording-and-tracking-a-dependency"
+      ]
+    },
+    {
+      "sentence": "Capture the dependencies other projects raise on the team as well.",
+      "to": [
+        "intro",
+        "at-risk-dependency-logged-as-risk",
+        "escalate-unresolved-blocked-dependency"
+      ]
+    },
+    {
+      "sentence": "Agree the date with X, including whether X has the resources to meet it.",
+      "to": [
+        "recording-and-tracking-a-dependency"
+      ]
+    },
+    {
+      "sentence": "Record the dependency in one place the team already reads: a RAID log, which keeps risks, assumptions, issues and dependencies in one list, or the tracker's blocked-by and blocking links.",
+      "to": [
+        "recording-and-tracking-a-dependency",
+        "slots"
+      ]
+    },
+    {
+      "sentence": "Give it a type from the team's `dependency-type-vocabulary`, and set its status from the team's preset list, its `dependency-status-vocabulary`.",
+      "to": [
+        "dependency-has-type-and-status",
+        "dependency-status-values"
+      ]
+    },
+    {
+      "sentence": "The sources name no cadence, so the team's `dependency-review-cadence` names it.",
+      "to": [
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "When one is blocked, flag it where the team will see it, note why, and count the days it stays blocked.",
+      "to": [
+        "recording-and-tracking-a-dependency"
+      ]
+    },
+    {
+      "sentence": "Keep the note once the block is cleared.",
+      "to": [
+        "recording-and-tracking-a-dependency"
+      ]
+    },
+    {
+      "sentence": "When a plan shows a dependency forecast to miss its need-by date, escalate it then, without waiting for the date to pass.",
+      "to": [
+        "recording-and-tracking-a-dependency"
+      ]
+    },
+    {
+      "sentence": "**GitHub Issues** links issues as blocked by and blocking, and shows a Blocked icon on project boards and the Issues page.",
+      "to": [
+        "recording-and-tracking-a-dependency"
+      ]
+    },
+    {
+      "sentence": "**Linear** shows blockers with an orange flag and blocked work with a red flag in the issue sidebar, and moves the relation to Related once the blocker is resolved.",
+      "to": [
+        "recording-and-tracking-a-dependency"
+      ]
+    },
+    {
+      "sentence": "A project's health icon shows a missed update, and turns grey when the project stays overdue.",
+      "to": [
+        "recording-and-tracking-a-dependency",
+        "rationale",
+        "what-a-reviewer-looks-for"
+      ]
+    },
+    {
+      "sentence": "**Azure Boards** Delivery Plans link dependent work with predecessor and successor links, mark a scheduling conflict red, and advise addressing red indicators promptly.",
+      "to": [
+        "recording-and-tracking-a-dependency",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "APM / INCOSE UK Systems Thinking SIG, *Interdependencies: fusion point guidance*: https://www.apm.org.uk/media/yppd2ddw/interdependencies-fusion-point-guidance.pdf",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "Atlassian Support, Jira *Flag a work item* and Jira Plans dependencies: https://support.atlassian.com/jira-software-cloud/docs/flag-an-issue/, https://support.atlassian.com/jira-software-cloud/docs/configure-dependencies-in-jira-for-advanced-roadmaps/, https://support.atlassian.com/jira-software-cloud/docs/what-is-the-dependencies-report-in-advanced-roadmaps/, https://support.atlassian.com/jira-software-cloud/docs/view-and-manage-dependencies-on-the-program-board/",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "Scaled Agile, *PI Planning*, *PI Objectives* and *ART Sync*: https://framework.scaledagile.com/pi-planning/, https://framework.scaledagile.com/pi-objectives/, https://framework.scaledagile.com/art-sync/",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "LeSS, *Coordination and integration* and *Feature teams*: https://less.works/less/framework/coordination-and-integration.html, https://less.works/less/structure/feature-teams",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "PRINCE2 Wiki, *Manage by exception* and *Progress*: https://prince2.wiki/Manage_by_exception, https://prince2.wiki/principles/manage-by-exception/, https://prince2.wiki/practices/progress/",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "Leopold and Magennis, *Blockers and defects* (InfoQ): https://www.infoq.com/articles/blockers-defects-process-improvement",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "Team Topologies, *Key concepts*: https://teamtopologies.com/key-concepts",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "Notes on Troy Magennis, *Solving the hairy problem of team dependencies*: https://www.hanssamios.com/dokuwiki/troy_magennis_-_solving_the_hairy_problem_of_team_dependencies",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "**map-internal-and-external-dependencies**: A team SHOULD map each dependency it waits on, such as another team completing a component, an approval, a support function, a vendor or a decision from above, and mark whether it is internal, under the team's control, or external, beyond it (claims: internal-and-external-dependency-classes, dependency-examples-team-approval-vendor, support-functions-and-external-entities-main-delay)",
+      "to": [
+        "map-internal-and-external-dependencies",
+        "intro"
+      ]
+    },
+    {
+      "sentence": "**dependency-has-type-and-status**: Each dependency SHOULD be documented with its type, taken from the team's `dependency-type-vocabulary`, its source, its specification, its timeline and its status (claims: document-dependency-type-source-timeline, raid-entry-owner-due-date-status, internal-and-external-dependency-classes, dependency-type-taxonomies-vary)",
+      "to": [
+        "dependency-has-type-and-status"
+      ]
+    },
+    {
+      "sentence": "**dependency-owner-agreed-on-both-sides**: Each dependency SHOULD have agreed ownership of its management actions, with an owner who tracks its progress (claims: dependency-has-agreed-owner, raid-entry-owner-due-date-status, apm-common-difficulties)",
+      "to": [
+        "dependency-owner-agreed-on-both-sides",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "**dependency-confirmed-by-other-side**: Each dependency SHOULD be communicated to the owner of the other project or team, so that the other side confirms it and tracks it in its own dependency log (claim: other-side-confirms-dependency)",
+      "to": [
+        "intro",
+        "dependency-owner-agreed-on-both-sides"
+      ]
+    },
+    {
+      "sentence": "**dependency-has-need-by-date**: Each dependency SHOULD carry the date by which it is needed (claims: dependency-statement-with-need-by-date, raid-entry-owner-due-date-status, apm-common-difficulties)",
+      "to": [
+        "dependency-has-need-by-date"
+      ]
+    },
+    {
+      "sentence": "**need-by-date-agreed-with-source**: A dependency's need-by date SHOULD be agreed with the dependency's source, to confirm that the date is achievable, resources included (claim: agree-need-by-date-with-source)",
+      "to": [
+        "need-by-date-agreed-with-source"
+      ]
+    },
+    {
+      "sentence": "**dependency-status-values**: A dependency's status SHOULD be taken from the team's `dependency-status-vocabulary`, a short preset list of values, one of which marks the dependency as blocked (claims: tracker-health-on-track-at-risk-off-track, raid-entry-owner-due-date-status, jira-flag-impediment, linear-blocked-by-flags, github-issue-dependencies-blocked-icon, status-vocabularies-vary)",
+      "to": [
+        "dependency-status-values",
+        "rationale",
+        "dependency-has-type-and-status"
+      ]
+    },
+    {
+      "sentence": "**track-dependency-availability-and-status**: A team SHOULD keep tracking each dependency's status throughout the project lifecycle (claims: manage-dependencies-throughout-lifecycle, raid-entry-owner-due-date-status, tracker-health-on-track-at-risk-off-track)",
+      "to": [
+        "track-dependency-availability-and-status"
+      ]
+    },
+    {
+      "sentence": "**review-dependencies-at-regular-points**: A team SHOULD review its dependencies at the regular points its `dependency-review-cadence` sets (claims: review-dependencies-regularly, kanban-guide-unblock-and-review, linear-update-reminders-and-staleness)",
+      "to": [
+        "review-dependencies-at-regular-points"
+      ]
+    },
+    {
+      "sentence": "**include-dependencies-in-status-reports**: Dependencies SHOULD be included in the team's standard status reports (claim: communicate-dependency-changes)",
+      "to": [
+        "include-dependencies-in-status-reports"
+      ]
+    },
+    {
+      "sentence": "**report-dependency-changes**: A change to a dependency SHOULD be pushed to the people it affects (claim: communicate-dependency-changes)",
+      "to": [
+        "report-dependency-changes",
+        "flag-at-risk-or-blocked-dependencies"
+      ]
+    },
+    {
+      "sentence": "**blocked-dependency-linked-to-affected-work**: A blocked or at-risk dependency SHOULD be linked to the work it holds up, such as the issues, milestones and deliverables waiting on it, by a blocked-by or blocking link or a predecessor and successor link (claims: github-projects-define-blockers, github-issue-dependencies-blocked-icon, linear-blocked-by-flags, azure-delivery-plans-dependency-conflicts, threats-reviewed-against-milestones)",
+      "to": [
+        "blocked-dependency-linked-to-affected-work"
+      ]
+    },
+    {
+      "sentence": "**record-blocker-reason**: A blocked dependency's record SHOULD give a brief reason why it is blocked (claims: leopold-red-blocker-sticker-days-blocked, jira-flag-impediment)",
+      "to": [
+        "record-blocker-reason"
+      ]
+    },
+    {
+      "sentence": "**count-days-dependency-blocked**: A blocked dependency's record MAY count the days it has stayed blocked (claim: leopold-red-blocker-sticker-days-blocked)",
+      "to": [
+        "count-days-dependency-blocked"
+      ]
+    },
+    {
+      "sentence": "**keep-resolved-dependency-blockers**: The records of a dependency's resolved blockers SHOULD be kept, not thrown away (claim: leopold-red-blocker-sticker-days-blocked)",
+      "to": [
+        "record-blocker-reason",
+        "what-a-reviewer-looks-for"
+      ]
+    },
+    {
+      "sentence": "**at-risk-dependency-reviewed-against-milestones**: A dependency assessed as a risk to the project, or threatened such as by lateness, SHOULD be reviewed for its effect on the project's milestones and on the deliverables that wait on it (claim: threats-reviewed-against-milestones)",
+      "to": [
+        "at-risk-dependency-reviewed-against-milestones",
+        "intro"
+      ]
+    },
+    {
+      "sentence": "**escalate-unresolved-blocked-dependency**: A blocked dependency the team cannot resolve locally SHOULD be escalated once it reaches the team's `blocked-dependency-escalation-threshold`, through a named forum or by exception, such as SAFe's ART Sync, the next management level as PRINCE2 escalates an exception, or the Scrum Master for an impediment (claims: safe-art-sync-escalation-point, prince2-manage-by-exception, scrum-guide-impediments, kanban-guide-unblock-and-review, prince2-tolerances-set-per-project)",
+      "to": [
+        "escalate-unresolved-blocked-dependency"
+      ]
+    },
+    {
+      "sentence": "**coordinate-directly-with-the-other-team**: A team MAY coordinate a dependency directly with the team it depends on, by talking to that team or by sending a scout to monitor the interface and report back (claim: less-just-talk-and-scouts)",
+      "to": [
+        "coordinate-directly-with-the-other-team"
+      ]
+    },
+    {
+      "sentence": "**rescope-to-remove-difficult-dependency**: In extreme circumstances, a project MAY be re-scoped to remove a difficult dependency, for example by bringing its delivery within the project's control (claim: rescope-to-remove-dependencies)",
+      "to": [
+        "rescope-to-remove-difficult-dependency"
+      ]
+    },
+    {
+      "sentence": "`dependency-review-cadence`: the regular points at which the team reviews its dependencies, named by `review-dependencies-at-regular-points`; it takes a set of events, such as status meetings, steering reviews, sprint planning and reviews, or the Daily Scrum, a fixed interval, continuous review, or a combination of these.",
+      "to": [
+        "slots",
+        "recording-and-tracking-a-dependency"
+      ]
+    },
+    {
+      "sentence": "`blocked-dependency-escalation-threshold`: the point at which a blocked dependency the team cannot resolve locally is escalated, named by `escalate-unresolved-blocked-dependency`; it takes a tolerance, such as a number of days blocked or a deviation from the plan's dates, set per project or stage by those the team escalates to, a named forum's next meeting, such as an ART Sync, or a combination of these.",
+      "to": [
+        "slots"
+      ]
+    },
+    {
+      "sentence": "Checks that the plan's dependencies were found in planning with the teams that hold them, including those other projects raised, that each is marked internal or external, and that each assumed delivery was tested until it was stated as a dependency.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "Checks that every dependency has a type and a status, taken from the team's `dependency-type-vocabulary` and `dependency-status-vocabulary`, an agreed owner, a confirmation from the other side, and a need-by date agreed with its source.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "dependency-has-type-and-status"
+      ]
+    },
+    {
+      "sentence": "Checks that statuses come from a short preset list that can mark a dependency blocked, that each status is tracked for the dependency's whole life and reviewed at regular points, at the team's `dependency-review-cadence`, that dependencies appear in the normal status reports and their changes reach the people affected, and that no status is stale.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "slots",
+        "stale-status-is-a-signal"
+      ]
+    }
+  ],
+  "unused": [],
+  "returned": [],
+  "replaced": [],
+  "retired": [],
+  "follows": [],
+  "counts": {
+    "verbatim": 0,
+    "reworded_judged": 0,
+    "reworded_unjudged": 75,
+    "judged_fail": 0,
+    "stale": 0,
+    "obsolete_judged": 0,
+    "obsolete_unjudged": 0,
+    "returned": 0,
+    "replaced": 0,
+    "retired": 0,
+    "follows_judged": 0,
+    "follows_unjudged": 0
+  }
+}
