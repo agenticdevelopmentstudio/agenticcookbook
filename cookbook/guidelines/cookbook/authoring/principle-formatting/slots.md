@@ -1,4 +1,4 @@
 
-- `bullet-sentence-form`: the sentence form every bullet of a principle's lists takes; it takes full sentences or fragments, one of the two for every bullet of a list. This cookbook's team sets it to a full sentence, not a fragment.
-- `principle-body-line-cap`: the most lines a principle's body, excluding frontmatter and change history, runs to; it takes a whole number of lines, at or under the per-file budgets the hosts set (under 200 lines for an always-loaded file, under 500 for a skill body). This cookbook's team sets it to ~50 lines.
+- `bullet-sentence-form`: the one form every bullet of a principle takes, such as a complete sentence or a fragment; the team states it as that form, with how a bullet of that form is punctuated.
+- `principle-body-line-cap`: the most lines a principle's body may hold, not counting its frontmatter and its change history; the team states it as a line count, the figure the cap should name depending on whether its principles load always, on every task, or as skills.
 

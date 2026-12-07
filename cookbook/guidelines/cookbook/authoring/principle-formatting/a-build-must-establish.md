@@ -1,35 +1,35 @@
 
-- `pf-frontmatter-complete`: every frontmatter field `guide/introduction/conventions.md` requires is present
-- `pf-summary-what-and-when`: the `summary` says what the principle is about and when it applies
-- `pf-single-title`: the document has one title, its top-level heading, a frontmatter `title` counted as that heading
-- `pf-statement`: the paragraph directly after the title is the statement, leads with the most important point, and comes before any other heading and the bullets
-- `pf-key-guidance-first`: the most important bullets come first
-- `pf-actionable-guidance`: unless the statement is self-evident in practice, bullets give its practical applications
-- `pf-bullet-right-altitude`: each bullet is specific enough to guide a decision yet flexible enough to work as a heuristic
-- `pf-bullet-sentence-form`: each bullet is in the form the team's `bullet-sentence-form` setting names
-- `pf-bullet-list-shape`: each list holds two to seven fairly short items, at least two and no more than seven where it can, all of one structure
+- `pf-frontmatter-complete`: every frontmatter field the conventions require is present and meets its stated rules
+- `pf-summary-what-and-when`: the `summary` says what the principle covers and when it applies
+- `pf-single-title`: the principle has one title, used once, a front-matter `title` counted as one, and no second level-1 heading
+- `pf-statement`: the body opens under the title with the most important point, before any other heading and before the bullets
+- `pf-key-guidance-first`: the bullets that matter most come first
+- `pf-actionable-guidance`: unless the statement is self-evident in practice, bullets apply it as focused, actionable guidance
+- `pf-bullet-right-altitude`: each bullet is specific enough to guide behaviour yet flexible enough to serve as a heuristic
+- `pf-bullet-sentence-form`: every bullet shares one structure, in the team's `bullet-sentence-form`
+- `pf-bullet-list-shape`: the list holds two to seven fairly short items of one structure, and no list has one item
 - `pf-state-why`: the principle says why it holds
-- `pf-only-what-the-agent-lacks`: the text holds only guidance the agent could not work out for itself and no tool or linter checks, and copies in no common style convention the agent already knows
-- `pf-bullet-for-an-observed-gap`: each bullet answers a failure or missing context the agent shows when it runs the task without it
-- `pf-brevity`: the body, without frontmatter and change history, is within the team's `principle-body-line-cap`
+- `pf-only-what-the-agent-lacks`: the principle holds only what the agent lacks, with no copied style conventions and no linter's job
+- `pf-bullet-for-an-observed-gap`: each bullet answers a gap seen when the agent runs without it
+- `pf-brevity`: the body is brief and within the team's `principle-body-line-cap`
 - `pf-always-loaded-budget`: a principle that loads on every task was sized with everything else always loaded, against the hosts' limits
-- `pf-change-history`: the file keeps a change history under a required heading a tool checks
-- `pf-history-row-per-version`: the history has an entry for every version
-- `pf-history-dated`: each history entry shows its version's date
-- `pf-history-newest-first`: the history lists the latest version first
-- `pf-format-checks-tool-enforced`: every check a script can decide is run by a schema, linter or CI
-- `exceptionless-rules-enforced-outside-text`: each requirement that must hold every time is enforced outside the text
-- `no-conflicting-instructions`: no instruction contradicts another of the principle's or one loaded with it
+- `pf-change-history`: the principle keeps a change history under a heading the team requires
+- `pf-history-row-per-version`: the change history has an entry for every version
+- `pf-history-dated`: each change history entry shows its version's date
+- `pf-history-newest-first`: the change history lists the latest version first
+- `pf-format-checks-tool-enforced`: every format check a script can decide is run by a schema, a linter or CI
+- `exceptionless-rules-enforced-outside-text`: each requirement with no exception is enforced by a hook, deny rule or setting, not by emphasis in the text
+- `no-conflicting-instructions`: no two instructions contradict each other or another loaded artifact
 - `consistent-terminology`: each concept has one term, used throughout
 - `no-time-sensitive-content`: the principle holds nothing that will go out of date
-- `standard-roled-parts`: a principle added or rewritten gives each part but the intro and the history a role
-- `standard-named-rules`: each rule of a roled principle is its own `- **kebab-name**: …` bullet of a `rules` part, with an RFC 2119 keyword
-- `standard-one-source-per-topic`: the topic is written once, in one folder
-- `standard-link-detail-not-copy`: detailed guidance lives in the artifact that owns it and is linked, not copied
+- `standard-roled-parts`: each part of a principle the cookbook adds or rewrites has a role
+- `standard-named-rules`: each rule is its own `- **kebab-name**: … MUST|SHOULD|MAY …` bullet of a `rules` part
+- `standard-one-source-per-topic`: the topic is written once, in one folder, and other artifacts point to it
+- `standard-link-detail-not-copy`: detailed guidance is linked from the artifact that owns it, not copied in
 - `link-detail-one-level-deep`: linked detail is reached directly, one level deep
-- `standard-research-kept`: the principle's research is in its folder's `research/`
-- `roles-principle-may-be-roled`: a roled principle compiles to skills like a roled guideline
-- `roles-intro-history-unroled`: neither the intro nor the history carries a role
+- `standard-research-kept`: the principle's research is kept in its folder's `research/`
+- `roles-principle-may-be-roled`: a principle that carries roles is compiled to skills that load its parts on demand
+- `roles-intro-history-unroled`: the intro and the change history carry no role
 - `roles-principle-skill-names`: the principle's skills follow one consistent naming pattern
-- `roles-rationale-references-linked`: `rationale` and `references` reach each skill's linked reference files, not its SKILL.md
+- `roles-rationale-references-linked`: `rationale` and `references` are in linked reference files, not a SKILL.md
 
