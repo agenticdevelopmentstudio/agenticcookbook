@@ -38,8 +38,10 @@
       "sentence": "`section-structure-machine-checked`: any tool check of the structure (heading list, required headings, frontmatter schema, ordered sections) passes",
       "to": [
         "section-structure-machine-checked",
-        "a-build-must-establish"
-      ]
+        "if-frontmatter-complete",
+        "if-section-order"
+      ],
+      "revised": "a structure check passing is now required only at the strength of the rules it checks, SHOULD: json-schema-required and json-schema-properties-not-required back if-frontmatter-complete, and rfc7322-order-strongly-recommended and md043-heading-list back if-section-order, whose ingredient-section-order setting lists the headings, each marked required or optional; no claim of section-structure-machine-checked (md043-heading-list, md043-wildcards, markdownlint-custom-rules, vale-occurrence, vale-script, respec-section-heading-lint, json-schema-required, json-schema-prefixitems) says a check that is run must pass"
     },
     {
       "sentence": "`requirement-keywords-without-section-flagged`: any tool check for RFC 2119 keywords without a `## Behavioral Requirements` section passes",
@@ -313,7 +315,8 @@
         "verdict": "fail",
         "note": "The targets drop the location: assumptions-and-limitations-stated is no longer tied to `## Edge Cases`, and if-edge-cases covers error handling only; the Edge Cases location is carried by what-a-reviewer-looks-for and how-to-keep-the-rules, outside `to`.",
         "pin": "aab164e8fb312d886f29c0ab4fd6cb137438ef2c5acb319db1d0dbc9d0cd6e50"
-      }
+      },
+      "revised": "act-assumptions, govuk-known-issues, hupe-known-issues and hupe-honest-gaps support listing the known assumptions, limitations, exceptions and known issues but tie the list to no section named Edge Cases; the section layout is the team's ingredient-section-order setting (rfc7322-order-strongly-recommended, md043-heading-list)"
     },
     {
       "sentence": "`deep-links-use-verified-https-links`: each deep link is a verified https link (a universal link on Apple platforms, an App Link on Android)",
@@ -409,20 +412,22 @@
         "verdict": "fail",
         "note": "privacy-states-encryption-in-transit now covers only collected data (sent off the device and kept), narrower than any data leaving the device; no rule or part carries the wider scope.",
         "pin": "9ccf71f007f249320cc51b1d96e4950bbbfcdd37045704907f118cb88090c477"
-      }
+      },
+      "revised": "play-encryption-in-transit asks whether the user data collected by the app is encrypted in transit, and apple-collect-definition defines collected as sent off the device and kept longer than servicing the request needs; no claim covers data that leaves the device without being collected"
     },
     {
       "sentence": "`tmpl-logging-subsystem-category`: any subsystem named is a large functional area and any category a specific area within it",
       "to": [
         "tmpl-logging-subsystem-category",
-        "behavioral-requirements-named"
+        "a-build-must-establish"
       ],
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
         "note": "tmpl-logging-subsystem-category now binds only on Apple platforms, narrowing the unconditional check; the unconditional form is carried by the tmpl-logging-subsystem-category line of a-build-must-establish, outside `to` (behavioral-requirements-named carries none of it).",
         "pin": "8d31fc1f10a4f54e5eca473445d870a18f4679242b700c2ad7e53614927850e8"
-      }
+      },
+      "revised": "the subsystem and category meanings bind where the Logging section names them on Apple platforms: apple-log-subsystem, apple-log-category and apple-log-any-convention are Apple Logger documentation only, and no claim gives the two terms a meaning on another platform"
     },
     {
       "sentence": "`tmpl-platform-notes-platforms`: each targeted platform the template lists has an entry",
@@ -1222,7 +1227,8 @@
         "verdict": "fail",
         "note": "The targets drop the location: assumptions-and-limitations-stated is no longer tied to `## Edge Cases`; the Edge Cases location is carried by what-a-reviewer-looks-for and how-to-keep-the-rules, outside `to`.",
         "pin": "f3bbe4f6d7e158a6c15f781d3a244ccbe5d08eb399ddb842344004e87d8e755c"
-      }
+      },
+      "revised": "act-assumptions, govuk-known-issues, hupe-known-issues and hupe-honest-gaps support listing the known assumptions, limitations, exceptions and known issues but tie the list to no section named Edge Cases; the section layout is the team's ingredient-section-order setting (rfc7322-order-strongly-recommended, md043-heading-list)"
     },
     {
       "sentence": "### Configuration and the optional sections",
@@ -1339,7 +1345,8 @@
         "verdict": "fail",
         "note": "privacy-states-encryption-in-transit and tmpl-privacy-fields cover only collected data, narrower than data that leaves the device; no rule or part carries the wider scope.",
         "pin": "4767b2ae85da3ae30c923b7d53c0e673a4d45c17dc2d40aa1c90cf1920b27133"
-      }
+      },
+      "revised": "play-encryption-in-transit asks whether the user data collected by the app is encrypted in transit, and apple-collect-definition defines collected as sent off the device and kept longer than servicing the request needs; no claim covers data that leaves the device without being collected"
     },
     {
       "sentence": "### Logging, Platform Notes and Reference Implementations",
@@ -1484,7 +1491,8 @@
         "verdict": "fail",
         "note": "what-a-reviewer-looks-for keeps the out-of-scope line for an infrastructure ingredient but loses why accessibility is out of scope; no rule or part carries the 'why' (dropped elsewhere as RFC 3552-based).",
         "pin": "efdd8befc793a5fbc9e9a8eb1614350e9b6398ef207c06b99baa299805c34e61"
-      }
+      },
+      "revised": "qa-define-scope supports stating what is out of scope, not why; the base's reason requirement rested on RFC 3552, for which research.json holds no claim, and rfc8126-no-actions-statement and hig-accessibility-no-additional ask only for the one-line statement"
     },
     {
       "sentence": "An ingredient that shows text carrying `## Accessibility Options` with its 200 percent text resizing.",
@@ -1527,7 +1535,8 @@
         "verdict": "fail",
         "note": "what-a-reviewer-looks-for and tmpl-design-decisions-approved keep status and inapplicable, but not compliance rows linked by UUID; no rule or part carries it (tmpl-compliance-link-form went back to the team).",
         "pin": "eb6ce7bb35d4e2c83c7ea5173fb755d73bd9759935b5fec3406b5b44ffb14fd1"
-      }
+      },
+      "follows": "tmpl-compliance-link-form"
     },
     {
       "sentence": "A Change History row per version with ISO 8601 dates, and no released version edited in place.",
@@ -1600,7 +1609,8 @@
         "verdict": "fail",
         "note": "how-to-keep-the-rules keeps the one-line Privacy example but credits ReSpec, losing its Google Play Data safety form source; no rule or part carries that source.",
         "pin": "1fc349398cdf59f684c163d5ccfa1f62210e96a5782e6255ca43a75e1d56703e"
-      }
+      },
+      "revised": "research.json holds no claim for Google Play's Data safety form saying no data is collected; the one-line Privacy statement is credited to respec-privsec-none-example, which privacy-states-none-collected cites beside rfc8126-empty-sections-kept"
     },
     {
       "sentence": "For an infrastructure ingredient, say in `## Accessibility` that accessibility is out of scope for it and why, for example \"Not applicable: this ingredient has no user interface; it is a background sync service.\"",
@@ -1612,7 +1622,8 @@
         "verdict": "fail",
         "note": "how-to-keep-the-rules keeps the out-of-scope line and example but drops 'and why'; no rule or part carries the reason requirement.",
         "pin": "ba434e82a829258c5e0901e90af682916520eeb7292f839a5432f6783fd05eb9"
-      }
+      },
+      "revised": "qa-define-scope supports stating what is out of scope, not why; the base's reason requirement rested on RFC 3552, for which research.json holds no claim, and rfc8126-no-actions-statement and hig-accessibility-no-additional ask only for the one-line statement"
     },
     {
       "sentence": "`short-required-core-labelled-optional-rest`: every section of the format is either required (unmarked in `if-section-order`; `## Appearance` and `## States` by UI ingredients only) or labelled optional (marked MAY there)",

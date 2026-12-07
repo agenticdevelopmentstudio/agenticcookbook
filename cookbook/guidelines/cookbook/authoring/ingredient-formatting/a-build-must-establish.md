@@ -9,7 +9,7 @@
 - `inapplicable-section-stated-not-omitted`: a section carried with nothing to say, such as Accessibility for a component with no user interface, says so in one line and is kept in the source.
 - `informative-sections-labelled`: a section that states no requirements may be marked "This section is non-normative."
 - `normative-and-informative-distinguished`: normative and informative text are told apart, and any section marked non-normative states no requirement and uses no requirement keyword.
-- `section-structure-machine-checked`: the heading list, required headings, frontmatter schema and ordered sections may be checked by a tool, and any such check that is run passes.
+- `section-structure-machine-checked`: the heading list, required headings, frontmatter schema and ordered sections may be checked by a tool.
 - `requirement-keywords-without-section-flagged`: RFC 2119 keywords without a `## Behavioral Requirements` section may be flagged by a tool.
 
 ### Overview and requirements
@@ -66,7 +66,7 @@
 
 ### Logging, localization, flags, analytics and privacy
 
-- `tmpl-logging-subsystem-category`: any subsystem named is a large functional area and any category a component or module within it.
+- `tmpl-logging-subsystem-category`: where the Logging section names a subsystem and a category on Apple platforms, the subsystem is a large functional area and the category a component or module within it.
 - `tmpl-localization-table`: each string has its key, default English text and context.
 - `tmpl-feature-flags-table`: each flag has its key and default.
 - `analytics-event-names-fit-platform-limits`: every event sent to Firebase Analytics or Google Analytics has a name of letters, digits and underscores, starting with a letter, at most 40 characters.
