@@ -1,0 +1,418 @@
+{
+  "base": "f7736c6943a7d03f4426f4cf02638d12b705ddf8",
+  "copies": [],
+  "moved": [
+    {
+      "sentence": "`check-links-for-dangling-targets`: the links have been checked, and each link whose identifier names no record has been reported.",
+      "to": [
+        "check-links-for-dangling-targets"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The check-links-for-dangling-targets rule keeps the check and the SHOULD report of each dangling link, adding only the team-set level.",
+        "pin": "e300d66e84c2dbd79484831b63b9b9f1c895167fc6fb192158a658b154962015"
+      }
+    },
+    {
+      "sentence": "Where a kind of record's own guideline requires one of these links at a stronger level, that guideline governs for that kind, and this guideline is the baseline for the others: the `acknowledge-contradicted-decisions` rule of [adc.guideline.planning.project-management.decision-records](cookbook:2b7a1593-48e0-4bbe-8e14-0df7a863628d) makes the supersession link a MUST for decisions, and the `blocked-task-references-blocker` rule of [adc.guideline.planning.project-management.task-breakdown](cookbook:f264cc0b-45d3-4593-a437-7371610c5a8a), the `blocked-dependency-linked-to-affected-work` rule of [adc.guideline.planning.project-management.dependency-tracking](cookbook:3f978ba7-c8c1-4b53-8fda-12e5a6966b75) and the `blocked-milestone-has-issue-or-concern` rule of [adc.guideline.planning.project-management.milestone-scheduling](cookbook:023d4c91-d797-4e82-880c-a4ad7906a54a) make the blocker link a MUST for tasks, dependencies and milestones.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Quoted word for word in rationale's earlier-text list, with what this research found instead; the correction holds: the four sibling rules named are SHOULD in their guidelines, and the intro now says the narrower sibling rule binds.",
+        "pin": "ffc0f38b69a2cb123f19d699312f6751efaea7fedf626bcbf3de0e3966b49687"
+      }
+    },
+    {
+      "sentence": "Decision logs number records sequentially and never reuse a number (Nygard, MADR); Jira keys are a project prefix, a hyphen and a number, such as ABC-123.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Quoted word for word in rationale's earlier-text list, with what this research found instead; Nygard's sequential, never-reused numbering and the ABC-123 example stay in linking-project-records step 1; MADR and the project-prefix reading are flagged as uncited or refuted.",
+        "pin": "b61612a1b4296959324a986cea772fc34665898279a90b7d143d1b40dba4ddc3"
+      }
+    },
+    {
+      "sentence": "A deleted GitHub issue's address shows page-not-found and nobody is notified, while Linear keeps a resolved blocker linked as Related.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Quoted word for word in rationale's earlier-text list, with what this research found instead; the page-not-found fact and Linear's resolved-blocker-as-Related stay in linking-project-records step 5; the notification claim is flagged as unsupported.",
+        "pin": "6909eb5ffbf310e63aaf70f570bef6879cf8b5f175deca544f2cc9362e5bde6a"
+      }
+    },
+    {
+      "sentence": "Doorstop and Sphinx-Needs check links by default: both flag a link to an unknown identifier, and Doorstop also reports links to inactive items, items with no links, and cycles.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Quoted word for word in rationale's earlier-text list, with what this research found instead; the default checks and unknown-identifier flagging stay in linking-project-records step 7; the cycles claim is flagged as unsupported.",
+        "pin": "7977ff568595296b68c2d2ad5ef11f10891d385b1d9e92e5cde014dfb1b2f0ca"
+      }
+    },
+    {
+      "sentence": "IBM's lifecycle tools mark a link suspect when either end changes.",
+      "to": [
+        "linking-project-records"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Linking-project-records step 7 says IBM's lifecycle tools mark a link suspect when either end changes, and adds when the link is new.",
+        "pin": "f3dbe4c09a33df96431ea937dd7902f3f7615abebb3d32458554827cb71be9a5"
+      }
+    },
+    {
+      "sentence": "Whether a link to an unknown identifier fails the check or only warns, whether a link to a closed or superseded record is reported at all, and which records must have at least one link, are left open here.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Quoted word for word in rationale's earlier-text list, with what this research found instead; the closed-record and minimum-link questions stay open in linking-project-records step 7, and the fail-or-warn question is now the team's dangling-link-severity.",
+        "pin": "3b9d386033849b62111d8a0e9ef9eca1e5c7808c93f1c6eb38386cf8a96eef40"
+      }
+    },
+    {
+      "sentence": "To see every link at once, a traceability matrix lists records against records; it becomes large and confusing as the project grows, so a check that lists only the problems scales better.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Quoted word for word in rationale's earlier-text list, with what this research found instead; the matrix listing records against records stays in linking-project-records step 8; the large-and-confusing claim is flagged as unsupported.",
+        "pin": "38ba99043e656ae773be5a373086b995a57f8c7b5b9f4c4e29d0d97d54472010"
+      }
+    },
+    {
+      "sentence": "**Jira** names each item by its key, gives each link type an outward and an inward description (relates to, duplicates, blocks, clones by default), and reserves and redirects a moved item's old keys.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Quoted word for word in rationale's earlier-text list, with what this research found instead; the Jira key, outward/inward descriptions and default types stay in the tool comparison; the reserved-keys claim is flagged, with the redirect kept.",
+        "pin": "95467bb4b94a9c1130b1512cbae699cb11731acfac8fcc3d3556b82eda7205df"
+      }
+    },
+    {
+      "sentence": "**GitLab** keeps linked items as bi-directional relationships (relates to, blocks, is blocked by) and asks for confirmation before a blocked item is closed.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Quoted word for word in rationale's earlier-text list, with what this research found instead; GitLab's bi-directional link types stay in the tool comparison; the confirmation-before-close claim is flagged as unsupported.",
+        "pin": "928d1e0326a712f2d960a012940f311cbcdc5070ac4703c8c8e65e477129fbe5"
+      }
+    },
+    {
+      "sentence": "The sources agree on what keeps that name working: a unique reference for each register entry (PRINCE2, as its accredited trainers summarise it), a number that is never reused (Nygard, MADR), an identifier that holds nothing that changes (W3C, \"Cool URIs don't change\"), and old names that keep resolving when a record moves (Jira's reserved historical keys, GitHub's redirect for a transferred issue).",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Quoted word for word in rationale's earlier-text list, with what this research found instead; the four name-keeping practices stay asserted in rationale's first paragraph, with sources updated; the trainers' summary, MADR and reserved keys are flagged.",
+        "pin": "ff7f0f02a06d20bc61775e246824e9246a78d705268196fe4a4dc573d808e4fc"
+      }
+    },
+    {
+      "sentence": "Deletion is the one move no tracker repairs: a deleted GitHub issue shows page-not-found and nobody is told, so every link to it dangles.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Quoted word for word in rationale's earlier-text list, with what this research found instead; deletion as the unrepaired move that leaves links dangling stays asserted in rationale's first paragraph; only 'nobody is told' is flagged.",
+        "pin": "d6f89d7b35867123e01d878af8e39a6311aa436b5b35f904fde3bac0448c4894"
+      }
+    },
+    {
+      "sentence": "Typed links with a reading for each direction, shown on both records, are what every tracker researched does: Jira's outward and inward descriptions, GitLab's bi-directional linked items, GitHub's backlinks and its blocked-by and blocking API, Linear's Blocked by and Blocks, adr-tools' reverse link and Sphinx-Needs' computed back links.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Quoted word for word in rationale's earlier-text list, with what this research found instead; the typed-links-on-both-records claim across every tracker stays asserted in rationale's second paragraph, with GitHub's dependencies page and Sphinx-Needs' incoming text as sources.",
+        "pin": "9e4418222d167148b1ef4e44f5a0e8bf260dd24e5ff13a56193e3f75549fc999"
+      }
+    },
+    {
+      "sentence": "Three claims were weakened by the second check and carry no MUST: that trackers record a two-way relationship once, which is this research's reading of their behaviour rather than anything they say; that traceability runs both ways for any item, which the source defines for requirements only; and that links are often missing, which rests on one case.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Quoted word for word in rationale's earlier-text list, with what this research found instead; the correction says two claims were refuted in part and none weakened; no rule carries a MUST, as before.",
+        "pin": "79948828de36ad5ba484116e79fb51ab22c4f0768a32eb85a4d3c60f243cc522"
+      }
+    },
+    {
+      "sentence": "Three rules are options rather than recommendations: carrying the link on the child record (only GitHub documents which end carries it), linking a realised risk to its issue (secondary sources only), and reporting unlinked records (Doorstop treats this as a warning, not an error).",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Quoted word for word in rationale's earlier-text list, with what this research found instead; the child-record, realised-risk and unlinked-records rules are still MAY options, and rationale explains each, with mark-changed-links-suspect added as a fourth.",
+        "pin": "7c6d5c6937efe0c141bf48504e632976d2e38743bfc8b53cccfac97555927c85"
+      }
+    },
+    {
+      "sentence": "Marking changed links suspect rests on one vendor's documentation.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Quoted word for word in rationale's earlier-text list, with what this research found instead; the corrected sourcing for suspect links is three publishers, IBM, Doorstop and Jama Connect.",
+        "pin": "aaba2921b94c05870e8e8c09156fbc130b46d4a15536d30f70a1ac1dda16b940"
+      }
+    },
+    {
+      "sentence": "PMBOK, ISO 21502, ISO 31000 and the PRINCE2 manual are paywalled and could not be read, so no rule rests on them; the Kanban Guide, SAFe and LeSS were not researched; and no study measured how often project-record links dangle.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Quoted word for word in rationale's earlier-text list, with what this research found instead; rationale's last paragraph keeps the paywalled sources and the absence of a metric; SAFe is now researched.",
+        "pin": "5a3e74149bc911c51bb866c8311c5cff75939c09113730afac77114935a55a8a"
+      }
+    },
+    {
+      "sentence": "Several questions are the owner's and are left open: whether a two-way link is written in both records' files or once with its reverse computed; whether identifiers use one prefix per record type or one sequence; whether a link to an unknown identifier fails the check or only warns; whether a link to a closed or superseded record is reported, and at what level; whether every record must have a link or only the kinds whose own guidelines require one; whether accepted decision records are immutable or may take dated amendments; and whether a realised risk keeps its record and links forward to the issue or moves to the issue register.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Quoted word for word in rationale's earlier-text list, with what this research found instead; the open questions that remain open (both files or computed, prefix scheme, closed-record reporting, amendments) are still stated open in linking-project-records; severity is now the dangling-link-severity slot.",
+        "pin": "62ec91ec74443cdbd056d0ad1303f8da079133e7460fe3231344042df4a5747c"
+      }
+    },
+    {
+      "sentence": "**record-has-unique-stable-id**: Each project record SHOULD have an identifier that is unique among the project's records, so it can be tracked and referenced. (claims: pg-prince2-unique-identifiers, bp-ids-never-reused, ks-jira-key-names-target)",
+      "to": [
+        "record-has-unique-stable-id"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule text is unchanged at SHOULD, with its uniqueness scope and tracked-and-referenced reason; only the claim list changed.",
+        "pin": "e5055888492f2bb1ae3880533b7e9894c9dd1fd55283028e93052c94a308d1a8"
+      }
+    },
+    {
+      "sentence": "**id-never-reused-or-renamed**: A record's identifier SHOULD NOT be reused for another record, and SHOULD keep naming the same record when the record moves; where a move gives the record a new identifier, the old one SHOULD still lead to the record. (claims: bp-ids-never-reused, pg-moved-records-keep-old-names)",
+      "to": [
+        "id-never-reused-or-renamed"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule text is unchanged: SHOULD NOT reuse, SHOULD keep naming the record on a move, and the old identifier SHOULD still lead to it; only the claims changed.",
+        "pin": "0e9ef1f07d95b50221516941f704e11681a72289c2e4729f31c4be655351716b"
+      }
+    },
+    {
+      "sentence": "**identifier-carries-no-status**: A record's identifier SHOULD NOT encode anything that changes over the record's life, such as its status. (claim: bp-identifier-carries-no-status)",
+      "to": [
+        "identifier-carries-no-status",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule text is unchanged at SHOULD NOT, with status as the example, and the build checklist repeats it; only the claim list changed.",
+        "pin": "88e8bb126e98f4d50ab3c7a4b3bfd07eb431671167ec8b6591e73cce779ad645"
+      }
+    },
+    {
+      "sentence": "**link-names-target-by-id**: A link from one record to another SHOULD name its target by the target's identifier. (claims: ks-github-autolink-backlink, ks-jira-key-names-target, ks-backlinks-computed)",
+      "to": [
+        "link-names-target-by-id"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule text is unchanged at SHOULD; only the claim list changed.",
+        "pin": "878d800836417e0875b8b6f2a5dfb42ee2af4f6e0c1c6b173a3542c4a82db787"
+      }
+    },
+    {
+      "sentence": "**typed-links-with-both-readings**: A link SHOULD carry a type, such as relates to, blocks or duplicates, with a reading for each direction, such as \"blocks\" from one record and \"is blocked by\" from the other. (claims: ks-jira-typed-links-two-descriptions, ks-gitlab-bidirectional-links, ks-linear-relations, ks-backlinks-computed)",
+      "to": [
+        "typed-links-with-both-readings"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule text is unchanged at SHOULD, with the same type examples and per-direction readings; only the claim list changed.",
+        "pin": "7934d28e070193cba5eead7ba7d2ed026f7b4659e5ca757f5414f02be764a495"
+      }
+    },
+    {
+      "sentence": "**two-way-link-recorded-once-shown-both-ways**: A two-way relationship between two records SHOULD be one relationship that is shown from both records, each in its own reading, and removing it SHOULD remove it from both. (claims: ks-two-way-link-recorded-once, ks-github-autolink-backlink, ks-github-dependencies-both-directions, ks-gitlab-bidirectional-links, ks-linear-relations, ks-adr-tools-reverse-link, ks-backlinks-computed, bp-bidirectional-traceability)",
+      "to": [
+        "two-way-link-recorded-once-shown-both-ways"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule text is unchanged: one relationship shown from both records in its own reading, and removal from both, each at SHOULD; only the claim list changed, so the word-check miss is a false alarm.",
+        "pin": "9f94dd8cd590f6947d8541007c60b2481389cb5af9eb7fe73cc818984479feb1"
+      }
+    },
+    {
+      "sentence": "**link-instead-of-copy**: A record SHOULD link to the record that holds a piece of information rather than copy that information, so the project keeps a single source of truth. (claim: pg-github-single-source-and-blockers)",
+      "to": [
+        "link-instead-of-copy",
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule text is unchanged at SHOULD, with the single-source-of-truth reason, and the review checklist names the rule; only the claim changed, so the word-check miss is a false alarm.",
+        "pin": "55c881833d9f1373d251df7d538fc91766aedd0f5ce5c679ac08e937e3870720"
+      }
+    },
+    {
+      "sentence": "**blocked-record-names-its-blocker**: A record whose work is blocked SHOULD state which record blocks it, by a blocked-by link to that record. (claims: pg-github-single-source-and-blockers, ks-github-dependencies-both-directions, ks-linear-relations, ks-gitlab-bidirectional-links)",
+      "to": [
+        "blocked-record-names-its-blocker"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule text is unchanged at SHOULD, with the blocked-by link to the blocker; only the claim list changed.",
+        "pin": "5f7cced093a0e803b20e205daa63e43319a960880f15c3a181e9a8213a4935d9"
+      }
+    },
+    {
+      "sentence": "**child-record-carries-parent-link**: Where a record is part of a larger one, such as a sub-issue under its parent issue, work under a milestone, or the change that resolves an issue, the link between them MAY be carried on the smaller record. (claims: ks-github-sub-issues-and-milestones, ks-github-closing-keywords)",
+      "to": [
+        "child-record-carries-parent-link"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule text is unchanged at MAY, with the same three examples; only the claim list changed.",
+        "pin": "4b1c194a109e318ec32d829b66aab343ab8c795473b4d64c54293c550248cb7e"
+      }
+    },
+    {
+      "sentence": "**superseding-record-links-both-ways**: A record that supersedes another SHOULD link to the record it replaces, and the replaced record SHOULD be marked superseded, with a link to its replacement. (claims: bp-supersede-and-link-both, ks-adr-tools-reverse-link, ev-supersede-not-edit-debated, ev-unrecorded-decisions-contradicted)",
+      "to": [
+        "superseding-record-links-both-ways",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule text is unchanged: both SHOULD links and the superseded marking; the reason (unrecorded decisions get contradicted) stays in rationale.",
+        "pin": "985286090caa27a1118187f4399c5c45f70c6a630c66f5fd2cb91a0507e99649"
+      }
+    },
+    {
+      "sentence": "**realised-risk-links-to-its-issue**: When a risk materialises and becomes an issue, the issue and the risk it came from MAY be linked, so the connection between them is kept. (claims: bp-risk-realised-links-issue, pg-prince2-integrated-register)",
+      "to": [
+        "realised-risk-links-to-its-issue"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule text is unchanged at MAY, with its keep-the-connection reason; only the claim list changed.",
+        "pin": "b9f710fff1e9d72581d5b6d9d1f1092ad9ad3c90f324391336d545468f164141"
+      }
+    },
+    {
+      "sentence": "**close-or-supersede-never-delete**: A record that is no longer current SHOULD be closed or marked superseded rather than deleted, so the links to it keep leading to it. (claims: pg-deleted-record-breaks-links, ks-linear-relations, bp-supersede-and-link-both)",
+      "to": [
+        "close-or-supersede-never-delete"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule text is unchanged: close or mark superseded rather than delete, at SHOULD, so links keep leading to it; only the claim list changed, so the negation miss is a false alarm.",
+        "pin": "8b1ab32650e6a17fca637b3e3a3487901935ecbb2a6beabec54937d83ff08914"
+      }
+    },
+    {
+      "sentence": "**check-links-for-dangling-targets**: The project's links SHOULD be checked for any link whose identifier names no existing record, and each such link SHOULD be reported. (claims: ks-dangling-link-checks, pg-deleted-record-breaks-links, ev-missing-links-impede)",
+      "to": [
+        "check-links-for-dangling-targets"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps the SHOULD check and the SHOULD report of each dangling link, adding the team-set level, which is still a report.",
+        "pin": "68c186c0d661d4307935709dce4bcb1f9929da81db190a994a589ff15ba49193"
+      }
+    },
+    {
+      "sentence": "**mark-changed-links-suspect**: A link check MAY mark a link suspect when the record at either end changes, or when the link is new, so the link is checked again before it is trusted. (claim: ks-suspect-links)",
+      "to": [
+        "mark-changed-links-suspect"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule text is unchanged at MAY, with both conditions and the reason; only the claim list changed.",
+        "pin": "7ad910ee7cb403dec36d8e68b8ca21cdc860cd6f899099f7d7b4f2e93b3fa3cd"
+      }
+    },
+    {
+      "sentence": "**report-unlinked-records**: A link check MAY report a record that has no links to or from any other record. (claims: ks-dangling-link-checks, ks-traceability-matrix, ev-missing-links-impede)",
+      "to": [
+        "report-unlinked-records"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule text is unchanged at MAY; only the claim list changed.",
+        "pin": "12b7debc4041dfc566b9a7151c25a84256e02379060147dad67e31918412e46b"
+      }
+    },
+    {
+      "sentence": "Checks that the links have been checked for identifiers that name no record, and that every dangling link found was reported.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reviewer checks keep both the check for identifiers naming no record and the report of every dangling link, adding the team-set level.",
+        "pin": "38cfe541e07d1a99498f8321d7dcf9a80455fa0c11db4dc095f3cf93a3411087"
+      }
+    }
+  ],
+  "obsolete": []
+}
