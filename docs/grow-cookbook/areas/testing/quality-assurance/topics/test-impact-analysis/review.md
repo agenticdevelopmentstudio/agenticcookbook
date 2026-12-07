@@ -2,37 +2,31 @@
 
 ## Findings
 
-- `rules.md`: three claims that verdicts name are cited by no rule. (1) `android-test-mapping-directory-rules` is named by the `supported` verdict of `select-by-dependency-graph-not-paths-alone`, so criterion 2 ("no claim with a `supported` or `new` verdict is left without a rule") requires a rule for it. (2) `launchable-model-inputs` and (3) `hammant-update-the-map` are two of the five claims routing.md says the slot rule `retrain-a-learned-selector` is written from, and `retrain-a-learned-selector` cites only the other three (`meta-retrain-weekly, meta-blog-retrain-regularly, develocity-model-updated-each-scan`). `hammant-update-the-map` covers a coverage-built impact map, which the rule's "learned model" wording leaves out. Fix: add `android-test-mapping-directory-rules` to the citation of `select-by-dependency-graph-not-paths-alone`, where it serves as the path- and directory-based selection the rule says is not enough. In `retrain-a-learned-selector`, cover a coverage-built impact map as well as a learned model ("retrain a learned selector, or regenerate a coverage-built impact map, at the `selector-retraining-cadence`"), and cite `launchable-model-inputs` and `hammant-update-the-map` too. Update its build-bar line, the review paragraph and the slot description to match.
-- `rules.md`, `fail-closed-when-unsure` and `shared-inputs-select-everything`: these two rules require the same practice and are left as separate rules. In both, a change whose effect on tests the selection cannot trace selects every test it may reach. Both rules are SHOULD, both cite `hammant-resource-files-unmapped`, and the resource-file case appears in both with different scope. `fail-closed-when-unsure` lists "a resource file it cannot map" as a case that selects every test. `shared-inputs-select-everything` says an input the build does not model selects "every test that may use that input". Fix: merge them into one SHOULD rule, `fail-closed-when-unsure`, and keep the shared-input case as its narrower carve-out (a change to a shared input it cannot trace, such as a lockfile or an input the build does not model, selects every test that may use that input). The narrower carve-out binds. The merged rule cites the union of both rules' claims. Add `"shared-inputs-select-everything": "fail-closed-when-unsure"` to renames.json and to artifact.json `rule_aliases`, drop the merged-away rule's build-bar line, and update the SHOULD list in `a-complete-review-must-establish.md`.
-- `rules.md`, `no-predictive-selection-alone-for-critical-systems`: the rule's name does not match its text. The word "alone" in the name suggests predictive selection is acceptable for a critical system when paired with something else. The text, and its claim `aws-no-predictive-exclusion-of-security-tests` ("relying on this approach for sensitive systems which are critical to your business"), say a team SHOULD NOT rely on it for such a system at all. Fix: rename the rule to `no-predictive-selection-for-critical-systems` and change its line in `a-build-must-establish.md` and `a-complete-review-must-establish.md` to match. The rule is new in this round, so renames.json needs no entry.
+none
 
 ## Checked
 
-- Every cited claim id exists in research.json and is named by some verdict. No rule cites a `-prior` claim.
-- Every named rule ends with exactly one citation, `(claim: …)` or `(claims: …)`, with nothing after it.
-- Every claim of every other `supported`, `new` and `contradicted` verdict is cited by some rule.
-- Strength: no rule is at MUST. The four contradicted prior MUST rules are rewritten at SHOULD, which matches research.md ("supported by the sources only at SHOULD"). `decide-change-by-content`, `batch-affected-runs` and `map-a-separate-postsubmit-group` are at MAY, which the rationale justifies from single-source evidence. The two `new` rules are SHOULD and SHOULD NOT, which matches the second check's strength notes. The second check refuted nothing and dropped no citation.
-- Replace: `each-selection-justified-by-diff`, `every-changed-path-accounted-for`, `fail-closed-is-stated` and `reasoning-cites-diff-contents` are rewritten from their routed claims, none in its prior words. renames.json and artifact.json `rule_aliases` map each one to its survivor (`record-why-each-test-was-selected`, `select-from-every-changed-file`, `log-each-fallback`, `select-by-dependency-graph-not-paths-alone`), and each survivor is at SHOULD.
-- Slots: `recent-test-window` and `selector-retraining-cadence` are declared in `## Slots` with what values they take. The rules that name them fix no value.
-- Real splits and Leave out are both none, and the text settles nothing that belongs to the owner.
-- `a-build-must-establish.md` has exactly one line per named rule (19 of 19) and names nothing else. `cookr roles check` is ok with no findings and compiles all four skills.
-- `a-complete-review-must-establish.md` lists every SHOULD rule and every MAY rule, and both slots.
-- The how-to (`selecting-tests-for-a-change.md`) is marked informative and every tool fact in it traces to a research claim. It correctly says TAP milestones and Android postsubmit groups are not full runs.
-- The example record is consistent with the rules: it names the base revisions, takes every changed file, records the lockfile fallback, adds tests by `recent-test-window`, gives the reason a test was not selected, and schedules a full run.
-- Rationale and References are informative and match the research's sources.
-- Frontmatter: `summary` is 156 characters and describes the new text. `tags`, `platforms` (none, since the guideline is tool-agnostic) and `related` (flaky-test-quarantine, test-pyramid, test-failure-triage, each one linked in the intro's scope) match the guideline.
-- Cross-recipe consistency: the scope boundaries with the three sibling guidelines are stated, and nothing here duplicates them.
+- `select-by-dependency-graph-not-paths-alone` now cites `android-test-mapping-directory-rules`. The claim describes directory-based selection, which the rule says is not enough on its own, so the citation fits.
+- `retrain-a-learned-selector` now covers a coverage-built impact map that is updated in CI at the `selector-retraining-cadence`. It now also cites `launchable-model-inputs` and `hammant-update-the-map`, and it stays at SHOULD. Its build-bar line, the reviewer paragraph and the slot description were updated to match. The `hammant-update-the-map` quote ("commit to updating the map at some frequency ... use your CI infrastructure") supports this wording.
+- `fail-closed-when-unsure` absorbs `shared-inputs-select-everything` and stays at SHOULD. The shared-input case (lockfile, resource file, an input the build does not model) is kept as the narrower carve-out that selects "every test that may use that input". The rule cites the union of both rules' claims, and `hammant-resource-files-unmapped` appears once. The merged-away build-bar line is gone. The SHOULD list in `a-complete-review-must-establish.md` was updated.
+- renames.json and artifact.json `rule_aliases` both map `shared-inputs-select-everything` to `fail-closed-when-unsure`. Neither name that was replaced (`shared-inputs-select-everything` or `no-predictive-selection-alone-for-critical-systems`) remains anywhere in the guideline text.
+- `no-predictive-selection-for-critical-systems` was renamed in rules.md, `a-build-must-establish.md` and `a-complete-review-must-establish.md`. It still cites `aws-no-predictive-exclusion-of-security-tests` at SHOULD NOT.
+- The new rationale sentences match `launchable-model-inputs` ("not just a simple mapping of files to tests") and `hammant-update-the-map`.
+- A script over rules.md and research.json found that every cited claim exists, no rule cites a `-prior` claim, and every claim named by a `supported` or `new` verdict is cited by some rule.
+- `cookr roles check` returned ok with 18 rules, no findings, and all four skills compiled.
+
+## Rulings
+
+- R1.1: fixed — `android-test-mapping-directory-rules` is now cited by `select-by-dependency-graph-not-paths-alone`. `retrain-a-learned-selector` now covers a coverage-built impact map and cites `launchable-model-inputs` and `hammant-update-the-map`. Its build-bar line, the review paragraph and the slot description were updated.
+- R1.2: fixed — the two rules are merged into the SHOULD rule `fail-closed-when-unsure`, with the shared-input carve-out, citing the union of their claims. The alias is in renames.json and `rule_aliases`, the extra build-bar line is dropped, and the SHOULD list is updated.
+- R1.3: fixed — the rule is renamed to `no-predictive-selection-for-critical-systems` in rules.md and in both establish parts.
 
 ## Lint
 
-/lint-artifact on `cookbook/guidelines/testing/quality-assurance/test-impact-analysis` (compiled doc plus `cookr validate`):
-
-- Shared checks FM-01 to FM-13: all PASS. `cookr validate` passed all 401 artifacts' frontmatter and link checks.
-- GF-01, GF-02, GF-03: PASS.
-- GF-04: WARN, no `## Compliance` section. guideline-formatting does not require one, and the build and review bars cover that ground.
-- Structural: roles pass, and rule names are unique, kebab-case and cited to research.
-- Summary: Pass 16 | Warn 1 | Fail 0. RESULT: CLEAN.
+/lint-artifact on `cookbook/guidelines/testing/quality-assurance/test-impact-analysis` (guideline): Pass 28 | Warn 1 | Fail 0. RESULT: CLEAN.
+- The one WARN is GF-04: there is no `## Compliance` section. It is only required when other checks reference it, so it is informational.
+- The repo-wide `cookr validate` reports `unknown-claim` errors in another guideline (`tune-recall-first…`). None of them are in this artifact.
 
 lint: clean
 
-verdict: fail
+verdict: pass
