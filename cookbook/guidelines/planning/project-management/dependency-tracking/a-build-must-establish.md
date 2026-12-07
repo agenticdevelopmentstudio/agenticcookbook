@@ -14,7 +14,7 @@
 - `stale-status-is-a-signal`: a dependency whose status update is overdue is visibly marked as overdue.
 - `include-dependencies-in-status-reports`: progress reports cover the dependencies' risks, issues and needed decisions.
 - `report-dependency-changes`: each change or delay to a dependency reached those delivering it and those it affects.
-- `close-dependency-when-delivery-accepted`: where used, a dependency was closed only once its input was received and accepted.
+- `close-dependency-when-delivery-accepted`: where used, the closed dependency's input had been received and accepted.
 - `flag-at-risk-or-blocked-dependencies`: each blocked or at-risk dependency is visibly flagged.
 - `blocked-dependency-linked-to-affected-work`: each blocked or at-risk dependency is linked to the work and milestones it holds up.
 - `record-blocker-reason`: each blocked dependency's record says briefly why it is blocked.
@@ -27,7 +27,7 @@
 - `escalate-when-forecast-to-miss-need-by-date`: each dependency forecast to miss its need-by date was escalated when the forecast showed it, not after the date.
 - `coordinate-directly-with-the-other-team`: where used, the team coordinated directly with the team it depends on, or through a scout.
 - `define-how-teams-interact-on-a-dependency`: the two teams on each dependency have named how they interact over it.
-- `plan-for-late-dependency-delivery`: the plan allows for a delivery arriving late, broken or incomplete, and relies on it only once it can be evaluated.
+- `plan-for-late-dependency-delivery`: the plan does not rely on a delivery before it can be evaluated, and allows for it arriving late, broken or incomplete.
 - `minimise-dependencies-between-teams`: the teams, work components and architecture are organised to minimise the dependencies between teams.
-- `rescope-to-remove-difficult-dependency`: where used, the re-scoping and the dependency it removed are recorded.
+- `rescope-to-remove-difficult-dependency`: where used, the re-scope removed the difficult dependency.
 

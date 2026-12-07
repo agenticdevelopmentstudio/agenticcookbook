@@ -6,7 +6,7 @@ This section is informative; every reference below is informative, and none is n
 - Project One, *Dependencies and PMO*: https://projectone.com/?p=6475
 - UK Government, *Government Functional Standard GovS 002: Project delivery*: https://projectdelivery.gov.uk/library-products/government-functional-standard-govs-002-project-delivery/
 - *The Scrum Guide*: https://scrumguides.org/scrum-guide.html
-- *The Kanban Guide*, 2025.5 edition: https://kanbanguides.org/the-kanban-guide/2025.5/
+- *The Kanban Guide*, its May 2025 edition: https://kanbanguides.org/the-kanban-guide/2025.5/
 - Scaled Agile, *PI Planning* and *ART Sync*: https://framework.scaledagile.com/pi-planning/, https://framework.scaledagile.com/art-sync/
 - LeSS, *Coordination and Integration* and *Feature Teams*: https://less.works/less/framework/coordination-and-integration, https://less.works/less/structure/feature-teams
 - PRINCE2 Wiki, *Progress* and *Manage by exception*: https://prince2.wiki/practices/progress/, https://prince2.wiki/principles/manage-by-exception/
