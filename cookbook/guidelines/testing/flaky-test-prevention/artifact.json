@@ -61,14 +61,14 @@
       "https://developer.apple.com/videos/play/wwdc2021/10296/"
     ],
     "approved-by": "approve-artifact v2.0.0",
-    "approved-date": "2026-11-19",
+    "approved-date": "2026-12-07",
     "triggers": [
       "writing-tests",
       "pre-pr"
     ]
   },
   "rule_aliases": {"must-not-depend-on-execution-order": "guard-against-reported-flakiness-causes", "must-not-ignore-flaky-tests": "do-not-ignore-flaky-tests", "must-not-make-real-network-calls-in-unit-tests": "no-real-network-in-unit-tests", "must-not-produce-filesystem-side-effects-in-unit-tests": "no-filesystem-side-effects-in-unit-tests", "must-not-share-mutable-state": "guard-against-reported-flakiness-causes", "must-not-use-sleep-or-timing-assertions": "no-sleep-or-timing-assertions", "must-treat-intermittent-failure-as-p1": "fix-flaky-tests-at-team-priority"},
-  "synced": "ffb5e079a502b9b6",
+  "synced": "86029d1f5cbcfbe1",
   "parts": [
     {"part": "intro"},
     {"part": "rules", "heading": "Rules", "role": "rules"},
