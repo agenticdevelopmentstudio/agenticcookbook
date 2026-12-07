@@ -12,28 +12,29 @@
 - `cf-required-project-fields`: a project cookbook's manifest carries every field of the team's `project-required-fields`, each in the schema's `required`
 - `version-is-semver`: every `version` is a Semantic Versioning 2.0.0 version with no leading zeroes
 - `schema-version-pattern`: the schema's `version` pattern rejects leading zeroes and admits pre-release and build metadata
-- `released-version-is-immutable`: no released version's contents changed; each change has a new `version`
+- `released-version-is-immutable`: no released version's contents changed without a new `version`
 - `cf-structure-kind`: `structure.kind`, when present, is one of the team's `structure-kinds`, listed with `enum`
 - `spec-paths-are-relative`: every `spec` is a relative reference resolved against the cookbook directory
 - `relative-paths-stay-inside-the-cookbook`: every relative path, once canonicalized, lies inside the cookbook directory
-- `cf-no-circular-deps`: `depends-on` has no cycle, direct or indirect
-- `depends-on-items-unique`: where taken, each `depends-on` array is marked `"uniqueItems": true`
+- `cf-no-circular-deps`: the `depends-on` graph has no cycle, direct or indirect
+- `depends-on-items-unique`: where taken, `depends-on` carries `"uniqueItems": true`
 - `semantic-checks-in-code`: cross-field, path and cycle checks are made in code, with no non-standard schema keyword
 - `report-every-error`: the checker reports every validation error, and a cycle by its nodes, first and last the same
-- `enable-format-assertion`: every `format` field is checked with format assertion on or carries a `pattern` too
+- `enable-format-assertion`: no field relies on `format` alone without format assertion on, as it is while the validator runs without format assertion, and no format's checker package is silently missing; each `format` field is checked with format assertion on or carries a `pattern` too
 - `schema-declares-dialect`: the schema's root declares the team's `schema-dialect` with `$schema`
 - `schema-has-stable-absolute-id`: the schema's root `$id` is an absolute URI, and a new format version's schema sits beside the old one
 - `schema-patterns-are-anchored`: every `pattern` in the schema starts with `^` and ends with `$`
 - `schema-id-uuid-pattern`: the schema gives `id` an anchored hyphenated hex UUID pattern
-- `schema-source-id-pattern`: the schema gives `source.id` an anchored UUID pattern, optionally `<cookbook-uuid>/` first
+- `schema-source-id-pattern`: `source.id` has an anchored pattern for a UUID, optionally after a cookbook UUID and a slash
 - `uuid-pattern-accepts-either-case`: every UUID pattern admits upper, lower and mixed case hex
 - `schema-license-spdx`: `license` is an SPDX standard short identifier
 - `schema-date-format`: the schema checks `created` and `modified` as RFC 3339 full-dates
 - `schema-closed-objects`: each `"additionalProperties": false` in the schema has a stated reason
-- `closed-objects-keep-an-extension-point`: where taken, the manifest has an open member for other tools, and a closed object extended through `allOf` uses `unevaluatedProperties`
+- `closed-objects-keep-an-extension-point`: where taken, the manifest has an open member for other tools
+- `extended-objects-use-unevaluatedproperties`: a closed object extended through `allOf` is closed with `unevaluatedProperties`, not `additionalProperties`
 - `validate-the-schema-strictly`: the schema passes its meta-schema and compiles in strict mode
-- `schema-paths-are-strings`: `spec` and each `path` are typed as strings holding relative references
-- `schema-has-positive-and-negative-tests`: the schema validates its positive test manifests and fails its negative ones
+- `schema-paths-are-strings`: `spec` and each `path` are typed as strings holding relative references, resolved against the cookbook directory
+- `schema-has-positive-and-negative-tests`: the schema ships positive and negative test manifests, and a real validator passes the positive ones and fails the negative ones
 - `schema-association-declared`: where taken, `cookbook.json` names its schema with `$schema`
 - `guideline-generated-from-schema`: where taken, the schema rules are generated from the schema
 
