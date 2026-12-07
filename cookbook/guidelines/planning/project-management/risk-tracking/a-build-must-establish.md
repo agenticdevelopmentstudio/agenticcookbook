@@ -1,9 +1,9 @@
 
 - `identify-risks-from-any-source`: risk identification covered sources outside the team's control as well as those within it.
-- `surface-new-risks-continually`: the team has recurring points during the work, such as its daily or status meetings, where new risks and impediments are raised.
+- `surface-new-risks-continually`: the team has a recurring point, such as its daily meeting, where new risks and impediments are raised.
 - `record-risk-when-identified`: each identified risk is in the register, added when it was identified.
-- `record-opportunities-as-well-as-threats`: the register can hold opportunities, and an identified opportunity is in it.
-- `keep-register-to-significant-risks`: each entry names a specific event that might happen, and no entry is a day-to-day task or a worry with no event.
+- `record-opportunities-as-well-as-threats`: the register holds the opportunities the team identified as well as its threats.
+- `keep-register-to-significant-risks`: each entry names a specific event that matters to the objectives, and no entry is a small question, a day-to-day task or a worry with no event.
 - `describe-risk-as-cause-event-effect`: each description states cause, event and effect.
 - `no-duplicate-risk-entries`: no entry repeats another in different words.
 - `risk-uniquely-identified`: each risk record has an identifier unique in the register.
@@ -14,25 +14,25 @@
 - `keep-risk-status-history`: each risk's earlier statuses are kept.
 - `record-risk-proximity`: each risk record states how soon its event is expected.
 - `risk-has-single-named-owner`: each risk names exactly one owner.
-- `owner-most-capable-of-managing`: each owner is the person the team judged most capable of managing the risk.
-- `no-owner-holds-too-many-risks`: no owner was allocated more risks than the team judges that person can manage.
+- `owner-most-capable-of-managing`: each owner is the person most capable of managing the risk.
+- `no-owner-holds-too-many-risks`: no one person holds too many risks.
 - `risk-response-has-an-actionee`: each response names its actionee.
-- `owned-risk-still-needs-a-response`: no risk is marked handled on the strength of its owner alone; each handled risk has a chosen, assigned response.
-- `no-open-risk-without-review`: every open risk, including one no treatment can reduce, was covered at the latest review, and no risk left review while it was still open.
-- `keep-register-up-to-date`: each entry reflects the latest information on its risk, including changes made between reviews.
-- `risk-review-cadence`: the team's reviews happen at its `risk-review-interval`, with responsibility defined, inside its normal management flow.
-- `check-register-at-each-review`: each review included a check of the register for risks new or changed since the previous review.
-- `keep-register-visible-and-shared`: the team and its stakeholders can see the register where they work.
+- `owned-risk-still-needs-a-response`: each owned risk has a response assigned beyond its owner's name.
+- `no-open-risk-without-review`: every open risk has been reviewed and revised as it changed.
+- `keep-register-up-to-date`: the register is current.
+- `risk-review-cadence`: the team reviews its risks at its stated `risk-review-cadence`, with responsibility defined, built into its normal management flow.
+- `check-register-at-each-review`: each review checked the register for new or revised risks.
+- `keep-register-visible-and-shared`: the team and its stakeholders can open the register.
 - `flag-overdue-risk-reviews`: where used, a record overdue for update is marked as such.
-- `distinguish-immediate-action-from-monitoring`: each risk is marked as needing action now or watched, and a watched risk's plan names its trigger.
-- `response-from-team-vocabulary`: each risk's response comes from the team's `risk-response-vocabulary`.
+- `distinguish-immediate-action-from-monitoring`: each risk is marked as needing action now or watched.
+- `response-from-team-vocabulary`: each risk's response comes from the team's defined options, its stated `response-from-team-vocabulary`.
 - `weigh-response-cost-against-benefit`: each response was chosen by weighing its benefit against its cost.
-- `record-why-a-risk-is-accepted`: each accepted risk records the reason it was accepted.
+- `record-why-a-risk-is-accepted`: each accepted risk records why it was accepted.
 - `risk-becomes-issue-when-it-happens`: each risk whose event happened is closed and raised as an issue.
-- `agree-escalation-criteria`: clear escalation criteria and triggers were agreed before they were needed.
-- `escalate-risks-beyond-tolerance`: every risk beyond the team's `risk-tolerance-threshold` was escalated, not accepted.
-- `escalate-early-without-blame`: each risk that met the escalation criteria was escalated when it met them, not held for a later review, and no escalation was recorded as a failure.
+- `agree-escalation-criteria`: clear escalation criteria are agreed.
+- `escalate-risks-beyond-tolerance`: every risk beyond the team's `escalate-risks-beyond-tolerance` was escalated, not accepted.
+- `escalate-early-without-blame`: each escalated risk was escalated when its exposure was first seen, a risk affecting several teams to the level that manages them all.
 - `keep-risk-scoring-simple`: where used, scores are probability times impact.
-- `track-risks-in-the-team-tracker`: where used, the register is a custom issue or work type with fields, or part of an integrated log.
+- `track-risks-in-the-team-tracker`: where used, the register is a custom issue type with fields, or part of an integrated log.
 - `flag-project-at-risk`: where used, a threatened project carries a health indicator.
 
