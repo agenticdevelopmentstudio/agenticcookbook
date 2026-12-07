@@ -1,7 +1,7 @@
 
 This section is informative: it shows one way to keep the rules, not a required method.
 
-1. Decide whether the choice is significant: it shapes the system's structure or key quality attributes, or it would be hard to reverse. Spotify leaves each team to agree what counts as significant. Determine the decision's scope and who decides at that level, and name the record's owner.
+1. Start the decision log when the work starts, and record each decision when it is made. Decide whether the choice is significant: it shapes the system's structure or key quality attributes, or it would be hard to reverse. Spotify leaves each team to agree what counts as significant. Determine the decision's scope and who decides at that level, and name the record's owner.
 2. Pick one template and keep to it. Nygard's has Title, Status, Context, Decision and Consequences. MADR adds decision drivers, the considered options with their good and bad consequences, the chosen option with its justification, and a decision-makers field. A Y-statement is leaner than Nygard's five sections and still records the alternatives not chosen.
 3. Fill in the context, the decision, the rationale, the options that lost and why, the decision-makers, the date, the status and every consequence, good and bad. Add a confidence level and what would trigger a revisit where it helps. State the decision drivers the options were weighed against.
 4. Keep the record to one decision and a page or two. Explore the design in a separate document and link to it.

@@ -4,7 +4,9 @@
     {
       "sentence": "A later decision that changes an earlier one never silently contradicts it: it is a new record rather than an edit, it marks the old one superseded, and the old record's status should link to its replacement.",
       "to": [
-        "intro"
+        "acknowledge-contradicted-decisions",
+        "superseded-record-links-to-replacement",
+        "keep-superseded-records-in-log"
       ]
     },
     {
@@ -16,13 +18,13 @@
     {
       "sentence": "**capture-rationale-alternatives-and-decider**: A decision record SHOULD give the reason for the decision, not only the decision, since a record without its justification loses its value when circumstances change. (claim: record-rationale-justification)",
       "to": [
-        "capture-rationale-alternatives-and-decider"
+        "record-gives-rationale"
       ]
     },
     {
       "sentence": "**decision-has-rationale-and-decider**: A decision record SHOULD name who made the decision, as MADR's decision-makers field, the PEP-Delegate header and DACI's Approver do, so the decision-makers are accountable for enforcing it. (claims: record-who-decided, zimmermann-identify-decision-makers)",
       "to": [
-        "decision-has-rationale-and-decider"
+        "record-names-decider"
       ]
     },
     {
@@ -82,7 +84,7 @@
     {
       "sentence": "**decisions-findable-and-linked**: A decision log SHOULD be stored openly, where everyone the decisions affect can find it, and in a store that keeps a history of what was changed, who by and when. (claims: store-openly-findable, store-with-the-code)",
       "to": [
-        "decisions-findable-and-linked"
+        "store-decision-log-openly-with-history"
       ]
     },
     {
@@ -94,13 +96,15 @@
     {
       "sentence": "**supersede-never-edit-accepted-records**: An accepted decision record SHOULD NOT be edited to change its decision; a changed decision is proposed as a new record that, once accepted, supersedes the old one, whose status alone is updated to point to it. (claims: accepted-records-immutable, adr-tools-supersede-command, clarifications-may-amend)",
       "to": [
-        "supersede-never-edit-accepted-records"
+        "supersede-never-edit-accepted-records",
+        "acknowledge-contradicted-decisions",
+        "superseded-record-links-to-replacement"
       ]
     },
     {
       "sentence": "**supersession-links-both-ways**: When one record supersedes another, the superseded record's status SHOULD link to the record that replaces it. (claims: supersede-and-link, supersession-header-fields, gds-way-supersede-must)",
       "to": [
-        "supersession-links-both-ways"
+        "superseded-record-links-to-replacement"
       ]
     },
     {
@@ -125,6 +129,36 @@
       "sentence": "Each SHOULD rule is kept or its departure is stated: `record-decisions-with-full-context`, `capture-rationale-alternatives-and-decider`, `decision-has-rationale-and-decider`, `alternatives-are-recorded`, `no-dummy-alternatives`, `record-consequences-good-and-bad`, `record-decision-date`, `record-status-lifecycle`, `one-decision-per-short-record`, `record-significant-decisions-only`, `record-rejected-proposals`, `decisions-findable-and-linked`, `decision-links-to-its-work`, `supersede-never-edit-accepted-records`, `supersession-links-both-ways`.",
       "to": [
         "a-complete-review-must-establish"
+      ]
+    },
+    {
+      "sentence": "`capture-rationale-alternatives-and-decider`: each record gives the reason for its decision.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`decision-has-rationale-and-decider`: each record names who made the decision.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`decisions-findable-and-linked`: the log is stored openly, in a store that keeps its history.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`supersede-never-edit-accepted-records`: no accepted record was edited to change its decision.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`supersession-links-both-ways`: each superseded record's status links to its replacement.",
+      "to": [
+        "a-build-must-establish"
       ]
     }
   ],
@@ -257,6 +291,10 @@
     {
       "sentence": "Atlassian, DACI decision template and Decisions blueprint: https://www.atlassian.com/software/confluence/templates/decision, https://confluence.atlassian.com/doc/decisions-blueprint-339739406.html",
       "reason": "Unsupported in part: the DACI decision template URL is not a source research.json lists or any claim cites; the DACI claims (daci-single-approver, daci-driver) cite the DACI play and confluence-decision-log-index the Decisions blueprint, which the new Atlassian references give."
+    },
+    {
+      "sentence": "Most rules are recommendations because the sources disagree on the template.",
+      "reason": "Unsupported: no claim makes template disagreement the reason for the rules' strength; the sources set it by their own wording, AWS and Fowler at \"should\" (aws-immutable-after-accept-or-reject, fowler-status-lifecycle), Azure as an imperative inside advisory guidance (azure-append-only-supersede), Nygard at \"may\" (nygard-status-values), and only PEP 1 at \"must\" inside its own process (pep1-superseded-by-replaces); the rationale now gives that reason (round 1 finding R1.5)."
     }
   ]
 }

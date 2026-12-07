@@ -1,7 +1,7 @@
 
 - `record-decisions-with-full-context`: each record states the context, the decision and its consequences.
-- `capture-rationale-alternatives-and-decider`: each record gives the reason for its decision.
-- `decision-has-rationale-and-decider`: each record names who made the decision.
+- `record-gives-rationale`: each record gives the reason for its decision.
+- `record-names-decider`: each record names who made the decision.
 - `record-states-decision-drivers`: each record states the drivers its options were weighed against.
 - `alternatives-are-recorded`: each record lists the options ruled out, with why each lost.
 - `no-dummy-alternatives`: no record lists a made-up option that does not work in its context.
@@ -13,18 +13,19 @@
 - `keep-design-detail-out-of-decision-records`: no record holds design exploration or detailed design.
 - `use-one-agreed-template`: every record in the log follows the one template the team agreed.
 - `record-significant-decisions-only`: a record exists for each significant decision, and the team's meaning of significant is agreed.
-- `record-decision-when-made`: each record's date is the date its decision was made, not a later one, and the log's first record dates from the start of the work, unless the log was started on an existing system and its earlier records are marked as backfilled.
+- `record-decision-when-made`: each record was written when its decision was made.
+- `start-decision-log-with-the-work`: the log was started when the work it covers started and has been kept up since.
 - `record-rejected-proposals`: each rejected proposal is recorded with its reason.
 - `backfill-undocumented-decisions`: where used, past decisions recorded retroactively are ones whose data was available.
 - `match-decision-level-to-scope`: each record's decision-makers are the decision-making level that the scope of its decision, as its context describes it, calls for.
 - `decision-record-has-an-owner`: each record has an owner.
 - `review-record-before-acceptance`: each accepted record was reviewed at least once before it was accepted.
-- `decisions-findable-and-linked`: the log is stored openly, in a store that keeps its history.
+- `store-decision-log-openly-with-history`: the log is stored openly, in a store that keeps its history.
 - `decision-log-has-an-index`: the log has an index listing every record, reachable from the project documentation's main page.
 - `decision-links-to-its-work`: each record links to the issues and code review that carry it out.
 - `review-decision-log-regularly`: the log is reviewed on a regular schedule.
-- `acknowledge-contradicted-decisions`: each changed or reversed decision is a new record that names the earlier decision and why it changed.
-- `supersede-never-edit-accepted-records`: no accepted record was edited to change its decision.
-- `supersession-links-both-ways`: each superseded record's status links to its replacement.
+- `acknowledge-contradicted-decisions`: each changed or reversed decision is a new record that supersedes the earlier one once accepted and names the earlier decision and why it changed.
+- `supersede-never-edit-accepted-records`: no accepted record was edited to change its decision; only its status was updated.
+- `superseded-record-links-to-replacement`: each superseded record's status links to its replacement.
 - `keep-superseded-records-in-log`: each superseded record is still in the log, marked superseded.
 
