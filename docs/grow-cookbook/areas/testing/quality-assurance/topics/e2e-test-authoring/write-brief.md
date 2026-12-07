@@ -222,3 +222,9 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
 Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
 
 - R2.1: `writing-a-spec.md`, step 7 (text changed this round): "Playwright keeps stored authentication state in a `playwright/.auth` directory added to `.gitignore`" states as Playwright's behaviour what claim `ks-pw-auth-dir-gitignore` records only as a recommendation that the user carries out ("We recommend to create playwright/.auth directory and add it to your .gitignore."). Playwright neither creates that directory nor ignores it. This is the only instance in the changed text. Fix: "Playwright recommends creating a `playwright/.auth` directory for stored authentication state and adding it to `.gitignore`."
+
+## Round 3 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none
