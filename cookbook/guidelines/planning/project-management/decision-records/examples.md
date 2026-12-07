@@ -18,10 +18,15 @@ The record that replaces it:
 Status: accepted
 Date: 2026-11-10
 Decision-makers: platform team lead
+Owner: platform engineer on call for sessions
 Supersedes: [7. Keep session data in the database](0007-session-database.md)
 
 ## Context
-Session reads now dominate database load at peak traffic.
+Session reads now dominate database load at peak traffic. Record 7 kept sessions in the database; that choice changed because of this load.
+
+## Decision drivers
+- Read-after-write consistency for sessions.
+- Database load at peak traffic.
 
 ## Considered options
 - Shared cache: chosen; adds an operated component.

@@ -2,19 +2,29 @@
 - `record-decisions-with-full-context`: each record states the context, the decision and its consequences.
 - `capture-rationale-alternatives-and-decider`: each record gives the reason for its decision.
 - `decision-has-rationale-and-decider`: each record names who made the decision.
+- `record-states-decision-drivers`: each record states its decision drivers as explicit criteria, not criteria drawn only from the preferred option.
+- `record-decision-date`: each record carries the date it was made or last updated.
+- `record-status-lifecycle`: each record carries a status.
+- `record-confidence-level`: where used, the record states its confidence and what would trigger a revisit.
 - `alternatives-are-recorded`: each record lists the options ruled out, with why each lost.
 - `no-dummy-alternatives`: no record lists a made-up option that does not work in its context.
 - `record-consequences-good-and-bad`: each record lists its costs as well as its benefits.
-- `record-decision-date`: each record carries the date it was made or last updated.
-- `record-status-lifecycle`: each record carries a status.
 - `one-decision-per-short-record`: each record holds one decision and is a couple of pages at most.
+- `keep-design-detail-out-of-decision-records`: no record holds detailed design or design exploration.
+- `use-one-agreed-template`: every record follows the one template the team agreed.
 - `record-significant-decisions-only`: a record exists for each significant decision, and the team's meaning of significant is agreed.
+- `record-decision-when-made`: each record was written when its decision was being made.
 - `record-rejected-proposals`: each rejected proposal is recorded with its reason.
-- `record-confidence-level`: where used, the record states its confidence and what would trigger a revisit.
-- `decisions-findable-and-linked`: the log is stored openly, in a store that keeps its history.
-- `decision-links-to-its-work`: each record links to the issues and code review that carry it out.
-- `acknowledge-contradicted-decisions`: no decision changes an earlier one without a new record naming it and the earlier record marked superseded.
-- `supersede-never-edit-accepted-records`: no accepted record was edited to change its decision.
-- `supersession-links-both-ways`: each superseded record's status links to its replacement.
 - `backfill-undocumented-decisions`: where used, past decisions recorded retroactively are ones whose data was available.
+- `decision-record-has-an-owner`: each record has one owner.
+- `match-decision-level-to-scope`: each decision was made at the level its scope calls for.
+- `review-record-before-acceptance`: each accepted record was reviewed at least once before acceptance.
+- `review-decision-log-regularly`: the team holds scheduled reviews of its decision records.
+- `decisions-findable-and-linked`: the log is stored openly, in a store that keeps its history.
+- `decision-log-has-an-index`: the log has an index listing every decision, referenced from the documentation's main page.
+- `decision-links-to-its-work`: each record links to the issues and code review that carry it out.
+- `acknowledge-contradicted-decisions`: no decision changes an earlier one without a new record naming it and saying why it changed, and the earlier record marked superseded.
+- `supersede-never-edit-accepted-records`: no accepted record was edited to change its decision.
+- `supersession-links-both-ways`: each superseded record's status links to its replacement. Each replacement names the record it supersedes.
+- `keep-superseded-records-in-log`: every superseded record is still in the log, marked superseded.
 
