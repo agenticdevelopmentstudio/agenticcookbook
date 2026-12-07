@@ -10,8 +10,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "pf-frontmatter-complete keeps every required field at MUST per the cookbook's conventions, and the review bar names guide/introduction/conventions.md.",
-        "pin": "f6f6e35f99b007ffd6597fae550ef0ef371c812671c965f38db728401a628802"
+        "note": "pf-frontmatter-complete keeps every required frontmatter field present at MUST per the cookbook's conventions, and the review bar names guide/introduction/conventions.md as the source of the required fields.",
+        "pin": "3f63b57e8048df9dfaad080c6c9f72550479db2c7fdbfbc36f4336e0e8304295"
       }
     },
     {
@@ -186,8 +186,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "standard-named-rules keeps one `- **kebab-name**: ... MUST|SHOULD|MAY ...` bullet per rule in a rules part, and the reviewer part checks the RFC 2119 keyword.",
-        "pin": "27097eea89c9ecf21af58bc3d9b4ee817b041c5425a5164769a3bbae8cc5e691"
+        "note": "standard-named-rules keeps each rule of a roled principle as its own `- **kebab-name**: ... MUST|SHOULD|MAY ...` bullet of a rules part, and the reviewer part flags a rule bullet lacking the RFC 2119 keyword.",
+        "pin": "335fb01dbc100af14a4f0c5a04f267d968ac9c425eaf51b14c6904c76cfd3a80"
       }
     },
     {
@@ -250,8 +250,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The review bar keeps the conventions.md check, and the pf-no-domain-field and pf-type-field prior quotes carry the absent domain and the principle type.",
-        "pin": "85cdd659e831ceb5c039c1f191e18b4873cb230dc377f583865ed7d2aa0167ba"
+        "note": "The review bar keeps checking every required field against conventions.md, and the pf-no-domain-field and pf-type-field prior quotes carry the absent `domain` and the `principle` type.",
+        "pin": "75730ebf3f1a2bce723b0bc9dabe3ce3625890cf419f9837fab9ec3f618af537"
       }
     },
     {
@@ -260,8 +260,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The review bar keeps reading the summary for what it covers and when it applies.",
-        "pin": "1bb447d1ff7ccf72afd64b2e502cb26e87f33d5c9b9cacb7760e43231aeedfd9"
+        "note": "The review bar keeps reading the summary for both what the principle covers and when it applies.",
+        "pin": "711caa8ed247e04d3d319298a0b21e1a6c2b7a1b1fd681313673a17e1502bcdc"
       }
     },
     {
@@ -271,19 +271,32 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The review bar keeps the check for any other level-1 heading, and the pf-title-heading prior quote carries the H1-to-title comparison.",
-        "pin": "81f4ca93daf046fdea2ea229a658442885cca2a2c234823a41ee7a46009b721e"
+        "note": "The review bar keeps the check for exactly one title and any other level-1 heading, and the pf-title-heading prior quote carries comparing the first H1 with the frontmatter title.",
+        "pin": "3485beb3727ffb1ba9859b856e651eb0314c06669c9f8a7e5858c46725aaca4e"
       }
     },
     {
       "sentence": "Each bullet was read for being specific yet usable as a heuristic and for being a full sentence, the list for its length and shape, and the order for the most important bullets first",
-      "to": "a-complete-review-must-establish",
+      "to": [
+        "a-complete-review-must-establish",
+        "pf-bullet-list-shape",
+        "what-a-reviewer-looks-for"
+      ],
       "follows": "pf-bullet-full-sentence",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The review bar keeps altitude, sentence form (one structure), list length and order, and the pf-bullet-full-sentence prior quote carries the full sentence.",
-        "pin": "d5701ba4a9cc759039b095ed15f7a6f7a8c85b5d8a3297442447346454ea76c0"
+      "retargeted": {
+        "from": "a-complete-review-must-establish",
+        "to": [
+          "a-complete-review-must-establish",
+          "pf-bullet-list-shape",
+          "what-a-reviewer-looks-for"
+        ],
+        "judged": {
+          "by": "independent judge (opus)",
+          "verdict": "fail",
+          "note": "The review bar keeps altitude, the list's length, most-important-first order and (via bullet-sentence-form) one structure, and the prior quote carries the full sentence, but the list's shape of fairly short items is lost from it; pf-bullet-list-shape, the a-build-must-establish pf-bullet-list-shape line and what-a-reviewer-looks-for ('long items ... two to seven fairly short items') carry it.",
+          "pin": "1546b98a042ecd6663c66bfd3dbe7a2d26e6e2a2b080c3103e22eff26c18affe"
+        },
+        "seal": "15b81dd8798eee201e1a85ec75bcaff6e53f9345a6f94cedb0cddd2097e0559a"
       }
     },
     {
@@ -294,7 +307,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "The review bar keeps the work-it-out-alone and copied-convention checks and reports a linter's job copied into the text, and the pf-bullet-for-a-repeated-mistake prior quote carries the repeated mistake.",
-        "pin": "680575dd947b913ddd34c02e7fd4694114d4d0e0ddae09354865bf5007564e7a"
+        "pin": "036419eed080c1edda4a43a821b867a1bdf53dd83ea68103e82fc0c4a0d54286"
       }
     },
     {
@@ -303,8 +316,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The review bar keeps counting the body and weighing an always-loaded principle's share against the hosts' limits.",
-        "pin": "d197df1ba2ac6a252eaaf5aca1119142e42427e311db6a83187155e01456ec20"
+        "note": "The review bar keeps counting the body's length and weighing an every-task principle's share of the always-loaded total against the hosts' limits.",
+        "pin": "2b74d97940a0bc9927d1f462e012609d5839668e19255dce24994415d6f36ca6"
       }
     },
     {
@@ -313,8 +326,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The review bar keeps the single folder and linked, not copied, detail that agrees with its owner.",
-        "pin": "11c935137d57f91f77e7ac80738d93bdbe99ccc6bc12d3c068c173c46dcadedb"
+        "note": "The review bar keeps the single folder and detail linked, not copied, and agreeing with the artifact that owns it.",
+        "pin": "6cb6a3d349a920e471322c130ba506b56d0462c93e4f2707acbeae8044f05d6a"
       }
     },
     {
@@ -323,8 +336,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The review bar keeps the check for a deciding tool, reports any left to prose or review, and checks for a linter's job copied into the text.",
-        "pin": "044d8fb5a372c3dcac863bdf6532da34f124e215424c2390ef3017f3065d85cb"
+        "note": "The review bar keeps checking each format check for a deciding tool, reporting any left to prose or review, and reporting a linter's job copied into the text.",
+        "pin": "d413fff8f9f60c166d0623e7535f08b54a35ec96024cb013fcb0de25b6e9257a"
       }
     },
     {
@@ -334,8 +347,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The review bar keeps the research/ folder check, and the standard-research-cited prior quote carries citing claims.",
-        "pin": "9c32c75acb9a006b5da92be56ea1640284b783603a23c30ac74b48da625722b9"
+        "note": "The review bar keeps the research/ folder check, and the standard-research-cited prior quote carries each named rule citing its claims.",
+        "pin": "116c47a3731aa2a8e96740d681723d6904cd1d9f82fa348c700097d78189f868"
       }
     },
     {
@@ -383,8 +396,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "how-to-keep-the-rules keeps starting from the conventions block and a summary of what and when, and the pf-type-field prior quote carries type: principle.",
-        "pin": "06d5c3516f0cc3d95dded232567200b5182498874d68149099ecd3c6e37db101"
+        "note": "how-to-keep-the-rules keeps starting from the conventions frontmatter block and a summary of what the principle covers and when it applies, and the pf-type-field prior quote carries type: principle.",
+        "pin": "a6c5342ddde6c99440f1fdec158c75273e49d3e0d7aaf8165ac5efce643f43b4"
       }
     },
     {
@@ -394,8 +407,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "how-to-keep-the-rules keeps the statement first as the paragraph a reader acts on, and the pf-statement prior quote carries typically one to three sentences.",
-        "pin": "1e9c47717f23836c1a85daecbe7fbb2dc195659ac907c415424bac17f66f5504"
+        "note": "how-to-keep-the-rules keeps writing the statement first as the paragraph a reader who stops there still acts on, and the pf-statement prior quote carries typically one to three sentences.",
+        "pin": "17557e9dc857e73dee08e2712c711c69547352981a6caa5f776d5a440e50c0c9"
       }
     },
     {
@@ -404,8 +417,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "how-to-keep-the-rules keeps giving the reason in the statement or in the bullet it explains.",
-        "pin": "9a06e883932f2a76952ee051b40649c359f8f7623b216fd22188e8a8758ddb3a"
+        "note": "how-to-keep-the-rules keeps giving the reason the principle holds in the statement or in the bullet it explains.",
+        "pin": "0ba3a571a7338b91b44865db017ea839767a7a44a70c4edb87fdcc4b3db95737"
       }
     },
     {
@@ -415,8 +428,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "how-to-keep-the-rules keeps a concrete action per bullet, most important first, and the pf-bullet-full-sentence prior quote carries the full sentence.",
-        "pin": "e7d59df4d2f005abbfb70340d057d55663ac3d6234205188b771446111afcc47"
+        "note": "how-to-keep-the-rules keeps each bullet as a concrete action, most important first, and the pf-bullet-full-sentence prior quote carries the full sentence.",
+        "pin": "647b72723a8f2170dbcc9cd0e22bfae76648d0da294c1d3f7d6845217251cce8"
       }
     },
     {
@@ -425,8 +438,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "how-to-keep-the-rules keeps linking the guideline that holds a procedure, table or worked case instead of copying it.",
-        "pin": "9a571272d17fa685c8ac95017183fe30798785ef9709676ae858b925ecfd1909"
+        "note": "how-to-keep-the-rules keeps linking the guideline that holds a procedure, table or worked case instead of copying it in.",
+        "pin": "0f9a95b46fcba57334c2454108c76cfa1f84b2eb52c15ac185dc4aae092dd6a3"
       }
     },
     {
@@ -438,8 +451,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "how-to-keep-the-rules strengthens it to running the agent without the bullet and noting what it gets wrong or lacks.",
-        "pin": "33912149b3754900e4c48f4dc9a3a3541992e15124067ac453ad2fa60db32264"
+        "note": "how-to-keep-the-rules strengthens it to running the agent without the bullet and noting what it gets wrong or lacks, and the review bar weighs whether the agent already has it.",
+        "pin": "a38d99f5e70f8a1240ef46eb3b44debfad5e7311019af2746152dc1762f4e688"
       }
     },
     {
@@ -449,7 +462,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "how-to-keep-the-rules keeps leaving out conventions the agent already follows and anything a linter checks.",
-        "pin": "7d7a8155d025e79393e74ea26e74cc31342b4108098a87e4e18edc2aba0e0ab3"
+        "pin": "6775a089d2242ab0eaaf5d4c97843f6ee79d2876eb9d7cf5300f6bebec4bf447"
       }
     },
     {
@@ -461,8 +474,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "how-to-keep-the-rules keeps counting an every-task principle with every other always-loaded file against the hosts' limits.",
-        "pin": "18ce8ba142e74afdaa63b40c5241bfde1c8161f2f8208e2f4c4a3b57b413ac3c"
+        "note": "how-to-keep-the-rules keeps counting an every-task principle with every other always-loaded file and weighing that total against the hosts' limits.",
+        "pin": "8395ed4dfb3a03f203f9002de61fbf6ee91f7bbf00f5c8bbfcc7da8e7cb3a5d0"
       }
     },
     {
@@ -473,7 +486,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "how-to-keep-the-rules keeps cookr validate for the frontmatter (which holds the type), roles and citations, and markdownlint or Vale for headings and counts; the pf-type-field prior quote carries the type value.",
-        "pin": "179bfb0800ba9739408b3bc98cbf33e2065ac7ea1a24e348e29bf5d0ddfe08d6"
+        "pin": "b6259310f4b8c44457ceebc806592682172a3f6f851e2869a457d29f010a1cc6"
       }
     },
     {
@@ -483,7 +496,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "how-to-keep-the-rules keeps the reviewer for whether the statement holds the core idea and whether the bullets are actionable.",
-        "pin": "1ba9b62d7201b309c00310d96ed303436e493d5a0a66228387cce950a7926cfa"
+        "pin": "9908a6fffc712dd56c63a02f26f0a68838d39cc886129ef2c3268beb65cae008"
       }
     },
     {
@@ -492,8 +505,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "how-to-keep-the-rules keeps cookr bump adding the dated entry to the change history.",
-        "pin": "47d1119897e9504d09329527f642ec7d19809ac0324950cf5fdccada079fa4ed"
+        "note": "how-to-keep-the-rules keeps recording each version with cookr bump, which adds a dated entry to the change history.",
+        "pin": "89806b0c32e3817d4607e7ff1940b48b121f2852823928b5253cdddb06b67514"
       }
     },
     {
@@ -533,8 +546,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The rationale and pf-summary-what-and-when keep that only name and description load at startup and that Anthropic asks for what and when.",
-        "pin": "1996797dffea57c7f319441374fe0934aa90a2e2ea9c91695d9937aa30bf2111"
+        "note": "The rationale keeps that only a skill's name and description load until it is triggered and that Anthropic asks the description to say what and when; pf-summary-what-and-when carries the reason.",
+        "pin": "bc0988ee4256439a3e6598ef95901ca8801b3309821b142888fb39a5179ea292"
       }
     },
     {
@@ -543,8 +556,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The rationale keeps that the source states it as advice, so the rule is a SHOULD.",
-        "pin": "3156af1a02bf7bc660981b55aa1a9cb1348d7709555784736b5e4143b0a39311"
+        "note": "The rationale keeps that the source states it as advice, so pf-summary-what-and-when is a SHOULD.",
+        "pin": "9f5caa77eb910ea0279b7ed0363722b21a6a45b7d7705bfb279321e1c552496a"
       }
     },
     {
@@ -554,7 +567,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "The rationale of pf-single-title keeps that no outside source requires the H1 to equal the frontmatter title.",
-        "pin": "d248119030d874900bd7c9bbdf8b3b497b3708bab6c410ef3fdabd92deed56cd"
+        "pin": "1f4d8e18930300710165b69cdd0fa0e6c322a4f211a5eb6d59c7768d9eed4914"
       }
     },
     {
@@ -567,8 +580,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The rationale keeps the work-it-out and smallest high-signal reasons, the Cursor-style linter-not-style-guide reason and adding rules on a repeated mistake; the pf-bullet-for-a-repeated-mistake prior quote carries 'only when'.",
-        "pin": "4da645933ffbaf2558c7e6a2c02f67f7677dfd5cd58281a8b3bbbe693103ac12"
+        "note": "The rationale keeps the work-it-out and smallest high-signal reasons, the Cursor-style page sending lint work to a linter rather than the rules, and adding rules on a repeated mistake; the pf-bullet-for-a-repeated-mistake prior quote carries 'only when'.",
+        "pin": "7ae7a97dea0982d9c6786e45cfbd1a237b1722bf96318a5b3576d3b1209786d3"
       }
     },
     {
@@ -580,8 +593,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The rationale keeps that no source fixes a per-principle count, the 200-line and 32 KiB budgets, attention per line and accuracy falling with instruction count; the slot keeps the cap open.",
-        "pin": "a882718ef67bc8f70435f4b757fe90782d2c37b69b3f83d3a483b49ad4cf74c6"
+        "note": "The rationale keeps that no source fixes a per-principle line count, the 200-line and 32 KiB budgets, attention per always-loaded line and accuracy falling with instruction count; the slot keeps the cap open.",
+        "pin": "bb5b4f5345072e516d86206aca676039623d464be6d94858987f27d50b63dd06"
       }
     },
     {
@@ -601,8 +614,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The rationale keeps that the change-history sources are recommendations, held at SHOULD.",
-        "pin": "82326b8add94e2fc7d6067ec4d0aa8c8e83bc6fc19d99447bbe62e423db155e8"
+        "note": "The rationale keeps that the change-history sources are recommendations, so the outside evidence holds them at SHOULD.",
+        "pin": "7c814d99e52c378cba7e43a7eb903b4d9b575b17fad49939558d1197bed4effb"
       }
     },
     {
@@ -611,8 +624,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The rationale keeps contradicting instructions, the Cursor-style reference-not-copy and Diataxis keeping instruction in its own place.",
-        "pin": "41a65cde9e3ede6689e7d2876a1da56ab78769d03493b2f9a0d856a989745ad6"
+        "note": "The rationale keeps contradicting instructions letting Claude pick either, the Cursor-style page referencing a file instead of copying it, and Diataxis keeping instruction in its own place.",
+        "pin": "b7ca4dd640015dc6d9b5898783042948b4f3e5726f61f7ee3267aa74fc391d5a"
       }
     },
     {
@@ -621,8 +634,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The rationale of roles-intro-history-unroled keeps main point first, history written for people and every always-loaded line costing attention.",
-        "pin": "726fb706abdd6a14f7085369fbbfb1049f2d852e2293b6e0d37cc1434353005e"
+        "note": "The rationale of roles-intro-history-unroled keeps the main point first reaching every reader, the history written for people, and every always-loaded line costing attention, so the history stays out of the skills.",
+        "pin": "a3c585418d87b637d18c6c73aac1c2a2ec7b47ed5df4e6a51f630f7de2391a37"
       }
     },
     {
@@ -655,7 +668,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "References keeps Claude Code's memory and best-practices pages.",
-        "pin": "cfbf56cef0f002ccfac8e754e7ca051f097882a0a25758222596aee36faecb9f"
+        "pin": "6576267755065e9a3efce1170e9857e302d401fa5d0f86dc07d4e6d0593846fb"
       }
     },
     {
@@ -668,7 +681,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "References keeps Agent Skills best practices and Claude prompting best practices.",
-        "pin": "351298d242ebb04707807d663bf1a2dafdfc7b21e6e579d70498ea2c1af7297b"
+        "pin": "d4e6f4253fab447e62a6d84a8763cafae8991a66d3fc669376a726091bdf6213"
       }
     },
     {
@@ -741,8 +754,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "pf-frontmatter-complete keeps every required field at MUST per the conventions, the review bar names conventions.md, and the examples show the compiled doc's frontmatter.",
-        "pin": "82717fb934e4265046914ea73a47f92a6e213616a7d8959d95cd1b907d65981a"
+        "note": "pf-frontmatter-complete keeps every required field present at MUST per the cookbook's conventions, the review bar names conventions.md, and the examples show the compiled doc's frontmatter.",
+        "pin": "3545e6104cc5b5a8e545993ae27f2b6eeb5885bc3465cfe702b9ca2d4ec82ac6"
       }
     },
     {
@@ -860,6 +873,12 @@
           "pin": "a4142e8da4a26ac83ce84796208f6fb0a01611f20b09d6a3173d5bd8ddefd540"
         },
         "seal": "29a5e93d062a60a64ccdecc9c3fada1ec121c0bedf3d2b140fe0bbfffddebe1f"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-only-what-the-agent-lacks keeps SHOULD NOT copying in a style convention the agent already knows, and pf-format-checks-tool-enforced keeps copying in no rule a linter checks.",
+        "pin": "e4d85ef53628fc3876f4eadacb2f43cac71293c8f85933312e7b62f6807cf521"
       }
     },
     {
@@ -1006,8 +1025,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reviewer part keeps a missing required field, and the pf-no-domain-field and pf-type-field prior quotes carry the domain field and the type.",
-        "pin": "5528acc3bf660bec006a775c282b7a89a92e76fcee79491778d80919a606dbd9"
+        "note": "The reviewer part keeps a missing required field, and the pf-no-domain-field and pf-type-field prior quotes carry the `domain` field and a type other than principle.",
+        "pin": "11b457fc33a17494a4ca57c870ed20f036757f177c1c0f789221987c04a45497"
       }
     },
     {
@@ -1016,8 +1035,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reviewer part keeps a summary that names the subject but not when it applies.",
-        "pin": "3ef540e86da59d3d26031b5148be6ab209ac44ea1968b178a503979242654787"
+        "note": "The reviewer part keeps a summary that names the subject but not when the principle applies.",
+        "pin": "51494ce07d511afb112be66cffd329a2a38fe146ba9f61701eef9e40d03dbd6a"
       }
     },
     {
@@ -1027,8 +1046,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reviewer part keeps a second level-1 heading and a heading before the title, and the pf-title-heading prior quote carries the H1-to-title mismatch.",
-        "pin": "1babb6f6f5f74d3256f0f039112d82ebd78798f76b11bcf6f4c613ddb995a32a"
+        "note": "The reviewer part keeps a second level-1 heading and a heading before the title, and the pf-title-heading prior quote carries the H1 differing from the title.",
+        "pin": "cb6999745a1ff7b3409ea1266a938342b0cb5e9c4a8beb13155ba265075871b0"
       }
     },
     {
@@ -1040,8 +1059,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reviewer part keeps bullets placed before the statement and the most important bullets buried.",
-        "pin": "94cceca55078a849477aef26a3d49c939844568fd38c7787ed9236ed1543b44d"
+        "note": "The reviewer part keeps bullets placed before the statement and the most important bullets buried below the rest, as pf-key-guidance-first does.",
+        "pin": "1aec9f4f4969b9597bbb1ba3eedb04473c804490d10aee279d57d85b18a2f7be"
       }
     },
     {
@@ -1051,8 +1070,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reviewer part keeps platitudes, brittle steps, list length and one structure, and the pf-bullet-full-sentence prior quote carries fragments.",
-        "pin": "9a8dd2357c8c6686c7b3ef6fdcd57980e10dfffa3e53eae621cfc78cb16fbddc"
+        "note": "The reviewer part keeps platitudes, brittle steps, long items, one structure and lists outside two to seven, and the pf-bullet-full-sentence prior quote carries fragments.",
+        "pin": "3d668ad0de799f5e1c271410e096d11c021f8a2e8867e80e39f062264c32328d"
       }
     },
     {
@@ -1062,8 +1081,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reviewer part keeps copied conventions, a linter's job copied into the text and bullets for no gap such as a mistake agents make; the prior quote carries the repeated mistake.",
-        "pin": "457ddaf37c60e3d3a9e6ac8b487d0c6a28c28dda7c2790ca82d28bbc824ce312"
+        "note": "The reviewer part keeps copied style conventions, a linter's job copied into the text and bullets for no gap such as a mistake agents make; the prior quote carries the repeated mistake.",
+        "pin": "798314da626f30be54d85b7badd183113e54e997d34120f99730b6833045e41e"
       }
     },
     {
@@ -1072,8 +1091,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reviewer part keeps copied rather than linked detail and the same guidance in two artifacts in different forms.",
-        "pin": "8d7b44f77b5845b3e6e79721c3eab577b85398ba659b5e941d02c8917f821a89"
+        "note": "The reviewer part keeps detail copied rather than linked and the same guidance stated in two artifacts in different forms.",
+        "pin": "c58d321b158d1581d1a6b02cdeb57531aaa86c12456de37959af81c0cc74d509"
       }
     },
     {
@@ -1085,8 +1104,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The reviewer part and pf-format-checks-tool-enforced keep a decidable check left to prose or the reviewer and text spent on a tool's job.",
-        "pin": "524d621ecce2e3b417993f11388a194eb41a951cbb58512ecf9d104e0d7c4bf4"
+        "note": "The reviewer part and pf-format-checks-tool-enforced keep a decidable check left to prose or the reviewer and text spent on a linter's job.",
+        "pin": "172a70454fba5ec6b99cb979d8f582bbe8cbde4ef1be174423eabf8eaef90422"
       }
     },
     {
@@ -1099,9 +1118,9 @@
       "follows": "pf-change-history",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the pf-change-history prior quote: a row per version, a date on each row and newest-first order, which pf-history-row-per-version, pf-history-dated, pf-history-newest-first and the review bar carry.",
-        "pin": "fec07ad3b1f61e478dc309c9fe30e018ce98015643418855e405b92f1d108291"
+        "verdict": "pass",
+        "note": "The review bar keeps a required heading, an entry per version, a date on each and newest-first order, and the pf-change-history prior quote carries being last with the four columns.",
+        "pin": "9d3c899b09dbc5fe5648997eadd9a9fe7c43ddfcbc71fc9809a87fbcca2cd8fe"
       }
     },
     {
@@ -1119,9 +1138,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the prior quotes: the unroled intro and history and the placement of rationale and references, which roles-intro-history-unroled, roles-rationale-references-linked and the review bar's roled line carry.",
-        "pin": "37bff6497647c4787bac22f65b32ce614f803ae9625ef8c940c0da91a675074d"
+        "verdict": "pass",
+        "note": "The review bar keeps every part's role, the unroled intro and history, each rule's name and keyword, rationale and references placement and skill names; the prior quotes carry citations, no routes or hosts/, and routes.",
+        "pin": "15fcf33d4e13c383837c9b8b10bc0afd62f89234c0698a4f43b2034bd6c221d6"
       }
     },
     {
@@ -1134,9 +1153,9 @@
       "follows": "pf-title-heading",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the pf-title-heading prior quote: no other level-1 heading anywhere in the body, which pf-single-title carries.",
-        "pin": "7302111e8f4a7bb33b7d0f4cc673a196fd081fa11575978409a596593e96d81a"
+        "verdict": "pass",
+        "note": "The pf-title-heading prior quote carries the H1 matching the title word for word, and how-to-keep-the-rules and pf-single-title carry no other level-1 heading in the body.",
+        "pin": "04ccc0120496171e718c8775428cade05575a5d65f94fee497105d6bb413d606"
       }
     },
     {
@@ -1147,9 +1166,9 @@
       "follows": "roles-four-skills",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the roles-four-skills prior quote: roling every part but the intro and history with cookr roles set and confirming the census with cookr roles check, which how-to-keep-the-rules, standard-roled-parts and roles-intro-history-unroled carry.",
-        "pin": "212a44c2a0dd7bc5329a1633c8b3f637ab8c8d1870c3271fa89415f1ab5c84d1"
+        "verdict": "pass",
+        "note": "how-to-keep-the-rules keeps roling every part but the intro and history with cookr roles set and confirming the census and four skills with cookr roles check.",
+        "pin": "6562a0fa215e6dc00941019178b9b840d42636498021377076d54c0dc373d83c"
       }
     },
     {
@@ -1161,9 +1180,9 @@
       "follows": "roles-four-skills",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the roles-four-skills prior quote: an added or rewritten principle SHOULD give each part a role and each skill loads only the parts its task needs, which standard-roled-parts carries.",
-        "pin": "7ce96f55fc5a7f65b74e96699a5b93bbdb5c2a6b2b111a44687aa3ab10d3652b"
+        "verdict": "pass",
+        "note": "standard-roled-parts keeps the SHOULD for an added or rewritten principle and each skill loading only its parts (intro and history excepted, as the old roles-intro-history-unroled also said); the rationale and prior quote carry the builder, reviewer and two verifiers.",
+        "pin": "736a928a63728f43c89b2a29ccce8a21329d092259c684bb3f2fef3736147ff0"
       }
     },
     {
@@ -1175,9 +1194,9 @@
       "follows": "pf-brevity",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the pf-brevity prior quote: weighing the always-loaded total against the hosts' limits, which pf-always-loaded-budget and the reviewer part carry.",
-        "pin": "44390750172f5d345a86d2d543ef600bcf017858c3b40bb7b7ebc046abb762a8"
+        "verdict": "pass",
+        "note": "The pf-brevity prior quote carries the ~50-line body, and pf-always-loaded-budget and the reviewer part carry weighing the always-loaded total against the hosts' limits.",
+        "pin": "788e1b70cc93bb904e6efeee51a249d2f45586c224ff23f085fdf92fd7230e3e"
       }
     },
     {
@@ -1190,9 +1209,9 @@
       "follows": "pf-change-history",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the pf-change-history prior quote: a skipped version, a missing date and oldest first, which pf-history-row-per-version, pf-history-dated, pf-history-newest-first and the reviewer part carry.",
-        "pin": "0d9e70e23e8e6684dfa0f41f0a5d2a089204b318ca792964e6da44bb917d2f11"
+        "verdict": "pass",
+        "note": "The reviewer part keeps a skipped version, a missing date and oldest-first order, and the pf-change-history prior quote carries being last with the four columns.",
+        "pin": "7c58c7ff36786871800b7fb145041e2632b1e15ab76157f056467684c256e112"
       }
     },
     {
@@ -1204,9 +1223,9 @@
       "follows": "standard-research-cited",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the standard-research-cited prior quote: research missing from research/, which standard-research-kept and the reviewer part carry.",
-        "pin": "77538259d039dcd07865e0de29bdeabe3523eafff99d6719e7518017a52d0ab6"
+        "verdict": "pass",
+        "note": "The reviewer part keeps research missing from research/, and the standard-research-cited prior quote carries a rule that cites no claim.",
+        "pin": "c17b679493885360adff015e22627bfe8da9cdf854f7f8cc7a30b9e3bc503fdc"
       }
     },
     {
@@ -1224,9 +1243,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the prior quotes: an intro or history carrying a role and rationale or references placed in a SKILL.md, which roles-intro-history-unroled, roles-rationale-references-linked and the reviewer part carry.",
-        "pin": "ace27a5ab0f5bc63ce707ea07be81fc9e2d4d294446291e4454371b7f91035f0"
+        "verdict": "pass",
+        "note": "The reviewer part keeps unroled parts, a roled intro or history, the kebab-name bullet with its keyword and rationale or references in a SKILL.md; the prior quotes carry unknown roles, citations, routes and hosts/, and the given names and routes.",
+        "pin": "7bc87af8b1fc0ba10d86200f2d0a0498084f73eebec77f3cf85e4271fa6772c3"
       }
     }
   ],
@@ -1431,8 +1450,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: verdicts give pf-no-domain-field and pf-type-field unsupported, and no claim or source covers PEPs, Astro or JSON Schema const; the supported skills-frontmatter and JSON Schema reasons are in the rationale and pf-format-checks-tool-enforced.",
-        "pin": "75a6fbe8184cec907c7a9c8b2b373c2f836eda9e5d6679854442b9b5161cda45"
+        "note": "True: research.json gives pf-no-domain-field and pf-type-field unsupported, and no claim or source covers PEPs, Astro or JSON Schema const; the supported required-fields practice is kept by pf-frontmatter-complete and the rationale.",
+        "pin": "1580a1fd50618258d846462bff8f1bc5ad73cac861991a23fb26d30b78bfd02d"
       }
     },
     {
@@ -1441,8 +1460,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: a process note on the prior run; research.json's verdict gives pf-title-heading contradicted and pf-single-title replaces it.",
-        "pin": "bcfa77299f94186cd4df3dec8f62cf4dd58c7698df1d1ceb68d74de018dde5c5"
+        "note": "True: a process note on the prior run; research.json gives pf-title-heading contradicted and pf-single-title replaces it.",
+        "pin": "360915ad1ffca70e92bb8e4556beaf8588f0761b9cbd4f93612c58a3cddb7ead"
       }
     },
     {
@@ -1452,7 +1471,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim or source covers MD041 or markdownlint custom rules, and the MD025 front-matter reading is in pf-single-title's rationale.",
-        "pin": "ac4310147625ae8f9a4bf39c1e244d063cb1060710fe46349ad745cd52f915af"
+        "pin": "4d60e823e3cd6ff97167ec51800368aafe5a120a6c2d0745ad36d0b022324e93"
       }
     },
     {
@@ -1462,7 +1481,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim covers MD041, and Google's single H1, MD025 and the SHOULD strength are in pf-single-title's rationale.",
-        "pin": "f1c48ed4562129e51aa6d13aee816e80c688cda4e31928c28a1c0156143983f7"
+        "pin": "6e5bf53a9c498c71c55291f96876f3e89577b84d786f700679bf31890a2806fc"
       }
     },
     {
@@ -1471,8 +1490,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: a process note on the prior run; research.json's verdict gives pf-statement contradicted and it is rewritten from the named claims.",
-        "pin": "3fd01f5e65114e097cf3cc6253e1c80e24ff160f0eb01b7574264231df1556ed"
+        "note": "True: a process note on the prior run; research.json gives pf-statement contradicted and it is rewritten from the named claims.",
+        "pin": "6c1393008886c5655943e1bb7ad33e5cd648507b08243e155a0821d4533a8f04"
       }
     },
     {
@@ -1482,7 +1501,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: NN/g's inverted pyramid, PEP 1 and Google's paragraphs page are not among research.json's sources, and Microsoft's lead-with-most-important and the SHOULD strength are in pf-statement's rationale.",
-        "pin": "37f661d4527d1d319b54d325b0a0f05694c679dcb6a48b3fe1791af15f12c667"
+        "pin": "5cedb3e596e51c54a1a06fd43bc60c6a9e9d34e531f2a99b1ced4a7842f2bc1f"
       }
     },
     {
@@ -1491,8 +1510,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim has Microsoft's first screen or Google's opening sentence, and Lost in the Middle and IFScale are in the pf-statement rationale.",
-        "pin": "d93d45097ed725cb66151e0c257f84540235583bac32acbb7ac84ff1c443b319"
+        "note": "True: no claim has Microsoft's first screen or Google's opening sentence (ms-lead-with-most-important says only lead with what matters), and Lost in the Middle and IFScale are in the pf-statement rationale.",
+        "pin": "4101436d2c57b359937c1c1a96981f4ea54a69c05a9f307718da6718ca6afc2c"
       }
     },
     {
@@ -1502,7 +1521,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: it reports the prior run's second check, a process outcome, not a practice.",
-        "pin": "abcb19f5dd27e36f59d052c6355d147a1a82c381f402c18a2a44c2b08f624404"
+        "pin": "3927db97d39e11a0a963608b8ead9dc45aa0e802350886a258c740dd31baaf1e"
       }
     },
     {
@@ -1511,8 +1530,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim covers Nygard on bullets, and the altitude, specific-concise, focused-actionable and list-length reasons are in the rationale (headed bullets in standard-named-rules').",
-        "pin": "07cb1a40302f8f6925cad4d709cd867494a933ceeba43080d9aa132a9ced058a"
+        "note": "True: no claim covers Nygard on bullets (the adr-* claims cover rationale, forces and length), and the altitude, specific-concise, focused-actionable and list-shape reasons are in the rationale.",
+        "pin": "ddd3a7bf4427d8f323c3ec96da7b53a0013d9e51b70973d184f9119c46b3281b"
       }
     },
     {
@@ -1522,7 +1541,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim has Nygard's 'hardest to track', standard-research-cited is unsupported, and the Anthropic and Diataxis reasons are in pf-state-why's rationale.",
-        "pin": "22c220aef1e9c97733366f9ff06cad3a9cb79824d6b050bab9efd4c6f5478b7c"
+        "pin": "20341b22c09e6ebd09d72bdda1057109712b33cb41c47d506336deb043a9e637"
       }
     },
     {
@@ -1532,7 +1551,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: it reports the prior run's second check, a process outcome, not a practice.",
-        "pin": "c1517d34d7ce58794491525ec9c14580ba4d0c163b76a73b7dc77180afaf0f35"
+        "pin": "eccee4875336d198ebe4b4d6c5a85a557f949211b73bbfd146b4664ee0cb35a5"
       }
     },
     {
@@ -1542,7 +1561,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: it reports the prior run's second check, a process outcome, not a practice.",
-        "pin": "0b13af9c61564ddd117ef5ae0eb1af336d823da2c6a4b3d1ef07f5f3a910b65a"
+        "pin": "fad65ef272b3882518610fab93baaca5585d730f81085920c65c7bfe62f68626"
       }
     },
     {
@@ -1552,7 +1571,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: a process note on the prior run; pf-brevity's cap is now the principle-body-line-cap slot and the rationale says no source fixes a line count.",
-        "pin": "002a546d23e9dbcd4698b5c7a124fbb2e82d9cfa07d61730b42451d8f4dc0123"
+        "pin": "fb762f13538e9e86f5b4b68bbba49c28223c1ce2813e52edb0e1c0e010ed2ca4"
       }
     },
     {
@@ -1562,7 +1581,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim covers OpenAI lint in CI, AGENTS.md headings, markdownlint custom rules or Vale script, and docs-as-code, deterministic enforcement, markdownlint, Vale and JSON Schema are in the rationale.",
-        "pin": "0c799eee3370b346e95bcab01463551b6fb4e6ca3021eeb4384f3cdf0f40a78a"
+        "pin": "e76c4c36ca61a42b25e3635b72badc9e2e5ada5725e64b8552850455683dd663"
       }
     },
     {
@@ -1572,7 +1591,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: it reports the prior run's second check, a process outcome, not a practice.",
-        "pin": "df370e7ae2d3516c8385ce8abcef35ea970ff50487b20caaeab1156a5a1c158e"
+        "pin": "30d25704f4e91918771815974d894d303bcfef989040013a2aed47788037e810"
       }
     },
     {
@@ -1582,7 +1601,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: Building effective agents is not among the sources, roles-four-skills is unsupported, and the progressive-disclosure and linked-reference reasons are in the rationale.",
-        "pin": "c470a6cf91560343ac1a06b6af66ef64568ca95129ea81412cd8173362cd1501"
+        "pin": "b9f6c029e4bb03314c174f1e3b5c0605e0a0751c5747c5bd1272ef455c125f51"
       }
     },
     {
@@ -1591,8 +1610,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim has Cursor splitting rules into composable ones, and the headers-and-bullets and one-structure reasons are in standard-named-rules' rationale.",
-        "pin": "6caaaca43b8f458741c6cf262aae646ea201503cac89e1f642f1fe5ef881a35f"
+        "note": "True: rules-under-500-lines gives only a length, so no claim has Cursor splitting rules into composable ones, and the headers-and-bullets and one-structure reasons are in standard-named-rules' rationale.",
+        "pin": "05f9385cdf7e77fd041e494cbb7f1ba2481cdb1dbb532c12852b8b26c4d5a225"
       }
     },
     {
@@ -1602,7 +1621,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: a process note on the prior run; research.json gives the three rules unsupported and roles-principle-skill-names contradicted by skills-consistent-naming.",
-        "pin": "a88188e5173f3f243f0ba3e4f39b2be9d07a7640519304f81518cdda09d730ed"
+        "pin": "c0a67ce7fdad2578f4b367c0d0e12ea76351f7d59651c047fe9e8eccd6cd8e25"
       }
     },
     {
@@ -1611,8 +1630,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: NN/g's inverted-pyramid article is not among research.json's sources; the F-shaped-pattern article is in References.",
-        "pin": "236a1b7e92e6ab57e68c38959cad2171642a8b2473d15fbdfd8481de8ec11512"
+        "note": "True: NN/g's inverted-pyramid article is not among research.json's sources; the F-shaped-pattern article behind the NN/g claims is in References.",
+        "pin": "56bb9cf3f73b541490a5a27da47bc0cbfedde6c26852870322b4158e3ad68b97"
       }
     },
     {
@@ -1622,7 +1641,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: PEP 1 is not among research.json's sources and no claim cites it.",
-        "pin": "42f2178fc1ac0b6950a3d618e0b4ec89d1d50e5c67de17147ec4d6baabb208b4"
+        "pin": "fabfd1b899262236632bab01b4661cf0f563a35acd5f17e641b134875a8dc16b"
       }
     },
     {
@@ -1631,8 +1650,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: MD041, MD013 and custom rules are not among the sources; MD025 and MD043 are in References.",
-        "pin": "2484a60554c432ef0fea5b33832d9234aa07ca83a8b2212d1486b743e38f84a1"
+        "note": "True: MD041, MD013 and custom rules are not among the sources and no claim rests on them; MD025 and MD043 are in References.",
+        "pin": "ad3013a3409e3f8239154bc45af09ea49ac1c8a7a7c2224a09faf6480d096664"
       }
     },
     {
@@ -1642,7 +1661,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: Astro's content collections are not among research.json's sources and no claim cites them.",
-        "pin": "e9eb5e86718dbd328df18ea59a5f93ed5277e1afb3f5784f58ae03a6f51b884e"
+        "pin": "9cbb120a8f17f8e00be6195b9760255c1bec77abc609d13ef3298c7381d9b9e0"
       }
     },
     {
@@ -1652,7 +1671,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim cites Copilot, and research.json's limitations record that Copilot was not researched.",
-        "pin": "1a2e3f8603cd6a50ce0eb61af3406ce2d471ee23a329e1c717aa728642505f07"
+        "pin": "5c61ba2b7007206ea20ba619f58cd2ed917102db7deb27b06a1f5c9e148f2080"
       }
     },
     {
@@ -1662,7 +1681,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: Google's Paragraphs page is not among the sources; the Headings page is in References.",
-        "pin": "d47679d46066448e3ae8c74c209712160bee18d7a45ed030c66de33bd6d1d276"
+        "pin": "371480caea1082ee7d16add9756e4102bd234d0a7e74de0b55f94b93aef059cb"
       }
     },
     {
@@ -1672,7 +1691,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: Microsoft's Scannable content page is not among the sources; Top 10 tips and Lists are in References.",
-        "pin": "499b493c8f76f617c8a42c839118380c2d962f50709739cd5fe0f0f044ef41fb"
+        "pin": "070c70ee719caa5ccc44de1033245c9b26fd8960a0e1eacc814a2f3463bf58e9"
       }
     },
     {
@@ -1680,9 +1699,9 @@
       "reason": "Describes the prior run's process, not a practice: `pf-change-history` \"kept as written for the owner to decide\" no longer holds, since research.json's verdict on it is contradicted and the routing replaced it from keepachangelog-entry-per-version, keepachangelog-date-displayed and markdownlint-md043-required-headings. The practice the sentence reports is carried, not dropped: pf-history-row-per-version (keepachangelog-entry-per-version), pf-history-dated (keepachangelog-date-displayed), pf-history-newest-first (keepachangelog-latest-first), pf-change-history (markdownlint-md043-required-headings: a history under a required heading) and the rationale's change-history bullet. Its \"final\" heading is answered, not carried as a rule: no claim fixes the history's position (markdownlint-md043-required-headings checks a required list of headings, not their order at the end), and the rationale's change-history bullet now says no source fixes its place last in the file.",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the pf-change-history prior quote: Keep a Changelog's entry per version, dated, latest first and MD043 requiring the heading, which the rationale's change-history bullet carries.",
-        "pin": "4707ca69664fc0209e69af7659041ec59d91bd1110e71e3adaa93073069eae56"
+        "verdict": "pass",
+        "note": "True: the owner-decision note is prior-run process, pf-change-history is contradicted, the entry-per-version, dated and latest-first practices are carried by the pf-history-* rules and rationale, and md043-required-headings fixes no final position.",
+        "pin": "4b6eb895296a0f012b683a3d9b7c2a1eb1bd7b8406cf2eb90d7270273dfae7af"
       }
     },
     {
@@ -1690,9 +1709,9 @@
       "reason": "Its Vale `script` link is unsupported by the research: research.json's 27 `sources` name only Vale's styles page (https://docs.vale.sh/topics/styles), and no claim of research.json rests on the `script` check (the Vale claims are vale-occurrence, vale-metric and vale-existence), so no rule or part of the topic should cite it as a source. The rest is carried: the metric and occurrence checks by pf-format-checks-tool-enforced (vale-metric, vale-occurrence) and the rationale's tool-checks bullet, and Vale as a source by References.",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Vale's metric and occurrence checks are kept in the rationale, but the Vale `script` check is lost: no rule or part of this artifact carries it (References lists only Vale styles).",
-        "pin": "897ff25d6bffa67dade63297faf36c2027312c54ca5eba0b6f74c93d8af3a666"
+        "verdict": "pass",
+        "note": "True: research.json's sources name only Vale's styles page and no claim rests on the script check; metric and occurrence are carried by pf-format-checks-tool-enforced and the rationale, and Vale by References.",
+        "pin": "32776294f556dce9731cad7f5e99f9794a08802902f5d6d7aaebf11799995595"
       }
     },
     {
@@ -1700,9 +1719,9 @@
       "reason": "Its JSON Schema `const` link is unsupported by the research: research.json's 27 `sources` name only JSON Schema's object and enum pages, and no claim of research.json rests on `const` (a field's fixed values are checked by json-schema-enum), so no rule or part of the topic should cite it as a source. The object page is carried in References and by pf-format-checks-tool-enforced (json-schema-required, json-schema-no-additional-properties).",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "JSON Schema's object page is kept in References, but the `const` page is lost: no rule or part of this artifact carries `const` (enum stands in its place).",
-        "pin": "bb427bf0d603d76c6fcef20835bedb79174aee26995c6316d6798eba24f176e8"
+        "verdict": "pass",
+        "note": "True: research.json's sources name only JSON Schema's object and enum pages and no claim rests on const; the object page is in References and pf-format-checks-tool-enforced.",
+        "pin": "baa18b656481c41be4bc4cfb4f5f1faf4bef40166fc8507d91ddad00785cef79"
       }
     },
     {
@@ -1710,13 +1729,14 @@
       "reason": "Its \"Building effective agents\" link is unsupported by the research: research.json's 27 `sources` do not name https://www.anthropic.com/engineering/building-effective-agents and no claim of research.json rests on it (the base's evaluator-optimizer claim is not among research.json's claims; standard-roled-parts now rests on skills-progressive-disclosure, skills-metadata-at-startup and claude-md-skills-load-on-demand), so no rule or part of the topic should cite it as a source. \"Effective context engineering for AI agents\" is carried in References.",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Effective context engineering is kept in References, but Building effective agents is lost: no rule or part of this artifact carries it.",
-        "pin": "458f0d18c63debe3ad7aafe18e14e286038ed8ceddffeee7bee9a6cdcfc334f5"
+        "verdict": "pass",
+        "note": "True: Building effective agents is not among research.json's sources and no claim rests on it; Effective context engineering is in References.",
+        "pin": "51d73a4db0f79a7620546701bb10b2b825905f2f0b0773c7f6a26afa1998af2d"
       }
     }
   ],
   "retargets": [
-    "**pf-no-copied-conventions**: A principle SHOULD NOT copy in common style conventions the agent already knows or a linter can check. (claim: cursor-use-a-linter)"
+    "**pf-no-copied-conventions**: A principle SHOULD NOT copy in common style conventions the agent already knows or a linter can check. (claim: cursor-use-a-linter)",
+    "Each bullet was read for being specific yet usable as a heuristic and for being a full sentence, the list for its length and shape, and the order for the most important bullets first"
   ]
 }
