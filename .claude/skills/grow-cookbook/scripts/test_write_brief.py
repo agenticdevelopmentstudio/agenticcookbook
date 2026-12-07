@@ -334,6 +334,25 @@ def test_a_draft_with_nothing_missing_passes_and_writes_nothing(tmp_path, capsys
     assert wb.main(["draft-lossless", str(tdir), "--report", str(tmp_path / "bad.json")]) == 5
 
 
+def test_append_refuses_a_round_once_the_topic_stopped(tmp_path):
+    # f5: under the cap (5), but the extra round failed: no round 4.
+    repo, tdir = _topic(tmp_path)
+    wb.write(tdir, str(repo), PY, ARTIFACT, kind="existing", today="2026-11-16")
+    _round(tdir, "## Findings\n\n## Lint\n\nlint: clean\n\nverdict: pass\n", "draft 1\n")
+    wb.append(tdir)
+    (tdir / "lossless-1.md").write_text("# Lossless failure\n\n## Findings\n\n- Lost sentence: \"a\"\n")
+    _round(tdir, "## Findings\n\n- new MAY\n\n## Rulings\n\n- L1.1: fixed\n\n## Lint\n\nlint: clean\n\n"
+           "verdict: fail\n", "draft 2\n")
+    wb.append(tdir)
+    _round(tdir, "## Findings\n\n## Rulings\n\n- R2.1: open — still\n\n## Lint\n\nlint: clean\n\n"
+           "verdict: fail\n", "draft 3\n")
+    wb.append(tdir)
+    _round(tdir, "## Findings\n\n## Lint\n\nlint: clean\n\nverdict: fail\n", "draft 4\n")
+    with pytest.raises(wb.TooManyRounds, match="stopped"):
+        wb.append(tdir)
+    assert not (tdir / "review-4.md").exists()
+
+
 def test_a_topic_grown_again_starts_its_lossless_accounting_afresh(tmp_path):
     # f2: the last run's lossless.json, committed with the artifact, names an
     # old base; round 1's `write` moves it aside so the author starts anew.

@@ -286,6 +286,26 @@ def test_a_failed_extra_round_stops_the_topic(tmp_path):
     assert rf.to_owner(tmp_path)["added"] == 0
 
 
+def test_a_stop_holds_for_any_later_round(tmp_path):
+    # f5: a lossless failure after round 1 (cap 3+1+1 = 5); round 2 earns the
+    # extra round, which fails: stop. A round 4 never turns that into owner.
+    (tmp_path / "review-1.md").write_text(review([], "pass"))
+    lossless(tmp_path, 1)
+    (tmp_path / "review-2.md").write_text(review(["the restored rule says MAY"], "fail", ["L1.1: fixed — restored"]))
+    (tmp_path / "review-3.md").write_text(review([], "fail", ["R2.1: open — still MAY"]))
+    assert rf.status(tmp_path)["next"] == "stop"
+    (tmp_path / "review-4.md").write_text(review([], "fail", ["R2.1: open — still MAY"]))
+    status = rf.status(tmp_path)
+    assert (status["next"], status["allowed_rounds"]) == ("stop", 5)
+    assert "after round 3" in status["why"]
+    # A round after a second lossless failure stops too.
+    for stale in ("review-3.md", "review-4.md"):
+        (tmp_path / stale).unlink()
+    lossless(tmp_path, 2)
+    (tmp_path / "review-3.md").write_text(review([], "pass", ["L2.1: fixed"]))
+    assert (rf.status(tmp_path)["next"], rf.status(tmp_path)["why"]) == ("stop", "a second lossless failure")
+
+
 def test_no_extra_round_while_a_lossless_finding_an_earlier_one_or_a_lint_error_stands(tmp_path):
     # An L finding still open.
     _lossless_round(tmp_path, review(["new"], "fail", ["L3.1: open — still lost"]))

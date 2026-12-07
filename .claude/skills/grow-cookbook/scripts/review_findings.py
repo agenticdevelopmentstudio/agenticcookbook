@@ -54,7 +54,10 @@ opened has earned the extra round. `next` is:
 - `stop` (with `why`) when the round a lossless failure opened fails without
   earning the extra round, when the extra round fails, when a second lossless
   failure comes, or when round `max_rounds` failed with a lint error
-  standing: none of these goes to the owner;
+  standing: none of these goes to the owner. A stop holds: a round reviewed
+  after it (past the lossless rounds) is `stop` too, never `owner` or
+  `integrate`, and write_brief.py `append` refuses a round once `next` is
+  `stop`;
 - `owner` when round `max_rounds` failed with no lint error: its open
   findings go to the owner and the topic proceeds to stage 5.
 
@@ -220,12 +223,17 @@ def status(topic: Path, max_rounds: int = MAX_ROUNDS) -> dict:
             nxt, why = "stop", "a second lossless failure"
         else:
             nxt = "write"
+    elif len(after) > 1:                      # a stop holds: no round after a second failure
+        nxt, why = "stop", "a second lossless failure"
     elif after and n == after[-1] + 1:        # the round a lossless failure opened
         nxt = "integrate" if passed else "write" if extra else "stop"
         why = "" if passed or extra else "the round the lossless failure opened failed"
     elif extra and n == after[-1] + 2:        # the extra round after it
         nxt = "integrate" if passed else "stop"
         why = "" if passed else "the extra round after the lossless round failed"
+    elif after and n > after[-1] + 1 + extra:  # a stop holds: no round past the lossless rounds
+        nxt = "stop"
+        why = f"round {n} came after round {after[-1] + 1 + extra}, the last the lossless failure opened"
     elif not last:
         nxt = "review"
     elif passed:

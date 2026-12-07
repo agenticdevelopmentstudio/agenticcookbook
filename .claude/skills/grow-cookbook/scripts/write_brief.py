@@ -55,7 +55,9 @@ review-N.md (N = the round) and appends `## Round N findings` to the brief:
 each finding with its id (R<N>.<n>) and any new disputes.md lines. The same
 review twice is no new round. A round past the cap is refused (exit 3): after
 round 3 open findings go to the owner (review_findings.py owner). The cap is
-3 plus one round per recorded lossless failure.
+3 plus one round per recorded lossless failure, plus the extra round when
+earned. A round after the topic stopped (review_findings.py status says
+`stop`) is refused too (exit 3), whatever the cap.
 
 `lossless`, run on a hard failure of stage 5's `cookr roles lossless` (its
 JSON output saved to a file), records the failure: each failed account and
@@ -293,7 +295,11 @@ def append(tdir: Path) -> dict:
     if reviews and reviews[-1][1].read_text(encoding="utf-8") == review:
         return {"round": reviews[-1][0], "new": False}
     n = len(reviews) + 1
-    cap = review_findings.allowed_rounds(tdir)
+    before = review_findings.status(tdir)
+    if before["next"] == "stop":
+        raise TooManyRounds(f"round {n} refused: the topic stopped ({before['why']}); "
+                            "see review_findings.py status")
+    cap = before["allowed_rounds"]
     if n > cap:
         raise TooManyRounds(f"round {n} is past {cap}: see review_findings.py status for the "
                             "topic's next step (owner or stop)")
@@ -351,7 +357,11 @@ EXTRA_ROUND = ("This is the extra round after the lossless round: rule only on t
 def review(tdir: Path, repo: str, cookr_py: str, artifact: str, today: str | None = None) -> dict:
     reviews = _saved(tdir, "review")
     n = len(reviews) + 1
-    cap = review_findings.allowed_rounds(tdir)
+    before = review_findings.status(tdir)
+    if before["next"] == "stop":
+        raise TooManyRounds(f"round {n} refused: the topic stopped ({before['why']}); "
+                            "see review_findings.py status")
+    cap = before["allowed_rounds"]
     if n > cap:
         raise TooManyRounds(f"round {n} is past {cap}")
     values = common(repo, cookr_py, today, artifact=artifact, topic=tdir.name, topic_dir=str(tdir),
