@@ -1,30 +1,33 @@
 
-- `identify-dependencies-during-planning`: the dependencies were identified in planning with the other teams, stakeholders and partners, inbound ones included.
-- `map-internal-and-external-dependencies`: each dependency is recorded and marked internal or external.
-- `test-assumed-dependency`: each assumed delivery has an owner verifying it, until it is stated as a dependency with its source and need-by date.
+- `identify-dependencies-during-planning`: the dependencies were identified in planning, jointly with the people who plan and engineer the work and across the teams involved, likely ones included.
+- `map-internal-and-external-dependencies`: every dependency the work waits on is defined, internal and external ones alike.
+- `test-assumed-dependency`: each assumed delivery was tested until it is stated as who delivers what, by which date, for what.
 - `dependency-has-type-and-status`: every dependency has a type, from the team's `dependency-type-vocabulary`, a source, a specification, a timeline and a status.
-- `dependency-owner-agreed-on-both-sides`: each dependency has an agreed owner of its management actions.
-- `dependency-confirmed-by-other-side`: each dependency was communicated to the other side's owner, who confirmed it and tracks it in its own log.
+- `keep-one-source-of-truth-for-a-dependency`: each dependency's data is held in one place, linked by one link type.
+- `dependency-owner-agreed-on-both-sides`: each dependency has one agreed, accountable owner on the side that needs it.
+- `dependency-confirmed-by-other-side`: each dependency's supplier was consulted and agreed to it before the team relied on it.
 - `dependency-has-need-by-date`: each dependency carries a need-by date.
-- `need-by-date-agreed-with-source`: each need-by date was agreed with the dependency's source.
-- `dependency-status-values`: each status comes from the team's `dependency-status-vocabulary`, a short preset list that includes a blocked value.
-- `track-dependency-availability-and-status`: each dependency's status is tracked for its whole life.
-- `review-dependencies-at-regular-points`: the dependencies are reviewed at regular points, at the team's `dependency-review-cadence`.
-- `stale-status-is-a-signal`: a dependency whose status update is overdue is treated as stale, and its status is reconciled before it is relied on again.
-- `include-dependencies-in-status-reports`: dependencies appear in the standard status reports.
-- `report-dependency-changes`: each change to a dependency reached the people it affects.
+- `need-by-date-agreed-with-source`: each need-by date was agreed with the dependency's source as achievable.
+- `dependency-status-values`: each status comes from the team's `dependency-status-vocabulary`.
+- `track-dependency-availability-and-status`: each dependency's progress and status are monitored for its whole life.
+- `review-dependencies-at-regular-points`: the dependencies are reviewed at the team's `dependency-review-cadence`.
+- `stale-status-is-a-signal`: a dependency whose status update is overdue is visibly marked as overdue.
+- `include-dependencies-in-status-reports`: progress reports cover the dependencies' risks, issues and needed decisions.
+- `report-dependency-changes`: each change or delay to a dependency reached those delivering it and those it affects.
+- `close-dependency-when-delivery-accepted`: where used, a dependency was closed only once its input was received and accepted.
 - `flag-at-risk-or-blocked-dependencies`: each blocked or at-risk dependency is visibly flagged.
-- `blocked-dependency-linked-to-affected-work`: each blocked or at-risk dependency is linked to the issues, milestones and deliverables it holds up.
-- `record-blocker-reason`: each blocked dependency's record says why it is blocked.
+- `blocked-dependency-linked-to-affected-work`: each blocked or at-risk dependency is linked to the work and milestones it holds up.
+- `record-blocker-reason`: each blocked dependency's record says briefly why it is blocked.
 - `count-days-dependency-blocked`: where used, each blocked dependency's record counts its days blocked.
 - `keep-resolved-dependency-blockers`: the records of resolved dependency blockers are kept.
-- `analyse-resolved-blockers`: where used, resolved blockers are clustered by cause.
-- `at-risk-dependency-logged-as-risk`: each dependency threatening the project is on the risk log as a risk with a management plan.
-- `at-risk-dependency-reviewed-against-milestones`: each dependency threatening the project is reviewed for its effect on milestones.
-- `escalate-unresolved-blocked-dependency`: each blocked dependency the team could not resolve was escalated through a named forum or by exception, once it reached the team's `blocked-dependency-escalation-threshold`.
+- `analyse-resolved-blockers`: where used, resolved blockers are clustered by cause with their days blocked tallied.
+- `at-risk-dependency-logged-as-risk`: each dependency under uncertainty is a risk with a management plan, on the risk register.
+- `at-risk-dependency-reviewed-against-milestones`: each threat to a dependency was reviewed for its effect on milestones.
+- `escalate-unresolved-blocked-dependency`: each blocked dependency the team could not resolve was escalated once it passed the team's `blocked-dependency-escalation-threshold`.
 - `escalate-when-forecast-to-miss-need-by-date`: each dependency forecast to miss its need-by date was escalated when the forecast showed it, not after the date.
-- `coordinate-directly-with-the-other-team`: where used, the team coordinated directly with the team it depends on.
-- `plan-for-late-dependency-delivery`: the plan does not rely on a delivery before it can be evaluated, and allows for it arriving late, broken or incomplete.
-- `reduce-dependencies-before-tracking`: the teams and their technical architecture are organised to minimise the dependencies between teams.
+- `coordinate-directly-with-the-other-team`: where used, the team coordinated directly with the team it depends on, or through a scout.
+- `define-how-teams-interact-on-a-dependency`: the two teams on each dependency have named how they interact over it.
+- `plan-for-late-dependency-delivery`: the plan allows for a delivery arriving late, broken or incomplete, and relies on it only once it can be evaluated.
+- `reduce-dependencies-before-tracking`: the teams, work components and architecture are organised to minimise the dependencies between teams.
 - `rescope-to-remove-difficult-dependency`: where used, the re-scoping and the dependency it removed are recorded.
 
