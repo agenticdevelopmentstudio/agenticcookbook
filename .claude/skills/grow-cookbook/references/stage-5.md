@@ -106,14 +106,21 @@ Each missing sentence and failed entry becomes an open finding
 carrying a lost sentence into a rule: every word added to the rule must
 be covered by a claim the rule cites (the claim added to its citations,
 at the strength the claims allow); a lost sentence no cited claim can
-cover is disputed in disputes.md instead of added uncovered. The
-`author` prompt says the same. The failure opens one round
-past the 3-round cap, and exactly one round, even when the topic has
-rounds left under the cap: stage 3's next round, then stage 4 as a scoped
-round that rules on each `L` finding, then step 1 again. Then
-`review_findings.py status` decides: `next: integrate` (that round
-passed) runs step 1 again; `next: stop` (that round failed, or a
-second lossless failure) stops the topic. A lossless failure never
+cover is not added uncovered. Each sentence not restored is recorded in
+lossless.json in the same turn, with the reason in disputes.md: `moved`
+with `follows` when it left with a routed rule, `moved` with `revised`
+(claim ids named) for a research-backed partial change, or `dropped` with
+claim ids for a removal. The `author` prompt says the same. The failure
+opens one round past the 3-round cap, even when the topic has rounds left
+under the cap: stage 3's next round, then stage 4 as a scoped round that
+rules on each `L` finding, then step 1 again. Then `review_findings.py
+status` decides: `next: integrate` (that round passed) runs step 1 again;
+`next: write` with `extra: true` when that round failed with every `L`
+finding closed, no earlier finding open, no lint error, and only its own
+new findings (on text changed that round) open: one more scoped round on
+just those, then the same choice; `next: stop` (that round failed
+otherwise, the extra round failed, or a second lossless failure) stops
+the topic. A lossless failure never
 goes to the owner.
 
 ## Step 2: cookr validate

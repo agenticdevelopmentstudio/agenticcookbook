@@ -29,14 +29,25 @@ out a narrower case, the narrower carve-out binds. No rule keeps its prior wordi
 When carrying a lost sentence into a rule (a lossless failure in the brief),
 every word added to the rule must be covered by a claim the rule cites (add
 the claim to its citations, at the strength the claims allow); a lost
-sentence no cited claim can cover is disputed in disputes.md instead of added
-uncovered.
+sentence no cited claim can cover is not added uncovered: record it in lossless.json in the same turn and give the reason in disputes.md.
+For each lossless finding not restored, change its lossless.json entry in
+the same turn as its dispute, never leaving it for a review to accept: a
+`moved` entry with `follows` when the sentence left with a rule the routing
+returned or replaced, `revised` for a research-backed partial change, or
+`dropped` naming the claim ids for a removal.
 
 Account for every sentence of the topic's base (the commit in
 {{topic_dir}}/base.txt; a new topic has none). Each one the draft does not
 carry is an entry of {{repo}}/{{artifact}}/lossless.json (create it as
 `{"base": "<that commit>"}` when it does not exist): a `moved` entry,
 `{"sentence", "to": [<rules or parts>]}`, naming what carries it reworded; a
+`moved` entry that also has `"follows": "<rule>"` (a list for several), for
+a sentence part carried by its `to` targets and part gone with a rule the
+routing returned or replaced, the targets and that rule's prior wording
+together saying all it said; a `moved` entry that also has
+`"revised": "<reason>"`, for a research-backed partial change (the targets
+carry the sentence but with a value or scope the research changed), the
+reason naming by id the claims that support the new wording; a
 `follows` entry, `{"sentence", "follows": "<rule>", "reason"}`, for one that
 only restated a rule the routing returned or replaced; or, for a
 deliberate drop, a `dropped` entry, `{"sentence", "reason"}`, whose reason
@@ -45,9 +56,7 @@ process (an earlier run, a changed rule, an answered question) rather than
 a practice; or research claims named by id refute it or leave it
 unsupported and no rule of the topic should carry it; or it rests on a
 source research.json lists as unreadable or unverified. A sentence stating
-a practice the research supports is never dropped: carry it. When a review
-accepts your dispute of a lossless finding, record that sentence as a
-`dropped` entry, its reason the dispute's evidence. Copy each sentence
+a practice the research supports is never dropped: carry it. Copy each sentence
 exactly as the brief's lost-sentence list or the base has it. Keep every entry already in lossless.json, and
 never write a `judged`, `retargeted` or `retargets` field: an independent
 judge rules on each entry later.

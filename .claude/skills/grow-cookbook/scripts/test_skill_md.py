@@ -49,8 +49,8 @@ def test_every_prompt_is_named_with_its_fill_line():
 
 def test_versions_agree():
     m = re.search(r'^version: "([\d.]+)"', SKILL, re.M)
-    assert m and m.group(1) == "1.6.0"
-    assert SKILL.count("v1.6.0") >= 3
+    assert m and m.group(1) == "1.7.0"
+    assert SKILL.count("v1.7.0") >= 3
     assert f"at least {stage_status.MINIMUM}" in SKILL and f"cookr, {stage_status.MINIMUM} or later" in SKILL
 
 
@@ -70,7 +70,13 @@ def test_rulings_are_in_the_procedure():
         ("references/stage-3.md", "cookr roles rename <artifact> --file"),          # 1.5.0: renames
         ("references/stage-5.md", "only thing that goes to the owner"),             # 1.5.0: owner-decides
         ("SKILL.md", "write_brief.py draft-lossless A/topics/<topic>"),  # 1.6.0: lost sentences caught before review
-        ("references/stage-3.md", "Only its `missing` sentences count"),        # 1.6.0
+        ("references/stage-3.md", "`## Lossless entries failed before round"),  # 1.7.0: failed entries before review
+        ("references/stage-3.md", "Neither loop spends a review round"),       # 1.7.0: the round budget
+        ("SKILL.md", "Exit 6 from `draft-lossless`"),                  # 1.7.0: judged before review
+        ("references/stage-3.md", "never once a review accepts it"),           # 1.7.0: recorded in the turn
+        ("references/stage-5.md", "recorded in lossless.json in the same turn"),  # 1.7.0
+        ("references/stage-4.md", "**The extra round.**"),                     # 1.7.0: the stop rule
+        ("SKILL.md", "`extra: true`"),                                 # 1.7.0
         ("references/stage-3.md", "a `dropped` entry"),                         # 1.6.0: a deliberate drop is judged
         ("references/stage-5.md", "`dropped` and unjudged"),                    # 1.6.0
         ("SKILL.md", "writes the accounting"),                         # E
@@ -111,7 +117,7 @@ def test_rulings_are_in_the_procedure():
         ("SKILL.md", "A lossless failure never goes to the owner"),    # fix round 1, ruling 1
         ("SKILL.md", "This is the one place `append` runs"),           # m9
         ("SKILL.md", "`next: stop`"),                                  # ruling 3
-        ("SKILL.md", "A lossless failure gets exactly one round"),     # fix round 2, n3
+        ("SKILL.md", "A lossless failure gets one round"),     # fix round 2, n3
         ("references/stage-4.md", "Lint fails closed"),                             # fix round 2, I3
         ("SKILL.md", "the verdict is `pass` and no lint error stands"),  # fix round 3, n6
         ("references/stage-4.md", "leave the draft unchanged on lint grounds"),     # fix round 3, lint to the author

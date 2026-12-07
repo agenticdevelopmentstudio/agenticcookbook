@@ -1,12 +1,12 @@
 ---
 name: grow-cookbook
-version: "1.6.0"
+version: "1.7.0"
 description: "Add or rewrite cookbook guidelines from research, one area at a time: plan the area, research each topic, write it with cited rules, review, integrate."
 argument-hint: "<plan|research|write|review|integrate> <area> [--workspace <dir>] [--topic <name>]"
 allowed-tools: Read, Glob, Grep, Edit, Write, Agent, Skill, Bash(command -v cookr), Bash(myteams *), Bash(git *), Bash(python3 *), Bash(~/.cache/grow-cookbook/cookr-venv/bin/python *), Bash(date *), Bash(mkdir *), Bash(cat *), Bash(cp *), Bash(mv *), Bash(rm *)
 ---
 
-# Grow Cookbook v1.6.0
+# Grow Cookbook v1.7.0
 
 The procedure for adding to the cookbook: an area is planned, each topic in it
 is researched, written as a roled guideline whose every rule cites its
@@ -49,9 +49,9 @@ runs every script, the devteam's included; a brief naming another venv for it ch
 
 ## Startup
 
-grow-cookbook v1.6.0
+grow-cookbook v1.7.0
 
-If `$ARGUMENTS` is `--version`, respond with exactly `grow-cookbook v1.6.0` and stop.
+If `$ARGUMENTS` is `--version`, respond with exactly `grow-cookbook v1.7.0` and stop.
 
 1. Check `$COOKR_PY`:
    ```
@@ -352,7 +352,7 @@ artifact again, which now holds the failed draft.
    cookr roles lossless <artifact> --base $(cat A/topics/<topic>/base.txt) [--copy <folder>]... --draft > A/topics/<topic>/draft-lossless.json
    $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/write_brief.py draft-lossless A/topics/<topic> --report A/topics/<topic>/draft-lossless.json
    ```
-   Exit 1 from owner_list.py, rule_merges.py or `draft-lossless` (a lost sentence, listed in the brief) sends the draft back to step 4; it never goes to review.
+   Exit 1 from owner_list.py, rule_merges.py or `draft-lossless` (a lost sentence or a failed entry, listed in the brief) sends the draft back to step 4; it never goes to review. Exit 6 from `draft-lossless` (entries unjudged or stale): run the `lossless-judge` prompt (stage 5 step 1.3) on them, then the last two commands again. Neither loop spends a review round.
 8. `cookr roles check <artifact>` must report no finding. **Next:** stage 4.
 
 ## Stage 4: Review each topic
@@ -361,9 +361,9 @@ Review the draft by a fresh agent that wrote none of it, round by round.
 **Before running stage 4, read [references/stage-4.md](references/stage-4.md).**
 
 A topic has **at most 3 review rounds**, plus one for each lossless failure
-stage 5 records. A lossless failure gets exactly one round, whether the topic
-has rounds left under the cap or has spent them: if that round fails, the
-topic stops. Round 1 is a full review; each later round is a scoped
+stage 5 records. A lossless failure gets one round, cap or no cap; if it fails, the
+topic stops, unless every `L` finding closed and only its own new findings stand: then one
+extra scoped round on just those (`extra: true`). Round 1 is a full review; each later round is a scoped
 re-review of what changed.
 
 1. Write the round's review prompt (round 1 `review-full`, later
@@ -383,7 +383,7 @@ re-review of what changed.
    This is the one place `append` runs. `status`'s `next` decides:
    - `next: integrate` (the verdict is `pass` and no lint error stands): on
      to stage 5.
-   - `next: write` (a failed verdict or a lint error, below the cap): route
+   - `next: write` (a failed verdict or a lint error, below the cap, or the extra round): route
      each sibling finding as above, then stage 3's next round for this
      topic, then this stage again.
    - `next: owner` (round 3 failed, no lint error standing): copy every
@@ -401,7 +401,7 @@ re-review of what changed.
      to the owner (a finding it routed to an integrated sibling still does:
      see *What reaches the owner*). Say `why`
      (a lint error standing at round 3, the round a lossless failure opened
-     failing, or a second lossless failure) with the review's `## Lint` or
+     or its extra round failing, or a second lossless failure) with the review's `## Lint` or
      the open findings verbatim.
 
 ## Stage 5: Integrate each topic
@@ -478,7 +478,7 @@ open findings are in `integrate.md`.
 - **The research is fixed after stage 2.** A rule's citations are authoritative; the author never edits research,
   and a rule's name changes only through `cookr roles rename`, which keeps the old name as an alias.
 - **At most 3 review rounds**, plus one per lossless failure; a lossless
-  failure gets exactly one round, under the cap or past it. Round 1 is
+  failure gets one round (and an extra one on its own new findings). Round 1 is
   full, later rounds scoped; after round 3 the open findings go to the owner
   in `integrate.md`, unless a lint error (`review_findings.py` reads `## Lint`'s
   closing `lint: clean|fail <n>` line; a missing one is an error) or a `cookr validate`/`roles check` failure stands, which stops

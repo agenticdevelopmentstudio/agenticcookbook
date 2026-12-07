@@ -23,7 +23,12 @@ and a round with a lint error is no pass, whatever its verdict line says.
 A lossless hard failure in stage 5 is recorded by `write_brief.py lossless`
 as `lossless-<N>.md` (N the review rounds so far): its `## Findings` get ids
 `L<N>.<n>` and are open, for the next scoped review to rule on, like any
-finding. Each lossless failure opens one round past the cap.
+finding. Each lossless failure opens one round past the cap. When the round
+it opened fails with every L finding closed, no finding of an earlier round
+open, no lint error, and only that round's own new R findings open (findings
+on the text the author changed that round, which is all a scoped review
+reads), it earns one more scoped round, the extra round (`"extra": true`),
+for those findings alone: `allowed_rounds` counts it.
 
 Older reviews (the 1.3.7 trial's) put positive notes inside `## Findings`
 after a plain line such as "Checked with no finding:" or "Not reported:";
@@ -35,16 +40,21 @@ saves each round's review.md as review-N.md). A finding is open until a later ro
 `fixed`, `disputed-accepted` or `routed`; the latest round's own findings are open.
 Prints JSON {"rounds", "max_rounds", "allowed_rounds", "verdict",
 "lint_errors", "lossless": [N...], "open": [{"id", "text", "history"}],
-"next", "why"}. `next` is:
+"next", "why", "extra"}; `extra` is true once the round a lossless failure
+opened has earned the extra round. `next` is:
 - `review` before any round;
 - `write` after a lossless failure that has had no round yet (the author
   fixes it, then a scoped re-review), or after a failed round below the cap
   (round N+1: the author fixes or disputes, then a scoped re-review);
 - `integrate` when the last verdict is pass (after a lossless round, stage 5
   runs its check again);
-- `stop` (with `why`) when the round a lossless failure opened fails, when a
-  second lossless failure comes, or when round `max_rounds` failed with a lint
-  error standing: none of these goes to the owner;
+- `write` with `"extra": true` when the round a lossless failure opened
+  failed but earned the extra round (above): the author fixes or disputes
+  only that round's new findings, then one scoped re-review;
+- `stop` (with `why`) when the round a lossless failure opened fails without
+  earning the extra round, when the extra round fails, when a second lossless
+  failure comes, or when round `max_rounds` failed with a lint error
+  standing: none of these goes to the owner;
 - `owner` when round `max_rounds` failed with no lint error: its open
   findings go to the owner and the topic proceeds to stage 5.
 
@@ -159,14 +169,27 @@ def lossless(topic: Path) -> list[dict]:
 
 
 def allowed_rounds(topic: Path, max_rounds: int = MAX_ROUNDS) -> int:
-    """The cap, plus one round per recorded lossless failure."""
-    return max_rounds + len(lossless(topic))
+    """The cap, plus one round per recorded lossless failure, plus the extra
+    round when the round a lossless failure opened earned it (`status`)."""
+    return status(topic, max_rounds)["allowed_rounds"]
+
+
+def _earns_extra(review: dict, open_: dict[str, dict]) -> bool:
+    """Whether the round a lossless failure opened, `review`, earns the extra
+    round: it failed with no lint error, every L finding is closed, no finding
+    of an earlier round is open, and its own new R findings are (some open)."""
+    if review["lint_errors"] or review["verdict"] == "pass":
+        return False
+    own = f"R{review['round']}."
+    return bool(open_) and all(fid.startswith(own) for fid in open_)
 
 
 def status(topic: Path, max_rounds: int = MAX_ROUNDS) -> dict:
     reviews = rounds(topic)
     losses = lossless(topic)
     open_: dict[str, dict] = {}
+    after = [l["round"] for l in losses]
+    extra = False
     for loss in (l for l in losses if l["round"] == 0):
         for f in loss["findings"]:
             open_[f["id"]] = {**f, "history": ["lossless failure before round 1"]}
@@ -182,12 +205,13 @@ def status(topic: Path, max_rounds: int = MAX_ROUNDS) -> dict:
         for loss in (l for l in losses if l["round"] == review["round"]):
             for f in loss["findings"]:
                 open_[f["id"]] = {**f, "history": [f"lossless failure after round {review['round']}"]}
+        if len(after) == 1 and review["round"] == after[0] + 1:
+            extra = _earns_extra(review, open_)
     last = reviews[-1] if reviews else None
     verdict = last["verdict"] if last else None
     lint = last["lint_errors"] if last else []
     passed = verdict == "pass" and not lint
     n = len(reviews)
-    after = [l["round"] for l in losses]
     why = ""
     if after and after[-1] == n:              # a lossless failure awaits its round
         if len(after) > 1:
@@ -195,8 +219,11 @@ def status(topic: Path, max_rounds: int = MAX_ROUNDS) -> dict:
         else:
             nxt = "write"
     elif after and n == after[-1] + 1:        # the round a lossless failure opened
+        nxt = "integrate" if passed else "write" if extra else "stop"
+        why = "" if passed or extra else "the round the lossless failure opened failed"
+    elif extra and n == after[-1] + 2:        # the extra round after it
         nxt = "integrate" if passed else "stop"
-        why = "" if passed else "the round the lossless failure opened failed"
+        why = "" if passed else "the extra round after the lossless round failed"
     elif not last:
         nxt = "review"
     elif passed:
@@ -205,9 +232,9 @@ def status(topic: Path, max_rounds: int = MAX_ROUNDS) -> dict:
         nxt, why = ("stop", "a lint error stands at the round cap") if lint else ("owner", "")
     else:
         nxt = "write"
-    return {"rounds": n, "max_rounds": max_rounds, "allowed_rounds": max_rounds + len(losses),
+    return {"rounds": n, "max_rounds": max_rounds, "allowed_rounds": max_rounds + len(losses) + extra,
             "verdict": verdict, "lint_errors": lint, "lossless": after,
-            "open": list(open_.values()), "next": nxt, "why": why}
+            "open": list(open_.values()), "next": nxt, "why": why, "extra": extra}
 
 
 _FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")

@@ -133,7 +133,8 @@ author's next round), a pass or a recorded lossless failure's round passed
 owes "integrate", a failed third round owes "integrate" with its open
 findings listed in `owner` for integrate.md's "## For the owner"
 (review_findings.py owner), and a lint error standing at the cap, a failed
-round that a lossless failure opened, or a second lossless failure is "stop",
+round that a lossless failure opened (unless it earned the extra round, which
+owes "write"), a failed extra round, or a second lossless failure is "stop",
 with `why`: it never goes to the owner. A lossless failure recorded by
 write_brief.py lossless owes "write". A review.md not yet counted owes
 "review" (stage 4's count step).

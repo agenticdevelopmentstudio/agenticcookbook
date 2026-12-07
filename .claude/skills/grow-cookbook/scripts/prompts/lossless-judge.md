@@ -7,6 +7,8 @@ sentence of the old text (at commit {{base}}) to the rules or parts that now
 carry it; each `obsolete` entry names a sentence dropped, with the reason;
 each `follows` entry names a sentence that left with one or more rules the
 research returned or replaced (`follows`, a name or a list), with the reason;
+a `moved` entry may also carry `follows` (part of it left with those rules)
+or `revised` (a research-backed partial change, its reason naming claims);
 each `dropped` entry names a sentence of the topic's own base the author
 removed on purpose, with the reason, which must name its evidence.
 Run cookr exactly as `{{cookr}} <command>`.
@@ -29,7 +31,14 @@ or obsolete, follows or dropped and unjudged (or stale):
    `follows`, the sentence passes when its `to` targets and the prior quotes
    of the rules it follows (`--pin-for` prints both, as `to` and `prior`)
    together say everything the sentence said; a part of it that neither
-   carries fails it. For a `dropped` entry: `pass` only when its reason
+   carries fails it. For a `moved` entry that carries `revised`: `pass` only
+   when its targets carry everything else the sentence said, at the same
+   or a stronger requirement level with every condition and scope kept, and
+   what they change (a value, a scope, a level) is what the claims the
+   reason names (`--pin-for` prints them as `claims`, id and text) support;
+   `fail` when the targets lose anything the revision does not explain, or
+   when the named claims do not support the new wording; the note says
+   which. For a `dropped` entry: `pass` only when its reason
    names its evidence and that evidence is true, which is one of: the
    sentence describes the guideline's own history or process (an earlier
    run, a changed rule, an answered question) rather than a practice;

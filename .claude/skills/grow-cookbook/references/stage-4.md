@@ -69,5 +69,15 @@ lint-line rule. The same review twice is
 no new round. It refuses a round past the cap (exit 3); `status` then
 says where the topic goes. This is the one place `append` runs.
 `status` prints `{"rounds", "max_rounds", "allowed_rounds", "verdict",
-"lint_errors", "lossless", "open", "next", "why"}` (`stage_status.py`
+"lint_errors", "lossless", "open", "next", "why", "extra"}` (`stage_status.py`
 reports the same `rounds`, `owner` and `next`):
+
+**The extra round.** The round a lossless failure opened gets one more
+scoped round (`extra: true`, counted in `allowed_rounds`) when it failed
+with every `L` finding closed, no finding of an earlier round open, no
+lint error, and only its own new `R` findings open: a scoped review raises
+new findings only on text the author changed that round, so those are
+what restoring the lost sentences broke. The author fixes or disputes just
+those; the next `review-prompt.md` tells the reviewer to rule only on
+them and raise nothing new. That round passing goes to stage 5; failing
+stops the topic (`why`: the extra round after the lossless round failed).

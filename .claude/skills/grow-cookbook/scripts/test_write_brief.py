@@ -320,9 +320,11 @@ def test_a_draft_with_nothing_missing_passes_and_writes_nothing(tmp_path, capsys
     repo, tdir = _topic(tmp_path)
     wb.write(tdir, str(repo), PY, ARTIFACT, kind="existing", today="2026-11-16")
     before = (tdir / "write-brief.md").read_text(encoding="utf-8")
-    unjudged = {"failures": [{"sentence": "Gone.", "dropped": "history", "unjudged": True,
-                              "reason": "dropped, and no judged pass"}], "missing": []}
-    (tmp_path / "draft.json").write_text(json.dumps(unjudged), encoding="utf-8")
+    judged = {"failures": [], "missing": [],
+              "moved": [{"sentence": "Kept.", "to": ["rules"], "verbatim": True},
+                        {"sentence": "Said.", "to": ["rules"], "judged": {"verdict": "pass"}}],
+              "follows": [{"sentence": "Left.", "follows": "r", "judged": {"verdict": "pass"}}]}
+    (tmp_path / "draft.json").write_text(json.dumps(judged), encoding="utf-8")
     assert wb.main(["draft-lossless", str(tdir), "--report", str(tmp_path / "draft.json")]) == 0
     assert json.loads(capsys.readouterr().out) == {"round": 1, "missing": 0}
     assert (tdir / "write-brief.md").read_text(encoding="utf-8") == before
@@ -518,7 +520,7 @@ def test_a_lossless_round_author_cites_what_it_adds(tmp_path):
     for text in (author,):
         assert "every word added to the rule must be covered by a claim the rule cites" in text
         assert "add the claim to its citations, at the strength the claims allow" in text
-        assert "disputed in disputes.md instead of added uncovered" in text
+        assert "is not added uncovered: record it in lossless.json in the same turn and give the reason in disputes.md" in text
     repo, tdir = _topic(tmp_path)
     wb.write(tdir, str(repo), PY, ARTIFACT, kind="existing", today="2026-11-16")
     wb.record_lossless(tdir, REPORT)
@@ -526,7 +528,7 @@ def test_a_lossless_round_author_cites_what_it_adds(tmp_path):
                        .split("## Lossless failure after round 0")[1].split())
     assert "every word added to the rule must be covered by a claim the rule cites" in section
     assert "add the claim to its citations, at the strength the claims allow" in section
-    assert "disputed in disputes.md instead of added uncovered" in section
+    assert "is not added uncovered: record it in lossless.json in the same turn and give the reason in disputes.md" in section
 
 
 def test_the_scoped_review_allows_a_routed_ruling():
@@ -793,3 +795,87 @@ def test_the_lossless_judge_names_what_carries_the_missing_content():
     # re-judged like any other; only a second retarget is refused.
     assert "a fresh fail on an entry already `retargeted` is recorded as the hard failure" in text
     assert "so its fail is final" not in text
+
+
+def test_entries_awaiting_the_judge_are_judged_before_review_and_spend_no_round(tmp_path, capsys):
+    # 1.7.0: stage 3 step 7 runs the lossless judge on every unjudged or stale
+    # entry before review (exit 6); the brief is untouched and no round is spent.
+    repo, tdir = _topic(tmp_path)
+    wb.write(tdir, str(repo), PY, ARTIFACT, kind="existing", today="2026-11-16")
+    before = (tdir / "write-brief.md").read_text(encoding="utf-8")
+    report = {"missing": [],
+              "failures": [{"sentence": "Small.", "to": ["rules"], "revised": "c2 says days", "unjudged": True,
+                            "reason": "revised, and no judged pass"},
+                           {"sentence": "Gone.", "dropped": "history", "unjudged": True, "reason": "unjudged"}],
+              "moved": [{"sentence": "Kept.", "to": ["rules"], "verbatim": True},
+                        {"sentence": "Said.", "to": ["rules"]},
+                        {"sentence": "Moved.", "to": ["rules"], "follows": "r", "judged": {"verdict": "pass"},
+                         "stale": True}],
+              "follows": [{"sentence": "Left.", "follows": "r", "judged": {"verdict": "pass"}}],
+              "obsolete": [{"sentence": "Old.", "reason": "x"}]}
+    (tmp_path / "draft.json").write_text(json.dumps(report), encoding="utf-8")
+    assert wb.main(["draft-lossless", str(tdir), "--report", str(tmp_path / "draft.json")]) == 6
+    out = json.loads(capsys.readouterr().out)
+    assert out["round"] == 1
+    assert [e["sentence"] for e in out["judge"]] == ["Small.", "Gone.", "Said.", "Moved.", "Old."]
+    assert (tdir / "write-brief.md").read_text(encoding="utf-8") == before
+    assert not list(tdir.glob("review-*.md"))
+
+
+def test_a_failed_entry_goes_back_to_the_author_before_any_judge(tmp_path, capsys):
+    # A tripwire or judged fail is a step-7 problem: listed in the brief, exit 1.
+    repo, tdir = _topic(tmp_path)
+    wb.write(tdir, str(repo), PY, ARTIFACT, kind="existing", today="2026-11-16")
+    report = {"missing": [],
+              "failures": [{"sentence": "Every index MUST be named.", "to": ["rules"],
+                            "reason": "the requirement level MUST is in none of the targets"},
+                           {"sentence": "Small.", "to": ["rules"], "revised": "c2", "unjudged": True,
+                            "reason": "unjudged"}],
+              "moved": [{"sentence": "Said.", "to": ["rules"]}]}
+    (tmp_path / "draft.json").write_text(json.dumps(report), encoding="utf-8")
+    assert wb.main(["draft-lossless", str(tdir), "--report", str(tmp_path / "draft.json")]) == 1
+    assert "1 lossless entr(y/ies) failed" in capsys.readouterr().err
+    brief = (tdir / "write-brief.md").read_text(encoding="utf-8")
+    section = " ".join(brief.split("## Lossless entries failed before round 1")[1].split())
+    assert "- \"Every index MUST be named.\" (moved to ['rules']): the requirement level MUST" in section
+    assert "Small." not in section and "Said." not in section          # awaiting the judge, not failed
+    assert "change the entry in this same turn" in section and "`revised` naming the claim ids" in section
+    assert "## Lost sentences in the draft" not in brief
+
+
+def test_a_disputed_lossless_finding_is_recorded_in_the_same_turn(tmp_path):
+    # 1.7.0: no "once a review accepts" path: the author records the entry now.
+    repo, tdir = _topic(tmp_path)
+    wb.write(tdir, str(repo), PY, ARTIFACT, kind="existing", today="2026-11-16")
+    wb.record_lossless(tdir, REPORT)
+    brief = " ".join((tdir / "write-brief.md").read_text(encoding="utf-8").split())
+    assert "change its lossless.json entry in this same turn and give the reason in disputes.md" in brief
+    assert "a `moved` entry with `follows` when the sentence left with a rule the routing returned or replaced" in brief
+    assert "a `moved` entry with `revised`" in brief and "a `dropped` entry whose reason names the claim ids" in brief
+    author = " ".join(wb.fill("author", common(artifact=ARTIFACT, topic_dir="/t")).split())
+    assert "When a review accepts your dispute" not in author
+    assert "in the same turn" in author and '"follows": "<rule>"' in author and '"revised"' in author
+    _round(tdir, "## Findings\n\n- wrong\n\nverdict: fail\n")
+    wb.append(tdir)
+    brief = " ".join((tdir / "write-brief.md").read_text(encoding="utf-8").split("## Round 1 findings")[1].split())
+    assert "A disputed lossless finding (an `L` id) is recorded in lossless.json in the same turn" in brief
+
+
+def test_the_extra_round_after_the_lossless_round_rules_only_on_its_findings(tmp_path):
+    repo, tdir = _topic(tmp_path)
+    wb.write(tdir, str(repo), PY, ARTIFACT, kind="existing", today="2026-11-16")
+    for n in (1, 2, 3):
+        _round(tdir, f"## Findings\n\n- wrong {n}\n\n## Lint\n\nlint: clean\n\nverdict: {'pass' if n == 3 else 'fail'}\n",
+               f"draft {n}\n")
+        wb.append(tdir)
+    wb.record_lossless(tdir, {"missing": ["Remove a flag within 30 days."], "failures": []})
+    (tdir / "draft.md").write_text("restored\n", encoding="utf-8")
+    wb.review(tdir, str(repo), PY, ARTIFACT, today="2026-11-16")
+    _round(tdir, "## Findings\n\n- the restored rule says MAY\n\n## Rulings\n\n- R1.1: fixed\n- R2.1: fixed\n- R3.1: fixed\n"
+                 "- L3.1: fixed\n\n## Lint\n\nlint: clean\n\nverdict: fail\n", "restored\n")
+    assert wb.append(tdir)["round"] == 4
+    (tdir / "draft.md").write_text("restored, MUST\n", encoding="utf-8")
+    fifth = wb.review(tdir, str(repo), PY, ARTIFACT, today="2026-11-16")
+    text = " ".join(fifth["prompt"].read_text().split())
+    assert fifth["round"] == 5 and "round 5 of at most 5" in text and "- R4.1: the restored rule says MAY" in text
+    assert "This is the extra round after the lossless round: rule only on the findings listed above." in text

@@ -153,17 +153,23 @@ no owner list and no other topic.
 The author accounts for every sentence of the topic's base (at
 `base.txt`): the draft carries it, or the author records it in
 `<repo>/<artifact>/lossless.json` (`{"base": "<base>", ...}`): a `moved`
-entry naming the rules or parts that carry it reworded, a `follows` entry
-for a sentence that left with a rule the research returned or replaced,
-or, for a deliberate drop, a `dropped` entry, `{"sentence", "reason"}`,
+entry naming the rules or parts that carry it reworded (with `follows`
+when part of it left with a rule the routing returned or replaced, the
+targets and that rule's prior wording carrying it together, or with
+`revised`, its reason naming the claim ids, for a research-backed partial
+change), a `follows` entry for a sentence that left with a rule the
+research returned or replaced, or, for a deliberate drop, a `dropped` entry, `{"sentence", "reason"}`,
 whose reason names its evidence: the sentence describes the guideline's
 own history or process rather than a practice, or research claims named
 by id refute it or leave it unsupported, or it rests on a source
-research.json lists as unreadable or unverified. A dispute of a lossless
-finding that the review accepts is recorded the same way, as a `dropped`
-entry. The author keeps every entry already there and never writes a
-`judged`, `retargeted` or `retargets` field; only stage 5's judge rules,
-and a `dropped` entry passes only on its judged pass.
+research.json lists as unreadable or unverified. A lossless finding the
+author does not restore is recorded in the same turn as its dispute,
+never once a review accepts it: its entry becomes `moved` with `follows`,
+`moved` with `revised`, or `dropped` naming claim ids, with the reason in
+disputes.md. The author keeps every entry already there and never writes a
+`judged`, `retargeted` or `retargets` field; only the lossless judge
+rules (step 7, then stage 5), and a `dropped` or `revised` entry passes
+only on its judged pass.
 
 ## Step 5: The draft into the source folder
 
@@ -254,12 +260,23 @@ Once both pass, catch lost sentences before review: save the output of
 `cookr roles lossless <artifact> --base <base> [--copy <folder>]... --draft`
 (the topic's `fold` copies, as in stage 5) to
 `A/topics/<topic>/draft-lossless.json`, whatever its exit code, and run
-`write_brief.py draft-lossless` on it. Only its `missing` sentences count:
-a base sentence in the draft nowhere that no entry accounts for. Each is
-listed in the brief under `## Lost sentences in the draft before round
-<N>`, by the script, never by hand (a second trip replaces that section),
-and the script exits 1, which sends the draft back to step 4 like a step-7
-problem. An unjudged, stale or failed entry is not missing: it waits for
-stage 5's judge, so a `dropped` entry goes to review unjudged. A report
-with no `missing` list (cookr exited 2) is refused, exit 5: fix the cause
-and run both again.
+`write_brief.py draft-lossless` on it:
+- each `missing` sentence (a base sentence in the draft nowhere that no
+  entry accounts for) is listed in the brief under `## Lost sentences in
+  the draft before round <N>`, and each failed entry (a tripwire, an
+  unrouted `follows`, a judged fail) under `## Lossless entries failed
+  before round <N>`, by the script, never by hand (a second trip replaces
+  each section); it exits 1, which sends the draft back to step 4 like a
+  step-7 problem;
+- with none of those, it prints `{"round", "judge": [...]}`, every entry
+  not verbatim with no judged pass or a stale one, and exits 6: dispatch
+  the `lossless-judge` prompt as stage 5 step 1.3 does, with this run's
+  output as `last_run`, then run `--draft` and `draft-lossless` again. A
+  judged fail comes back on that run as a failed entry (exit 1);
+- exit 0: on to step 8.
+
+**The round budget.** Neither loop spends a review round: rounds are
+counted only by stage 4's `append`, so the draft goes back to step 4, and
+the judge runs, as often as step 7 needs before the round's review. A
+report with no `missing` list (cookr exited 2) is refused, exit 5: fix the
+cause and run both again.

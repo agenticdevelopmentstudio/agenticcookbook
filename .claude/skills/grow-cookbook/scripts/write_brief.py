@@ -58,19 +58,30 @@ JSON output saved to a file), records the failure: each failed account and
 each missing sentence becomes a finding `L<N>.<n>` (N the review rounds so
 far) in <topic-dir>/lossless-<N>.md, and the brief gets `## Lossless failure
 after round N` listing them. The failure opens one round past the cap: the
-author fixes it, and the next scoped review, which lists it among the open
-findings, rules on it. Run twice on the same report it changes nothing; a
-report with no failure is refused (exit 1).
+author restores each sentence, or records it in lossless.json in the same
+turn (a `moved` entry with `follows`, a `revised` one naming claims, or a
+`dropped` one naming claims) with the reason in disputes.md, and the next
+scoped review, which lists it among the open findings, rules on it. Run twice
+on the same report it changes nothing; a report with no failure is refused
+(exit 1).
 
 `draft-lossless`, run in stage 3 after the step-7 checks pass, on the JSON
 output of `cookr roles lossless <artifact> --base <base> --draft`, catches
-lost sentences before review: each `missing` sentence (a base sentence in
-the draft nowhere that no entry accounts for) is listed in the brief under
-`## Lost sentences in the draft before round N` (N the next review round),
-replacing that section's earlier copy, and it exits 1, which sends the draft
-back to the author. Only `missing` counts: unjudged, stale or failed entries
-are stage 5's. With nothing missing it writes nothing and exits 0; a report
-with no `missing` list is refused (exit 5).
+lost sentences and failed accounts before review:
+- each `missing` sentence (a base sentence in the draft nowhere that no
+  entry accounts for) is listed in the brief under `## Lost sentences in the
+  draft before round N` (N the next review round), and each failed entry
+  (a tripwire, an unrouted `follows`, a judged fail; not one only awaiting
+  its judge) under `## Lossless entries failed before round N`, each
+  replacing that section's earlier copy; it exits 1, which sends the draft
+  back to the author;
+- with none of those, each entry not verbatim that has no judged pass, or a
+  stale one, is printed as `{"round", "judge": [...]}` and it exits 6: the
+  orchestrator runs the lossless judge on them, then `--draft` and
+  `draft-lossless` again;
+- with nothing left it writes nothing and exits 0.
+None of this spends a review round. A report with no `missing` list is
+refused (exit 5).
 
 `review` writes <topic-dir>/review-prompt.md for the next round: round 1 the
 full review, from round 2 the scoped re-review, given the earlier review-N.md
@@ -267,7 +278,8 @@ def append(tdir: Path) -> dict:
     brief = brief_path.read_text(encoding="utf-8") if brief_path.exists() else ""
     out = [f"## Round {n} findings", "",
            f"Verdict: {parsed['verdict']}. Fix each finding, or dispute it in disputes.md "
-           "(`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.", ""]
+           "(`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed. "
+           + LOSSLESS_DISPUTE, ""]
     out += [f"- {f['id']}: " + f["text"].replace("\n", "\n  ") for f in parsed["findings"]] or ["none"]
     out += _lint_for_author(parsed["lint"])
     disputes = tdir / "disputes.md"
@@ -305,6 +317,10 @@ LINT_RULE = ("Round {n}'s review did not end `## Lint` with the lint line. End `
              "only that line, and a missing or malformed one fails the round.")
 
 
+EXTRA_ROUND = ("This is the extra round after the lossless round: rule only on the findings listed "
+               "above. Raise no new finding, not even on text the diff shows changed.")
+
+
 def review(tdir: Path, repo: str, cookr_py: str, artifact: str, today: str | None = None) -> dict:
     reviews = _saved(tdir, "review")
     n = len(reviews) + 1
@@ -325,6 +341,8 @@ def review(tdir: Path, repo: str, cookr_py: str, artifact: str, today: str | Non
         diff.write_text("".join(difflib.unified_diff(old, new, f"draft-{n - 1}.md", "draft.md")), encoding="utf-8")
         status = review_findings.status(tdir)
         opened = "\n".join(f"- {f['id']}: " + f["text"].replace("\n", "\n  ") for f in status["open"]) or "none"
+        if status["extra"] and n == status["lossless"][-1] + 2:
+            opened += "\n\n" + EXTRA_ROUND
         last = review_findings.parse(reviews[-1][1].read_text(encoding="utf-8"), n - 1)["lint"]
         rule = "" if last["state"] in ("clean", "fail") else "\n" + LINT_RULE.format(n=n - 1) + "\n"
         text = fill("review-scoped", {**values, "round": str(n), "diff": str(diff), "open": opened,
@@ -337,10 +355,17 @@ def review(tdir: Path, repo: str, cookr_py: str, artifact: str, today: str | Non
     return result
 
 
+LOSSLESS_DISPUTE = ("A disputed lossless finding (an `L` id) is recorded in lossless.json in the "
+                    "same turn, never left for a review to accept: a `moved` entry with `follows` "
+                    "when the sentence left with a rule the routing returned or replaced, a `moved` "
+                    "entry with `revised` (its reason naming the claim ids that support the new "
+                    "wording) for a research-backed partial change, or a `dropped` entry whose "
+                    "reason names the claim ids for a removal.")
 LOSSLESS_CITES = ("When carrying a lost sentence into a rule, every word added to the rule must be "
                   "covered by a claim the rule cites (add the claim to its citations, at the strength "
-                  "the claims allow); a lost sentence no cited claim can cover is disputed in "
-                  "disputes.md instead of added uncovered.")
+                  "the claims allow); a lost sentence no cited claim can cover is not added "
+                  "uncovered: record it in lossless.json in the same turn and give the reason in "
+                  "disputes.md.")
 
 
 class NoFailure(ValueError):
@@ -370,7 +395,9 @@ def record_lossless(tdir: Path, report: dict) -> dict:
     if head in brief:
         brief = brief[: brief.index(head)].rstrip("\n")
     out = [head, "", "Nothing the topic held may be lost. Restore each sentence below in the draft, "
-           "or dispute it in disputes.md; the next review rules on each.", "", LOSSLESS_CITES, ""]
+           "or, for each not restored, change its lossless.json entry in this same turn and give the "
+           "reason in disputes.md; the next review rules on each.", "", LOSSLESS_DISPUTE, "",
+           LOSSLESS_CITES, ""]
     out += [f"- {f['id']}: {f['text']}" for f in parsed["findings"]]
     brief_path.write_text(brief.rstrip("\n") + "\n\n" + "\n".join(out) + "\n", encoding="utf-8")
     return {"round": n, "new": True, "findings": len(items), "file": str(path)}
@@ -382,14 +409,45 @@ class LostInDraft(RuntimeError):
 
 DRAFT_LOST = ("Each sentence below was in the topic at the base and is in the draft nowhere, and "
               "lossless.json accounts for none of them. Account for every one before the draft goes "
-              "to review: carry it into a rule or part, or record it in lossless.json (a `moved` or "
-              "`follows` entry, or, for a deliberate drop, a `dropped` entry whose reason names its "
-              "evidence).")
+              "to review: carry it into a rule or part, or record it in lossless.json in this same "
+              "turn (a `moved` entry, with `follows` when it left with a rule the routing returned "
+              "or replaced, or with `revised` naming the claim ids for a research-backed partial "
+              "change; a `follows` entry; or, for a deliberate drop, a `dropped` entry whose reason "
+              "names its evidence), with the reason in disputes.md.")
+DRAFT_FAILED = ("Each lossless.json entry below fails before any review. Fix the draft so its targets "
+                "carry the sentence, or change the entry in this same turn (another `to`, `follows` "
+                "for a rule the routing returned or replaced, `revised` naming the claim ids for a "
+                "research-backed partial change, or `dropped` naming the claim ids for a removal), "
+                "with the reason in disputes.md.")
 DRAFT_CITES = ("When carrying a lost sentence into a rule, every word added to the rule must be "
                "covered by a claim the rule cites (add the claim to its citations, at the strength "
-               "the claims allow); a lost sentence no cited claim can cover is a `dropped` entry "
-               "whose reason names the claims that refute it or leave it unsupported, never added "
-               "uncovered.")
+               "the claims allow); a lost sentence no cited claim can cover is never added uncovered: "
+               "it is a `revised` entry naming the claims that support the new wording, or a "
+               "`dropped` entry whose reason names the claims that refute it or leave it "
+               "unsupported.")
+
+
+class JudgeFirst(RuntimeError):
+    """Entries await the lossless judge before review: the orchestrator runs
+    it, then the draft check again."""
+
+    def __init__(self, result: dict):
+        super().__init__(f"{len(result['judge'])} lossless entr(y/ies) unjudged or stale: run the "
+                         "lossless judge on them, then `--draft` and `draft-lossless` again")
+        self.result = result
+
+
+def _awaits_judge(entry: dict) -> bool:
+    """An accounted entry of the draft report still waiting for a judged pass
+    (none, or a stale one); a verbatim move needs none."""
+    return not entry.get("verbatim") and (not entry.get("judged") or bool(entry.get("stale")))
+
+
+def _failed_line(f: dict) -> str:
+    where = (f" (moved to {f['to']})" if f.get("to") else f" (follows {f['follows']})" if f.get("follows")
+             else f" (obsolete: {f['obsolete']})" if f.get("obsolete")
+             else f" (dropped: {f['dropped']})" if f.get("dropped") else "")
+    return f"- \"{f.get('sentence', '')}\"{where}: {f.get('reason', 'failed')}"
 
 
 def _replace_section(brief: str, head: str, section: str) -> str:
@@ -405,27 +463,47 @@ def _replace_section(brief: str, head: str, section: str) -> str:
 
 
 def draft_lossless(tdir: Path, report: dict) -> dict:
-    """Stage 3's check before review: the `missing` sentences of a
-    `cookr roles lossless --draft` report go into the brief under `## Lost
-    sentences in the draft before round <N>` (N the next review round), in
-    place of that section's earlier copy. Only `missing` counts: an unjudged
-    or failed entry is stage 5's. Raises LostInDraft when any is missing."""
+    """Stage 3's check before review, on a `cookr roles lossless --draft`
+    report (N the next review round):
+    - its `missing` sentences go into the brief under `## Lost sentences in
+      the draft before round <N>`, and its failed entries (not those only
+      awaiting a judge) under `## Lossless entries failed before round <N>`,
+      each in place of that section's earlier copy: raises LostInDraft;
+    - else the entries awaiting a judged pass (`_awaits_judge`, and failures
+      marked `unjudged`): raises JudgeFirst, nothing written;
+    - else returns {"round", "missing": 0}."""
     missing = report.get("missing") if isinstance(report, dict) else None
     if not isinstance(missing, list) or not all(isinstance(s, str) for s in missing):
         raise Unreadable("the report is not `cookr roles lossless` JSON output: it has no `missing` list")
     n = len(_saved(tdir, "review")) + 1
-    if not missing:
-        return {"round": n, "missing": 0}
-    head = f"## Lost sentences in the draft before round {n}"
-    section = "\n".join([head, "", DRAFT_LOST, "", DRAFT_CITES, ""]
-                        + [f"- \"{s}\"" for s in missing]) + "\n"
+    failures = [f for f in report.get("failures") or [] if isinstance(f, dict)]
+    failed = [f for f in failures if not f.get("unjudged")]
     brief_path = tdir / "write-brief.md"
     brief = brief_path.read_text(encoding="utf-8") if brief_path.exists() else ""
-    updated = _replace_section(brief, head, section)
-    if updated != brief:
-        brief_path.write_text(updated, encoding="utf-8")
-    raise LostInDraft(f"{len(missing)} base sentence(s) lost in the draft, none accounted for: "
-                      f"listed in {brief_path} under `{head[3:]}`; back to the author (stage 3 step 4)")
+    updated, heads = brief, []
+    if missing:
+        head = f"## Lost sentences in the draft before round {n}"
+        heads.append(head)
+        updated = _replace_section(updated, head, "\n".join([head, "", DRAFT_LOST, "", DRAFT_CITES, ""]
+                                                             + [f"- \"{s}\"" for s in missing]) + "\n")
+    if failed:
+        head = f"## Lossless entries failed before round {n}"
+        heads.append(head)
+        updated = _replace_section(updated, head, "\n".join([head, "", DRAFT_FAILED, "", DRAFT_CITES, ""]
+                                                             + [_failed_line(f) for f in failed]) + "\n")
+    if heads:
+        if updated != brief:
+            brief_path.write_text(updated, encoding="utf-8")
+        raise LostInDraft(f"{len(missing)} base sentence(s) lost in the draft, none accounted for, and "
+                          f"{len(failed)} lossless entr(y/ies) failed: listed in {brief_path} under "
+                          + " and ".join(f"`{h[3:]}`" for h in heads)
+                          + "; back to the author (stage 3 step 4)")
+    judge = [f for f in failures if f.get("unjudged")]
+    for kind in ("moved", "obsolete", "follows", "dropped"):
+        judge += [{**e, "kind": kind} for e in report.get(kind) or [] if isinstance(e, dict) and _awaits_judge(e)]
+    if judge:
+        raise JudgeFirst({"round": n, "judge": judge})
+    return {"round": n, "missing": 0}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -515,6 +593,10 @@ def main(argv: list[str] | None = None) -> int:
     except LostInDraft as e:
         print(f"lost: {e}", file=sys.stderr)
         return 1
+    except JudgeFirst as e:
+        print(json.dumps(e.result))
+        print(f"judge: {e}", file=sys.stderr)
+        return 6
     except TooManyRounds as e:
         print(f"error: {e}", file=sys.stderr)
         return 3

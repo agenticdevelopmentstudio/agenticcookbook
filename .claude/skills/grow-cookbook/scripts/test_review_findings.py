@@ -246,3 +246,54 @@ def test_the_fence_pattern_is_defined_once():
     # 1.4.11, N8: `_FENCE` was defined twice.
     src = (Path(__file__).resolve().parent / "review_findings.py").read_text(encoding="utf-8")
     assert src.count("_FENCE = ") == 1
+
+
+def _lossless_round(tmp_path, round4: str):
+    """Three rounds, round 3 passing; a lossless failure after it; round 4 as given."""
+    for n in (1, 2, 3):
+        (tmp_path / f"review-{n}.md").write_text(review([], "pass" if n == 3 else "fail"))
+    lossless(tmp_path, 3)
+    (tmp_path / "review-4.md").write_text(round4)
+
+
+def test_the_lossless_round_with_only_its_own_new_findings_open_earns_one_extra_round(tmp_path):
+    # Every L finding closed; what stands is new, on text the author changed that round.
+    _lossless_round(tmp_path, review(["the restored rule says MAY"], "fail", ["L3.1: fixed — restored"]))
+    status = rf.status(tmp_path)
+    assert (status["next"], status["extra"], status["why"]) == ("write", True, "")
+    assert status["allowed_rounds"] == 5 == rf.allowed_rounds(tmp_path)
+    assert [f["id"] for f in status["open"]] == ["R4.1"]
+    (tmp_path / "review-5.md").write_text(review([], "pass", ["R4.1: fixed"]))
+    status = rf.status(tmp_path)
+    assert (status["next"], status["open"], status["extra"]) == ("integrate", [], True)
+
+
+def test_a_failed_extra_round_stops_the_topic(tmp_path):
+    _lossless_round(tmp_path, review(["the restored rule says MAY"], "fail", ["L3.1: fixed — restored"]))
+    (tmp_path / "review-5.md").write_text(review([], "fail", ["R4.1: open — still MAY"]))
+    status = rf.status(tmp_path)
+    assert (status["next"], status["why"]) == ("stop", "the extra round after the lossless round failed")
+    (tmp_path / "integrate.md").write_text("# Integrate: t\n\n## For the owner\n\nnone\n")
+    assert rf.to_owner(tmp_path)["added"] == 0
+
+
+def test_no_extra_round_while_a_lossless_finding_an_earlier_one_or_a_lint_error_stands(tmp_path):
+    # An L finding still open.
+    _lossless_round(tmp_path, review(["new"], "fail", ["L3.1: open — still lost"]))
+    assert (rf.status(tmp_path)["next"], rf.status(tmp_path)["extra"]) == ("stop", False)
+    # A lint error.
+    _lossless_round(tmp_path, review(["new"], "fail", ["L3.1: fixed"], lint="[FAIL] L4: x\n\nlint: fail 1"))
+    assert (rf.status(tmp_path)["next"], rf.allowed_rounds(tmp_path)) == ("stop", 4)
+    # No new finding: the failed verdict stands on nothing the extra round could rule on.
+    _lossless_round(tmp_path, review([], "fail", ["L3.1: fixed"]))
+    assert rf.status(tmp_path)["next"] == "stop"
+    # A finding of an earlier round still open.
+    for n in (1, 2):
+        (tmp_path / f"review-{n}.md").write_text(review(["old"] if n == 1 else [], "fail",
+                                                        ["R1.1: open — still"] if n == 2 else []))
+    lossless(tmp_path, 2)
+    (tmp_path / "review-3.md").write_text(review(["new"], "fail", ["R1.1: open", "L2.1: fixed"]))
+    for stale in ("review-4.md", "lossless-3.md"):
+        (tmp_path / stale).unlink(missing_ok=True)
+    status = rf.status(tmp_path)
+    assert (status["next"], status["extra"]) == ("stop", False)
