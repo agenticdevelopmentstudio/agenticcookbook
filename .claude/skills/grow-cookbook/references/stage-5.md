@@ -39,7 +39,11 @@ prior quote, whose rule (by name or alias) now cites research claims, is
    per missing sentence, `{"sentence", "to": [<rule names or parts>]}`,
    naming the rules or
    parts that now carry it, or one `obsolete` entry, `{"sentence",
-   "reason"}`, for a sentence the research made obsolete. Tune the
+   "reason"}`, for a folded copy's sentence the research made obsolete, or
+   one `follows` entry, `{"sentence", "follows": "<rule>", "reason"}`,
+   for a sentence of the topic's own base that only restates a rule this
+   run's research returned or replaced (in the build bar, the reviewer's
+   list, the rationale or the examples), so it left with that rule. Tune the
    targets with `cookr roles lossless <artifact> --base <base>
    [--copy <folder>]... --draft` until no tripwire fails (a sentence's
    words mostly found in its targets). Never judge an entry yourself.
@@ -47,7 +51,8 @@ prior quote, whose rule (by name or alias) now cites research claims, is
 ### Step 1.3: the lossless judge
 
 3. When entries report `reworded, and no judged pass`, or a stale verdict
-   (`stale`: the text it judged has changed), or obsolete and unjudged,
+   (`stale`: the text it judged has changed), or obsolete or follows and
+   unjudged,
    dispatch one fresh Agent (`subagent_type: general-purpose`,
    `model: opus`) that wrote none of the topic, as the lossless judge,
    with the `lossless-judge` prompt:
