@@ -46,60 +46,6 @@
       "reason": "judged fail by independent judge (opus): The step now exports the links and runs the topological-sort check only 'with a topological sort', as one choice of the team's cycle-check-method, so the unconditional instruction is weakened; check-chains-for-cycles and slots.md carry topological sort only as the changeable default, and no rule or part carries it unconditionally (it follows the returned rule check-chains-by-topological-sort)."
     },
     {
-      "sentence": "GAO is written for large government programmes; the rules carry most of its practice at SHOULD, and its schedule risk analysis is a MAY, since few software teams run one.",
-      "to": [
-        "rationale"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: GAO is for large government programmes, most practice at SHOULD, schedule risk analysis at MAY; lost: the reason 'since few software teams run one', which rationale replaces with NASA counting it as one of several sizing methods; no rule or part carries the old reason.",
-        "pin": "fca821dd87b77a045698f89e79bdac0308a976e35b7de1fe4cb891c0ff8f3054"
-      },
-      "reason": "judged fail by independent judge (opus): Kept: GAO is for large government programmes, most practice at SHOULD, schedule risk analysis at MAY; lost: the reason 'since few software teams run one', which rationale replaces with NASA counting it as one of several sizing methods; no rule or part carries the old reason."
-    },
-    {
-      "sentence": "Jira does not stop one being made and Atlassian's advice is to detect it afterwards, while Microsoft Project offers to cancel the action, so a topological sort the team runs itself is the dependable check.",
-      "follows": "check-chains-by-topological-sort",
-      "reason": "judged fail by independent judge (opus): Says more than the prior quote of check-chains-by-topological-sort: the tracker facts that Jira does not stop a cyclic link, Atlassian advises detecting it afterwards and Microsoft Project offers to cancel the action; these are carried by rationale (Jira, Atlassian) and checking-the-chains-and-finding-the-critical-path (Microsoft Project offers to cancel), not by the prior quote.",
-      "routed": {
-        "check-chains-by-topological-sort": "returned"
-      },
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the prior quote of check-chains-by-topological-sort: the tracker facts that Jira does not stop a cyclic link, Atlassian advises detecting it afterwards and Microsoft Project offers to cancel the action; these are carried by rationale (Jira, Atlassian) and checking-the-chains-and-finding-the-critical-path (Microsoft Project offers to cancel), not by the prior quote.",
-        "pin": "a44a02743b197370b507d051db559f0ecef2130aa80ce917fd9af24b5e4215f4"
-      }
-    },
-    {
-      "sentence": "No source makes either a must-hold check.",
-      "follows": "milestone-has-status-and-target-date",
-      "reason": "judged fail by independent judge (opus): Says more than the prior quote of milestone-has-status-and-target-date, which is itself a MUST: it states that no source makes either that rule or blocked-milestone-has-issue-or-concern a must-hold check; rationale carries this ('Three rules are SHOULD or MAY because their sources go no further' and the source reasons after it), the prior quote does not.",
-      "routed": {
-        "milestone-has-status-and-target-date": "replaced"
-      },
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than the prior quote of milestone-has-status-and-target-date, which is itself a MUST: it states that no source makes either that rule or blocked-milestone-has-issue-or-concern a must-hold check; rationale carries this ('Three rules are SHOULD or MAY because their sources go no further' and the source reasons after it), the prior quote does not.",
-        "pin": "1c672ad781afd347671fe6df84e02608c85640696fba69c5b72086d907040824"
-      }
-    },
-    {
-      "sentence": "**critical-chain-is-an-option**: A team MAY schedule by critical chain, which centres on keeping resources at a constant utilisation, instead of by critical path, which centres on the activities. (claim: critical-path-vs-critical-chain)",
-      "to": [
-        "critical-chain-is-an-option"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: critical chain is a MAY alternative to activity-centred critical path, and resource-based; lost: that it centres on keeping resources at a constant utilisation, which critical-chain-is-an-option now replaces with buffers; no rule or part carries constant utilisation (claim critical-path-vs-critical-chain's basis says no source states it).",
-        "pin": "33afb44b1de95d7247b2cf717a857552df1a3ca25760d8487c6082c4c2c288cd"
-      },
-      "reason": "judged fail by independent judge (opus): Kept: critical chain is a MAY alternative to activity-centred critical path, and resource-based; lost: that it centres on keeping resources at a constant utilisation, which critical-chain-is-an-option now replaces with buffers; no rule or part carries constant utilisation (claim critical-path-vs-critical-chain's basis says no source states it)."
-    },
-    {
       "sentence": "A cycle in the dependency chains; no topological-sort check over the exported links; a failed check that does not name its cycle.",
       "to": [
         "what-a-reviewer-looks-for"
@@ -280,8 +226,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Rationale keeps both facts: Linear and GitHub make a milestone date optional and GAO asks for key milestone status; trackers let a blocked item carry a reason without requiring one.",
-        "pin": "5db04e7cb6fc3e7494f17ec3cbca96e5fca737cdfe7d5b6cd9a476fc3050fef3"
+        "note": "Rationale keeps both facts: Linear and GitHub make a milestone's date optional and GAO asks for the status of key milestones, and the trackers let a blocked item carry a reason without requiring one.",
+        "pin": "dae2b7ab43d6c1b0c9c7d7b1ca9255e2330a2da526d8465e1b4ec89967d1d1f1"
       }
     },
     {
@@ -292,8 +238,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Rationale keeps the same three neighbouring guidelines in planning/project-management, now linking project-record-linking.",
-        "pin": "c533531f632b7984cdbe99d3be0fb1951df4a1bc7a62aa4e992f188a23f42b62"
+        "note": "Rationale keeps the same three neighbouring guidelines (dependency-tracking, task-breakdown, project-record-linking, now linked) all in planning/project-management.",
+        "pin": "e23b137f25166ce464c534722a77a10a1cb8cba4d9ba3a7ec96db1656a5a410a"
       }
     },
     {
@@ -883,8 +829,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: claim critical-path-vs-critical-chain's basis says neither source states constant utilisation, and critical-path-vs-critical-chain and critical-chain-uses-buffers support the buffer-based build line that replaces it.",
-        "pin": "99f3f418be59d94a8acdd34265555a0a3f70e963d6c389b91492e62307c48aa4"
+        "note": "True: critical-path-vs-critical-chain's trust basis says neither source states constant utilisation, and critical-path-vs-critical-chain and critical-chain-uses-buffers support the buffer-based build line that now replaces it.",
+        "pin": "0fc84e1da64b5b7abf752fa97a22400ae02a5d67a627e67ade857d1ebbc94a40"
       }
     },
     {
@@ -893,8 +839,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: research.json lists no NetworkX source and no claim rests on it; the longest-path practice itself is kept in checking-the-chains-and-finding-the-critical-path and the example, as claims topological-sort-detects-cycles and cpm-needs-activities-durations-dependencies support.",
-        "pin": "56244ac7c554c8cf3ca8e3c1c857c3c4c933514497dfe0cc4ff010fbebb9cd01"
+        "note": "True: research.json lists no NetworkX source and no claim rests on it; the longest-path practice itself stays in identify-the-critical-path and the example, which computes it from the topological order (claims topological-sort-detects-cycles, cpm-needs-activities-durations-dependencies).",
+        "pin": "81e3230eecd51280ca1035563610135049cd1a43d22ad35e575693f5a39b521a"
       }
     },
     {
@@ -903,8 +849,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: a line of the NetworkX example; research.json lists no NetworkX source, and the example now computes the longest path from the topological order (claims topological-sort-detects-cycles, cpm-needs-activities-durations-dependencies).",
-        "pin": "54f0d6a84b0b8c37875f28862709664740037a6aead80b703d5e51601a0fc680"
+        "note": "True: research.json lists no NetworkX source and no claim rests on it; this line went with the NetworkX example, and the new example computes the longest path from the topological order.",
+        "pin": "f4f47d18e5fbf0d860775b46bd957b43c75f876c42c3956bbdd4b0d46900accc"
       }
     },
     {
@@ -913,8 +859,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: a line of the NetworkX example; research.json lists no NetworkX source, and the example now computes the longest path from the topological order (claims topological-sort-detects-cycles, cpm-needs-activities-durations-dependencies).",
-        "pin": "47a7bbece144a23c829498e1d874143dbf717a90a85f2bc803ccd6a87992c422"
+        "note": "True: research.json lists no NetworkX source and no claim rests on it; this line went with the NetworkX example, and the new example computes the longest path from the topological order.",
+        "pin": "1504a94e614f2aa16d730a0f0dd62ecfa3a908be8e539e70875953f3d5db6a16"
       }
     },
     {
@@ -923,8 +869,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: a line building the NetworkX graph; research.json lists no NetworkX source, and the new example uses the same days map directly in its longest-path loop.",
-        "pin": "7cfea9b8073e1ced30405a6e64c5e12bf7e0abf5893b6b32db0298f99807ebd9"
+        "note": "True: research.json lists no NetworkX source and no claim rests on it; this line built the NetworkX graph, and the new example uses the same days map directly in its longest-path loop.",
+        "pin": "fb36f63f00ea6a9ac11392c12187c0bed07b358ec8f5003f0619b39d27fbdc47"
       }
     },
     {
@@ -933,8 +879,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: a line of the NetworkX example; research.json lists no NetworkX source, and the example now computes the longest path from the topological order (claims topological-sort-detects-cycles, cpm-needs-activities-durations-dependencies).",
-        "pin": "656c2edb31bad1dc9013265017b575af461b6923226d2c770d3821c2e525dbc6"
+        "note": "True: research.json lists no NetworkX source and no claim rests on it; this line went with the NetworkX example, and the new example computes the longest path from the topological order.",
+        "pin": "b1164b3d4f366033f014996714080036a99e0f0ca18ec0eb057aa6ad7172739d"
       }
     },
     {
@@ -943,8 +889,18 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: the NetworkX call is unsupported by any research source; the new example prints the same path ['start', 'api-freeze', 'beta', 'launch'] from its own longest-path loop.",
-        "pin": "974e56de93710807809881b8f56ad328be3097b5bea4afe4619e4461e0a2300f"
+        "note": "True: research.json lists no NetworkX source and no claim rests on it; the new example prints the same path ['start', 'api-freeze', 'beta', 'launch'] from its own longest-path loop.",
+        "pin": "36eb0bb78fef9039bede2976fd69a6f78508551133810fad677cd1e178cab092"
+      }
+    },
+    {
+      "sentence": "GAO is written for large government programmes; the rules carry most of its practice at SHOULD, and its schedule risk analysis is a MAY, since few software teams run one.",
+      "reason": "Research leaves its reason unsupported and no rule should carry it: no claim says how many software teams run a schedule risk analysis; the MAY of size-contingency-by-risk-analysis rests on margin-sizing-methods-vary (NASA counts it as one of several sizing methods) and on schedule-risk-analysis-sizes-contingency, whose basis says the option is supported and the requirement not uniform. The rest of the sentence, GAO written for large programmes with most practice at SHOULD and schedule risk analysis a MAY, is carried in rationale.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim in research.json says how many software teams run a schedule risk analysis, and the MAY rests on margin-sizing-methods-vary and schedule-risk-analysis-sizes-contingency; the rest of the sentence (GAO for large programmes, most practice at SHOULD, risk analysis a MAY) is kept in rationale.",
+        "pin": "192f5dffa2e684baf305e7f6a48668f0fa4a52e54011fb65245c15bd66c65c0c"
       }
     },
     {
@@ -953,8 +909,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: the sentence reports an earlier research round's second check, the guideline's own process, not a practice; research.json's second-check notes touch only jira-flag-impediment and rolling-wave-near-term-detail, cited by no MUST rule (no second-check.md file is in the folder, but research.json records the same).",
-        "pin": "52e32b89e34c0b913cc956e732ff9d1e600aa20a449c53b82995127017b26894"
+        "note": "True: the sentence reports an earlier research round's second check, the guideline's own process, not a practice; research.json's second-check notes touch only jira-flag-impediment and rolling-wave-near-term-detail, cited by no MUST rule (no second-check.md is in the folder, but research.json records the same).",
+        "pin": "2160de90e591bfc9ccc106ce392ee1bbbd44d1765152e5a181559585e4677342"
       }
     },
     {
@@ -964,7 +920,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the sentence closes the earlier round's second-check report, the guideline's own process, not a practice; the claims lowered this round are cited by no MUST rule.",
-        "pin": "1f84784eeaa3ae9feac5392345d21b50f7937aad2d13e3463310f8153e275bda"
+        "pin": "4a2f219d2f42c8c2e21987b165c9914d48816b0e1e60331d16b64a20bfbcf959"
       }
     },
     {
@@ -973,8 +929,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: the sentence records that two rules were held for the owner, the guideline's own process; both are now SHOULD rules citing the named claims, all present in research.json.",
-        "pin": "ea892fad93182319f316d9793497ee608246d755d6db8541c95ab9fa5709acdf"
+        "note": "True: the sentence records that two rules were held for the owner, the guideline's own process; both are now SHOULD rules (explain-every-milestone-date-change, blocked-milestone-has-issue-or-concern) citing the named claims, all present in research.json.",
+        "pin": "b39d38fb567c2ddcbdef3a5479f0dd79266802df32cd5585ed4d7c4b28bdd00a"
       }
     },
     {
@@ -983,8 +939,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: the sentence lists the owner's open questions on the earlier text, the guideline's process; research.json's open_questions is empty, and the one practice it mentions (no hard constraints in the baseline) is carried by no-hard-constraints-in-the-baseline.",
-        "pin": "67878b68be9bc1e7831618e5ccff841e76886783782c7be07c8fbfe5bd62c05e"
+        "note": "True: the sentence lists the owner's open questions on the earlier text, the guideline's process; research.json's open_questions is empty, and the practices it mentions are carried by no-hard-constraints-in-the-baseline and fix-the-date-flex-the-scope.",
+        "pin": "05651bea3acc0e0942751e6c04c3c774ea91460ef14e1b9dc269ce92c2f46517"
       }
     },
     {
@@ -994,7 +950,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: research.json lists no NetworkX source and no claim rests on it; the reference went with the NetworkX example.",
-        "pin": "2e3b48194787d0b27b6c887685c06072ec7f76475ec73702ab11dd7bd932e380"
+        "pin": "c87ca9e384eba5ef8586f034b2af2d1de492567f496799871d5e1278e9076180"
       }
     },
     {
@@ -1004,7 +960,17 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: research.json's sources hold SAFe's Roadmap article but not the PI Planning page, and no claim rests on PI Planning; the Roadmap reference is kept for claim safe-roadmap-commit-near-forecast-far.",
-        "pin": "74c4ef35a7a8b4673854430410029b05462283136c9726a06a4d29af422476c8"
+        "pin": "bfcb056ef34c0cab710b2651ed85dce24e4b0efd523de1ded4cc5e14e2b8ae5c"
+      }
+    },
+    {
+      "sentence": "**critical-chain-is-an-option**: A team MAY schedule by critical chain, which centres on keeping resources at a constant utilisation, instead of by critical path, which centres on the activities. (claim: critical-path-vs-critical-chain)",
+      "reason": "Research leaves it unsupported and no rule should carry it: critical-path-vs-critical-chain's trust basis says neither of its sources states that critical chain keeps resources at a constant utilisation; critical-path-vs-critical-chain and critical-chain-uses-buffers support a resource-based alternative that pools the time taken out of estimates into buffers, which critical-chain-is-an-option now states.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: critical-path-vs-critical-chain's trust basis says neither source states constant utilisation; critical-chain-is-an-option keeps the MAY and the contrast with critical path, now as the buffer-based alternative critical-path-vs-critical-chain and critical-chain-uses-buffers support.",
+        "pin": "e3913331a91fcb3588778ff95288ac3c0255a2151daee89af0cfccadf40b2a1b"
       }
     }
   ],
@@ -1012,7 +978,7 @@
     "verbatim": 0,
     "reworded_judged": 53,
     "reworded_unjudged": 0,
-    "judged_fail": 9,
+    "judged_fail": 5,
     "stale": 0,
     "obsolete_judged": 0,
     "obsolete_unjudged": 0,
@@ -1021,7 +987,7 @@
     "retired": 0,
     "follows_judged": 6,
     "follows_unjudged": 0,
-    "dropped_judged": 13,
+    "dropped_judged": 15,
     "dropped_unjudged": 0
   }
 }
