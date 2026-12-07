@@ -28,15 +28,15 @@
 - `finding-gives-steps-to-reproduce`: each finding whose steps are not obvious gives steps detailed enough for someone else to reproduce it, with any logs, screenshots or recordings.
 - `finding-records-environment`: each finding identifies the test object, its version and its environment.
 - `repeatability-states-retry`: each finding states whether reproduction was tried and with what steps.
-- `occasional-finding-carries-more-information`: each occasional finding carries information beyond its steps, such as other sightings.
+- `occasional-finding-carries-more-information`: each occasional finding carries information beyond its steps, such as other sightings and how often it appeared.
 - `one-problem-per-finding`: no finding reports more than one problem.
-- `finding-is-observed-not-inferred`: each finding rests on observed behaviour, with speculation kept apart and no finding resting on opinion or documentation alone.
+- `finding-is-observed-not-inferred`: each finding rests on observed behaviour, with inference and speculation kept apart and no finding resting on opinion or documentation alone.
 - `finding-states-its-oracle`: each finding whose problem is not obvious names its oracle.
 - `no-vacuous-expected-result`: no finding carries a vacuous or common-knowledge expected result.
 - `oracle-strength-may-be-stated`: where used, each stated oracle strength is given beside its oracle.
-- `check-for-duplicate-before-filing`: where used, the duplicate check was run before the bug was filed.
-- `time-box-puzzling-bug-investigation`: where used, a puzzling bug was taken to a developer after about ten minutes.
-- `clean-session-reports-coverage-and-gaps`: each session report states what was covered and how, what was not covered, and how good the testing was.
+- `check-for-duplicate-before-filing`: where used, the existing bugs were searched for one with a similar title, or the bug was otherwise checked as not already reported, before it was filed.
+- `time-box-puzzling-bug-investigation`: where used, a puzzling bug was investigated for no more than about ten minutes before it was taken to a developer.
+- `clean-session-reports-coverage-and-gaps`: each session report states what was covered and how, what was not tested, how good the testing was, and why that was good enough.
 - `no-anomalies-said-plainly`: each session that found no problem says so explicitly.
 - `finding-can-become-automated-test`: where used, each automated test made from a finding names the finding.
 

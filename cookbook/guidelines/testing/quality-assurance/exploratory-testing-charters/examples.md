@@ -1,14 +1,14 @@
 
 This section is informative; the team settings, charter, finding and report below are illustrations, not a required format.
 
-One team's settings of the two slots:
+One team's settings of the two slots, which the charter below follows:
 
 ```text
 charter-optional-fields: scope, focus areas in priority order, out of scope, planned duration
 session-time-box-length: 60 to 120 minutes
 ```
 
-A charter for that team:
+A charter:
 
 ```text
 Explore the checkout flow
@@ -48,6 +48,7 @@ Covered: cart review and payment entry with saved cards and a slow network profi
 Not covered: the confirmation page on mobile browsers (no device available this session).
 How good: the order total, the highest-priority focus area, was checked on every path
   the charter names.
+Why enough: every path the charter names was run; the one gap is a device, not a path.
 Time: 50 minutes on charter, 10 on opportunity (the order-history page linked from the confirmation).
 New charter noted: explore the order-history page for orders whose cart changed mid-checkout.
 ```
