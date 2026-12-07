@@ -188,3 +188,19 @@ Two or more rules of this guideline that require the same practice are written a
 ## Deduped questions
 
 none
+
+## Round 1 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed. A disputed lossless finding (an `L` id) is recorded in lossless.json in the same turn, never left for a review to accept: a `moved` entry with `follows` when the sentence left with a rule the routing returned or replaced, a `moved` entry with `revised` (its reason naming the claim ids that support the new wording) for a research-backed partial change, or a `dropped` entry whose reason names the claim ids for a removal.
+
+none
+
+Disputes so far (disputes.md):
+
+- lossless moved[1], moved[21], moved[27] ("hours to a couple of days" in the build line, the old break-down rule and the old size rule): not restored, now `revised`. `not-small-enough-is-the-pitfall` (DORA: features take "no more than a few days", and only over a week is too big) is cited by **task-sized-hours-to-a-few-days**, so a couple-of-days bound would forbid what a cited claim allows. `small-tasks-hours-to-days`, `decompose-to-one-day-or-less` and `dora-small-batches` give hours, so the range the claims support together is hours to a few days. The week-or-more limit and the breakdown of too-big items are kept.
+- lossless moved[54] (DORA "hours to a couple of days"): not restored, now `revised`. The rationale gives DORA's figure as its claims state it: `dora-small-batches` (batches completed in hours) and `not-small-enough-is-the-pitfall` (no more than a few days, over a week too big). Spolsky's figure (`small-tasks-hours-to-days`) is still given as hours to a couple of days.
+- lossless moved[16] ("the number the guideline settles on is an open question for the owner"): not restored as open, now `revised`. owner-list.md and routing.md list no split, slot or open question. `small-tasks-hours-to-days`, `decompose-to-one-day-or-less`, `not-small-enough-is-the-pitfall` and `dora-small-batches` together settle hours to a few days, and the rationale says so.
+- lossless moved[18] ("GitLab's DRIs"): not restored, now `revised`. research.json has no source, claim or citation for GitLab or DRIs. Single ownership rests on `single-accountable-owner` and `github-assignees`, and choosing the owner when work begins rests on `assign-when-work-begins` and `pre-assigning-undermines-self-management`.
+- lint suppress-unsupported-confidence (the rationale's "which leaves the owner no open question on it"): kept. The clause is what carries moved[16]'s content past the 80% overlap bar, and it is supported: owner-list.md records no open question, and the cited size claims settle the range.
+- lint named-rules (multi-clause bullets in task-sized-hours-to-a-few-days, backlog-is-kept-ordered and blocked-task-references-blocker): not split. Each bullet requires one practice. The MAY in backlog-is-kept-ordered is the carve-out that `linear-priority-optional` and `backlog-is-ordered` support for an ordered backlog. Review round 3 passed these rules as written.
+- lint citation-fit (`wbs-outcomes-not-actions` on split-into-vertical-slices): kept. The verdict in research.json names that claim as supporting the rule.
