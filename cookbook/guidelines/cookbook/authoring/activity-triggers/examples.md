@@ -10,6 +10,8 @@ triggers:
   - performance-optimization
 ```
 
+When an agent is about to write tests, it queries `writing-tests` and gets the specific testing guidelines tagged with it, instead of all of them. When it is about to call an API, it queries `api-integration` and gets the relevant networking and security guidelines.
+
 An agent that is about to write tests for an API client queries two triggers at once and loads the union:
 
 ```text

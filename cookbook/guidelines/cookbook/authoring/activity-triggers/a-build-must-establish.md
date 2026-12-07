@@ -1,5 +1,5 @@
 
-- `load-by-activity-not-all`: guidelines are the on-demand tier: the agent loads, when they are needed, the guidelines its activity's triggers select, not every guideline.
+- `load-by-activity-not-all`: guidelines are the on-demand tier: guidelines load only when an activity's trigger selects them, and the agent loads the guidelines its activity's triggers select, not every guideline.
 - `filter-only-when-corpus-outgrows-context`: loading the whole corpus instead of filtering is done only when it fits in the prompt.
 - `guideline-declares-activities`: every guideline built declares the activities it serves.
 - `triggers-field-in-meta`: the triggers sit in the guideline's `triggers` frontmatter field.
@@ -11,18 +11,18 @@
 - `log-loaded-guidelines`: the loader can log which guidelines it loaded, when and why.
 - `escalating-checkpoint-pattern`: each later checkpoint runs a broader, slower set of checks than the one before it.
 - `pre-commit-checklist`: the `pre-commit` set is checked before every commit, stays fast, and holds no more rules than `pre-commit-set-size` sets.
-- `pre-pr-audit`: the `pre-pr` set is checked before a change merges.
+- `pre-pr-audit`: the `pre-pr` set is checked before a change merges, as a second stage after the commit check.
 - `check-cost-proportional-to-stakes`: where adopted, a checkpoint's checking grows with the stakes of the action it guards.
-- `canonical-values-only`: every `triggers` value is admitted to the vocabulary, and an uncovered activity was nominated as a candidate instead.
-- `triggers-from-canonical-taxonomy`: one vocabulary is kept by its editor, who reviewed every new or nominated value, first for whether an existing value covers it.
+- `canonical-values-only`: every `triggers` value is admitted to the vocabulary, and every new value was nominated as a candidate where no existing value fit.
+- `triggers-from-canonical-taxonomy`: one vocabulary is kept by its editor; every new value was reviewed by the editor before it was admitted, first for whether an existing value covers it.
 - `few-focused-triggers`: every classified guideline carries a count of triggers within the range `triggers-per-guideline` sets, no more than its most and no fewer than its fewest.
 - `favour-existing-trigger-values`: every activity an existing value covers is tagged with that value, and a new value was nominated only where none covers it.
 - `candidate-values-marked-until-approved`: every candidate value is marked as one and held apart until approved.
 - `canonical-trigger-vocabulary`: the trigger values are kept as a controlled vocabulary, developed and maintained as ISO 25964-1 recommends.
 - `trigger-one-meaning`: no value has more than one meaning.
-- `trigger-single-canonical-label`: no activity has more than one canonical value, and no value more than one canonical label.
+- `trigger-single-canonical-label`: no activity has more than one canonical value, and no value has more than one canonical label.
 - `trigger-values-not-redundant`: every value has an unambiguous, non-redundant definition.
-- `trigger-scope-note-per-value`: every value has a scope note, apart from its definition, saying how its use is limited.
+- `trigger-scope-note-per-value`: every value in the table has a scope note, apart from its definition, saying how its use is limited: when it fires.
 - `overlapping-values-say-which-applies`: values whose scopes overlap each say which one applies.
 - `trigger-values-carry-key-terms`: every value's description names when it applies in the tasks' own words, key words first.
 - `aliases-from-observed-usage`: every value carries alternative labels drawn from the words observed in use.
@@ -31,15 +31,15 @@
 - `significant-changes-in-history-note`: every significant change to a value's meaning, form or scope is in its history note.
 - `administrative-changes-in-change-note`: where change notes are kept, they hold the fine-grained administrative changes.
 - `history-note-records-succession`: where succession is recorded, the history note names the values that preceded or succeeded the value.
-- `rename-dated-in-history-note`: every rename's date is in the value's history note.
-- `rename-keeps-old-value-as-alias`: a renamed value's old name is kept as an alternative label and still resolves to the new one.
+- `rename-dated-in-history-note`: every rename is dated in the value's history note.
+- `rename-keeps-old-value-as-alias`: every rename keeps the old value as an alternative label that still resolves to the new one.
 - `old-value-matched-not-shown`: where an old form is a hidden label, search and validation match it and the vocabulary does not show it.
 - `one-for-one-retag-automatically`: where retagging is automated, a one-for-one change retags every guideline carrying the old value.
-- `retire-assesses-impact`: every modified or retired value's tagged guidelines were looked at before the change.
-- `retired-value-marked-retrieval-only`: every kept retired value is marked for retrieval only, with the date of its status change in its history note.
+- `retire-assesses-impact`: every change or retirement considered the guidelines tagged with the value before it was made.
+- `retired-value-marked-retrieval-only`: every kept retired value is marked for retrieval only, with its dated status change in its history note.
 - `retired-value-points-to-successor`: every superseded value cross-references its successor.
 - `no-delete-without-replacement`: no value was deleted while guidelines still carried it without retagging them under a replacement.
-- `vocabulary-periodic-review`: a policy sets the periodic review, the adding of values and the replacing of obsolete ones.
+- `vocabulary-periodic-review`: a policy sets the periodic review, the adding of values and the replacing of obsolete ones, since the vocabulary is never finished.
 - `review-tests-the-vocabulary`: each periodic review tested and evaluated the vocabulary.
 - `review-flags-overused-and-rare-values`: each periodic review counted the guidelines per value and listed the values outside the policy's thresholds as candidates.
 - `indexing-experiments-expose-vocabulary-problems`: where several people tag the same guidelines, their disagreements are reviewed as vocabulary problems.
