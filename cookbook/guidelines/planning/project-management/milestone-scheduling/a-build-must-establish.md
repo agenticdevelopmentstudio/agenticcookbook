@@ -3,12 +3,12 @@
 - `track-milestone-progress`: each milestone's progress is tracked.
 - `milestone-marks-a-key-event`: each milestone marks a key event or stage and has no duration.
 - `milestone-has-completion-criteria`: each milestone has clear conditions for its completion.
-- `schedule-has-start-and-finish-milestones`: the schedule has a start milestone and a finish milestone.
+- `schedule-has-start-and-finish-milestones`: the schedule has a start milestone and a finish milestone, with no work before the start milestone and all of the scope done before the finish milestone.
 - `work-is-not-a-milestone`: no work is represented as a milestone.
 - `keep-milestones-few`: the milestones are few enough that the activity sequences driving them stay easy to identify.
 - `document-standard-milestones`: where a standard set of milestones is used and documented, each entry has a description, completion criteria, a work-breakdown reference and a deciding authority.
-- `one-place-for-the-target-date`: each target ship date is tracked in one place.
-- `link-milestones-by-logic-not-fixed-dates`: every activity and milestone is joined by logic links, each activity with a predecessor and a successor.
+- `one-place-for-the-target-date`: each target ship date is tracked in one place, and every level of schedule reporting is drawn from that one schedule.
+- `link-milestones-by-logic-not-fixed-dates`: every activity and milestone is joined by logic links, each activity with a predecessor and a successor, and each milestone date is calculated through that logic, not placed by a fixed date.
 - `justify-missing-logic`: every activity missing a predecessor or successor, other than the start and finish milestones, is justified in the schedule documentation.
 - `no-hard-constraints-in-the-baseline`: the baseline and the official status updates carry no hard date constraint.
 - `justify-unavoidable-hard-constraints`: every unavoidable hard date constraint names its controlling outside event in the basis document.

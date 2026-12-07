@@ -88,6 +88,24 @@
   "obsolete": [],
   "moved": [
     {
+      "sentence": "`schedule-has-start-and-finish-milestones`: the schedule has a start milestone and a finish milestone.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`one-place-for-the-target-date`: each target ship date is tracked in one place.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`link-milestones-by-logic-not-fixed-dates`: every activity and milestone is joined by logic links, each activity with a predecessor and a successor.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
       "sentence": "`explain-every-milestone-date-change`: each status update gives the status of the key milestone dates, the finish date included, and explains each change to them.",
       "to": [
         "explain-every-milestone-date-change"
@@ -418,6 +436,12 @@
       ]
     },
     {
+      "sentence": "A changed milestone date, or a salient schedule change, with no explanation or effect stated.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ]
+    },
+    {
       "sentence": "An at-risk or blocked milestone not identified; a blocked milestone with no corresponding issue or concern, or not raised and acted on; an at-risk milestone whose risk is not named.",
       "to": [
         "what-a-reviewer-looks-for"
@@ -519,7 +543,7 @@
   "counts": {
     "verbatim": 0,
     "reworded_judged": 0,
-    "reworded_unjudged": 56,
+    "reworded_unjudged": 60,
     "judged_fail": 0,
     "stale": 0,
     "obsolete_judged": 0,

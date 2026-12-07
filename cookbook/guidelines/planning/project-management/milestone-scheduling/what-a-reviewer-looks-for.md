@@ -13,7 +13,7 @@
 - A schedule left without regular updates, or, where the team chose to track progress more often than it reports it, progress tracked no more often than it is reported.
 - A status update that gives no status for a key milestone, leaves out the target date a milestone has, or leaves a change to one unexplained.
 - No baseline under change control, or forecasts not compared with it, or a significant variance with no root cause or impact found.
-- A changed milestone date, or a salient schedule change, with no explanation or effect stated.
+- A changed milestone date, or a salient schedule change, with no explanation or effect stated; a change made during statusing that is not documented.
 - An at-risk or blocked milestone not identified; a blocked milestone not linked to or flagged with the issue or concern that blocks it, or not raised and acted on; an at-risk milestone whose risk is not named.
 - A forecast given as one firm date with no basis in the team's history or no probability, or a commitment made before the decisions that narrow the estimate.
 

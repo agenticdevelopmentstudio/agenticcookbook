@@ -8,7 +8,7 @@
 - Contingency is explicit, held as separate activities, not made of float, and allocated through change control, and durations carry no padding.
 - Every update is taken against a valid status date, on a regular cadence, and, where the team chose to, progress is tracked more often than it is reported; no incomplete work is left un-progressed before that date.
 - Each status update gives the status of each key milestone and its target date where it has one, the finish date included.
-- A baseline is kept under change control, each forecast is compared with it, each significant variance has its root cause and impact found, and every change to a key milestone date, and every salient schedule change, is explained.
+- A baseline is kept under change control, each forecast is compared with it, each significant variance has its root cause and impact found, every change to a key milestone date is explained, and every change made during statusing is documented and every salient one justified with its effect.
 - Every at-risk or blocked milestone is identified; every blocked one is linked to or flagged with the issue or concern that blocks it and is raised and acted on; every at-risk one names its risk.
 - Forecast dates are drawn from history and carry a probability, and no date is committed before the uncertainty in its estimate has narrowed.
 
