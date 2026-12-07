@@ -2,70 +2,130 @@
 
 ## Findings
 
-none
+- `rules.md` and `a-build-must-establish.md`: this round's lossless edits bring back overlaps that round 1 fixed (R1.1(2) and R1.1(3); review-2 recorded both repeats as removed). Criteria 5 says two rules requiring the same practice are a finding. Every instance: (1) `pre-pr-audit` now says "as a slower second stage after the fast commit build", and its build line says "as a second stage after the commit check". Both repeat `escalating-checkpoint-pattern`, which holds the escalation ("each later checkpoint running a broader, slower set ... the way a two-stage pipeline puts a slower second stage after its fast first stage"), and that rule's build line ("each later checkpoint runs a broader, slower set of checks than the one before it"). The added clause also rests only on `fowler-two-stage-pipeline`, which the second check refuted because its quote does not hold the slower second stage. (2) `triggers-from-canonical-taxonomy` now says the editor "reviews every new or nominated value before it is admitted to the vocabulary", and its build line says "every new value was reviewed by the editor before it was admitted". Both repeat the hold-until-approved practice that R1.1(3) gave to `candidate-values-marked-until-approved` ("held apart from the admitted values until the vocabulary's editors approve it", claim z3919-candidates-not-admitted). Fix: remove "as a slower second stage after the fast commit build" from `pre-pr-audit` and "as a second stage after the commit check" from its build line; `escalating-checkpoint-pattern` already carries L2.47's second stage. Remove "before it is admitted to the vocabulary" from `triggers-from-canonical-taxonomy` and "before it was admitted" from its build line; `candidate-values-marked-until-approved` already carries L2.50's hold until approval.
+- `a-build-must-establish.md`, the `load-by-activity-not-all` line now reads "guidelines load only when an activity's trigger selects them". That says more than the rule: the rule says an agent loads the guidelines its triggers select "not every guideline", and it has no "only". The line also contradicts two other rules of this guideline. `fallback-when-tags-miss` (SHOULD) requires selection by description over all guidelines when the triggers miss. `filter-only-when-corpus-outgrows-context` (MAY) lets a corpus that fits the prompt load whole. A build that keeps either rule would fail this line. The line also repeats itself ("... and the agent loads the guidelines its activity's triggers select"). Fix: scope the "only" to those two rules, for example "apart from the fallback of `fallback-when-tags-miss` and a whole corpus under `filter-only-when-corpus-outgrows-context`, guidelines load only when an activity's trigger selects them, not every guideline", and drop the repeated clause.
+- `rationale.md`, the new text in the `load-by-activity-not-all`, `principles-always-loaded`, `log-loaded-guidelines` entry says more than its claims. Every instance: (1) "the published evaluations the research draws on, Lost in the Middle and Chroma's context-rot report, both find models less reliable as input grows longer". Claim `lost-middle-position-degrades` says only that performance degrades with the *position* of relevant information in long inputs, and the same entry says exactly that one sentence earlier. `lost-middle-more-documents-marginal` reports small gains, not a loss. Only `chroma-context-rot-nonuniform` finds a decline as input grows. (2) "Claude Code finds that a longer instruction file reduces adherence". Claim `cc-memory-size-200` says files over 200 lines "may reduce adherence", and its trust basis says the effect is "stated without a published measurement", so "finds" turns an unmeasured "may" into a finding. Fix: make (1) say that Chroma's report finds performance falling as input grows and that Lost in the Middle finds it sensitive to where the relevant information sits; make (2) say "Claude Code warns that a file over 200 lines may reduce adherence".
 
 ## Checked
 
-- `load-by-activity-not-all` now holds the on-demand-tier practice `trigger-filtered-on-demand` held, carries all ten of the two rules' claims (each exists in research.json, none a `-prior` claim), stays SHOULD, and `trigger-filtered-on-demand` is mapped to it in renames.json and `rule_aliases`; no part still names the old rule.
-- `escalating-checkpoint-pattern` holds only the escalation in breadth from checkpoint to checkpoint; `pre-pr-audit` no longer restates "broader" or "slower second stage", and the rationale says which rule holds which practice.
-- `canonical-values-only` (admitted values only; nominate when none fits), `triggers-from-canonical-taxonomy` (one editor-kept vocabulary; editor decides first whether an existing value or combination covers it, as z3919-editor-reviews-candidates says "term or combination of terms"), `favour-existing-trigger-values` (reuse an existing value) and `candidate-values-marked-until-approved` (marked and held apart) each now hold one practice; the "kept out until approved" and "used nowhere until then" repeats are gone.
-- `trigger-values-not-redundant` now states z3919-unambiguous-definition as given ("must have an unambiguous, non-redundant definition"), at MUST, and no longer duplicates `trigger-single-canonical-label`; `trigger-one-meaning-one-label` is renamed `trigger-one-meaning`, matching z3919-one-meaning, with the old name in renames.json and `rule_aliases`.
-- `canonical-trigger-vocabulary` keeps only the ISO 25964-1 controlled-vocabulary practice, cited to niso-iso25964-retrieval-thesauri, niso-iso25964-skos-compatible and z3919-cv-improves-precision-recall; the single preferred value, definition and scope-note clauses are gone, so no practice stands at both SHOULD and MUST.
-- `retired-value-points-to-successor` cites z3919-retained-term-marked alone, which supports SHOULD; z3919-history-note-succession stays with `history-note-records-succession` (MAY), and the rationale says why.
-- `repeat-runs-for-a-rate` is SHOULD and conditional on non-deterministic selection, matching skill-creator-split-and-repeat as used in `hold-out-part-of-task-set`; `log-loaded-guidelines` is SHOULD scoped to debugging, matching cc-instructionsloaded-log's recommendation; both moved from the MAY line to the SHOULD line of the review bar.
-- `log-loaded-guidelines` dropping cc-hooks-instructionsloaded-observability from its citations leaves the rule (verdict `supported`) in place; that claim still informs the rationale ("observability only ... never a gate"), which matches its quote ("doesn't support blocking or decision control").
-- `favour-existing-trigger-values` no longer requires a stated reason; the build line, review focus and how-to step 2 dropped it, and step 2 keeps only the editor's own first decision, which is `triggers-from-canonical-taxonomy`'s.
-- `few-focused-triggers`, its build line, how-to step 1 and the review focus all require a count within the `triggers-per-guideline` range, its most and its fewest, matching slots.md.
-- The review bar lists every one of the 55 rules once at its stated strength, and the build bar has one line per rule; `cookr roles check` is ok with no findings.
-- Rationale entries for the changed rules name the current rule names and match their claims; frontmatter `summary` (under 160 characters), `tags` and `related` still describe the guideline.
+- Every rule's citations (55 rules) exist in research.json. Each cited claim is named by some verdict, and no rule cites a `-prior` claim. The new citation `skills-bp-metadata-preloaded` on `trigger-values-carry-key-terms` qualifies on all three counts and supports "hosts preload only that text".
+- `fallback-when-tags-miss`'s new "four rule activation modes (always, by description, by file pattern and by mention)" matches `cursor-rule-types`.
+- `trigger-single-canonical-label`'s second MUST ("each trigger value MUST have no more than one canonical label") matches `skos-s14-one-preflabel` and `skos-primer-one-preferred-label`.
+- `retired-value-marked-retrieval-only`'s second MUST (the dated status change) matches `z3919-retained-term-marked` ("the date of its change in status must be recorded").
+- `canonical-values-only` now carries the merged `add-trigger-to-guide-first` (nominate a candidate instead of writing an unlisted value) at SHOULD, as the routing replaced it from z3919-nominate-candidate-term and z3919-candidates-not-admitted. No `-prior` wording or citation returns.
+- `trigger-scope-note-per-value` "(when it fires)", `vocabulary-periodic-review` "never finished" (z3919-continuing-maintenance), `triggers-field-in-meta` and `keep-always-loaded-core-small` ("one host, Codex ... another, Claude Code") and `principles-always-loaded` ("the foundation that applies to every task") each add wording their cited claims support. No rule's strength changed.
+- `intro.md` ("only values admitted to the cookbook's closed trigger vocabulary", "reject unlisted trigger values with tooling") agrees with `canonical-values-only` and `validate-trigger-values-mechanically`.
+- The new Examples paragraph uses `writing-tests` and `api-integration`, which are both rows of the canonical table in `guide/introduction/trigger-guide.md`. That file exists, as the review focus's new parenthesis says, and the new text carries no count.
+- The rewritten build lines (`canonical-values-only`, `trigger-single-canonical-label`, `trigger-scope-note-per-value`, the rename, retire and retired-value lines, and `vocabulary-periodic-review`) each match their rules. The review-focus reorder of the review-policy item changes no meaning.
+- The rationale's new "Copilot has `applyTo`, and Pinecone filters by metadata" (copilot-applyto, pinecone-in-filter) and the closing Z39.19/SKOS list (no examples) match their claims.
+- research.json has no SKOS or Z39.19 claim about an example for each value, no `ev-human-cant-pick-tool`, and no OpenAI file search, IFScale, RAG-MCP, Stack Overflow create-tags, raw skill-creator, advanced-tool-use, IIR-PDF or Z39.19 download/6484 source. The disputes that rest on those absences hold.
+- `cookr roles check` returns ok, with 55 rules and no findings. The review bar lists all 55 rules once each (5 MUST, 42 SHOULD, 8 MAY), and routing, owner-list and renames.json are honoured. Frontmatter `summary` (149 characters), `tags` and `related` still describe the guideline.
 
 ## Rulings
 
-- R1.1: fixed — all five overlaps resolved: `trigger-filtered-on-demand` merged into `load-by-activity-not-all`, `escalating-checkpoint-pattern` cut to the escalation, the four vocabulary-admission rules each hold one practice, `trigger-values-not-redundant` reworded and `trigger-one-meaning-one-label` renamed `trigger-one-meaning` (both renames in renames.json and `rule_aliases`), and `canonical-trigger-vocabulary` stripped to the ISO 25964-1 practice; build lines, review bar, review focus and rationale updated.
-- R1.2: fixed — `retired-value-points-to-successor` cites z3919-retained-term-marked alone; the succession claim stays with `history-note-records-succession`.
-- R1.3: fixed — `repeat-runs-for-a-rate` and `log-loaded-guidelines` raised to SHOULD, scoped as their claims give them, and moved to the SHOULD line of the review bar.
-- R1.4: fixed — the stated-reason requirement is gone from the rule, its build line, the review focus and how-to step 2.
-- R1.5: fixed — the rule, build line, review focus and how-to step 1 all require a count within the `triggers-per-guideline` range.
+- L2.1: disputed-accepted — no claim places the field after `approved-date`. That placement is the cookbook's convention, kept in how-to step 3 and in the rationale, and the `triggers` field itself is kept by `triggers-field-in-meta`.
+- L2.2: fixed — the merged `trigger-filtered-on-demand` content ("guidelines load only when an activity's trigger selects them") is now in `load-by-activity-not-all`'s build line. Its unscoped "only" is a new finding above.
+- L2.3: disputed-accepted — "light checks during active work" comes only from `escalating-checkpoint-pattern-prior`, and a `-prior` claim is never evidence.
+- L2.4: disputed-accepted — no claim covers "once" or "before the pull request is opened". github-required-status-checks gives "before changes merge", which the rule says, and the flagged number is a matcher artifact.
+- L2.5: disputed-accepted — R1.4 removed the stated-reason requirement because no claim states it, and the editor's first decision is in `triggers-from-canonical-taxonomy`.
+- L2.6: disputed-accepted — research.json has no claim asking for an example for each value. The definition and the scope note ("when it fires") are carried.
+- L2.7: disputed-accepted — "no two values share a meaning" is the constraint R1.1(4) gave to `trigger-single-canonical-label`. `trigger-values-not-redundant` states z3919-unambiguous-definition as given.
+- L2.8: disputed-accepted — the routing replaced `canonical-values-only` at SHOULD from z3919-nominate-candidate-term and z3919-candidates-not-admitted, so the old MUST bar cannot return. The review focus now names the canonical table.
+- L2.9: disputed-accepted — the stated reason was removed by R1.4. The editor's review is in `triggers-from-canonical-taxonomy`, and the hold until approval is in `candidate-values-marked-until-approved`.
+- L2.10: disputed-accepted — "an example" has no claim (see L2.6), and every other item is carried by its own rule.
+- L2.11: fixed — the rename, retire, retired-value and no-delete build lines now state each item: the dated rename, the old value kept as an alternative label, the considered change or retirement, the dated status change, and no delete without retagging.
+- L2.12: disputed-accepted — "examples" has no claim and "why no existing value covers it" was removed by R1.4. Step 2 now says "after the editor has reviewed it and it is in the table".
+- L2.13: disputed-accepted — `order-specific-to-general` was returned to its team as unsupported, and criteria 5 says its absence is never a finding.
+- L2.14: disputed-accepted — `triggers-empty-until-classified` was returned to its team as unsupported.
+- L2.15: disputed-accepted — "most specific first" is the returned `order-specific-to-general`. The example list is kept.
+- L2.16: fixed — the intro carries the whole sentence again ("only values admitted to the cookbook's closed trigger vocabulary", "a small always-loaded core").
+- L2.17: fixed — the intro now says to "reject unlisted trigger values with tooling", matching `validate-trigger-values-mechanically`.
+- L2.18: disputed-accepted — `tune-recall-first` was returned to its team as unsupported.
+- L2.19: fixed — the rationale now says every agent host the research covers loads context selectively, which its host claims support.
+- L2.20: fixed — `fallback-when-tags-miss` names Cursor/Grok Build's four activation modes, as `cursor-rule-types` gives them.
+- L2.21: disputed-accepted — OpenAI file search is not a source in research.json. `applyTo` and Pinecone's metadata filter are in the rationale.
+- L2.22: disputed-accepted — IFScale and RAG-MCP are not sources in research.json. The sentence the author added for this finding misstates Lost in the Middle, which is a new finding above.
+- L2.23: disputed-accepted — "examples" has no claim. The rest is in the rationale's closing Z39.19/SKOS sentence.
+- L2.24: disputed-accepted — the routing dropped the unsupported counts and made the stale totals into slots (`pre-commit-set-size`, `triggers-per-guideline`).
+- L2.25: disputed-accepted — "most effective" comes only from a `-prior` claim, and the rationale already says that no source states a proportional-cost rule.
+- L2.26: disputed-accepted — the sentence described the prior text and its open questions, which the routing has settled. It describes the routing, not the guideline.
+- L2.27: disputed-accepted — research.json holds Z39.19 at download/12591, which the references use. The download/6484 URL is not a source.
+- L2.28: disputed-accepted — research.json holds skill-creator at its github.com blob URL, which the references use, and "advanced tool use" is not a source. Contextual Retrieval is kept.
+- L2.29: disputed-accepted — OpenAI File search is not a source. The Pinecone reference is kept.
+- L2.30: disputed-accepted — the create-tags privilege page is not a source. The tagging and tag-synonym sources are kept.
+- L2.31: disputed-accepted — IFScale and RAG-MCP are not sources. Lost in the Middle and Context Rot are referenced.
+- L2.32: disputed-accepted — the yorku PDF is not a source. The IIR chapter 8 pages that research.json holds are referenced.
+- L2.33: disputed-accepted — tool-search documentation is not a source, and the frontmatter references list every host document research.json holds.
+- L2.34: disputed-accepted — "10-20" is an unsupported count that the routing dropped. Loading by activity is carried.
+- L2.35: disputed-accepted — the sentence cited only a `-prior` claim, and its supported part (cc-rules-skills-for-task-specific) is in the rationale.
+- L2.36: fixed — "loading all of them wastes context and dilutes signal" now opens `load-by-activity-not-all`'s reason, backed by ctx-eng-finite-resource and ctx-eng-smallest-high-signal.
+- L2.37: disputed-accepted — lost-middle-more-documents-marginal says "more than 20", and its quote has no 50.
+- L2.38: disputed-accepted — "~12" is an unsupported count. The Examples part now has the `writing-tests` query "instead of all of them".
+- L2.39: disputed-accepted — no claim covers "after `approved-date`", and `triggers-field-in-meta` now names "one agent host's rules" with the replacement claim ids.
+- L2.40: disputed-accepted — "few, universal, load-bearing" stood on a `-prior` claim alone.
+- L2.41: fixed — `principles-always-loaded` now says principles are "the foundation that applies to every task".
+- L2.42: fixed — `keep-always-loaded-core-small` now says "one host, Codex ... and another, Claude Code".
+- L2.43: disputed-accepted — "~12" is unsupported, and the rest is now in the Examples part.
+- L2.44: fixed — the Examples part now has the `api-integration` query that returns the networking and security guidelines.
+- L2.45: disputed-accepted — R1.3(2) raised `log-loaded-guidelines` to SHOULD from cc-instructionsloaded-log, and restoring MAY would put it below its research.
+- L2.46: disputed-accepted — "most effective" and "lightweight guardrails during active work" come only from a `-prior` claim. The staging and both sets are kept.
+- L2.47: disputed-accepted — "once", "before a pull request is opened" and the example checks have no claim, and the second stage is `escalating-checkpoint-pattern`'s. The clause re-added to `pre-pr-audit` for this finding is a new finding above.
+- L2.48: disputed-accepted — R1.4 removed the stated-reason requirement.
+- L2.49: fixed — `canonical-values-only` now says "when no existing trigger value fits, an author nominates a new value as a candidate ... rather than write an unlisted value into a guideline".
+- L2.50: fixed — the editor's review is in `triggers-from-canonical-taxonomy`, and the hold until approval is in `candidate-values-marked-until-approved`. The repeated "before it is admitted" is a new finding above.
+- L2.51: disputed-accepted — no claim covers an example for each value. The ISO 25964-1/SKOS practice, the definition, the scope note and the preferred value are carried.
+- L2.52: fixed — `trigger-single-canonical-label` now states "each trigger value MUST have no more than one canonical label".
+- L2.53: disputed-accepted — the MUST NOT would bring back the overlap with `trigger-single-canonical-label` that R1.1(4) removed.
+- L2.54: disputed-accepted — research.json has no `ev-human-cant-pick-tool`. The rule keeps z3919-scope-note-uses.
+- L2.55: fixed — `trigger-values-carry-key-terms` now says "until a guideline loads, only that text stands for it in matching", and cites skills-bp-metadata-preloaded.
+- L2.56: fixed — `retired-value-marked-retrieval-only` now states the dated status change at MUST, as z3919-retained-term-marked's "must be recorded" supports.
+- L2.57: fixed — `vocabulary-periodic-review` now says "a vocabulary is never finished".
+- L2.58: disputed-accepted — R1.3(1) raised `repeat-runs-for-a-rate` to SHOULD from skill-creator-split-and-repeat.
+- L2.59: fixed — the review focus now flags a value "not in the canonical table in `guide/introduction/trigger-guide.md`".
+- L2.60: disputed-accepted — R1.4 removed the stated reason. A value admitted with no editor's review is still flagged.
+- L2.61: disputed-accepted — the cap of five is the slot `triggers-per-guideline` (R1.5), and so-five-tags-max is one product's cap.
+- L2.62: disputed-accepted — `triggers-guideline-only` was returned to its team as unsupported.
+- L2.63: disputed-accepted — "no example" has no claim, "two values with one meaning" is the R1.1(4) constraint flagged as "an activity with two canonical values", and the "1" is a matcher artifact.
+- L2.64: fixed — the review-policy item now says "a review that did not count each value's guidelines against the policy's thresholds".
 
 ## Lint
 
-/lint-artifact on `cookbook/guidelines/cookbook/authoring/activity-triggers` (guideline, v1.0.1); `cookr validate` passed.
+/lint-artifact on `cookbook/guidelines/cookbook/authoring/activity-triggers` (guideline, v1.0.1); compiled with cookr as instructed, and `cookr validate` passed.
 
 ```
 Type: guideline | Compliance: cookbook/guidelines/cookbook/authoring/guideline-formatting/rules.md
 
-[PASS] FM-01 to FM-03, FM-05 to FM-12: frontmatter present, valid UUID, index entry matches the folder (rdid adc.guideline.cookbook.authoring.activity-triggers), valid semver, MIT license, copyright with year and name, ISO dates, summary, H1 equals title, Change History has rows
+[PASS] FM-01: frontmatter present
+[PASS] FM-02: id is a UUID (1b7b83f9-...)
+[PASS] FM-03: index entry matches folder (guidelines/cookbook/authoring/activity-triggers); cookr validate clean
 [PASS] FM-04: type is guideline
-[PASS] FM-06 / gf-frontmatter-complete: all required fields present (approved-by and approved-date and triggers are also present)
-[PASS] FM-11a: links resolve (cookr validate)
-[PASS] FM-13: no TODO, TBD, FIXME, placeholder or fill-in text
-[PASS] GF-01 / gf-summary-statement: summary directly under the H1, with a scope paragraph and a conformance statement
-[PASS] single-h1, no-skipped-heading-levels: one H1, H2 parts, H3 groups under Rules
-[PASS] guideline-defines-scope, conformance-statement: scope sentence, then "Following this guideline means keeping every MUST rule below and addressing every SHOULD rule"
-[PASS] gf-roled-parts: every part has a role (rules, slots, how-to, examples, review-focus, review-bar, build-bar, rationale, references)
-[PASS] declare-values-left-to-implementer: `triggers-per-guideline` and `pre-commit-set-size` are declared in Slots, each with a range or value
-[PASS] informative-part-says-so: How-to, Examples, Rationale and References parts each open with "This part is informative"
-[PASS] GF-02 / gf-structured-guidance: every rule is a bold-named bullet
-[PASS] GF-03 / gf-rfc-keywords: every rule carries MUST, SHOULD or MAY
-[PASS] gf-named-rules, no-positional-rule-identifiers: unique kebab-case names, and `rule_aliases` keeps the renamed ones resolving
-[PASS] gf-rule-cites-research, gf-research-folder: every rule ends with a claims list, and `research/` exists
-[PASS] references-marked-normative-or-informative: each reference is marked Normative or Informative
-[PASS] gf-change-history, change-history-newest-first, change-history-dates-each-version, change-history-entry-per-version: 1.0.1 and 1.0.0 are both dated, newest first
-[WARN] test-assertion-per-rule: no separate test assertion per rule. The "A complete review must establish" and "A build must establish" parts cover this, but not as a per-rule assertion.
-[WARN] keep-rule-lists-short: the Rules part has groups of 9 to 10 rules (Loading by activity, Defining the vocabulary, Measuring selection). The rule says to keep lists to 7 or fewer where it can.
-[WARN] no-subjective-terms: a few rules use "small", "focused" and "high-signal". Most are bounded by a slot or a number.
-[WARN] rule-has-rationale / conv-rationale-to-references: many rule statements carry an inline "because ..." and examples. Under conv-rationale-to-references those reasons belong in the Rationale part.
-[WARN] one-requirement-per-rule: several rules, such as `load-by-activity-not-all` and `trigger-values-carry-key-terms`, join two or more thoughts.
+[PASS] FM-05: version 1.0.1 is semver
+[PASS] FM-06: required fields present (approved-by/approved-date are the approval stamp and not checked)
+[PASS] FM-07: license MIT
+[PASS] FM-08: copyright "2026 Mike Fullerton"
+[PASS] FM-09: created/modified are ISO dates
+[PASS] FM-10: summary is non-empty
+[PASS] FM-11: H1 "Activity Triggers" matches title
+[PASS] FM-11a: links resolve (cookr validate passed)
+[PASS] FM-12: Change History present, 2 rows
+[PASS] FM-13: no TODO/TBD/FIXME/placeholder text
+[PASS] GF-01: summary statement directly under H1
+[PASS] GF-02: structured guidance (rule bullets, tables, subsections)
+[PASS] GF-03: rule bullets carry RFC 2119 keywords (63 occurrences)
+[WARN] GF-04: no "## Compliance" section
+       -> Add one only if a compliance check references this guideline.
+[WARN] heading hygiene: "Measuring selection" is both a ### under Rules and a ## how-to part
+       -> Rename one to avoid ambiguous anchors. The rule is single-h1/no-skipped-levels, and levels are not skipped.
 
 === LINT SUMMARY ===
 Artifact: activity-triggers
 Type: guideline
-Pass: 18 | Warn: 5 | Fail: 0
+Pass: 17 | Warn: 2 | Fail: 0
 RESULT: CLEAN — artifact passes all checks.
 ```
 
-The lint does not check that cited claim IDs exist; the review checked the claims the changed rules newly cite, and each is in research.json.
+`cookr roles check` also returned ok (55 rules, no findings).
 
 lint: clean
 
-verdict: pass
+verdict: fail
