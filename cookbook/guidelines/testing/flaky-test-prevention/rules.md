@@ -6,7 +6,7 @@
 
 ### Isolation and order
 
-Keeping tests isolated from each other, sharing no mutable state, and independent of the order they run in is set out in [adc.guideline.testing.properties-of-good-tests](cookbook:e5af9ba5-f484-40c3-9738-470090f5241c), which also holds the checks that shuffle a suite's order and set the shuffle's seed. This guideline does not restate those rules: shared mutable state and order dependence appear here only as causes of flakiness that `guard-against-reported-flakiness-causes` names.
+Keeping tests isolated from each other, sharing no mutable state, and independent of the order they run in is set out in [adc.guideline.testing.properties-of-good-tests](cookbook:e5af9ba5-f484-40c3-9738-470090f5241c), which also holds the checks that shuffle a suite's order and set the shuffle's seed. This guideline does not restate the isolation and order-independence rules: shared mutable state and order dependence appear here only as causes of flakiness that `guard-against-reported-flakiness-causes` names. It does keep the shuffled run as `run-tests-in-random-order`, at the optional strength (may) that properties-of-good-tests gives it (`check-order-independence-with-shuffled-runs`, `reproduce-shuffled-runs-from-seed`), because this topic's research also asks that the seed be reported or set.
 
 - **run-tests-in-random-order**: A suite MAY be run in a random order, with the seed reported or set so that an order-dependent failure can be reproduced (claims: random-order-exposes-dependencies, random-order-with-reported-seed, order-dependency-share)
 
