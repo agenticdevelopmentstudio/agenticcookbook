@@ -224,3 +224,9 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
     1. **every-issue-has-one-owner** now says "Each defect SHOULD be assigned to exactly one person". It was narrowed to defects for task-breakdown's R1.2. Its name still says every issue, which is the very scope task-breakdown's **defer-assignment-until-work-starts** contradicts. Its build-bar line reads "`every-issue-has-one-owner`: every defect stays owned…".
     2. **communicate-resolution-to-stakeholders** says "the person who raised it MAY be told". research.md states that "the sources speak of the reporter, not of wider stakeholders" (`tell-reporter-the-outcome`, `only-opener-closes`).
     Fix: rename them to match their text, for example **every-defect-has-one-owner** and **tell-reporter-the-resolution**. Add each `"old-name": "new-name"` entry to `renames.json` and rename the build-bar lines to match.
+
+## Round 2 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed. A disputed lossless finding (an `L` id) is recorded in lossless.json in the same turn, never left for a review to accept: a `moved` entry with `follows` when the sentence left with a rule the routing returned or replaced, a `moved` entry with `revised` (its reason naming the claim ids that support the new wording) for a research-backed partial change, or a `dropped` entry whose reason names the claim ids for a removal.
+
+none
