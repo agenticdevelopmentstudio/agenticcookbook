@@ -17,7 +17,7 @@
 
 ### Overview
 
-- **if-overview**: An ingredient MUST carry an Overview that describes what the component is and the scope it covers. (claims: rfc7322-introduction-required, qa-define-scope, act-required-items)
+- **if-overview**: An ingredient MUST carry an Overview that gives a brief description of what the component is and the scope it covers. (claims: rfc7322-introduction-required, qa-define-scope, act-required-items)
 - **overview-states-when-to-use**: The Overview SHOULD say when to use the component. (claims: govuk-button-when-to-use, carbon-when-to-use)
 - **overview-states-when-not-to-use**: The Overview SHOULD say when not to use the component and, where known, what to use instead. (claims: govuk-details-when-not-to-use, carbon-when-not-to-use, govuk-backlog-when-not-to-use, hupe-when-not-to-use)
 - **overview-states-why-to-use**: The Overview SHOULD say why the component should be used: in one line, how it helps its users. (claims: rfc7322-introduction-required, govuk-backlog-overview-helps-users)
@@ -36,7 +36,7 @@
 
 - **if-appearance**: The ingredient for a visual component SHOULD carry an Appearance section that names the component's parts and their visual properties in writing, beside any design files. (claims: curtis-anatomy, curtis-specs-beyond-design-files)
 - **tmpl-appearance-properties**: The Appearance section MAY give a value for each property the team lists in its `appearance-properties` setting. (claim: curtis-anatomy)
-- **appearance-contrast-in-all-states**: The colours an Appearance section gives SHOULD keep text at a contrast ratio of at least 4.5:1, and icons and component boundaries at least 3:1, against their background in every interactive state. (claims: fluent-contrast-all-states, wcag-contrast-text, wcag-contrast-non-text, carbon-text-contrast-except-disabled)
+- **appearance-contrast-in-all-states**: The colours an Appearance section gives MUST keep text at a contrast ratio of at least 4.5:1, and icons and component boundaries at least 3:1, against their background in every interactive state. (claims: fluent-contrast-all-states, wcag-contrast-text, wcag-contrast-non-text, carbon-text-contrast-except-disabled)
 - **disabled-state-exempt-from-contrast**: A disabled state MAY fall below the contrast ratios `appearance-contrast-in-all-states` names. (claims: fluent-disabled-exempt, carbon-text-contrast-except-disabled)
 - **if-states**: The ingredient for an interactive component SHOULD carry a States section that documents its interaction states, a press state among them. (claims: hig-visionos-states, hig-press-state)
 - **tmpl-states-table**: The States section SHOULD cover each state in the team's `component-state-rows` setting that the component takes. (claims: hig-visionos-states, hig-press-state)
@@ -57,16 +57,16 @@
 ### Test vectors
 
 - **if-test-vectors**: An ingredient SHOULD carry a Conformance Test Vectors section of sample tests for its requirements. (claims: qa-sample-tests-good-practice, qa-test-assertions-good-practice, qa-good-practices-are-recommendations)
-- **tmpl-test-vector-id-format**: Each test vector SHOULD carry an ID unique within the ingredient, in the form the team sets in its `test-vector-id-format` setting. (claim: act-required-items)
+- **tmpl-test-vector-id-format**: Each test vector an ingredient carries MUST carry an ID unique within the ingredient, in the form the team sets in its `test-vector-id-format` setting. (claim: act-required-items)
 - **test-vectors-table**: The Conformance Test Vectors SHOULD give, for each vector, its identifier, the requirements it tests, its input and its expected outcome. (claims: act-example-input-expected, act-required-items, qa-test-assertion-derived-from-requirements)
 - **test-vectors-map-to-requirements**: Each test vector SHOULD name the named requirements of the Behavioral Requirements section it tests. (claims: act-required-items, qa-test-assertion-derived-from-requirements)
-- **test-vectors-cover-pass-fail-inapplicable**: The Conformance Test Vectors SHOULD give each requirement vectors whose expected outcome is passed, failed and inapplicable. (claim: act-examples-outcomes)
+- **test-vectors-cover-pass-fail-inapplicable**: The Conformance Test Vectors an ingredient carries MUST give each requirement vectors whose expected outcome is passed, failed and inapplicable. (claim: act-examples-outcomes)
 
 ### Edge cases and scope
 
 - **if-edge-cases**: An ingredient SHOULD carry an Edge Cases section that defines how errors are handled. (claims: qa-error-handling, qa-good-practices-are-recommendations)
 - **assumptions-and-limitations-stated**: An ingredient SHOULD list its known assumptions, limitations and exceptions, and its known issues. (claims: act-assumptions, govuk-known-issues, hupe-known-issues, hupe-honest-gaps)
-- **out-of-scope-cases-stated**: An ingredient SHOULD state what is out of its scope. (claim: qa-define-scope)
+- **out-of-scope-cases-stated**: An ingredient MUST state what is out of its scope. (claim: qa-define-scope)
 
 ### Configuration and platforms
 
@@ -91,7 +91,7 @@
 - **if-design-decisions**: An ingredient SHOULD record its significant design decisions in a Design Decisions section, as a collection of short records. (claim: nygard-adr-collection)
 - **tmpl-design-decisions-approved**: Each design decision SHOULD carry its status: proposed until its stakeholders agree, accepted once they do. (claim: nygard-adr-status)
 - **if-compliance**: An ingredient SHOULD carry a Compliance section that reports the outcome of each check it was judged against. (claim: act-examples-outcomes)
-- **compliance-status-includes-inapplicable**: The Compliance status values SHOULD include inapplicable, for a check that does not apply to the ingredient, beside passed and failed, so that such a check is reported inapplicable, not passed. (claim: act-examples-outcomes)
+- **compliance-status-includes-inapplicable**: The status values of a Compliance section an ingredient carries MUST include inapplicable, for a check that does not apply to the ingredient, beside passed and failed, so that such a check is reported inapplicable, not passed. (claim: act-examples-outcomes)
 - **if-change-history**: An ingredient SHOULD end with a Change History, marked non-normative, that records a version for each merged change. (claims: act-change-history-non-normative, curtis-versions-per-merge, hig-change-log)
 - **change-history-iso-dates**: Each Change History date SHOULD be written in the ISO 8601 form YYYY-MM-DD. (claims: keepachangelog-iso-date, rfc3339-iso-profile)
 - **change-history-latest-first**: The Change History SHOULD list the latest version first. (claims: keepachangelog-latest-first, hig-change-log)

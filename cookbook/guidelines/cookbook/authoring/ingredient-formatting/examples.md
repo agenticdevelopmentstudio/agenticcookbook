@@ -16,14 +16,16 @@ A test vector that names the requirement it checks and pairs an input with its e
 | tv-02 | ordered-list | the list is empty | inapplicable |
 ```
 
-Conformance test vectors with all three outcomes for one requirement, their IDs in another form the team's `test-vector-id-format` might set:
+The test vectors below give their IDs in another form the team's `test-vector-id-format` might set.
+
+Conformance test vectors with all three outcomes for one requirement:
 
 ```markdown
 | ID | Requirements | Input | Expected |
 |----|--------------|-------|----------|
-| toggle-001 | announces-state | A screen reader focuses the toggle while it is on | "On" is announced: passed |
-| toggle-002 | announces-state | A screen reader focuses the toggle while it is off | The toggle announces nothing when focused: failed |
-| toggle-003 | announces-state | The toggle is hidden from the accessibility tree by its container | inapplicable |
+| toggle-001 | must-announce-state | A screen reader focuses the toggle while it is on | "On" is announced: passed |
+| toggle-002 | must-announce-state | A screen reader focuses the toggle while it is off | The toggle announces nothing when focused: failed |
+| toggle-003 | must-announce-state | The toggle is hidden from the accessibility tree by its container | inapplicable |
 ```
 
 A States table for a toggle that can be hovered and selected, where the team's `component-state-rows` lists those states:

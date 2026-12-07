@@ -10,7 +10,7 @@
 - `informative-sections-labelled`: a section that states no requirements may be marked "This section is non-normative."
 - `normative-and-informative-distinguished`: normative and informative text are told apart, and any section marked non-normative states no requirement and uses no requirement keyword.
 - `section-structure-machine-checked`: the heading list, required headings, frontmatter schema and ordered sections may be checked by a tool.
-- `requirement-keywords-without-section-flagged`: RFC 2119 keywords with no `## Behavioral Requirements` section may be flagged by a tool.
+- `requirement-keywords-without-section-flagged`: RFC 2119 keywords without a `## Behavioral Requirements` section may be flagged by a tool.
 
 ### Overview and requirements
 
@@ -39,7 +39,7 @@
 - `accessibility-role-from-apg`: the role matches the APG pattern where one exists.
 - `accessibility-label`: how each part gets its accessible name is given.
 - `accessibility-state-announcements`: how each change of state, such as loading or disabled, is notified, and how status messages are exposed, is given.
-- `accessibility-keyboard-interaction`: the keyboard interaction for each operable part is given.
+- `accessibility-keyboard-interaction`: `## Accessibility` describes the component's keyboard interaction for each operable part.
 - `accessibility-focus-order-documented`: the flow of focus is documented.
 - `per-platform-target-sizes`: a minimum target size is given per targeted platform, from that platform's guidelines.
 - `tmpl-accessibility-options`: the response to Reduce Motion, Increase Contrast, Differentiate Without Color and, on Apple platforms, Dynamic Type is documented.

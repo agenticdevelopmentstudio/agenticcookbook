@@ -24,7 +24,7 @@ Each platform publishes its own figures, so one number for all is wrong on at le
 | tvOS | control size 66 pt by default, 56 pt at minimum |
 | visionOS | control size 60 pt by default, 28 pt at minimum; a button hit region of at least 60x60 pt |
 | watchOS | control size 44 pt by default, 28 pt at minimum |
-| Android | 48x48 dp, 8 dp apart |
+| Android | 48x48 dp |
 | Windows | a 7.5 mm square (40x40 pixels at 135 PPI and 1.0x scale) |
 | Web | 24 by 24 CSS pixels at WCAG 2.2 Level AA; 44 by 44 CSS pixels at Level AAA |
 
@@ -49,7 +49,7 @@ An ingredient's structure can be checked by a tool rather than by a reader: its 
 
 | Check | Tool | Limit |
 |---|---|---|
-| Frontmatter comes first | Any front-matter reader (Jekyll and its kin) | It is the first thing in the file, valid YAML between triple-dashed lines |
+| Frontmatter comes first | Any front-matter reader (Jekyll and its kin) | It must be the first thing in the file, valid YAML between triple-dashed lines |
 | Required frontmatter fields | JSON Schema `required` | Checks presence only; key order cannot be checked, since objects are unordered |
 | `type: ingredient` | JSON Schema `const` | |
 | UI-only sections for UI ingredients | JSON Schema `if` / `then` / `else` | One schema applies the UI checks and skips them for infrastructure ingredients |
