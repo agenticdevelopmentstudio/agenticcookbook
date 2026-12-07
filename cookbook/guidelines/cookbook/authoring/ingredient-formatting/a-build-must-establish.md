@@ -6,7 +6,7 @@
 - `if-section-order`: the sections follow the order the team's `ingredient-section-order` setting gives.
 - `short-required-core-labelled-optional-rest`: the section list keeps few sections required and labels the rest optional.
 - `present-section-uses-specified-heading`: each section carried uses the heading the list specifies.
-- `inapplicable-section-stated-not-omitted`: a required section with nothing to say is kept with one line saying so.
+- `inapplicable-section-stated-not-omitted`: a required section with nothing to say, such as Accessibility for a component with no user interface, is kept with one line saying so.
 - `informative-sections-labelled`: an informative section may open with a non-normative label.
 - `normative-and-informative-distinguished`: normative and informative text are told apart, with no requirement keywords in informative text.
 - `section-structure-machine-checked`: the headings and order may be checked by a tool.
@@ -34,7 +34,6 @@
 - `disabled-state-exempt-from-contrast`: a disabled state may fall below those ratios.
 - `if-states`: an interactive component's ingredient documents its states, a press state among them.
 - `tmpl-states-table`: the States section covers each state in the team's `component-state-rows` that the component takes.
-- `states-include-hover-and-selected`: hover and selected states are included where the component takes them.
 - `if-accessibility`: an Accessibility section is present.
 - `accessibility-role`: each part's role is given.
 - `accessibility-role-from-apg`: the role matches the APG pattern where one exists.
@@ -42,7 +41,6 @@
 - `accessibility-state-announcements`: how state changes and status messages are exposed is given.
 - `accessibility-keyboard-interaction`: the keyboard interaction for each operable part is given.
 - `accessibility-focus-order-documented`: the flow of focus is documented.
-- `accessibility-not-applicable-stated`: an ingredient with no user interface says so in one line.
 - `per-platform-target-sizes`: a minimum target size is given per targeted platform, from that platform's guidelines.
 - `tmpl-accessibility-options`: the response to reduce-motion, increase-contrast and text-size settings, and meaning beyond colour, are given.
 - `accessibility-options-include-text-size`: text enlarges to 200 percent, 140 percent on watchOS, without loss.
@@ -62,8 +60,7 @@
 
 - `if-configuration`: a Configuration table describes each option.
 - `configuration-marks-required-and-defaults`: each option is marked required or optional, with its default.
-- `if-platform-notes`: a Platform Notes section is present.
-- `tmpl-platform-notes-platforms`: each targeted platform has an entry.
+- `if-platform-notes`: a Platform Notes section has an entry for each targeted platform.
 - `platform-notes-none-stated`: a platform with nothing to add says so in one line.
 - `deep-links-use-verified-https-links`: links use universal links and App Links, not a custom URL scheme.
 
@@ -72,8 +69,7 @@
 - `tmpl-logging-subsystem-category`: an Apple Logging section names its subsystem and category.
 - `tmpl-localization-table`: each string has its key, default English text and context.
 - `tmpl-feature-flags-table`: each flag has its key and default.
-- `tmpl-analytics-events`: event names use letters, digits and underscores and start with a letter.
-- `analytics-event-names-fit-platform-limits`: event names sent to Firebase or Google Analytics are 1 to 40 such characters.
+- `analytics-event-names-fit-platform-limits`: event names use letters, digits and underscores, start with a letter, and run 1 to 40 characters where sent to Firebase or Google Analytics.
 - `tmpl-privacy-fields`: data collected, storage, transmission and retention are given.
 - `privacy-states-none-collected`: an ingredient that collects nothing says so.
 - `privacy-states-encryption-in-transit`: whether collected data is encrypted in transit is said.

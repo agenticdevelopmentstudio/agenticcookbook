@@ -12,7 +12,7 @@
     "author": "Mike Fullerton",
     "copyright": "2026 Mike Fullerton",
     "license": "MIT",
-    "summary": "How a cookbook ingredient is laid out: frontmatter, title, the team's section order, what each section holds, and per-platform target sizes, links and event names.",
+    "summary": "How a cookbook ingredient is laid out: frontmatter, title, the team's section order, what each section holds, per-platform target sizes, links and event names.",
     "platforms": [],
     "tags": [
       "cookbook",
@@ -82,8 +82,8 @@
       "artifact-authoring"
     ]
   },
-  "rule_aliases": {"accessibility-min-target-size": "per-platform-target-sizes", "component-recipe-sections-in-order": "if-section-order", "tmpl-accessibility-min-tap-target": "per-platform-target-sizes", "tmpl-deep-linking-patterns": "deep-links-use-verified-https-links"},
-  "synced": "dca3162c93b5d556",
+  "rule_aliases": {"accessibility-min-target-size": "per-platform-target-sizes", "accessibility-not-applicable-stated": "inapplicable-section-stated-not-omitted", "component-recipe-sections-in-order": "if-section-order", "states-include-hover-and-selected": "tmpl-states-table", "tmpl-accessibility-min-tap-target": "per-platform-target-sizes", "tmpl-analytics-events": "analytics-event-names-fit-platform-limits", "tmpl-deep-linking-patterns": "deep-links-use-verified-https-links", "tmpl-platform-notes-platforms": "if-platform-notes"},
+  "synced": "dd9f1a81d3b30c3a",
   "parts": [
     {"part": "intro"},
     {"part": "rules", "heading": "Rules", "role": "rules"},
