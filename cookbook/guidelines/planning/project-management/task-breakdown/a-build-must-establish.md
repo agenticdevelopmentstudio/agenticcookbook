@@ -2,15 +2,15 @@
 - `work-has-a-responsible-owner`: every piece of broken-down work has a responsible person or team.
 - `breakdown-covers-all-scope`: the breakdown includes all of the work in scope, project management included.
 - `work-package-activities-add-up`: where a WBS is used, each work package's activities add up to all of its work.
-- `tasks-do-not-overlap`: no two tasks, or WBS elements, overlap in scope.
+- `tasks-do-not-overlap`: no two tasks of the breakdown overlap in scope.
 - `split-into-vertical-slices`: each story or backlog item is split into vertical slices, not by architectural layer.
 - `doers-size-their-tasks`: every task's size was set by the people who will do it.
-- `task-sized-hours-to-a-few-days`: every backlog item bigger than a task is broken into smaller tasks, every task fits in hours to a couple of days, none is a week or more, and no task estimated at a week or more is left unsplit.
+- `task-sized-hours-to-a-few-days`: every backlog item or task too big to finish in hours to a couple of days is broken into smaller tasks, and none, including any task estimated at a week or more, is left unsplit.
 - `split-unestimable-tasks`: no task whose duration cannot be estimated is left unsplit.
 - `story-fits-one-iteration`: every user story fits within one iteration.
 - `work-package-within-eighty-hours`: where a WBS is used, every lowest-level work package is about 80 hours of effort or less.
 - `work-package-within-one-reporting-period`: where a WBS is used, every lowest-level work package fits within one reporting period.
-- `tasks-specific-and-actionable`: every task is specific enough for everyone on the team to understand, and clear enough for its assignee to perform.
+- `tasks-specific-and-actionable`: every task is specific enough for everyone on the team to understand and clear enough for its assignee to perform.
 - `task-states-its-outcome`: every task describes a concrete piece of work with a defined outcome.
 - `task-serves-its-story`: every task contributes to the story it belongs to.
 - `task-title-states-the-task`: every task's title states directly what the task is.
@@ -25,7 +25,7 @@
 - `identify-blocked-tasks-and-blockers`: every blocked task, and what blocks it, is identified when active work is reviewed.
 - `mark-blocked-tasks`: where the tracker allows it, every blocked task is marked as blocked.
 - `remove-identified-blockers`: every identified blocker is acted on.
-- `blocked-task-references-blocker`: every blocked task carries a brief note naming the cause and defines whom or what it is waiting on.
+- `blocked-task-references-blocker`: every blocked task carries a brief note naming the cause and the specific blocker, whom or what it waits on.
 - `blocker-links-the-blocking-item`: every blocked task that waits on a tracked item has a "blocked by" link to it.
 - `blocker-records-dates`: where dates are recorded, a blocker note gives the start date and the resolved date.
 - `keep-resolved-blockers`: resolved blocker notes are kept.

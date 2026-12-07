@@ -1,0 +1,411 @@
+{
+  "base": "f7736c6943a7d03f4426f4cf02638d12b705ddf8",
+  "moved": [
+    {
+      "sentence": "`break-down-assign-and-prioritize-tasks`: every backlog item bigger than a task is broken into smaller tasks.",
+      "to": [
+        "task-sized-hours-to-a-few-days",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`task-sized-hours-to-a-few-days`: every task fits in hours to a couple of days, and none is a week or more.",
+      "to": [
+        "task-sized-hours-to-a-few-days",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`split-large-estimates`: no task estimated at a week or more is left unsplit.",
+      "to": [
+        "task-sized-hours-to-a-few-days",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`tasks-specific-and-actionable`: every task is specific enough for everyone on the team to understand.",
+      "to": [
+        "tasks-specific-and-actionable",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`blocker-states-reason`: every blocked task carries a brief note naming the cause.",
+      "to": [
+        "blocked-task-references-blocker",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "The breakdown covers the whole scope; where a WBS is used, each work package's activities add up to its work; and each story is split into vertical slices.",
+      "to": [
+        "a-complete-review-must-establish"
+      ]
+    },
+    {
+      "sentence": "No task is a week or more, every unestimable task was split, every story fits one iteration, and every WBS work package is within about 80 hours and one reporting period.",
+      "to": [
+        "a-complete-review-must-establish",
+        "task-sized-hours-to-a-few-days"
+      ]
+    },
+    {
+      "sentence": "Every task is specific, states its outcome, serves its story, has a title that states it, names a visible action, carries a pass/fail done test the team agrees on, and has a time expectation.",
+      "to": [
+        "a-complete-review-must-establish"
+      ]
+    },
+    {
+      "sentence": "Every started task has exactly one assignee, and the backlog is ordered.",
+      "to": [
+        "started-task-has-one-owner",
+        "backlog-is-kept-ordered",
+        "a-complete-review-must-establish"
+      ]
+    },
+    {
+      "sentence": "Every blocked task is identified, marked as blocked where the tracker allows it, acted on, linked to the item it waits on where that is a tracked item, references a specific blocker and carries a brief reason; resolved blocker notes are kept.",
+      "to": [
+        "a-complete-review-must-establish"
+      ]
+    },
+    {
+      "sentence": "Order the backlog, as a ranked list or by the tracker's priority levels, and give each todo an assignee and a priority.",
+      "to": [
+        "backlog-is-kept-ordered",
+        "breaking-work-into-tasks"
+      ],
+      "follows": "task-has-assignee-and-priority"
+    },
+    {
+      "sentence": "Add a brief note on the task naming the cause; teams that track flow also write the date the block started.",
+      "to": [
+        "blocked-task-references-blocker",
+        "blocker-records-dates",
+        "handling-a-blocked-task"
+      ]
+    },
+    {
+      "sentence": "Break each backlog item into small tasks, sized by the people who will do them, each specific enough to understand, naming a visible action and carrying a pass/fail done test the team agrees on.",
+      "to": [
+        "intro"
+      ]
+    },
+    {
+      "sentence": "Give each started task one owner, keep the backlog ordered, link tasks to their milestones where the project uses milestones, and give each blocked task a brief reason, with a \"blocked by\" link where it waits on a tracked item.",
+      "to": [
+        "intro"
+      ]
+    },
+    {
+      "sentence": "This guideline covers how work is broken into tasks for any delivery team: what makes a task specific and actionable, how large a task may be, who owns it, how tasks are ordered, how a task links to its milestone, and how a blocked task names what it waits on.",
+      "to": [
+        "intro"
+      ]
+    },
+    {
+      "sentence": "The NASA WBS Handbook defines all of a project's work as a product-oriented structure and ties responsibility for it to organisations through a Responsibility Assignment Matrix.",
+      "to": [
+        "rationale",
+        "breakdown-covers-all-scope",
+        "work-has-a-responsible-owner"
+      ]
+    },
+    {
+      "sentence": "The sources agree on \"small\" but not on one number, so the size rules are SHOULDs, and the number the guideline settles on is an open question for the owner.",
+      "to": [
+        "rationale",
+        "task-sized-hours-to-a-few-days"
+      ]
+    },
+    {
+      "sentence": "Wording rules come from Wake's SMART tasks, Linear's method and GTD's next action, and the done test from the Scrum Guide's Definition of Done, the Kanban Guide's definition of when an item is started and finished, and Atlassian's acceptance criteria.",
+      "to": [
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "One owner per piece of work comes from Linear and GitLab's DRIs; Cohn and Scrum.org advise choosing the owner when the work begins.",
+      "to": [
+        "rationale",
+        "started-task-has-one-owner",
+        "defer-assignment-until-work-starts"
+      ]
+    },
+    {
+      "sentence": "The research contradicts the first as a check on every todo (assignment is advised when work begins, Scrum orders the backlog rather than labelling priority, and Linear allows \"No priority\"), and finds no source stating the other two; trackers only offer existing milestones to pick.",
+      "to": [
+        "rationale",
+        "defer-assignment-until-work-starts",
+        "backlog-is-kept-ordered"
+      ]
+    },
+    {
+      "sentence": "GitHub, [Adding sub-issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues), [Creating issue dependencies](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies), [About milestones](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones) and [Assigning issues and pull requests](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users)",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "**break-down-assign-and-prioritize-tasks**: Planning SHOULD break each backlog item too big to finish in hours to a couple of days into smaller tasks. (claims: refinement-breaks-down-and-sizes, decompose-to-one-day-or-less, github-sub-issues-break-down-work)",
+      "to": [
+        "task-sized-hours-to-a-few-days"
+      ]
+    },
+    {
+      "sentence": "**work-has-a-responsible-owner**: Each piece of work that is broken into tasks, such as a work package or a parent item, SHOULD have a person or team responsible for it. (claims: nasa-ram-assigns-responsibility, prince2-work-package-assigns-products)",
+      "to": [
+        "work-has-a-responsible-owner"
+      ]
+    },
+    {
+      "sentence": "**breakdown-covers-all-scope**: A breakdown SHOULD include all of the work in the project's scope, project management included. (claims: wbs-hundred-percent-rule, nasa-wbs-defines-all-work)",
+      "to": [
+        "breakdown-covers-all-scope"
+      ]
+    },
+    {
+      "sentence": "**work-package-activities-add-up**: In a work breakdown structure, the activities in each work package SHOULD add up to all of the work needed to complete that work package. (claim: wbs-hundred-percent-rule)",
+      "to": [
+        "work-package-activities-add-up"
+      ]
+    },
+    {
+      "sentence": "**split-into-vertical-slices**: A story or backlog item SHOULD be split into vertical slices, each defined by the outcome it delivers, rather than by architectural layer (one item for the UI, another for the database). (claims: split-vertically-not-by-layer, wbs-outcomes-not-actions)",
+      "to": [
+        "split-into-vertical-slices"
+      ]
+    },
+    {
+      "sentence": "**doers-size-their-tasks**: Tasks SHOULD be sized by the people who will do them, not sized by management and handed down. (claims: doers-estimate-their-tasks, refinement-breaks-down-and-sizes, developers-own-the-sprint-backlog)",
+      "to": [
+        "doers-size-their-tasks"
+      ]
+    },
+    {
+      "sentence": "**task-sized-hours-to-a-few-days**: A task SHOULD be small enough to finish in hours to a couple of days; a task of a week or more has not been broken down enough. (claims: small-tasks-hours-to-days, decompose-to-one-day-or-less, not-small-enough-is-the-pitfall)",
+      "to": [
+        "task-sized-hours-to-a-few-days"
+      ]
+    },
+    {
+      "sentence": "**split-large-estimates**: A task estimated at a week or more SHOULD be broken into smaller tasks. (claims: linear-break-up-large-estimates, small-tasks-hours-to-days, not-small-enough-is-the-pitfall)",
+      "to": [
+        "task-sized-hours-to-a-few-days"
+      ]
+    },
+    {
+      "sentence": "**split-unestimable-tasks**: A task whose duration cannot be estimated, because the work behind it has not been thought through, SHOULD be broken into smaller tasks. (claims: large-chunky-tasks-hide-design, linear-break-up-large-estimates, task-title-states-the-task)",
+      "to": [
+        "split-unestimable-tasks"
+      ]
+    },
+    {
+      "sentence": "**story-fits-one-iteration**: A user story above the tasks SHOULD be small enough to finish within one iteration. (claim: stories-small-enough-for-an-iteration)",
+      "to": [
+        "story-fits-one-iteration"
+      ]
+    },
+    {
+      "sentence": "**work-package-within-eighty-hours**: In a work breakdown structure, a lowest-level work package SHOULD be no more than about 80 hours of effort. (claim: wbs-eighty-hour-heuristic)",
+      "to": [
+        "work-package-within-eighty-hours"
+      ]
+    },
+    {
+      "sentence": "**work-package-within-one-reporting-period**: In a work breakdown structure, a lowest-level work package SHOULD take no longer than one reporting period. (claim: wbs-eighty-hour-heuristic)",
+      "to": [
+        "work-package-within-one-reporting-period"
+      ]
+    },
+    {
+      "sentence": "**tasks-specific-and-actionable**: Each task SHOULD be specific enough that everyone on the team can understand what it involves. (claim: task-specific-enough-to-understand)",
+      "to": [
+        "tasks-specific-and-actionable"
+      ]
+    },
+    {
+      "sentence": "**task-states-its-outcome**: Each task SHOULD describe a concrete piece of work with a defined outcome. (claim: task-specific-enough-to-understand)",
+      "to": [
+        "task-states-its-outcome"
+      ]
+    },
+    {
+      "sentence": "**task-serves-its-story**: Each task SHOULD contribute to the story it belongs to. (claim: smart-task-time-boxed)",
+      "to": [
+        "task-serves-its-story"
+      ]
+    },
+    {
+      "sentence": "**task-title-states-the-task**: Each task's title SHOULD state directly, in plain language, what the task is. (claim: task-title-states-the-task)",
+      "to": [
+        "task-title-states-the-task"
+      ]
+    },
+    {
+      "sentence": "**task-names-visible-action**: Each task's text SHOULD name a physical, visible action, so that anyone can tell it was done, rather than a vague verb such as \"think\". (claim: next-action-physical-and-visible)",
+      "to": [
+        "task-names-visible-action",
+        "examples",
+        "what-a-reviewer-looks-for"
+      ]
+    },
+    {
+      "sentence": "**task-has-done-test**: Each task SHOULD carry a done test the team agrees on: the conditions the work must meet to count as done. (claims: task-has-a-done-test, scrum-definition-of-done, kanban-define-started-and-finished, next-action-physical-and-visible)",
+      "to": [
+        "task-has-done-test"
+      ]
+    },
+    {
+      "sentence": "**done-test-is-pass-fail**: A task's done test SHOULD be a set of measurable pass/fail statements. (claims: acceptance-criteria-measurable-not-vague, task-has-a-done-test)",
+      "to": [
+        "done-test-is-pass-fail"
+      ]
+    },
+    {
+      "sentence": "**task-has-time-expectation**: Each task SHOULD carry a time expectation, not necessarily a formal estimate, so the person doing it knows when to seek help. (claim: smart-task-time-boxed)",
+      "to": [
+        "task-has-time-expectation"
+      ]
+    },
+    {
+      "sentence": "**started-task-has-one-owner**: Once work on a task begins, the task SHOULD have exactly one assignee, the person directly responsible for it, even where the tracker allows several. (claims: single-accountable-owner, assign-when-work-begins, github-assignees)",
+      "to": [
+        "started-task-has-one-owner"
+      ]
+    },
+    {
+      "sentence": "**backlog-is-kept-ordered**: The backlog SHOULD be kept ordered, as a ranked list or by a tracker's priority levels. (claims: backlog-is-ordered, linear-priority-levels)",
+      "to": [
+        "backlog-is-kept-ordered"
+      ]
+    },
+    {
+      "sentence": "**link-tasks-to-milestones**: Where a project uses milestones, each task SHOULD be linked to the milestone it serves (in Scrum, the Sprint Goal). (claims: nasa-tasks-and-milestones-from-wbs, github-milestones-group-issues, linear-issue-in-one-project, sprint-goal-links-the-work)",
+      "to": [
+        "link-tasks-to-milestones"
+      ]
+    },
+    {
+      "sentence": "**identify-blocked-tasks-and-blockers**: The team SHOULD identify each blocked task, and what blocks it, when it reviews its active work, as in a Daily Scrum. (claims: daily-scrum-identifies-impediments, kanban-unblock-blocked-work)",
+      "to": [
+        "identify-blocked-tasks-and-blockers"
+      ]
+    },
+    {
+      "sentence": "**mark-blocked-tasks**: Where the tracker allows it, a blocked task SHOULD be marked as blocked, so it shows apart from work that is not waiting. (claims: trackers-record-blocked-by-links, jira-flag-with-reason, waiting-for-names-whom)",
+      "to": [
+        "mark-blocked-tasks"
+      ]
+    },
+    {
+      "sentence": "**remove-identified-blockers**: The team SHOULD act to remove each blocker it identifies. (claims: kanban-unblock-blocked-work, daily-scrum-identifies-impediments)",
+      "to": [
+        "remove-identified-blockers"
+      ]
+    },
+    {
+      "sentence": "**blocker-links-the-blocking-item**: Where a blocked task waits on a tracked item, it SHOULD record that item as a \"blocked by\" link from the blocked task. (claim: trackers-record-blocked-by-links)",
+      "to": [
+        "blocker-links-the-blocking-item"
+      ]
+    },
+    {
+      "sentence": "**blocker-states-reason**: A blocked task SHOULD carry, on the item itself, a brief note with enough text to name the cause of the block. (claims: blocker-note-states-reason-and-dates, jira-flag-with-reason)",
+      "to": [
+        "blocked-task-references-blocker"
+      ]
+    },
+    {
+      "sentence": "**blocker-records-dates**: A blocker note MAY record the date the block started and the date it was resolved. (claim: blocker-note-states-reason-and-dates)",
+      "to": [
+        "blocker-records-dates"
+      ]
+    },
+    {
+      "sentence": "**keep-resolved-blockers**: Resolved blocker notes SHOULD be kept, not thrown away, so they can be clustered to improve the process. (claim: blocker-note-states-reason-and-dates)",
+      "to": [
+        "keep-resolved-blockers"
+      ]
+    },
+    {
+      "sentence": "A task of a week or more, or one that cannot be estimated, left unsplit; a story too big for one iteration; a WBS work package over about 80 hours or one reporting period.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ]
+    },
+    {
+      "sentence": "A task that is not specific, states no outcome, does not serve its story, has a title that does not say what it is, or names a vague verb such as \"think\".",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ]
+    },
+    {
+      "sentence": "A started task with no assignee or with several; a backlog with no order.",
+      "to": [
+        "started-task-has-one-owner",
+        "backlog-is-kept-ordered",
+        "what-a-reviewer-looks-for"
+      ]
+    }
+  ],
+  "follows": [
+    {
+      "sentence": "`task-has-assignee-and-priority`: every todo has an assignee and a priority.",
+      "follows": "task-has-assignee-and-priority",
+      "reason": "It restates task-has-assignee-and-priority, which the routing replaced: defer-assignment-until-work-starts and started-task-has-one-owner now have their own build lines, and backlog-is-kept-ordered's line covers order in place of a priority on every todo."
+    },
+    {
+      "sentence": "`task-milestone-must-exist`: no todo is assigned to a milestone that does not exist.",
+      "follows": "task-milestone-must-exist",
+      "reason": "It restates task-milestone-must-exist, which the routing returned to the team as unsupported; no rule here states it, so its build line leaves with it."
+    },
+    {
+      "sentence": "`blocked-task-references-blocker`: every blocked todo references a specific blocker.",
+      "follows": "blocked-task-references-blocker",
+      "reason": "It restates the prior blocked-task-references-blocker, which the routing replaced; the rule now requires a brief note giving the reason and naming whom or what the task waits on, and its build line says so."
+    },
+    {
+      "sentence": "Every todo has an assignee and a priority, and no todo is assigned to a nonexistent milestone.",
+      "follows": [
+        "task-has-assignee-and-priority",
+        "task-milestone-must-exist"
+      ],
+      "reason": "It restates task-has-assignee-and-priority, which the routing replaced, and task-milestone-must-exist, which it returned to the team; the review bar now checks defer-assignment-until-work-starts, started-task-has-one-owner and backlog-is-kept-ordered instead, and no milestone-exists check."
+    },
+    {
+      "sentence": "A todo with no assignee or no priority, or assigned to a milestone that does not exist.",
+      "follows": [
+        "task-has-assignee-and-priority",
+        "task-milestone-must-exist"
+      ],
+      "reason": "It restates task-has-assignee-and-priority, which the routing replaced, and task-milestone-must-exist, which it returned to the team; the reviewer now looks for assignment decided too early, a started task without one assignee and an unordered backlog, and no milestone-exists check."
+    }
+  ],
+  "dropped": [
+    {
+      "sentence": "The second check found five claims that support their statement only in part, so no rule citing them carries a MUST: `decompose-to-one-day-or-less` (cited by `break-down-assign-and-prioritize-tasks` and `task-sized-hours-to-a-few-days`), `trackers-record-blocked-by-links` (cited by `mark-blocked-tasks` and `blocker-links-the-blocking-item`), `waiting-for-names-whom` (cited by `mark-blocked-tasks`), `split-vertically-not-by-layer` (cited by `split-into-vertical-slices`) and `wbs-hundred-percent-rule` (cited by `breakdown-covers-all-scope` and `work-package-activities-add-up`).",
+      "reason": "Guideline history: it reports an earlier research run's second check. The current research.json's second check refutes only pre-assigning-undermines-self-management in part, which the rationale now states; the five claims it names are not the current research's findings."
+    },
+    {
+      "sentence": "Three rules are kept word for word from the projectteam's checks for the owner to decide: `task-has-assignee-and-priority`, `blocked-task-references-blocker` and `task-milestone-must-exist`.",
+      "reason": "Guideline history/process: it records that three projectteam checks were held word for word for the owner. The routing has now settled them: task-has-assignee-and-priority and blocked-task-references-blocker were replaced from research claims, and task-milestone-must-exist was returned to the team."
+    },
+    {
+      "sentence": "The owner's open questions are whether an assignee is required only on started work, whether priority is a field or backlog order, whether the milestone-exists check stays, which size limit to state, whether a blocker has to be a tracked item or may be an outside cause, and whether every task links to a milestone or only tasks in projects that use milestones.",
+      "reason": "Guideline process: it lists questions put to the owner during an earlier run. The current research.json has no open_questions, and each question is now settled by a rule (defer-assignment-until-work-starts, started-task-has-one-owner, backlog-is-kept-ordered, task-sized-hours-to-a-few-days, blocked-task-references-blocker, link-tasks-to-milestones) or by task-milestone-must-exist's return to the team."
+    },
+    {
+      "sentence": "Atlassian, [Flag a work item](https://support.atlassian.com/jira-software-cloud/docs/flag-an-issue/), [Create or remove dependencies on your timeline](https://support.atlassian.com/jira-software-cloud/docs/create-or-remove-dependencies-on-your-timeline/) and [Acceptance criteria](https://www.atlassian.com/work-management/project-management/acceptance-criteria)",
+      "reason": "Unsupported source: the Jira timeline-dependencies page is not among research.json's sources and no claim cites it (jira-blocked-by-link cites Link work items instead). The line's other two pages, Flag a work item and Acceptance criteria, stay in the references' Atlassian line beside Link work items."
+    },
+    {
+      "sentence": "GitLab, [Directly Responsible Individuals](https://handbook.gitlab.com/handbook/people-group/directly-responsible-individuals/)",
+      "reason": "Unsupported source: GitLab's Directly Responsible Individuals page is not among research.json's sources and no claim cites it; single ownership now rests on Linear's single-accountable-owner and GitHub's github-assignees."
+    },
+    {
+      "sentence": "David Allen, [Some key GTD definitions](https://gettingthingsdone.com/2010/10/some-key-gtd-definitions/); FacileThings, [What is the next action](https://facilethings.com/blog/en/what-is-the-next-action)",
+      "reason": "Unsupported source: FacileThings' next-action page is not among research.json's sources and no claim cites it; the David Allen GTD page, which next-action-physical-and-visible and waiting-for-names-whom cite, stays in the references."
+    }
+  ]
+}

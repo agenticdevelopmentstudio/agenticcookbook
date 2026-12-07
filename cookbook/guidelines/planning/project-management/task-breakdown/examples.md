@@ -7,7 +7,7 @@ A task too large and too vague to act on:
 Internet integration                       (estimate: 3 weeks)
 ```
 
-The same work broken down. Each task is small, names a visible action and carries a done test. This one has been started, so it has its one assignee:
+The same work broken down. Each task is small, names a visible action and carries a done test:
 
 ```text
 Title:     Add the "Sign in with GitHub" button to the login page
@@ -19,6 +19,13 @@ Expect:    about half a day
 Assignee:  Dana
 Priority:  High
 Milestone: Beta sign-up
+```
+
+In a task's text, a vague verb such as "think" names no physical action anyone can tell was done; a visible action does:
+
+```text
+Vague:    "Think about the export format"
+Visible:  "Write the CSV column list for the export in the spec"
 ```
 
 A layer split, and a vertical split of the same story:
