@@ -12,18 +12,24 @@
         "what-a-reviewer-looks-for",
         "evidence-states-what-was-observed"
       ],
-      "follows": "spec-rot-names-new-assertion",
+      "follows": [
+        "spec-rot-names-new-assertion",
+        "environment-cites-cross-test-signal"
+      ],
       "routed": {
+        "environment-cites-cross-test-signal": "replaced",
         "spec-rot-names-new-assertion": "returned"
       },
-      "revised": "The race-in-the-error alternative is removed, the same-code history kept: every runner and CI definition the research read makes a flake only differing outcomes on unchanged code (pg-azure-flaky-definition, ks-playwright-flaky-status, ks-surefire-rerun-flaky, ks-develocity-flaky-single-build, ks-trunk-same-commit-detection, ks-buildkite-same-sha, ks-circleci-flaky-same-commit, ev-google-2016-flaky-rate), and bp-gitlab-e2e-sporadic-ambiguous says a race may be application instability rather than test flakiness (production-code causes: ev-google-2017-production-nondeterminism, ev-eck-not-just-tests); no claim makes a race visible in the error a basis for a flake verdict.",
+      "revised": "The race-in-the-error alternative is removed, the same-code history kept: every runner and CI definition the research read makes a flake only differing outcomes on unchanged code (pg-azure-flaky-definition, ks-playwright-flaky-status, ks-surefire-rerun-flaky, ks-develocity-flaky-single-build, ks-trunk-same-commit-detection, ks-buildkite-same-sha, ks-circleci-flaky-same-commit, ev-google-2016-flaky-rate), and bp-gitlab-e2e-sporadic-ambiguous says a race may be application instability rather than test flakiness (production-code causes: ev-google-2017-production-nondeterminism, ev-eck-not-just-tests); no claim makes a race visible in the error a basis for a flake verdict. The environment check is widened from a signal across unrelated tests or an infrastructure observation to evidence that the cause lies outside the test's scope, which also admits the test's subsequent runs passing once the environment recovered: bp-gitlab-e2e-subsequent-runs and pg-firebase-retry-reproducible name the subsequent runs and the status dashboard as the checks a triager makes, bp-gitlab-environment-definition and bp-gitlab-infra-not-test-specific define the class by causes outside the test's scope, and no claim requires a signal across unrelated tests; the narrower check left with environment-cites-cross-test-signal, which the routing replaced.",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
         "note": "The evidence, product-bug, flake (revision supported by the named claims) and stale-test checks are kept, the new assertion by the prior of spec-rot-names-new-assertion; but the environment check is weakened: the old one accepted only a signal across unrelated tests or an infrastructure observation, while what-a-reviewer-looks-for now also accepts the test's own subsequent runs passing, a single-test signal. No rule or part of the artifact carries the narrower check (environment-verdict-checks-outside-causes and its build line carry the widened one); only the prior of environment-cites-cross-test-signal, which the routing replaced, does, and the entry does not follow it.",
         "pin": "99b1f17d0c1a105e4ea59ce76f85305aa288ef01b42e4a19759140957b8d6b21"
       },
-      "reason": "judged fail by independent judge (opus): The evidence, product-bug, flake (revision supported by the named claims) and stale-test checks are kept, the new assertion by the prior of spec-rot-names-new-assertion; but the environment check is weakened: the old one accepted only a signal across unrelated tests or an infrastructure observation, while what-a-reviewer-looks-for now also accepts the test's own subsequent runs passing, a single-test signal. No rule or part of the artifact carries the narrower check (environment-verdict-checks-outside-causes and its build line carry the widened one); only the prior of environment-cites-cross-test-signal, which the routing replaced, does, and the entry does not follow it."
+      "stale": true,
+      "unjudged": true,
+      "reason": "revised, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a revision passes only judged, draft or not)"
     }
   ],
   "obsolete": [],
@@ -1124,8 +1130,8 @@
     "verbatim": 0,
     "reworded_judged": 26,
     "reworded_unjudged": 0,
-    "judged_fail": 1,
-    "stale": 0,
+    "judged_fail": 0,
+    "stale": 1,
     "obsolete_judged": 0,
     "obsolete_unjudged": 0,
     "returned": 4,
@@ -1136,6 +1142,6 @@
     "dropped_judged": 48,
     "dropped_unjudged": 0,
     "revised_judged": 3,
-    "revised_unjudged": 0
+    "revised_unjudged": 1
   }
 }
