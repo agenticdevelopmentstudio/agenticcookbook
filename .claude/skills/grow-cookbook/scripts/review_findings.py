@@ -176,9 +176,11 @@ def allowed_rounds(topic: Path, max_rounds: int = MAX_ROUNDS) -> int:
 
 def _earns_extra(review: dict, open_: dict[str, dict]) -> bool:
     """Whether the round a lossless failure opened, `review`, earns the extra
-    round: it failed with no lint error, every L finding is closed, no finding
-    of an earlier round is open, and its own new R findings are (some open)."""
-    if review["lint_errors"] or review["verdict"] == "pass":
+    round: it failed (its verdict line says `fail`: a review with no verdict
+    line is malformed, never a fail) with no lint error, every L finding is
+    closed, no finding of an earlier round is open, and its own new R findings
+    are (some open)."""
+    if review["lint_errors"] or review["verdict"] != "fail":
         return False
     own = f"R{review['round']}."
     return bool(open_) and all(fid.startswith(own) for fid in open_)

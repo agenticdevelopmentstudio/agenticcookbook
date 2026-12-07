@@ -268,6 +268,15 @@ def test_the_lossless_round_with_only_its_own_new_findings_open_earns_one_extra_
     assert (status["next"], status["open"], status["extra"]) == ("integrate", [], True)
 
 
+def test_a_lossless_round_with_no_verdict_line_earns_no_extra_round(tmp_path):
+    # f4: a review with no verdict line is malformed, not a fail.
+    body = review(["the restored rule says MAY"], "fail", ["L3.1: fixed — restored"])
+    _lossless_round(tmp_path, body.replace("verdict: fail\n", ""))
+    status = rf.status(tmp_path)
+    assert status["verdict"] is None
+    assert (status["next"], status["extra"], status["allowed_rounds"]) == ("stop", False, 4)
+
+
 def test_a_failed_extra_round_stops_the_topic(tmp_path):
     _lossless_round(tmp_path, review(["the restored rule says MAY"], "fail", ["L3.1: fixed — restored"]))
     (tmp_path / "review-5.md").write_text(review([], "fail", ["R4.1: open — still MAY"]))
