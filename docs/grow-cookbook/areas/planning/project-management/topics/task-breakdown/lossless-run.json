@@ -1,0 +1,961 @@
+{
+  "folder": "cookbook/guidelines/planning/project-management/task-breakdown",
+  "base": "f7736c6943a7d03f4426f4cf02638d12b705ddf8",
+  "draft": false,
+  "copies": [],
+  "checked": 187,
+  "missing": [],
+  "failures": [
+    {
+      "sentence": "Order the backlog, as a ranked list or by the tracker's priority levels, and give each todo an assignee and a priority.",
+      "follows": "task-has-assignee-and-priority",
+      "reason": "judged fail by independent judge (opus): Says more than the prior task-has-assignee-and-priority check: it also orders the backlog, as a ranked list or by the tracker's priority levels, which the prior quote lacks (that content is carried in the artifact by rule backlog-is-kept-ordered and step 6).",
+      "routed": {
+        "task-has-assignee-and-priority": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the prior task-has-assignee-and-priority check: it also orders the backlog, as a ranked list or by the tracker's priority levels, which the prior quote lacks (that content is carried in the artifact by rule backlog-is-kept-ordered and step 6).",
+        "pin": "cf270649961ecb779a6530ffd886040044a5ebb4661bdfb0d937f6422a0ee725"
+      }
+    },
+    {
+      "sentence": "The 100% rule and the 80-hour rule come from Wikipedia's summary of the PMI standard, and PRINCE2 from the PRINCE2 wiki, because the primary texts could not be fetched.",
+      "to": [
+        "rationale"
+      ],
+      "reason": "the matched clause drops the number(s) 100% (in \"the no-overlap rule and the 80-hour rule come from Wikipedia's summary of the PMI standard\")"
+    },
+    {
+      "sentence": "The research contradicts the first as a check on every todo (assignment is advised when work begins, Scrum orders the backlog rather than labelling priority, and Linear allows \"No priority\"), and finds no source stating the other two; trackers only offer existing milestones to pick.",
+      "follows": [
+        "task-has-assignee-and-priority",
+        "task-milestone-must-exist",
+        "blocked-task-references-blocker"
+      ],
+      "reason": "judged fail by independent judge (opus): Says more than the three prior check quotes: the research's verdict (assignment advised when work begins, Scrum orders rather than labels priority, Linear allows No priority, no source for the other two, trackers only offer existing milestones). The new rationale carries all of it except 'no source stating' blocked-task-references-blocker, which the new research revised to holding it only as a recommendation.",
+      "routed": {
+        "blocked-task-references-blocker": "replaced",
+        "task-has-assignee-and-priority": "replaced",
+        "task-milestone-must-exist": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the three prior check quotes: the research's verdict (assignment advised when work begins, Scrum orders rather than labels priority, Linear allows No priority, no source for the other two, trackers only offer existing milestones). The new rationale carries all of it except 'no source stating' blocked-task-references-blocker, which the new research revised to holding it only as a recommendation.",
+        "pin": "d58a056f5daf80e74143ff4365d7239d7365946c8ec2d6d1d79430bafbdbe635"
+      }
+    },
+    {
+      "sentence": "**task-sized-hours-to-a-few-days**: A task SHOULD be small enough to finish in hours to a couple of days; a task of a week or more has not been broken down enough. (claims: small-tasks-hours-to-days, decompose-to-one-day-or-less, not-small-enough-is-the-pitfall)",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The only target, rationale, carries the old SHOULD only as an informative quote of earlier wording, so the requirement level is lost there; the requirement is carried by rule task-sized-hours-to-a-few-days (and its a-build-must-establish line), which none of the targets name.",
+        "pin": "612568c91dcca64293fbeff58a826fc477db5637621eed978c03f6c16fc5824c"
+      },
+      "reason": "judged fail by independent judge (opus): The only target, rationale, carries the old SHOULD only as an informative quote of earlier wording, so the requirement level is lost there; the requirement is carried by rule task-sized-hours-to-a-few-days (and its a-build-must-establish line), which none of the targets name."
+    },
+    {
+      "sentence": "**split-large-estimates**: A task estimated at a week or more SHOULD be broken into smaller tasks. (claims: linear-break-up-large-estimates, small-tasks-hours-to-days, not-small-enough-is-the-pitfall)",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The only target, rationale, carries the old SHOULD only as an informative quote of earlier wording, so the requirement level is lost there; the requirement is carried by rule task-sized-hours-to-a-few-days ('including any task estimated at a week or more'), which none of the targets name.",
+        "pin": "0da714c7ae262fd45c2eb4eb8ade3442b7d1cba4b2e692b7eb9171c36f3247ed"
+      },
+      "reason": "judged fail by independent judge (opus): The only target, rationale, carries the old SHOULD only as an informative quote of earlier wording, so the requirement level is lost there; the requirement is carried by rule task-sized-hours-to-a-few-days ('including any task estimated at a week or more'), which none of the targets name."
+    },
+    {
+      "sentence": "A blocked task not identified, not marked as blocked where the tracker allows it, left without action, with no \"blocked by\" link where it waits on a tracked item, with no specific blocker, or with no note giving the reason; resolved blocker notes discarded.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "reason": "the matched clause drops its negation (in 'resolved blocker notes discarded.')"
+    }
+  ],
+  "obsolete": [],
+  "moved": [
+    {
+      "sentence": "`break-down-assign-and-prioritize-tasks`: every backlog item bigger than a task is broken into smaller tasks.",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-build-must-establish's task-sized-hours-to-a-few-days line keeps 'every backlog item bigger than a task is broken into smaller tasks'.",
+        "pin": "ece13181a9758bd9da71237a78aa80e5ac56f97682b3f7f4cfb0da3de08b7230"
+      }
+    },
+    {
+      "sentence": "`task-sized-hours-to-a-few-days`: every task fits in hours to a couple of days, and none is a week or more.",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-build-must-establish's task-sized-hours-to-a-few-days line keeps hours to a couple of days and none a week or more.",
+        "pin": "0ac3d8019036310fe2367d90ec3809ace37c00d8457b8de0bd6d34b8b7fc79e6"
+      }
+    },
+    {
+      "sentence": "`split-large-estimates`: no task estimated at a week or more is left unsplit.",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-build-must-establish's task-sized-hours-to-a-few-days line keeps 'no task estimated at a week or more is left unsplit'.",
+        "pin": "76de7f6cb5253ba4367b45fcdb22aada2be5cebe6a02f823d99ce4865418b83e"
+      }
+    },
+    {
+      "sentence": "`tasks-specific-and-actionable`: every task is specific enough for everyone on the team to understand.",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-build-must-establish's tasks-specific-and-actionable line keeps the same requirement and adds assignee clarity.",
+        "pin": "783ec12b8559941ae15dcf644e5eed335bf336504dc955685c302cee611197d7"
+      }
+    },
+    {
+      "sentence": "`blocker-states-reason`: every blocked task carries a brief note naming the cause.",
+      "to": [
+        "blocked-task-references-blocker"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule blocked-task-references-blocker keeps a brief note naming the cause, at SHOULD.",
+        "pin": "f773b8cfeeacf9c4acf1ea874e9cd9edb7ddb265ce7535a841d6eaa10e0d6a28"
+      }
+    },
+    {
+      "sentence": "`blocked-task-references-blocker`: every blocked todo references a specific blocker.",
+      "to": [
+        "rationale",
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Intro keeps giving each blocked task a brief reason naming what it waits on (a specific blocker), as an unkeyed instruction; rationale records the rule's rewrite at SHOULD.",
+        "pin": "af1bcdd3d43789f931b92cd11efe1ec6acd8010d30a583c5b7ece6499ea3344f"
+      }
+    },
+    {
+      "sentence": "Every backlog item bigger than a task is broken into smaller tasks, and each piece of broken-down work has a responsible person or team.",
+      "to": [
+        "work-has-a-responsible-owner",
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-complete-review-must-establish keeps both clauses; rule work-has-a-responsible-owner keeps the owner at SHOULD.",
+        "pin": "3f05aa5bfff8afc53b0ae307ca97a399d9dc7454e606cc286837565a72ae791e"
+      }
+    },
+    {
+      "sentence": "The breakdown covers the whole scope; where a WBS is used, each work package's activities add up to its work; and each story is split into vertical slices.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-complete-review-must-establish line 2 keeps whole scope, WBS activities adding up and vertical slices.",
+        "pin": "3bfd4234d1a9967cc42cbeb27faa45b6b90c2239563a5173afcc6719d82c4270"
+      }
+    },
+    {
+      "sentence": "No task is a week or more, every unestimable task was split, every story fits one iteration, and every WBS work package is within about 80 hours and one reporting period.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-complete-review-must-establish line 4 keeps every clause: none a week or more, unestimable split, story in one iteration, WBS 80 hours and one reporting period.",
+        "pin": "81bdbae4a93faa7bd2c340fcd59cc4c6945553d93e6db9da5cfe7136e99d13c6"
+      }
+    },
+    {
+      "sentence": "Every task is specific, states its outcome, serves its story, has a title that states it, names a visible action, carries a pass/fail done test the team agrees on, and has a time expectation.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-complete-review-must-establish line 5 keeps every listed property and adds clarity for the assignee.",
+        "pin": "eb618eabdec55a048a3445ea7aeb9ea74b6cb743dbf83b101a99198b621df273"
+      }
+    },
+    {
+      "sentence": "Every started task has exactly one assignee, and the backlog is ordered.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-complete-review-must-establish line 6 keeps one assignee per started task and an ordered backlog.",
+        "pin": "b7cb1e31d9a80a5f4a52d8bf818841824f17a967d9583c3619708d2e106358d1"
+      }
+    },
+    {
+      "sentence": "Every blocked task is identified, marked as blocked where the tracker allows it, acted on, linked to the item it waits on where that is a tracked item, references a specific blocker and carries a brief reason; resolved blocker notes are kept.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-complete-review-must-establish line 8 keeps every clause; 'references a specific blocker and carries a brief reason' becomes a brief note naming the cause and whom or what it waits on.",
+        "pin": "059573087c69245af94d4dba6497c033d6d8e13da63955e2531610005fe7942b"
+      }
+    },
+    {
+      "sentence": "List every piece of work it holds, including project management.",
+      "to": [
+        "breaking-work-into-tasks"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "breaking-work-into-tasks step 1 keeps listing every piece of work including project management.",
+        "pin": "3e935da44dee29a022907f29f45417570f3aa999bbfaa7d3ab6058874aeb85ef"
+      }
+    },
+    {
+      "sentence": "Each task is small, names a visible action and carries a done test:",
+      "to": [
+        "examples"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "examples keeps the sentence and adds the started-task assignee note.",
+        "pin": "23bf4ac7b34bb90d1ccfd8f02185c2fd031a781dfa621f628d7c5b6404a2b57c"
+      }
+    },
+    {
+      "sentence": "Add a brief note on the task naming the cause; teams that track flow also write the date the block started.",
+      "to": [
+        "handling-a-blocked-task"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "handling-a-blocked-task step 4 keeps the note naming the cause and the flow-tracking start date.",
+        "pin": "a7fa83cf64e16db51b1b3f64aac294bb04872e932c1cfda02bfc05890fa690cb"
+      }
+    },
+    {
+      "sentence": "Break each backlog item into small tasks, sized by the people who will do them, each specific enough to understand, naming a visible action and carrying a pass/fail done test the team agrees on.",
+      "to": [
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "intro keeps every clause and adds non-overlap.",
+        "pin": "bd7056d3a8c0b74072bff76d6eecdd96acb0f3fb124f9cf017214621ef12d552"
+      }
+    },
+    {
+      "sentence": "Give each started task one owner, keep the backlog ordered, link tasks to their milestones where the project uses milestones, and give each blocked task a brief reason, with a \"blocked by\" link where it waits on a tracked item.",
+      "to": [
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "intro keeps one owner per started task, ordered backlog, milestone links where used, a brief blocked reason and the blocked-by link.",
+        "pin": "fb6b08931c69831cc0e5faef219fa341e8f2562f86eef067dcd1d79469dc8706"
+      }
+    },
+    {
+      "sentence": "This guideline covers how work is broken into tasks for any delivery team: what makes a task specific and actionable, how large a task may be, who owns it, how tasks are ordered, how a task links to its milestone, and how a blocked task names what it waits on.",
+      "to": [
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "intro keeps the whole scope list, adding 'and when' to ownership.",
+        "pin": "6af921a07669006eb726bd85eed2fe13500932c8337441c4ede42eeb505bb74a"
+      }
+    },
+    {
+      "sentence": "Writing the spec before code, ordering thin end-to-end slices, milestones themselves and the general record-linking convention are covered elsewhere.",
+      "to": [
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "intro keeps all four out-of-scope topics, now with links, and adds dependency tracking.",
+        "pin": "64c067ea03838e82fdd9dbfca2181b4c75007e77855bb96e74db8d99ab4cdcc9"
+      }
+    },
+    {
+      "sentence": "The NASA WBS Handbook defines all of a project's work as a product-oriented structure and ties responsibility for it to organisations through a Responsibility Assignment Matrix.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps the NASA WBS sentence, adding project management included.",
+        "pin": "a128af3b7659ece05d055548f0baaf273a3bade1c3f81d2ff8c33a3eb6f3995b"
+      }
+    },
+    {
+      "sentence": "PRINCE2 hands work to a team as a work package.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps PRINCE2 handing work to a team as a work package.",
+        "pin": "d6301b2b8b123ec0581aab7b85c99abe27529a380bb3ff96cc3f1423b7878f32"
+      }
+    },
+    {
+      "sentence": "The sources agree on \"small\" but not on one number, so the size rules are SHOULDs, and the number the guideline settles on is an open question for the owner.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps disagreement on one number, the size rules at SHOULD, and records the number as the earlier research's open question for the owner.",
+        "pin": "a98e01acc54c5c13581f9dd3b967ace57292a2e7b33be3d49a835f13a7d43b77"
+      }
+    },
+    {
+      "sentence": "Wording rules come from Wake's SMART tasks, Linear's method and GTD's next action, and the done test from the Scrum Guide's Definition of Done, the Kanban Guide's definition of when an item is started and finished, and Atlassian's acceptance criteria.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps every source named, with Atlassian's acceptance criteria now alongside Scrum Alliance's.",
+        "pin": "edd3ac68430ef20512f8c1ff6460e59ead9bd3cb656c38b679f42fd5188f8c7e"
+      }
+    },
+    {
+      "sentence": "One owner per piece of work comes from Linear and GitLab's DRIs; Cohn and Scrum.org advise choosing the owner when the work begins.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps Linear and GitLab's DRIs (as earlier research) and Cohn and Scrum.org's advice to choose the owner when work begins.",
+        "pin": "f136e9c70d85b46f7616739a1c16fd7a5b578437b9826a547ef8433b0fc60e19"
+      }
+    },
+    {
+      "sentence": "GTD's Waiting For list, which keeps items waiting on someone or something else apart from the rest, is the personal-method counterpart of marking a task as blocked.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps the GTD Waiting For sentence and extends it.",
+        "pin": "117d29ab8658781d2841e9173d8f58b079fe287f36cb12c93f7f24f9d6a9d0e8"
+      }
+    },
+    {
+      "sentence": "The second check found five claims that support their statement only in part, so no rule citing them carries a MUST: `decompose-to-one-day-or-less` (cited by `break-down-assign-and-prioritize-tasks` and `task-sized-hours-to-a-few-days`), `trackers-record-blocked-by-links` (cited by `mark-blocked-tasks` and `blocker-links-the-blocking-item`), `waiting-for-names-whom` (cited by `mark-blocked-tasks`), `split-vertically-not-by-layer` (cited by `split-into-vertical-slices`) and `wbs-hundred-percent-rule` (cited by `breakdown-covers-all-scope` and `work-package-activities-add-up`).",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps the five partly-supported claims and the no-MUST consequence; the merged-away citing rule is now named by its survivor task-sized-hours-to-a-few-days.",
+        "pin": "641fb09415ce6e06b0031516920c859fa5fba2165a139240f8026e494d97138d"
+      }
+    },
+    {
+      "sentence": "Three rules are kept word for word from the projectteam's checks for the owner to decide: `task-has-assignee-and-priority`, `blocked-task-references-blocker` and `task-milestone-must-exist`.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps that the three named rules came word for word from the projectteam's checks, and that the owner was left to decide them (the earlier research's open questions), now with the decisions.",
+        "pin": "8c975a4c48c41039c162de93935caf687f974c4589bb975a2ad56d0f656d9dfd"
+      }
+    },
+    {
+      "sentence": "The owner's open questions are whether an assignee is required only on started work, whether priority is a field or backlog order, whether the milestone-exists check stays, which size limit to state, whether a blocker has to be a tracked item or may be an outside cause, and whether every task links to a milestone or only tasks in projects that use milestones.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps all six open questions as the earlier research's, and adds how the rules now settle each.",
+        "pin": "19a83524ffb5dc566dc0d3cec48e18b3c755b3a08db56a075dae5d4fe4c1fd1f"
+      }
+    },
+    {
+      "sentence": "GitHub, [Adding sub-issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues), [Creating issue dependencies](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies), [About milestones](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones) and [Assigning issues and pull requests](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users)",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps all four GitHub links and adds Best practices for Projects.",
+        "pin": "17338264c3e24101093e95b76ede7e71dc02f7569e823184b3f4567fbb75b6ed"
+      }
+    },
+    {
+      "sentence": "Atlassian, [Flag a work item](https://support.atlassian.com/jira-software-cloud/docs/flag-an-issue/), [Create or remove dependencies on your timeline](https://support.atlassian.com/jira-software-cloud/docs/create-or-remove-dependencies-on-your-timeline/) and [Acceptance criteria](https://www.atlassian.com/work-management/project-management/acceptance-criteria)",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps all three Atlassian links and adds Link work items.",
+        "pin": "95016e5070f754a6ae9adc4682cf7934266a9b319b4fa45e292ef588db608c76"
+      }
+    },
+    {
+      "sentence": "GitLab, [Directly Responsible Individuals](https://handbook.gitlab.com/handbook/people-group/directly-responsible-individuals/)",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps the GitLab DRI link, marked earlier research.",
+        "pin": "39a71ec4fe439cdbb80db7c10b7d5ea5febd6447cf156dd10503a394e76a5b20"
+      }
+    },
+    {
+      "sentence": "David Allen, [Some key GTD definitions](https://gettingthingsdone.com/2010/10/some-key-gtd-definitions/); FacileThings, [What is the next action](https://facilethings.com/blog/en/what-is-the-next-action)",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps both GTD links, marked earlier research.",
+        "pin": "7dac7696bfa1b61a488f4af8a95d1ba22711240af1ef7dda1b9b3a52e652e127"
+      }
+    },
+    {
+      "sentence": "**break-down-assign-and-prioritize-tasks**: Planning SHOULD break each backlog item too big to finish in hours to a couple of days into smaller tasks. (claims: refinement-breaks-down-and-sizes, decompose-to-one-day-or-less, github-sub-issues-break-down-work)",
+      "to": [
+        "task-sized-hours-to-a-few-days",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule task-sized-hours-to-a-few-days keeps 'Planning SHOULD break each backlog item too big to finish in hours to a couple of days into smaller tasks' and widens it to tasks.",
+        "pin": "2fb53492eae450976e80d462e58a212efa8f739eaf110f605751def3f710c8a2"
+      }
+    },
+    {
+      "sentence": "**work-has-a-responsible-owner**: Each piece of work that is broken into tasks, such as a work package or a parent item, SHOULD have a person or team responsible for it. (claims: nasa-ram-assigns-responsibility, prince2-work-package-assigns-products)",
+      "to": [
+        "work-has-a-responsible-owner"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule work-has-a-responsible-owner is unchanged in requirement, with one more claim.",
+        "pin": "67a9b74be39fb031c8e115b8b7c3d0a809638fd9ae59cd46606ac15fdcfc705a"
+      }
+    },
+    {
+      "sentence": "**breakdown-covers-all-scope**: A breakdown SHOULD include all of the work in the project's scope, project management included. (claims: wbs-hundred-percent-rule, nasa-wbs-defines-all-work)",
+      "to": [
+        "breakdown-covers-all-scope"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule breakdown-covers-all-scope is unchanged in requirement, with one more claim.",
+        "pin": "2214916d810698d106c82cfffbf6137cb54e37807f9a1e98e490c23c0340f120"
+      }
+    },
+    {
+      "sentence": "**work-package-activities-add-up**: In a work breakdown structure, the activities in each work package SHOULD add up to all of the work needed to complete that work package. (claim: wbs-hundred-percent-rule)",
+      "to": [
+        "work-package-activities-add-up"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule work-package-activities-add-up is unchanged in requirement; only its claim changed.",
+        "pin": "65111e934e88c65466f7cad1aef2eb42ab5e3140943db17a846321e504675721"
+      }
+    },
+    {
+      "sentence": "**split-into-vertical-slices**: A story or backlog item SHOULD be split into vertical slices, each defined by the outcome it delivers, rather than by architectural layer (one item for the UI, another for the database). (claims: split-vertically-not-by-layer, wbs-outcomes-not-actions)",
+      "to": [
+        "split-into-vertical-slices"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule split-into-vertical-slices is unchanged in requirement, with one more claim.",
+        "pin": "54915b6e860a028c7edc10e5a7b4ea189db20c9ab7b3e1ad063f6f7ef5a1e480"
+      }
+    },
+    {
+      "sentence": "**doers-size-their-tasks**: Tasks SHOULD be sized by the people who will do them, not sized by management and handed down. (claims: doers-estimate-their-tasks, refinement-breaks-down-and-sizes, developers-own-the-sprint-backlog)",
+      "to": [
+        "doers-size-their-tasks"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule doers-size-their-tasks is unchanged in requirement, with more claims.",
+        "pin": "aa6cd6bff315d1c30f08533edc20a76637d62c56bd18fecea774ebf42d54b580"
+      }
+    },
+    {
+      "sentence": "**split-unestimable-tasks**: A task whose duration cannot be estimated, because the work behind it has not been thought through, SHOULD be broken into smaller tasks. (claims: large-chunky-tasks-hide-design, linear-break-up-large-estimates, task-title-states-the-task)",
+      "to": [
+        "split-unestimable-tasks"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule split-unestimable-tasks is unchanged in requirement.",
+        "pin": "a2c8ffeecd69fe6436f94ec3c8acccdbf9dc2bee13a242e9cde1f8ecc8e1ceff"
+      }
+    },
+    {
+      "sentence": "**story-fits-one-iteration**: A user story above the tasks SHOULD be small enough to finish within one iteration. (claim: stories-small-enough-for-an-iteration)",
+      "to": [
+        "story-fits-one-iteration"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule story-fits-one-iteration is unchanged in requirement, with more claims.",
+        "pin": "665bdae7a2e0edfcb17a64e55eab2ccd37d2f79e7ce348481e420edcd2b196cb"
+      }
+    },
+    {
+      "sentence": "**work-package-within-eighty-hours**: In a work breakdown structure, a lowest-level work package SHOULD be no more than about 80 hours of effort. (claim: wbs-eighty-hour-heuristic)",
+      "to": [
+        "work-package-within-eighty-hours"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule work-package-within-eighty-hours is unchanged in requirement, with one more claim.",
+        "pin": "28a7177ee4fb61ff6f0f1ef268a8fbce559a7200b11568f8c60d094bc15f9059"
+      }
+    },
+    {
+      "sentence": "**work-package-within-one-reporting-period**: In a work breakdown structure, a lowest-level work package SHOULD take no longer than one reporting period. (claim: wbs-eighty-hour-heuristic)",
+      "to": [
+        "work-package-within-one-reporting-period"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule work-package-within-one-reporting-period is unchanged in requirement; only its claim changed.",
+        "pin": "121e9dfa8a87a6651e44dcd5f261682377269967e51aa932e7e292f12999c743"
+      }
+    },
+    {
+      "sentence": "**tasks-specific-and-actionable**: Each task SHOULD be specific enough that everyone on the team can understand what it involves. (claim: task-specific-enough-to-understand)",
+      "to": [
+        "tasks-specific-and-actionable"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule tasks-specific-and-actionable keeps the requirement and adds clarity for the assignee.",
+        "pin": "a06f0fb8516092101986d38b04b77a1fd8c5619e1fc687fca4c6591e9fad8da8"
+      }
+    },
+    {
+      "sentence": "**task-states-its-outcome**: Each task SHOULD describe a concrete piece of work with a defined outcome. (claim: task-specific-enough-to-understand)",
+      "to": [
+        "task-states-its-outcome",
+        "tasks-do-not-overlap"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule task-states-its-outcome is unchanged in requirement; only its claim changed.",
+        "pin": "02cc3b99519e1959c018054d6e2a08b7e123731d2c8f3dac81d2c827c64b84c7"
+      }
+    },
+    {
+      "sentence": "**task-serves-its-story**: Each task SHOULD contribute to the story it belongs to. (claim: smart-task-time-boxed)",
+      "to": [
+        "task-serves-its-story",
+        "task-has-time-expectation"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule task-serves-its-story is unchanged in requirement; only its claim changed.",
+        "pin": "cd5ef94c0b6f92fb169461f88ac62f61d218003332bbff177370ae0f87c44c2d"
+      }
+    },
+    {
+      "sentence": "**task-title-states-the-task**: Each task's title SHOULD state directly, in plain language, what the task is. (claim: task-title-states-the-task)",
+      "to": [
+        "task-title-states-the-task"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule task-title-states-the-task is unchanged.",
+        "pin": "08b5c3a183aed74d0539293188d69ff81e671972397b4cf667b667630cc73fd0"
+      }
+    },
+    {
+      "sentence": "**task-names-visible-action**: Each task's text SHOULD name a physical, visible action, so that anyone can tell it was done, rather than a vague verb such as \"think\". (claim: next-action-physical-and-visible)",
+      "to": [
+        "task-names-visible-action"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule task-names-visible-action is unchanged in requirement.",
+        "pin": "0be2b2e75e630524e597fc3f5e2ea9e562f04189b7e964c65ea60b4d09ee1fdc"
+      }
+    },
+    {
+      "sentence": "**task-has-done-test**: Each task SHOULD carry a done test the team agrees on: the conditions the work must meet to count as done. (claims: task-has-a-done-test, scrum-definition-of-done, kanban-define-started-and-finished, next-action-physical-and-visible)",
+      "to": [
+        "task-has-done-test"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule task-has-done-test is unchanged in requirement; one claim dropped.",
+        "pin": "faeffde8f0782a4ae989dcd586269f02ef5546653db200b586a308bb535c0a7c"
+      }
+    },
+    {
+      "sentence": "**done-test-is-pass-fail**: A task's done test SHOULD be a set of measurable pass/fail statements. (claims: acceptance-criteria-measurable-not-vague, task-has-a-done-test)",
+      "to": [
+        "done-test-is-pass-fail"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule done-test-is-pass-fail is unchanged in requirement.",
+        "pin": "e84146b632897a2d6b2bed4acdc46f43bef87e9fe85e355745c322ac8a480210"
+      }
+    },
+    {
+      "sentence": "**task-has-time-expectation**: Each task SHOULD carry a time expectation, not necessarily a formal estimate, so the person doing it knows when to seek help. (claim: smart-task-time-boxed)",
+      "to": [
+        "task-has-time-expectation"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule task-has-time-expectation is unchanged, reason included.",
+        "pin": "657e3864d7e8726bb10a814e341867e7c7427294594b8d53e562245989fc3696"
+      }
+    },
+    {
+      "sentence": "**started-task-has-one-owner**: Once work on a task begins, the task SHOULD have exactly one assignee, the person directly responsible for it, even where the tracker allows several. (claims: single-accountable-owner, assign-when-work-begins, github-assignees)",
+      "to": [
+        "started-task-has-one-owner"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule started-task-has-one-owner is unchanged.",
+        "pin": "771309f6489e394a74170a822345cbd8d0133a701bb7238db87ed99d6a379d60"
+      }
+    },
+    {
+      "sentence": "**backlog-is-kept-ordered**: The backlog SHOULD be kept ordered, as a ranked list or by a tracker's priority levels. (claims: backlog-is-ordered, linear-priority-levels)",
+      "to": [
+        "backlog-is-kept-ordered"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule backlog-is-kept-ordered is unchanged in requirement, with one more claim.",
+        "pin": "2dc04c1c91a725e88b0df85bbb2c79564ebce5aae6b395b68fe69d5ec1599985"
+      }
+    },
+    {
+      "sentence": "**link-tasks-to-milestones**: Where a project uses milestones, each task SHOULD be linked to the milestone it serves (in Scrum, the Sprint Goal). (claims: nasa-tasks-and-milestones-from-wbs, github-milestones-group-issues, linear-issue-in-one-project, sprint-goal-links-the-work)",
+      "to": [
+        "link-tasks-to-milestones"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule link-tasks-to-milestones is unchanged in requirement, condition and Sprint Goal note.",
+        "pin": "3f3bc62ce3491cc5c804f778685c4d17877d5bba52ea83028429ca0c38fa3c98"
+      }
+    },
+    {
+      "sentence": "**identify-blocked-tasks-and-blockers**: The team SHOULD identify each blocked task, and what blocks it, when it reviews its active work, as in a Daily Scrum. (claims: daily-scrum-identifies-impediments, kanban-unblock-blocked-work)",
+      "to": [
+        "identify-blocked-tasks-and-blockers"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule identify-blocked-tasks-and-blockers is unchanged in requirement.",
+        "pin": "45dd0b429d96be454b312aa20cceac369486664f2639150d00a110088ea741e8"
+      }
+    },
+    {
+      "sentence": "**mark-blocked-tasks**: Where the tracker allows it, a blocked task SHOULD be marked as blocked, so it shows apart from work that is not waiting. (claims: trackers-record-blocked-by-links, jira-flag-with-reason, waiting-for-names-whom)",
+      "to": [
+        "mark-blocked-tasks"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule mark-blocked-tasks is unchanged in requirement, condition and reason.",
+        "pin": "b65e3551b4c09aa6735137790287b0d39acf24b3680ecd7ffdeedcc9800bd325"
+      }
+    },
+    {
+      "sentence": "**remove-identified-blockers**: The team SHOULD act to remove each blocker it identifies. (claims: kanban-unblock-blocked-work, daily-scrum-identifies-impediments)",
+      "to": [
+        "remove-identified-blockers"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule remove-identified-blockers is unchanged in requirement.",
+        "pin": "603489a9aaf3347fc83441028ea90de1cdd97526e4aa8ae785526045e4b271dd"
+      }
+    },
+    {
+      "sentence": "**blocker-links-the-blocking-item**: Where a blocked task waits on a tracked item, it SHOULD record that item as a \"blocked by\" link from the blocked task. (claim: trackers-record-blocked-by-links)",
+      "to": [
+        "blocker-links-the-blocking-item"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule blocker-links-the-blocking-item is unchanged in requirement and condition.",
+        "pin": "feedef6a2820ff477121f5f6b4475e6545e8f6d2cfc3e5ae007ebe9d4294143b"
+      }
+    },
+    {
+      "sentence": "**blocker-states-reason**: A blocked task SHOULD carry, on the item itself, a brief note with enough text to name the cause of the block. (claims: blocker-note-states-reason-and-dates, jira-flag-with-reason)",
+      "to": [
+        "blocked-task-references-blocker"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule blocked-task-references-blocker keeps a SHOULD brief note on the item itself naming the cause, and adds whom or what it waits on.",
+        "pin": "4f673cf31ffd2829660fb2243791a80a8fe03b0d9c8d0554cc01c029ef977620"
+      }
+    },
+    {
+      "sentence": "**blocker-records-dates**: A blocker note MAY record the date the block started and the date it was resolved. (claim: blocker-note-states-reason-and-dates)",
+      "to": [
+        "blocker-records-dates"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule blocker-records-dates is unchanged at MAY.",
+        "pin": "15f230fb19b0c3a0d202381ad5215be3d9875497c230fe1ad11893b315911386"
+      }
+    },
+    {
+      "sentence": "**keep-resolved-blockers**: Resolved blocker notes SHOULD be kept, not thrown away, so they can be clustered to improve the process. (claim: blocker-note-states-reason-and-dates)",
+      "to": [
+        "keep-resolved-blockers"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule keep-resolved-blockers is unchanged, reason included.",
+        "pin": "3d1a599402183e1e39663d207e7b905cc96c46114b626588e99e0c20431101c8"
+      }
+    },
+    {
+      "sentence": "A backlog item bigger than a task left unbroken, or a piece of broken-down work with no responsible person or team.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps the no-owner clause and lists a backlog item too big for hours to a couple of days left unsplit, which is the unbroken backlog item.",
+        "pin": "e5e8e6c80736c0d7016ee397e8a7d1df60a09d48b141e7207b163ac82bf74efe"
+      }
+    },
+    {
+      "sentence": "A task of a week or more, or one that cannot be estimated, left unsplit; a story too big for one iteration; a WBS work package over about 80 hours or one reporting period.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps every clause of the size line.",
+        "pin": "44d9c9254031f928fb2be67adfc0f9bebf2c173927d9d8f450328475f02a7ca4"
+      }
+    },
+    {
+      "sentence": "A task that is not specific, states no outcome, does not serve its story, has a title that does not say what it is, or names a vague verb such as \"think\".",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps every clause and adds clarity for the assignee.",
+        "pin": "f352bd214a3c49277dd1ffb8ea5d85bb21f3a4867cd323fd9b8fc0866938fd08"
+      }
+    },
+    {
+      "sentence": "A started task with no assignee or with several; a backlog with no order.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps both clauses and adds pre-assignment at planning.",
+        "pin": "429a83562b66e5a9cdd70d28d0f8c1674eb3598432e2a64a7dca722dcb8f0dfd"
+      }
+    }
+  ],
+  "unused": [],
+  "returned": [
+    {
+      "sentence": "**task-milestone-must-exist**: A todo's milestone MUST pass this check: no todo is assigned to a nonexistent milestone (claim: task-milestone-must-exist-prior)",
+      "rule": "task-milestone-must-exist"
+    }
+  ],
+  "replaced": [
+    {
+      "sentence": "**task-has-assignee-and-priority**: Each todo MUST pass this check: Every todo has an assignee and priority (claim: task-has-assignee-and-priority-prior)",
+      "rule": "task-has-assignee-and-priority",
+      "by": "defer-assignment-until-work-starts"
+    },
+    {
+      "sentence": "**blocked-task-references-blocker**: A blocked todo MUST pass this check: blocked todos reference a specific blocker (claim: blocked-task-references-blocker-prior)",
+      "rule": "blocked-task-references-blocker",
+      "by": "blocked-task-references-blocker"
+    }
+  ],
+  "retired": [],
+  "follows": [
+    {
+      "sentence": "`task-has-assignee-and-priority`: every todo has an assignee and a priority.",
+      "follows": "task-has-assignee-and-priority",
+      "reason": "The sentence stated a projectteam check this research replaced (task-has-assignee-and-priority) or returned (task-milestone-must-exist); it leaves with that rule. Any other content it held (backlog ordering) is carried by backlog-is-kept-ordered and step 6.",
+      "routed": {
+        "task-has-assignee-and-priority": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Restates the prior task-has-assignee-and-priority check exactly: every todo has an assignee and a priority.",
+        "pin": "6f28f399fe45882d22b67635da5402c3ad570ff2204891d43e4a1134783eed52"
+      }
+    },
+    {
+      "sentence": "`task-milestone-must-exist`: no todo is assigned to a milestone that does not exist.",
+      "follows": "task-milestone-must-exist",
+      "reason": "The sentence restated a rule the research returned or replaced; it leaves with that rule and says nothing beyond it.",
+      "routed": {
+        "task-milestone-must-exist": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Restates the prior task-milestone-must-exist check exactly.",
+        "pin": "33d9826a112ed8e4c5b5d8de7dd017ff2a61d42052ac0dc3c9b17a5b17f2e929"
+      }
+    },
+    {
+      "sentence": "Every todo has an assignee and a priority, and no todo is assigned to a nonexistent milestone.",
+      "follows": [
+        "task-has-assignee-and-priority",
+        "task-milestone-must-exist"
+      ],
+      "reason": "The sentence stated a projectteam check this research replaced (task-has-assignee-and-priority) or returned (task-milestone-must-exist); it leaves with that rule. Any other content it held (backlog ordering) is carried by backlog-is-kept-ordered and step 6.",
+      "routed": {
+        "task-has-assignee-and-priority": "replaced",
+        "task-milestone-must-exist": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the two prior checks: every todo has an assignee and priority, and no todo is assigned to a nonexistent milestone.",
+        "pin": "98bf179708da97de9e99d2571e0e782dcf5a923d6b9d49961d981312853ff9a2"
+      }
+    },
+    {
+      "sentence": "A todo with no assignee or no priority, or assigned to a milestone that does not exist.",
+      "follows": [
+        "task-has-assignee-and-priority",
+        "task-milestone-must-exist"
+      ],
+      "reason": "The sentence restated a rule the research returned or replaced; it leaves with that rule and says nothing beyond it.",
+      "routed": {
+        "task-has-assignee-and-priority": "replaced",
+        "task-milestone-must-exist": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the two prior checks: every todo has an assignee and priority, and no todo is assigned to a nonexistent milestone.",
+        "pin": "a0b76d4242b1ec658100c3cb099dc87ed3868d485cbf6722d8f663eee326c5e2"
+      }
+    }
+  ],
+  "counts": {
+    "verbatim": 0,
+    "reworded_judged": 64,
+    "reworded_unjudged": 0,
+    "judged_fail": 4,
+    "stale": 0,
+    "obsolete_judged": 0,
+    "obsolete_unjudged": 0,
+    "returned": 1,
+    "replaced": 2,
+    "retired": 0,
+    "follows_judged": 4,
+    "follows_unjudged": 0
+  }
+}
