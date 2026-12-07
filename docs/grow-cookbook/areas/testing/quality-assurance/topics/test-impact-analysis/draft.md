@@ -108,7 +108,7 @@ This section is informative: it shows one way to keep the rules, not a required 
 8. Record the selection. Develocity build scans list which tests were selected and which were not, with the reason; Nx's `--explain` shows why tasks are affected; Target Determinator's `-verbose` explains why each target runs; bazel-diff's log says whether each run was incremental or a fallback.
 9. Keep a full run behind the subset, later in the pipeline or on a schedule: Azure TIA's configured periodic full run, Launchable's later and nightly full runs, Develocity's remaining-tests mode in nightly and pre-release stages, AWS's asynchronous full run outside the development workflow, Meta's run of all tests on the main branch every few hours, Xcode's umbrella scheme before integrating. Two later runs are wider selections, not full runs: Google TAP batches consecutive commits into a milestone and runs every target affected since the previous milestone, and Android's TEST_MAPPING maps a separate postsubmit group of tests beside the presubmit one.
 10. Check the selection before trusting it. Run the selected tests and then all tests and confirm the same failures (Azure TIA), use Launchable's observation mode, which runs the full suite and records what the subset would have run, or use Develocity's simulator, which compares actual results with what selection would have done.
-11. Before adopting a learned selector, first make the full run faster: run tests in parallel, remove stale or ineffective tests, improve the test infrastructure and reorder tests. Keep security-related tests out of what predictive selection may exclude.
+11. Before adopting a learned selector, first make the full run faster: run tests in parallel, remove stale or ineffective tests, improve the test infrastructure and reorder tests. Keep security-related tests out of what predictive selection may exclude, and do not rely on predictive selection for a sensitive, business-critical system.
 
 A GitHub Actions workflow skipped by a `paths` filter leaves its checks Pending and does not report a result for them, so a pull request that requires them stays blocked; a path filter also selects whole workflows by pattern with no knowledge of dependencies.
 
@@ -136,7 +136,7 @@ Full suite: runs after merge to main
 
 ## What a reviewer looks for
 
-Checks that the selection worked from every file changed between two named revisions, with a known-good base, and walked the dependency graph or recorded coverage to the tests rather than path patterns alone. Checks that every change of unknown reach, and every change to a shared input the selection cannot trace, selected everything, and that each judgment the analysis was unsure of included the tests it might affect and said so. Checks that the selection was chosen from the differences the change makes to the code, not from the folders it touches, and that the tests added, changed, failed or flaky within the team's `recent-test-window` were added. Checks that the selection records what it selected, what it did not and why, and whether it fell back; that a full run stands behind the subset, and that a batched affected run or a postsubmit group is not counted as that full run; that the selection has been compared with full runs and measured on the team's history; that a learned selector is retrained at the team's `selector-retraining-cadence`; and that a path-skipped required check cannot block a merge. Checks that execution was optimised before a learned selector was adopted, and that predictive selection cannot exclude a security-related test.
+Checks that the selection worked from every file changed between two named revisions, with a known-good base, and walked the dependency graph or recorded coverage to the tests rather than path patterns alone. Checks that every change of unknown reach, and every change to a shared input the selection cannot trace, selected everything, and that each judgment the analysis was unsure of included the tests it might affect and said so. Checks that the selection was chosen from the differences the change makes to the code, not from the folders it touches, and that the tests added, changed, failed or flaky within the team's `recent-test-window` were added. Checks that the selection records what it selected, what it did not and why, and whether it fell back; that a full run stands behind the subset, and that a batched affected run or a postsubmit group is not counted as that full run; that the selection has been compared with full runs and measured on the team's history; that a learned selector is retrained at the team's `selector-retraining-cadence`; and that a path-skipped required check cannot block a merge. Checks that execution was optimised before a learned selector was adopted, and that predictive selection cannot exclude a security-related test and is not relied on for a sensitive, business-critical system.
 
 ## A complete review must establish
 
@@ -150,7 +150,7 @@ Checks that the selection worked from every file changed between two named revis
 - `select-by-dependency-graph-not-paths-alone`: the tests were chosen from the code differences along declared dependencies and inputs or recorded coverage, not path patterns or touched folders alone.
 - `diff-against-a-known-good-base`: the changes were computed between two named revisions with a known-good base.
 - `select-from-every-changed-file`: the changed-file list holds every file that changed.
-- `decide-change-by-content`: where used, a file's change is decided from a hash of its content.
+- `decide-change-by-content`: where used, a source file's change is decided from a hash of its content, and a target's from a hash of all its attributes and inputs, not from names or commit metadata.
 - `always-select-new-changed-and-failing-tests`: the `recent-test-window` is stated and recorded, and the tests added, changed, failed or flaky within it are selected.
 - `run-the-full-suite-periodically`: a full-suite run is set later in the pipeline or on a schedule.
 - `batch-affected-runs`: where used, each batch runs every test affected by the changes since the previous batch.
@@ -159,10 +159,10 @@ Checks that the selection worked from every file changed between two named revis
 - `retrain-a-learned-selector`: the retraining cadence, the `selector-retraining-cadence`, is stated and recorded, and the model or map is retrained or rebuilt on it from the test results of changes submitted since its last training.
 - `record-why-each-test-was-selected`: the selected and unselected tests are recorded with the reason for each.
 - `log-each-fallback`: each run logs whether it was incremental or a full fallback, and records the tests selected because the analysis could not tell a change's reach.
-- `measure-selection-recall-and-savings`: the failures still reported and the time or cost saved are measured on the team's history.
+- `measure-selection-recall-and-savings`: the share of test failures and of faulty changes still reported, and the time or cost saved, are measured on the team's history.
 - `path-skipped-required-checks-resolve`: no required check is left unresolved by a path-skipped workflow.
 - `optimize-execution-before-predictive-selection`: where a learned selector is adopted, test execution was optimised first.
-- `keep-security-tests-out-of-predictive-exclusion`: no security-related test can be excluded by predictive selection.
+- `keep-security-tests-out-of-predictive-exclusion`: no security-related test can be excluded by predictive selection, and predictive selection is not relied on for a sensitive, business-critical system.
 
 ## Rationale
 

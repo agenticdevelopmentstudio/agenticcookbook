@@ -100,6 +100,12 @@
       ]
     },
     {
+      "sentence": "`decide-change-by-content`: where used, a file's change is decided from a hash of its content.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
       "sentence": "`always-select-new-changed-and-failing-tests`: the window is stated and recorded, and the tests added, changed, failed or flaky within it are selected.",
       "to": [
         "a-build-must-establish",
@@ -121,6 +127,12 @@
     },
     {
       "sentence": "`log-each-fallback`: each run logs whether it was incremental or a full fallback.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`measure-selection-recall-and-savings`: the failures still reported and the time or cost saved are measured on the team's history.",
       "to": [
         "a-build-must-establish"
       ]
@@ -502,7 +514,7 @@
   "counts": {
     "verbatim": 0,
     "reworded_judged": 0,
-    "reworded_unjudged": 42,
+    "reworded_unjudged": 44,
     "judged_fail": 0,
     "stale": 0,
     "obsolete_judged": 0,
