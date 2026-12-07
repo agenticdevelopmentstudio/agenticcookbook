@@ -5,29 +5,47 @@
   "copies": [],
   "checked": 225,
   "missing": [
-    "This guideline covers how any team plans, runs and reports exploratory testing: what a charter holds and how one is sized and chosen, how a session is bounded, recorded and debriefed under session-based test management, and what each finding records.",
+    "`time-box-puzzling-bug-investigation`: where used, a puzzling bug was taken to a developer after about ten minutes.",
     "Following this guideline means keeping every MUST rule below, keeping each SHOULD rule or stating why a session departs from it, and using each MAY rule where it helps.",
     "The charter rules come from the ISTQB Test Analyst syllabus, which gives a charter the session's mission (scope, objectives, limitations, timelines, risks) and Hendrickson's \"Explore, With, To discover\" format, and lists the further contents a charter may hold, drawn from Ghazi et al.'s study.",
     "Lyndsay's relay of Hendrickson's template, Bach's session-sheet section list and the HTSM and Bolton product-element accounts were each found by the second check to support only part of their claims, so the rules citing them stop short of MUST.",
     "The abort rule rests on the standing order to abort a session that gets nowhere; the second check found its quote covers the abort only, so the rule stops there.",
-    "The Rapid Software Testing guide also asks testers to be judicious about an \"Expected:\" line and names a common-knowledge expectation as pedantic reporting, which is why the oracle is stated unless the problem is obvious and a vacuous expected result is avoided.",
-    "Its ten-minute heuristic and Azure Test Plans' duplicate search are a single heuristic and a single tool feature, so both are MAY.",
     "The reporting rules come from Bolton's two stories, one of the product and one of the testing, the testing story covering how the product was operated and observed, what was not tested and why the work was good enough, and from the Heuristic Test Strategy Model, whose result of testing is an assessment told as a story including bugs and curios.",
     "The research weighs this topic against a how-to bar of broad independent consensus and holds its recommendations at SHOULD.",
-    "Many of them gather several independent publishers: the steps-to-reproduce rule draws on ISTQB, Mozilla, Apple, Android, the Rapid Software Testing guide and Microsoft, and the time-box rule on ISTQB, session-based test management and Lyndsay.",
-    "They stay recommendations because the sources give them as reporting or method guidance, which a team may depart from where it states why, for example a session with no stakeholders to frame its charter.",
-    "Some rest on one publisher alone: the opportunity-time and to-do-sheet rules on session-based test management, the finishable-target, splitting, stakeholder and new-charter rules on Hendrickson, the documentation rule on Bolton, and the vacuous-expectation rule on the Rapid Software Testing guide.",
     "Five prior rules are kept as the owner's text, which the research could not support or found against: no source bounds a session by a step count, no testing source speaks to staying on one origin, the Rapid Software Testing guide makes the stated expectation conditional on the problem not being obvious, session-based test management encourages pursuing an important off-charter problem, and no source supports failing a clean session for keeping notes beside its result.",
     "The questions they raise are the owner's to settle.",
     "ISTQB, *Certified Tester Advanced Level Test Analyst Syllabus v4.0*: https://www.istqb.org/wp-content/uploads/sdm-uploads/ISTQB-CTAL-TA-Syllabus-v4.0-EN-4.pdf",
     "Pete Walen and Justin Rohrman, Association for Software Testing, *Chartering*: https://whose.associationforsoftwaretesting.org/docs/communication/chartering/",
     "Ghazi, Garigapati and Petersen, *Checklists to Support Test Charter Design in Exploratory Testing*: https://arxiv.org/abs/1704.00988",
     "Ghazi, Petersen, Bjarnason and Runeson, *Exploratory Testing: One Size Doesn't Fit All*: https://arxiv.org/abs/1704.00537",
-    "Hendrickson's lightweight format, as the ISTQB Test Analyst syllabus gives it, is \"Explore [target] With [resources] To discover [information]\".",
     "Checks that each session was time-boxed, kept within 25 browser steps per pass and on the site's own origin, recorded on a sheet with bugs, issues and notes apart, debriefed, and that off-charter time was logged as opportunity while out-of-charter anomalies were handled as the charter rules require.",
     "Checks that each finding rests on observed behaviour, records where it was seen as a URL or path, what was observed and what was expected, gives steps to reproduce, the test object and environment, and the retries and frequency, reports one problem, says why it is a problem unless obvious, and carries no vacuous expected result."
   ],
   "failures": [
+    {
+      "sentence": "`treat-documentation-as-unconfirmed`: each claim documentation makes about the product was checked against the product before it was relied on.",
+      "to": "a-build-must-establish",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build item still checks each documentation claim was challenged against the product before it was relied on.",
+        "pin": "fda4edf934f454a3a73ebe256d54258f6bc20696343fe59d2d390b79d8d4157a"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "`use-product-element-heuristics-and-tours`: where used, the heuristic or tour that chose the coverage is named.",
+      "to": "a-build-must-establish",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build item still names, where used, the coverage model (heuristic) or tour that chose the coverage.",
+        "pin": "673ba4d2be7203d8ac7d4e6f2be1c397e242f70153c2b786459d2077cfed0f3f"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
     {
       "sentence": "`charter-names-scope-cap-focus-and-exclusions`: each charter states its scope, planned duration as a time budget, ranked focus areas and what is out of scope.",
       "to": [
@@ -40,7 +58,8 @@
         "note": "Scope, planned duration as a time budget, ranked focus areas and exclusions are no longer required of each charter; charter-may-carry-optional-contents and the slots' charter-optional-fields carry them only as optional team-chosen contents, so no rule or part carries them at the old level.",
         "pin": "79b5b4c4930b27837ec3d43bc9cdae434d56b2729b4aa5808b58535d3149967e"
       },
-      "reason": "judged fail by independent judge (opus): Scope, planned duration as a time budget, ranked focus areas and exclusions are no longer required of each charter; charter-may-carry-optional-contents and the slots' charter-optional-fields carry them only as optional team-chosen contents, so no rule or part carries them at the old level."
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
     },
     {
       "sentence": "`charter-may-carry-optional-contents`: where used, each optional content (exit criteria, test ideas or techniques, entry criteria, environment, limitations) is stated in the charter.",
@@ -57,6 +76,33 @@
       }
     },
     {
+      "sentence": "`charter-set-kept-open`: new questions raised by sessions were added to the set of charters.",
+      "to": [
+        "running-a-chartered-session",
+        "off-charter-ideas-become-new-charters"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "off-charter-ideas-become-new-charters (SHOULD) has each idea for further testing a session raises noted as a later charter, and running-a-chartered-session keeps the set open to additions.",
+        "pin": "d8aacb901892c775e89a30ac322e4cb0348f64859c76be5d0119091f81226093"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "`session-is-time-boxed`: each session ran as one uninterrupted block within a time box set beforehand.",
+      "to": "a-build-must-establish",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build item keeps one uninterrupted block within a time box set beforehand, adding a stated goal.",
+        "pin": "e6d3ce9f4e29373b42da2f5acac442e8e707e9f8690dc4c1c920f4693575780e"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
       "sentence": "`session-length-within-reported-range`: where used, each time box is between about 10 and about 120 minutes.",
       "to": [
         "slots",
@@ -71,6 +117,70 @@
       "reason": "judged fail by independent judge (opus): The 10 to 120 minute bound on a time box is lost: slots only report that range as what sources found, and session-length-within-team-range accepts any team length; no rule or part carries the bound."
     },
     {
+      "sentence": "`session-sheet-keeps-bugs-issues-and-notes`: each session sheet keeps bugs, issues and notes in separate sections.",
+      "to": "a-build-must-establish",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build item keeps bugs, issues and notes in separate sections of each session's record.",
+        "pin": "127f410f967c6a470085819124fb6859f01ccd2bfc4258e041e0504e99116aa5"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "`record-sessions-with-a-session-tool`: where used, the tool's filed bugs, action logs and session report are kept with the session.",
+      "to": "a-build-must-establish",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build item still keeps the tool's filed bugs, action logs and session report with the session, now also notes from note-taking tools.",
+        "pin": "d6b1cf38a644a7dd65ea2caa837c6191d6ae7db32b27fb662bd60cdda2e74364"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "`off-charter-work-logged-as-opportunity`: each session record splits its time into on charter and on opportunity.",
+      "to": "a-build-must-establish",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build item keeps the on-charter versus opportunity time split.",
+        "pin": "225247d7aff234467a01a9a174c87a77be3906abcd57abb90aa510b6ed526c93"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "`off-charter-ideas-become-new-charters`: each tempting off-charter area is noted as a later charter.",
+      "to": "a-build-must-establish",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build item keeps each tempting off-charter area noted as a later charter, adding ideas for further testing.",
+        "pin": "35c2ed958decd76d36dd03ec9f5e2f8ad5dd3deea3ee0830bb839d167d6db1ef"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "`report-anomaly-where-what-expected-repeatable`: each finding records where it was seen, what was observed, what was expected and how repeatable it was.",
+      "to": [
+        "report-anomaly-where-what-expected-repeatable",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule report-anomaly-where-what-expected-repeatable keeps where, what was observed, what was expected and how repeatable at SHOULD, and its a-build-must-establish item checks all four; the common-knowledge exception only restates the old no-vacuous-expected-result rule, so nothing is lost.",
+        "pin": "7188b63e113855a2eb4f3d491c0f903dd98d758f6cdfcf1d2957856e9c13cc10"
+      },
+      "retargeted": true,
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
       "sentence": "`finding-gives-steps-to-reproduce`: each finding gives steps detailed enough for someone else to reproduce it, with any logs, screenshots or recordings.",
       "to": "finding-gives-steps-to-reproduce",
       "judged": {
@@ -82,6 +192,33 @@
       "reason": "judged fail by independent judge (opus): The steps are now required only when not obvious; the rule finding-gives-steps-to-reproduce, its a-build-must-establish item, intro, running-a-chartered-session and what-a-reviewer-looks-for all carry the exception, and none carries the unconditional check."
     },
     {
+      "sentence": "`finding-records-environment`: each finding identifies the test object and its environment.",
+      "to": "a-build-must-establish",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build item identifies the test object and environment, adding its version.",
+        "pin": "4e80521f7ff7a65a2a5a3ce648987edd2438d7918c1089e8d1b5b007f2cdd327"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "`repeatability-states-retry`: each finding states whether and how reproduction was tried, and whether it reproduced at will, occasionally or not at all.",
+      "to": [
+        "report-anomaly-where-what-expected-repeatable",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "repeatability-states-retry (rule and build item) keeps whether and how reproduction was tried, and report-anomaly-where-what-expected-repeatable keeps at will, occasionally or not at all.",
+        "pin": "0862707bfb380eaeade64b16726802a66701375d92180331e52c725da572e925"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
       "sentence": "`occasional-finding-carries-more-information`: each occasional finding carries information beyond its steps, such as other sightings and frequency.",
       "to": "a-build-must-establish",
       "judged": {
@@ -90,18 +227,13 @@
         "note": "The frequency example (how often it appeared) is dropped from the occasional-finding build item and rule; only informative running-a-chartered-session step 8 ('how often it happened') and the examples carry it.",
         "pin": "c0424388ed09d85fb82d7e825fb9e240f83969300a71821868c32d582a580ba7"
       },
-      "reason": "judged fail by independent judge (opus): The frequency example (how often it appeared) is dropped from the occasional-finding build item and rule; only informative running-a-chartered-session step 8 ('how often it happened') and the examples carry it."
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
     },
     {
-      "sentence": "`finding-is-observed-not-inferred`: each finding rests on observed behaviour, with inference and speculation kept apart and no finding resting on opinion or documentation alone.",
+      "sentence": "`check-for-duplicate-before-filing`: where used, the duplicate search was run before the bug was filed.",
       "to": "a-build-must-establish",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Keeping inference apart from observation is lost: the build item and rule finding-is-observed-not-inferred keep only speculation apart, and no rule or part mentions inference.",
-        "pin": "a9178c88877dd1e5ab365157f914ab30592f1656c0a8babb4a29777f170c49fc"
-      },
-      "reason": "judged fail by independent judge (opus): Keeping inference apart from observation is lost: the build item and rule finding-is-observed-not-inferred keep only speculation apart, and no rule or part mentions inference."
+      "reason": "'a-build-must-establish' holds 75% of its content words; at least 80% needed"
     },
     {
       "sentence": "`clean-session-reports-coverage-and-gaps`: each session report states what was covered and how, what was not tested, and why that was good enough.",
@@ -112,7 +244,8 @@
         "note": "'Why that was good enough' became 'how good the testing was', an assessment without the justification of sufficiency; no rule or part requires it, only the examples' 'How good' line illustrates one.",
         "pin": "764412931965d5ac030a37ce7ee692e4d943b1188643203a810c518fa00ba919"
       },
-      "reason": "judged fail by independent judge (opus): 'Why that was good enough' became 'how good the testing was', an assessment without the justification of sufficiency; no rule or part requires it, only the examples' 'How good' line illustrates one."
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
     },
     {
       "sentence": "Each MUST rule is kept, with no exception: `session-has-hard-step-cap`, `stay-on-charter-origin`, `findings-stay-inside-charter`, `anomaly-carries-all-four-parts`, `clean-pass-reports-coverage`.",
@@ -140,16 +273,28 @@
       "reason": "judged fail by independent judge (opus): charter-names-scope-cap-focus-and-exclusions is missing from the SHOULD list; its content survives only as the MAY rule charter-may-carry-optional-contents with the slots' charter-optional-fields, so no part keeps it at SHOULD."
     },
     {
-      "sentence": "A charter:",
-      "to": "charter-states-target-resources-and-information-sought",
-      "lead_in": true,
+      "sentence": "This section is informative; the charter, finding and report below are illustrations, not a required format.",
+      "to": "examples",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The label introduces an illustrative charter, which the rule charter-states-target-resources-and-information-sought does not hold; examples carries it ('A charter for that team:').",
-        "pin": "29e5ae3fca0c4422b145158b4fba6d5feb84836756d23c6bee1b053d27134eb8"
+        "verdict": "pass",
+        "note": "examples still declares itself informative with illustrations, not a required format.",
+        "pin": "774052ac264026351ee173a446246b94c839b1eb49199a98ee0e0e76a074302d"
       },
-      "reason": "judged fail by independent judge (opus): The label introduces an illustrative charter, which the rule charter-states-target-resources-and-information-sought does not hold; examples carries it ('A charter for that team:')."
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "Duration: 60 minutes (the time budgeted, not an estimate)",
+      "to": "examples",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The example's planned duration line keeps 60 minutes as the time prepared to spend, not an estimate.",
+        "pin": "a136b288f6800761ddb4a4244cd1d2619e8a9bc114c985eb2db1742d1d04b509"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
     },
     {
       "sentence": "Limitation: the product never charges a card twice for one order",
@@ -166,6 +311,42 @@
       }
     },
     {
+      "sentence": "Repeatability: retried four times with the same steps; reproduced three times.",
+      "to": "examples",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The example repeatability line keeps four retries and three reproductions.",
+        "pin": "f1844c286d12be20dfda0d2752082d79aa97f02f80203844c62387313bee29c2"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "Not tested: the confirmation page on mobile browsers (no device available this session).",
+      "to": "examples",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The example keeps the uncovered mobile confirmation page and its reason, labelled 'Not covered'.",
+        "pin": "6492879726fcef94717031178f6b9c8ee3232efffaa0d5dd72038efee067f5be"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "Good enough because: the order total, the highest-priority focus area, was checked on every",
+      "to": "examples",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The example still gives the order total checked on every path as its reason, under 'How good'.",
+        "pin": "9575049946fc9b114d3dd62a3c9dabd061be74e7d8456952d01839f1fcad8dd1"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
       "sentence": "Give every exploratory session a charter that names the target it explores, the resources it brings and the information it seeks, with its scope, its time budget, its focus areas in priority order and what it leaves alone.",
       "to": [
         "intro",
@@ -177,7 +358,23 @@
         "note": "Scope, time budget, ranked focus areas and what the session leaves alone are dropped from every charter; only charter-may-carry-optional-contents and the slots' charter-optional-fields carry them, as optional.",
         "pin": "0c15df378d587df70d893e0349a36c93af138351ac6a5dbe5ff6dcffdd79ad76"
       },
-      "reason": "judged fail by independent judge (opus): Scope, time budget, ranked focus areas and what the session leaves alone are dropped from every charter; only charter-may-carry-optional-contents and the slots' charter-optional-fields carry them, as optional."
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "Run the session as one time-boxed block, keep a session sheet with bugs, issues and notes apart, and debrief it.",
+      "to": [
+        "intro",
+        "session-is-time-boxed"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The intro keeps one time-boxed block, bugs, issues and notes apart, and a debrief; session-is-time-boxed keeps the block.",
+        "pin": "ee6b484841c2558cf1bcd85bf32ebfc048a1fce80979d0b1271d1da9a8a302c2"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
     },
     {
       "sentence": "Report each finding from what was observed in the product, with where it was seen (its URL or path), what was observed, what was expected instead, the steps to reproduce it, the environment, why it is a problem, and how repeatable it was; and report what the session covered and left untested, also when it found nothing.",
@@ -191,7 +388,32 @@
         "note": "Steps are now asked only unless obvious, and 'its URL or path' is dropped; intro, finding-gives-steps-to-reproduce and its build item carry only the conditional steps, and no rule or part carries the URL or path.",
         "pin": "b9e73abde91524c511975906fbb5053dc9fb518acd346f539125be58a1d3a757"
       },
-      "reason": "judged fail by independent judge (opus): Steps are now asked only unless obvious, and 'its URL or path' is dropped; intro, finding-gives-steps-to-reproduce and its build item carry only the conditional steps, and no rule or part carries the URL or path."
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "Exploratory testing is defined by ISO/IEC/IEEE 29119-1 and the ISTQB Foundation syllabus as testing in which tests are designed, run and evaluated together while the tester learns the product, and both place it beside the formal techniques, hunting for hidden properties those techniques miss.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps the ISO and ISTQB definition and the hunt for hidden properties the formal techniques miss.",
+        "pin": "e4cdab5eb8ccaa276c4b469a047be4b8048dcb23677fe9e56b4534a29668eddf"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "Bolton's advice to treat what documentation says as rumour until the product has been engaged points the same way, and it also grounds each finding in the product rather than in a document.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps Bolton's rumour advice and that it grounds each finding in the product rather than a document.",
+        "pin": "324476fd2e3c8e5d91fb654eab5a09e44b9df15f3df5ccd178969671ca67a2b4"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
     },
     {
       "sentence": "The syllabus introduces that list with \"may contain but are not limited to\", so those contents are options here.",
@@ -219,7 +441,20 @@
         "note": "Whittaker's support for ranking focus areas and Lyndsay's view of duration as a budget are lost from the rationale; slots charter-optional-fields and examples give the budget view unattributed, and no rule or part carries the Whittaker reason.",
         "pin": "efb8104c1eb4e0e0983d8695863dc945358ba3b97f7cc4d4d09659d89057c01c"
       },
-      "reason": "judged fail by independent judge (opus): Whittaker's support for ranking focus areas and Lyndsay's view of duration as a budget are lost from the rationale; slots charter-optional-fields and examples give the budget view unattributed, and no rule or part carries the Whittaker reason."
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "Hendrickson's warnings against charters too specific or too broad, her advice to split a big target, to frame charters with stakeholders and to treat chartering as ongoing, and Lyndsay's view that a set of charters is always incomplete give the sizing and framing rules.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps Hendrickson's and Lyndsay's grounds for the sizing and framing rules verbatim.",
+        "pin": "9263c036b9ccca5400dae713580f58a4baaae12ada484e8a8f83235f6a2bc3c9"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
     },
     {
       "sentence": "Session-based test management, as Jonathan Bach first published it, defines a session as an uninterrupted block of reviewable, chartered effort, debriefs every session against the PROOF checklist, and keeps bugs, issues and notes apart on the session sheet; dropping debriefs led his team to poor session sheets and meaningless metrics.",
@@ -233,7 +468,20 @@
         "note": "The rationale no longer says session-based test management (as Jonathan Bach first published it) keeps bugs, issues and notes apart on the session sheet; only rule session-sheet-keeps-bugs-issues-and-notes, through its claim ks-sbtm-bugs-issues-notes, carries that grounding.",
         "pin": "70c46a797366cd80c9d4b3db51829c4513effd324421e7448a2d2ab55963833a"
       },
-      "reason": "judged fail by independent judge (opus): The rationale no longer says session-based test management (as Jonathan Bach first published it) keeps bugs, issues and notes apart on the session sheet; only rule session-sheet-keeps-bugs-issues-and-notes, through its claim ks-sbtm-bugs-issues-notes, carries that grounding."
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "The ISTQB Foundation syllabus states the same time box, charter and debrief independently.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps the Foundation syllabus stating the same time box, charter and debrief independently.",
+        "pin": "ccd5ea437cba29536d12e4f426688344f5e9e67b316986d843eb73fdcbcb2d07"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
     },
     {
       "sentence": "No study backs any session length: ninety minutes is one team's practice and 10 to 120 minutes is one practitioner's range, so the length is a MAY.",
@@ -250,6 +498,30 @@
       }
     },
     {
+      "sentence": "Session-based test management asks testers to log time on charter against time on opportunity and encourages them to divert to an off-charter problem that looks important; Hendrickson turns the temptation to wander into new charters.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps the opportunity-time logging, the encouragement to divert, and Hendrickson's new charters.",
+        "pin": "05bf1c84faf26bdbd3c3c4830678ab3d15caf66bc88f6626d8fb10091967c115"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "These give the opportunity-time and new-charter rules.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale's 'Off-charter work' paragraph still gives the sources of the opportunity-time and new-charter rules.",
+        "pin": "b12d710ddac185b0f67cf8dd59cd98e04cc0d058f5a486a5b4a75b05823fdda1"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
       "sentence": "The finding rules follow the bug-report guidance of ISTQB (expected and actual results, the test object and environment, the steps that found the anomaly, enough information to resolve it), Mozilla (observed and expected result, reproducibility at will, occasionally or not at all, facts apart from speculation, steps as the most important part), Apple (detailed steps, one issue per report), Android (steps to reproduce; \"it isn't working\" needs more information), and the Rapid Software Testing guide and Bolton's Problem-Example-Oracle checklist (direct observation, the oracle, the environment, whether and how the problem was reproduced, one problem per report).",
       "to": [
         "rationale",
@@ -261,7 +533,60 @@
         "note": "Lost from the rationale: ISTQB's 'enough information to resolve it', Android's 'it isn't working needs more information', and RST's 'whether and how the problem was reproduced'; repeatability-states-retry carries the last unattributed and finding-gives-steps-to-reproduce's claim bp-rst-not-enough-info a part, and no rule or part carries the ISTQB and Android points.",
         "pin": "831dd57a4fca6731250e7e11f7ac2d9fa603dbf8c21aac0d6b235f21b8654a22"
       },
-      "reason": "judged fail by independent judge (opus): Lost from the rationale: ISTQB's 'enough information to resolve it', Android's 'it isn't working needs more information', and RST's 'whether and how the problem was reproduced'; repeatability-states-retry carries the last unattributed and finding-gives-steps-to-reproduce's claim bp-rst-not-enough-info a part, and no rule or part carries the ISTQB and Android points."
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "The Rapid Software Testing guide also asks testers to be judicious about an \"Expected:\" line and names a common-knowledge expectation as pedantic reporting, which is why the oracle is stated unless the problem is obvious and a vacuous expected result is avoided.",
+      "to": "rationale",
+      "reason": "reworded, and no judged pass"
+    },
+    {
+      "sentence": "Its ten-minute heuristic and Azure Test Plans' duplicate search are a single heuristic and a single tool feature, so both are MAY.",
+      "to": "rationale",
+      "reason": "reworded, and no judged pass"
+    },
+    {
+      "sentence": "Many of them gather several independent publishers: the steps-to-reproduce rule draws on ISTQB, Mozilla, Apple, Android, the Rapid Software Testing guide and Microsoft, and the time-box rule on ISTQB, session-based test management and Lyndsay.",
+      "to": "rationale",
+      "reason": "reworded, and no judged pass"
+    },
+    {
+      "sentence": "Some rest on one publisher alone: the opportunity-time and to-do-sheet rules on session-based test management, the finishable-target, splitting, stakeholder and new-charter rules on Hendrickson, the documentation rule on Bolton, and the vacuous-expectation rule on the Rapid Software Testing guide.",
+      "to": "rationale",
+      "reason": "reworded, and no judged pass"
+    },
+    {
+      "sentence": "**look-for-what-specs-cannot-anticipate**: An exploratory session SHOULD aim at what the specification and the scripted tests do not cover, such as hidden behaviours, interactions between features and untested areas. (claims: iso-et-hunts-hidden-properties, et-explores-untested-areas, et-complements-formal-techniques, htsm-cover-what-matters)",
+      "to": [
+        "look-for-what-specs-cannot-anticipate",
+        "rationale",
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The SHOULD rule keeps hidden behaviours, issues between features and untested areas, adding workflows.",
+        "pin": "8d1b80199be290aa503439d81a62452511c4c68cdd98da9e3242e451c82012a6"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "**charter-states-target-resources-and-information-sought**: A charter SHOULD state the target the session explores, the resources it brings to the target, and the information it seeks. (claims: charter-format-explore-with-to-discover, hendrickson-template-via-lyndsay, ast-charter-definition, sbtm-session-definition, ghazi-charter-checklists, ghazi-levels-of-exploration)",
+      "to": [
+        "charter-states-target-resources-and-information-sought",
+        "running-a-chartered-session",
+        "slots"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The SHOULD rule keeps target, resources and information sought word for word.",
+        "pin": "5990f9aecc8b6913979006e5c46cafd1652aebe474acd77c9e1edc917554c566"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
     },
     {
       "sentence": "**charter-gives-direction-not-tests**: A charter SHOULD give the session a direction without specifying the individual tests or test actions to run. (claims: hendrickson-direction-without-overspecifying, hendrickson-too-specific, charter-does-not-list-tests, charter-detail-trade-off)",
@@ -269,9 +594,26 @@
       "reason": "'charter-gives-direction-not-tests' holds 79% of its content words; at least 80% needed"
     },
     {
+      "sentence": "**charter-set-kept-open**: A team SHOULD treat its set of charters as incomplete and add to it as sessions raise new questions. (claims: hendrickson-chartering-ongoing, lyndsay-charters-incomplete)",
+      "to": [
+        "charter-set-kept-open",
+        "off-charter-ideas-become-new-charters",
+        "debrief-sets-next-charters"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "charter-set-kept-open keeps the set never complete and open to additions at SHOULD, and off-charter-ideas-become-new-charters and debrief-sets-next-charters require, at SHOULD, that the questions and ideas sessions raise become new charters.",
+        "pin": "dfef94a66eb42108b5d34b370c6a30f15f6bfdda3ad8c260ff31956e3ece0022"
+      },
+      "retargeted": true,
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
       "sentence": "**session-is-time-boxed**: A session SHOULD run as one uninterrupted block of chartered testing within a time box set before it starts. (claims: session-is-chartered-time-box, sbtm-session-definition, charter-is-unit-of-work)",
       "to": "session-is-time-boxed",
-      "reason": "the matched clause drops the word(s) 'before' (in 'A session SHOULD run as one uninterrupted block of chartered testing toward a stated goal')"
+      "reason": "reworded, and no judged pass"
     },
     {
       "sentence": "**off-charter-ideas-become-new-charters**: An area that tempts the tester away from the charter SHOULD be noted as a charter for a later session. (claim: hendrickson-temptations-new-charters)",
@@ -286,7 +628,24 @@
         "note": "The targets rationale and running-a-chartered-session are informative and charter-states-target-resources-and-information-sought does not say it, so the SHOULD is lost from them; rule off-charter-ideas-become-new-charters and its a-build-must-establish item carry it.",
         "pin": "92584a587176d43c93db11853a9e5747030897733cdabbded786bd6543db40c7"
       },
-      "reason": "judged fail by independent judge (opus): The targets rationale and running-a-chartered-session are informative and charter-states-target-resources-and-information-sought does not say it, so the SHOULD is lost from them; rule off-charter-ideas-become-new-charters and its a-build-must-establish item carry it."
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "**report-anomaly-where-what-expected-repeatable**: Each finding SHOULD record where in the product it was seen, what was observed, what was expected instead, and how repeatable it was. (claims: defect-report-expected-and-actual, defect-report-identifies-object-and-environment, iso-incident-report-definition, mozilla-observed-and-expected, mozilla-reproducibility-at-will, apple-expected-results, bolton-peo-example, rst-seen-more-than-once, rst-frequency)",
+      "to": [
+        "report-anomaly-where-what-expected-repeatable",
+        "rationale",
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The SHOULD rule keeps where, observed, expected and repeatability; its common-knowledge exception matches the old no-vacuous-expected-result rule.",
+        "pin": "8439c07483f44596e3e3d93efcffd7b39fc2808112104be4ab7d6b0b41866052"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
     },
     {
       "sentence": "**finding-gives-steps-to-reproduce**: A finding SHOULD give the steps that led to the problem, each described in enough detail for someone else to reproduce it, with any logs, screenshots or recordings captured. (claims: defect-report-enables-reproduction, defect-report-sufficient-information, mozilla-steps-most-important, apple-steps-to-reproduce, android-steps-to-reproduce, android-not-working-insufficient, rst-not-enough-to-reproduce, azure-action-log-reproduce)",
@@ -300,6 +659,22 @@
       "reason": "judged fail by independent judge (opus): The rule now exempts steps that are obvious; no rule or part carries the unconditional SHOULD (intro, the build item, running-a-chartered-session and what-a-reviewer-looks-for all carry the exception)."
     },
     {
+      "sentence": "**repeatability-states-retry**: A finding SHOULD state whether reproduction was tried and with what steps, and whether the problem reproduced at will, occasionally or not at all. (claims: rst-tried-to-reproduce, rst-seen-more-than-once, mozilla-reproducibility-at-will, rst-frequency)",
+      "to": [
+        "report-anomaly-where-what-expected-repeatable",
+        "repeatability-states-retry",
+        "occasional-finding-carries-more-information"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "repeatability-states-retry keeps whether and with what steps reproduction was tried, and report-anomaly-where-what-expected-repeatable keeps at will, occasionally or not at all.",
+        "pin": "5b90755eebba002466e199a97ee0bf3825b27a0e173f3c616311df5a1af9d05e"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
       "sentence": "**occasional-finding-carries-more-information**: A finding that reproduces only occasionally SHOULD carry more information than its steps, such as the other times it was seen and how often it appeared. (claims: mozilla-occasional-needs-more-info, rst-seen-more-than-once, rst-frequency)",
       "to": "occasional-finding-carries-more-information",
       "judged": {
@@ -308,7 +683,8 @@
         "note": "'How often it appeared' is dropped from the rule; only informative running-a-chartered-session step 8 ('how often it happened') and the examples carry it.",
         "pin": "4e53a8c7e26a4c5d69183e9315ecc222b4cd515d54074c8b049b8632f9b76a68"
       },
-      "reason": "judged fail by independent judge (opus): 'How often it appeared' is dropped from the rule; only informative running-a-chartered-session step 8 ('how often it happened') and the examples carry it."
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
     },
     {
       "sentence": "**finding-is-observed-not-inferred**: A finding SHOULD rest on behaviour observed in the product itself, with what was observed kept apart from any inference or speculation about it, and SHOULD NOT rest on an opinion or a document's statement alone. (claims: rst-grounded-in-observation, mozilla-facts-vs-speculation, bolton-peo-example, rst-unsupported-opinion, bolton-documentation-is-rumour, et3-testing-definition)",
@@ -322,7 +698,8 @@
         "note": "Keeping inference apart from what was observed is lost; finding-is-observed-not-inferred keeps only speculation apart, and no rule or part mentions inference.",
         "pin": "db30ce03c203a4b657bd1fae45b548d18277959faf29fb30e95b5fd600ed69ac"
       },
-      "reason": "judged fail by independent judge (opus): Keeping inference apart from what was observed is lost; finding-is-observed-not-inferred keeps only speculation apart, and no rule or part mentions inference."
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
     },
     {
       "sentence": "**no-vacuous-expected-result**: A finding SHOULD NOT carry a vacuous or common-knowledge expected result, such as \"the product should give the correct result\" or \"the product doesn't crash\". (claims: rst-judicious-expected, rst-pedantic-reporting)",
@@ -336,18 +713,12 @@
         "a-build-must-establish",
         "abort-a-session-that-gets-nowhere"
       ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The targets carry the optional duplicate check but not searching the existing bugs for one with a similar title; rule check-for-duplicate-before-filing and running-a-chartered-session step 7 carry it.",
-        "pin": "af07112085185ad49c618ff1733a516f51094a5b915c72b2ba4ff149c62cd7a1"
-      },
-      "reason": "judged fail by independent judge (opus): The targets carry the optional duplicate check but not searching the existing bugs for one with a similar title; rule check-for-duplicate-before-filing and running-a-chartered-session step 7 carry it."
+      "reason": "the matched clause drops its MAY (in 'the existing bugs were searched for one with a similar title')"
     },
     {
       "sentence": "**time-box-puzzling-bug-investigation**: A tester MAY investigate a puzzling bug for no more than about ten minutes before checking in with a developer about it. (claim: rst-ten-minute-heuristic)",
       "to": "time-box-puzzling-bug-investigation",
-      "reason": "'time-box-puzzling-bug-investigation' holds 71% of its content words; at least 80% needed"
+      "reason": "reworded, and no judged pass"
     },
     {
       "sentence": "**clean-session-reports-coverage-and-gaps**: A session's report SHOULD state, whether or not it found problems, what was covered and how the product was configured, operated and observed, what was not tested, and why the testing done was good enough. (claims: bolton-story-of-untested, htsm-quality-story, htsm-cover-what-matters, sbtm-proof-debrief, bolton-two-stories)",
@@ -362,7 +733,57 @@
         "note": "'Why the testing done was good enough' became 'how good the testing was', dropping the justification of sufficiency; no rule or part requires it, only the examples' 'How good' line illustrates one.",
         "pin": "c27419438fad0bf069229f9f7a1346eef0c61e0e9dd8950163ae1a197500f9aa"
       },
-      "reason": "judged fail by independent judge (opus): 'Why the testing done was good enough' became 'how good the testing was', dropping the justification of sufficiency; no rule or part requires it, only the examples' 'How good' line illustrates one."
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "**no-anomalies-said-plainly**: A session that found no problem SHOULD say so explicitly in its report rather than return an empty result. (claims: bolton-story-of-untested, htsm-quality-story, sbtm-proof-debrief, bolton-two-stories)",
+      "to": [
+        "no-anomalies-said-plainly",
+        "rationale",
+        "look-for-what-specs-cannot-anticipate"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The SHOULD rule keeps saying so explicitly rather than returning an empty result.",
+        "pin": "a84713ae1600eb67f86c6850b752c1927d3fe6c82696f39ec7ddf78b692e4cbb"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "Ask which questions about the product matter most to them, and drop information nobody would act on.",
+      "to": "running-a-chartered-session",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "running-a-chartered-session keeps asking what matters most and leaving out information nobody would act on.",
+        "pin": "afa559e074279fda6afa299e052cf027d21c313391f4b6c6696dcd8832c4dbd1"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "Keep the list of charters open: a set of charters is never complete, and new ones come out of every session.",
+      "to": [
+        "intro",
+        "running-a-chartered-session",
+        "charter-set-kept-open"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "running-a-chartered-session keeps the set open, and the intro has each session's debrief set the next charters.",
+        "pin": "3fa175fafa7435fb67f51ecc74a03fadbf5ca6716b360b7cedcd23e70163caf8"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "Hendrickson's lightweight format, as the ISTQB Test Analyst syllabus gives it, is \"Explore [target] With [resources] To discover [information]\".",
+      "to": "running-a-chartered-session",
+      "reason": "reworded, and no judged pass"
     },
     {
       "sentence": "Add the scope, the planned duration, the focus areas in priority order and what is out of scope.",
@@ -373,7 +794,8 @@
         "note": "Adding scope, planned duration, ranked focus areas and out of scope to every charter is now only one team's optional setting in examples; slots charter-optional-fields and charter-may-carry-optional-contents carry them only as optional.",
         "pin": "24d20cbac33442e8a88d8792cecce348f6b3c89501aa7bbfc543c9f4826a20a5"
       },
-      "reason": "judged fail by independent judge (opus): Adding scope, planned duration, ranked focus areas and out of scope to every charter is now only one team's optional setting in examples; slots charter-optional-fields and charter-may-carry-optional-contents carry them only as optional."
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
     },
     {
       "sentence": "The syllabus lists further optional contents: exit criteria, test ideas and techniques, entry criteria, the test environment and limitations (what the product must never do).",
@@ -404,6 +826,30 @@
       }
     },
     {
+      "sentence": "The product elements of the Heuristic Test Strategy Model (structure, function, data, interfaces, platform, operations, time) outline what a session can cover.",
+      "to": "running-a-chartered-session",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "running-a-chartered-session keeps the HTSM product elements outlining what a session can cover.",
+        "pin": "da61e54c97fe2e8e7a16de5d5a7af13ac3d694f544ba47541e8bf72a9f65bca6"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "Whittaker's landmark tour picks the landmark features in advance, shuffles them and tours from one to the next.",
+      "to": "running-a-chartered-session",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "running-a-chartered-session keeps the landmark tour picked in advance, scrambled and toured.",
+        "pin": "0610164bca2c97a1d7b268f86c1ff2765bd53e26a4c97c24d22846abe57ab85a"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
       "sentence": "Set the time box and the step cap.",
       "to": "intro",
       "judged": {
@@ -412,7 +858,20 @@
         "note": "The step cap is lost; the intro keeps only the time box, and no rule or part carries a step cap.",
         "pin": "36c7970ed2ed805f68ee7da1fb322b41ee50e9fe36e6ed1cb440b33c3ef1110e"
       },
-      "reason": "judged fail by independent judge (opus): The step cap is lost; the intro keeps only the time box, and no rule or part carries a step cap."
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "The duration is the time the team is prepared to spend, not a forecast.",
+      "to": "examples",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The examples' planned duration and the slots both keep duration as the time the team is prepared to spend, not an estimate.",
+        "pin": "4f1a6bdd4fe1bacaf9734dd6d26d6cfae2a34091f353dd666c3e0f1b9129adfa"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
     },
     {
       "sentence": "Session-based test management, as first published, used sessions of about ninety minutes, loosely timed; Lyndsay reports 10 to 120 minutes.",
@@ -426,7 +885,8 @@
         "note": "The rationale keeps ninety minutes and 10 to 120 minutes but drops that the ninety-minute sessions were loosely timed and as first published; no rule or part carries that.",
         "pin": "6bcf92ec2c15405db2f0df54c67d677b642ddecd96c3be89cb5285e47b1fe3bd"
       },
-      "reason": "judged fail by independent judge (opus): The rationale keeps ninety minutes and 10 to 120 minutes but drops that the ninety-minute sessions were loosely timed and as first published; no rule or part carries that."
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
     },
     {
       "sentence": "Neither figure rests on a study.",
@@ -454,7 +914,44 @@
         "note": "Staying on the site's own origin is lost; running-a-chartered-session keeps only designing the next test, and no rule or part carries the origin limit.",
         "pin": "cf75f5d5d81464cdbd65eefc347ed669083ba22a06e7c8b111238cb85255da67"
       },
-      "reason": "judged fail by independent judge (opus): Staying on the site's own origin is lost; running-a-chartered-session keeps only designing the next test, and no rule or part carries the origin limit."
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "When an area off the charter looks important, the time spent there is opportunity time; when an area merely tempts, it goes on the list as a later charter.",
+      "to": "running-a-chartered-session",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "running-a-chartered-session keeps both the opportunity time and the later charter.",
+        "pin": "1ba56a7d822ff1da51bdb84bcca8c45412345faa3817b5ad05c43bb096be5e00"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "Keep the session sheet as you go: the charter, then bugs, issues and notes in their own sections, with the steps followed and the discoveries made.",
+      "to": "running-a-chartered-session",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "running-a-chartered-session keeps the record with charter, bugs, issues, notes, steps and discoveries.",
+        "pin": "3c89f896a3d559ca34cccc2af20e0846f91122df65444ccc7e00ef0439c5b3fc"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "A session tool can do some of this: Azure Test Plans' Test & Feedback extension files bugs from the session, keeps an action log of the steps that led to an issue, searches for existing bugs with a similar title as a new one is filed, and exports a session report.",
+      "to": "running-a-chartered-session",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "running-a-chartered-session keeps the Azure extension's bug filing, action log, similar-title search and session report.",
+        "pin": "36d56a6235122028cb80aa3d2a24ffd5c2f24efc2ac7da2110b639c084241525"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
     },
     {
       "sentence": "Write each finding: where it was seen, what was observed, what was expected instead, stated specifically rather than vacuously, and also why the behaviour is a problem where that is not obvious, the steps and data, the test object and environment, and whether it was retried and how often it happened.",
@@ -468,7 +965,32 @@
         "note": "The steps and data are now asked only where not obvious; no rule or part carries them unconditionally (running-a-chartered-session, finding-gives-steps-to-reproduce and its build item all carry the exception).",
         "pin": "6e3d1a084afdbe6b9a3674ed75d603a5ae7d21fe336d381f23d76d2310a50d98"
       },
-      "reason": "judged fail by independent judge (opus): The steps and data are now asked only where not obvious; no rule or part carries them unconditionally (running-a-chartered-session, finding-gives-steps-to-reproduce and its build item all carry the exception)."
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "Session-based test management's PROOF checklist asks about the Past (what happened), Results (what was achieved), Obstacles (what got in the way), Outlook (what still needs to be done) and Feelings (how the tester feels about it).",
+      "to": "running-a-chartered-session",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "running-a-chartered-session keeps the five PROOF questions.",
+        "pin": "7d51ce5d6a045c9183da89c69b63ff14c37af9d9c5adde0666041529835530a6"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "The debrief is also where a charter is narrowed or more sessions are added.",
+      "to": "running-a-chartered-session",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "running-a-chartered-session keeps narrowing a charter or adding sessions at the debrief.",
+        "pin": "84690be8c8e57050add7c3eb3e2284885999d1228a00a947d84a5baa9466a576"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
     },
     {
       "sentence": "Report the session, found problems or not: what was covered and how, what was not tested and why, and why the coverage was good enough.",
@@ -476,13 +998,7 @@
         "intro",
         "clean-session-reports-coverage-and-gaps"
       ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Why areas were not tested and why the coverage was good enough are lost; intro, clean-session-reports-coverage-and-gaps and running-a-chartered-session ask only what was not covered and how good the testing was, and no rule or part carries the reasons.",
-        "pin": "eaf8660dd03ae9782c13afb8cb146ede6a10c7843ce2be4aed4327f2d8a804d3"
-      },
-      "reason": "judged fail by independent judge (opus): Why areas were not tested and why the coverage was good enough are lost; intro, clean-session-reports-coverage-and-gaps and running-a-chartered-session ask only what was not covered and how good the testing was, and no rule or part carries the reasons."
+      "reason": "the matched clause drops its negation (in 'what was covered and how the product was configured')"
     },
     {
       "sentence": "Checks that each session has a charter stating its target, resources and information sought, with its scope, planned duration, ranked focus areas and what it leaves out, and that the charter gives direction without listing tests and is narrow enough to tell when it is done.",
@@ -497,7 +1013,41 @@
         "note": "Checking each charter's scope, planned duration, ranked focus areas and exclusions is lost: those are only optional via charter-may-carry-optional-contents and the slots' charter-optional-fields; direction and finishability are carried by the build items for charter-gives-direction-not-tests and charter-target-is-finishable.",
         "pin": "544bdc266b17f1085fb78be10ca13640a492baaf686fb9a9f4435552a9d24216"
       },
-      "reason": "judged fail by independent judge (opus): Checking each charter's scope, planned duration, ranked focus areas and exclusions is lost: those are only optional via charter-may-carry-optional-contents and the slots' charter-optional-fields; direction and finishability are carried by the build items for charter-gives-direction-not-tests and charter-target-is-finishable."
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "Checks that the tester treated what documentation says as unconfirmed until the product was tried.",
+      "to": [
+        "treat-documentation-as-unconfirmed",
+        "rationale",
+        "check-for-duplicate-before-filing"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rule treat-documentation-as-unconfirmed (and its build item) keeps documentation unconfirmed until challenged against the product.",
+        "pin": "ab02e63c72a18c79d159ce0c56dd72d5424fa534541cf2e4d9850a5325e7a41d"
+      },
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
+    },
+    {
+      "sentence": "Checks that charters were framed with the people who act on the results and that the set is kept open.",
+      "to": [
+        "charters-framed-with-stakeholders",
+        "charter-set-kept-open",
+        "running-a-chartered-session"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The SHOULD rules charters-framed-with-stakeholders and charter-set-kept-open carry both checks, each with its a-build-must-establish item and listed in a-complete-review-must-establish, so the reviewer check is kept at full strength.",
+        "pin": "f902d899488665f9ad0693bbe12fd7d0b527e3c7f4d0bb6bd116beacc31a690e"
+      },
+      "retargeted": true,
+      "stale": true,
+      "reason": "reworded, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it"
     },
     {
       "sentence": "Checks that every session report, clean or not, states what was covered, how, what was not tested and why it was enough, and that a clean session says so plainly, is not padded with severity-free observations and is never returned as a silent empty result.",
@@ -517,136 +1067,6 @@
   "obsolete": [],
   "moved": [
     {
-      "sentence": "`treat-documentation-as-unconfirmed`: each claim documentation makes about the product was checked against the product before it was relied on.",
-      "to": "a-build-must-establish",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The build item still checks each documentation claim was challenged against the product before it was relied on.",
-        "pin": "fda4edf934f454a3a73ebe256d54258f6bc20696343fe59d2d390b79d8d4157a"
-      }
-    },
-    {
-      "sentence": "`use-product-element-heuristics-and-tours`: where used, the heuristic or tour that chose the coverage is named.",
-      "to": "a-build-must-establish",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The build item still names, where used, the coverage model (heuristic) or tour that chose the coverage.",
-        "pin": "673ba4d2be7203d8ac7d4e6f2be1c397e242f70153c2b786459d2077cfed0f3f"
-      }
-    },
-    {
-      "sentence": "`charter-set-kept-open`: new questions raised by sessions were added to the set of charters.",
-      "to": [
-        "running-a-chartered-session",
-        "off-charter-ideas-become-new-charters"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "off-charter-ideas-become-new-charters (SHOULD) has each idea for further testing a session raises noted as a later charter, and running-a-chartered-session keeps the set open to additions.",
-        "pin": "d8aacb901892c775e89a30ac322e4cb0348f64859c76be5d0119091f81226093"
-      }
-    },
-    {
-      "sentence": "`session-is-time-boxed`: each session ran as one uninterrupted block within a time box set beforehand.",
-      "to": "a-build-must-establish",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The build item keeps one uninterrupted block within a time box set beforehand, adding a stated goal.",
-        "pin": "e6d3ce9f4e29373b42da2f5acac442e8e707e9f8690dc4c1c920f4693575780e"
-      }
-    },
-    {
-      "sentence": "`session-sheet-keeps-bugs-issues-and-notes`: each session sheet keeps bugs, issues and notes in separate sections.",
-      "to": "a-build-must-establish",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The build item keeps bugs, issues and notes in separate sections of each session's record.",
-        "pin": "127f410f967c6a470085819124fb6859f01ccd2bfc4258e041e0504e99116aa5"
-      }
-    },
-    {
-      "sentence": "`record-sessions-with-a-session-tool`: where used, the tool's filed bugs, action logs and session report are kept with the session.",
-      "to": "a-build-must-establish",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The build item still keeps the tool's filed bugs, action logs and session report with the session, now also notes from note-taking tools.",
-        "pin": "d6b1cf38a644a7dd65ea2caa837c6191d6ae7db32b27fb662bd60cdda2e74364"
-      }
-    },
-    {
-      "sentence": "`off-charter-work-logged-as-opportunity`: each session record splits its time into on charter and on opportunity.",
-      "to": "a-build-must-establish",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The build item keeps the on-charter versus opportunity time split.",
-        "pin": "225247d7aff234467a01a9a174c87a77be3906abcd57abb90aa510b6ed526c93"
-      }
-    },
-    {
-      "sentence": "`off-charter-ideas-become-new-charters`: each tempting off-charter area is noted as a later charter.",
-      "to": "a-build-must-establish",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The build item keeps each tempting off-charter area noted as a later charter, adding ideas for further testing.",
-        "pin": "35c2ed958decd76d36dd03ec9f5e2f8ad5dd3deea3ee0830bb839d167d6db1ef"
-      }
-    },
-    {
-      "sentence": "`report-anomaly-where-what-expected-repeatable`: each finding records where it was seen, what was observed, what was expected and how repeatable it was.",
-      "to": [
-        "report-anomaly-where-what-expected-repeatable",
-        "a-build-must-establish"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Rule report-anomaly-where-what-expected-repeatable keeps where, what was observed, what was expected and how repeatable at SHOULD, and its a-build-must-establish item checks all four; the common-knowledge exception only restates the old no-vacuous-expected-result rule, so nothing is lost.",
-        "pin": "7188b63e113855a2eb4f3d491c0f903dd98d758f6cdfcf1d2957856e9c13cc10"
-      },
-      "retargeted": true
-    },
-    {
-      "sentence": "`finding-records-environment`: each finding identifies the test object and its environment.",
-      "to": "a-build-must-establish",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The build item identifies the test object and environment, adding its version.",
-        "pin": "4e80521f7ff7a65a2a5a3ce648987edd2438d7918c1089e8d1b5b007f2cdd327"
-      }
-    },
-    {
-      "sentence": "`repeatability-states-retry`: each finding states whether and how reproduction was tried, and whether it reproduced at will, occasionally or not at all.",
-      "to": [
-        "report-anomaly-where-what-expected-repeatable",
-        "a-build-must-establish"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "repeatability-states-retry (rule and build item) keeps whether and how reproduction was tried, and report-anomaly-where-what-expected-repeatable keeps at will, occasionally or not at all.",
-        "pin": "0862707bfb380eaeade64b16726802a66701375d92180331e52c725da572e925"
-      }
-    },
-    {
-      "sentence": "`check-for-duplicate-before-filing`: where used, the duplicate search was run before the bug was filed.",
-      "to": "a-build-must-establish",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The build item keeps that, where used, the duplicate check was run before the bug was filed.",
-        "pin": "20a60c6177436a4a49f5c7b49d44ab8ed678f85f590b96c1b0b07f85717601ff"
-      }
-    },
-    {
       "sentence": "Each MAY rule is noted where it was used: `use-product-element-heuristics-and-tours`, `charter-may-carry-optional-contents`, `session-length-within-reported-range`, `abort-a-session-that-gets-nowhere`, `dispatch-sessions-as-todo-charters`, `session-sheet-records-steps-and-discoveries`, `record-sessions-with-a-session-tool`, `oracle-strength-may-be-stated`, `check-for-duplicate-before-filing`, `time-box-puzzling-bug-investigation`.",
       "to": "a-complete-review-must-establish",
       "judged": {
@@ -654,129 +1074,6 @@
         "verdict": "pass",
         "note": "The review bar still notes each MAY rule where used; the session-length MAY rule is listed under its new name session-length-within-team-range.",
         "pin": "12967d0a2189770d26111d015314d2d4d24f8577f47e7fdda04a7644606fa2bd"
-      }
-    },
-    {
-      "sentence": "This section is informative; the charter, finding and report below are illustrations, not a required format.",
-      "to": "examples",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "examples still declares itself informative with illustrations, not a required format.",
-        "pin": "774052ac264026351ee173a446246b94c839b1eb49199a98ee0e0e76a074302d"
-      }
-    },
-    {
-      "sentence": "Duration: 60 minutes (the time budgeted, not an estimate)",
-      "to": "examples",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The example's planned duration line keeps 60 minutes as the time prepared to spend, not an estimate.",
-        "pin": "a136b288f6800761ddb4a4244cd1d2619e8a9bc114c985eb2db1742d1d04b509"
-      }
-    },
-    {
-      "sentence": "Repeatability: retried four times with the same steps; reproduced three times.",
-      "to": "examples",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The example repeatability line keeps four retries and three reproductions.",
-        "pin": "f1844c286d12be20dfda0d2752082d79aa97f02f80203844c62387313bee29c2"
-      }
-    },
-    {
-      "sentence": "Not tested: the confirmation page on mobile browsers (no device available this session).",
-      "to": "examples",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The example keeps the uncovered mobile confirmation page and its reason, labelled 'Not covered'.",
-        "pin": "6492879726fcef94717031178f6b9c8ee3232efffaa0d5dd72038efee067f5be"
-      }
-    },
-    {
-      "sentence": "Good enough because: the order total, the highest-priority focus area, was checked on every",
-      "to": "examples",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The example still gives the order total checked on every path as its reason, under 'How good'.",
-        "pin": "9575049946fc9b114d3dd62a3c9dabd061be74e7d8456952d01839f1fcad8dd1"
-      }
-    },
-    {
-      "sentence": "Run the session as one time-boxed block, keep a session sheet with bugs, issues and notes apart, and debrief it.",
-      "to": [
-        "intro",
-        "session-is-time-boxed"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The intro keeps one time-boxed block, bugs, issues and notes apart, and a debrief; session-is-time-boxed keeps the block.",
-        "pin": "ee6b484841c2558cf1bcd85bf32ebfc048a1fce80979d0b1271d1da9a8a302c2"
-      }
-    },
-    {
-      "sentence": "Exploratory testing is defined by ISO/IEC/IEEE 29119-1 and the ISTQB Foundation syllabus as testing in which tests are designed, run and evaluated together while the tester learns the product, and both place it beside the formal techniques, hunting for hidden properties those techniques miss.",
-      "to": "rationale",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The rationale keeps the ISO and ISTQB definition and the hunt for hidden properties the formal techniques miss.",
-        "pin": "e4cdab5eb8ccaa276c4b469a047be4b8048dcb23677fe9e56b4534a29668eddf"
-      }
-    },
-    {
-      "sentence": "Bolton's advice to treat what documentation says as rumour until the product has been engaged points the same way, and it also grounds each finding in the product rather than in a document.",
-      "to": "rationale",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The rationale keeps Bolton's rumour advice and that it grounds each finding in the product rather than a document.",
-        "pin": "324476fd2e3c8e5d91fb654eab5a09e44b9df15f3df5ccd178969671ca67a2b4"
-      }
-    },
-    {
-      "sentence": "Hendrickson's warnings against charters too specific or too broad, her advice to split a big target, to frame charters with stakeholders and to treat chartering as ongoing, and Lyndsay's view that a set of charters is always incomplete give the sizing and framing rules.",
-      "to": "rationale",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The rationale keeps Hendrickson's and Lyndsay's grounds for the sizing and framing rules verbatim.",
-        "pin": "9263c036b9ccca5400dae713580f58a4baaae12ada484e8a8f83235f6a2bc3c9"
-      }
-    },
-    {
-      "sentence": "The ISTQB Foundation syllabus states the same time box, charter and debrief independently.",
-      "to": "rationale",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The rationale keeps the Foundation syllabus stating the same time box, charter and debrief independently.",
-        "pin": "ccd5ea437cba29536d12e4f426688344f5e9e67b316986d843eb73fdcbcb2d07"
-      }
-    },
-    {
-      "sentence": "Session-based test management asks testers to log time on charter against time on opportunity and encourages them to divert to an off-charter problem that looks important; Hendrickson turns the temptation to wander into new charters.",
-      "to": "rationale",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The rationale keeps the opportunity-time logging, the encouragement to divert, and Hendrickson's new charters.",
-        "pin": "05bf1c84faf26bdbd3c3c4830678ab3d15caf66bc88f6626d8fb10091967c115"
-      }
-    },
-    {
-      "sentence": "These give the opportunity-time and new-charter rules.",
-      "to": "rationale",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The rationale's 'Off-charter work' paragraph still gives the sources of the opportunity-time and new-charter rules.",
-        "pin": "b12d710ddac185b0f67cf8dd59cd98e04cc0d058f5a486a5b4a75b05823fdda1"
       }
     },
     {
@@ -850,20 +1147,6 @@
       }
     },
     {
-      "sentence": "**look-for-what-specs-cannot-anticipate**: An exploratory session SHOULD aim at what the specification and the scripted tests do not cover, such as hidden behaviours, interactions between features and untested areas. (claims: iso-et-hunts-hidden-properties, et-explores-untested-areas, et-complements-formal-techniques, htsm-cover-what-matters)",
-      "to": [
-        "look-for-what-specs-cannot-anticipate",
-        "rationale",
-        "intro"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The SHOULD rule keeps hidden behaviours, issues between features and untested areas, adding workflows.",
-        "pin": "8d1b80199be290aa503439d81a62452511c4c68cdd98da9e3242e451c82012a6"
-      }
-    },
-    {
       "sentence": "**treat-documentation-as-unconfirmed**: A tester SHOULD treat what documentation says about the product as unconfirmed until the product itself has been tried. (claim: bolton-documentation-is-rumour)",
       "to": "treat-documentation-as-unconfirmed",
       "judged": {
@@ -891,20 +1174,6 @@
         "verdict": "pass",
         "note": "The MAY rule keeps the product-element coverage model and the landmark tour in a scrambled order, adding attacks.",
         "pin": "17893eee4d1bf8087d162fbef481b83436414776dc2fdf0455e52221d8c0fd61"
-      }
-    },
-    {
-      "sentence": "**charter-states-target-resources-and-information-sought**: A charter SHOULD state the target the session explores, the resources it brings to the target, and the information it seeks. (claims: charter-format-explore-with-to-discover, hendrickson-template-via-lyndsay, ast-charter-definition, sbtm-session-definition, ghazi-charter-checklists, ghazi-levels-of-exploration)",
-      "to": [
-        "charter-states-target-resources-and-information-sought",
-        "running-a-chartered-session",
-        "slots"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The SHOULD rule keeps target, resources and information sought word for word.",
-        "pin": "5990f9aecc8b6913979006e5c46cafd1652aebe474acd77c9e1edc917554c566"
       }
     },
     {
@@ -936,21 +1205,6 @@
         "note": "The SHOULD rule is kept word for word.",
         "pin": "17e72f766bcb0c2fc2d4f98ef76eae7715eefe926943f6e43087962bd469131d"
       }
-    },
-    {
-      "sentence": "**charter-set-kept-open**: A team SHOULD treat its set of charters as incomplete and add to it as sessions raise new questions. (claims: hendrickson-chartering-ongoing, lyndsay-charters-incomplete)",
-      "to": [
-        "charter-set-kept-open",
-        "off-charter-ideas-become-new-charters",
-        "debrief-sets-next-charters"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "charter-set-kept-open keeps the set never complete and open to additions at SHOULD, and off-charter-ideas-become-new-charters and debrief-sets-next-charters require, at SHOULD, that the questions and ideas sessions raise become new charters.",
-        "pin": "dfef94a66eb42108b5d34b370c6a30f15f6bfdda3ad8c260ff31956e3ece0022"
-      },
-      "retargeted": true
     },
     {
       "sentence": "**abort-a-session-that-gets-nowhere**: A tester who cannot make progress on a session's charter MAY abort the session and run a different one. (claim: sbtm-abort-or-rescope)",
@@ -1023,20 +1277,6 @@
       }
     },
     {
-      "sentence": "**report-anomaly-where-what-expected-repeatable**: Each finding SHOULD record where in the product it was seen, what was observed, what was expected instead, and how repeatable it was. (claims: defect-report-expected-and-actual, defect-report-identifies-object-and-environment, iso-incident-report-definition, mozilla-observed-and-expected, mozilla-reproducibility-at-will, apple-expected-results, bolton-peo-example, rst-seen-more-than-once, rst-frequency)",
-      "to": [
-        "report-anomaly-where-what-expected-repeatable",
-        "rationale",
-        "intro"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The SHOULD rule keeps where, observed, expected and repeatability; its common-knowledge exception matches the old no-vacuous-expected-result rule.",
-        "pin": "8439c07483f44596e3e3d93efcffd7b39fc2808112104be4ab7d6b0b41866052"
-      }
-    },
-    {
       "sentence": "**finding-records-environment**: A finding SHOULD identify the test object and the environment it was tested in, such as the hardware, operating system and browser. (claims: defect-report-identifies-object-and-environment, rst-environment)",
       "to": "finding-records-environment",
       "judged": {
@@ -1044,20 +1284,6 @@
         "verdict": "pass",
         "note": "The SHOULD rule keeps test object and environment, adding its version.",
         "pin": "e14b881190ca09d57b0bd1bc64d1c532147e483c881ca6a149ecb3c788c0624f"
-      }
-    },
-    {
-      "sentence": "**repeatability-states-retry**: A finding SHOULD state whether reproduction was tried and with what steps, and whether the problem reproduced at will, occasionally or not at all. (claims: rst-tried-to-reproduce, rst-seen-more-than-once, mozilla-reproducibility-at-will, rst-frequency)",
-      "to": [
-        "report-anomaly-where-what-expected-repeatable",
-        "repeatability-states-retry",
-        "occasional-finding-carries-more-information"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "repeatability-states-retry keeps whether and with what steps reproduction was tried, and report-anomaly-where-what-expected-repeatable keeps at will, occasionally or not at all.",
-        "pin": "5b90755eebba002466e199a97ee0bf3825b27a0e173f3c616311df5a1af9d05e"
       }
     },
     {
@@ -1089,153 +1315,6 @@
         "note": "The MAY rule is kept word for word.",
         "pin": "cc7529a1e7ad4713d61adc3a70e2dc666d2abb16890ad8ca33eaee925301fdd7"
       }
-    },
-    {
-      "sentence": "**no-anomalies-said-plainly**: A session that found no problem SHOULD say so explicitly in its report rather than return an empty result. (claims: bolton-story-of-untested, htsm-quality-story, sbtm-proof-debrief, bolton-two-stories)",
-      "to": [
-        "no-anomalies-said-plainly",
-        "rationale",
-        "look-for-what-specs-cannot-anticipate"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The SHOULD rule keeps saying so explicitly rather than returning an empty result.",
-        "pin": "a84713ae1600eb67f86c6850b752c1927d3fe6c82696f39ec7ddf78b692e4cbb"
-      }
-    },
-    {
-      "sentence": "Ask which questions about the product matter most to them, and drop information nobody would act on.",
-      "to": "running-a-chartered-session",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "running-a-chartered-session keeps asking what matters most and leaving out information nobody would act on.",
-        "pin": "afa559e074279fda6afa299e052cf027d21c313391f4b6c6696dcd8832c4dbd1"
-      }
-    },
-    {
-      "sentence": "Keep the list of charters open: a set of charters is never complete, and new ones come out of every session.",
-      "to": [
-        "intro",
-        "running-a-chartered-session",
-        "charter-set-kept-open"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "running-a-chartered-session keeps the set open, and the intro has each session's debrief set the next charters.",
-        "pin": "3fa175fafa7435fb67f51ecc74a03fadbf5ca6716b360b7cedcd23e70163caf8"
-      }
-    },
-    {
-      "sentence": "The product elements of the Heuristic Test Strategy Model (structure, function, data, interfaces, platform, operations, time) outline what a session can cover.",
-      "to": "running-a-chartered-session",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "running-a-chartered-session keeps the HTSM product elements outlining what a session can cover.",
-        "pin": "da61e54c97fe2e8e7a16de5d5a7af13ac3d694f544ba47541e8bf72a9f65bca6"
-      }
-    },
-    {
-      "sentence": "Whittaker's landmark tour picks the landmark features in advance, shuffles them and tours from one to the next.",
-      "to": "running-a-chartered-session",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "running-a-chartered-session keeps the landmark tour picked in advance, scrambled and toured.",
-        "pin": "0610164bca2c97a1d7b268f86c1ff2765bd53e26a4c97c24d22846abe57ab85a"
-      }
-    },
-    {
-      "sentence": "The duration is the time the team is prepared to spend, not a forecast.",
-      "to": "examples",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The examples' planned duration and the slots both keep duration as the time the team is prepared to spend, not an estimate.",
-        "pin": "4f1a6bdd4fe1bacaf9734dd6d26d6cfae2a34091f353dd666c3e0f1b9129adfa"
-      }
-    },
-    {
-      "sentence": "When an area off the charter looks important, the time spent there is opportunity time; when an area merely tempts, it goes on the list as a later charter.",
-      "to": "running-a-chartered-session",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "running-a-chartered-session keeps both the opportunity time and the later charter.",
-        "pin": "1ba56a7d822ff1da51bdb84bcca8c45412345faa3817b5ad05c43bb096be5e00"
-      }
-    },
-    {
-      "sentence": "Keep the session sheet as you go: the charter, then bugs, issues and notes in their own sections, with the steps followed and the discoveries made.",
-      "to": "running-a-chartered-session",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "running-a-chartered-session keeps the record with charter, bugs, issues, notes, steps and discoveries.",
-        "pin": "3c89f896a3d559ca34cccc2af20e0846f91122df65444ccc7e00ef0439c5b3fc"
-      }
-    },
-    {
-      "sentence": "A session tool can do some of this: Azure Test Plans' Test & Feedback extension files bugs from the session, keeps an action log of the steps that led to an issue, searches for existing bugs with a similar title as a new one is filed, and exports a session report.",
-      "to": "running-a-chartered-session",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "running-a-chartered-session keeps the Azure extension's bug filing, action log, similar-title search and session report.",
-        "pin": "36d56a6235122028cb80aa3d2a24ffd5c2f24efc2ac7da2110b639c084241525"
-      }
-    },
-    {
-      "sentence": "Session-based test management's PROOF checklist asks about the Past (what happened), Results (what was achieved), Obstacles (what got in the way), Outlook (what still needs to be done) and Feelings (how the tester feels about it).",
-      "to": "running-a-chartered-session",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "running-a-chartered-session keeps the five PROOF questions.",
-        "pin": "7d51ce5d6a045c9183da89c69b63ff14c37af9d9c5adde0666041529835530a6"
-      }
-    },
-    {
-      "sentence": "The debrief is also where a charter is narrowed or more sessions are added.",
-      "to": "running-a-chartered-session",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "running-a-chartered-session keeps narrowing a charter or adding sessions at the debrief.",
-        "pin": "84690be8c8e57050add7c3eb3e2284885999d1228a00a947d84a5baa9466a576"
-      }
-    },
-    {
-      "sentence": "Checks that the tester treated what documentation says as unconfirmed until the product was tried.",
-      "to": [
-        "treat-documentation-as-unconfirmed",
-        "rationale",
-        "check-for-duplicate-before-filing"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Rule treat-documentation-as-unconfirmed (and its build item) keeps documentation unconfirmed until challenged against the product.",
-        "pin": "ab02e63c72a18c79d159ce0c56dd72d5424fa534541cf2e4d9850a5325e7a41d"
-      }
-    },
-    {
-      "sentence": "Checks that charters were framed with the people who act on the results and that the set is kept open.",
-      "to": [
-        "charters-framed-with-stakeholders",
-        "charter-set-kept-open",
-        "running-a-chartered-session"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "The SHOULD rules charters-framed-with-stakeholders and charter-set-kept-open carry both checks, each with its a-build-must-establish item and listed in a-complete-review-must-establish, so the reviewer check is kept at full strength.",
-        "pin": "f902d899488665f9ad0693bbe12fd7d0b527e3c7f4d0bb6bd116beacc31a690e"
-      },
-      "retargeted": true
     }
   ],
   "unused": [],
@@ -1420,10 +1499,10 @@
   ],
   "counts": {
     "verbatim": 0,
-    "reworded_judged": 67,
-    "reworded_unjudged": 0,
-    "judged_fail": 35,
-    "stale": 0,
+    "reworded_judged": 25,
+    "reworded_unjudged": 66,
+    "judged_fail": 13,
+    "stale": 59,
     "obsolete_judged": 0,
     "obsolete_unjudged": 0,
     "returned": 4,

@@ -182,16 +182,6 @@
       }
     },
     {
-      "sentence": "`finding-is-observed-not-inferred`: each finding rests on observed behaviour, with inference and speculation kept apart and no finding resting on opinion or documentation alone.",
-      "to": "a-build-must-establish",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Keeping inference apart from observation is lost: the build item and rule finding-is-observed-not-inferred keep only speculation apart, and no rule or part mentions inference.",
-        "pin": "a9178c88877dd1e5ab365157f914ab30592f1656c0a8babb4a29777f170c49fc"
-      }
-    },
-    {
       "sentence": "`check-for-duplicate-before-filing`: where used, the duplicate search was run before the bug was filed.",
       "to": "a-build-must-establish",
       "judged": {
@@ -239,16 +229,6 @@
         "verdict": "pass",
         "note": "examples still declares itself informative with illustrations, not a required format.",
         "pin": "774052ac264026351ee173a446246b94c839b1eb49199a98ee0e0e76a074302d"
-      }
-    },
-    {
-      "sentence": "A charter:",
-      "to": "charter-states-target-resources-and-information-sought",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The label introduces an illustrative charter, which the rule charter-states-target-resources-and-information-sought does not hold; examples carries it ('A charter for that team:').",
-        "pin": "29e5ae3fca0c4422b145158b4fba6d5feb84836756d23c6bee1b053d27134eb8"
       }
     },
     {
@@ -1094,6 +1074,26 @@
     {
       "sentence": "**time-box-puzzling-bug-investigation**: A tester MAY investigate a puzzling bug for no more than about ten minutes before checking in with a developer about it. (claim: rst-ten-minute-heuristic)",
       "to": "time-box-puzzling-bug-investigation"
+    },
+    {
+      "sentence": "The Rapid Software Testing guide also asks testers to be judicious about an \"Expected:\" line and names a common-knowledge expectation as pedantic reporting, which is why the oracle is stated unless the problem is obvious and a vacuous expected result is avoided.",
+      "to": "rationale"
+    },
+    {
+      "sentence": "Its ten-minute heuristic and Azure Test Plans' duplicate search are a single heuristic and a single tool feature, so both are MAY.",
+      "to": "rationale"
+    },
+    {
+      "sentence": "Many of them gather several independent publishers: the steps-to-reproduce rule draws on ISTQB, Mozilla, Apple, Android, the Rapid Software Testing guide and Microsoft, and the time-box rule on ISTQB, session-based test management and Lyndsay.",
+      "to": "rationale"
+    },
+    {
+      "sentence": "Some rest on one publisher alone: the opportunity-time and to-do-sheet rules on session-based test management, the finishable-target, splitting, stakeholder and new-charter rules on Hendrickson, the documentation rule on Bolton, and the vacuous-expectation rule on the Rapid Software Testing guide.",
+      "to": "rationale"
+    },
+    {
+      "sentence": "Hendrickson's lightweight format, as the ISTQB Test Analyst syllabus gives it, is \"Explore [target] With [resources] To discover [information]\".",
+      "to": "running-a-chartered-session"
     }
   ],
   "obsolete": [],
