@@ -196,3 +196,12 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
     1. The Microsoft entry reads "*Architecture decision record*". The research citation title is "Maintain an architecture decision record (ADR)".
     2. The Zimmermann 2023 entry reads "*ADR creation*". The research citation title is "How to create Architectural Decision Records (ADRs) — and how not to".
     Fix: use the research titles.
+
+## Lost sentences in the draft before round 2
+
+Each sentence below was in the topic at the base and is in the draft nowhere, and lossless.json accounts for none of them. Account for every one before the draft goes to review: carry it into a rule or part, or record it in lossless.json in this same turn (a `moved` entry, with `follows` when it left with a rule the routing returned or replaced, or with `revised` naming the claim ids for a research-backed partial change; a `follows` entry; or, for a deliberate drop, a `dropped` entry whose reason names its evidence), with the reason in disputes.md.
+
+When carrying a lost sentence into a rule, every word added to the rule must be covered by a claim the rule cites (add the claim to its citations, at the strength the claims allow); a lost sentence no cited claim can cover is never added uncovered: it is a `revised` entry naming the claims that support the new wording, or a `dropped` entry whose reason names the claims that refute it or leave it unsupported.
+
+- "Microsoft Azure Well-Architected, *Architecture decision record*: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record"
+- "Olaf Zimmermann, *ADR creation*: https://ozimmer.ch/practices/2023/04/03/ADRCreation.html"
