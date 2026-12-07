@@ -2,7 +2,7 @@
 id: 7a3e1f2c-8b4d-4e6a-9c5f-1d2e3f4a5b6c
 title: "Conventions"
 type: reference
-version: 2.7.0
+version: 2.8.0
 status: accepted
 language: en
 created: 2026-03-27
@@ -482,7 +482,8 @@ WinUI 3 bullet reports as `partial`.
 
 ## RFC 2119 Keywords
 
-Use RFC 2119 keywords for all behavioral requirements:
+Use RFC 2119 keywords for behavioral requirements. They make a requirement easy to spot, though
+normative text does not need them:
 
 - **MUST** / **MUST NOT**: An absolute requirement and an absolute prohibition. Follow every MUST.
 - **SHOULD** / **SHOULD NOT**: A recommendation and a negative recommendation. Valid reasons to
@@ -530,6 +531,7 @@ A decision is `pending` while it is proposed, and `yes` once its stakeholders ag
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 2.8.0 | 2026-12-06 | Mike Fullerton | Matched to the guideline-formatting research (Q12): RFC 2119 keywords make a requirement easy to spot, but normative text does not need them (RFC 8174) |
 | 2.7.0 | 2026-12-06 | Mike Fullerton | The rules decide: the `slots` role and its two skills; the `slot` and `split` verdicts; contradicted rules replaced, unsupported rules returned to the team; `owner-decides` only for a real split, with `prior-rule-kept` and `unlabelled-owner-ruling`; a rule renamed only through `cookr roles rename`, its old name kept in `rule_aliases` |
 | 2.6.0 | 2026-12-01 | Mike Fullerton | Who Decides What: a short pointer naming the three layers (engine: mechanism; cookbook: claims about practice, decided by evidence; team: its contracts and settings); it and RFC 2119 Keywords link the researched rule-ownership-and-strength guideline as the authority |
 | 2.5.0 | 2026-11-21 | Mike Fullerton | Matched to the researched authoring guidelines: approval fields are not required, triggers follow activity-triggers, ingredients carry Compliance and a guideline may, ingredient Platform Notes, keyword meanings and case, history newest first, `{{app_domain}}` |
