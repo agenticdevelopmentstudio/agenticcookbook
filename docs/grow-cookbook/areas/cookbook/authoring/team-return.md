@@ -26,33 +26,23 @@ edited by hand.
 - **tune-recall-first** (unsupported): "Tuning trigger selection SHOULD raise recall first and then improve precision, because the two usually move in opposite directions."
   - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/activity-triggers/rules.md`
 
-## ingredient-formatting — `guidelines/cookbook/authoring/ingredient-formatting`
+## principle-formatting — `guidelines/cookbook/authoring/principle-formatting`
 
-- **behavioral-requirements-named** (slot `requirement-name-format`, the team's setting): "Each requirement SHOULD carry a unique name in bold kebab-case, `**must-do-something**: Component MUST ...`, so that each test vector can map to the requirement it tests."
-  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/ingredient-formatting/rules.md`
-- **component-recipe-sections-in-order** (slot `ingredient-section-order`, the team's setting): "- **must-contain-template-sections-in-order**: The recipe MUST contain all sections defined in the standard template, in the prescribed order. - For component recipes, the required sections in order are: **Overview**, **Behavioral Requirements**, **Appearance**, **States**, **Accessibility**, **Conformance Test Vectors**, **Edge Cases**."
-  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/ingredient-formatting/rules.md`
-- **if-applicability** (unsupported): "This category applies to any file with `type: ingredient` in its frontmatter. All files in `ingredients/` (and its subdirectories) MUST have this type, except `_template.md`."
-  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/ingredient-formatting/rules.md`
-- **if-frontmatter-complete** (slot `ingredient-required-fields`, the team's setting): "All required meta fields (the frontmatter of the compiled doc) MUST be present per `guide/introduction/conventions.md`. There is no `domain` field. The artifact's `id` is its identity: every link to it stores that UUID. Its rdid and folder path are held in the cookbook's `index.json`, never in the artifact; `cookr validate` fails when the index and the folders disagree. **Applies when:** always. **Required fields:** id, title, type, version, status, language, created, modified, author, copyright, license, summary, platforms, tags, depends-on, related, references."
-  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/ingredient-formatting/rules.md`
-- **if-logging** (unsupported): "The ingredient MUST have a `## Logging` section defining: subsystem, category, and a table of log events with columns: Event, Level, Message. **Applies when:** always."
-  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/ingredient-formatting/rules.md`
-- **if-reference-implementations** (unsupported): "The ingredient MUST NOT carry an authored `## Reference Implementations` section. The code that implements it is recorded in its cookbook's `index.json` with `cookr implements <uuid|rdid> <location> --platform <p>` (`--remove <location>` drops a row), and `cookr confirm <uuid|rdid>` records it as conforming to the current version. A compiled doc or skill shows those rows as a derived `## Reference Implementations` section after `## Platform Notes`. `platform` is one of `macos`, `ios`, `apple`, `web`, `android`, `windows`, `linux`, `python`; a location is a repo-relative file, a directory ending with `/` (which claims every source file below it), or a URL. Every recorded location MUST exist, unless the row is `planned`. **Applies when:** the repo's `.cookr.json` declares `roots` (a cookbook that lives beside its source). `cookr validate` checks that every recorded location exists."
-  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/ingredient-formatting/rules.md`
-- **if-section-order** (slot `ingredient-section-order`, the team's setting): "Ingredients MUST follow this section order. Optional sections (marked MAY) can be omitted entirely but MUST NOT appear out of order. 1. YAML frontmatter 2. `# Title` 3. `## Overview` 4. `## Behavioral Requirements` 5. `## Appearance` 6. `## States` 7. `## Accessibility` 8. `## Conformance Test Vectors` 9. `## Edge Cases` 10. `## Configuration` 11. `## Deep Linking` (MAY omit) 12. `## Localization` (MAY omit) 13. `## Accessibility Options` (MAY omit) 14. `## Feature Flags` (MAY omit) 15. `## Analytics` (MAY omit) 16. `## Privacy` (MAY omit) 17. `## Logging` 18. `## Platform Notes` 19. `## Reference Implementations` (MAY: derived from `index.json` when compiled; never authored) 20. `## Design Decisions` 21. `## Compliance` 22. `## Change History`"
-  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/ingredient-formatting/rules.md`
-- **if-type-field** (unsupported): "The `type` field MUST be `ingredient`. **Applies when:** always."
-  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/ingredient-formatting/rules.md`
-- **template-carries-test-vectors** (unsupported): "The ingredient template, `_template.md`, SHOULD carry a `## Conformance Test Vectors` section, so that each new ingredient starts with a place for its test vectors."
-  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/ingredient-formatting/rules.md`
-- **tmpl-appearance-properties** (slot `appearance-properties`, the team's setting): "An `## Appearance` section MAY give a value for each visual property the template lists: corner radius; padding (vertical × horizontal); font (weight, size); background (color value or description); foreground/text (color value or description); border (width, color, if any); shadow (offset, blur, color, if any); and min/max size (constraints, if any)."
-  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/ingredient-formatting/rules.md`
-- **tmpl-approval-fields** (unsupported): "An ingredient's frontmatter SHOULD carry the template's approval fields: the template's frontmatter carries two fields the draft's required list lacks: "approved-by: \"\"" and "approved-date: \"\""."
-  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/ingredient-formatting/rules.md`
-- **tmpl-compliance-link-form** (unsupported): "Each row of the `## Compliance` table (`| Check | Status | Category |`) SHOULD link the precise check it reports on by that check's UUID: `[adc.check.<document>.<check-name>](cookbook:<check-uuid>)`."
-  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/ingredient-formatting/rules.md`
-- **tmpl-states-table** (slot `component-state-rows`, the team's setting): "A `## States` section SHOULD be a table of `| State | Appearance change |` with a row for each state the component takes; the template's rows are Default, Pressed, Disabled, Focused and Loading."
-  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/ingredient-formatting/rules.md`
-- **tmpl-test-vector-id-format** (slot `test-vector-id-format`, the team's setting): "Each test vector SHOULD carry a unique ID in the template's form, `component-001`."
-  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/ingredient-formatting/rules.md`
+- **pf-brevity** (slot `principle-body-line-cap`, the team's setting): "Principles SHOULD be concise. The body (excluding frontmatter and Change History) SHOULD NOT exceed ~50 lines. Principles are philosophical anchors, not exhaustive guides — detailed guidance belongs in guidelines."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/principle-formatting/rules.md`
+- **pf-bullet-full-sentence** (slot `bullet-sentence-form`, the team's setting): "Each bullet SHOULD be written as a full sentence, not a fragment."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/principle-formatting/rules.md`
+- **pf-no-domain-field** (unsupported): "The frontmatter MUST NOT have a `domain` field."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/principle-formatting/rules.md`
+- **pf-type-field** (unsupported): "The `type` field MUST be `principle`."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/principle-formatting/rules.md`
+- **roles-every-part-roled** (unsupported): "A roled artifact gives every other part a role, names each rule in its `rules` parts (`- **kebab-name**: … MUST|SHOULD|MAY …`), and sets no `routes` and no `hosts/`."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/principle-formatting/rules.md`
+- **roles-four-skills** (unsupported): "A roled principle SHOULD compile to four skills, each the intro plus the parts of its roles: a builder (`rules`, `how-to`, `examples`), a build-verifier (`build-bar`), a reviewer (`rules`, `review-focus`) and a review-verifier (`review-bar`), the build-verifier grading the builder's work against its bar and the review-verifier the reviewer's."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/principle-formatting/rules.md`
+- **roles-principle-routing** (unsupported): "A principle's skills MUST be routed this way: Each skill has its own description and routes under its own use case, with the artifact's own use case below it (`coding/reviewing/planning/data`; a principle's `coding/reviewing/principles`)."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/principle-formatting/rules.md`
+- **roles-vocabulary** (unsupported): "In a principle, a role MAY be given this way: A part may carry a `role` in `artifact.json`: `rules`, `how-to`, `examples`, `review-focus`, `review-bar`, `build-bar`, `rationale` or `references`."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/principle-formatting/rules.md`
+- **standard-research-cited** (unsupported): "Each named rule of a principle SHOULD cite the claims it stands on, so the motivation behind each rule stays recoverable."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/principle-formatting/rules.md`
