@@ -1,0 +1,1955 @@
+{
+  "folder": "cookbook/guidelines/cookbook/authoring/principle-formatting",
+  "base": "b4b0dac67452d9cbce20f757133c7d0043293b2a",
+  "draft": false,
+  "copies": [],
+  "checked": 198,
+  "missing": [],
+  "failures": [
+    {
+      "sentence": "The Change History was checked for being last, for its four columns, for a row per version, for a date on each row and for newest-first order",
+      "follows": "pf-change-history",
+      "reason": "judged fail by independent judge (opus): Says more than the pf-change-history prior quote: a row per version, a date on each row and newest-first order, which pf-history-row-per-version, pf-history-dated, pf-history-newest-first and the review bar carry.",
+      "routed": {
+        "pf-change-history": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the pf-change-history prior quote: a row per version, a date on each row and newest-first order, which pf-history-row-per-version, pf-history-dated, pf-history-newest-first and the review bar carry.",
+        "pin": "fec07ad3b1f61e478dc309c9fe30e018ce98015643418855e405b92f1d108291"
+      }
+    },
+    {
+      "sentence": "For a roled principle: the role of every part, the unroled intro and history, every rule's name, keyword and citation, the absence of `routes` and `hosts/`, the placement of `rationale` and `references`, and the four skills' names and routes were checked",
+      "follows": [
+        "roles-vocabulary",
+        "roles-every-part-roled",
+        "roles-four-skills",
+        "roles-principle-routing",
+        "roles-principle-skill-names",
+        "standard-research-cited"
+      ],
+      "reason": "judged fail by independent judge (opus): Says more than the prior quotes: the unroled intro and history and the placement of rationale and references, which roles-intro-history-unroled, roles-rationale-references-linked and the review bar's roled line carry.",
+      "routed": {
+        "roles-every-part-roled": "returned",
+        "roles-four-skills": "returned",
+        "roles-principle-routing": "returned",
+        "roles-principle-skill-names": "replaced",
+        "roles-vocabulary": "returned",
+        "standard-research-cited": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the prior quotes: the unroled intro and history and the placement of rationale and references, which roles-intro-history-unroled, roles-rationale-references-linked and the review bar's roled line carry.",
+        "pin": "37bff6497647c4787bac22f65b32ce614f803ae9625ef8c940c0da91a675074d"
+      }
+    },
+    {
+      "sentence": "Write the H1 as the frontmatter `title`, word for word, and use no other level-1 heading anywhere in the body.",
+      "follows": "pf-title-heading",
+      "reason": "judged fail by independent judge (opus): Says more than the pf-title-heading prior quote: no other level-1 heading anywhere in the body, which pf-single-title carries.",
+      "routed": {
+        "pf-title-heading": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the pf-title-heading prior quote: no other level-1 heading anywhere in the body, which pf-single-title carries.",
+        "pin": "7302111e8f4a7bb33b7d0f4cc673a196fd081fa11575978409a596593e96d81a"
+      }
+    },
+    {
+      "sentence": "For a roled principle, give every part but the intro and the history one role with `cookr roles set`, then run `cookr roles check` to confirm the census and the four skills.",
+      "follows": "roles-four-skills",
+      "reason": "judged fail by independent judge (opus): Says more than the roles-four-skills prior quote: roling every part but the intro and history with cookr roles set and confirming the census with cookr roles check, which how-to-keep-the-rules, standard-roled-parts and roles-intro-history-unroled carry.",
+      "routed": {
+        "roles-four-skills": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the roles-four-skills prior quote: roling every part but the intro and history with cookr roles set and confirming the census with cookr roles check, which how-to-keep-the-rules, standard-roled-parts and roles-intro-history-unroled carry.",
+        "pin": "212a44c2a0dd7bc5329a1633c8b3f637ab8c8d1870c3271fa89415f1ab5c84d1"
+      }
+    },
+    {
+      "sentence": "`pf-change-history`, `pf-history-row-per-version`, `pf-history-dated`, `pf-history-newest-first`: `pf-change-history` is kept as written for the owner to decide; Keep a Changelog recommends an entry for every version, each dated, the latest first, and MD043 can require a final `## Change History` heading.",
+      "follows": "pf-change-history",
+      "reason": "judged fail by independent judge (opus): Says more than the pf-change-history prior quote: Keep a Changelog's entry per version, dated, latest first and MD043 requiring the heading, which the rationale's change-history bullet carries.",
+      "routed": {
+        "pf-change-history": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the pf-change-history prior quote: Keep a Changelog's entry per version, dated, latest first and MD043 requiring the heading, which the rationale's change-history bullet carries.",
+        "pin": "4707ca69664fc0209e69af7659041ec59d91bd1110e71e3adaa93073069eae56"
+      }
+    },
+    {
+      "sentence": "Vale: [metric](https://vale.sh/docs/checks/metric), [occurrence](https://vale.sh/docs/checks/occurrence), [script](https://vale.sh/docs/checks/script)",
+      "to": [
+        "rationale",
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Vale's metric and occurrence checks are kept in the rationale, but the Vale `script` check is lost: no rule or part of this artifact carries it (References lists only Vale styles).",
+        "pin": "897ff25d6bffa67dade63297faf36c2027312c54ca5eba0b6f74c93d8af3a666"
+      },
+      "reason": "judged fail by independent judge (opus): Vale's metric and occurrence checks are kept in the rationale, but the Vale `script` check is lost: no rule or part of this artifact carries it (References lists only Vale styles)."
+    },
+    {
+      "sentence": "JSON Schema: [object](https://json-schema.org/understanding-json-schema/reference/object), [const](https://json-schema.org/understanding-json-schema/reference/const)",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "JSON Schema's object page is kept in References, but the `const` page is lost: no rule or part of this artifact carries `const` (enum stands in its place).",
+        "pin": "bb427bf0d603d76c6fcef20835bedb79174aee26995c6316d6798eba24f176e8"
+      },
+      "reason": "judged fail by independent judge (opus): JSON Schema's object page is kept in References, but the `const` page is lost: no rule or part of this artifact carries `const` (enum stands in its place)."
+    },
+    {
+      "sentence": "[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) and [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), Anthropic",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Effective context engineering is kept in References, but Building effective agents is lost: no rule or part of this artifact carries it.",
+        "pin": "458f0d18c63debe3ad7aafe18e14e286038ed8ceddffeee7bee9a6cdcfc334f5"
+      },
+      "reason": "judged fail by independent judge (opus): Effective context engineering is kept in References, but Building effective agents is lost: no rule or part of this artifact carries it."
+    },
+    {
+      "sentence": "**pf-no-copied-conventions**: A principle SHOULD NOT copy in common style conventions the agent already knows or a linter can check. (claim: cursor-use-a-linter)",
+      "to": [
+        "pf-only-what-the-agent-lacks",
+        "pf-format-checks-tool-enforced"
+      ],
+      "retargeted": true,
+      "reason": "reworded, and no judged pass"
+    },
+    {
+      "sentence": "**standard-roled-parts**: A principle the cookbook adds or rewrites SHOULD give each part a role, so it compiles to a builder, a reviewer and their two verifiers, each skill loading only the parts its task needs. (claims: evaluator-optimizer, skills-lighter-than-always-loaded, agentskills-progressive-disclosure)",
+      "follows": "roles-four-skills",
+      "reason": "judged fail by independent judge (opus): Says more than the roles-four-skills prior quote: an added or rewritten principle SHOULD give each part a role and each skill loads only the parts its task needs, which standard-roled-parts carries.",
+      "routed": {
+        "roles-four-skills": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the roles-four-skills prior quote: an added or rewritten principle SHOULD give each part a role and each skill loads only the parts its task needs, which standard-roled-parts carries.",
+        "pin": "7ce96f55fc5a7f65b74e96699a5b93bbdb5c2a6b2b111a44687aa3ab10d3652b"
+      }
+    },
+    {
+      "sentence": "A body past ~50 lines, or principles whose always-loaded total is not weighed against the hosts' limits",
+      "follows": "pf-brevity",
+      "reason": "judged fail by independent judge (opus): Says more than the pf-brevity prior quote: weighing the always-loaded total against the hosts' limits, which pf-always-loaded-budget and the reviewer part carry.",
+      "routed": {
+        "pf-brevity": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the pf-brevity prior quote: weighing the always-loaded total against the hosts' limits, which pf-always-loaded-budget and the reviewer part carry.",
+        "pin": "44390750172f5d345a86d2d543ef600bcf017858c3b40bb7b7ebc046abb762a8"
+      }
+    },
+    {
+      "sentence": "A Change History that is not last, lacks the Version, Date, Author and Summary columns, skips a version, lacks a date, or lists the oldest first",
+      "follows": "pf-change-history",
+      "reason": "judged fail by independent judge (opus): Says more than the pf-change-history prior quote: a skipped version, a missing date and oldest first, which pf-history-row-per-version, pf-history-dated, pf-history-newest-first and the reviewer part carry.",
+      "routed": {
+        "pf-change-history": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the pf-change-history prior quote: a skipped version, a missing date and oldest first, which pf-history-row-per-version, pf-history-dated, pf-history-newest-first and the reviewer part carry.",
+        "pin": "0d9e70e23e8e6684dfa0f41f0a5d2a089204b318ca792964e6da44bb917d2f11"
+      }
+    },
+    {
+      "sentence": "Research missing from the principle's `research/` folder, or a named rule that cites no claim",
+      "follows": "standard-research-cited",
+      "reason": "judged fail by independent judge (opus): Says more than the standard-research-cited prior quote: research missing from research/, which standard-research-kept and the reviewer part carry.",
+      "routed": {
+        "standard-research-cited": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the standard-research-cited prior quote: research missing from research/, which standard-research-kept and the reviewer part carry.",
+        "pin": "77538259d039dcd07865e0de29bdeabe3523eafff99d6719e7518017a52d0ab6"
+      }
+    },
+    {
+      "sentence": "In a roled principle: a part with no role or an unknown role, an intro or history that carries one, a rule bullet that is not `- **kebab-name**: \u2026` with an RFC 2119 keyword, a rule with no claim cited, `routes` or `hosts/` set, `rationale` or `references` placed in a SKILL.md, or skill names and routes that differ from the ones the rules give",
+      "follows": [
+        "roles-vocabulary",
+        "roles-every-part-roled",
+        "roles-principle-routing",
+        "roles-principle-skill-names",
+        "standard-research-cited"
+      ],
+      "reason": "judged fail by independent judge (opus): Says more than the prior quotes: an intro or history carrying a role and rationale or references placed in a SKILL.md, which roles-intro-history-unroled, roles-rationale-references-linked and the reviewer part carry.",
+      "routed": {
+        "roles-every-part-roled": "returned",
+        "roles-principle-routing": "returned",
+        "roles-principle-skill-names": "replaced",
+        "roles-vocabulary": "returned",
+        "standard-research-cited": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the prior quotes: an intro or history carrying a role and rationale or references placed in a SKILL.md, which roles-intro-history-unroled, roles-rationale-references-linked and the reviewer part carry.",
+        "pin": "ace27a5ab0f5bc63ce707ea07be81fc9e2d4d294446291e4454371b7f91035f0"
+      }
+    }
+  ],
+  "obsolete": [],
+  "moved": [
+    {
+      "sentence": "`pf-frontmatter-complete`: every meta field `guide/introduction/conventions.md` requires is present",
+      "to": [
+        "pf-frontmatter-complete",
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-frontmatter-complete keeps every required field at MUST per the cookbook's conventions, and the review bar names guide/introduction/conventions.md.",
+        "pin": "f6f6e35f99b007ffd6597fae550ef0ef371c812671c965f38db728401a628802"
+      }
+    },
+    {
+      "sentence": "`pf-summary-what-and-when`: the `summary` says what the principle is about and when it applies",
+      "to": "pf-summary-what-and-when",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-summary-what-and-when keeps both what the principle is about and when it applies.",
+        "pin": "3d50ba068a4b56c541f790b03223b4373cc890ac078efd81a871b3d170f9cbf2"
+      }
+    },
+    {
+      "sentence": "`pf-single-title`: the document has one level-1 heading, its first heading, which is the title",
+      "to": "pf-single-title",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-single-title keeps exactly one level-1 heading, the first heading, serving as the title.",
+        "pin": "9facaf008a8f2a4a052e486261fc05481538b1ef50338ed9975cf585e1cd602d"
+      }
+    },
+    {
+      "sentence": "`pf-statement-before-bullets`: the statement comes before the bullets",
+      "to": "pf-statement-before-bullets",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-statement (alias of pf-statement-before-bullets) keeps the statement before the bullets.",
+        "pin": "54daf1f85f112d795b5ec8867edf3ae840a9fddccbcb67f06632662f2251ddc7"
+      }
+    },
+    {
+      "sentence": "`pf-key-guidance-first`: the most important bullets come first",
+      "to": [
+        "pf-key-guidance-first",
+        "pf-statement-before-bullets"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-key-guidance-first keeps the most important bullets first.",
+        "pin": "ef11504bf9e9e2e8fcadcc3be6317c99f3a108496294e6840debce6d9c7159dc"
+      }
+    },
+    {
+      "sentence": "`pf-actionable-guidance`: unless the statement is self-evident in practice, bullets give its practical applications",
+      "to": [
+        "pf-actionable-guidance",
+        "a-build-must-establish",
+        "pf-statement-before-bullets"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-actionable-guidance keeps the condition (unless self-evident in practice) and the bullets of practical application; the build bar restates it.",
+        "pin": "7f0451f154f6436cbc0b48421f6f0942706c40d13bfd51ee301cf7f70d3882ba"
+      }
+    },
+    {
+      "sentence": "`pf-bullet-right-altitude`: each bullet is specific enough to guide a decision yet flexible enough to work as a heuristic",
+      "to": "pf-bullet-right-altitude",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-bullet-right-altitude keeps specific enough to guide yet flexible enough to serve as a heuristic.",
+        "pin": "7b268df887780bc8306bf9ea57949e978f61648fc7c8d91fdbd5e620fb3645bc"
+      }
+    },
+    {
+      "sentence": "`pf-bullet-list-shape`: the list holds two to seven short items of one structure",
+      "to": [
+        "pf-bullet-list-shape",
+        "pf-bullet-sentence-form"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-bullet-list-shape keeps two to seven short items, and pf-bullet-sentence-form keeps one structure for every bullet.",
+        "pin": "7072b0809f1828491b487ed9c8149a8a6c0170a2487bfb64c8b27be242d302c2"
+      }
+    },
+    {
+      "sentence": "`pf-only-what-the-agent-lacks`: the principle holds only what the agent could not work out for itself",
+      "to": "pf-only-what-the-agent-lacks",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-only-what-the-agent-lacks keeps only what the agent could not work out by itself.",
+        "pin": "73c7a23f4372d896c2fd4824d08b6e910edbe502d40eb2afe2de0400d4fa58c0"
+      }
+    },
+    {
+      "sentence": "`pf-no-copied-conventions`: no bullet copies a common style convention the agent knows or a rule a linter checks",
+      "to": [
+        "pf-only-what-the-agent-lacks",
+        "pf-format-checks-tool-enforced"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-only-what-the-agent-lacks forbids copying a style convention the agent knows, and pf-format-checks-tool-enforced forbids copying in a rule a linter checks.",
+        "pin": "a8a5553bd5e5f0a4df74da0040c8fa089e6bc9c5363deac3d93e2c1a26c6dec0"
+      }
+    },
+    {
+      "sentence": "`pf-history-row-per-version`: the history has a row for every version",
+      "to": "pf-history-row-per-version",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-history-row-per-version keeps an entry for every version.",
+        "pin": "810a5a1bbc8ee003a40864350e3bec0e17bd181a19f1f45eb13071bc31b02dcb"
+      }
+    },
+    {
+      "sentence": "`pf-history-dated`: each history row shows its version's date",
+      "to": "pf-history-dated",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-history-dated keeps each entry's version date.",
+        "pin": "71027579d33e7a698d3a41eaa58c2ec29484d5c7ccf32068fd7914faeb6ae6fc"
+      }
+    },
+    {
+      "sentence": "`pf-history-newest-first`: the history lists the latest version first",
+      "to": "pf-history-newest-first",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-history-newest-first keeps the latest version first.",
+        "pin": "2b00b4ebc3ab1d9c02ad85d70a448319f3d0e10939bef04ca00b6a479ce8e50b"
+      }
+    },
+    {
+      "sentence": "`pf-format-checks-tool-enforced`: every check a script can decide is run by a schema, linter or CI",
+      "to": "pf-format-checks-tool-enforced",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-format-checks-tool-enforced keeps every script-decidable check run by a schema, a linter or CI.",
+        "pin": "669c7f35275e90956659848a29227b2b37b48492c32924d4817a30cef8cd0a53"
+      }
+    },
+    {
+      "sentence": "`pf-text-holds-untooled-guidance`: the principle's text holds only guidance no tool checks",
+      "to": "pf-format-checks-tool-enforced",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-format-checks-tool-enforced keeps that the principle's text holds only guidance no tool can check.",
+        "pin": "eb20f2c20a6349fd3f0a9a7e9b29edec62a5895ae53e28ba37f2abf74e7457ad"
+      }
+    },
+    {
+      "sentence": "`standard-roled-parts`: a principle added or rewritten gives each part a role",
+      "to": "standard-roled-parts",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "standard-roled-parts keeps a role on each part of an added or rewritten principle; the intro and history exception was already the old text's roles-intro-history-unroled.",
+        "pin": "db3c4230478bcf5b48576880791b5dfbb356f92a16471bf5270838ad3ee269bc"
+      }
+    },
+    {
+      "sentence": "`standard-named-rules`: each rule of a roled principle is its own `- **kebab-name**: \u2026` bullet of a `rules` part, with an RFC 2119 keyword",
+      "to": [
+        "standard-named-rules",
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "standard-named-rules keeps one `- **kebab-name**: ... MUST|SHOULD|MAY ...` bullet per rule in a rules part, and the reviewer part checks the RFC 2119 keyword.",
+        "pin": "27097eea89c9ecf21af58bc3d9b4ee817b041c5425a5164769a3bbae8cc5e691"
+      }
+    },
+    {
+      "sentence": "`standard-link-detail-not-copy`: detailed guidance lives in the artifact that owns it and is linked, not copied",
+      "to": "standard-link-detail-not-copy",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "standard-link-detail-not-copy keeps detail in its owning artifact, linked not copied.",
+        "pin": "7fdcb1b207815757dca84eaf3bb5ab17de8b02b850fe4cd27eafc9351dfb9134"
+      }
+    },
+    {
+      "sentence": "`standard-research-kept`: the principle's research is in its folder's `research/`",
+      "to": "standard-research-kept",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "standard-research-kept keeps the research in the folder's research/.",
+        "pin": "3140290a8aa1387c846c0b15925770e5016559c8fb466a65d36241b83d5b679d"
+      }
+    },
+    {
+      "sentence": "`roles-principle-may-be-roled`: a roled principle compiles to skills like a roled guideline",
+      "to": "roles-principle-may-be-roled",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "roles-principle-may-be-roled keeps that a roled principle compiles to skills as a guideline does.",
+        "pin": "b5d5a64b88906c195ca1d9fe27d58add7537d6c14e21c37b58a988e803da50f0"
+      }
+    },
+    {
+      "sentence": "`roles-intro-history-unroled`: neither the intro nor the history carries a role",
+      "to": "roles-intro-history-unroled",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "roles-intro-history-unroled keeps neither the intro nor the history carrying a role.",
+        "pin": "2645c3d66ea6a1b4092780ebf9cf1dd59ef83d55a7be1d25f97a16c278512331"
+      }
+    },
+    {
+      "sentence": "`roles-rationale-references-linked`: `rationale` and `references` reach each skill's linked reference files, not its SKILL.md",
+      "to": "roles-rationale-references-linked",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "roles-rationale-references-linked keeps rationale and references in linked reference files, not SKILL.md.",
+        "pin": "650c32c6e28e19449c92f922c914de0b81ca04116c73746cb692874c49707e9f"
+      }
+    },
+    {
+      "sentence": "Every required frontmatter field was checked against `guide/introduction/conventions.md`, along with the absence of `domain` and a `type` of `principle`",
+      "to": "a-complete-review-must-establish",
+      "follows": [
+        "pf-no-domain-field",
+        "pf-type-field"
+      ],
+      "routed": {
+        "pf-no-domain-field": "returned",
+        "pf-type-field": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar keeps the conventions.md check, and the pf-no-domain-field and pf-type-field prior quotes carry the absent domain and the principle type.",
+        "pin": "85cdd659e831ceb5c039c1f191e18b4873cb230dc377f583865ed7d2aa0167ba"
+      }
+    },
+    {
+      "sentence": "The `summary` was read for both what the principle is about and when it applies",
+      "to": "a-complete-review-must-establish",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar keeps reading the summary for what it covers and when it applies.",
+        "pin": "1bb447d1ff7ccf72afd64b2e502cb26e87f33d5c9b9cacb7760e43231aeedfd9"
+      }
+    },
+    {
+      "sentence": "The first H1 was compared with the frontmatter `title`, and the body was checked for any other level-1 heading",
+      "to": "a-complete-review-must-establish",
+      "follows": "pf-title-heading",
+      "routed": {
+        "pf-title-heading": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar keeps the check for any other level-1 heading, and the pf-title-heading prior quote carries the H1-to-title comparison.",
+        "pin": "81f4ca93daf046fdea2ea229a658442885cca2a2c234823a41ee7a46009b721e"
+      }
+    },
+    {
+      "sentence": "Each bullet was read for being specific yet usable as a heuristic and for being a full sentence, the list for its length and shape, and the order for the most important bullets first",
+      "to": "a-complete-review-must-establish",
+      "follows": "pf-bullet-full-sentence",
+      "routed": {
+        "pf-bullet-full-sentence": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar keeps altitude, sentence form (one structure), list length and order, and the pf-bullet-full-sentence prior quote carries the full sentence.",
+        "pin": "d5701ba4a9cc759039b095ed15f7a6f7a8c85b5d8a3297442447346454ea76c0"
+      }
+    },
+    {
+      "sentence": "Each bullet was weighed for whether the agent could work it out alone, whether it copies a convention or a lint rule, and whether it answers a mistake agents repeat",
+      "to": "a-complete-review-must-establish",
+      "follows": "pf-bullet-for-a-repeated-mistake",
+      "routed": {
+        "pf-bullet-for-a-repeated-mistake": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar keeps the work-it-out-alone and copied-convention checks and reports a linter's job copied into the text, and the pf-bullet-for-a-repeated-mistake prior quote carries the repeated mistake.",
+        "pin": "680575dd947b913ddd34c02e7fd4694114d4d0e0ddae09354865bf5007564e7a"
+      }
+    },
+    {
+      "sentence": "The body's length was counted, and, for a principle that loads on every task, its share of the always-loaded total was weighed against the hosts' limits",
+      "to": "a-complete-review-must-establish",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar keeps counting the body and weighing an always-loaded principle's share against the hosts' limits.",
+        "pin": "d197df1ba2ac6a252eaaf5aca1119142e42427e311db6a83187155e01456ec20"
+      }
+    },
+    {
+      "sentence": "The topic was checked for a single folder, and detailed guidance for being linked, not copied, and for agreeing with the artifact that owns it",
+      "to": "a-complete-review-must-establish",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar keeps the single folder and linked, not copied, detail that agrees with its owner.",
+        "pin": "11c935137d57f91f77e7ac80738d93bdbe99ccc6bc12d3c068c173c46dcadedb"
+      }
+    },
+    {
+      "sentence": "Each format check was checked for a tool that decides it, any left to prose or review was reported, and the text was checked for guidance a tool already checks",
+      "to": "a-complete-review-must-establish",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar keeps the check for a deciding tool, reports any left to prose or review, and checks for a linter's job copied into the text.",
+        "pin": "044d8fb5a372c3dcac863bdf6532da34f124e215424c2390ef3017f3065d85cb"
+      }
+    },
+    {
+      "sentence": "The principle's `research/` folder was checked for being present, and each named rule for citing its claims",
+      "to": "a-complete-review-must-establish",
+      "follows": "standard-research-cited",
+      "routed": {
+        "standard-research-cited": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar keeps the research/ folder check, and the standard-research-cited prior quote carries citing claims.",
+        "pin": "9c32c75acb9a006b5da92be56ea1640284b783603a23c30ac74b48da625722b9"
+      }
+    },
+    {
+      "sentence": "A short principle, shown as its compiled doc with the frontmatter cut to the fields the rules name (`#` marks the title and `##` the history; every other required field is present in the real file):",
+      "to": "examples",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The examples part keeps the compiled doc with frontmatter cut to the rules' fields, ## for the history and every other field present; the title now shown as the front-matter title follows pf-single-title.",
+        "pin": "fdc5713c8e4feb26c76b7aa7360312ade45fe95d92ad58d4b91f3c2639d8a6b8"
+      }
+    },
+    {
+      "sentence": "# Explicit Over Implicit",
+      "to": "examples",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The examples part keeps the title Explicit Over Implicit, as the front-matter title.",
+        "pin": "164350f81c6f3307e5907db4acab19201bbbcc1a32d44b6f5259dc816796c3a3"
+      }
+    },
+    {
+      "sentence": "The title and the H1 match, the statement opens the body and says why, each bullet is a full sentence, the third links the detail rather than copying it, and the history has a dated row per version, newest first.",
+      "to": "examples",
+      "follows": [
+        "pf-title-heading",
+        "pf-bullet-full-sentence"
+      ],
+      "routed": {
+        "pf-bullet-full-sentence": "returned",
+        "pf-title-heading": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The examples part keeps one title, statement first with why, linked third bullet and a dated entry per version newest first; the pf-title-heading and pf-bullet-full-sentence prior quotes carry the H1 match and full sentences.",
+        "pin": "e6379c4d160451907ba2788ed645a9b9cf5d230d03ff937a47937d6afd61b590"
+      }
+    },
+    {
+      "sentence": "Start from the frontmatter block in `guide/introduction/conventions.md`, set `type: principle`, and write a `summary` that names the idea and the decisions it applies to.",
+      "to": [
+        "how-to-keep-the-rules",
+        "intro",
+        "what-a-reviewer-looks-for"
+      ],
+      "follows": "pf-type-field",
+      "routed": {
+        "pf-type-field": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "how-to-keep-the-rules keeps starting from the conventions block and a summary of what and when, and the pf-type-field prior quote carries type: principle.",
+        "pin": "06d5c3516f0cc3d95dded232567200b5182498874d68149099ecd3c6e37db101"
+      }
+    },
+    {
+      "sentence": "Write the statement first, typically in one to three sentences, as the paragraph a reader who stops there still acts on.",
+      "to": "how-to-keep-the-rules",
+      "follows": "pf-statement",
+      "routed": {
+        "pf-statement": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "how-to-keep-the-rules keeps the statement first as the paragraph a reader acts on, and the pf-statement prior quote carries typically one to three sentences.",
+        "pin": "1e9c47717f23836c1a85daecbe7fbb2dc195659ac907c415424bac17f66f5504"
+      }
+    },
+    {
+      "sentence": "Put the reason the principle holds in it or in the bullet it explains.",
+      "to": "how-to-keep-the-rules",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "how-to-keep-the-rules keeps giving the reason in the statement or in the bullet it explains.",
+        "pin": "9a06e883932f2a76952ee051b40649c359f8f7623b216fd22188e8a8758ddb3a"
+      }
+    },
+    {
+      "sentence": "Write each bullet as a full sentence naming a concrete action, most important first.",
+      "to": "how-to-keep-the-rules",
+      "follows": "pf-bullet-full-sentence",
+      "routed": {
+        "pf-bullet-full-sentence": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "how-to-keep-the-rules keeps a concrete action per bullet, most important first, and the pf-bullet-full-sentence prior quote carries the full sentence.",
+        "pin": "e7d59df4d2f005abbfb70340d057d55663ac3d6234205188b771446111afcc47"
+      }
+    },
+    {
+      "sentence": "When a bullet needs a procedure, a table or a worked case, link the guideline that holds it instead of copying it in.",
+      "to": "how-to-keep-the-rules",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "how-to-keep-the-rules keeps linking the guideline that holds a procedure, table or worked case instead of copying it.",
+        "pin": "9a571272d17fa685c8ac95017183fe30798785ef9709676ae858b925ecfd1909"
+      }
+    },
+    {
+      "sentence": "Before adding a bullet, ask whether the agent already gets this right without it.",
+      "to": [
+        "how-to-keep-the-rules",
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "how-to-keep-the-rules strengthens it to running the agent without the bullet and noting what it gets wrong or lacks.",
+        "pin": "33912149b3754900e4c48f4dc9a3a3541992e15124067ac453ad2fa60db32264"
+      }
+    },
+    {
+      "sentence": "Leave out common conventions the agent knows and anything a linter already checks.",
+      "to": "how-to-keep-the-rules",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "how-to-keep-the-rules keeps leaving out conventions the agent already follows and anything a linter checks.",
+        "pin": "7d7a8155d025e79393e74ea26e74cc31342b4108098a87e4e18edc2aba0e0ab3"
+      }
+    },
+    {
+      "sentence": "When the principle loads on every task, count it with the others that do, not alone, and measure that total against the hosts' own limits.",
+      "to": [
+        "how-to-keep-the-rules",
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "how-to-keep-the-rules keeps counting an every-task principle with every other always-loaded file against the hosts' limits.",
+        "pin": "18ce8ba142e74afdaa63b40c5241bfde1c8161f2f8208e2f4c4a3b57b413ac3c"
+      }
+    },
+    {
+      "sentence": "Let tools decide what they can: run `cookr validate` for the frontmatter, the type, the roles and the citations, and a markdownlint or Vale rule for headings and counts.",
+      "to": "how-to-keep-the-rules",
+      "follows": "pf-type-field",
+      "routed": {
+        "pf-type-field": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "how-to-keep-the-rules keeps cookr validate for the frontmatter (which holds the type), roles and citations, and markdownlint or Vale for headings and counts; the pf-type-field prior quote carries the type value.",
+        "pin": "179bfb0800ba9739408b3bc98cbf33e2065ac7ea1a24e348e29bf5d0ddfe08d6"
+      }
+    },
+    {
+      "sentence": "Keep the reviewer for whether the statement holds the core idea and whether the bullets are actionable.",
+      "to": "how-to-keep-the-rules",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "how-to-keep-the-rules keeps the reviewer for whether the statement holds the core idea and whether the bullets are actionable.",
+        "pin": "1ba9b62d7201b309c00310d96ed303436e493d5a0a66228387cce950a7926cfa"
+      }
+    },
+    {
+      "sentence": "Record each new version with `cookr bump <folder> --summary \"<what changed>\"`, which adds the dated row to the Change History.",
+      "to": "how-to-keep-the-rules",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "how-to-keep-the-rules keeps cookr bump adding the dated entry to the change history.",
+        "pin": "47d1119897e9504d09329527f642ec7d19809ac0324950cf5fdccada079fa4ed"
+      }
+    },
+    {
+      "sentence": "Give it its required frontmatter with `type: principle`, one title, its core idea first with the reason it holds, then specific bullets, and a dated Change History, newest first.",
+      "to": "intro",
+      "follows": [
+        "pf-type-field",
+        "pf-change-history"
+      ],
+      "routed": {
+        "pf-change-history": "replaced",
+        "pf-type-field": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The intro keeps required frontmatter, one title, core idea first with its reason, specific bullets and a dated history newest first; the pf-type-field and pf-change-history prior quotes carry the type and the history section.",
+        "pin": "c96166f065ca667960f4f7462442a7cfa96ddffaa7ae764cf19cbdb51d50361c"
+      }
+    },
+    {
+      "sentence": "Keep it to what the agent cannot work out for itself, size it against the always-loaded budget when it loads on every task, and leave every check a script can decide to a tool.",
+      "to": [
+        "intro",
+        "pf-only-what-the-agent-lacks",
+        "pf-format-checks-tool-enforced"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The intro and the two rules keep only what the agent lacks, sizing against the always-loaded budget and leaving script-decidable checks to tools.",
+        "pin": "be3b234f207ac324369765a54954018033e92237f91de55bb74c256e62dbbb4f"
+      }
+    },
+    {
+      "sentence": "`pf-summary-what-and-when`: The Agent Skills specification loads only a skill's name and description at startup, and Anthropic's skill guidance asks that the description say what the skill does and when to use it.",
+      "to": [
+        "rationale",
+        "pf-summary-what-and-when"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale and pf-summary-what-and-when keep that only name and description load at startup and that Anthropic asks for what and when.",
+        "pin": "1996797dffea57c7f319441374fe0934aa90a2e2ea9c91695d9937aa30bf2111"
+      }
+    },
+    {
+      "sentence": "The sources state this as advice, so the rule is a SHOULD.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps that the source states it as advice, so the rule is a SHOULD.",
+        "pin": "3156af1a02bf7bc660981b55aa1a9cb1348d7709555784736b5e4143b0a39311"
+      }
+    },
+    {
+      "sentence": "No outside source requires the H1 to equal the frontmatter title.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale of pf-single-title keeps that no outside source requires the H1 to equal the frontmatter title.",
+        "pin": "d248119030d874900bd7c9bbdf8b3b497b3708bab6c410ef3fdabd92deed56cd"
+      }
+    },
+    {
+      "sentence": "`pf-only-what-the-agent-lacks`, `pf-no-copied-conventions`, `pf-bullet-for-a-repeated-mistake`: Anthropic's guidance keeps an always-loaded file to what the agent could not work out itself and asks for the smallest high-signal set of tokens; Cursor says to use a linter rather than copy style guides and to add a rule only when the agent repeats a mistake.",
+      "to": [
+        "rationale",
+        "pf-only-what-the-agent-lacks"
+      ],
+      "follows": "pf-bullet-for-a-repeated-mistake",
+      "routed": {
+        "pf-bullet-for-a-repeated-mistake": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps the work-it-out and smallest high-signal reasons, the Cursor-style linter-not-style-guide reason and adding rules on a repeated mistake; the pf-bullet-for-a-repeated-mistake prior quote carries 'only when'.",
+        "pin": "4da645933ffbaf2558c7e6a2c02f67f7677dfd5cd58281a8b3bbbe693103ac12"
+      }
+    },
+    {
+      "sentence": "The length evidence sets budgets, not a per-principle number: Claude Code targets under 200 lines per always-loaded file, Codex caps the combined instruction files at 32 KiB by default, every always-loaded line costs attention on every task, and instruction-following accuracy falls with density.",
+      "to": [
+        "rationale",
+        "slots"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps that no source fixes a per-principle count, the 200-line and 32 KiB budgets, attention per line and accuracy falling with instruction count; the slot keeps the cap open.",
+        "pin": "a882718ef67bc8f70435f4b757fe90782d2c37b69b3f83d3a483b49ad4cf74c6"
+      }
+    },
+    {
+      "sentence": "Which figure a principle's own cap should name depends on whether principles load always or as skills, which is the owner's question.",
+      "to": "slots",
+      "follows": "pf-brevity",
+      "routed": {
+        "pf-brevity": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The principle-body-line-cap slot keeps that the figure depends on whether principles load always or as skills, left to the team.",
+        "pin": "2eff7055a39228463ce5297b2537f3b14870570d53d00cd1cee13bbc426a7a7b"
+      }
+    },
+    {
+      "sentence": "These are recommendations, so the outside evidence holds them at SHOULD.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps that the change-history sources are recommendations, held at SHOULD.",
+        "pin": "82326b8add94e2fc7d6067ec4d0aa8c8e83bc6fc19d99447bbe62e423db155e8"
+      }
+    },
+    {
+      "sentence": "`standard-one-source-per-topic`, `standard-link-detail-not-copy`: When two instructions contradict, Claude may pick either; Cursor references a canonical file instead of copying it; Di\u00e1taxis keeps instruction out of explanation because it belongs in its own place.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps contradicting instructions, the Cursor-style reference-not-copy and Diataxis keeping instruction in its own place.",
+        "pin": "41a65cde9e3ede6689e7d2876a1da56ab78769d03493b2f9a0d856a989745ad6"
+      }
+    },
+    {
+      "sentence": "`roles-intro-history-unroled`: The main point comes first and reaches every reader; a change history is written for people, not machines, and every line an agent always loads costs attention, so the history stays out of the skills.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale of roles-intro-history-unroled keeps main point first, history written for people and every always-loaded line costing attention.",
+        "pin": "726fb706abdd6a14f7085369fbbfb1049f2d852e2293b6e0d37cc1434353005e"
+      }
+    },
+    {
+      "sentence": "[Documenting Architecture Decisions](https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions), Michael Nygard",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keeps Nygard's Documenting architecture decisions.",
+        "pin": "ecae4b8f3672fe87a174e88e171d22e92e4d0aa88478f42a112b538a8b72991e"
+      }
+    },
+    {
+      "sentence": "[Docs as code](https://www.writethedocs.org/guide/docs-as-code/), Write the Docs",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keeps Write the Docs' Docs as code.",
+        "pin": "6dd9c96eddbb1780f9882399480c6ddfe1dc4ee7ea75aec83e886b5afb826590"
+      }
+    },
+    {
+      "sentence": "[How Claude remembers your project](https://code.claude.com/docs/en/memory) and [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices), Anthropic",
+      "to": [
+        "references",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keeps Claude Code's memory and best-practices pages.",
+        "pin": "cfbf56cef0f002ccfac8e754e7ca051f097882a0a25758222596aee36faecb9f"
+      }
+    },
+    {
+      "sentence": "[Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) and [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), Anthropic",
+      "to": [
+        "references",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keeps Agent Skills best practices and Claude prompting best practices.",
+        "pin": "351298d242ebb04707807d663bf1a2dafdfc7b21e6e579d70498ea2c1af7297b"
+      }
+    },
+    {
+      "sentence": "[Cursor Rules](https://cursor.com/docs/context/rules), Cursor",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keeps the Cursor rules page, now cited at its redirect under Grok Build as research.json's limitations record.",
+        "pin": "2f3b494ea7eadce2a50b019a66ee4b87cdebf2ecbed1931b2cdd6302b73ffa70"
+      }
+    },
+    {
+      "sentence": "[Custom instructions with AGENTS.md](https://developers.openai.com/codex/guides/agents-md), OpenAI",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keeps OpenAI's Codex custom instructions with AGENTS.md page.",
+        "pin": "2a763a7078702f9376a039607576cd1dacb493c025fa3e60efce2280d6804030"
+      }
+    },
+    {
+      "sentence": "[Explanation](https://diataxis.fr/explanation/), Di\u00e1taxis",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keeps Diataxis: explanation.",
+        "pin": "4156db62e3ba9831217d3fe1ee77677dee6615590aec9001b84eb4495e4431d0"
+      }
+    },
+    {
+      "sentence": "[How Many Instructions Can LLMs Follow at Once?](https://arxiv.org/abs/2507.11538) (IFScale)",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keeps IFScale.",
+        "pin": "7e9207b9b6ac1d868766ac96bf8facb26699f818b2caf0640acda0a348e264bb"
+      }
+    },
+    {
+      "sentence": "[Lost in the Middle](https://arxiv.org/abs/2307.03172)",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keeps Lost in the Middle.",
+        "pin": "bcee7f71ad1f98a6c6be51c00e684516233f1f332904268cf2bf85f1e29f76d7"
+      }
+    },
+    {
+      "sentence": "[Context Rot](https://research.trychroma.com/context-rot), Chroma",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keeps Chroma's Context Rot.",
+        "pin": "d454a31424fcdbd1371a0f594d965dc9d1d09ef3e8fcb699a3f98a4fc6169f0c"
+      }
+    },
+    {
+      "sentence": "**pf-frontmatter-complete**: All required meta fields (the frontmatter of the compiled doc) MUST be present per `guide/introduction/conventions.md`. (claims: pep-preamble-required, skill-frontmatter-required, json-schema-required, astro-frontmatter-schema)",
+      "to": [
+        "pf-frontmatter-complete",
+        "a-complete-review-must-establish",
+        "examples"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-frontmatter-complete keeps every required field at MUST per the conventions, the review bar names conventions.md, and the examples show the compiled doc's frontmatter.",
+        "pin": "82717fb934e4265046914ea73a47f92a6e213616a7d8959d95cd1b907d65981a"
+      }
+    },
+    {
+      "sentence": "**pf-summary-what-and-when**: The frontmatter `summary` SHOULD say both what the principle is about and when it applies, because a compiled skill's name and description are the only part of it loaded at startup. (claims: skill-description-what-and-when, agentskills-metadata-always-loaded)",
+      "to": "pf-summary-what-and-when",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-summary-what-and-when keeps SHOULD, what and when, and the startup-loading reason.",
+        "pin": "a67be2339f57b246678072f2729b5935f793d0eb2a0920c5f9ab877c5f56cdfa"
+      }
+    },
+    {
+      "sentence": "**pf-single-title**: A principle SHOULD have exactly one level-1 heading, the first heading of the document, serving as its title. (claims: google-single-h1, md025-single-title, md041-title-heading)",
+      "to": "pf-single-title",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-single-title keeps SHOULD, exactly one level-1 heading, the first heading, as the title.",
+        "pin": "e11e4044b33a8c6593d6b09e37852976c6baf98ed29fce902b67929a92e64b3b"
+      }
+    },
+    {
+      "sentence": "**pf-statement-before-bullets**: A principle SHOULD put its statement before its bullets, since readers read the first screen and the opening sentence most and models use the start of their context best. (claims: lost-in-the-middle, ms-first-screen, google-opening-sentence)",
+      "to": [
+        "pf-statement-before-bullets",
+        "pf-key-guidance-first"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-statement keeps SHOULD with the statement before the bullets and the first-lines reason, and pf-key-guidance-first keeps models using the middle worst.",
+        "pin": "a1dee4e869f04b0cb207d4abe2c0d308764575cd883cc6caf0116c06a31a25b9"
+      }
+    },
+    {
+      "sentence": "**pf-key-guidance-first**: A principle SHOULD put the bullets that matter most before the rest, since the first screen is the most read, models use the start of their context best and they favour earlier instructions. (claims: lost-in-the-middle, ifscale-earlier-instructions, ms-first-screen)",
+      "to": "pf-key-guidance-first",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-key-guidance-first keeps SHOULD with the skimming reader, the start of context and the earlier-instruction bias.",
+        "pin": "24c2f0cd81b3ce91d6868fccce9bae9b3747d602793fb7e00ac234820e879fd0"
+      }
+    },
+    {
+      "sentence": "**pf-actionable-guidance**: When the statement alone is not self-evident in practice, the principle SHOULD include bullet points with practical applications of the idea, translating the statement into focused, actionable guidance. (claims: cursor-focused-actionable, claude-md-headers-and-bullets)",
+      "to": "pf-actionable-guidance",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-actionable-guidance keeps SHOULD, the not-self-evident condition and focused, actionable practical applications.",
+        "pin": "8965d47421f86f1f4d421b6d94d5d7a0ba12010c52497f312fa13fcca275ae28"
+      }
+    },
+    {
+      "sentence": "**pf-bullet-right-altitude**: Each bullet SHOULD be specific enough to guide a decision yet flexible enough to work as a heuristic. (claims: right-altitude, claude-md-specific-concise)",
+      "to": "pf-bullet-right-altitude",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-bullet-right-altitude keeps SHOULD, specific enough to guide yet a heuristic.",
+        "pin": "8454443544a2992bc77d6ffd5a14ef2301d7fc3ce8f014d822456b25ed50495c"
+      }
+    },
+    {
+      "sentence": "**pf-bullet-list-shape**: The list of bullets SHOULD hold two to seven short items of one structure. (claim: ms-lists-short)",
+      "to": [
+        "pf-bullet-list-shape",
+        "pf-bullet-sentence-form"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-bullet-list-shape keeps two to seven short items at SHOULD, and pf-bullet-sentence-form keeps one structure at SHOULD.",
+        "pin": "8678d01991e070c20be7a3b6102eab16fcb11607c5289813e6b52cb3a9ffddbb"
+      }
+    },
+    {
+      "sentence": "**pf-state-why**: A principle SHOULD say why it holds (the motivation, the constraints or the design decision behind it), not only what to do, so the agent can target its behaviour and a later reader need not blindly accept or blindly change it. (claims: prompting-explain-why, diataxis-explain-why, adr-motivation-lost)",
+      "to": "pf-state-why",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-state-why keeps SHOULD, the motivation and forces, targeted behaviour and no blind acceptance or change.",
+        "pin": "aa7c1e7bb568efc1b21366239be8ea6f544ecb0ef62f32d194f02818c27a6844"
+      }
+    },
+    {
+      "sentence": "**pf-only-what-the-agent-lacks**: A principle SHOULD hold only what the agent could not work out for itself, the smallest set of high-signal guidance that produces the behaviour wanted. (claims: skill-only-new-context, claude-md-only-what-agent-lacks, smallest-high-signal-set)",
+      "to": "pf-only-what-the-agent-lacks",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-only-what-the-agent-lacks keeps SHOULD, only what the agent could not work out, the smallest high-signal set.",
+        "pin": "9f38d9ac2705a6be0e119752135cc23aee852b7ebb43d9d5842ead0edc75868f"
+      }
+    },
+    {
+      "sentence": "**pf-always-loaded-budget**: Principles that load on every task SHOULD be sized against the budget for everything an agent always loads, not one file alone, because every always-loaded line takes some of the agent's attention on every task and instruction-following accuracy falls as instruction density grows; the hosts set that budget (Claude Code targets under 200 lines per always-loaded file, and Codex stops adding instruction files once their combined size reaches 32 KiB by default), and of a principle compiled to skills only each skill's name and description load at startup. (claims: claude-md-200-lines, codex-32kib-combined, claude-md-every-line-costs, ifscale-density-degrades, agentskills-metadata-always-loaded)",
+      "to": "pf-always-loaded-budget",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-always-loaded-budget keeps SHOULD, sizing with everything always loaded, the host figures, the attention and density reasons and skills loading only name and description.",
+        "pin": "5232b7113d4e9cf56be589ccb2d48dced0bed740e7e63131da938a349449acb4"
+      }
+    },
+    {
+      "sentence": "**pf-history-row-per-version**: The Change History SHOULD have a row for every version. (claim: changelog-entry-per-version)",
+      "to": "pf-history-row-per-version",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-history-row-per-version keeps an entry per version at SHOULD.",
+        "pin": "8ae6212dbc20df289bea0f68edd64358658fb0d2736bbfa920d14bb3f17ded54"
+      }
+    },
+    {
+      "sentence": "**pf-history-dated**: Each Change History row SHOULD show its version's date. (claim: changelog-dated)",
+      "to": "pf-history-dated",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-history-dated keeps each entry's date at SHOULD.",
+        "pin": "ba59a0505e6f22adecbcc6202986aafef68171189bba87e67fff3388b6b6cf70"
+      }
+    },
+    {
+      "sentence": "**pf-history-newest-first**: The Change History SHOULD list the latest version first. (claim: changelog-latest-first)",
+      "to": "pf-history-newest-first",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-history-newest-first keeps latest first at SHOULD.",
+        "pin": "c5c4eaf96e266bb33e492c494cef14dfb8bbc2e3102245f8811602c48ec11b53"
+      }
+    },
+    {
+      "sentence": "**pf-format-checks-tool-enforced**: Each format check a script can decide (the required fields and the `type` value by schema, the required headings, the H1 against the front-matter title, sentence, word or line counts, how often a token appears, and structural checks such as paragraphs per section) SHOULD be enforced by a tool run the way code checks are run (a schema, a linter or CI), not left to the agent's prose or to a reviewer. (claims: docs-as-code, codex-lint-in-ci, cursor-use-a-linter, claude-md-hooks-for-absolutes, md043-required-headings, json-schema-required, markdownlint-custom-rules-frontmatter, vale-metric-formulas, vale-occurrence, vale-script)",
+      "to": "pf-format-checks-tool-enforced",
+      "follows": "pf-title-heading",
+      "routed": {
+        "pf-title-heading": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-format-checks-tool-enforced keeps SHOULD for every script-decidable check, the schema, heading, title, count and token examples and not leaving them to prose or a reviewer; the pf-title-heading prior quote carries the H1-to-title check.",
+        "pin": "58f5eb0267c55db0cef5a04871fb6b6a6b2024b07d194438c18942d55df35bb4"
+      }
+    },
+    {
+      "sentence": "**pf-text-holds-untooled-guidance**: A principle's text SHOULD hold only the guidance no tool can check, since the agent reads the text whatever its headings, so a required structure serves authors and tools, and formatting and lint checks belong to CI and enforcement rather than to the agent. (claims: agentsmd-any-headings, codex-lint-in-ci, claude-md-hooks-for-absolutes)",
+      "to": [
+        "pf-text-holds-untooled-guidance",
+        "pf-format-checks-tool-enforced"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pf-format-checks-tool-enforced keeps text holding only untooled guidance, the model reading text whatever its headings, structure serving authors and tools, and lint going to tools.",
+        "pin": "1f95857bede0ba9b42a7bbdf7c7e3cc1560a36c173642ec7f56c67b7db633c5a"
+      }
+    },
+    {
+      "sentence": "**standard-named-rules**: Each rule of a roled principle SHOULD be its own bullet of a `rules` part, `- **kebab-name**: \u2026 MUST|SHOULD|MAY \u2026`, one rule to a bullet, grouped under the part's heading rather than written as dense paragraphs. (claims: claude-md-headers-and-bullets, cursor-rules-500-lines, ms-lists-short)",
+      "to": "standard-named-rules",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "standard-named-rules keeps SHOULD, one kebab-named rule per bullet with a keyword, grouped under a heading, not dense paragraphs.",
+        "pin": "ba9d413d2a01d7037440c411b87780fd3b4e17386f9fccf792f4c730cfe6ac85"
+      }
+    },
+    {
+      "sentence": "**standard-one-source-per-topic**: A principle's topic SHOULD be written once, in one folder, so the same guidance is never stated twice in diverging forms. (claim: claude-md-conflicts)",
+      "to": "standard-one-source-per-topic",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "standard-one-source-per-topic keeps one folder and never stating guidance twice in diverging forms.",
+        "pin": "2f54f308ffce1ebbb415d049d0ef960da535e6cb6fdd678493a2640016d47b2e"
+      }
+    },
+    {
+      "sentence": "**standard-link-detail-not-copy**: Detailed guidance SHOULD live in the artifact that owns it and be linked from the principle, not copied in. (claims: cursor-reference-not-copy, diataxis-keep-bounded)",
+      "to": "standard-link-detail-not-copy",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "standard-link-detail-not-copy keeps detail in its owner, linked, not copied, at SHOULD.",
+        "pin": "0f11ea09ed8991cd000da15b55b685714694c85ece5dcda0a0ab019dc91d00cb"
+      }
+    },
+    {
+      "sentence": "**standard-research-kept**: A principle SHOULD be written from research kept in its folder's `research/`, so the motivation and design decisions behind it stay recoverable. (claims: adr-motivation-lost, diataxis-explain-why)",
+      "to": "standard-research-kept",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "standard-research-kept keeps research in research/ so the reasons and forces stay recoverable.",
+        "pin": "c63e21841f8dc2391a87297804cbb316e3a0746d3a582e28158573dead62fdb0"
+      }
+    },
+    {
+      "sentence": "**roles-principle-may-be-roled**: A principle MAY carry roles, as a guideline does, and is then compiled to skills whose bodies load only when a task calls for them. (claims: evaluator-optimizer, skills-lighter-than-always-loaded, agentskills-progressive-disclosure)",
+      "to": "roles-principle-may-be-roled",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "roles-principle-may-be-roled keeps MAY, as a guideline does, with bodies loading only when a task calls.",
+        "pin": "efbb8fb0793c1e599781b2cf832fa88516455f5e8dca609a5fc0ea2e0a307c0d"
+      }
+    },
+    {
+      "sentence": "**roles-intro-history-unroled**: The intro and the history SHOULD NOT carry a role: the intro holds the main point, which every compiled skill gets, and the history is written for people, so none of the skills an agent loads gets it. (claims: changelog-for-humans, claude-md-every-line-costs, claude-md-only-what-agent-lacks, lead-with-main-point)",
+      "to": "roles-intro-history-unroled",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "roles-intro-history-unroled keeps SHOULD NOT with both reasons.",
+        "pin": "6773c82ebb5e17c84f22fa2ebb77e7f51a6554241db768c787bbc2c37b72a545"
+      }
+    },
+    {
+      "sentence": "**roles-rationale-references-linked**: A roled principle's `rationale` and `references` parts SHOULD go to each skill's linked reference files, not its SKILL.md, so the body loaded on activation stays short. (claims: agentskills-progressive-disclosure, skill-body-500-lines, skills-lighter-than-always-loaded)",
+      "to": "roles-rationale-references-linked",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "roles-rationale-references-linked keeps SHOULD, linked reference files not SKILL.md, so the activated body stays short.",
+        "pin": "36dbafec52f7004c7ae88c6587e778091ed1d7609b5b16e4828f6774957e4014"
+      }
+    },
+    {
+      "sentence": "A missing required frontmatter field, a `domain` field, or a `type` other than `principle`",
+      "to": "what-a-reviewer-looks-for",
+      "follows": [
+        "pf-no-domain-field",
+        "pf-type-field"
+      ],
+      "routed": {
+        "pf-no-domain-field": "returned",
+        "pf-type-field": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reviewer part keeps a missing required field, and the pf-no-domain-field and pf-type-field prior quotes carry the domain field and the type.",
+        "pin": "5528acc3bf660bec006a775c282b7a89a92e76fcee79491778d80919a606dbd9"
+      }
+    },
+    {
+      "sentence": "A `summary` that names the topic but not when the principle applies",
+      "to": "what-a-reviewer-looks-for",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reviewer part keeps a summary that names the subject but not when it applies.",
+        "pin": "3ef540e86da59d3d26031b5148be6ab209ac44ea1968b178a503979242654787"
+      }
+    },
+    {
+      "sentence": "An H1 that differs from the frontmatter `title`, a second level-1 heading, or a heading before the title",
+      "to": "what-a-reviewer-looks-for",
+      "follows": "pf-title-heading",
+      "routed": {
+        "pf-title-heading": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reviewer part keeps a second level-1 heading and a heading before the title, and the pf-title-heading prior quote carries the H1-to-title mismatch.",
+        "pin": "1babb6f6f5f74d3256f0f039112d82ebd78798f76b11bcf6f4c613ddb995a32a"
+      }
+    },
+    {
+      "sentence": "Bullets placed before the statement, or the most important bullets buried below the rest",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "pf-key-guidance-first"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reviewer part keeps bullets placed before the statement and the most important bullets buried.",
+        "pin": "94cceca55078a849477aef26a3d49c939844568fd38c7787ed9236ed1543b44d"
+      }
+    },
+    {
+      "sentence": "Bullets that are vague platitudes or brittle hard-coded steps, bullets that are fragments, or a list outside two to seven short items of one structure",
+      "to": "what-a-reviewer-looks-for",
+      "follows": "pf-bullet-full-sentence",
+      "routed": {
+        "pf-bullet-full-sentence": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reviewer part keeps platitudes, brittle steps, list length and one structure, and the pf-bullet-full-sentence prior quote carries fragments.",
+        "pin": "9a8dd2357c8c6686c7b3ef6fdcd57980e10dfffa3e53eae621cfc78cb16fbddc"
+      }
+    },
+    {
+      "sentence": "Text the agent already knows: copied style conventions, lint rules, or bullets added for no mistake agents make",
+      "to": "what-a-reviewer-looks-for",
+      "follows": "pf-bullet-for-a-repeated-mistake",
+      "routed": {
+        "pf-bullet-for-a-repeated-mistake": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reviewer part keeps copied conventions, a linter's job copied into the text and bullets for no gap such as a mistake agents make; the prior quote carries the repeated mistake.",
+        "pin": "457ddaf37c60e3d3a9e6ac8b487d0c6a28c28dda7c2790ca82d28bbc824ce312"
+      }
+    },
+    {
+      "sentence": "Detailed guidance copied in from a guideline instead of linked, or the same guidance stated in two artifacts in different forms",
+      "to": "what-a-reviewer-looks-for",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reviewer part keeps copied rather than linked detail and the same guidance in two artifacts in different forms.",
+        "pin": "8d7b44f77b5845b3e6e79721c3eab577b85398ba659b5e941d02c8917f821a89"
+      }
+    },
+    {
+      "sentence": "A check a script can decide left to prose or to the reviewer, or principle text spent on what a tool already checks",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "pf-format-checks-tool-enforced"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reviewer part and pf-format-checks-tool-enforced keep a decidable check left to prose or the reviewer and text spent on a tool's job.",
+        "pin": "524d621ecce2e3b417993f11388a194eb41a951cbb58512ecf9d104e0d7c4bf4"
+      }
+    }
+  ],
+  "unused": [
+    {
+      "sentence": "`standard-one-source-per-topic`: the topic is written once, in one folder",
+      "to": "standard-one-source-per-topic"
+    }
+  ],
+  "returned": [
+    {
+      "sentence": "**pf-no-domain-field**: The frontmatter MUST NOT have a `domain` field. (claims: pep-preamble-required, astro-frontmatter-schema)",
+      "rule": "pf-no-domain-field"
+    },
+    {
+      "sentence": "**pf-type-field**: The `type` field MUST be `principle`. (claims: json-schema-const, pep-preamble-required, astro-frontmatter-schema)",
+      "rule": "pf-type-field"
+    },
+    {
+      "sentence": "**pf-bullet-full-sentence**: Each bullet SHOULD be written as a full sentence, not a fragment. (claim: nygard-bullets-not-fragments)",
+      "rule": "pf-bullet-full-sentence"
+    },
+    {
+      "sentence": "**pf-brevity**: Principles SHOULD be concise.",
+      "rule": "pf-brevity"
+    },
+    {
+      "sentence": "The body (excluding frontmatter and Change History) SHOULD NOT exceed ~50 lines.",
+      "rule": "pf-brevity"
+    },
+    {
+      "sentence": "Principles are philosophical anchors, not exhaustive guides \u2014 detailed guidance belongs in guidelines. (claim: pf-brevity-prior)",
+      "rule": "pf-brevity"
+    },
+    {
+      "sentence": "**standard-research-cited**: Each named rule of a principle SHOULD cite the claims it stands on, so the motivation behind each rule stays recoverable. (claims: adr-motivation-lost, prompting-explain-why)",
+      "rule": "standard-research-cited"
+    },
+    {
+      "sentence": "**roles-vocabulary**: In a principle, a role MAY be given this way: A part may carry a `role` in `artifact.json`: `rules`, `how-to`, `examples`, `review-focus`, `review-bar`, `build-bar`, `rationale` or `references`. (claim: roles-vocabulary-prior)",
+      "rule": "roles-vocabulary"
+    },
+    {
+      "sentence": "**roles-every-part-roled**: A roled artifact gives every other part a role, names each rule in its `rules` parts (`- **kebab-name**: \u2026 MUST|SHOULD|MAY \u2026`), and sets no `routes` and no `hosts/`. (claim: roles-every-part-roled-prior)",
+      "rule": "roles-every-part-roled"
+    },
+    {
+      "sentence": "**roles-four-skills**: A roled principle SHOULD compile to four skills, each the intro plus the parts of its roles: a builder (`rules`, `how-to`, `examples`), a build-verifier (`build-bar`), a reviewer (`rules`, `review-focus`) and a review-verifier (`review-bar`), the build-verifier grading the builder's work against its bar and the review-verifier the reviewer's. (claims: evaluator-optimizer, skills-lighter-than-always-loaded)",
+      "rule": "roles-four-skills"
+    },
+    {
+      "sentence": "**roles-principle-routing**: A principle's skills MUST be routed this way: Each skill has its own description and routes under its own use case, with the artifact's own use case below it (`coding/reviewing/planning/data`; a principle's `coding/reviewing/principles`). (claim: roles-principle-routing-prior)",
+      "rule": "roles-principle-routing"
+    }
+  ],
+  "replaced": [
+    {
+      "sentence": "**pf-title-heading**: The first H1 heading MUST match the frontmatter `title` field exactly. (claim: pf-title-heading-prior)",
+      "rule": "pf-title-heading",
+      "by": "pf-single-title"
+    },
+    {
+      "sentence": "**pf-statement**: A concise statement paragraph MUST appear immediately after the H1 heading.",
+      "rule": "pf-statement",
+      "by": "pf-statement"
+    },
+    {
+      "sentence": "This is the principle's core idea \u2014 typically 1-3 sentences. (claim: pf-statement-prior)",
+      "rule": "pf-statement",
+      "by": "pf-statement"
+    },
+    {
+      "sentence": "**pf-bullet-for-a-repeated-mistake**: A bullet SHOULD be added only when agents repeat the same mistake without it. (claim: cursor-start-simple)",
+      "rule": "pf-bullet-for-a-repeated-mistake",
+      "by": "pf-bullet-for-an-observed-gap"
+    },
+    {
+      "sentence": "**pf-change-history**: The file MUST end with a `## Change History` section containing a table with columns: Version, Date, Author, Summary. (claim: pf-change-history-prior)",
+      "rule": "pf-change-history",
+      "by": "pf-change-history"
+    },
+    {
+      "sentence": "**roles-principle-skill-names**: A principle's skills MUST be named this way: `principles/t`, which has no use case, keeps its type: `principle-t` and `reviewing-principle-t`. (claim: roles-principle-skill-names-prior)",
+      "rule": "roles-principle-skill-names",
+      "by": "roles-principle-skill-names"
+    }
+  ],
+  "retired": [
+    {
+      "sentence": "[Agent Skills specification](https://agentskills.io/specification)",
+      "url": "https://agentskills.io/specification"
+    },
+    {
+      "sentence": "[AGENTS.md](https://agents.md/)",
+      "url": "https://agents.md/"
+    }
+  ],
+  "follows": [
+    {
+      "sentence": "`pf-no-domain-field`: the frontmatter has no `domain` field",
+      "follows": "pf-no-domain-field",
+      "reason": "returned: research.json's verdict for it is unsupported, its only claim being pf-no-domain-field-prior, so it is left out",
+      "routed": {
+        "pf-no-domain-field": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote says the frontmatter MUST NOT have a domain field; the sentence says no more.",
+        "pin": "9f1ae01581f9920e917a2cc73f6fc7ca1579d302f474e28d26b4adf5e516a29f"
+      }
+    },
+    {
+      "sentence": "`pf-type-field`: `type` is `principle`",
+      "follows": "pf-type-field",
+      "reason": "returned: research.json's verdict for it is unsupported, its only claim being pf-type-field-prior, so it is left out",
+      "routed": {
+        "pf-type-field": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote says type MUST be principle; the sentence says no more.",
+        "pin": "10492c6e24910f67f0b0adf190af7642a9b85fff682fe285a7f72c19d7512563"
+      }
+    },
+    {
+      "sentence": "`pf-title-heading`: the first H1 matches the frontmatter `title` exactly",
+      "follows": "pf-title-heading",
+      "reason": "replaced: contradicted by markdownlint-md025-front-matter-title, markdownlint-md025-single-title and google-unique-h1; no claim asks for an H1 repeating the front-matter title, so pf-single-title asks for one title, a front-matter title counted as the H1",
+      "routed": {
+        "pf-title-heading": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote says the first H1 MUST match the title exactly; the sentence says no more.",
+        "pin": "2372b310a9f314c11ebafb9d25bedb46505613d7f97a2ff13b885d34f74f57cb"
+      }
+    },
+    {
+      "sentence": "`pf-statement`: a concise statement paragraph of the principle's core idea, typically one to three sentences, follows the H1 directly",
+      "follows": "pf-statement",
+      "reason": "replaced: contradicted; pf-statement is rewritten from ms-lead-with-most-important, nng-most-important-first-two-paragraphs and google-heading-followed-by-content, and no claim fixes the statement's length",
+      "routed": {
+        "pf-statement": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote holds the concise core-idea statement of typically 1-3 sentences directly after the H1; the sentence says no more.",
+        "pin": "1174de610a8a7c42f146aca02649d777fb96ea777884873ebb990f719719f93d"
+      }
+    },
+    {
+      "sentence": "`pf-bullet-full-sentence`: each bullet is a full sentence, not a fragment",
+      "follows": "pf-bullet-full-sentence",
+      "reason": "returned as the slot bullet-sentence-form: ms-list-periods-complete-sentences shows Microsoft allows items that are not complete sentences, so no claim fixes the form; pf-bullet-sentence-form names the slot",
+      "routed": {
+        "pf-bullet-full-sentence": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote says each bullet is a full sentence, not a fragment; the sentence says no more.",
+        "pin": "62239791d1d21bf3a4cc380b385774b07763e6a0a037344f766ff97ca2f35882"
+      }
+    },
+    {
+      "sentence": "`pf-bullet-for-a-repeated-mistake`: each bullet answers a mistake agents repeat without it",
+      "follows": "pf-bullet-for-a-repeated-mistake",
+      "reason": "replaced: pf-bullet-for-an-observed-gap is written from claude-md-add-when-same-mistake, rules-add-on-repeated-mistake, claude-md-add-triggers-include-teammate and skills-identify-gaps, in which a repeated mistake is one observed gap among several",
+      "routed": {
+        "pf-bullet-for-a-repeated-mistake": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote ties a bullet to a mistake agents repeat without it; the sentence says no more.",
+        "pin": "d91bfa68ae2a8be563ee6cd784f146c1031c0c5db7a8a923b018cf47cccdf957"
+      }
+    },
+    {
+      "sentence": "`pf-brevity`: the body, without frontmatter and Change History, is concise and within ~50 lines, and detailed guidance is in guidelines",
+      "follows": "pf-brevity",
+      "reason": "returned as the slot principle-body-line-cap: no claim fixes a ~50-line cap (ms-be-brief, claude-md-under-200-lines, humanlayer-under-300-lines and skills-body-under-500-lines give other budgets), so pf-brevity names the slot",
+      "routed": {
+        "pf-brevity": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote holds concise, ~50 lines excluding frontmatter and history, and detail in guidelines; the sentence says no more.",
+        "pin": "0c86b12b23d88aef62bff23f38c82bd3fdeff30f8fbce7a0dfb0f3fabb7fc3df"
+      }
+    },
+    {
+      "sentence": "`pf-change-history`: the file ends with a `## Change History` table whose columns are Version, Date, Author and Summary",
+      "follows": "pf-change-history",
+      "reason": "replaced: contradicted; keepachangelog-entry-per-version and markdownlint-md043-required-headings support a change history under a required heading, and no claim fixes its position or its Version, Date, Author and Summary columns",
+      "routed": {
+        "pf-change-history": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote holds the final ## Change History table with the four columns; the sentence says no more.",
+        "pin": "907e821d094340b5256a9ea41aecbb2fbfe881605b44a88b7bc29d12f374e14c"
+      }
+    },
+    {
+      "sentence": "`standard-research-cited`: each named rule cites the claims it stands on",
+      "follows": "standard-research-cited",
+      "reason": "returned: research.json's verdict for it is unsupported, its only claim being standard-research-cited-prior, so it is left out; the per-recommendation evidence standards were unreadable (research.json limitations)",
+      "routed": {
+        "standard-research-cited": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote says each named rule cites its claims; the sentence says no more.",
+        "pin": "7f02be9bef476900b9ec39b7c3f9caf230fd606ea9fae9f70db8f50394413cbc"
+      }
+    },
+    {
+      "sentence": "`roles-vocabulary`: every role given is one of `rules`, `how-to`, `examples`, `review-focus`, `review-bar`, `build-bar`, `rationale` or `references`",
+      "follows": "roles-vocabulary",
+      "reason": "returned: research.json's verdict for it is unsupported, its only claim being roles-vocabulary-prior, so it is left out; it is the cookbook's own role mechanics, which no claim addresses",
+      "routed": {
+        "roles-vocabulary": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote lists the eight roles a part may carry; the sentence's 'one of' says no more.",
+        "pin": "ced83127aaf9f4d5f3bcd5ceee848b9e71eeb95eeca27e1e0b43c47e20ea3fa2"
+      }
+    },
+    {
+      "sentence": "`roles-every-part-roled`: every other part of a roled principle has a role, each rule is named, and no `routes` or `hosts/` is set",
+      "follows": "roles-every-part-roled",
+      "reason": "returned: research.json's verdict for it is unsupported, its only claim being roles-every-part-roled-prior, so it is left out; it is the cookbook's own role mechanics, which no claim addresses",
+      "routed": {
+        "roles-every-part-roled": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote holds every other part roled, rules named and no routes or hosts/; the sentence says no more.",
+        "pin": "fbf1771d00d8d1d5af25b82188229c2a32272729b88720dfcd2df9ce5d93ea1b"
+      }
+    },
+    {
+      "sentence": "`roles-four-skills`: a roled principle compiles to a builder, a build-verifier, a reviewer and a review-verifier, each the intro plus its roles' parts",
+      "follows": "roles-four-skills",
+      "reason": "returned: research.json's verdict for it is unsupported, its only claim being roles-four-skills-prior, so it is left out; it is the cookbook's own role mechanics, which no claim addresses",
+      "routed": {
+        "roles-four-skills": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote holds the four skills, each the intro plus its roles' parts; the sentence says no more.",
+        "pin": "be4057be9b354f29068641a85034fd347663419f1717723094f92ca13dd96bbd"
+      }
+    },
+    {
+      "sentence": "`roles-principle-skill-names`: the skills of `principles/t` are `principle-t` and `reviewing-principle-t`",
+      "follows": "roles-principle-skill-names",
+      "reason": "replaced: skills-consistent-naming supports one consistent naming pattern, not the fixed names `principle-t` and `reviewing-principle-t`",
+      "routed": {
+        "roles-principle-skill-names": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote gives principle-t and reviewing-principle-t; the sentence says no more.",
+        "pin": "3bd4bd3e5549601271f3e662f11780026385d6d927db54129005d926cb5f42cf"
+      }
+    },
+    {
+      "sentence": "`roles-principle-routing`: each skill has its own description and routes under its own use case, a principle's under `coding/reviewing/principles`",
+      "follows": "roles-principle-routing",
+      "reason": "returned: research.json's verdict for it is unsupported, its only claim being roles-principle-routing-prior, so it is left out; it is the cookbook's own role mechanics, which no claim addresses",
+      "routed": {
+        "roles-principle-routing": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote holds per-skill description and use-case routing with coding/reviewing/principles; the sentence says no more.",
+        "pin": "d0c266ff8e16f034aa18d52a5d7d83b6b7b8d2ca4a2320ce254efe997d568cb4"
+      }
+    },
+    {
+      "sentence": "The statement was confirmed to follow the H1 directly, to hold the core idea in typically one to three sentences, and to come before the bullets",
+      "follows": "pf-statement",
+      "reason": "replaced: contradicted; pf-statement is rewritten from ms-lead-with-most-important, nng-most-important-first-two-paragraphs and google-heading-followed-by-content, and no claim fixes the statement's length",
+      "routed": {
+        "pf-statement": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote holds the statement directly after the H1, the core idea in typically 1-3 sentences, which puts it before the bullets; the sentence says no more.",
+        "pin": "34887374cfd5012f961b7ac926556e7bb7b10077614cc83e9944a3391a4e56f2"
+      }
+    },
+    {
+      "sentence": "They are the cookbook's own role mechanics, and no outside source bears on them.",
+      "follows": [
+        "roles-vocabulary",
+        "roles-every-part-roled",
+        "roles-four-skills",
+        "roles-principle-routing"
+      ],
+      "reason": "returned: research.json's verdict for it is unsupported, its only claim being roles-vocabulary-prior, so it is left out; it is the cookbook's own role mechanics, which no claim addresses; returned: research.json's verdict for it is unsupported, its only claim being roles-every-part-roled-prior, so it is left out; it is the cookbook's own role mechanics, which no claim addresses; returned: research.json's verdict for it is unsupported, its only claim being roles-four-skills-prior, so it is left out; it is the cookbook's own role mechanics, which no claim addresses; returned: research.json's verdict for it is unsupported, its only claim being roles-principle-routing-prior, so it is left out; it is the cookbook's own role mechanics, which no claim addresses",
+      "routed": {
+        "roles-every-part-roled": "returned",
+        "roles-four-skills": "returned",
+        "roles-principle-routing": "returned",
+        "roles-vocabulary": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "States no requirement, condition, value or scope beyond the prior quotes, and research.json's verdicts give all four rules as unsupported, so no outside source bears on them.",
+        "pin": "f16a1f0423ec21d23583ddeaae5dba53949c22ac05254d24ba1cfcb7887d2b3d"
+      }
+    },
+    {
+      "sentence": "A body that does not open with the statement, or a statement that is not the core idea or runs well past the typical one to three sentences",
+      "follows": "pf-statement",
+      "reason": "replaced: contradicted; pf-statement is rewritten from ms-lead-with-most-important, nng-most-important-first-two-paragraphs and google-heading-followed-by-content, and no claim fixes the statement's length",
+      "routed": {
+        "pf-statement": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote holds the statement directly after the H1 as the core idea in typically 1-3 sentences; the sentence says no more.",
+        "pin": "18f9576bf36ed87fe9f5672d9784a7d9c1acd4da1540ce7931763508a3e15fdf"
+      }
+    }
+  ],
+  "dropped": [
+    {
+      "sentence": "`pf-frontmatter-complete`, `pf-no-domain-field`, `pf-type-field`: Standards-process documents such as PEPs require a fixed preamble, agent skill files require validated frontmatter, and JSON Schema's `required` and `const` and Astro's collection schemas, which error on a violation, make required fields, a fixed field set and a fixed type checkable by a tool, so the three rules stay MUST.",
+      "reason": "claims named by id leave its reasons unsupported: research.json's verdicts give pf-no-domain-field and pf-type-field as unsupported (claims pf-no-domain-field-prior, pf-type-field-prior), and pf-frontmatter-complete rests on skills-frontmatter-required and json-schema-required; no claim covers PEP preambles, Astro's collection schemas or JSON Schema `const`, and neither PEP 1 nor Astro is among research.json's sources",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: verdicts give pf-no-domain-field and pf-type-field unsupported, and no claim or source covers PEPs, Astro or JSON Schema const; the supported skills-frontmatter and JSON Schema reasons are in the rationale and pf-format-checks-tool-enforced.",
+        "pin": "75a6fbe8184cec907c7a9c8b2b373c2f836eda9e5d6679854442b9b5161cda45"
+      }
+    },
+    {
+      "sentence": "`pf-title-heading`: Kept as written for the owner to decide.",
+      "reason": "describes the process of the prior run, not a practice: a rule kept as written for the owner; research.json's verdict now gives pf-title-heading as contradicted (markdownlint-md025-front-matter-title, google-unique-h1), and the rule is replaced by pf-single-title",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: a process note on the prior run; research.json's verdict gives pf-title-heading contradicted and pf-single-title replaces it.",
+        "pin": "bcfa77299f94186cd4df3dec8f62cf4dd58c7698df1d1ceb68d74de018dde5c5"
+      }
+    },
+    {
+      "sentence": "With default settings MD041 accepts a front-matter title in place of an H1 without comparing the two, and MD025 counts a front-matter title as the H1 and flags a later `# Title`; a markdownlint custom rule, which receives the front-matter lines apart from the body, can make the comparison.",
+      "reason": "claims named by id leave it unsupported: research.json holds no claim on MD041 or on markdownlint custom rules (its markdownlint claims are markdownlint-md025-single-title, markdownlint-md025-front-matter-title and markdownlint-md043-required-headings), and the MD025 front-matter reading is restated in the rationale of pf-single-title from markdownlint-md025-front-matter-title",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim or source covers MD041 or markdownlint custom rules, and the MD025 front-matter reading is in pf-single-title's rationale.",
+        "pin": "ac4310147625ae8f9a4bf39c1e244d063cb1060710fe46349ad745cd52f915af"
+      }
+    },
+    {
+      "sentence": "`pf-single-title`: Google's style guide uses one level-1 heading per page, MD025 asks for a single H1 that is the title, and MD041 treats the first top-level heading as the title; a style guide and a linter's rationale are advice, so the rule is a SHOULD.",
+      "reason": "claims named by id leave it unsupported in part: no claim in research.json covers MD041; the single-H1 reasons and the SHOULD strength are restated in the rationale of pf-single-title from google-unique-h1 and markdownlint-md025-single-title",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim covers MD041, and Google's single H1, MD025 and the SHOULD strength are in pf-single-title's rationale.",
+        "pin": "f1c48ed4562129e51aa6d13aee816e80c688cda4e31928c28a1c0156143983f7"
+      }
+    },
+    {
+      "sentence": "`pf-statement`: Kept as written for the owner to decide.",
+      "reason": "describes the process of the prior run, not a practice: a rule kept as written for the owner; research.json's verdict now gives pf-statement as contradicted, and it is rewritten from ms-lead-with-most-important, nng-most-important-first-two-paragraphs and google-heading-followed-by-content",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: a process note on the prior run; research.json's verdict gives pf-statement contradicted and it is rewritten from the named claims.",
+        "pin": "3fd01f5e65114e097cf3cc6253e1c80e24ff160f0eb01b7574264231df1556ed"
+      }
+    },
+    {
+      "sentence": "NN/g's inverted pyramid, Microsoft's \"lead with what's most important\" and Google's weight on the opening sentence all support the statement first, PEP 1's ~200-word abstract supports a short opening, and readers welcome paragraphs of three to five sentences; each is a recommendation, not a requirement, so the outside evidence holds the rule at SHOULD.",
+      "reason": "claims named by id leave it unsupported: research.json holds no claim from NN/g's inverted pyramid, PEP 1's abstract or Google's paragraphs page, none of which is among its sources; the statement-first support and SHOULD strength are restated in pf-statement's rationale from ms-lead-with-most-important, nng-most-important-first-two-paragraphs and google-heading-followed-by-content",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: NN/g's inverted pyramid, PEP 1 and Google's paragraphs page are not among research.json's sources, and Microsoft's lead-with-most-important and the SHOULD strength are in pf-statement's rationale.",
+        "pin": "37f661d4527d1d319b54d325b0a0f05694c679dcb6a48b3fe1791af15f12c667"
+      }
+    },
+    {
+      "sentence": "`pf-statement-before-bullets`, `pf-key-guidance-first`: Models use information at the start or end of a long context best (Lost in the Middle) and show a bias toward earlier instructions (IFScale), Microsoft finds the first screen the most read, and Google treats the opening sentence as the most important.",
+      "reason": "claims named by id leave it unsupported in part: no claim in research.json has Microsoft finding the first screen most read or Google weighting the opening sentence (Google's paragraphs page is not among its sources); the model-position reasons are restated in pf-statement's rationale from lost-in-the-middle and ifscale-earlier-bias",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim has Microsoft's first screen or Google's opening sentence, and Lost in the Middle and IFScale are in the pf-statement rationale.",
+        "pin": "d93d45097ed725cb66151e0c257f84540235583bac32acbb7ac84ff1c443b319"
+      }
+    },
+    {
+      "sentence": "The IFScale claim was only partly confirmed by the second check, and the others are advice, so both rules are SHOULD.",
+      "reason": "describes the process of the prior run, not a practice: the outcome of the prior run's second check",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: it reports the prior run's second check, a process outcome, not a practice.",
+        "pin": "abcb19f5dd27e36f59d052c6355d147a1a82c381f402c18a2a44c2b08f624404"
+      }
+    },
+    {
+      "sentence": "`pf-actionable-guidance`, `pf-bullet-right-altitude`, `pf-bullet-full-sentence`, `pf-bullet-list-shape`: Anthropic's context-engineering guidance sets instructions at the altitude between brittle logic and vague guidance; its Claude Code guidance finds specific, concise instructions in headed bullets followed more consistently; Cursor asks for focused, actionable rules; Microsoft keeps lists to two to seven short items of one structure; Nygard allows bullets only for visual style, never for fragments.",
+      "reason": "claims named by id leave it unsupported in part: no claim in research.json covers Nygard allowing bullets only for visual style (the adr-* claims cover rationale, forces and length), and it names pf-bullet-full-sentence, returned as the slot bullet-sentence-form; its supported reasons are restated in the rationale of pf-actionable-guidance and pf-bullet-sentence-form from context-eng-right-altitude, claude-md-specific-concise, rules-focused-actionable and ms-list-length",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim covers Nygard on bullets, and the altitude, specific-concise, focused-actionable and list-length reasons are in the rationale (headed bullets in standard-named-rules').",
+        "pin": "07cb1a40302f8f6925cad4d709cd867494a933ceeba43080d9aa132a9ced058a"
+      }
+    },
+    {
+      "sentence": "`pf-state-why`, `standard-research-kept`, `standard-research-cited`: Anthropic finds that the motivation behind an instruction yields better-targeted behaviour, Di\u00e1taxis's explanation pages give the why, and Nygard notes that a decision's motivation is one of the hardest things to track.",
+      "reason": "claims named by id leave it unsupported in part: Nygard's 'one of the hardest things to track' matches no claim (adr-without-rationale and adr-context-forces say a newcomer without the rationale can only blindly accept or change a decision), and it names standard-research-cited, which research.json gives as unsupported; the Anthropic and Di\u00e1taxis reasons are restated in pf-state-why's rationale from prompting-explain-why and diataxis-explanation-deepens",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim has Nygard's 'hardest to track', standard-research-cited is unsupported, and the Anthropic and Diataxis reasons are in pf-state-why's rationale.",
+        "pin": "22c220aef1e9c97733366f9ff06cad3a9cb79824d6b050bab9efd4c6f5478b7c"
+      }
+    },
+    {
+      "sentence": "The second check confirmed the Nygard claim only in part, so none of these rules is a MUST.",
+      "reason": "describes the process of the prior run, not a practice: the outcome of the prior run's second check",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: it reports the prior run's second check, a process outcome, not a practice.",
+        "pin": "c1517d34d7ce58794491525ec9c14580ba4d0c163b76a73b7dc77180afaf0f35"
+      }
+    },
+    {
+      "sentence": "The skill-authoring claim was only partly confirmed, and the rest is advice, so the rules are SHOULD.",
+      "reason": "describes the process of the prior run, not a practice: the outcome of the prior run's second check",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: it reports the prior run's second check, a process outcome, not a practice.",
+        "pin": "0b13af9c61564ddd117ef5ae0eb1af336d823da2c6a4b3d1ef07f5f3a910b65a"
+      }
+    },
+    {
+      "sentence": "`pf-brevity`, `pf-always-loaded-budget`: `pf-brevity` is kept as written for the owner to decide: no source supports a ~50-line cap.",
+      "reason": "describes the process of the prior run, not a practice: a rule kept as written for the owner; pf-brevity is now returned as the slot principle-body-line-cap",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: a process note on the prior run; pf-brevity's cap is now the principle-body-line-cap slot and the rationale says no source fixes a line count.",
+        "pin": "002a546d23e9dbcd4698b5c7a124fbb2e82d9cfa07d61730b42451d8f4dc0123"
+      }
+    },
+    {
+      "sentence": "`pf-format-checks-tool-enforced`, `pf-text-holds-untooled-guidance`: Docs-as-code writes documentation with the same tools as code; OpenAI reserves formatting and lint checks for CI; Anthropic puts what must happen every time into enforcement rather than prose; AGENTS.md shows that an agent reads the text whatever its headings. markdownlint (MD043, custom rules), Vale (`metric`, `occurrence`, `script`) and JSON Schema can decide the structural checks.",
+      "reason": "claims named by id leave it unsupported in part: research.json holds no claim on OpenAI keeping lint in CI, on AGENTS.md headings, on markdownlint custom rules or on Vale `script` (its claims are vale-occurrence, vale-metric, vale-existence, markdownlint-md025-single-title, markdownlint-md043-required-headings); the supported reasons are restated in the rationale of pf-format-checks-tool-enforced from wtd-docs-as-code, claude-code-deterministic-enforcement and the markdownlint, Vale and JSON Schema claims",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim covers OpenAI lint in CI, AGENTS.md headings, markdownlint custom rules or Vale script, and docs-as-code, deterministic enforcement, markdownlint, Vale and JSON Schema are in the rationale.",
+        "pin": "0c799eee3370b346e95bcab01463551b6fb4e6ca3021eeb4384f3cdf0f40a78a"
+      }
+    },
+    {
+      "sentence": "Several of these claims were only partly confirmed, so the rule is a SHOULD.",
+      "reason": "describes the process of the prior run, not a practice: the outcome of the prior run's second check",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: it reports the prior run's second check, a process outcome, not a practice.",
+        "pin": "df370e7ae2d3516c8385ce8abcef35ea970ff50487b20caaeab1156a5a1c158e"
+      }
+    },
+    {
+      "sentence": "`standard-roled-parts`, `roles-principle-may-be-roled`, `roles-four-skills`, `roles-rationale-references-linked`: Anthropic's evaluator-optimizer pattern pairs a generator with an evaluator working against clear criteria, the pattern behind each builder or reviewer and its verifier; a skill's body loads only when a task calls for it; and the Agent Skills specification and Anthropic's skill guidance move detailed reference material into separate files to keep the activated body short.",
+      "reason": "claims named by id leave it unsupported in part: Anthropic's evaluator-optimizer pattern (Building effective agents) is not among research.json's sources and no claim covers it, and it names roles-four-skills, which research.json gives as unsupported; the progressive-disclosure and linked-reference reasons are restated in the rationale of standard-roled-parts from skills-progressive-disclosure, claude-md-skills-load-on-demand, skills-body-under-500-lines and skills-overview-points-to-detail",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Building effective agents is not among the sources, roles-four-skills is unsupported, and the progressive-disclosure and linked-reference reasons are in the rationale.",
+        "pin": "c470a6cf91560343ac1a06b6af66ef64568ca95129ea81412cd8173362cd1501"
+      }
+    },
+    {
+      "sentence": "`standard-named-rules`: Headed bullets are easier for an agent to follow than dense paragraphs, Cursor splits large rules into composable ones, and Microsoft keeps list items short and of one structure.",
+      "reason": "claims named by id leave it unsupported in part: no claim in research.json has Cursor splitting large rules into composable ones (rules-under-500-lines gives only a length); the header-and-bullet and one-structure reasons are restated in the rationale of standard-named-rules from claude-md-headers-and-bullets and ms-list-consistent-structure",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim has Cursor splitting rules into composable ones, and the headers-and-bullets and one-structure reasons are in standard-named-rules' rationale.",
+        "pin": "6caaaca43b8f458741c6cf262aae646ea201503cac89e1f642f1fe5ef881a35f"
+      }
+    },
+    {
+      "sentence": "`roles-vocabulary`, `roles-every-part-roled`, `roles-principle-skill-names`, `roles-principle-routing`: Kept as written for the owner to decide.",
+      "reason": "describes the process of the prior run, not a practice: rules kept as written for the owner; research.json now gives roles-vocabulary, roles-every-part-roled and roles-principle-routing as unsupported and roles-principle-skill-names as replaced by skills-consistent-naming",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: a process note on the prior run; research.json gives the three rules unsupported and roles-principle-skill-names contradicted by skills-consistent-naming.",
+        "pin": "a88188e5173f3f243f0ba3e4f39b2be9d07a7640519304f81518cdda09d730ed"
+      }
+    },
+    {
+      "sentence": "[Inverted Pyramid: Writing for Comprehension](https://www.nngroup.com/articles/inverted-pyramid/), Nielsen Norman Group",
+      "reason": "claims named by id leave it unsupported: no claim in research.json cites NN/g's inverted-pyramid article, which is not among its sources; the NN/g claims nng-first-lines-more-gazes and nng-most-important-first-two-paragraphs come from the F-shaped-pattern article, which References lists",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: NN/g's inverted-pyramid article is not among research.json's sources; the F-shaped-pattern article is in References.",
+        "pin": "236a1b7e92e6ab57e68c38959cad2171642a8b2473d15fbdfd8481de8ec11512"
+      }
+    },
+    {
+      "sentence": "[PEP 1](https://raw.githubusercontent.com/python/peps/main/peps/pep-0001.rst), Python Software Foundation",
+      "reason": "claims named by id leave it unsupported: no claim in research.json cites PEP 1, which is not among its sources",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: PEP 1 is not among research.json's sources and no claim cites it.",
+        "pin": "42f2178fc1ac0b6950a3d618e0b4ec89d1d50e5c67de17147ec4d6baabb208b4"
+      }
+    },
+    {
+      "sentence": "markdownlint: [MD041](https://raw.githubusercontent.com/DavidAnson/markdownlint/main/doc/md041.md), [MD025](https://raw.githubusercontent.com/DavidAnson/markdownlint/main/doc/md025.md), [MD043](https://raw.githubusercontent.com/DavidAnson/markdownlint/main/doc/md043.md), [MD013](https://raw.githubusercontent.com/DavidAnson/markdownlint/main/doc/md013.md), [Custom Rules](https://raw.githubusercontent.com/DavidAnson/markdownlint/main/doc/CustomRules.md)",
+      "reason": "claims named by id leave it unsupported in part: research.json holds no claim on MD041, MD013 or markdownlint custom rules, none of which is among its sources; MD025 and MD043, which back markdownlint-md025-single-title, markdownlint-md025-front-matter-title and markdownlint-md043-required-headings, are listed in References",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: MD041, MD013 and custom rules are not among the sources; MD025 and MD043 are in References.",
+        "pin": "2484a60554c432ef0fea5b33832d9234aa07ca83a8b2212d1486b743e38f84a1"
+      }
+    },
+    {
+      "sentence": "[Content collections](https://docs.astro.build/en/guides/content-collections/), Astro",
+      "reason": "claims named by id leave it unsupported: no claim in research.json cites Astro's content collections, which are not among its sources",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Astro's content collections are not among research.json's sources and no claim cites them.",
+        "pin": "e9eb5e86718dbd328df18ea59a5f93ed5277e1afb3f5784f58ae03a6f51b884e"
+      }
+    },
+    {
+      "sentence": "[Adding repository custom instructions for GitHub Copilot](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions), GitHub",
+      "reason": "claims named by id leave it unsupported: no claim in research.json cites GitHub Copilot, and research.json's limitations record that Copilot was not researched",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim cites Copilot, and research.json's limitations record that Copilot was not researched.",
+        "pin": "1a2e3f8603cd6a50ce0eb61af3406ce2d471ee23a329e1c717aa728642505f07"
+      }
+    },
+    {
+      "sentence": "Google: [Headings and titles](https://developers.google.com/style/headings), [Paragraphs](https://developers.google.com/tech-writing/one/paragraphs)",
+      "reason": "claims named by id leave it unsupported in part: no claim in research.json cites Google's Paragraphs page, which is not among its sources; Google's Headings page, behind google-unique-h1 and google-heading-followed-by-content, is listed in References",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Google's Paragraphs page is not among the sources; the Headings page is in References.",
+        "pin": "d47679d46066448e3ae8c74c209712160bee18d7a45ed030c66de33bd6d1d276"
+      }
+    },
+    {
+      "sentence": "Microsoft: [Top 10 tips for Microsoft style and voice](https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice), [Scannable content](https://learn.microsoft.com/en-us/style-guide/scannable-content/), [Lists](https://learn.microsoft.com/en-us/style-guide/scannable-content/lists)",
+      "reason": "claims named by id leave it unsupported in part: no claim in research.json cites Microsoft's Scannable content page, which is not among its sources; the Top 10 tips and Lists pages, behind ms-lead-with-most-important, ms-be-brief and the ms-list-* claims, are listed in References",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Microsoft's Scannable content page is not among the sources; Top 10 tips and Lists are in References.",
+        "pin": "499b493c8f76f617c8a42c839118380c2d962f50709739cd5fe0f0f044ef41fb"
+      }
+    }
+  ],
+  "counts": {
+    "verbatim": 0,
+    "reworded_judged": 97,
+    "reworded_unjudged": 1,
+    "judged_fail": 13,
+    "stale": 0,
+    "obsolete_judged": 0,
+    "obsolete_unjudged": 0,
+    "returned": 11,
+    "replaced": 6,
+    "retired": 2,
+    "follows_judged": 17,
+    "follows_unjudged": 0,
+    "dropped_judged": 25,
+    "dropped_unjudged": 0
+  }
+}
