@@ -189,3 +189,12 @@ Two or more rules of this guideline that require the same practice are written a
 ## Deduped questions
 
 none
+
+## Round 1 findings
+
+Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+- R1.1: `a-build-must-establish.md` (with `what-a-reviewer-looks-for.md` and `selecting-tests-for-a-change.md` step 11): three build-bar lines check less than their rule asks, so the build verifier never checks part of the rule (completeness; behavioral-requirements must-be-independently-testable). Every instance:
+    - `keep-security-tests-out-of-predictive-exclusion`: the line ("no security-related test can be excluded by predictive selection") drops the rule's second SHOULD NOT, not relying on predictive selection for a sensitive system critical to the business (claim `aws-no-predictive-exclusion-of-security-tests`). The review-focus part ("predictive selection cannot exclude a security-related test") and how-to step 11 also leave it out, so no part apart from the rule itself carries it. Fix: add the second clause to the build-bar line, for example "…, and predictive selection is not relied on for a sensitive, business-critical system, or the departure is stated". Name it in the review-focus sentence and in step 11 as well.
+    - `measure-selection-recall-and-savings`: the line ("the failures still reported and the time or cost saved are measured") leaves out the faulty changes still reported (change recall), which the rule names ("the share of test failures and faulty changes its selection still reports"). Fix: "the share of test failures and of faulty changes still reported, and the time or cost saved, are measured on the team's history".
+    - `decide-change-by-content`: the line ("where used, a file's change is decided from a hash of its content") leaves out the rule's second half, a target's change decided from a hash of all its attributes and inputs (claim `bazel-diff-hashes-all-inputs`). Fix: "where used, a source file's change is decided from a hash of its content, and a target's from a hash of all its attributes and inputs, not from names or commit metadata".
