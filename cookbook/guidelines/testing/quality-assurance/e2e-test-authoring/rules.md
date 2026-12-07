@@ -63,9 +63,9 @@
 
 ### Accounts and test data
 
-- **e2e-synthetic-data-not-real-user-data**: The fixtures and mocked responses of E2E specs SHOULD hold synthetic or fake data in place of production data about real people. (claims: ev-tw-production-data-hold, ev-tw-test-systems-less-protected)
+- **e2e-synthetic-data-not-real-user-data**: The fixtures, comments and mocked responses of a change to E2E specs SHOULD hold synthetic or fake data in place of production data about real people. (claims: ev-tw-production-data-hold, ev-tw-test-systems-less-protected)
 - **e2e-dedicated-test-accounts**: A spec that signs in SHOULD sign in as a test account. (claims: ks-pw-account-per-worker, ks-pw-auth-state-sensitive)
-- **e2e-account-per-worker**: Tests that change server-side state and run in parallel SHOULD use a different test account for each parallel worker. (claims: ks-pw-account-per-worker, ks-pw-different-accounts-when-state-changes)
+- **e2e-account-per-worker**: Tests that change server-side state SHOULD use one test account per parallel worker. (claims: ks-pw-account-per-worker, ks-pw-different-accounts-when-state-changes)
 
 ### What a spec asserts
 

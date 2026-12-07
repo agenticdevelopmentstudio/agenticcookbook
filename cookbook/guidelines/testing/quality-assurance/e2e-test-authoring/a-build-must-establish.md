@@ -7,7 +7,7 @@
 - `e2e-control-the-clock`: each spec of time-dependent behaviour runs on a controlled clock.
 - `e2e-use-retrying-assertions`: each assertion waits until its expected result is met.
 - `e2e-lint-for-fixed-waits`: where used, a lint rule flags numeric fixed waits.
-- `e2e-isolate-test-state`: each test passes when run alone and in any order.
+- `e2e-isolate-test-state`: each test passes when run alone and in any order, and relies on no state another test left.
 - `e2e-fresh-browser-session-per-test`: each test runs in a fresh browser session, with its own cookies and storage.
 - `e2e-no-shared-test-data`: no two tests share test data.
 - `e2e-control-database-data`: each spec that works with a database controls the data in it.
@@ -26,7 +26,7 @@
 - `e2e-avoid-dom-structure-locators`: no locator is a CSS or XPath path through the DOM, a styling-coupled class or tag, or a direct manipulation of HTML elements.
 - `e2e-no-positional-locators`: no locator picks an element by its position.
 - `e2e-prefer-unique-id-to-css-to-xpath`: each structural fallback locator is a unique ID, else a CSS selector, before XPath.
-- `hermetic-specs-mock-the-api`: each hermetic spec mocks its network responses through the tool's API.
+- `hermetic-specs-mock-the-api`: each hermetic spec stubs its network responses through the tool's interception API.
 - `e2e-do-not-test-what-you-do-not-control`: no spec exercises a site or server the team does not control.
 - `e2e-hermetic-by-default-live-for-critical-paths`: most specs stub the network, and the unstubbed specs cover the critical paths.
 - `e2e-live-environment-held-stable`: each live spec runs against an environment kept from changing.
@@ -43,9 +43,9 @@
 - `e2e-detect-secrets-before-commit`: where used, secrets detection runs before commit or pull request.
 - `e2e-standard-test-secrets`: where used, the organisation's standard test secrets are used universally across it.
 - `e2e-separate-production-secrets`: where used, production secrets sit in a secret-management solution separate from development secrets.
-- `e2e-synthetic-data-not-real-user-data`: fixtures and mocked responses hold synthetic data, not production data about real people.
+- `e2e-synthetic-data-not-real-user-data`: fixtures, comments and mocked responses hold synthetic data, not real user data.
 - `e2e-dedicated-test-accounts`: each spec that signs in signs in as a test account.
-- `e2e-account-per-worker`: parallel tests that change server-side state use one test account per worker.
+- `e2e-account-per-worker`: tests that change server-side state use one test account per parallel worker.
 - `e2e-page-objects-hold-no-assertions`: no page object makes a verification or assertion other than a check that its page loaded.
 - `e2e-focus-on-what-lower-levels-miss`: each E2E spec asserts only what lower-level tests cannot confirm.
 - `e2e-multiple-assertions-per-test`: where used, a test makes several assertions.

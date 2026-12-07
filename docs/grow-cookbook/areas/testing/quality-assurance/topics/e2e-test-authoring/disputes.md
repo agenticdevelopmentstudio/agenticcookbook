@@ -1,0 +1,41 @@
+- L2.2: its test-double wording is covered by no claim in research.json; the rest of the sentence is restored
+- L2.6: its "refuted in part" clause is false: no browser-context or fixture claim was refuted by the second check (refuted: pg-istqb-traceability, ev-kcd-byrole-number-one, bp-cy-multiple-assertions, bp-pw-ci-artifacts-sensitive, ks-cy-assertions-log-values); the SHOULD wording and sibling-guideline sentence are restored
+- L2.9: the Dodds selector-brittleness part has no claim; ev-kcd-byrole-number-one says only that *ByRole is the number-one query; the rest is restored
+- L2.46: same as L2.9, Dodds part dropped for lack of a claim
+- L2.10: "explicit and implicit accessibility attributes" is covered by no claim; the rest is restored
+- L2.11: pg-apple-accessibility-identifier was not refuted, and the test-id ranking was settled by merge R1.2 into e2e-locators-user-facing-first (owner list: none); the reconciling sentence is restored
+- L2.12: "no ranking / owner decides" contradicts merge R1.2, and the owner list holds no split
+- L2.33: same as L2.12
+- L2.58: same as L2.12
+- L2.13: its refuted clause is false (pg-android-compose-finders was not refuted); the MAY reason is restored
+- L2.14: "happy path" and the downside of stubbing are covered by no claim
+- L2.15: the refuted and owner-decides parts are false (owner list: none); the "typically" SHOULD reason is restored
+- L2.17: ASVS 4.0.3 2.10.4 is not in research; pg-asvs-no-secrets-in-source (ASVS 5.0 13.3.1) carries e2e-no-secrets-in-source
+- L2.25: same as L2.17
+- L2.18: the rule is renamed per renames.json (no-credentials-or-real-user-data -> e2e-no-secrets-in-source) and the ICO source was dropped per R1.1
+- L2.23: rationale-names-what-makes-assertion-correct was contradicted and replaced per routing; a -prior claim is never evidence, and pg-istqb-traceability, refuted, cannot carry MUST
+- L2.32: same as L2.23
+- L2.38: same as L2.23; a commit is not the test basis pg-istqb-traceability names
+- L2.39: same as L2.23
+- L2.24: the owner list is none, so no owner-decides sentence stands
+- L2.26: its cited claim ids are absent from research.json; the practice is carried by current rules, and its extra words (test double) have no claim
+- L2.27: same as L2.26 (Espresso-Intents has no claim)
+- L2.28: same as L2.26 (conditional logic has no claim)
+- L2.31: same as L2.26
+- L2.29: carried by e2e-no-secrets-in-source and e2e-secrets-kept-from-browser; its claim ids are absent from research.json
+- L2.53: same as L2.29
+- L2.35: find* queries are covered by no claim
+- L2.36: Espresso-Intents and test doubles are covered by no claim
+- L2.40: the table holds wait, locator and secret rows, so "steps" is correct as written
+- L2.41: Vocke's "notoriously flaky" is covered by no claim
+- L2.42: its refuted clause is false: the cited claims were not refuted by the second check
+- L2.44: "by default" (Playwright parallelism) is covered by no claim; the rest is restored
+- L2.45: pg-android-fix-flaky-tests does not say a pass on retry marks a test flaky
+- L2.48: WebdriverIO role+name has no claim (ks-wdio-role-selector is absent from research.json)
+- L2.60: same as L2.48
+- L2.49: the Android part is covered by no claim; the rest is restored with Cypress added (ks-cy-stub-the-rest)
+- L2.50: its refuted part is false: ks-pw-account-per-worker and ks-pw-auth-state-sensitive were not refuted; the rest is restored
+- L2.52: Espresso's main page is not a research source
+- L2.57: getByLabel is covered by no claim
+- L2.59: "by default" and HAR strict matching are covered by no claim
+- L2.61: Espresso-Intents and UI Automator clearing app data are covered by no claim
