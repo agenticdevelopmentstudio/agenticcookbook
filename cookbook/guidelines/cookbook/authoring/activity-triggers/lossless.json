@@ -336,18 +336,6 @@
       }
     },
     {
-      "sentence": "Every agent host now loads context selectively.",
-      "to": [
-        "rationale"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "rationale narrows the claim to every agent host the research covers (four named hosts); the unqualified claim about every agent host is lost, and no rule or part carries it.",
-        "pin": "5ea657f310824c12ac0ddf39d0f5a993ca27d045dc8cac7b4e686a8f5b801410"
-      }
-    },
-    {
       "sentence": "Agent hosts load path-scoped rules and skill bodies on demand.",
       "to": [
         "load-by-activity-not-all",
@@ -1929,6 +1917,10 @@
         "note": "True: no claim asks for examples per value, and two values with one meaning is flagged as an activity with two canonical values; the rest stays in the review focus.",
         "pin": "e7e88d280b35c27676db75cdce95d4cb1259483bd57e5116aa0bec6021a58ade"
       }
+    },
+    {
+      "sentence": "Every agent host now loads context selectively.",
+      "reason": "The unqualified universal is unsupported: no claim speaks of every agent host. The claims cover four hosts' own loading: Claude Code (cc-rules-path-scoped-save-context, cc-rules-no-paths-at-launch, cc-skills-body-on-use), Codex (codex-skills-progressive-disclosure), Cursor/Grok Build (cursor-rule-types) and Copilot (copilot-applyto, copilot-both-files-used). The rationale keeps it at that scope: \"Every agent host the research covers (Claude Code, Codex, Cursor/Grok Build and Copilot) now loads context selectively\". Dispute L2.3, accepted in review round 3."
     }
   ]
 }
