@@ -16,6 +16,13 @@ edited by hand.
 - **stay-on-charter-origin** (unsupported): "This MUST hold: Stay on the site's own origin."
   - from: `git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/exploratory-testing-charters/rules.md`
 
+## test-failure-triage — `guidelines/testing/quality-assurance/test-failure-triage`
+
+- **high-confidence-needs-reproduction-and-mechanism** (slot `confidence-scale`, the team's setting): "This MUST hold: `confidence` is 1-10. A 9 or 10 appears only where the evidence describes an actual reproduction *and* states the mechanism."
+  - from: `git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md`
+- **spec-rot-names-new-assertion** (unsupported): "This MUST hold: A **spec-rot** verdict carries a non-empty `suggested_fix` naming what the spec should assert now. A suggested_fix that restates the failure, or says the spec needs updating without saying to what, is a fail."
+  - from: `git:f7736c6943a7d03f4426f4cf02638d12b705ddf8:cookbook/guidelines/testing/quality-assurance/test-failure-triage/rules.md`
+
 ## test-impact-analysis — `guidelines/testing/quality-assurance/test-impact-analysis`
 
 - **always-select-new-changed-and-failing-tests** (slot `recent-test-window`, the team's setting): "A selection SHOULD always include the tests that were added, changed, failed or flaky within a window the team states and records, whatever the change-based analysis selects."
