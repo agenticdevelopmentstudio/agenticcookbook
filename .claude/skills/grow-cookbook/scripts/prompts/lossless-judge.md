@@ -14,7 +14,8 @@ or obsolete or follows and unjudged:
 1. Read the old sentence (`sentence`, and its context at
    `git -C {{repo}} show {{base}}:{{artifact}}/<part>.md` when you need it) and
    every target the entry's `to` names. For a follows entry, read instead the
-   `prior` quotes of its rules that step 3's `--pin-for` prints.
+   `prior` quotes of its rules that step 3's `--pin-for` prints; for a moved
+   entry that also carries `follows`, read both.
 2. Judge meaning, not words: `pass` when the targets together say at least
    what the old sentence said, at the same or a stronger requirement level
    (an unkeyed instruction kept at SHOULD keeps it), with every condition,
@@ -22,7 +23,11 @@ or obsolete or follows and unjudged:
    obsolete entry: `pass` only when its reason is true of the research. For
    a follows entry: `pass` only when the sentence says nothing beyond the
    rules' prior quotes together (no requirement, condition, value or scope they lack);
-   `fail` when it says anything more.
+   `fail` when it says anything more. For a `moved` entry that also carries
+   `follows`, the sentence passes when its `to` targets and the prior quotes
+   of the rules it follows (`--pin-for` prints both, as `to` and `prior`)
+   together say everything the sentence said; a part of it that neither
+   carries fails it.
 3. Get the entry's pin: `{{cookr}} roles lossless --pin-for {{artifact}} --entry <n>`
    (n counts from 1, the moved entries in order, then the obsolete ones,
    then the follows ones).
