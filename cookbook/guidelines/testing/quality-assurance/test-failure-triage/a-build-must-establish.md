@@ -4,16 +4,16 @@
 - `never-force-a-verdict`: each failure the evidence does not settle is uncertain.
 - `broken-test-kept-apart-from-product-bug`: no failure caused by a bug in the test code is called a product bug.
 - `stale-test-distinguished-by-intended-behavior-change`: each stale-test verdict rests on a change meant to alter the checked behavior.
-- `separate-infrastructure-outcomes-from-test-failures`: each infrastructure-caused failure is an environment fault, not a product bug or a flake.
+- `separate-infrastructure-outcomes-from-test-failures`: each infrastructure-caused failure, such as a canceled run, an infrastructure error or many unrelated tests failing at once, is an environment fault, not a product bug or a flake.
 - `gather-failure-artifacts-before-classifying`: the log lines, artifacts, history and run results were gathered before the disposition.
 - `rerun-on-same-revision-before-calling-flake`: each flake was rerun on the same revision and configuration first.
 - `reproduce-in-the-failing-environment`: reproduction was tried in the environment where the failure happened.
 - `distinguish-broken-from-flaky-by-failure-pattern`: no test failing on every run of one revision is called a flake.
 - `find-the-change-that-introduced-the-failure`: each new failure names the change that introduced it, or says why it is not yet known.
-- `evidence-states-what-was-observed`: each verdict keeps observed facts apart from speculation and judgment.
+- `evidence-states-what-was-observed`: each verdict states what was observed and where, apart from inference.
 - `bug-names-observed-misbehavior`: each product-bug verdict states actual against expected result, the steps to reproduce and the environment.
 - `flake-cites-same-code-history`: each flake verdict cites outcome history on unchanged code, such as a pass on retry or a failure and a pass on the same revision.
-- `environment-verdict-checks-outside-causes`: each environment verdict cites a check for a cause outside the test, such as a status page, a retry or subsequent runs.
+- `environment-verdict-checks-outside-causes`: each environment verdict cites a check for a cause outside the test, such as a signal across unrelated tests, a status page, a retry or subsequent runs.
 - `pass-on-retry-does-not-clear-a-bug`: no verdict treats a pass on retry as clearing the product code.
 - `record-flake-cause-category`: where used, each flake's cause category is recorded.
 - `verdict-states-confidence-and-its-basis`: each verdict states its confidence, its basis and its gaps, and each uncertain verdict names the gaps that keep it open.

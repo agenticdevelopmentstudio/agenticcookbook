@@ -1,0 +1,61 @@
+- L2.1: the first half is carried (every-failure-gets-one-disposition and its build line); "no disposition names a failure outside it" is the prior rule's text (every-failure-gets-one-disposition-prior), and no research claim covers it, so it cannot be added.
+- L2.2: the bar line of spec-rot-names-new-assertion, a prior rule the routing returned unsupported; no claim asks a stale-test verdict to name what the test should assert now (Rationale, Gaps).
+- L2.3: the bar line of high-confidence-needs-reproduction-and-mechanism, replaced by confidence-on-team-scale; no claim sets a 1-10 scale or ties 9 and 10 to reproduction and mechanism, so the scale is the `confidence-scale` slot.
+- L2.4: the bar line of triage-changes-nothing, replaced by disposition-decides-the-action; the research found against it (bp-gitlab-findings-in-issue-note, bp-chromium-sheriff-revert, pg-azure-resolution-manual).
+- L2.5: the MUST list of rules that were replaced, renamed or returned; only flake-cites-same-code-history carries MUST under the claims, and its line is in the review bar.
+- L2.12: no rule is kept as the owner's text any more, so there are no such rules whose terms need defining.
+- L2.14: "site" is a term only the replaced environment-cites-cross-test-signal used; no rule uses it and no claim defines it.
+- L2.16: Labuschagne et al. is not in the research; no claim covers its figures.
+- L2.17: carried reworded in Rationale ("Why classify first"); Treeherder's fixed outcome list beyond its classification of every new failure is not in any claim (bp-firefox-new-failures-all).
+- L2.18: Luo et al.'s 4.56% Google TAP figure is not in the research; no claim covers it.
+- L2.19: carried for Mozilla, ISTQB and ICD 203; "Chromium and Mozilla both have the triager copy the failure lines" and Software Engineering at Google are in no claim.
+- L2.20: Agans's rules and Wheeler's review are not in the research.
+- L2.21: carried with Parry et al. (ev-parry-rerun-may-not-expose), GitLab's investigating label, Datadog's unknown category and Meta; Luo et al. as its source and Treeherder's "not classified" are in no claim.
+- L2.22: carried for a passing rerun hiding a bug (ev-lam-rerun-hides-bug, ev-luo-hide-real-bugs) and eroded trust (Eck et al.); the 24% and 94% fix figures and "rerunning only delays the root cause" are in no claim.
+- L2.25: carried for Google's size rates (ev-google-2017-size-rates); "because they use more infrastructure" and Gruber et al.'s 28% are in no claim.
+- L2.26: carried with GitLab's stale-test definition (bp-gitlab-stale-test-definition); the "expected to change only when behavior is meant to change" wording and Jest's snapshot warning are in no claim.
+- L2.28: no rule is kept as the owner's text and no question is left to the owner; the Rationale's "Prior rules" paragraph says the prior rules were not kept and why.
+- L2.29: carried in "Prior rules"; Gruber et al. is not in the research.
+- L2.32: carried reworded in "Prior rules"; "disabling tests" is in no claim, and whether triage changes nothing is no longer open: the research found against it (bp-gitlab-findings-in-issue-note) and disposition-decides-the-action replaced it.
+- L2.35: pytest-rerunfailures is not in the research.
+- L2.36: Gradle's test-retry plugin is not in the research.
+- L2.37: Apple's *Running tests and interpreting results* is not in the research; the Apple claims cite WWDC21.
+- L2.38: Jest's *Snapshot testing* is not in the research.
+- L2.39: the Treeherder failure_classification.json fixture is not in the research.
+- L2.40: Chromium's *Handling a failing test* and *Gardener* pages are not in the research; the Chromium claims cite sheriff.md, breakages-and-flakes and gtest_flake_tips.
+- L2.41: the research read Luo et al. at the vanderbilt URL, which References keeps; the mir.cs.illinois.edu URL was not read.
+- L2.42: Labuschagne et al. is not in the research.
+- L2.43: the research read Parry et al. at o-parry.github.io as TOSEM 2021, which References keeps; the eprints URL and the 2022 dating were not read.
+- L2.44: Software Engineering at Google is not in the research.
+- L2.45: Agans's *Debugging* (Wheeler's review) is not in the research.
+- L2.46: the second half of the same Wheeler reference as L2.45; not in the research.
+- L2.47: the rule keeps this sentence, ending in a full stop before its citation; the old claim ids (bp-rerun-same-code-separates-flake and the rest) are not in this research and cannot be cited.
+- L2.48: the rule keeps the canceled run, the infrastructure error and many unrelated tests failing at once; the old claim ids (pg-firebase-inconclusive-vs-failure and the rest) are not in this research and cannot be cited.
+- L2.49: carried for Mozilla's sheriffs (bp-firefox-sheriffs-triage-owner) and Chromium's culprit identification (bp-chromium-sheriff-revert) in how-to step 1; Chromium's gardener and Buildkite Test Engine notifying a team are in no claim.
+- L2.50: carried as "Copy the relevant log lines into the record" (bp-istqb-defect-report-contents); "since logs are eventually deleted" is in no claim.
+- L2.52: carried for the trace's log, source, network, errors and console (ks-playwright-trace-first-retry); locators, a DOM snapshot per action and a screencast are in no claim.
+- L2.53: Xcode's test report and Insights are in no claim.
+- L2.54: carried for GitLab's frequency and screenshot (bp-gitlab-e2e-frequency, bp-gitlab-e2e-screenshot-exception); the 14-day default-branch view and the newly-failed list against the target branch are in no claim.
+- L2.56: carried for the same SHA and ref with debug logging (pg-github-rerun-same-sha); "only the failed jobs" is in no claim.
+- L2.57: carried for Xcode's repetition modes and retry on failure (pg-apple-retry-on-failure) and Surefire's flaky count (ks-surefire-rerun-flaky); the until-first-failure and fixed-count modes, pytest-rerunfailures and Gradle's test-retry plugin are in no claim.
+- L2.61: carried for Firebase's inconclusive outcome (pg-firebase-inconclusive-infra); Gradle's test-retry plugin stopping on too many failures is in no claim.
+- L2.62: Jest snapshot regeneration and the snapshot-testing guideline are in no claim of this research.
+- L2.63: carried in how-to step 8 as binary search with exit code 125 skipping an untestable commit (ks-git-bisect); "known good and known bad" and the run mode's script are in no claim.
+- L2.64: carried for marking a known failure expected with a `reason` (pg-pytest-xfail-reason); the `raises` parameter is in no claim.
+- L2.65: carried as Treeherder classifying every new failure (bp-firefox-new-failures-all); its value list and pinning many jobs to classify together are in no claim.
+- L2.66: carried as broken taking precedence over flaky (ks-trunk-broken-over-flaky); the "healthy" label is in no claim.
+- L2.67: carried as Meta asking how flaky a test is and its model not saying where a failure came from (ev-meta-all-tests-flaky); the score's definition and its reporting of an unconfident estimate are in no claim.
+- L2.68: RootFinder diffing passing and failing logs is in no claim; the Lam et al. claims cover CI-only flakiness, hidden bugs and build rates.
+- L2.69: carried in What a reviewer looks for; "the triage changed nothing outside its disposition" is the replaced triage-changes-nothing, which the research found against, so it reads "each action taken followed from the disposition".
+- L2.77: "finding" is a term only the replaced prior rules used; no rule uses it.
+- L2.78: "spec-rot" and "spec" are terms only the returned spec-rot-names-new-assertion used; the disposition is the stale test (bp-gitlab-stale-test-definition).
+- L2.79: `suggested_fix` belongs only to the returned spec-rot-names-new-assertion, which no claim supports.
+- L2.80: the first half is carried in Rationale, Gaps; the disposition's name is no longer open, since the research names it the stale test (bp-gitlab-stale-test-definition, bp-gitlab-failure-labels).
+- L2.81: Playwright's trace-viewer and *Annotations* pages are not in the research; References keeps the trace-viewer-intro and Setting up CI pages the claims cite.
+- L2.82: Firebase's *OutcomeSummary* and *Analyzing results* pages are not in the research; References keeps *Troubleshooting*, which the claims cite.
+- L2.83: GitLab's *Unit test reports* page is not in the research.
+- L2.84: Buildkite Test Engine's *Flaky test management* page is not in the research; ks-buildkite-same-sha cites the Test Analytics changelog, which References keeps.
+- L2.85: carried for sheriffed-intermittents and Intermittent_bugs; the MozillaWiki Sheriffing/How_To/Treeherder page is not in the research.
+- L2.86: Firebase Test Lab's per-test report page with stack traces, logs and video is in no claim.
+- L2.87: Playwright's `test.fail` is in no claim.
+- L2.88: carried in What a reviewer looks for, with "where" and copied log lines now in evidence-states-what-was-observed (bp-istqb-defect-report-contents) and the cross-test signal in environment-verdict-checks-outside-causes; "or a visible race" was removed from the flake MUST in round 1 (R1.1), and "names what the test should assert now" is in no claim.
