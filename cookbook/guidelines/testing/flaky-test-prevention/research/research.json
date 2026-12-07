@@ -5,10 +5,22 @@
   "base_commit": "d5563d9128a9b645232fb583634cc7cb4f6362b1",
   "research_type": "Technology / software (intent Do; domain test nondeterminism; method published empirical studies of flaky tests, test-framework, runtime and CI owners' documentation, and practitioner sources). Technical bar MEDIUM (official current docs), no escalation; each figure on how common a flakiness cause is takes the Statistical bar MED-HIGH (disclosed methodology), per the owner's approval of 2026-12-07: each such claim names its study and sample and quotes the figure.",
   "questions": [
-    {"id": "best-practices", "text": "Best practices: what is current best practice for this topic?"},
-    {"id": "known-solutions", "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"},
-    {"id": "platform-guidelines", "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"},
-    {"id": "experts-view", "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"}
+    {
+      "id": "best-practices",
+      "text": "Best practices: what is current best practice for this topic?"
+    },
+    {
+      "id": "known-solutions",
+      "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"
+    },
+    {
+      "id": "platform-guidelines",
+      "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"
+    },
+    {
+      "id": "experts-view",
+      "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"
+    }
   ],
   "methodology": {
     "method": "guidelines/researching/process/research-methodology-and-sources: orient and classify (technology / software, test nondeterminism); go to the authoritative sources first: the peer-reviewed empirical studies of flaky tests (Luo et al. FSE 2014, Lam et al. iDFlakies ICST 2019, Lam et al. ISSTA 2019 at Microsoft, Eck et al. 2019, Gruber et al. ICST 2021), Google's own published accounts (Google Testing Blog posts by Micco 2016 and Listfield 2017; Software Engineering at Google, chapter 11), and the framework, runtime and CI owners' documentation (pytest and its rerun and random-order plugins, JUnit 5/6, Jest, Vitest, Go's go test flags, race detector and testing/synctest, Bazel, Android's testing guides, Apple's WWDC21 test-repetitions session, Microsoft's .NET unit-testing guidance, Java's Clock, Python's random); then Martin Fowler's practitioner article only for what no primary source covers. PDFs were fetched and read as extracted text; quotes are verbatim.",
@@ -16,7 +28,9 @@
     "inclusion": "Sources that state a flakiness cause with a disclosed sample and figure, or that state a practice or describe a framework's or tool's behaviour in their own words, fetched and read on 2026-12-07.",
     "exclusion": "Pages not fetched; search-result snippets; the artifact's own rule text and the sibling e2e-test-authoring research's claims, which are inputs to weigh and never evidence; secondary summaries of the Google posts."
   },
-  "agents": ["grow-cookbook research agent"],
+  "agents": [
+    "grow-cookbook research agent"
+  ],
   "sources": [
     "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf",
     "https://martinfowler.com/articles/nonDeterminism.html",
@@ -49,7 +63,10 @@
     "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html",
     "https://docs.python.org/3/library/random.html"
   ],
-  "dates": {"researched": "2026-12-07", "accessed": "2026-12-07"},
+  "dates": {
+    "researched": "2026-12-07",
+    "accessed": "2026-12-07"
+  },
   "summary": "The published studies agree on what makes tests flaky and that most flakiness is written in, not acquired: Luo et al. (161 categorised fix commits in Apache projects) find Async Wait 45%, Concurrency 20% and Test Order Dependency 12% the top three, with resource leaks, network, time, I/O and randomness behind them, and 78% of flaky tests flaky from their first version; order dependency is 50.5% of iDFlakies' 422 Java flaky tests and 59% of Gruber et al.'s 7,571 Python flaky tests; Google reports about 1.5% of test runs flaky, almost 16% of tests with some flakiness, and flakiness rising with test size (0.5% small, 1.6% medium, 14% large). On time and waiting, every source tells a test to control time rather than wait on it: wrap or inject the clock (Fowler, Java's Clock, .NET's seam for DateTime.Now), fake timers (Jest, Vitest, Go's synctest), and wait on a condition or callback, never a fixed sleep (Fowler: never; Google: small tests are not allowed to sleep; Android, Luo: should avoid, sleeps only lower the chance of failure). On the unit-test boundary, Google forbids network and disk to small tests by test size, while .NET and Fowler recommend isolating unit tests from infrastructure and using test doubles; temporary directories come from the framework (JUnit @TempDir, pytest tmp_path). On detection before merge, the tools exist to repeat (go test -count, Bazel --runs_per_test, JUnit @RepeatedTest, Xcode fixed iterations), randomise order with a reported seed (go test -shuffle, JUnit MethodOrderer.Random, pytest-randomly) and detect races (go test -race); Luo says checking tests when first added catches most flaky tests, and Gruber et al. estimate 170 reruns for 95% confidence, so the number of pre-merge runs is a team setting. On handling: quarantine and fix quickly (Fowler, Google), retries and flaky markers are workarounds that hide problems (Bazel, Google, Apple, Android, Luo), ignoring a flaky test means ignoring possible real bugs. No source requires the MUST and MUST NOT rules at that strength as worded, so isolation, order independence, the network and filesystem boundaries, the sleep ban and not ignoring flaky tests are supported at SHOULD / SHOULD NOT; the clock rule and quarantine rule are supported as written; no source fixes a priority level, so P1 becomes a team setting. Seven new practices are found: guard against the reported causes, seed randomness reproducibly, repeat new tests before merge (count left to the team), randomise order, run concurrent tests under a race detector, treat retries as mitigation not a fix, and prefer smaller tests.",
   "open_questions": [],
   "limitations": [
@@ -72,12 +89,22 @@
       "claim": "In Luo et al.'s study of 161 categorised commits that fix flaky tests in Apache projects, Async Wait (45%), Concurrency (20%) and Test Order Dependency (12%) are the three most common root causes.",
       "quote": "F.1 The top three categories of flaky tests are Async Wait, Concurrency, and Test Order Dependency. ... 74 out of 161 (45%) commits are from the Async Wait category. ... 32 out of 161 (20%) commits are from the Concurrency category. ... 19 out of 161 (12%) commits are from the Test Order Dependency category.",
       "citations": [
-        {"title": "An Empirical Analysis of Flaky Tests (FSE 2014)", "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov", "publisher": "ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2014)", "date": "2014-11", "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf", "accessed": "2026-12-07"}
+        {
+          "title": "An Empirical Analysis of Flaky Tests (FSE 2014)",
+          "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov",
+          "publisher": "ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2014)",
+          "date": "2014-11",
+          "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "peer-reviewed empirical study",
       "generated_by": "grow-cookbook research agent",
       "query": "Luo Hariri Eloussi Marinov \"An Empirical Analysis of Flaky Tests\" pdf",
-      "trust": {"score": 78, "basis": "Peer-reviewed study (FSE 2014 test-of-time runner-up) with a disclosed sample (201 inspected commits, 161 categorised, 51 projects) and method; meets the Statistical bar; one study, but its cause list is echoed qualitatively by Google and Fowler."},
+      "trust": {
+        "score": 78,
+        "basis": "Peer-reviewed study (FSE 2014 test-of-time runner-up) with a disclosed sample (201 inspected commits, 161 categorised, 51 projects) and method; meets the Statistical bar; one study, but its cause list is echoed qualitatively by Google and Fowler."
+      },
       "independence": "single"
     },
     {
@@ -86,12 +113,22 @@
       "claim": "Beyond the top three, Luo et al. report resource leaks, network, time, I/O and randomness as root causes of flaky tests.",
       "quote": "Resource Leak. A resource leak occurs whenever the application does not properly manage (acquire or release) one or more of its resources, e.g., memory allocations or database connections, leading to intermittent test failures. Network. Tests whose execution depends on network can be flaky because the network is a resource that is hard to control. ... Time. Relying on the system time introduces non-deterministic failures, e.g., a test may fail when the midnight changes in the UTC time zone. ... IO. I/O operations (in addition to those for networks) may also cause flakiness. ... Randomness. The use of random numbers can also make some tests flaky. In the cases that we analyzed, tests are flaky because they use a random number generator without accounting for all the possible values that may be generated.",
       "citations": [
-        {"title": "An Empirical Analysis of Flaky Tests (FSE 2014)", "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov", "publisher": "ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2014)", "date": "2014-11", "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf", "accessed": "2026-12-07"}
+        {
+          "title": "An Empirical Analysis of Flaky Tests (FSE 2014)",
+          "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov",
+          "publisher": "ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2014)",
+          "date": "2014-11",
+          "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "peer-reviewed empirical study",
       "generated_by": "grow-cookbook research agent",
       "query": "Luo Hariri Eloussi Marinov \"An Empirical Analysis of Flaky Tests\" pdf",
-      "trust": {"score": 75, "basis": "Peer-reviewed study's own category definitions, quoted from the full text; the categories (not their shares) are corroborated by Fowler's list of causes and Google's."},
+      "trust": {
+        "score": 75,
+        "basis": "Peer-reviewed study's own category definitions, quoted from the full text; the categories (not their shares) are corroborated by Fowler's list of causes and Google's."
+      },
       "independence": "single"
     },
     {
@@ -100,12 +137,22 @@
       "claim": "A practitioner expert names lack of isolation, asynchronous behaviour, remote services, time and resource leaks as the common causes of non-deterministic tests.",
       "quote": "Therefore I discuss treatments for the common causes for non-determinism: lack of isolation, asynchronous behavior, remote services, time, and resource leaks. ... If your application has some kind of resource leak, this will lead to random tests failing, since it's just which test causes the resource leak to go over a limit that gets the failure.",
       "citations": [
-        {"title": "Eradicating Non-Determinism in Tests", "author": "Martin Fowler", "publisher": "martinfowler.com", "date": "2011-04-14", "url": "https://martinfowler.com/articles/nonDeterminism.html", "accessed": "2026-12-07"}
+        {
+          "title": "Eradicating Non-Determinism in Tests",
+          "author": "Martin Fowler",
+          "publisher": "martinfowler.com",
+          "date": "2011-04-14",
+          "url": "https://martinfowler.com/articles/nonDeterminism.html",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "practitioner article (secondary)",
       "generated_by": "grow-cookbook research agent",
       "query": "Fowler Eradicating Non-Determinism in Tests",
-      "trust": {"score": 72, "basis": "Secondary practitioner source by a recognised authority, used for the expert's view; its cause list matches Luo et al.'s independently derived categories."},
+      "trust": {
+        "score": 72,
+        "basis": "Secondary practitioner source by a recognised authority, used for the expert's view; its cause list matches Luo et al.'s independently derived categories."
+      },
       "independence": "multi-independent"
     },
     {
@@ -114,12 +161,22 @@
       "claim": "Google reports about 1.5% of all test runs flaky and almost 16% of its tests with some flakiness, from causes including concurrency, non-deterministic or undefined behaviour, flaky third-party code and infrastructure.",
       "quote": "Unfortunately, across our entire corpus of tests, we see a continual rate of about 1.5% of all test runs reporting a \"flaky\" result. We define a \"flaky\" test result as a test that exhibits both a passing and a failing result with the same code. There are many root causes why tests return flaky results, including concurrency, relying on non-deterministic or undefined behaviors, flaky third party code, infrastructure problems, etc. ... Almost 16% of our tests have some level of flakiness associated with them!",
       "citations": [
-        {"title": "Flaky Tests at Google and How We Mitigate Them", "author": "John Micco", "publisher": "Google Testing Blog", "date": "2016-05-27", "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html", "accessed": "2026-12-07"}
+        {
+          "title": "Flaky Tests at Google and How We Mitigate Them",
+          "author": "John Micco",
+          "publisher": "Google Testing Blog",
+          "date": "2016-05-27",
+          "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "vendor engineering account (primary, industrial data)",
       "generated_by": "grow-cookbook research agent",
       "query": "Google Testing Blog \"Flaky Tests at Google and How We Mitigate Them\"",
-      "trust": {"score": 70, "basis": "Google's own account of its CI data; the measure (flaky result = pass and fail on the same code) is stated but the sampling method is not, so it sits just under the Statistical bar's disclosed-methodology ideal."},
+      "trust": {
+        "score": 70,
+        "basis": "Google's own account of its CI data; the measure (flaky result = pass and fail on the same code) is stated but the sampling method is not, so it sits just under the Statistical bar's disclosed-methodology ideal."
+      },
       "independence": "single"
     },
     {
@@ -128,13 +185,30 @@
       "claim": "Order dependency is a major share of flaky tests: 50.5% of iDFlakies' 422 Java flaky tests and 59% of 7,571 flaky tests in 22,352 Python projects.",
       "quote": "iDFlakies: \"Using iDFlakies, we build a dataset of 422 flaky tests, with 50.5% order-dependent and 49.5% not.\" Gruber et al.: \"For this, we sampled 22352 open source projects from the popular PyPI package index, and analyzed their 876186 test cases for flakiness. ... Order dependency is a much more dominant problem in Python, causing 59% of the 7571 flaky tests in our dataset. Another 28% were caused by test infrastructure problems, which represent a previously undocumented cause of flakiness. The remaining 13% can mostly be attributed to the use of network and randomness APIs by the projects\"",
       "citations": [
-        {"title": "iDFlakies: A Framework for Detecting and Partially Classifying Flaky Tests (ICST 2019)", "author": "Wing Lam, Reed Oei, August Shi, Darko Marinov, Tao Xie", "publisher": "NSF Public Access Repository (IEEE ICST 2019)", "date": "2019", "url": "https://par.nsf.gov/servlets/purl/10101224", "accessed": "2026-12-07"},
-        {"title": "An Empirical Study of Flaky Tests in Python (ICST 2021)", "author": "Martin Gruber, Stephan Lukasczyk, Florian Kroiß, Gordon Fraser", "publisher": "arXiv (IEEE ICST 2021)", "date": "2021-01-22", "url": "https://arxiv.org/abs/2101.09077", "accessed": "2026-12-07"}
+        {
+          "title": "iDFlakies: A Framework for Detecting and Partially Classifying Flaky Tests (ICST 2019)",
+          "author": "Wing Lam, Reed Oei, August Shi, Darko Marinov, Tao Xie",
+          "publisher": "NSF Public Access Repository (IEEE ICST 2019)",
+          "date": "2019",
+          "url": "https://par.nsf.gov/servlets/purl/10101224",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "An Empirical Study of Flaky Tests in Python (ICST 2021)",
+          "author": "Martin Gruber, Stephan Lukasczyk, Florian Kroiß, Gordon Fraser",
+          "publisher": "arXiv (IEEE ICST 2021)",
+          "date": "2021-01-22",
+          "url": "https://arxiv.org/abs/2101.09077",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "peer-reviewed empirical studies",
       "generated_by": "grow-cookbook research agent",
       "query": "iDFlakies order-dependent flaky tests percentage Lam ICST 2019 dataset",
-      "trust": {"score": 82, "basis": "Two peer-reviewed studies from different groups (Illinois; Passau) on different languages, each with a disclosed sample and figure; meets the Statistical bar."},
+      "trust": {
+        "score": 82,
+        "basis": "Two peer-reviewed studies from different groups (Illinois; Passau) on different languages, each with a disclosed sample and figure; meets the Statistical bar."
+      },
       "independence": "multi-independent"
     },
     {
@@ -143,12 +217,22 @@
       "claim": "Most flaky tests (78% in Luo et al.) are flaky from the first version written, so checking a test extensively when it is first added catches most flaky tests.",
       "quote": "F.2 Most flaky tests (78%) are flaky the first time they are written. ... I.2 Techniques that extensively check tests when they are first added can detect most flaky tests. ... In sum, tools should extensively check tests when they are first written, but some changes can also introduce flakiness.",
       "citations": [
-        {"title": "An Empirical Analysis of Flaky Tests (FSE 2014)", "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov", "publisher": "ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2014)", "date": "2014-11", "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf", "accessed": "2026-12-07"}
+        {
+          "title": "An Empirical Analysis of Flaky Tests (FSE 2014)",
+          "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov",
+          "publisher": "ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2014)",
+          "date": "2014-11",
+          "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "peer-reviewed empirical study",
       "generated_by": "grow-cookbook research agent",
       "query": "Luo Hariri Eloussi Marinov \"An Empirical Analysis of Flaky Tests\" pdf",
-      "trust": {"score": 76, "basis": "Peer-reviewed figure with disclosed sample (126 of 161 tests flaky from first written); single study."},
+      "trust": {
+        "score": 76,
+        "basis": "Peer-reviewed figure with disclosed sample (126 of 161 tests flaky from first written); single study."
+      },
       "independence": "single"
     },
     {
@@ -157,13 +241,30 @@
       "claim": "Gruber et al. estimate that 95% confidence that a passing test is not flaky needs on average 170 reruns, more than the literature usually does; Luo et al. note that a few reruns may not reveal a rarely flaky test.",
       "quote": "Gruber et al.: \"Our data also suggests that finding flaky tests requires more runs than are often done in the literature: A 95% confidence that a passing test case is not flaky on average would require 170 reruns.\" Luo et al.: \"When the probability for a flaky test to change its outcome is low, rerunning it a few times may not be enough to manifest that it can change the outcome.\"",
       "citations": [
-        {"title": "An Empirical Study of Flaky Tests in Python (ICST 2021)", "author": "Martin Gruber, Stephan Lukasczyk, Florian Kroiß, Gordon Fraser", "publisher": "arXiv (IEEE ICST 2021)", "date": "2021-01-22", "url": "https://arxiv.org/abs/2101.09077", "accessed": "2026-12-07"},
-        {"title": "An Empirical Analysis of Flaky Tests (FSE 2014)", "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov", "publisher": "ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2014)", "date": "2014-11", "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf", "accessed": "2026-12-07"}
+        {
+          "title": "An Empirical Study of Flaky Tests in Python (ICST 2021)",
+          "author": "Martin Gruber, Stephan Lukasczyk, Florian Kroiß, Gordon Fraser",
+          "publisher": "arXiv (IEEE ICST 2021)",
+          "date": "2021-01-22",
+          "url": "https://arxiv.org/abs/2101.09077",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "An Empirical Analysis of Flaky Tests (FSE 2014)",
+          "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov",
+          "publisher": "ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2014)",
+          "date": "2014-11",
+          "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "peer-reviewed empirical studies",
       "generated_by": "grow-cookbook research agent",
       "query": "An Empirical Study of Flaky Tests in Python reruns",
-      "trust": {"score": 78, "basis": "Two independent peer-reviewed studies agree that few reruns under-detect flakiness; the 170 figure is one study's estimate for its Python sample, not a fixed standard."},
+      "trust": {
+        "score": 78,
+        "basis": "Two independent peer-reviewed studies agree that few reruns under-detect flakiness; the 170 figure is one study's estimate for its Python sample, not a fixed standard."
+      },
       "independence": "multi-independent"
     },
     {
@@ -172,13 +273,30 @@
       "claim": "Larger tests are flakier: at Google over a week 0.5% of small, 1.6% of medium and 14% of large tests were flaky, and Android says a test's chance of flakiness grows with its scope.",
       "quote": "Listfield: \"Overwhelmingly, the larger the test (as measured by binary size, RAM use, or number of libraries built), the more likely it is to be flaky. ... Over the course of a week, 0.5% of our small tests were flaky, 1.6% of our medium tests were flaky, and 14% of our large tests were flaky\" Android: \"As a test grows in scope, it increases the chances of becoming flaky.\"",
       "citations": [
-        {"title": "Where do our flaky tests come from?", "author": "Jeff Listfield", "publisher": "Google Testing Blog", "date": "2017-04-17", "url": "https://testing.googleblog.com/2017/04/where-do-our-flaky-tests-come-from.html", "accessed": "2026-12-07"},
-        {"title": "Big test stability", "author": "Android Developers", "publisher": "Google (developer.android.com)", "date": "n.d.", "url": "https://developer.android.com/training/testing/instrumented-tests/stability", "accessed": "2026-12-07"}
+        {
+          "title": "Where do our flaky tests come from?",
+          "author": "Jeff Listfield",
+          "publisher": "Google Testing Blog",
+          "date": "2017-04-17",
+          "url": "https://testing.googleblog.com/2017/04/where-do-our-flaky-tests-come-from.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Big test stability",
+          "author": "Android Developers",
+          "publisher": "Google (developer.android.com)",
+          "date": "n.d.",
+          "url": "https://developer.android.com/training/testing/instrumented-tests/stability",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "vendor engineering account and platform documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "where do our flaky tests come from Google testing blog test size",
-      "trust": {"score": 74, "basis": "Google's data on about 4.2 million tests with its measure stated (r2 of size against flakiness); Android's guide agrees qualitatively; both are Google publications, so the figure itself is single-publisher."},
+      "trust": {
+        "score": 74,
+        "basis": "Google's data on about 4.2 million tests with its measure stated (r2 of size against flakiness); Android's guide agrees qualitatively; both are Google publications, so the figure itself is single-publisher."
+      },
       "independence": "single"
     },
     {
@@ -187,14 +305,38 @@
       "claim": "Tests should be isolated so that one test's execution does not affect another's, with no dependence on outside factors such as a shared database or file system.",
       "quote": "Fowler: \"Keep your tests isolated from each other, so that execution of one test will not affect any others.\" Software Engineering at Google: \"All tests should strive to be hermetic: a test should contain all of the information necessary to set up, execute, and tear down its environment. Tests should assume as little as possible about the outside environment, such as the order in which the tests are run. For example, they should not rely on a shared database.\" .NET: \"Isolated: Unit tests are standalone, can run in isolation, and have no dependencies on any outside factors, such as a file system or database.\"",
       "citations": [
-        {"title": "Eradicating Non-Determinism in Tests", "author": "Martin Fowler", "publisher": "martinfowler.com", "date": "2011-04-14", "url": "https://martinfowler.com/articles/nonDeterminism.html", "accessed": "2026-12-07"},
-        {"title": "Software Engineering at Google, Chapter 11: Testing Overview", "author": "Adam Bender", "publisher": "Google (abseil.io)", "date": "n.d.", "url": "https://abseil.io/resources/swe-book/html/ch11.html", "accessed": "2026-12-07"},
-        {"title": "Best practices for writing unit tests - .NET", "author": "John Reese", "publisher": "Microsoft Learn", "date": "2026-12-04", "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices", "accessed": "2026-12-07"}
+        {
+          "title": "Eradicating Non-Determinism in Tests",
+          "author": "Martin Fowler",
+          "publisher": "martinfowler.com",
+          "date": "2011-04-14",
+          "url": "https://martinfowler.com/articles/nonDeterminism.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Software Engineering at Google, Chapter 11: Testing Overview",
+          "author": "Adam Bender",
+          "publisher": "Google (abseil.io)",
+          "date": "n.d.",
+          "url": "https://abseil.io/resources/swe-book/html/ch11.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Best practices for writing unit tests - .NET",
+          "author": "John Reese",
+          "publisher": "Microsoft Learn",
+          "date": "2026-12-04",
+          "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "vendor engineering guidance, platform documentation and practitioner article",
       "generated_by": "grow-cookbook research agent",
       "query": "Software Engineering at Google testing overview hermetic small tests",
-      "trust": {"score": 85, "basis": "Three independent publishers (Google, Microsoft, Fowler) state the practice; all as a recommendation (\"should strive\", a characteristic, an imperative of advice), none as a requirement."},
+      "trust": {
+        "score": 85,
+        "basis": "Three independent publishers (Google, Microsoft, Fowler) state the practice; all as a recommendation (\"should strive\", a characteristic, an imperative of advice), none as a requirement."
+      },
       "independence": "multi-independent"
     },
     {
@@ -203,12 +345,22 @@
       "claim": "Order-dependent flaky tests arise from shared state not properly set up or cleaned, and most (74% in Luo et al.) are fixed by cleaning that shared state between tests.",
       "quote": "This problem arises when the tests depend on a shared state that is not properly setup or cleaned. ... F.10 Most Test Order Dependency flaky tests (74%) are fixed by cleaning the shared state between test runs. ... I.10 For developers: Identify the shared state and maintain it clean before and after test runs.",
       "citations": [
-        {"title": "An Empirical Analysis of Flaky Tests (FSE 2014)", "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov", "publisher": "ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2014)", "date": "2014-11", "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf", "accessed": "2026-12-07"}
+        {
+          "title": "An Empirical Analysis of Flaky Tests (FSE 2014)",
+          "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov",
+          "publisher": "ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2014)",
+          "date": "2014-11",
+          "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "peer-reviewed empirical study",
       "generated_by": "grow-cookbook research agent",
       "query": "Luo Hariri Eloussi Marinov \"An Empirical Analysis of Flaky Tests\" pdf",
-      "trust": {"score": 76, "basis": "Peer-reviewed figure with disclosed sample (19 order-dependency commits); the implication is phrased as advice to developers, not a requirement."},
+      "trust": {
+        "score": 76,
+        "basis": "Peer-reviewed figure with disclosed sample (19 order-dependency commits); the implication is phrased as advice to developers, not a requirement."
+      },
       "independence": "single"
     },
     {
@@ -217,12 +369,22 @@
       "claim": "JUnit orders tests by a deterministic but intentionally nonobvious algorithm and says true unit tests typically should not rely on execution order.",
       "quote": "By default, test classes and methods will be ordered using an algorithm that is deterministic but intentionally nonobvious. ... Although true unit tests typically should not rely on the order in which they are executed,",
       "citations": [
-        {"title": "Test Execution Order", "author": "The JUnit Team", "publisher": "JUnit User Guide", "date": "n.d.", "url": "https://docs.junit.org/current/writing-tests/test-execution-order.html", "accessed": "2026-12-07"}
+        {
+          "title": "Test Execution Order",
+          "author": "The JUnit Team",
+          "publisher": "JUnit User Guide",
+          "date": "n.d.",
+          "url": "https://docs.junit.org/current/writing-tests/test-execution-order.html",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "official framework documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "JUnit test execution order MethodOrderer Random deterministic but intentionally nonobvious",
-      "trust": {"score": 78, "basis": "The framework owner's current documentation; corroborated in substance by Software Engineering at Google's \"order in which the tests are run\" (claim tests-isolated-from-each-other); stated as \"typically should not\"."},
+      "trust": {
+        "score": 78,
+        "basis": "The framework owner's current documentation; corroborated in substance by Software Engineering at Google's \"order in which the tests are run\" (claim tests-isolated-from-each-other); stated as \"typically should not\"."
+      },
       "independence": "multi-independent"
     },
     {
@@ -231,13 +393,30 @@
       "claim": "Framework owners say tests that share mutable global state are flaky when run in parallel: pytest says such tests typically cannot run in parallel, and JUnit gives @ResourceLock to keep conflicting tests apart.",
       "quote": "pytest: \"Flaky tests sometimes appear when a test suite is run in parallel (such as use of pytest-xdist). This can indicate a test is reliant on test ordering. ... Tests that modify global state typically cannot be run in parallel.\" JUnit: \"If the tests in the following example were run in parallel without the use of @ResourceLock, they would be flaky.\"",
       "citations": [
-        {"title": "Flaky tests", "author": "pytest-dev", "publisher": "pytest documentation", "date": "n.d.", "url": "https://docs.pytest.org/en/stable/explanation/flaky.html", "accessed": "2026-12-07"},
-        {"title": "Parallel Execution", "author": "The JUnit Team", "publisher": "JUnit User Guide", "date": "n.d.", "url": "https://docs.junit.org/current/writing-tests/parallel-execution.html", "accessed": "2026-12-07"}
+        {
+          "title": "Flaky tests",
+          "author": "pytest-dev",
+          "publisher": "pytest documentation",
+          "date": "n.d.",
+          "url": "https://docs.pytest.org/en/stable/explanation/flaky.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Parallel Execution",
+          "author": "The JUnit Team",
+          "publisher": "JUnit User Guide",
+          "date": "n.d.",
+          "url": "https://docs.junit.org/current/writing-tests/parallel-execution.html",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "official framework documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "pytest flaky tests documentation; JUnit parallel execution ResourceLock",
-      "trust": {"score": 82, "basis": "Two independent framework owners' current documentation, describing behaviour rather than prescribing a strength."},
+      "trust": {
+        "score": 82,
+        "basis": "Two independent framework owners' current documentation, describing behaviour rather than prescribing a strength."
+      },
       "independence": "multi-independent"
     },
     {
@@ -246,12 +425,22 @@
       "claim": "Google's test-size scheme forbids small tests to sleep or to access the network or disk, requiring test doubles instead, and forbids medium tests network calls beyond localhost.",
       "quote": "The other important constraints on small tests are that they aren’t allowed to sleep ... This means that small tests aren’t allowed to access the network or disk. Testing code that relies on these sorts of operations requires the use of test doubles (see Test Doubles) to replace the heavyweight dependency with a lightweight, in-process dependency. ... The only remaining restriction is that medium tests aren’t allowed to make network calls to any system other than localhost.",
       "citations": [
-        {"title": "Software Engineering at Google, Chapter 11: Testing Overview", "author": "Adam Bender", "publisher": "Google (abseil.io)", "date": "n.d.", "url": "https://abseil.io/resources/swe-book/html/ch11.html", "accessed": "2026-12-07"}
+        {
+          "title": "Software Engineering at Google, Chapter 11: Testing Overview",
+          "author": "Adam Bender",
+          "publisher": "Google (abseil.io)",
+          "date": "n.d.",
+          "url": "https://abseil.io/resources/swe-book/html/ch11.html",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "vendor engineering guidance (primary)",
       "generated_by": "grow-cookbook research agent",
       "query": "Software Engineering at Google testing overview hermetic small tests",
-      "trust": {"score": 78, "basis": "Google's own published account of an enforced constraint (\"aren't allowed\"); a requirement, but scoped to Google's small-test size class, not to all tests or to unit tests as such; Bazel's block-network tag shows the same constraint enforced by tooling."},
+      "trust": {
+        "score": 78,
+        "basis": "Google's own published account of an enforced constraint (\"aren't allowed\"); a requirement, but scoped to Google's small-test size class, not to all tests or to unit tests as such; Bazel's block-network tag shows the same constraint enforced by tooling."
+      },
       "independence": "single"
     },
     {
@@ -260,12 +449,22 @@
       "claim": "Google separates a test's size (the resources it uses, which carries the network and disk limits) from its scope (how much code it validates, where 'unit test' means narrow scope), so the no-network limit attaches to small tests, not to unit tests by name.",
       "quote": "We have come to the conclusion that there are two distinct dimensions for every test case: size and scope. Size refers to the resources that are required to run a test case ... Narrow-scoped tests (commonly called unit tests) are designed to validate the logic in a small, focused part of the codebase, like an individual class or method. ... At Google, we encourage engineers to try to write small tests whenever possible, regardless of the scope of the test, because it keeps the entire test suite running fast and reliably.",
       "citations": [
-        {"title": "Software Engineering at Google, Chapter 11: Testing Overview", "author": "Adam Bender", "publisher": "Google (abseil.io)", "date": "n.d.", "url": "https://abseil.io/resources/swe-book/html/ch11.html", "accessed": "2026-12-07"}
+        {
+          "title": "Software Engineering at Google, Chapter 11: Testing Overview",
+          "author": "Adam Bender",
+          "publisher": "Google (abseil.io)",
+          "date": "n.d.",
+          "url": "https://abseil.io/resources/swe-book/html/ch11.html",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "vendor engineering guidance (primary)",
       "generated_by": "grow-cookbook research agent",
       "query": "Software Engineering at Google testing overview hermetic small tests",
-      "trust": {"score": 75, "basis": "Google's own definition, quoted from the full chapter; single publisher; it is why the network rule cannot be carried as a MUST on 'unit tests' from this source."},
+      "trust": {
+        "score": 75,
+        "basis": "Google's own definition, quoted from the full chapter; single publisher; it is why the network rule cannot be carried as a MUST on 'unit tests' from this source."
+      },
       "independence": "single"
     },
     {
@@ -274,12 +473,22 @@
       "claim": "Microsoft's .NET guidance tells unit-test authors to try not to depend on infrastructure, which makes tests slow and brittle and belongs in integration tests.",
       "quote": "Try not to introduce dependencies on infrastructure when writing unit tests. The dependencies make the tests slow and brittle and should be reserved for integration tests.",
       "citations": [
-        {"title": "Best practices for writing unit tests - .NET", "author": "John Reese", "publisher": "Microsoft Learn", "date": "2026-12-04", "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices", "accessed": "2026-12-07"}
+        {
+          "title": "Best practices for writing unit tests - .NET",
+          "author": "John Reese",
+          "publisher": "Microsoft Learn",
+          "date": "2026-12-04",
+          "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "official platform documentation",
       "generated_by": "grow-cookbook research agent",
       "query": ".NET unit testing best practices infrastructure dependencies",
-      "trust": {"score": 78, "basis": "Microsoft's current official guidance (updated 2026-12-04); worded as advice (\"Try not to\"), corroborated by Google's small-test constraint and Fowler's test-double advice."},
+      "trust": {
+        "score": 78,
+        "basis": "Microsoft's current official guidance (updated 2026-12-04); worded as advice (\"Try not to\"), corroborated by Google's small-test constraint and Fowler's test-double advice."
+      },
       "independence": "multi-independent"
     },
     {
@@ -288,12 +497,22 @@
       "claim": "To keep tests that touch remote services deterministic, use a test double that mimics the remote service, checked against the real one by separate contract tests.",
       "quote": "In this situation it's vital to ensure determinism, so it's time to reach for a Test Double - a component that looks like the remote service, but is really just a pretend version that mimics the remote system's behavior. ... We can tackle this again using tests, a form of test that I call Contract Tests.",
       "citations": [
-        {"title": "Eradicating Non-Determinism in Tests", "author": "Martin Fowler", "publisher": "martinfowler.com", "date": "2011-04-14", "url": "https://martinfowler.com/articles/nonDeterminism.html", "accessed": "2026-12-07"}
+        {
+          "title": "Eradicating Non-Determinism in Tests",
+          "author": "Martin Fowler",
+          "publisher": "martinfowler.com",
+          "date": "2011-04-14",
+          "url": "https://martinfowler.com/articles/nonDeterminism.html",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "practitioner article (secondary)",
       "generated_by": "grow-cookbook research agent",
       "query": "Fowler Eradicating Non-Determinism in Tests",
-      "trust": {"score": 70, "basis": "Secondary practitioner source used for the expert's view; corroborated by Google's requirement of test doubles in small tests and Luo et al.'s network category."},
+      "trust": {
+        "score": 70,
+        "basis": "Secondary practitioner source used for the expert's view; corroborated by Google's requirement of test doubles in small tests and Luo et al.'s network category."
+      },
       "independence": "multi-independent"
     },
     {
@@ -302,12 +521,22 @@
       "claim": "Bazel can block a test's external network access in its sandbox, allowing only localhost.",
       "quote": "block-network keyword blocks access to the external network from inside the sandbox. In this case, only communication with localhost is allowed. This tag only has an effect if sandboxing is enabled.",
       "citations": [
-        {"title": "Common definitions", "author": "The Bazel Authors", "publisher": "Bazel Documentation", "date": "n.d.", "url": "https://bazel.build/reference/be/common-definitions", "accessed": "2026-12-07"}
+        {
+          "title": "Common definitions",
+          "author": "The Bazel Authors",
+          "publisher": "Bazel Documentation",
+          "date": "n.d.",
+          "url": "https://bazel.build/reference/be/common-definitions",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Bazel common definitions test flaky attribute size requires-network",
-      "trust": {"score": 75, "basis": "The tool owner's current reference; describes a mechanism, not a recommendation."},
+      "trust": {
+        "score": 75,
+        "basis": "The tool owner's current reference; describes a mechanism, not a recommendation."
+      },
       "independence": "single"
     },
     {
@@ -316,13 +545,30 @@
       "claim": "Test frameworks provide per-test temporary directories that they create and clean up: JUnit's @TempDir and pytest's tmp_path.",
       "quote": "JUnit: \"@TempDir ... is used to create and clean up a temporary directory for an individual test or all tests in a test class.\" \"The default cleanup mode is ALWAYS.\" pytest: \"You can use the tmp_path fixture which will provide a temporary directory unique to each test function.\" \"By default, pytest retains the temporary directory for the last 3 pytest invocations.\"",
       "citations": [
-        {"title": "Built-in Extensions", "author": "The JUnit Team", "publisher": "JUnit User Guide", "date": "n.d.", "url": "https://docs.junit.org/current/writing-tests/built-in-extensions.html", "accessed": "2026-12-07"},
-        {"title": "How to use temporary directories and files in tests", "author": "pytest-dev", "publisher": "pytest documentation", "date": "n.d.", "url": "https://docs.pytest.org/en/stable/how-to/tmp_path.html", "accessed": "2026-12-07"}
+        {
+          "title": "Built-in Extensions",
+          "author": "The JUnit Team",
+          "publisher": "JUnit User Guide",
+          "date": "n.d.",
+          "url": "https://docs.junit.org/current/writing-tests/built-in-extensions.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "How to use temporary directories and files in tests",
+          "author": "pytest-dev",
+          "publisher": "pytest documentation",
+          "date": "n.d.",
+          "url": "https://docs.pytest.org/en/stable/how-to/tmp_path.html",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "official framework documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "JUnit TempDir built-in extension cleanup; pytest tmp_path fixture",
-      "trust": {"score": 82, "basis": "Two independent framework owners' current documentation describing the mechanism; neither requires its use."},
+      "trust": {
+        "score": 82,
+        "basis": "Two independent framework owners' current documentation describing the mechanism; neither requires its use."
+      },
       "independence": "multi-independent"
     },
     {
@@ -331,14 +577,38 @@
       "claim": "A test should not depend on the real system clock; code under test should take the clock as an injected dependency so a test can substitute a fixed or controlled one.",
       "quote": "Fowler: \"Few things are more non-deterministic than a call to the system clock. ... Always wrap the system clock, so it can be easily substituted for testing.\" Java: \"Best practice for applications is to pass a Clock into any method that requires the current instant and time-zone. ... This approach allows an alternative clock, such as fixed or offset to be used during testing.\" .NET: \"To solve these problems, you need to introduce a seam into your production code.\"",
       "citations": [
-        {"title": "Eradicating Non-Determinism in Tests", "author": "Martin Fowler", "publisher": "martinfowler.com", "date": "2011-04-14", "url": "https://martinfowler.com/articles/nonDeterminism.html", "accessed": "2026-12-07"},
-        {"title": "Clock (Java SE 21 & JDK 21)", "author": "Oracle", "publisher": "Oracle Java SE Documentation", "date": "n.d.", "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html", "accessed": "2026-12-07"},
-        {"title": "Best practices for writing unit tests - .NET", "author": "John Reese", "publisher": "Microsoft Learn", "date": "2026-12-04", "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices", "accessed": "2026-12-07"}
+        {
+          "title": "Eradicating Non-Determinism in Tests",
+          "author": "Martin Fowler",
+          "publisher": "martinfowler.com",
+          "date": "2011-04-14",
+          "url": "https://martinfowler.com/articles/nonDeterminism.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Clock (Java SE 21 & JDK 21)",
+          "author": "Oracle",
+          "publisher": "Oracle Java SE Documentation",
+          "date": "n.d.",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Best practices for writing unit tests - .NET",
+          "author": "John Reese",
+          "publisher": "Microsoft Learn",
+          "date": "2026-12-04",
+          "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "platform documentation and practitioner article",
       "generated_by": "grow-cookbook research agent",
       "query": "java.time.Clock best practice pass a Clock testing fixed; .NET unit testing DateTime.Now seam",
-      "trust": {"score": 88, "basis": "Three independent publishers (Oracle, Microsoft, Fowler) give the same practice as best practice; no source requires it."},
+      "trust": {
+        "score": 88,
+        "basis": "Three independent publishers (Oracle, Microsoft, Fowler) give the same practice as best practice; no source requires it."
+      },
       "independence": "multi-independent"
     },
     {
@@ -347,13 +617,30 @@
       "claim": "Java's Clock.fixed exists mainly for testing, so tests do not depend on the current clock, and .NET shows a stubbed date provider replacing DateTime.Now.",
       "quote": "Java: \"The main use case for this is in testing, where the fixed clock ensures tests are not dependent on the current clock.\" .NET: \"One principle of a unit test is that it must have full control of the system under test. However, this principle can be problematic when production code includes calls to static references (for example, DateTime.Now).\"",
       "citations": [
-        {"title": "Clock (Java SE 21 & JDK 21)", "author": "Oracle", "publisher": "Oracle Java SE Documentation", "date": "n.d.", "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html", "accessed": "2026-12-07"},
-        {"title": "Best practices for writing unit tests - .NET", "author": "John Reese", "publisher": "Microsoft Learn", "date": "2026-12-04", "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices", "accessed": "2026-12-07"}
+        {
+          "title": "Clock (Java SE 21 & JDK 21)",
+          "author": "Oracle",
+          "publisher": "Oracle Java SE Documentation",
+          "date": "n.d.",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Best practices for writing unit tests - .NET",
+          "author": "John Reese",
+          "publisher": "Microsoft Learn",
+          "date": "2026-12-04",
+          "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "official platform documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "java.time.Clock best practice pass a Clock testing fixed; .NET unit testing DateTime.Now seam",
-      "trust": {"score": 84, "basis": "Two platform owners' current API and guidance pages."},
+      "trust": {
+        "score": 84,
+        "basis": "Two platform owners' current API and guidance pages."
+      },
       "independence": "multi-independent"
     },
     {
@@ -362,14 +649,38 @@
       "claim": "JavaScript and Go test tooling replace real timers with fake ones so a test controls the passage of time instead of waiting on it.",
       "quote": "Jest: \"The native timer functions (i.e., setTimeout(), setInterval(), clearTimeout(), clearInterval()) are less than ideal for a testing environment since they depend on real time to elapse. Jest can swap out timers with functions that allow you to control the passage of time.\" Vitest: \"When we test code that involves timeouts or intervals, instead of having our tests wait it out or timeout, we can speed up our tests by using \"fake\" timers that mock calls to setTimeout and setInterval.\" Go: \"Using real time in tests causes slow and flaky tests, as we have seen above. ... Goroutines in the bubble started by Run use a fake clock. Within the bubble, functions in the time package operate on the fake clock. Time advances in the bubble when all goroutines are blocked.\"",
       "citations": [
-        {"title": "Timer Mocks", "author": "Meta Platforms, Inc.", "publisher": "Jest documentation", "date": "n.d.", "url": "https://jestjs.io/docs/timer-mocks", "accessed": "2026-12-07"},
-        {"title": "Timers", "author": "Vitest team", "publisher": "Vitest documentation", "date": "n.d.", "url": "https://vitest.dev/guide/mocking/timers", "accessed": "2026-12-07"},
-        {"title": "Testing concurrent code with testing/synctest", "author": "Damien Neil", "publisher": "The Go Blog", "date": "2025-02-19", "url": "https://go.dev/blog/synctest", "accessed": "2026-12-07"}
+        {
+          "title": "Timer Mocks",
+          "author": "Meta Platforms, Inc.",
+          "publisher": "Jest documentation",
+          "date": "n.d.",
+          "url": "https://jestjs.io/docs/timer-mocks",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Timers",
+          "author": "Vitest team",
+          "publisher": "Vitest documentation",
+          "date": "n.d.",
+          "url": "https://vitest.dev/guide/mocking/timers",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Testing concurrent code with testing/synctest",
+          "author": "Damien Neil",
+          "publisher": "The Go Blog",
+          "date": "2025-02-19",
+          "url": "https://go.dev/blog/synctest",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "official framework and runtime documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Jest timer mocks; Vitest mocking timers; Go testing/synctest blog",
-      "trust": {"score": 86, "basis": "Three independent framework or runtime owners describe the same mechanism and why; framed as capability and advice, not a requirement."},
+      "trust": {
+        "score": 86,
+        "basis": "Three independent framework or runtime owners describe the same mechanism and why; framed as capability and advice, not a requirement."
+      },
       "independence": "multi-independent"
     },
     {
@@ -378,12 +689,22 @@
       "claim": "A practitioner expert forbids bare sleeps to wait for asynchronous responses; a test waits by callback or polling.",
       "quote": "As a result I strongly urge you to never use bare sleeps like this. Never use bare sleeps to wait for asynchonous responses: use a callback or polling.",
       "citations": [
-        {"title": "Eradicating Non-Determinism in Tests", "author": "Martin Fowler", "publisher": "martinfowler.com", "date": "2011-04-14", "url": "https://martinfowler.com/articles/nonDeterminism.html", "accessed": "2026-12-07"}
+        {
+          "title": "Eradicating Non-Determinism in Tests",
+          "author": "Martin Fowler",
+          "publisher": "martinfowler.com",
+          "date": "2011-04-14",
+          "url": "https://martinfowler.com/articles/nonDeterminism.html",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "practitioner article (secondary)",
       "generated_by": "grow-cookbook research agent",
       "query": "Fowler Eradicating Non-Determinism in Tests",
-      "trust": {"score": 68, "basis": "Secondary source stated at prohibition strength (\"Never\"), framed as the author's strong urging; the practice is corroborated by Android, Luo et al. and Google, but those sources word it as advice except Google's small-test constraint."},
+      "trust": {
+        "score": 68,
+        "basis": "Secondary source stated at prohibition strength (\"Never\"), framed as the author's strong urging; the practice is corroborated by Android, Luo et al. and Google, but those sources word it as advice except Google's small-test constraint."
+      },
       "independence": "multi-independent"
     },
     {
@@ -392,12 +713,22 @@
       "claim": "Android tells test authors to avoid arbitrary sleeps, which slow tests and do not remove flakiness, and to synchronise with idling resources or wait-until conditions instead.",
       "quote": "Warning: You should avoid pausing your tests for an arbitrary period (sleep) to let the app run and stabilize. This makes tests unnecessary slow or flaky, because running the same test in different environments might need more or less time to execute. ... Warning: Adding arbitrary sleep commands should be avoided because they slow down the execution of the tests and don't eliminate flakiness. ... Instead of estimating whether an activity is busy or not, you can make your tests wait until specific conditions have been met.",
       "citations": [
-        {"title": "Big test stability", "author": "Android Developers", "publisher": "Google (developer.android.com)", "date": "n.d.", "url": "https://developer.android.com/training/testing/instrumented-tests/stability", "accessed": "2026-12-07"}
+        {
+          "title": "Big test stability",
+          "author": "Android Developers",
+          "publisher": "Google (developer.android.com)",
+          "date": "n.d.",
+          "url": "https://developer.android.com/training/testing/instrumented-tests/stability",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "official platform documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Android big test stability flaky sleep synchronization",
-      "trust": {"score": 80, "basis": "Platform owner's current guide, stated as \"should avoid\"; corroborated by Espresso's page, Luo et al. and Fowler."},
+      "trust": {
+        "score": 80,
+        "basis": "Platform owner's current guide, stated as \"should avoid\"; corroborated by Espresso's page, Luo et al. and Fowler."
+      },
       "independence": "multi-independent"
     },
     {
@@ -406,12 +737,22 @@
       "claim": "Espresso's idling resources replace Thread.sleep and retry loops, which Android calls bad workarounds that still fail on slower devices.",
       "quote": "If you don't use idling resources when testing the results of your app's asynchronous work, you might find yourself having to use one of the following bad workarounds to improve your tests' reliability: Adding calls to Thread.sleep(). When you add artificial delays to your tests, it takes longer for your test suite to finish executing, and your tests might still fail sometimes when executed on slower devices.",
       "citations": [
-        {"title": "Espresso idling resources", "author": "Android Developers", "publisher": "Google (developer.android.com)", "date": "n.d.", "url": "https://developer.android.com/training/testing/espresso/idling-resource", "accessed": "2026-12-07"}
+        {
+          "title": "Espresso idling resources",
+          "author": "Android Developers",
+          "publisher": "Google (developer.android.com)",
+          "date": "n.d.",
+          "url": "https://developer.android.com/training/testing/espresso/idling-resource",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "official platform documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Espresso idling resources Thread.sleep",
-      "trust": {"score": 78, "basis": "Platform owner's current documentation; same publisher as avoid-sleep-wait-on-conditions."},
+      "trust": {
+        "score": 58,
+        "basis": "Platform owner's current documentation; same publisher as avoid-sleep-wait-on-conditions. Second check 2026-12-07: refuted (quote-found yes, supports-claim partly): The quote covers only Thread.sleep(), but the claim also names retry loops. The page does list \"Implementing retry wrappers, which use a loop...\" as a second bad workaround, so extending the quote would fix this; lowered 78->58."
+      },
       "independence": "single"
     },
     {
@@ -420,12 +761,22 @@
       "claim": "In Luo et al.'s data, fixing an async-wait flaky test with a sleep only lowers the chance of failure, while a condition wait (waitFor) is the most efficient and effective fix.",
       "quote": "Using a sleep is rarely a good idea when writing tests. ... For all these reasons, we find that the fixes where sleep calls are used to fix Async Wait flaky tests are only decreasing the chance of a flaky failure: running tests on different machines may make the sleep calls time out and trigger the flaky failures again. Using a waitFor is the most efficient and effective way to fix Async Wait flaky tests.",
       "citations": [
-        {"title": "An Empirical Analysis of Flaky Tests (FSE 2014)", "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov", "publisher": "ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2014)", "date": "2014-11", "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf", "accessed": "2026-12-07"}
+        {
+          "title": "An Empirical Analysis of Flaky Tests (FSE 2014)",
+          "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov",
+          "publisher": "ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2014)",
+          "date": "2014-11",
+          "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "peer-reviewed empirical study",
       "generated_by": "grow-cookbook research agent",
       "query": "Luo Hariri Eloussi Marinov \"An Empirical Analysis of Flaky Tests\" pdf",
-      "trust": {"score": 80, "basis": "Peer-reviewed analysis of 74 async-wait fixes (57% waitFor, 27% sleep); worded as \"rarely a good idea\"; corroborated by Android and Fowler."},
+      "trust": {
+        "score": 80,
+        "basis": "Peer-reviewed analysis of 74 async-wait fixes (57% waitFor, 27% sleep); worded as \"rarely a good idea\"; corroborated by Android and Fowler."
+      },
       "independence": "multi-independent"
     },
     {
@@ -434,12 +785,22 @@
       "claim": "pytest names overly strict assertions, including on timing, as a cause of flaky tests.",
       "quote": "Overly strict assertions can cause problems with floating point comparison as well as timing issues. pytest.approx() is useful here.",
       "citations": [
-        {"title": "Flaky tests", "author": "pytest-dev", "publisher": "pytest documentation", "date": "n.d.", "url": "https://docs.pytest.org/en/stable/explanation/flaky.html", "accessed": "2026-12-07"}
+        {
+          "title": "Flaky tests",
+          "author": "pytest-dev",
+          "publisher": "pytest documentation",
+          "date": "n.d.",
+          "url": "https://docs.pytest.org/en/stable/explanation/flaky.html",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "official framework documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "pytest flaky tests documentation",
-      "trust": {"score": 72, "basis": "Framework owner's documentation; descriptive, no strength stated; the only source found on timing assertions as such."},
+      "trust": {
+        "score": 72,
+        "basis": "Framework owner's documentation; descriptive, no strength stated; the only source found on timing assertions as such."
+      },
       "independence": "single"
     },
     {
@@ -448,13 +809,30 @@
       "claim": "Random values in tests are made repeatable by seeding the generator: reusing a seed reproduces the sequence, and pytest-randomly reseeds before each test so random data stays repeatable.",
       "quote": "Python: \"Sometimes it is useful to be able to reproduce the sequences given by a pseudo-random number generator. By reusing a seed value, the same sequence should be reproducible from run to run as long as multiple threads are not running.\" pytest-randomly: \"At the start of the test run, and before each test setup, run, and teardown, it resets Python’s global random seed to a fixed value, using random.seed().\" \"By resetting the random seed to a repeatable number for each test, tests can create data based on random numbers and yet remain repeatable\"",
       "citations": [
-        {"title": "random — Generate pseudo-random numbers", "author": "Python Software Foundation", "publisher": "Python documentation", "date": "n.d.", "url": "https://docs.python.org/3/library/random.html", "accessed": "2026-12-07"},
-        {"title": "pytest-randomly", "author": "pytest-dev", "publisher": "PyPI", "date": "n.d.", "url": "https://pypi.org/project/pytest-randomly/", "accessed": "2026-12-07"}
+        {
+          "title": "random — Generate pseudo-random numbers",
+          "author": "Python Software Foundation",
+          "publisher": "Python documentation",
+          "date": "n.d.",
+          "url": "https://docs.python.org/3/library/random.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "pytest-randomly",
+          "author": "pytest-dev",
+          "publisher": "PyPI",
+          "date": "n.d.",
+          "url": "https://pypi.org/project/pytest-randomly/",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "official runtime and plugin documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "python random notes on reproducibility seed; pytest-randomly",
-      "trust": {"score": 78, "basis": "Runtime owner plus an independent plugin describe the mechanism and its purpose; advice-level, not a requirement; Luo et al.'s randomness category shows the failure it prevents."},
+      "trust": {
+        "score": 78,
+        "basis": "Runtime owner plus an independent plugin describe the mechanism and its purpose; advice-level, not a requirement; Luo et al.'s randomness category shows the failure it prevents."
+      },
       "independence": "multi-independent"
     },
     {
@@ -463,13 +841,30 @@
       "claim": "Test runners randomise test order with a seed that is reported or configurable so an order-dependent failure can be reproduced: go test -shuffle and JUnit's MethodOrderer.Random.",
       "quote": "Go: \"-shuffle off,on,N Randomize the execution order of tests and benchmarks. It is off by default. If -shuffle is set to on, then it will seed the randomizer using the system clock. If -shuffle is set to an integer N, then N will be used as the seed value. In both cases, the seed will be reported for reproducibility.\" JUnit: MethodOrderer.Random \"orders test methods pseudo-randomly and supports configuration of a custom seed.\"",
       "citations": [
-        {"title": "go test flags (cmd/go/internal/test)", "author": "The Go Authors", "publisher": "pkg.go.dev", "date": "n.d.", "url": "https://pkg.go.dev/cmd/go/internal/test", "accessed": "2026-12-07"},
-        {"title": "Test Execution Order", "author": "The JUnit Team", "publisher": "JUnit User Guide", "date": "n.d.", "url": "https://docs.junit.org/current/writing-tests/test-execution-order.html", "accessed": "2026-12-07"}
+        {
+          "title": "go test flags (cmd/go/internal/test)",
+          "author": "The Go Authors",
+          "publisher": "pkg.go.dev",
+          "date": "n.d.",
+          "url": "https://pkg.go.dev/cmd/go/internal/test",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Test Execution Order",
+          "author": "The JUnit Team",
+          "publisher": "JUnit User Guide",
+          "date": "n.d.",
+          "url": "https://docs.junit.org/current/writing-tests/test-execution-order.html",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "go test flags shuffle count; JUnit test execution order MethodOrderer Random",
-      "trust": {"score": 82, "basis": "Two independent tool owners' current documentation describing the mechanism; off by default in Go."},
+      "trust": {
+        "score": 82,
+        "basis": "Two independent tool owners' current documentation describing the mechanism; off by default in Go."
+      },
       "independence": "multi-independent"
     },
     {
@@ -478,14 +873,38 @@
       "claim": "Randomising test order is the known way to expose order-dependent tests with state problems.",
       "quote": "pytest: \"Plugins to deliberately randomize tests can help expose tests with state problems: pytest-random-order pytest-randomly\" pytest-randomly: \"By randomly ordering the tests, the risk of surprising inter-test dependencies is reduced\" Luo et al.: \"Many tests require modeling external environment or explicit reruns with different orders [37].\"",
       "citations": [
-        {"title": "Flaky tests", "author": "pytest-dev", "publisher": "pytest documentation", "date": "n.d.", "url": "https://docs.pytest.org/en/stable/explanation/flaky.html", "accessed": "2026-12-07"},
-        {"title": "pytest-randomly", "author": "pytest-dev", "publisher": "PyPI", "date": "n.d.", "url": "https://pypi.org/project/pytest-randomly/", "accessed": "2026-12-07"},
-        {"title": "An Empirical Analysis of Flaky Tests (FSE 2014)", "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov", "publisher": "ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2014)", "date": "2014-11", "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf", "accessed": "2026-12-07"}
+        {
+          "title": "Flaky tests",
+          "author": "pytest-dev",
+          "publisher": "pytest documentation",
+          "date": "n.d.",
+          "url": "https://docs.pytest.org/en/stable/explanation/flaky.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "pytest-randomly",
+          "author": "pytest-dev",
+          "publisher": "PyPI",
+          "date": "n.d.",
+          "url": "https://pypi.org/project/pytest-randomly/",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "An Empirical Analysis of Flaky Tests (FSE 2014)",
+          "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov",
+          "publisher": "ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2014)",
+          "date": "2014-11",
+          "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "framework documentation and peer-reviewed study",
       "generated_by": "grow-cookbook research agent",
       "query": "pytest flaky tests documentation; pytest-randomly",
-      "trust": {"score": 82, "basis": "Framework owner, plugin and peer-reviewed study agree; advice-level (\"can help\")."},
+      "trust": {
+        "score": 82,
+        "basis": "Framework owner, plugin and peer-reviewed study agree; advice-level (\"can help\")."
+      },
       "independence": "multi-independent"
     },
     {
@@ -494,15 +913,46 @@
       "claim": "Test runners can run each test many times to surface flakiness: go test -count, Bazel --runs_per_test (which can mark a target flaky when runs disagree), JUnit @RepeatedTest, and Xcode's fixed-iterations repetition, which Apple recommends to keep a suite reliable as new tests are introduced.",
       "quote": "Go: \"Run each test, benchmark, and fuzz seed n times (default 1).\" Bazel: \"This option specifies the number of times each test should be executed.\" \"If present and two runs from the same shard return PASS and FAIL, the test will receive a status of flaky\" JUnit: \"JUnit Jupiter provides the ability to repeat a test a specified number of times by annotating a method with @RepeatedTest and specifying the total number of repetitions desired.\" Apple: \"Fixed iterations is great for understanding the reliability of your test suite and helping keep it reliable as new tests are introduced over time.\"",
       "citations": [
-        {"title": "go test flags (cmd/go/internal/test)", "author": "The Go Authors", "publisher": "pkg.go.dev", "date": "n.d.", "url": "https://pkg.go.dev/cmd/go/internal/test", "accessed": "2026-12-07"},
-        {"title": "Commands and Options", "author": "The Bazel Authors", "publisher": "Bazel Documentation", "date": "n.d.", "url": "https://bazel.build/docs/user-manual", "accessed": "2026-12-07"},
-        {"title": "Repeated Tests", "author": "The JUnit Team", "publisher": "JUnit User Guide", "date": "n.d.", "url": "https://docs.junit.org/current/writing-tests/repeated-tests.html", "accessed": "2026-12-07"},
-        {"title": "Diagnose unreliable code with test repetitions (WWDC21)", "author": "Apple Inc.", "publisher": "Apple Developer", "date": "2021-06", "url": "https://developer.apple.com/videos/play/wwdc2021/10296/", "accessed": "2026-12-07"}
+        {
+          "title": "go test flags (cmd/go/internal/test)",
+          "author": "The Go Authors",
+          "publisher": "pkg.go.dev",
+          "date": "n.d.",
+          "url": "https://pkg.go.dev/cmd/go/internal/test",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Commands and Options",
+          "author": "The Bazel Authors",
+          "publisher": "Bazel Documentation",
+          "date": "n.d.",
+          "url": "https://bazel.build/docs/user-manual",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Repeated Tests",
+          "author": "The JUnit Team",
+          "publisher": "JUnit User Guide",
+          "date": "n.d.",
+          "url": "https://docs.junit.org/current/writing-tests/repeated-tests.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Diagnose unreliable code with test repetitions (WWDC21)",
+          "author": "Apple Inc.",
+          "publisher": "Apple Developer",
+          "date": "2021-06",
+          "url": "https://developer.apple.com/videos/play/wwdc2021/10296/",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "official tool documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "go test flags shuffle count; Bazel runs_per_test flaky_test_attempts; Xcode test repetitions WWDC21",
-      "trust": {"score": 85, "basis": "Four independent tool owners describe the mechanism; only Apple recommends it, for new tests, and none fixes a count."},
+      "trust": {
+        "score": 85,
+        "basis": "Four independent tool owners describe the mechanism; only Apple recommends it, for new tests, and none fixes a count."
+      },
       "independence": "multi-independent"
     },
     {
@@ -511,12 +961,22 @@
       "claim": "Go tells developers to run their tests under the race detector, which finds only races that happen at runtime.",
       "quote": "Data races are among the most common and hardest to debug types of bugs in concurrent systems. ... The race detector only finds races that happen at runtime, so it can't find races in code paths that are not executed. ... To start, run your tests using the race detector (go test -race).",
       "citations": [
-        {"title": "Data Race Detector", "author": "The Go Authors", "publisher": "go.dev", "date": "n.d.", "url": "https://go.dev/doc/articles/race_detector", "accessed": "2026-12-07"}
+        {
+          "title": "Data Race Detector",
+          "author": "The Go Authors",
+          "publisher": "go.dev",
+          "date": "n.d.",
+          "url": "https://go.dev/doc/articles/race_detector",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "official runtime documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Go race detector run tests go test -race",
-      "trust": {"score": 76, "basis": "Runtime owner's documentation, as advice; Luo et al.'s concurrency share (20%) shows the failure class it targets; only Go publishes such a tool among the platforms researched."},
+      "trust": {
+        "score": 76,
+        "basis": "Runtime owner's documentation, as advice; Luo et al.'s concurrency share (20%) shows the failure class it targets; only Go publishes such a tool among the platforms researched."
+      },
       "independence": "single"
     },
     {
@@ -525,15 +985,46 @@
       "claim": "Retrying or marking a test flaky lets a run pass but is a workaround: it hides problems and only delays fixing the root cause.",
       "quote": "Bazel: \"Note, that use of this attribute is generally discouraged - tests should pass reliably when their assertions are upheld.\" Software Engineering at Google: \"Just keep in mind that rerunning a test is only delaying the need to address the root cause of flakiness.\" Apple: \"It's important to remember retrying failures can hide problems in the actual product.\" Luo et al.: \"Although the current approaches used to deal with flaky tests may alleviate their impact, they are more “workarounds” rather than solutions.\"",
       "citations": [
-        {"title": "Common definitions", "author": "The Bazel Authors", "publisher": "Bazel Documentation", "date": "n.d.", "url": "https://bazel.build/reference/be/common-definitions", "accessed": "2026-12-07"},
-        {"title": "Software Engineering at Google, Chapter 11: Testing Overview", "author": "Adam Bender", "publisher": "Google (abseil.io)", "date": "n.d.", "url": "https://abseil.io/resources/swe-book/html/ch11.html", "accessed": "2026-12-07"},
-        {"title": "Diagnose unreliable code with test repetitions (WWDC21)", "author": "Apple Inc.", "publisher": "Apple Developer", "date": "2021-06", "url": "https://developer.apple.com/videos/play/wwdc2021/10296/", "accessed": "2026-12-07"},
-        {"title": "An Empirical Analysis of Flaky Tests (FSE 2014)", "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov", "publisher": "ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2014)", "date": "2014-11", "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf", "accessed": "2026-12-07"}
+        {
+          "title": "Common definitions",
+          "author": "The Bazel Authors",
+          "publisher": "Bazel Documentation",
+          "date": "n.d.",
+          "url": "https://bazel.build/reference/be/common-definitions",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Software Engineering at Google, Chapter 11: Testing Overview",
+          "author": "Adam Bender",
+          "publisher": "Google (abseil.io)",
+          "date": "n.d.",
+          "url": "https://abseil.io/resources/swe-book/html/ch11.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Diagnose unreliable code with test repetitions (WWDC21)",
+          "author": "Apple Inc.",
+          "publisher": "Apple Developer",
+          "date": "2021-06",
+          "url": "https://developer.apple.com/videos/play/wwdc2021/10296/",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "An Empirical Analysis of Flaky Tests (FSE 2014)",
+          "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov",
+          "publisher": "ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2014)",
+          "date": "2014-11",
+          "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "tool documentation, vendor engineering guidance and peer-reviewed study",
       "generated_by": "grow-cookbook research agent",
       "query": "Bazel common definitions test flaky attribute; Xcode test repetitions WWDC21",
-      "trust": {"score": 88, "basis": "Four independent publishers (Bazel, Google book, Apple, Illinois) agree; worded as discouragement and caution, not prohibition."},
+      "trust": {
+        "score": 88,
+        "basis": "Four independent publishers (Bazel, Google book, Apple, Illinois) agree; worded as discouragement and caution, not prohibition."
+      },
       "independence": "multi-independent"
     },
     {
@@ -542,12 +1033,22 @@
       "claim": "Android accepts retry mechanisms for big tests to keep developers productive, but says flaky tests should always be tracked and fixed.",
       "quote": "You should fix flaky tests, but sometimes the conditions that make them fail are so improbable that they are hard to reproduce. While you should always keep track of and fix flaky tests, a retrying mechanism can help maintain developer productivity by running the test a number of times until it passes. ... Key Point: Add retrying mechanisms to big tests, but always fix flaky tests.",
       "citations": [
-        {"title": "Big test stability", "author": "Android Developers", "publisher": "Google (developer.android.com)", "date": "n.d.", "url": "https://developer.android.com/training/testing/instrumented-tests/stability", "accessed": "2026-12-07"}
+        {
+          "title": "Big test stability",
+          "author": "Android Developers",
+          "publisher": "Google (developer.android.com)",
+          "date": "n.d.",
+          "url": "https://developer.android.com/training/testing/instrumented-tests/stability",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "official platform documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Android big test stability flaky sleep synchronization",
-      "trust": {"score": 78, "basis": "Platform owner's current guide; stated as \"should\" with an \"always\" key point."},
+      "trust": {
+        "score": 78,
+        "basis": "Platform owner's current guide; stated as \"should\" with an \"always\" key point."
+      },
       "independence": "single"
     },
     {
@@ -556,12 +1057,22 @@
       "claim": "Google found that marking a test flaky so it fails only after three consecutive failures reduces false positives but encourages developers to ignore flakiness and delays finding real breakage.",
       "quote": "We even have a way to denote a test as flaky - causing it to report a failure only if it fails 3 times in a row. This reduces false positives, but encourages developers to ignore flakiness in their own tests unless their tests start failing 3 times in a row, which is hardly a perfect solution.",
       "citations": [
-        {"title": "Flaky Tests at Google and How We Mitigate Them", "author": "John Micco", "publisher": "Google Testing Blog", "date": "2016-05-27", "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html", "accessed": "2026-12-07"}
+        {
+          "title": "Flaky Tests at Google and How We Mitigate Them",
+          "author": "John Micco",
+          "publisher": "Google Testing Blog",
+          "date": "2016-05-27",
+          "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "vendor engineering account (primary)",
       "generated_by": "grow-cookbook research agent",
       "query": "Google Testing Blog \"Flaky Tests at Google and How We Mitigate Them\"",
-      "trust": {"score": 72, "basis": "Google's first-hand account of its own mechanism; single publisher, consistent with retries-are-not-a-fix."},
+      "trust": {
+        "score": 52,
+        "basis": "Google's first-hand account of its own mechanism; single publisher, consistent with retries-are-not-a-fix. Second check 2026-12-07: refuted (quote-found yes, supports-claim partly): The quote supports \"reduces false positives but encourages developers to ignore flakiness\", but not \"delays finding real breakage\". Micco's next sentences do say that (a 15-minute flaky-marked test's breakage \"will not be discovered until 3 executions ... or 45 minutes\"), so extending the quote would fix this; lowered 72->52."
+      },
       "independence": "single"
     },
     {
@@ -570,15 +1081,46 @@
       "claim": "Ignoring a flaky test's failures is dangerous: the failure may be a real fault, and an ignored test has lost its value.",
       "quote": "Fowler: \"Once you start ignoring a regression test failure, then that test is useless and you might as well throw it away.\" Micco: \"It is quite common to ignore legitimate failures in flaky tests due to the high number of false-positives.\" Listfield: \"If the root cause is nondeterminism in the production code, ignoring the test means ignoring a production bug.\" Lam et al.: \"However, ignoring failures of flaky tests can be dangerous, since those failures may represent real faults in the production code.\"",
       "citations": [
-        {"title": "Eradicating Non-Determinism in Tests", "author": "Martin Fowler", "publisher": "martinfowler.com", "date": "2011-04-14", "url": "https://martinfowler.com/articles/nonDeterminism.html", "accessed": "2026-12-07"},
-        {"title": "Flaky Tests at Google and How We Mitigate Them", "author": "John Micco", "publisher": "Google Testing Blog", "date": "2016-05-27", "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html", "accessed": "2026-12-07"},
-        {"title": "Where do our flaky tests come from?", "author": "Jeff Listfield", "publisher": "Google Testing Blog", "date": "2017-04-17", "url": "https://testing.googleblog.com/2017/04/where-do-our-flaky-tests-come-from.html", "accessed": "2026-12-07"},
-        {"title": "Root Causing Flaky Tests in a Large-Scale Industrial Setting", "author": "Wing Lam, Patrice Godefroid, Suman Nath, Anirudh Santhiar, Suresh Thummalapenta", "publisher": "Microsoft Research (ISSTA 2019)", "date": "2019-07", "url": "https://www.microsoft.com/en-us/research/publication/root-causing-flaky-tests-in-a-large-scale-industrial-setting/", "accessed": "2026-12-07"}
+        {
+          "title": "Eradicating Non-Determinism in Tests",
+          "author": "Martin Fowler",
+          "publisher": "martinfowler.com",
+          "date": "2011-04-14",
+          "url": "https://martinfowler.com/articles/nonDeterminism.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Flaky Tests at Google and How We Mitigate Them",
+          "author": "John Micco",
+          "publisher": "Google Testing Blog",
+          "date": "2016-05-27",
+          "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Where do our flaky tests come from?",
+          "author": "Jeff Listfield",
+          "publisher": "Google Testing Blog",
+          "date": "2017-04-17",
+          "url": "https://testing.googleblog.com/2017/04/where-do-our-flaky-tests-come-from.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Root Causing Flaky Tests in a Large-Scale Industrial Setting",
+          "author": "Wing Lam, Patrice Godefroid, Suman Nath, Anirudh Santhiar, Suresh Thummalapenta",
+          "publisher": "Microsoft Research (ISSTA 2019)",
+          "date": "2019-07",
+          "url": "https://www.microsoft.com/en-us/research/publication/root-causing-flaky-tests-in-a-large-scale-industrial-setting/",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "practitioner article, vendor engineering accounts and peer-reviewed study",
       "generated_by": "grow-cookbook research agent",
       "query": "Root Causing Flaky Tests in a Large-Scale Industrial Setting Microsoft",
-      "trust": {"score": 86, "basis": "Independent publishers (Fowler, Google, Microsoft Research) describe the harm; all describe consequences, none states a requirement."},
+      "trust": {
+        "score": 86,
+        "basis": "Independent publishers (Fowler, Google, Microsoft Research) describe the harm; all describe consequences, none states a requirement."
+      },
       "independence": "multi-independent"
     },
     {
@@ -587,13 +1129,30 @@
       "claim": "Flaky tests should not simply be removed or disabled: in Luo et al. 24% of fixes changed the code under test and 94% of those fixed a real bug; pytest calls a permanent non-strict xfail dangerous.",
       "quote": "Luo et al.: \"F.12 Some fixes to flaky tests (24%) modify the CUT, and most of these cases (94%) fix a bug in the CUT.\" \"I.12 Flaky tests should not simply be removed or disabled because they can help uncover bugs in the CUT.\" pytest: \"This could be considered like a manual quarantine, and is rather dangerous to use permanently.\"",
       "citations": [
-        {"title": "An Empirical Analysis of Flaky Tests (FSE 2014)", "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov", "publisher": "ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2014)", "date": "2014-11", "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf", "accessed": "2026-12-07"},
-        {"title": "Flaky tests", "author": "pytest-dev", "publisher": "pytest documentation", "date": "n.d.", "url": "https://docs.pytest.org/en/stable/explanation/flaky.html", "accessed": "2026-12-07"}
+        {
+          "title": "An Empirical Analysis of Flaky Tests (FSE 2014)",
+          "author": "Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, Darko Marinov",
+          "publisher": "ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2014)",
+          "date": "2014-11",
+          "url": "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Flaky tests",
+          "author": "pytest-dev",
+          "publisher": "pytest documentation",
+          "date": "n.d.",
+          "url": "https://docs.pytest.org/en/stable/explanation/flaky.html",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "peer-reviewed empirical study and framework documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "Luo Hariri Eloussi Marinov \"An Empirical Analysis of Flaky Tests\" pdf; pytest flaky tests documentation",
-      "trust": {"score": 80, "basis": "Peer-reviewed figure with disclosed sample plus an independent framework owner; both at \"should not\" strength."},
+      "trust": {
+        "score": 80,
+        "basis": "Peer-reviewed figure with disclosed sample plus an independent framework owner; both at \"should not\" strength."
+      },
       "independence": "multi-independent"
     },
     {
@@ -602,13 +1161,30 @@
       "claim": "A non-deterministic test is moved out of the gating suite into quarantine and then fixed quickly; Google's tooling quarantines a test automatically when its flakiness is too high and files a bug.",
       "quote": "Fowler: \"Place any non-deterministic test in a quarantined area. (But fix quarantined tests quickly.)\" Micco: \"A tool that monitors the flakiness of tests and if the flakiness is too high, it automatically quarantines the test. Quarantining removes the test from the critical path and files a bug for developers to reduce the flakiness.\"",
       "citations": [
-        {"title": "Eradicating Non-Determinism in Tests", "author": "Martin Fowler", "publisher": "martinfowler.com", "date": "2011-04-14", "url": "https://martinfowler.com/articles/nonDeterminism.html", "accessed": "2026-12-07"},
-        {"title": "Flaky Tests at Google and How We Mitigate Them", "author": "John Micco", "publisher": "Google Testing Blog", "date": "2016-05-27", "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html", "accessed": "2026-12-07"}
+        {
+          "title": "Eradicating Non-Determinism in Tests",
+          "author": "Martin Fowler",
+          "publisher": "martinfowler.com",
+          "date": "2011-04-14",
+          "url": "https://martinfowler.com/articles/nonDeterminism.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Flaky Tests at Google and How We Mitigate Them",
+          "author": "John Micco",
+          "publisher": "Google Testing Blog",
+          "date": "2016-05-27",
+          "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "practitioner article and vendor engineering account",
       "generated_by": "grow-cookbook research agent",
       "query": "Fowler Eradicating Non-Determinism in Tests; Google Testing Blog flaky tests mitigate",
-      "trust": {"score": 80, "basis": "Two independent publishers agree on quarantine followed by fixing; advice-level."},
+      "trust": {
+        "score": 80,
+        "basis": "Two independent publishers agree on quarantine followed by fixing; advice-level."
+      },
       "independence": "multi-independent"
     },
     {
@@ -617,12 +1193,22 @@
       "claim": "pytest suggests removing a flaky test whose behaviour other tests cover, or rewriting it at a lower level to remove the flakiness.",
       "quote": "If the functionality is covered by other tests, perhaps the test can be removed. If not, perhaps it can be rewritten at a lower level which will remove the flakiness or make its source more apparent.",
       "citations": [
-        {"title": "Flaky tests", "author": "pytest-dev", "publisher": "pytest documentation", "date": "n.d.", "url": "https://docs.pytest.org/en/stable/explanation/flaky.html", "accessed": "2026-12-07"}
+        {
+          "title": "Flaky tests",
+          "author": "pytest-dev",
+          "publisher": "pytest documentation",
+          "date": "n.d.",
+          "url": "https://docs.pytest.org/en/stable/explanation/flaky.html",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "official framework documentation",
       "generated_by": "grow-cookbook research agent",
       "query": "pytest flaky tests documentation",
-      "trust": {"score": 72, "basis": "Framework owner's documentation, as a suggestion (\"perhaps\")."},
+      "trust": {
+        "score": 72,
+        "basis": "Framework owner's documentation, as a suggestion (\"perhaps\")."
+      },
       "independence": "single"
     },
     {
@@ -631,13 +1217,30 @@
       "claim": "Quarantine protects developers from a flaky test but can mask a real race condition or other bug, so quarantined tests must not be forgotten.",
       "quote": "Micco: \"This prevents it from becoming a problem for developers, but could easily mask a real race condition or some other bug in the code being tested.\" Fowler: \"As a result it's worthwhile to have a mechanism that ensures that tests don't stay in quarantine too long.\"",
       "citations": [
-        {"title": "Flaky Tests at Google and How We Mitigate Them", "author": "John Micco", "publisher": "Google Testing Blog", "date": "2016-05-27", "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html", "accessed": "2026-12-07"},
-        {"title": "Eradicating Non-Determinism in Tests", "author": "Martin Fowler", "publisher": "martinfowler.com", "date": "2011-04-14", "url": "https://martinfowler.com/articles/nonDeterminism.html", "accessed": "2026-12-07"}
+        {
+          "title": "Flaky Tests at Google and How We Mitigate Them",
+          "author": "John Micco",
+          "publisher": "Google Testing Blog",
+          "date": "2016-05-27",
+          "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Eradicating Non-Determinism in Tests",
+          "author": "Martin Fowler",
+          "publisher": "martinfowler.com",
+          "date": "2011-04-14",
+          "url": "https://martinfowler.com/articles/nonDeterminism.html",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "vendor engineering account and practitioner article",
       "generated_by": "grow-cookbook research agent",
       "query": "Fowler Eradicating Non-Determinism in Tests; Google Testing Blog flaky tests mitigate",
-      "trust": {"score": 76, "basis": "Two independent publishers state the same caution."},
+      "trust": {
+        "score": 76,
+        "basis": "Two independent publishers state the same caution."
+      },
       "independence": "multi-independent"
     },
     {
@@ -646,13 +1249,30 @@
       "claim": "The sources say a flaky test is to be fixed soon and that quarantine time should be limited, but none fixes a priority level; Fowler's examples of limits (eight tests, one week) are illustrations, not a standard.",
       "quote": "Fowler: \"Initially quarantine helps to reduce their damage to other tests, but you still have to fix them soon.\" \"One is a simple numeric limit: e.g. only allow 8 tests in quarantine. ... Another route is to put a time limit on how long a test may be in quarantine, such as no longer than a week.\" Software Engineering at Google: \"We fight hard to keep flakes in check, including actively investing engineering hours to fix them.\"",
       "citations": [
-        {"title": "Eradicating Non-Determinism in Tests", "author": "Martin Fowler", "publisher": "martinfowler.com", "date": "2011-04-14", "url": "https://martinfowler.com/articles/nonDeterminism.html", "accessed": "2026-12-07"},
-        {"title": "Software Engineering at Google, Chapter 11: Testing Overview", "author": "Adam Bender", "publisher": "Google (abseil.io)", "date": "n.d.", "url": "https://abseil.io/resources/swe-book/html/ch11.html", "accessed": "2026-12-07"}
+        {
+          "title": "Eradicating Non-Determinism in Tests",
+          "author": "Martin Fowler",
+          "publisher": "martinfowler.com",
+          "date": "2011-04-14",
+          "url": "https://martinfowler.com/articles/nonDeterminism.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Software Engineering at Google, Chapter 11: Testing Overview",
+          "author": "Adam Bender",
+          "publisher": "Google (abseil.io)",
+          "date": "n.d.",
+          "url": "https://abseil.io/resources/swe-book/html/ch11.html",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "practitioner article and vendor engineering guidance",
       "generated_by": "grow-cookbook research agent",
       "query": "Fowler Eradicating Non-Determinism in Tests; Software Engineering at Google testing overview flaky",
-      "trust": {"score": 74, "basis": "Two independent publishers support prompt fixing; neither names a priority level, and Fowler's numbers are offered as examples."},
+      "trust": {
+        "score": 74,
+        "basis": "Two independent publishers support prompt fixing; neither names a priority level, and Fowler's numbers are offered as examples."
+      },
       "independence": "multi-independent"
     },
     {
@@ -661,14 +1281,38 @@
       "claim": "Flakiness destroys confidence in a test suite: as flakiness approaches 1% tests lose value, teams lose trust, and engineers stop reacting to failures; developers widely perceive flakiness as significant.",
       "quote": "Software Engineering at Google: \"It doesn’t take needing to investigate many flakes before a team loses trust in the test suite. After that happens, engineers will stop reacting to test failures, eliminating any value the test suite provided. Our experience suggests that as you approach 1% flakiness, the tests begin to lose value.\" Fowler: \"Left uncontrolled, non-deterministic tests can completely destroy the value of an automated regression suite.\" Eck et al.: \"flakiness is perceived as significant by the vast majority of developers, regardless of their team's size and project's domain\"",
       "citations": [
-        {"title": "Software Engineering at Google, Chapter 11: Testing Overview", "author": "Adam Bender", "publisher": "Google (abseil.io)", "date": "n.d.", "url": "https://abseil.io/resources/swe-book/html/ch11.html", "accessed": "2026-12-07"},
-        {"title": "Eradicating Non-Determinism in Tests", "author": "Martin Fowler", "publisher": "martinfowler.com", "date": "2011-04-14", "url": "https://martinfowler.com/articles/nonDeterminism.html", "accessed": "2026-12-07"},
-        {"title": "Understanding Flaky Tests: The Developer's Perspective", "author": "Moritz Eck, Fabio Palomba, Marco Castelluccio, Alberto Bacchelli", "publisher": "arXiv", "date": "2019-07", "url": "https://arxiv.org/abs/1907.01466", "accessed": "2026-12-07"}
+        {
+          "title": "Software Engineering at Google, Chapter 11: Testing Overview",
+          "author": "Adam Bender",
+          "publisher": "Google (abseil.io)",
+          "date": "n.d.",
+          "url": "https://abseil.io/resources/swe-book/html/ch11.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Eradicating Non-Determinism in Tests",
+          "author": "Martin Fowler",
+          "publisher": "martinfowler.com",
+          "date": "2011-04-14",
+          "url": "https://martinfowler.com/articles/nonDeterminism.html",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Understanding Flaky Tests: The Developer's Perspective",
+          "author": "Moritz Eck, Fabio Palomba, Marco Castelluccio, Alberto Bacchelli",
+          "publisher": "arXiv",
+          "date": "2019-07",
+          "url": "https://arxiv.org/abs/1907.01466",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "vendor engineering guidance, practitioner article and empirical study",
       "generated_by": "grow-cookbook research agent",
       "query": "Understanding Flaky Tests: The Developer's Perspective; Software Engineering at Google testing overview flaky",
-      "trust": {"score": 82, "basis": "Three independent publishers; the 1% threshold is Google's experience, not a measured standard."},
+      "trust": {
+        "score": 82,
+        "basis": "Three independent publishers; the 1% threshold is Google's experience, not a measured standard."
+      },
       "independence": "multi-independent"
     },
     {
@@ -677,12 +1321,22 @@
       "claim": "Tests MUST NOT share mutable state (each test arranges its own)",
       "quote": "Tests MUST NOT share mutable state (each test arranges its own)",
       "citations": [
-        {"title": "flaky-test-prevention (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:d5563d9128a9b645232fb583634cc7cb4f6362b1:cookbook/guidelines/testing/flaky-test-prevention/rules.md", "accessed": "2026-12-07"}
+        {
+          "title": "flaky-test-prevention (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:d5563d9128a9b645232fb583634cc7cb4f6362b1:cookbook/guidelines/testing/flaky-test-prevention/rules.md",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "research brief rule under verification",
-      "trust": {"score": 0, "basis": "Contradicted at MUST NOT: tests-isolated-from-each-other, clean-shared-state-fixes-order-dependence and parallel-runs-expose-shared-state support the practice at SHOULD NOT; no source requires it."},
+      "trust": {
+        "score": 0,
+        "basis": "Contradicted at MUST NOT: tests-isolated-from-each-other, clean-shared-state-fixes-order-dependence and parallel-runs-expose-shared-state support the practice at SHOULD NOT; no source requires it."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -691,12 +1345,22 @@
       "claim": "Tests MUST NOT depend on execution order",
       "quote": "Tests MUST NOT depend on execution order",
       "citations": [
-        {"title": "flaky-test-prevention (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:d5563d9128a9b645232fb583634cc7cb4f6362b1:cookbook/guidelines/testing/flaky-test-prevention/rules.md", "accessed": "2026-12-07"}
+        {
+          "title": "flaky-test-prevention (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:d5563d9128a9b645232fb583634cc7cb4f6362b1:cookbook/guidelines/testing/flaky-test-prevention/rules.md",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "research brief rule under verification",
-      "trust": {"score": 0, "basis": "Contradicted at MUST NOT: tests-should-not-rely-on-order and tests-isolated-from-each-other support it at SHOULD NOT (\"typically should not\", \"should strive\"); no source requires it."},
+      "trust": {
+        "score": 0,
+        "basis": "Contradicted at MUST NOT: tests-should-not-rely-on-order and tests-isolated-from-each-other support it at SHOULD NOT (\"typically should not\", \"should strive\"); no source requires it."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -705,12 +1369,22 @@
       "claim": "Unit tests MUST NOT make real network calls (use fakes or stubs)",
       "quote": "Unit tests MUST NOT make real network calls (use fakes or stubs)",
       "citations": [
-        {"title": "flaky-test-prevention (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:d5563d9128a9b645232fb583634cc7cb4f6362b1:cookbook/guidelines/testing/flaky-test-prevention/rules.md", "accessed": "2026-12-07"}
+        {
+          "title": "flaky-test-prevention (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:d5563d9128a9b645232fb583634cc7cb4f6362b1:cookbook/guidelines/testing/flaky-test-prevention/rules.md",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "research brief rule under verification",
-      "trust": {"score": 0, "basis": "Contradicted at MUST NOT: small-tests-no-sleep-network-disk requires it only of Google's small tests, a size class distinct from unit scope (unit-scope-differs-from-test-size); unit-tests-avoid-infrastructure, tests-isolated-from-each-other and test-double-for-remote-services support it at SHOULD NOT."},
+      "trust": {
+        "score": 0,
+        "basis": "Contradicted at MUST NOT: small-tests-no-sleep-network-disk requires it only of Google's small tests, a size class distinct from unit scope (unit-scope-differs-from-test-size); unit-tests-avoid-infrastructure, tests-isolated-from-each-other and test-double-for-remote-services support it at SHOULD NOT."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -719,12 +1393,22 @@
       "claim": "Unit tests MUST NOT produce filesystem side effects (use temp directories, clean up in teardown)",
       "quote": "Unit tests MUST NOT produce filesystem side effects (use temp directories, clean up in teardown)",
       "citations": [
-        {"title": "flaky-test-prevention (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:d5563d9128a9b645232fb583634cc7cb4f6362b1:cookbook/guidelines/testing/flaky-test-prevention/rules.md", "accessed": "2026-12-07"}
+        {
+          "title": "flaky-test-prevention (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:d5563d9128a9b645232fb583634cc7cb4f6362b1:cookbook/guidelines/testing/flaky-test-prevention/rules.md",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "research brief rule under verification",
-      "trust": {"score": 0, "basis": "Contradicted at MUST NOT: framework-temp-directories, tests-isolated-from-each-other and unit-tests-avoid-infrastructure support it at SHOULD NOT; only Google's small-test size class forbids disk (small-tests-no-sleep-network-disk)."},
+      "trust": {
+        "score": 0,
+        "basis": "Contradicted at MUST NOT: framework-temp-directories, tests-isolated-from-each-other and unit-tests-avoid-infrastructure support it at SHOULD NOT; only Google's small-test size class forbids disk (small-tests-no-sleep-network-disk)."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -733,12 +1417,22 @@
       "claim": "Tests MUST NOT use `sleep()` or timing-dependent assertions — use deterministic waits or callbacks",
       "quote": "Tests MUST NOT use `sleep()` or timing-dependent assertions — use deterministic waits or callbacks",
       "citations": [
-        {"title": "flaky-test-prevention (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:d5563d9128a9b645232fb583634cc7cb4f6362b1:cookbook/guidelines/testing/flaky-test-prevention/rules.md", "accessed": "2026-12-07"}
+        {
+          "title": "flaky-test-prevention (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:d5563d9128a9b645232fb583634cc7cb4f6362b1:cookbook/guidelines/testing/flaky-test-prevention/rules.md",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "research brief rule under verification",
-      "trust": {"score": 0, "basis": "Contradicted at MUST NOT for all tests: sources split on requiring it. never-bare-sleep-for-async and small-tests-no-sleep-network-disk forbid sleeps (for async waits; for small tests), while avoid-sleep-wait-on-conditions, espresso-idling-resources-not-sleep and sleep-fixes-only-lower-the-chance say should avoid; strict-timing-assertions-flaky gives timing assertions no strength. Supported at SHOULD NOT."},
+      "trust": {
+        "score": 0,
+        "basis": "Contradicted at MUST NOT for all tests: sources split on requiring it. never-bare-sleep-for-async and small-tests-no-sleep-network-disk forbid sleeps (for async waits; for small tests), while avoid-sleep-wait-on-conditions, espresso-idling-resources-not-sleep and sleep-fixes-only-lower-the-chance say should avoid; strict-timing-assertions-flaky gives timing assertions no strength. Supported at SHOULD NOT."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -747,12 +1441,22 @@
       "claim": "A flaky test MUST NOT be ignored (never ignore).",
       "quote": "A flaky test MUST NOT be ignored (never ignore).",
       "citations": [
-        {"title": "flaky-test-prevention (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:d5563d9128a9b645232fb583634cc7cb4f6362b1:cookbook/guidelines/testing/flaky-test-prevention/rules.md", "accessed": "2026-12-07"}
+        {
+          "title": "flaky-test-prevention (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:d5563d9128a9b645232fb583634cc7cb4f6362b1:cookbook/guidelines/testing/flaky-test-prevention/rules.md",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "research brief rule under verification",
-      "trust": {"score": 0, "basis": "Contradicted at MUST NOT: ignoring-flaky-tests-misses-real-bugs, do-not-simply-disable-flaky-tests and retry-big-tests-but-fix support it at SHOULD NOT (\"should not\", \"should always ... fix\", \"dangerous\"); no source requires it."},
+      "trust": {
+        "score": 0,
+        "basis": "Contradicted at MUST NOT: ignoring-flaky-tests-misses-real-bugs, do-not-simply-disable-flaky-tests and retry-big-tests-but-fix support it at SHOULD NOT (\"should not\", \"should always ... fix\", \"dangerous\"); no source requires it."
+      },
       "independence": "uncorroborated"
     },
     {
@@ -761,32 +1465,194 @@
       "claim": "If a test fails intermittently, it is broken. It MUST be treated as a P1 bug.",
       "quote": "If a test fails intermittently, it is broken. It MUST be treated as a P1 bug.",
       "citations": [
-        {"title": "flaky-test-prevention (rules.md)", "author": "Agentic Developer Cookbook", "publisher": "agenticcookbook", "date": "n.d.", "url": "git:d5563d9128a9b645232fb583634cc7cb4f6362b1:cookbook/guidelines/testing/flaky-test-prevention/rules.md", "accessed": "2026-12-07"}
+        {
+          "title": "flaky-test-prevention (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:d5563d9128a9b645232fb583634cc7cb4f6362b1:cookbook/guidelines/testing/flaky-test-prevention/rules.md",
+          "accessed": "2026-12-07"
+        }
       ],
       "source_type": "prior cookbook text",
       "generated_by": "grow-cookbook research agent",
       "query": "research brief rule under verification",
-      "trust": {"score": 0, "basis": "no research source supports it"},
+      "trust": {
+        "score": 0,
+        "basis": "no research source supports it"
+      },
       "independence": "uncorroborated"
     }
   ],
   "verdicts": [
-    {"rule": "should-quarantine-flaky-tests-immediately", "verdict": "supported", "claims": ["quarantine-then-fix-quickly", "delete-or-rewrite-flaky-test", "quarantine-can-mask-bugs"]},
-    {"rule": "must-not-ignore-flaky-tests", "verdict": "contradicted", "claims": ["must-not-ignore-flaky-tests-prior", "ignoring-flaky-tests-misses-real-bugs", "do-not-simply-disable-flaky-tests", "retry-big-tests-but-fix"]},
-    {"rule": "must-treat-intermittent-failure-as-p1", "verdict": "slot", "slot": "flaky-test-priority", "claims": ["fix-flaky-tests-soon-no-fixed-priority", "quarantine-then-fix-quickly", "must-treat-intermittent-failure-as-p1-prior"]},
-    {"rule": "must-not-share-mutable-state", "verdict": "contradicted", "claims": ["must-not-share-mutable-state-prior", "tests-isolated-from-each-other", "clean-shared-state-fixes-order-dependence", "parallel-runs-expose-shared-state"]},
-    {"rule": "must-not-depend-on-execution-order", "verdict": "contradicted", "claims": ["must-not-depend-on-execution-order-prior", "tests-should-not-rely-on-order", "tests-isolated-from-each-other", "order-dependency-share"]},
-    {"rule": "must-not-make-real-network-calls-in-unit-tests", "verdict": "contradicted", "claims": ["must-not-make-real-network-calls-in-unit-tests-prior", "unit-tests-avoid-infrastructure", "small-tests-no-sleep-network-disk", "unit-scope-differs-from-test-size", "test-double-for-remote-services", "bazel-block-network", "luo-other-causes"]},
-    {"rule": "must-not-produce-filesystem-side-effects-in-unit-tests", "verdict": "contradicted", "claims": ["must-not-produce-filesystem-side-effects-in-unit-tests-prior", "framework-temp-directories", "tests-isolated-from-each-other", "unit-tests-avoid-infrastructure", "small-tests-no-sleep-network-disk", "luo-other-causes"]},
-    {"rule": "must-not-use-sleep-or-timing-assertions", "verdict": "contradicted", "claims": ["must-not-use-sleep-or-timing-assertions-prior", "never-bare-sleep-for-async", "small-tests-no-sleep-network-disk", "avoid-sleep-wait-on-conditions", "espresso-idling-resources-not-sleep", "sleep-fixes-only-lower-the-chance", "strict-timing-assertions-flaky", "fake-timers-control-time"]},
-    {"rule": "should-not-rely-on-system-clock", "verdict": "supported", "claims": ["wrap-or-inject-the-clock", "fixed-clock-for-tests", "fake-timers-control-time", "luo-other-causes"]},
-    {"rule": "guard-against-reported-flakiness-causes", "verdict": "new", "claims": ["luo-top-three-causes", "luo-other-causes", "order-dependency-share", "google-flaky-rate-and-causes", "fowler-common-causes"]},
-    {"rule": "seed-random-values-reproducibly", "verdict": "new", "claims": ["seed-randomness-reproducibly", "random-order-with-reported-seed", "luo-other-causes"]},
-    {"rule": "repeat-new-tests-before-merge", "verdict": "slot", "slot": "pre-merge-repeat-runs", "claims": ["luo-flaky-from-first-version", "reruns-needed-for-confidence", "repeat-run-tools"]},
-    {"rule": "run-tests-in-random-order", "verdict": "new", "claims": ["random-order-exposes-dependencies", "random-order-with-reported-seed", "order-dependency-share"]},
-    {"rule": "run-concurrent-tests-under-race-detector", "verdict": "new", "claims": ["run-tests-under-race-detector", "luo-top-three-causes"]},
-    {"rule": "retries-do-not-fix-flakiness", "verdict": "new", "claims": ["retries-are-not-a-fix", "retry-big-tests-but-fix", "flaky-marking-encourages-ignoring"]},
-    {"rule": "prefer-smaller-tests", "verdict": "new", "claims": ["larger-tests-flakier", "unit-scope-differs-from-test-size"]},
-    {"rule": "flaky-tests-destroy-confidence", "verdict": "new", "claims": ["flakiness-erodes-trust"]}
+    {
+      "rule": "should-quarantine-flaky-tests-immediately",
+      "verdict": "supported",
+      "claims": [
+        "quarantine-then-fix-quickly",
+        "delete-or-rewrite-flaky-test",
+        "quarantine-can-mask-bugs"
+      ]
+    },
+    {
+      "rule": "must-not-ignore-flaky-tests",
+      "verdict": "contradicted",
+      "claims": [
+        "must-not-ignore-flaky-tests-prior",
+        "ignoring-flaky-tests-misses-real-bugs",
+        "do-not-simply-disable-flaky-tests",
+        "retry-big-tests-but-fix"
+      ]
+    },
+    {
+      "rule": "must-treat-intermittent-failure-as-p1",
+      "verdict": "slot",
+      "slot": "flaky-test-priority",
+      "claims": [
+        "fix-flaky-tests-soon-no-fixed-priority",
+        "quarantine-then-fix-quickly",
+        "must-treat-intermittent-failure-as-p1-prior"
+      ]
+    },
+    {
+      "rule": "must-not-share-mutable-state",
+      "verdict": "contradicted",
+      "claims": [
+        "must-not-share-mutable-state-prior",
+        "tests-isolated-from-each-other",
+        "clean-shared-state-fixes-order-dependence",
+        "parallel-runs-expose-shared-state"
+      ]
+    },
+    {
+      "rule": "must-not-depend-on-execution-order",
+      "verdict": "contradicted",
+      "claims": [
+        "must-not-depend-on-execution-order-prior",
+        "tests-should-not-rely-on-order",
+        "tests-isolated-from-each-other",
+        "order-dependency-share"
+      ]
+    },
+    {
+      "rule": "must-not-make-real-network-calls-in-unit-tests",
+      "verdict": "contradicted",
+      "claims": [
+        "must-not-make-real-network-calls-in-unit-tests-prior",
+        "unit-tests-avoid-infrastructure",
+        "small-tests-no-sleep-network-disk",
+        "unit-scope-differs-from-test-size",
+        "test-double-for-remote-services",
+        "bazel-block-network",
+        "luo-other-causes"
+      ]
+    },
+    {
+      "rule": "must-not-produce-filesystem-side-effects-in-unit-tests",
+      "verdict": "contradicted",
+      "claims": [
+        "must-not-produce-filesystem-side-effects-in-unit-tests-prior",
+        "framework-temp-directories",
+        "tests-isolated-from-each-other",
+        "unit-tests-avoid-infrastructure",
+        "small-tests-no-sleep-network-disk",
+        "luo-other-causes"
+      ]
+    },
+    {
+      "rule": "must-not-use-sleep-or-timing-assertions",
+      "verdict": "contradicted",
+      "claims": [
+        "must-not-use-sleep-or-timing-assertions-prior",
+        "never-bare-sleep-for-async",
+        "small-tests-no-sleep-network-disk",
+        "avoid-sleep-wait-on-conditions",
+        "espresso-idling-resources-not-sleep",
+        "sleep-fixes-only-lower-the-chance",
+        "strict-timing-assertions-flaky",
+        "fake-timers-control-time"
+      ]
+    },
+    {
+      "rule": "should-not-rely-on-system-clock",
+      "verdict": "supported",
+      "claims": [
+        "wrap-or-inject-the-clock",
+        "fixed-clock-for-tests",
+        "fake-timers-control-time",
+        "luo-other-causes"
+      ]
+    },
+    {
+      "rule": "guard-against-reported-flakiness-causes",
+      "verdict": "new",
+      "claims": [
+        "luo-top-three-causes",
+        "luo-other-causes",
+        "order-dependency-share",
+        "google-flaky-rate-and-causes",
+        "fowler-common-causes"
+      ]
+    },
+    {
+      "rule": "seed-random-values-reproducibly",
+      "verdict": "new",
+      "claims": [
+        "seed-randomness-reproducibly",
+        "random-order-with-reported-seed",
+        "luo-other-causes"
+      ]
+    },
+    {
+      "rule": "repeat-new-tests-before-merge",
+      "verdict": "slot",
+      "slot": "pre-merge-repeat-runs",
+      "claims": [
+        "luo-flaky-from-first-version",
+        "reruns-needed-for-confidence",
+        "repeat-run-tools"
+      ]
+    },
+    {
+      "rule": "run-tests-in-random-order",
+      "verdict": "new",
+      "claims": [
+        "random-order-exposes-dependencies",
+        "random-order-with-reported-seed",
+        "order-dependency-share"
+      ]
+    },
+    {
+      "rule": "run-concurrent-tests-under-race-detector",
+      "verdict": "new",
+      "claims": [
+        "run-tests-under-race-detector",
+        "luo-top-three-causes"
+      ]
+    },
+    {
+      "rule": "retries-do-not-fix-flakiness",
+      "verdict": "new",
+      "claims": [
+        "retries-are-not-a-fix",
+        "retry-big-tests-but-fix",
+        "flaky-marking-encourages-ignoring"
+      ]
+    },
+    {
+      "rule": "prefer-smaller-tests",
+      "verdict": "new",
+      "claims": [
+        "larger-tests-flakier",
+        "unit-scope-differs-from-test-size"
+      ]
+    },
+    {
+      "rule": "flaky-tests-destroy-confidence",
+      "verdict": "new",
+      "claims": [
+        "flakiness-erodes-trust"
+      ]
+    }
   ]
 }
