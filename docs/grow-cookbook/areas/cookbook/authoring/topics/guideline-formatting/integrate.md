@@ -28,3 +28,17 @@ The stop stands, because the failure was not all the defect. Of the 102 L3 failu
     (1) "The source folder then keeps `single-h1`". In this cookbook the H1 is in the source. Its intro part is the H1 plus the statement: cookr's `artifact.py` documents `intro.md` as "the body before its first `## ` heading (H1 + statement)". This guideline's own `intro.md` has `# Guideline Formatting` on line 2, next to the meta `title: "Guideline Formatting"` in `artifact.json`. 284 of the 296 guideline `intro.md` parts start with an H1. So the source folder holds two titles by single-h1's own count, just as the doc form does.
     (2) "the compiler writes that H1". `cookr compile` (`compose_document`) copies the intro part as written. It adds no H1: the H1 at line 66 of the compiled doc is the one in `intro.md`.
     So the method is still not what this cookbook does. An author who followed "write no H1 of your own in any part file" would get a compiled doc with no H1, and FM-11 checks that H1. Fix: state, as informative text, that in this cookbook the intro part carries an H1 that matches the meta `title` (the source format puts it there and FM-11 checks it). Say that neither the source folder nor the compiled doc keeps `single-h1`, this guideline included, and give that as the stated reason the SHOULD is not kept. Then either describe the method as one for a guideline outside this tooling, or drop the claim that following it keeps the rule here. Leave `single-h1` as written.
+
+## Re-classification (2026-12-06, after cookr `follows`)
+
+The stop is confirmed. `reclassification.md` sorts the 102 failures in `lossless-3.md` into three classes:
+
+| Class | Count |
+|---|---|
+| (a) restates a returned or replaced rule | 25 |
+| (b) no research claim, or owner-kept text with an empty owner list | 23 |
+| (c) genuine | 54 |
+
+13 of the 54 (c) have no routing behind them. Examples: SHOULD raised to MUST (L3.61, L3.63), a MUST weakened (L3.62), `approved-by`/`approved-date` lost (L3.16), and the keyword-to-strength mapping (L3.21).
+
+Round 4's review also failed on 7 findings that are not lossless findings, such as change-history-not-commit-log saying "never". No lossless re-run can void a stop that those findings also decide, so none was made.

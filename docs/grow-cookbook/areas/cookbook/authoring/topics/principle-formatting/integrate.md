@@ -30,3 +30,17 @@ The round 4 review upheld every disputed L finding, on four grounds:
 - the statement's one to three sentences;
 - the fixed Change History columns;
 - the ~50-line body cap, now the `principle-body-line-cap` slot.
+
+## Re-classification (2026-12-06, after cookr `follows`)
+
+The stop is confirmed. `reclassification.md` sorts the 106 failures in `lossless-4.md` into three classes:
+
+| Class | Count |
+|---|---|
+| (a) restates a returned or replaced rule, which `follows` covers | 13 |
+| (b) dropped because its evidence is no research claim, or owner-kept or "partly confirmed" text with an empty owner list | 31 |
+| (c) not shown to be (a) or (b) | 62 |
+
+None of the 62 (c) loses supported content. 41 are still carried, failing only on stale or unjudged verdicts or matcher artifacts. The other 21 mix a routed rule's prior text with carried text.
+
+A stop is void only if no deciding failure is (c), and (b) counts as genuine unless a rule routes it. No rule routes these 31 (b). They cannot be accounted as `follows` or `moved`, so no re-run could void the stop, and none was made.

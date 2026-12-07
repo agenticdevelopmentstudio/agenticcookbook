@@ -18,3 +18,18 @@ The stop stands, because each failure kept real failures apart from the defect:
     - `one-keyword-set-never-mixed`: the same.
     - The review-focus line: "bold adds none".
 - **Another defect, not counted.** One L3 failure, the build-bar list line, came from a second cookr defect: a rule name inside a code span lends a negation or a number. The coordinator is fixing that one.
+
+## Re-classification (2026-12-06, after cookr `follows`)
+
+The stop is confirmed. `reclassification.md` sorts both deciding records into three classes:
+
+| Record | (a) | (b) | (c) | Total |
+|---|---|---|---|---|
+| lossless-2 | 8 | 14 | 10 | 32 |
+| lossless-3 | 10 | 14 | 18 | 42 |
+
+- **A genuine loss:** `should-is-recommendation` is a supported rule that was not routed, yet weighing before a SHOULD NOT dropped from MUST to SHOULD (L2.26, L3.33).
+- **(b):** 4 of the 14 in each record are routed by no rule. The other 10 are reference lines, which the fixed cookr now retires.
+- **One rule per `follows` entry:** each names a single rule, so a sentence that restates several routed rules cannot pass (L2.6, L2.32, L3.12, L3.41).
+
+No re-run was made, since none could void the stop.
