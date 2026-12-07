@@ -130,8 +130,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Kept: the review bar keeps separate fields, a defined scale (issue-severity-scale) and severity set by an assessor; judging levels by impact alone is in the prior quote of define-issue-severity-levels.",
-        "pin": "2d5ec2e7478d22c90cbfdb619cfd2697e7a86efce075a0db2695644db8c7df79"
+        "note": "Kept: the review bar keeps separate fields, a defined scale (issue-severity-scale) and severity set by an assessor rather than the reporter; judging levels by impact alone is in the prior quote of define-issue-severity-levels.",
+        "pin": "b991d7579dafb2c38189f83bc38b75a44bcd5b8a123d719344a9d8bd3bd9ca31"
       }
     },
     {
@@ -143,8 +143,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Kept: the review bar keeps triage within the stated time (triage-time-limit) by a named triager or rotation, the awaiting-triage mark and exactly one owner.",
-        "pin": "24369108f6a7be19ba322fb0ea154fcdbbd7c9fedd9f8db6236838b0b46cdbfa"
+        "note": "Kept: the review bar keeps triage within the team's triage-time-limit by a named triager or rotation and the awaiting-triage mark (the prior quote of triage-new-issues-promptly), and one owner now for every defect, which issue-has-one-owner's quote (every bug, exactly one person until closed) supports; backlog tasks go to task-breakdown as the revision says.",
+        "pin": "196f5265c25c06eba986dc797506d09d4178cc64f2fbee55872b96341b51c7d4"
       },
       "revised": "issue-has-one-owner states the one-owner practice for bugs (Spolsky: every bug needs to be assigned to exactly one person at all times, until it is closed), so the carrier now requires one owner of a defect, not of every issue; a backlog task not yet started is left to task-breakdown"
     },
@@ -157,8 +157,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Kept: the review bar keeps immediate attention, a wider notice (raised beyond its assignee) and ownership within the stated time (critical-issue-assignment-time) or escalation.",
-        "pin": "d8c47730574b604e06dfd7704d24472af5b47229fa94af746e89dbbf75276ac4"
+        "note": "Kept: the review bar keeps immediate attention, the wider notice (raised beyond its assignee) and ownership within critical-issue-assignment-time or escalation, which the prior quote of critical-issue-owned-or-escalated also states.",
+        "pin": "a51a1bed8eb3a7b41a3ae63420007abf89ad2839ee3fa4242f0d7445761af4a9"
       }
     },
     {
@@ -170,8 +170,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Kept: triage step 5 gives a critical issue an owner within critical-issue-assignment-time or escalates it by the documented path.",
-        "pin": "c64c71bb68ea8bfda74a1a2d7fb065950aea625095531b5446f6a028556ba53d"
+        "note": "Kept: triage step 5 gives a critical issue an owner within critical-issue-assignment-time or escalates it by the documented path to the level its severity names.",
+        "pin": "f2c39c6019cba129707a3b66924f7cb900dbfd25a05de03ad8fc8b02a0e73ba3"
       }
     },
     {
@@ -184,7 +184,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "Kept: the review focus keeps one field for both and a scale with undefined levels; levels judged by impact alone, so a regression neither raises nor lowers one, is in the prior quote of define-issue-severity-levels.",
-        "pin": "48887db854df8d06018b4d87d0a353834d49509e8379f90a3f2ef450c10f70e0"
+        "pin": "bfb20e6e6fc44a78e6722f796883be6597a308119fe7bbd3222bd91b827a3862"
       }
     },
     {
@@ -196,8 +196,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Kept: the review focus keeps no named triager or rotation, untriaged issues indistinguishable from triaged ones, and issues untriaged past the stated time (triage-time-limit).",
-        "pin": "be3d2ee6e26b249836545decd7f7ecc8dc6a1dfa02c7f8542a9f13362ed44613"
+        "note": "Kept: the review focus keeps no named triager or rotation, untriaged issues that look the same as triaged ones, and issues untriaged past triage-time-limit.",
+        "pin": "d69554f22690a547147b7bc6f77174929f09f9a7126562f71d1c13c9dd283856"
       }
     },
     {
@@ -209,8 +209,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Kept: the review focus keeps no owner or more than one, and a critical issue unowned past the stated time (critical-issue-assignment-time) and not escalated.",
-        "pin": "681e5c1c0e21cb89aa335f18ca58d6b62ccee6b48ad1ec63005f8351cb3088d9"
+        "note": "Kept: the review focus keeps a critical issue unowned past critical-issue-assignment-time and not escalated, and no owner or more than one now for a defect, the scope issue-has-one-owner's quote (every bug) supports, with tasks left to task-breakdown.",
+        "pin": "1a6b811adb00894445e75a2b9eb1c382ba561875ca7233b8177bb7a84c3bdba3"
       },
       "revised": "issue-has-one-owner states the one-owner practice for bugs (Spolsky: every bug needs to be assigned to exactly one person at all times, until it is closed), so the carrier now requires one owner of a defect, not of every issue; a backlog task not yet started is left to task-breakdown"
     },
@@ -220,7 +220,13 @@
         "a-build-must-establish",
         "triaging-a-new-issue"
       ],
-      "revised": "issue-has-one-owner states the one-owner practice for bugs (Spolsky: every bug needs to be assigned to exactly one person at all times, until it is closed), so the carrier now requires one owner of a defect, not of every issue; a backlog task not yet started is left to task-breakdown; issue-has-one-owner also holds the owner at all times until close, not only from triage"
+      "revised": "issue-has-one-owner states the one-owner practice for bugs (Spolsky: every bug needs to be assigned to exactly one person at all times, until it is closed), so the carrier now requires one owner of a defect, not of every issue; a backlog task not yet started is left to task-breakdown; issue-has-one-owner also holds the owner at all times until close, not only from triage",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: the build bar has every defect owned by exactly one person at all times until it closes and triaging step 5 assigns a defect one owner; the narrowing to defects and the 'at all times' come from issue-has-one-owner's quote (every bug, at all times, until closed), and backlog tasks are left to task-breakdown.",
+        "pin": "6cda479a47c2f2e61f3558135c59dd45027f28ceb146c9a4e658b06f77b13f6d"
+      }
     },
     {
       "sentence": "**every-issue-has-one-owner**: Each issue SHOULD be assigned to exactly one owner once it is triaged, and stay owned by one person until it is closed. (claim: issue-has-one-owner)",
@@ -229,7 +235,13 @@
         "triaging-a-new-issue",
         "a-build-must-establish"
       ],
-      "revised": "issue-has-one-owner states the one-owner practice for bugs (Spolsky: every bug needs to be assigned to exactly one person at all times, until it is closed), so the carrier now requires one owner of a defect, not of every issue; a backlog task not yet started is left to task-breakdown; issue-has-one-owner also holds the owner at all times until close, not only from triage"
+      "revised": "issue-has-one-owner states the one-owner practice for bugs (Spolsky: every bug needs to be assigned to exactly one person at all times, until it is closed), so the carrier now requires one owner of a defect, not of every issue; a backlog task not yet started is left to task-breakdown; issue-has-one-owner also holds the owner at all times until close, not only from triage",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept at SHOULD for defects: every-issue-has-one-owner requires exactly one person at all times until closed, which issue-has-one-owner's quote (every bug) supports; tasks are left to task-breakdown as the revision and intro say, and the build bar and triage step 5 carry it.",
+        "pin": "3aa99793ea6824d3dbfeaa3b60d5ac8cba980af20655c32f3cafbdc938987f13"
+      }
     },
     {
       "sentence": "Keep every project issue in one tracker and triage each new one promptly: a named triager gives it one owner and assesses its severity by impact, apart from its priority.",
@@ -237,7 +249,13 @@
         "intro",
         "every-issue-has-one-owner"
       ],
-      "revised": "issue-has-one-owner supports one owner for a defect (a bug) and triage-sets-severity-on-every-defect with task-may-have-no-severity a severity for a defect, so the intro now has the triager give a defect one owner"
+      "revised": "issue-has-one-owner supports one owner for a defect (a bug) and triage-sets-severity-on-every-defect with task-may-have-no-severity a severity for a defect, so the intro now has the triager give a defect one owner",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: the intro keeps one tracker, prompt triage by a named triager, severity by impact apart from priority, and one owner now for a defect, as issue-has-one-owner (every bug) and the defect-only severity claims support.",
+        "pin": "cad961799b4a266152d781e0dd4aea7f8831d4a51920533d8aede3fa200c6161"
+      }
     },
     {
       "sentence": "Assign it to one owner.",
@@ -245,7 +263,13 @@
         "triaging-a-new-issue",
         "every-issue-has-one-owner"
       ],
-      "revised": "issue-has-one-owner states the one-owner practice for bugs (Spolsky: every bug needs to be assigned to exactly one person at all times, until it is closed), so the carrier now requires one owner of a defect, not of every issue; a backlog task not yet started is left to task-breakdown; the step now assigns one owner to a defect"
+      "revised": "issue-has-one-owner states the one-owner practice for bugs (Spolsky: every bug needs to be assigned to exactly one person at all times, until it is closed), so the carrier now requires one owner of a defect, not of every issue; a backlog task not yet started is left to task-breakdown; the step now assigns one owner to a defect",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: triaging step 5 assigns a defect to one owner and every-issue-has-one-owner requires it; issue-has-one-owner's quote is about bugs, and a backlog task's assignment is left to task-breakdown as the revision says.",
+        "pin": "b4579ebe3429d34b84bbbcc66f4b60ffce9208611eed5b2f53c786c392193625"
+      }
     }
   ],
   "follows": [
@@ -319,12 +343,12 @@
   "dropped": [
     {
       "sentence": "`issue-records-minimum-fields`: every issue record carries its identifier, description, impact, owner, status and next steps or target date, and every defect gives steps to reproduce, expected and actual results.",
-      "reason": "unsupported in part: prince2-issue-register gives the identifier, description, status, owner, decisions and actions, and no claim gives an impact summary or a target date; the practice, as supported, is kept in issue-records-minimum-fields",
+      "reason": "unsupported in part: no claim makes an impact summary or a target date a minimum field, so both are dropped; the owner is narrowed from every issue record to a defect's record because issue-has-one-owner quotes Spolsky on every bug, while a backlog task is assigned when work on it starts (task-breakdown); kept in issue-records-minimum-fields: the identifier and status (prince2-issue-register), the description, a defect's owner (issue-has-one-owner) and its steps to reproduce, expected and actual results (spolsky-three-things)",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: prince2-issue-register gives identifier, status, decisions and actions, and no claim makes an impact summary or target date a minimum record field; the supported fields and the defect's three parts are kept in the build bar.",
-        "pin": "a855bacb44e90088add9a3026b3515642cead5839045dfa37e76491dfff498ee"
+        "note": "True: no claim makes an impact summary or a target date a record field (impact lives in a defect's severity, defect-has-severity-every-issue-has-status; targets are per-severity limits, not fields), and issue-has-one-owner's quote is about every bug, so a defect's owner is kept; issue-records-minimum-fields keeps identifier, description, status, decisions and actions (for next steps) and the defect's three parts at SHOULD.",
+        "pin": "ed80b46c5fd8b8da2472f5b5aa7b2a08404779d9c23d201f44779fb95df9d707"
       }
     },
     {
@@ -333,8 +357,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim covers specialist findings; references-between-records supports linking an issue to the records that raised it, which link-issues-to-related-records carries and which covers a finding that raised an issue.",
-        "pin": "1b106e46e679313443e1950402173885a7ebe520ed0ad359862b22a732f7c22b"
+        "note": "True: no claim covers specialist findings (the research's verdict for link-issues-to-findings cites references-between-records), and link-issues-to-related-records carries linking an issue to the records that raised it at SHOULD.",
+        "pin": "5796e6f76d7df634dfe3f20ac22cf52e487d8543e339bb7afcadbd87bcb8f471"
       }
     },
     {
@@ -343,8 +367,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: task-may-have-no-severity limits severity to defects, and the rest is kept: categorizing and prioritizing in identify-assess-severity-and-triage, who works it in every-issue-has-one-owner, whether in close-unplanned-work-definitively.",
-        "pin": "490b759d00a2ad265bdc475201a86dbda3edd6a15f328925cab232f83aca10e3"
+        "note": "True: task-may-have-no-severity limits severity to defects and no claim makes triage 'decide on' an issue; identify-assess-severity-and-triage keeps categorizing, prioritizing and actioning, triage step 5 gives a defect its owner, and close-unplanned-work-definitively covers work not done.",
+        "pin": "a53af9c2cad155ee52fb93ea2df9e6009e586ae3f62749f7438222c8d49421cd"
       }
     },
     {
@@ -353,8 +377,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: critical-notifies-beyond-assignee raises the issue beyond its assignee to release management or managers; escalate-critical-issues keeps immediate attention and that wider notice.",
-        "pin": "f76a94f99f565a2d0db105ca8faaddc5a56961f40d493d206e693a5acaa7ca3e"
+        "note": "True: critical-notifies-beyond-assignee raises the issue beyond its assignee, not a triage queue; escalate-critical-issues keeps immediate attention and that wider notice.",
+        "pin": "008e36c4793045ea91881f714edda3bec631898cf43cc579b37137066c74a219"
       }
     },
     {
@@ -363,8 +387,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: escalate-unresolved-after-time is no claim and open-severe-issues-reviewed-past-limit covers severe issues with review or justification; no claim supports escalating every unresolved issue.",
-        "pin": "9efce09141d6f7807e00bf0bcb122f9859251e6046567f7c8f24e016d60b4630"
+        "note": "True: open-severe-issues-reviewed-past-limit covers severe issues, reviewed or justified, and no claim supports escalating every unresolved issue; escalate-unresolved-after-time-limit carries what the claim supports.",
+        "pin": "555595d143ce582dfa69e384470d34b0686a5e0c7d8773e38940efcb47dde4c0"
       }
     },
     {
@@ -373,8 +397,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: verify-resolution and only-opener-closes name a person (reporter or verifier) and no claim names a test; the person-based confirmation is kept.",
-        "pin": "24d2be8fc3d5345aa96f813fbb833dd6d8bf93d9293abb055c4d59243d66587c"
+        "note": "True: verify-resolution (Verifier, QA Contact) and only-opener-closes name a person and no claim names a test; the build bar keeps confirmation by the reporter or a named verifier.",
+        "pin": "68d0f4953516e41ff1c95209c0872d10ce61fddfc439ae7c60a760147d5e1e68"
       }
     },
     {
@@ -383,8 +407,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: tell-reporter-the-outcome supports telling the person who raised the issue, not stakeholders at large; that is kept in communicate-resolution-to-stakeholders.",
-        "pin": "2df58b35578ebfff098e145235e15ca774a93878d8b3c67f68e762afedf5cf7e"
+        "note": "True: tell-reporter-the-outcome supports telling the person who raised the issue, not stakeholders at large; communicate-resolution-to-stakeholders and the build bar keep that.",
+        "pin": "fd5548851024d84f92da9251f63c155b29e167db875141a3aa47b206fa34e8b4"
       }
     },
     {
@@ -393,8 +417,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim supports escalating every unresolved issue; the written escalation process stays in the review bar and severe issues past the point are reviewed or justified.",
-        "pin": "1532297a02ea45d7734c50b627e4be37569653f7cad693bfb1a4912a2b004ad7"
+        "note": "True: no claim supports escalating every unresolved issue; the review bar keeps the written escalation process and has severe issues past the agreed point reviewed or justified, as open-severe-issues-reviewed-past-limit says.",
+        "pin": "bd6504becda33ee19fe7032db8878e0798cfa4cf2afa50971ac5f6ceff6c2602"
       }
     },
     {
@@ -403,8 +427,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim supports a test as the confirmer; closing-an-issue step 1 keeps confirmation by the reporter or a named verifier.",
-        "pin": "b2d1ecb96ece75d3e0e94504e7b1bee6296111dbe73a1f53c8663508bb3fdc16"
+        "note": "True: no claim supports a test as the confirmer; closing-an-issue step 1 confirms the fix by the reporter or a named verifier.",
+        "pin": "436b9eb37df2ec0c799e53b2efc675c10e70c017cee3e9bb732f1ab955c192eb"
       }
     },
     {
@@ -414,7 +438,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: tell-reporter-the-outcome covers the person who raised the issue, not stakeholders; closing-an-issue step 4 tells the reporter where the project does so.",
-        "pin": "cbf7c6dd290f943eb652b5a377386d9e0d952f9a38f7e2e3e4c16e54e4e74092"
+        "pin": "7418e7640050d66dda91066d727654751beb707da754b01a01cc5b4e6e347067"
       }
     },
     {
@@ -423,8 +447,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim gives Atlassian's three levels and the Atlassian triage page is not among research.json's sources; the Mozilla scale and 'the scale is the project's own' are kept in examples.",
-        "pin": "28ffefe9ac07bb3abb5157a19e901a0ec20a14f99f0bd3b93ea0e59b2abac190"
+        "note": "True: no claim gives Atlassian's three levels and the Atlassian triage page is not among research.json's sources; examples keeps Mozilla's scale and that the scale is the project's own.",
+        "pin": "e58f01c64e2a1a7fa2a819cd812a9ec0bb0a3dac73a0144a278dd45485c3a351"
       }
     },
     {
@@ -433,8 +457,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Guideline's own history: the term served only the owner-text rule link-issues-to-findings, now aliased to link-issues-to-related-records.",
-        "pin": "ad22dddb9c41e7dc7c10b24f0d9098c8bbb2fbe92ee5545f90c79c6dff77d29a"
+        "note": "Guideline's own history: the term served only the owner-text rule link-issues-to-findings, now link-issues-to-related-records on references-between-records.",
+        "pin": "480633f600187ebafe0be3156387671653091db684926047102d60f69e75a3d5"
       }
     },
     {
@@ -444,7 +468,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: Chromium and Atlassian's bug-triage page are not among research.json's sources; the rationale keeps triage's definition and named owner from triage-identifies-categorizes-prioritizes and triage-has-named-owner.",
-        "pin": "37bc43af56c2e9d1db363f4e4256a6a6ddc1dcdc10ab178cffdd5cc05e477e03"
+        "pin": "4d7e5bb3887142535e6206789585a48d34db4b781de93bf43d3be54c8d3d85e8"
       }
     },
     {
@@ -453,8 +477,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: the Atlassian blog is not among the sources and no claim states the split; the conflation reason stays in severity-kept-apart-from-priority and the rationale.",
-        "pin": "65e28270d18509ca0cfab9ab0c19eabf415ab9ef7fb7a5b2a23ea333ae7b3f2a"
+        "note": "True: the Atlassian blog is not among research.json's sources and no claim states the split; the conflation reason stays in severity-kept-apart-from-priority and the rationale.",
+        "pin": "71acf5db43c1d3f989d6673c180307512a0dcd1a781cc0ff84dce8fcefcbcd1f"
       }
     },
     {
@@ -464,7 +488,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim says GitHub ships neither field or Linear has no severity; Bugzilla, Google and Jira's fields stay in the rationale from severity-separate-from-priority and jira-priority-conflates-severity.",
-        "pin": "eab14b65617728a054ced2606ad0bca5f76e11bbe8dc806446d7b35bfb2f0d94"
+        "pin": "8cf9b96e09c057b680966cf4a48b9f529854a7ad63f6973a5315094e50b32156"
       }
     },
     {
@@ -473,8 +497,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim gives Atlassian's three levels; the rationale now draws the shared criteria from severity-levels-defined (Mozilla and GitLab).",
-        "pin": "9b0be011487e4f5cccdb0b53c78f4cf21a78c61fa9abd7161459104121428195"
+        "note": "True: no claim gives Atlassian's three levels; the rationale draws the shared criteria from severity-levels-defined (Mozilla and GitLab).",
+        "pin": "3bb6400254d410109797e2427dfcc0e419e12bdb8206b46e0f6555c22f4ce4fd"
       }
     },
     {
@@ -483,8 +507,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: research.json limitations state no source was found for filers inflating priority and the study is not among the sources; Mozilla's 'not set by filers' stays in the rationale.",
-        "pin": "6e8f144d517a5d54f44d771ae41cad57b6d770810ecf8a6f9d701a6264cc9ed7"
+        "note": "True: research.json limitations say no source was found for filers inflating priority and the openalex study is not among research.json's sources; Mozilla's 'not set by filers' stays in the rationale and severity-set-by-assessor-not-reporter.",
+        "pin": "b4bb21d4c12d9d40786145a6848e858f5a989c13a900cf0783e1c91f00eb266b"
       }
     },
     {
@@ -493,8 +517,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: Chromium is not among the sources, and escalate-critical-full-attention and critical-notifies-beyond-assignee give Mozilla, Kubernetes and GitLab, not Google or Linear; the rationale is rewritten from them.",
-        "pin": "3d6150cdecd5d8ced428d3eb7f3ee4f9a43d8c48f726b8773a1500bdb8097081"
+        "note": "True: Chromium is not among research.json's sources, and escalate-critical-full-attention and critical-notifies-beyond-assignee give Mozilla, Kubernetes and GitLab, not Google or Linear; the rationale is rewritten from them.",
+        "pin": "ef3fab1196689b88f3c9d577f917f8ef148dca605fd44a275b57e89a2dd55e09"
       }
     },
     {
@@ -503,8 +527,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: limitations record PMBOK as unreadable (403) and the CDC newsletter is not among the sources; Linear tying limits to priority stays in the rationale.",
-        "pin": "589d5d1064de86c2aafa3cee3fe63f679d5e415ae1862c2b875b2479e0039829"
+        "note": "True: limitations record PMBOK as unreadable (403) and the CDC newsletter is not among research.json's sources; Linear tying limits to priority stays in the rationale.",
+        "pin": "d6b7fbbbfafdc1876cf5e97b008c2dfba839095906d87a8856a0b3bec0d2a292"
       }
     },
     {
@@ -514,7 +538,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: resolution-reason-from-fixed-set gives Jira, GitHub and Google, not FogBugz; the rest stays in the rationale.",
-        "pin": "aa58a32477e0f44b9cf7c583dc715e5941fdaf7af2bf58e725dcf3092dfb22e3"
+        "pin": "ea893ec1be2533bcf133d66eb0ff94adc5986f70f70335ee9dd9c80af4accf96"
       }
     },
     {
@@ -523,8 +547,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim supports a test or Jira's verifier and the Atlassian page is not among the sources; the rationale keeps Spolsky, Google's Verifier and Bugzilla's QA Contact.",
-        "pin": "9ec84b62af090ccc90d45d36d3f182ed9c7483584c85b87982faeefb1455ad7c"
+        "note": "True: no claim supports a test and the Atlassian page is not among research.json's sources; the rationale keeps Spolsky, Google's Verifier and Bugzilla's QA Contact.",
+        "pin": "b8257a0356d290fb00f107dfd8ca5de5c442192567c18e11eed34595d2453793"
       }
     },
     {
@@ -534,7 +558,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: neither duplicate claim cites Google; the rationale keeps the sources those claims give.",
-        "pin": "f1b85d5ab1ea1df81541b69091fb98083b3a879c282677277ac6b1ead68f1aca"
+        "pin": "9a0aceff004cc5fe9609fa10f730cce705796a4b7854876c7959311bd59a296c"
       }
     },
     {
@@ -543,8 +567,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Guideline's own history: an evidence note about the earlier source set (the CDC newsletter is not among the sources); the rationale now has its own single-source note.",
-        "pin": "45c414d3ff2c804dcae50ca80808bdfd3e4097284b6e2b10a50146fcb5608822"
+        "note": "Guideline's own history: an evidence note about the earlier source set (the CDC newsletter is not among research.json's sources); the rationale now has its own single-source note.",
+        "pin": "0bfa0ca5587c0d254c86fe6d9425a4bb574c7891379f9871b8e3d2ce4c9a5452"
       }
     },
     {
@@ -553,8 +577,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: limitations record PMBOK (403) and ISO 21502 as unreadable and the CDC newsletter is not among the sources; ITIL through Atlassian stays in the rationale.",
-        "pin": "6a015970b1c5131ba41aadeccc52a1b565ea2d967e365929275249a3c3e20da2"
+        "note": "True: limitations record PMBOK (403) and ISO 21502 as unreadable and no claim cites them, and the CDC newsletter is not among research.json's sources; ITIL through Atlassian stays in the rationale.",
+        "pin": "ca6bb01a7214af38d0879d8019d95fbb011bfbae4ab179c8b62497b0b7b88e71"
       }
     },
     {
@@ -563,8 +587,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Guideline's own history: both owner-text rules were routed by the research (one replaced, one aliased).",
-        "pin": "8499e9895c6a3bbf9a22f9e0140cee9a98541841dc56292121f2eb41f2dd2e56"
+        "note": "Guideline's own history: both owner-text rules were routed by the research (issue-has-severity-and-status contradicted and replaced, link-issues-to-findings renamed).",
+        "pin": "f903ae10d63a66ec0cb0e27d3481f4e5a9d2e9c5f129779766761557472b36ad"
       }
     },
     {
@@ -574,7 +598,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "Guideline's own history, superseded: references-between-records now backs linking related records, and the severity contradiction is settled by defect-has-severity-every-issue-has-status.",
-        "pin": "ef18dd979c0ab243bed98dcf387ded9eb0750853bc96e0d6cfbcef00065a5fa2"
+        "pin": "7982c6a859564a3203d5c4aaf5ca29707b8b0a7a4e357548c19742432f7bf3e8"
       }
     },
     {
@@ -583,8 +607,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Guideline's own history: research.json open_questions is empty and the slots, task-may-have-no-severity and verify-resolution settle these questions.",
-        "pin": "4bc3707d097fad407e4e9a937bfab4b99ab578077d82e92bdd1db0a4fd04e4b8"
+        "note": "Guideline's own history: research.json open_questions is empty and the four slots, task-may-have-no-severity and verify-resolution settle these questions.",
+        "pin": "274bb433abed1f96a9e5cbc9465c1f81dae512ac82771d975315342c4cd8f37b"
       }
     },
     {
@@ -593,8 +617,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: none of these three Atlassian pages is among research.json's sources; a reference line states no practice.",
-        "pin": "a061a94eae74cad1a17995fc488b71bdb615025e94e79a45ff07815f290878c9"
+        "note": "True: none of these three Atlassian pages (bug triage, the realigning blog, problem-management/process) is not among research.json's sources; a reference line states no practice.",
+        "pin": "7291c19a87cfe7eeec2ce889479d93095ad0b0ab60d6dc2ee608ae5e37864a38"
       }
     },
     {
@@ -603,8 +627,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: the confluence 'Configuring statuses' page is not among the sources; the line's other two pages stay in references.",
-        "pin": "14cb5baceaf9212f1cb459fcfd694b3ceb1683a95f9186cb0b1bf0366fe3f2a3"
+        "note": "True: the confluence 'Configuring statuses' page is not among research.json's sources; the line's other two pages stay in research.json's sources.",
+        "pin": "cd399e00ebb2c6f540f2bbf3e4d562f5f179c38d21be6ef70176936bb278274c"
       }
     },
     {
@@ -613,8 +637,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: the raw.githubusercontent URL is not among the sources; the same guide stays in references at kubernetes.dev.",
-        "pin": "abf3c8413aa7fba6afdcd2f25fb92dace5712962f86a622f1071db686ef2f0a2"
+        "note": "True: the raw.githubusercontent URL is not among research.json's sources; the same guide is a source at kubernetes.dev.",
+        "pin": "f5af540289812711ea0c340b805f1d57c87c0b21910af1debd4849d42291b2d5"
       }
     },
     {
@@ -623,8 +647,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: Chromium's page is not among research.json's sources.",
-        "pin": "eec5f191a724eae69f75483a9b61b22815e0ccd9f2d9e02b5b4a817928caf91d"
+        "note": "True: Chromium's triage page is not among research.json's sources.",
+        "pin": "cfa9d596f0605e0b3d268250d752830d0e56398728cbe91d287326bd39e6ab89"
       }
     },
     {
@@ -633,8 +657,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: Emma Humphries' post is not among the sources; the Mozilla pages stay in references.",
-        "pin": "acc26ab563d9778e657ecaf19e4991468d3d3ba8f2f7505ca5be0bf7542d234c"
+        "note": "True: Emma Humphries' groups.google.com post is not among research.json's sources; the Mozilla pages are sources.",
+        "pin": "b0a21427ae55ae049e63a21550e8a1eba42cd5f7c447fb15f21f52f65e434952"
       }
     },
     {
@@ -643,8 +667,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: Linear's unplanned-work page is not among the sources; Triage and Issue properties stay in references.",
-        "pin": "ac964c4314e3523cdfcbf1b7f8fb380aa2bb2a519c76089225da93f6868c59f2"
+        "note": "True: Linear's unplanned-work page is not among research.json's sources; Triage and Issue properties are sources.",
+        "pin": "f6394b30251f9067a5a83cdec62fdd2b1e38f0591c2055ce87368f1be3ce3851"
       }
     },
     {
@@ -653,8 +677,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: Managing labels, Best practices for Projects and the REST API page are not among the sources; the other GitHub pages stay in references.",
-        "pin": "ea328d7fb8d1fdbd43d20e5ae037f9b82d6ed8e12ebde286841bdad02911b156"
+        "note": "True: Managing labels, Best practices for Projects and the REST API page are not among research.json's sources; the other GitHub pages are.",
+        "pin": "3b9e9b7dab79d78c85dc5e7f1bcaa87570d633544e80cbe0f1280736481f499a"
       }
     },
     {
@@ -663,8 +687,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: a fragment of the CDC reference line, and the CDC newsletter is not among the sources.",
-        "pin": "f10df06fb7082e1219564440da00cdb2e836938f3de9aa4c68b2595620928b37"
+        "note": "True: a splitter fragment of the CDC reference line, and the CDC newsletter is not among research.json's sources.",
+        "pin": "985ce0c95a56874659f89465a15129c37952637c7d202c18bd903eeaef9f6a44"
       }
     },
     {
@@ -674,7 +698,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the CDC newsletter is not among research.json's sources.",
-        "pin": "86acb1668e08813a68bf912dc169421b4db00473100a32b62b41784270490e10"
+        "pin": "8bacca1ef6909be97f3e8769973504ed5f9516085e9c7a2b0ce82a75b38392c7"
       }
     },
     {
@@ -684,7 +708,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the PeopleCert PRINCE2 7 article is not among research.json's sources (PRINCE2 is read through prince2.wiki).",
-        "pin": "3ca4e298aec27c39191e630e9d593c4c1b88ef1a70a87826ad48ccc584a0875c"
+        "pin": "c6ea5124fbbbd3d397279db4d55ad6e0ce8093075815dddd9f3e3cc94df5c11d"
       }
     },
     {
@@ -693,8 +717,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: the Gavidia-Calderon study is not among the sources and limitations say no source supports the inflation reason.",
-        "pin": "dc3a7984904bea12ef3ba8e88bae3a774e9220f5f9a646e1af645cbf43e3ca7f"
+        "note": "True: the Gavidia-Calderon study is not among research.json's sources and limitations say no source supports the inflation reason.",
+        "pin": "7a7425071457fc1473af9b4374efd2fe30108e3f7997d725a2790b15046cd42a"
       }
     },
     {
@@ -703,8 +727,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: pmbok-issue-log is no claim (PMBOK unreadable), and bug-database-everyone-uses scopes the practice beyond a weekend project; the rest is kept at SHOULD in one-tracker-everyone-uses.",
-        "pin": "01dc31bcafa5dad891b651ba404296897ca04473821f77f1e5048ba73aad962e"
+        "note": "True: pmbok-issue-log is no claim (PMBOK unreadable, 403), and bug-database-everyone-uses scopes the practice beyond a weekend project; the rest is kept at SHOULD in one-tracker-everyone-uses.",
+        "pin": "adaa641124fe38c143f2b70c421aa2428934aa891d791a01f6feee22b5531879"
       }
     },
     {
@@ -714,7 +738,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: pmbok-issue-log is no claim (PMBOK unreadable); the broad scope is kept at MAY in issue-covers-more-than-defects, whose 'anything the team needs to discuss' and 'anyone at any time' cover the rest.",
-        "pin": "54c28f4fe266d98429ece88ce4f1077c543ab1cd23e2da4da2bcb24e93c525e7"
+        "pin": "bcdc9f1a4cfdf60d73874c9751b426300d0bc3998d67fd20b4e5dd9d936fbbf0"
       }
     },
     {
@@ -723,8 +747,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: issue-log-minimum-fields is no claim and no claim gives an impact summary or target date as minimum fields; the supported fields and the defect's three parts are kept at SHOULD.",
-        "pin": "9a35c15184ba6477d0e53d843c58d9ee1fcb637a0b84dc34be89e51e402c32eb"
+        "note": "True: issue-log-minimum-fields is no claim and no claim makes an impact summary or target date a minimum field; identifier, description, status and the defect's three parts are kept at SHOULD, and the owner now for a defect, as issue-has-one-owner's quote (every bug) supports and every-issue-has-one-owner's revision records.",
+        "pin": "c7460331ea112837cd53d0fd78be4bc4e7c4b731ad881eea85360adf9e05f9e7"
       }
     },
     {
@@ -734,7 +758,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: link-issues-to-findings-prior was the only basis; references-between-records backs link-issues-to-related-records at SHOULD, which covers the record that raised an issue.",
-        "pin": "b27e0f6a73a8e9764f05668b0375f98d32b5027ecfe3b68bc8eb4823c6b4ef73"
+        "pin": "492af7a9549a2ae655f34315eb9c41b06ec0877f7418c89f40926bbc725fd3a4"
       }
     },
     {
@@ -743,8 +767,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: linear-triage-inbox is no claim and task-may-have-no-severity limits severity to defects; categorizing, prioritizing and actioning stay in identify-assess-severity-and-triage, who works it in every-issue-has-one-owner.",
-        "pin": "19777935bbc0abafd93a231305043ecff62fb83da024e7c16ca3ca50be3f716c"
+        "note": "True: linear-triage-inbox is no claim and task-may-have-no-severity limits severity to defects; categorizing, prioritizing and actioning stay in identify-assess-severity-and-triage, and a defect's owner is given in triage step 5.",
+        "pin": "dd00f3458ce2e3bc15e09918afb8e55379906be0a2daa28ced5049f5916b35a8"
       }
     },
     {
@@ -753,8 +777,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: limitations state no source supports the inflation reason; the practice is kept at SHOULD in severity-set-by-assessor-not-reporter.",
-        "pin": "2289b25ee6bfe47695cececb5e741c8334ae47f73c3682e27f3ce3f063eb07dd"
+        "note": "True: limitations say no source supports the inflation reason (priority-inflation is no claim); the practice is kept at SHOULD in severity-set-by-assessor-not-reporter.",
+        "pin": "62964ec4dbab1c1ef9c301bdc08ae82898874602f7db0aeee0201e664a0f2505"
       }
     },
     {
@@ -763,8 +787,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: critical-notifies-beyond-assignee raises the issue beyond the assignee; escalate-critical-issues keeps immediate attention, the wider notice and the Mozilla example at SHOULD.",
-        "pin": "2807e6e96f2187bc192645b0b9282bd4008812eabcb5262688fcf262d00143b8"
+        "note": "True: critical-notifies-beyond-assignee raises the issue beyond the assignee, not a triage queue; escalate-critical-issues keeps immediate attention, the wider notice and the Mozilla example at SHOULD.",
+        "pin": "f2a4c08dba732bff9fc093c62c24fe591dbffba1273eba40cfaa68e63f5e1aa2"
       }
     },
     {
@@ -773,8 +797,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: escalate-unresolved-after-time is no claim and open-severe-issues-reviewed-past-limit covers only severe issues with review or justification; no claim supports escalating every unresolved issue.",
-        "pin": "a0ccda995d3e8a4c3402f3a007b89beb9a924cd851a9638ff582fafacb8fca0a"
+        "note": "True: escalate-unresolved-after-time is no claim and open-severe-issues-reviewed-past-limit covers only severe issues with review or justification; escalate-unresolved-after-time-limit carries that at SHOULD.",
+        "pin": "6304f6e06e1f273f191810ccb6e41a2a3f5ecf7dede50c9c6ae93feb2677393b"
       }
     },
     {
@@ -784,7 +808,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: link-fix-to-issue gives GitHub and Jira only, not a Jira Service Management problem linked to a change; the rest is kept at SHOULD.",
-        "pin": "728fe381ed15d6b223130cccc9e269bf98bccdd0e3a236223014d13553f8e935"
+        "pin": "d22fa884561432fe6d44d23c197f87ac6da73453327d799c2afaa3a8618bc8ac"
       }
     },
     {
@@ -794,7 +818,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: verify-resolution and only-opener-closes name a person and no claim names a test; the rest is kept at SHOULD.",
-        "pin": "f3ee7192545773c09d2d108858e4d215bb844252e19f59105d4de2851dad59e4"
+        "pin": "a835f65cd30ada408e6f21173f43795df4a2ef9fa7a6aba145bff0c330182447"
       }
     },
     {
@@ -804,7 +828,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: communicate-resolution is no claim and tell-reporter-the-outcome covers the person who raised it; kept at MAY for that person.",
-        "pin": "44e39d6547dfbcfc95689847c4c7e45a50063ff31d8a1268b2ab34ab6936611a"
+        "pin": "aef929bd5940ccbbf23f02e4f4acdcdec39ec9d6b48e6276996c3da04593320a"
       }
     },
     {
@@ -813,8 +837,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: limitations state no source supports the refiling reason; the practice is kept at SHOULD in close-duplicates-linking-canonical.",
-        "pin": "e868a0105826bffe6d377465de4d9e908d5f82f70826c5775257c33333950dde"
+        "note": "True: limitations say no source supports the refiling reason (duplicates-refiled is no claim); the practice is kept at SHOULD in close-duplicates-linking-canonical.",
+        "pin": "482b0f8968d0e29dee3b2e0196d2267da4ced0f371ee3bdad4de9c297025085e"
       }
     },
     {
@@ -823,8 +847,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: close-not-planned-definitively is no claim and close-as-not-planned asks for an explanation; the practice is kept at SHOULD with an explanation.",
-        "pin": "5f5a0901e3a0d3ba08c68db1c413d9fa67911baa88f317a7b2fae051a6e57be9"
+        "note": "True: close-not-planned-definitively is no claim and close-as-not-planned and close-unwanted-honestly ask for an explanation; kept at SHOULD with an explanation.",
+        "pin": "b0145d2c6878a5b4e42d49804b72b03df4588f7d3036a662c88edddc23c81ced"
       }
     },
     {
@@ -833,8 +857,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim makes impact or next step a minimum record field; the review focus keeps the supported fields and the defect's three parts.",
-        "pin": "f47b83a8b74e54da4fcdc72f8f19423b4d40d9dc69fcd10a8c1c21bc7ba73de1"
+        "note": "True: no claim makes impact or next step a minimum record field (prince2-issue-register's decisions and actions are kept); the review focus keeps identifier, description, status, the defect's three parts and a defect's owner, the owner scope issue-has-one-owner's quote (every bug) supports.",
+        "pin": "831c08509718311b48fcacba17a8f4048df15bc2fdecaca44f79cde3f6ab30d1"
       }
     },
     {
@@ -843,8 +867,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim supports escalating every unresolved issue; the review focus keeps 'no written escalation process' and the severe-issue review or justification.",
-        "pin": "01a7fe4f1765dee1b59474f589ba4752f99095fe3000a957aa9487f1151d930d"
+        "note": "True: no claim supports escalating every unresolved issue; the review focus keeps 'no written escalation process' and the severe issue neither reviewed nor justified.",
+        "pin": "c4f0e5eb0c59fd59fd571abdd291f38d3e8cc31ca676c9e0d9207661ccdeba1e"
       }
     }
   ]
