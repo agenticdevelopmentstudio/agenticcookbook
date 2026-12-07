@@ -5,7 +5,6 @@ A cycle check over the exported milestone links, followed by the critical path:
 
 ```python
 from graphlib import TopologicalSorter, CycleError
-import networkx as nx
 
 # milestone -> the milestones it depends on
 depends_on = {
@@ -14,19 +13,26 @@ depends_on = {
     "beta": {"api-freeze"},
     "launch": {"beta", "docs-ready"},
 }
+# durations, in working days, of the work on each link
+days = {("start", "api-freeze"): 15, ("api-freeze", "docs-ready"): 5,
+        ("api-freeze", "beta"): 10, ("beta", "launch"): 5, ("docs-ready", "launch"): 3}
 
 try:
     order = list(TopologicalSorter(depends_on).static_order())
 except CycleError as err:
     raise SystemExit(f"cycle in milestone chain: {' -> '.join(err.args[1])}")
 
-# durations, in working days, of the work on each link
-days = {("start", "api-freeze"): 15, ("api-freeze", "docs-ready"): 5,
-        ("api-freeze", "beta"): 10, ("beta", "launch"): 5, ("docs-ready", "launch"): 3}
-g = nx.DiGraph()
-for (a, b), d in days.items():
-    g.add_edge(a, b, days=d)
-print(nx.dag_longest_path(g, weight="days"))   # ['start', 'api-freeze', 'beta', 'launch']
+# in topological order: the earliest day each milestone is reached, and the link that sets it
+earliest, via = {}, {}
+for m in order:
+    earliest[m] = 0
+    for p in depends_on.get(m, ()):
+        if earliest[p] + days[(p, m)] > earliest[m]:
+            earliest[m], via[m] = earliest[p] + days[(p, m)], p
+path = ["launch"]
+while path[-1] in via:
+    path.append(via[path[-1]])
+print(earliest["launch"], path[::-1])   # 30 ['start', 'api-freeze', 'beta', 'launch']
 ```
 
 Had `start` also depended on `launch`, the sort would have stopped with `cycle in milestone chain: api-freeze -> docs-ready -> launch -> start -> api-freeze` (graphlib lists each milestone followed by one that depends on it, starting from whichever node it reaches first).

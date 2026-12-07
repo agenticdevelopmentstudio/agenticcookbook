@@ -3,42 +3,42 @@
 - `track-milestone-progress`: each milestone's progress is tracked.
 - `milestone-marks-a-key-event`: each milestone marks a key event or stage and has no duration.
 - `milestone-has-completion-criteria`: each milestone has clear conditions for its completion.
-- `schedule-has-start-and-finish-milestones`: the schedule has a start milestone and a finish milestone, with no work before the start and all scope done by the finish.
+- `schedule-has-start-and-finish-milestones`: the schedule has a start milestone and a finish milestone.
 - `work-is-not-a-milestone`: no work is represented as a milestone.
 - `keep-milestones-few`: the milestones are few enough that the activity sequences driving them stay easy to identify.
 - `document-standard-milestones`: where a standard set of milestones is used and documented, each entry has a description, completion criteria, a work-breakdown reference and a deciding authority.
-- `one-place-for-the-target-date`: each target ship date is tracked in one place, and every level of schedule reporting comes from one schedule dataset.
-- `link-milestones-by-logic-not-fixed-dates`: every activity and milestone is joined by logic links, each activity with a predecessor and a successor, and milestone dates come from that logic.
+- `one-place-for-the-target-date`: each target ship date is tracked in one place.
+- `link-milestones-by-logic-not-fixed-dates`: every activity and milestone is joined by logic links, each activity with a predecessor and a successor.
 - `justify-missing-logic`: every activity missing a predecessor or successor, other than the start and finish milestones, is justified in the schedule documentation.
 - `no-hard-constraints-in-the-baseline`: the baseline and the official status updates carry no hard date constraint.
 - `justify-unavoidable-hard-constraints`: every unavoidable hard date constraint names its controlling outside event in the basis document.
+- `plan-near-term-in-detail`: where the team plans by rolling wave, the near-term work is planned in more detail than the work further out.
 - `milestone-chains-have-no-cycles`: the dependency chains between milestones hold no cycle.
 - `check-chains-for-cycles`: the dependency links pass the team's `cycle-check-method`.
 - `report-the-cycle-found`: a failed cycle check names the cycle it found.
 - `identify-the-critical-path`: the critical path is identified as the longest-duration path through the acyclic logic.
-- `critical-chain-is-an-option`: where the team schedules by critical chain instead of critical path, the schedule is resource based, with time taken out of task estimates held in buffers.
+- `critical-chain-is-an-option`: where the team schedules by critical chain instead of critical path, the time taken out of task estimates is held in project and feeding buffers.
 - `hold-explicit-schedule-contingency`: contingency is held as separate, monitored contingency activities.
 - `estimate-without-padding`: activity durations are most-likely estimates with no risk margin inside them.
 - `float-is-not-contingency`: no total float is counted as schedule contingency.
-- `contingency-under-change-control`: each allocation of schedule contingency went through a formal change process.
 - `size-contingency-by-risk-analysis`: where a schedule risk analysis is run, it gives the contingency for a stated level of confidence and lists the high-priority risks.
+- `contingency-under-change-control`: each allocation of contingency goes through the team's change process.
 - `status-against-a-status-date`: each update states its status date, with actuals before it and forecasts after it.
 - `status-date-is-not-view-or-save-date`: no update uses the viewing date or the latest save date as its status date.
-- `reforecast-work-left-before-the-status-date`: no incomplete task or milestone sits un-progressed before the status date; each is started, completed or re-forecast.
+- `reforecast-work-left-before-the-status-date`: no incomplete activity or milestone is left un-progressed before the status date.
 - `update-on-a-regular-cadence`: the schedule is updated on a regular cadence suited to the project's duration, complexity and risk.
 - `consider-tracking-more-often-than-reported`: where the team tracks progress more often than it reports it, progress is tracked in the schedule at that finer interval.
 - `keep-a-baseline-and-report-variance`: a baseline is kept under change control and each forecast milestone date is compared with its baseline date and its downstream effect.
-- `find-variance-cause-and-impact`: each significant variance has its root cause and its impact on completion stated.
-- `explain-every-milestone-date-change`: each status update carries a status, gives the status of the key milestone dates, the finish date included, and explains each change to them; a milestone's own date stays optional.
+- `find-variance-cause-and-impact`: each significant variance has its root cause and its impact on the finish found.
+- `explain-every-milestone-date-change`: each status update gives the status of each key milestone and its target date where it has one, the finish date included, and explains each change to them.
 - `document-schedule-changes`: every change made during statusing is documented, and each salient one is justified with its likely effect.
 - `identify-at-risk-or-blocked-milestones`: each status update identifies the at-risk and blocked milestones.
 - `act-on-blocked-milestones`: each blocked milestone is raised when active work is reviewed and acted on.
 - `at-risk-milestone-names-its-risk`: every milestone reported at risk names the risk or concern behind it.
-- `blocked-milestone-has-issue-or-concern`: each blocked milestone is recorded as blocked by a corresponding issue or concern, through a blocked-by link or a flag.
+- `blocked-milestone-has-issue-or-concern`: each blocked milestone is linked to, or flagged with, the issue or concern that blocks it.
 - `forecast-dates-from-history-as-ranges`: each forecast milestone date is drawn from the team's history and paired with a probability.
 - `forecast-charts-do-not-replace-empiricism`: where burn-down, burn-up or cumulative flow charts forecast progress, the work actually done is inspected as well.
 - `commit-after-uncertainty-narrows`: no milestone date is committed before the decisions that narrow its estimate are made.
 - `commit-near-term-forecast-later`: where a roadmap commits only the next increment, the later increments are marked as forecasts.
-- `plan-near-term-in-detail`: where the team plans by rolling wave, the near-term work is planned in more discrete detail than the long-term work.
 - `fix-the-date-flex-the-scope`: where the time is fixed, the scope is what varies to fit it.
 
