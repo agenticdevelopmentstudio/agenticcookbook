@@ -104,17 +104,7 @@
     },
     {
       "sentence": "`pf-no-copied-conventions`: no bullet copies a common style convention the agent knows or a rule a linter checks",
-      "to": [
-        "what-a-reviewer-looks-for",
-        "rationale",
-        "standard-link-detail-not-copy"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "what-a-reviewer-looks-for flags copied style conventions and lint rules, so the check is kept; pf-only-what-the-agent-lacks also states it as a SHOULD.",
-        "pin": "0eb718cf6406c8acf6b6737b33ba38e2b5ce7a3420a8e6ad79bd0be89aedcf9c"
-      }
+      "to": "pf-text-holds-untooled-guidance"
     },
     {
       "sentence": "`pf-bullet-for-a-repeated-mistake`: each bullet answers a mistake agents repeat without it",
@@ -134,14 +124,8 @@
       "to": [
         "a-build-must-establish",
         "slots",
-        "what-a-reviewer-looks-for"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "a-build-must-establish holds the body within principle-body-line-cap, slots sets it to ~50 lines excluding frontmatter and history, and what-a-reviewer-looks-for flags detailed guidance copied in instead of linked.",
-        "pin": "7291d638f66aa5bfa1c1135a9b4e2b6ac1636c6aeaed8e3f7d899785aacb3092"
-      }
+        "standard-link-detail-not-copy"
+      ]
     },
     {
       "sentence": "`pf-change-history`: the file ends with a `## Change History` table whose columns are Version, Date, Author and Summary",
@@ -471,38 +455,6 @@
       ]
     },
     {
-      "sentence": "Keep it to what the agent cannot work out for itself, size it against the always-loaded budget when it loads on every task, and leave every check a script can decide to a tool.",
-      "to": [
-        "intro",
-        "pf-always-loaded-budget",
-        "pf-format-checks-tool-enforced"
-      ],
-      "retargeted": {
-        "from": [
-          "intro",
-          "pf-always-loaded-budget"
-        ],
-        "to": [
-          "intro",
-          "pf-always-loaded-budget",
-          "pf-format-checks-tool-enforced"
-        ],
-        "judged": {
-          "by": "independent judge (opus)",
-          "verdict": "fail",
-          "note": "intro and pf-always-loaded-budget keep what the agent lacks and the always-loaded sizing, but they drop leaving every check a script can decide to a tool. pf-format-checks-tool-enforced carries that, and how-to-keep-the-rules does too ('Let tools decide what they can').",
-          "pin": "fd274e3580471894c4e432763d916880f7357fa46c6cf3af07b337bb4cacc6b7"
-        },
-        "seal": "4bb7dd3a7f542b7ccd51f829833303f44b94a19cee3e5021a180a69716ab8e73"
-      },
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "intro keeps holding only what the agent cannot work out and sizing against everything always loaded when it loads on every task; pf-always-loaded-budget keeps the budget at SHOULD, and pf-format-checks-tool-enforced keeps that each check a script can decide SHOULD be enforced by a tool.",
-        "pin": "7ac991666734d534198c8c534e20c23a3c74fd4db007c7c8495893ead357e7ff"
-      }
-    },
-    {
       "sentence": "`pf-frontmatter-complete`, `pf-no-domain-field`, `pf-type-field`: Standards-process documents such as PEPs require a fixed preamble, agent skill files require validated frontmatter, and JSON Schema's `required` and `const` and Astro's collection schemas, which error on a violation, make required fields, a fixed field set and a fixed type checkable by a tool, so the three rules stay MUST.",
       "to": [
         "pf-frontmatter-complete",
@@ -760,38 +712,6 @@
         "verdict": "pass",
         "note": "rationale keeps contradicting instructions letting the model pick either, Cursor referencing a file instead of copying it, and Diátaxis keeping instruction in its own document.",
         "pin": "3d3a4a333662fdf61eaa7f597135c4391788d049043caa88a6a3fafb1a7d69d7"
-      }
-    },
-    {
-      "sentence": "`roles-intro-history-unroled`: The main point comes first and reaches every reader; a change history is written for people, not machines, and every line an agent always loads costs attention, so the history stays out of the skills.",
-      "to": [
-        "rationale",
-        "intro",
-        "roles-intro-history-unroled"
-      ],
-      "retargeted": {
-        "from": [
-          "rationale",
-          "intro"
-        ],
-        "to": [
-          "rationale",
-          "intro",
-          "roles-intro-history-unroled"
-        ],
-        "judged": {
-          "by": "independent judge (opus)",
-          "verdict": "fail",
-          "note": "rationale and intro keep the history written for people, the per-line attention cost and the main point first, but not that the main point reaches every reader (every compiled skill). roles-intro-history-unroled carries that ('the intro holds the statement, which every compiled skill gets').",
-          "pin": "95331e1f22566e34b996a4ecbfb9a51366184b4851e3a373784bd162aef451a7"
-        },
-        "seal": "6a06c5b0d83bdec5caa6df5a1560c69ca4825207a6cc9305f3831084d6368910"
-      },
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "intro keeps the main point first; roles-intro-history-unroled keeps, at SHOULD, that the intro reaches every compiled skill and the history, written for people, reaches none; rationale keeps that every always-loaded line costs attention as the reason the history stays out of the skills.",
-        "pin": "03c516422fcf80f1586dcbd8f742487280ad84d1d63a63d2c481d290a8e03224"
       }
     },
     {
@@ -1059,10 +979,7 @@
     },
     {
       "sentence": "**pf-no-copied-conventions**: A principle SHOULD NOT copy in common style conventions the agent already knows or a linter can check. (claim: cursor-use-a-linter)",
-      "to": [
-        "pf-only-what-the-agent-lacks",
-        "rationale"
-      ]
+      "to": "pf-text-holds-untooled-guidance"
     },
     {
       "sentence": "**pf-always-loaded-budget**: Principles that load on every task SHOULD be sized against the budget for everything an agent always loads, not one file alone, because every always-loaded line takes some of the agent's attention on every task and instruction-following accuracy falls as instruction density grows; the hosts set that budget (Claude Code targets under 200 lines per always-loaded file, and Codex stops adding instruction files once their combined size reaches 32 KiB by default), and of a principle compiled to skills only each skill's name and description load at startup. (claims: claude-md-200-lines, codex-32kib-combined, claude-md-every-line-costs, ifscale-density-degrades, agentskills-metadata-always-loaded)",
@@ -1364,6 +1281,70 @@
         "a-build-must-establish",
         "rationale"
       ]
+    },
+    {
+      "sentence": "Keep it to what the agent cannot work out for itself, size it against the always-loaded budget when it loads on every task, and leave every check a script can decide to a tool.",
+      "to": [
+        "intro",
+        "pf-always-loaded-budget",
+        "pf-format-checks-tool-enforced"
+      ],
+      "retargeted": {
+        "from": [
+          "intro",
+          "pf-always-loaded-budget"
+        ],
+        "to": [
+          "intro",
+          "pf-always-loaded-budget",
+          "pf-format-checks-tool-enforced"
+        ],
+        "judged": {
+          "by": "independent judge (opus)",
+          "verdict": "fail",
+          "note": "intro and pf-always-loaded-budget keep what the agent lacks and the always-loaded sizing, but they drop leaving every check a script can decide to a tool. pf-format-checks-tool-enforced carries that, and how-to-keep-the-rules does too ('Let tools decide what they can').",
+          "pin": "fd274e3580471894c4e432763d916880f7357fa46c6cf3af07b337bb4cacc6b7"
+        },
+        "seal": "4bb7dd3a7f542b7ccd51f829833303f44b94a19cee3e5021a180a69716ab8e73"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "intro keeps holding only what the agent cannot work out and sizing against everything always loaded when it loads on every task; pf-always-loaded-budget keeps the budget at SHOULD, and pf-format-checks-tool-enforced keeps that each check a script can decide SHOULD be enforced by a tool.",
+        "pin": "7ac991666734d534198c8c534e20c23a3c74fd4db007c7c8495893ead357e7ff"
+      }
+    },
+    {
+      "sentence": "`roles-intro-history-unroled`: The main point comes first and reaches every reader; a change history is written for people, not machines, and every line an agent always loads costs attention, so the history stays out of the skills.",
+      "to": [
+        "rationale",
+        "intro",
+        "roles-intro-history-unroled"
+      ],
+      "retargeted": {
+        "from": [
+          "rationale",
+          "intro"
+        ],
+        "to": [
+          "rationale",
+          "intro",
+          "roles-intro-history-unroled"
+        ],
+        "judged": {
+          "by": "independent judge (opus)",
+          "verdict": "fail",
+          "note": "rationale and intro keep the history written for people, the per-line attention cost and the main point first, but not that the main point reaches every reader (every compiled skill). roles-intro-history-unroled carries that ('the intro holds the statement, which every compiled skill gets').",
+          "pin": "95331e1f22566e34b996a4ecbfb9a51366184b4851e3a373784bd162aef451a7"
+        },
+        "seal": "6a06c5b0d83bdec5caa6df5a1560c69ca4825207a6cc9305f3831084d6368910"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "intro keeps the main point first; roles-intro-history-unroled keeps, at SHOULD, that the intro reaches every compiled skill and the history, written for people, reaches none; rationale keeps that every always-loaded line costs attention as the reason the history stays out of the skills.",
+        "pin": "03c516422fcf80f1586dcbd8f742487280ad84d1d63a63d2c481d290a8e03224"
+      }
     }
   ],
   "obsolete": [],
