@@ -10,5 +10,6 @@
 - A task with no time expectation.
 - Every task assigned at planning, long before work on it begins; a started task with no assignee or with several; a backlog with no order.
 - In a project that uses milestones, a task not linked to the milestone it serves.
-- A blocked task not identified, not marked as blocked where the tracker allows it, left without action, with no "blocked by" link where it waits on a tracked item, or with no brief note naming the cause and whom or what it waits on; resolved blocker notes discarded.
+- A blocked task not identified, not marked as blocked where the tracker allows it, left without action, with no "blocked by" link where it waits on a tracked item, with no specific blocker, or with no note giving the reason; resolved blocker notes discarded.
+- A blocker note that does not name both the cause of the block and whom or what the task waits on.
 
