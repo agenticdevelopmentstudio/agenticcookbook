@@ -1,0 +1,80 @@
+{
+  "format": 2,
+  "meta": {
+    "id": "456f23bd-4523-47e8-9541-073ac046f2ad",
+    "title": "Requirement Keywords",
+    "type": "guideline",
+    "version": "1.0.2",
+    "status": "draft",
+    "language": "en",
+    "created": "2026-11-21",
+    "modified": "2026-12-01",
+    "author": "Mike Fullerton",
+    "copyright": "2026 Mike Fullerton",
+    "license": "MIT",
+    "summary": "How cookbook rules use RFC 2119 keywords: what MUST, SHOULD and MAY mean, case, where keywords belong, and how a keyword sets a lint finding's severity.",
+    "platforms": [],
+    "tags": [
+      "authoring",
+      "requirement-keywords",
+      "rfc-2119",
+      "lint-severity"
+    ],
+    "depends-on": [],
+    "related": [
+      "99eb40d3-98a6-4213-9fee-f8a62694dba4",
+      "04fe1298-3880-4584-8a4a-c7a538eb5193",
+      "0eab597e-13c6-4678-ac9f-4384d1aec25d"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc2119.txt",
+      "https://www.rfc-editor.org/rfc/rfc8174.txt",
+      "https://www.rfc-editor.org/rfc/rfc7322.txt",
+      "https://www.w3.org/TR/qaframe-spec/",
+      "https://www.w3.org/guide/manual-of-style/",
+      "https://www.w3.org/wiki/RfcKeywords",
+      "https://infra.spec.whatwg.org/",
+      "https://www.oasis-open.org/?p=3585",
+      "https://www.mhonarc.org/archive/html/ietf/2011-09/pdfBUKoWRBJxm.pdf",
+      "https://portal.etsi.org/Services/editHelp/Search/FAQs/Requirements",
+      "https://raw.githubusercontent.com/GSA/plainlanguage.gov/main/_pages/guidelines/conversational/shall-and-must.md",
+      "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0016.html",
+      "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0017.html",
+      "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0018.html",
+      "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0019.html",
+      "https://lists.w3.org/Archives/Public/spec-prod/2023AprJun/0024.html",
+      "https://respec.org/docs/",
+      "https://speced.github.io/bikeshed/",
+      "https://raw.githubusercontent.com/ietf-tools/idnits/main/idnits",
+      "https://vale.sh/docs/styles",
+      "https://vale.sh/docs/keys/minalertlevel",
+      "https://eslint.org/docs/latest/use/configure/rules",
+      "https://eslint.org/docs/latest/use/command-line-interface",
+      "https://github.com/DavidAnson/markdownlint",
+      "https://github.com/DavidAnson/markdownlint-cli2",
+      "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html",
+      "https://docs.github.com/en/code-security/code-scanning/managing-code-scanning-alerts/triaging-code-scanning-alerts-in-pull-requests",
+      "https://docs.github.com/en/code-security/code-scanning/managing-your-code-scanning-configuration/editing-your-configuration-of-default-setup"
+    ],
+    "approved-by": "approve-artifact v2.0.0",
+    "approved-date": "2026-12-01",
+    "triggers": [
+      "recipe-authoring",
+      "artifact-authoring"
+    ]
+  },
+  "synced": "eebcf177dca87b0d",
+  "parts": [
+    {"part": "intro"},
+    {"part": "rules", "heading": "Rules", "role": "rules"},
+    {"part": "reading-a-keyword", "heading": "Reading a keyword", "role": "how-to"},
+    {"part": "writing-a-requirement", "heading": "Writing a requirement", "role": "how-to"},
+    {"part": "examples", "heading": "Examples", "role": "examples"},
+    {"part": "what-a-reviewer-looks-for", "heading": "What a reviewer looks for", "role": "review-focus"},
+    {"part": "a-complete-review-must-establish", "heading": "A complete review must establish", "role": "review-bar"},
+    {"part": "a-build-must-establish", "heading": "A build must establish", "role": "build-bar"},
+    {"part": "rationale", "heading": "Rationale", "role": "rationale"},
+    {"part": "references", "heading": "References", "role": "references"},
+    {"part": "history", "heading": "Change History"}
+  ]
+}
