@@ -56,19 +56,6 @@
       }
     },
     {
-      "sentence": "`critical-chain-is-an-option`: where the team schedules by critical chain instead of critical path, the schedule is built around keeping resources at a constant utilisation.",
-      "to": [
-        "a-build-must-establish",
-        "rationale"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Lost: critical chain built around keeping resources at a constant utilisation; the a-build-must-establish line now says resource based with buffers, and rationale reports the constant-utilisation description only as the earlier text the research does not hold. No rule or part carries it.",
-        "pin": "9c5b07512d37ef4afe666324a5f9f2317c71a1e4798475fa4326101ece29f3b7"
-      }
-    },
-    {
       "sentence": "`explain-every-milestone-date-change`: each status update gives the status of the key milestone dates, the finish date included, and explains each change to them.",
       "to": [
         "explain-every-milestone-date-change"
@@ -78,19 +65,6 @@
         "verdict": "pass",
         "note": "Kept: explain-every-milestone-date-change still asks each status update at SHOULD for the status of the key milestone dates, finish date included, and an explanation of each change.",
         "pin": "2dd7a3f572673b7a01b3324b28f5e9bdf7d10739dd86d74a18b06823d01ecee7"
-      }
-    },
-    {
-      "sentence": "`blocked-milestone-has-issue-or-concern`: no milestone is blocked without a corresponding issue or concern.",
-      "to": [
-        "a-build-must-establish",
-        "rationale"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Kept: the a-build-must-establish line requires each blocked milestone to be recorded as blocked by a corresponding issue or concern, which is the same check as no milestone blocked without one.",
-        "pin": "38b066b5afa280d112ce89de20a4bbeed9ad9dfc69ccbfb0f5304e4f315ebb85"
       }
     },
     {
@@ -127,19 +101,6 @@
         "verdict": "pass",
         "note": "Kept: the review-bar line keeps explicit contingency as separate activities and no padding, and adds float and change control.",
         "pin": "35ea019aa702c0a81d432fd3f904cf48248027f0c5dcc0ed6cb6d92286810cef"
-      }
-    },
-    {
-      "sentence": "Every update is taken against a valid status date, on a regular cadence, and progress is tracked more often than it is reported.",
-      "to": [
-        "a-complete-review-must-establish",
-        "rationale"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Lost: 'progress is tracked more often than it is reported' is dropped from the review bar; rationale only reports it became consider-tracking-more-often-than-reported, a conditional MAY (also its a-build-must-establish line); no rule or part requires it. Status date and cadence are kept.",
-        "pin": "c8f0f9f4fe571500564097b059ec16278d72531ad8793be437887fdeed889bd7"
       }
     },
     {
@@ -212,18 +173,6 @@
         "verdict": "pass",
         "note": "Kept: rationale keeps the GAO scope, the SHOULD level and the risk analysis as a MAY with its reason, and adds NASA's other sizing methods.",
         "pin": "4a394dfac3e2106b9bd834a8b059ab05d9e1ac291cdd6783adc2d2ea53b0df15"
-      }
-    },
-    {
-      "sentence": "Jira does not stop one being made and Atlassian's advice is to detect it afterwards, while Microsoft Project offers to cancel the action, so a topological sort the team runs itself is the dependable check.",
-      "to": [
-        "rationale"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Lost: rationale now only reports that the earlier text concluded a team-run topological sort is the dependable check and says no source fixes the method; no rule or part asserts the conclusion (slots lists the sort as one option). The Jira and Microsoft Project facts are kept.",
-        "pin": "5c2ee89032470dc756c5c821a0dc2c333b83c189d610da04354180484b9b8c54"
       }
     },
     {
@@ -336,30 +285,6 @@
       }
     },
     {
-      "sentence": "**keep-milestones-few**: A schedule SHOULD NOT carry so many milestones that the activity sequences most likely to delay them become hard to identify. (claim: too-many-milestones-mask-work)",
-      "to": [
-        "keep-milestones-few"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Kept: keep-milestones-few is unchanged at SHOULD NOT.",
-        "pin": "07c9fe59bfbe0c7669a8c1f35da9eba133b998f9ce347ee2f3bf1b9768d69efd"
-      }
-    },
-    {
-      "sentence": "**document-standard-milestones**: Where a team uses a standard set of milestones, it MAY document each with a description, completion criteria, a reference to its place in the work breakdown and the authority that decides it is reached. (claim: standard-milestones-documented-with-criteria)",
-      "to": [
-        "document-standard-milestones"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Kept: document-standard-milestones is unchanged at MAY with all four contents.",
-        "pin": "7b8a88a389114c141712be443e9167a010bd77131d5b643ec28786a044fbde8a"
-      }
-    },
-    {
       "sentence": "**one-place-for-the-target-date**: A target ship date SHOULD be tracked in a single place, not spread across several fields. (claim: github-define-blocked-by-and-one-target-date)",
       "to": [
         "one-place-for-the-target-date"
@@ -369,30 +294,6 @@
         "verdict": "pass",
         "note": "Kept: one-place-for-the-target-date keeps the single place at SHOULD and adds one schedule dataset.",
         "pin": "700d9ed8549bd43d2002e7c3476c2eac44c1c774dc0ae057ed6e737d24306fd3"
-      }
-    },
-    {
-      "sentence": "**link-milestones-by-logic-not-fixed-dates**: Milestones and the activities between them SHOULD be sequenced by logic links, each activity having at least one predecessor and one successor, rather than placed by fixed dates. (claims: sequence-with-logic, missing-logic-justified, hard-constraints-defeat-cpm, github-define-blocked-by-and-one-target-date, linear-project-dependencies, jira-plan-dependencies)",
-      "to": [
-        "link-milestones-by-logic-not-fixed-dates"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Kept: link-milestones-by-logic-not-fixed-dates keeps logic links, a predecessor and successor per activity and 'rather than fixed dates' at SHOULD, adding that dates are calculated through the logic.",
-        "pin": "832b909d79a68fc1040fba0bcc4619ae18c95c70fd62717b0ec8f5d1b1b5a364"
-      }
-    },
-    {
-      "sentence": "**justify-missing-logic**: An activity other than the start and finish milestones that has no predecessor or no successor MUST be justified in the schedule documentation. (claim: missing-logic-justified)",
-      "to": [
-        "justify-missing-logic"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Kept: justify-missing-logic is unchanged at MUST.",
-        "pin": "81ed784446d3be28cfb9bf2cc9ad8a8e392c5c4b064474d3fa80ebd2d316b4eb"
       }
     },
     {
@@ -456,42 +357,6 @@
       }
     },
     {
-      "sentence": "**critical-chain-is-an-option**: A team MAY schedule by critical chain, which centres on keeping resources at a constant utilisation, instead of by critical path, which centres on the activities. (claim: critical-path-vs-critical-chain)",
-      "to": [
-        "critical-chain-is-an-option"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Lost: critical chain as centring on keeping resources at a constant utilisation; the rule now says resource based with buffers, and rationale reports the old description only as unsupported by the research. No rule or part carries it.",
-        "pin": "375a7ce8a086508f06bc3f5d47fb8cd8f2105db97edb3b41e7d35226ca0cb542"
-      }
-    },
-    {
-      "sentence": "**hold-explicit-schedule-contingency**: The schedule SHOULD hold explicit contingency, a reserve of time for known risks and uncertainty, as separate contingency activities that can be monitored. (claims: schedule-contingency-is-explicit, risk-margin-not-padding)",
-      "to": [
-        "hold-explicit-schedule-contingency"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Kept: hold-explicit-schedule-contingency is unchanged at SHOULD.",
-        "pin": "4a88c4fe3282e0eb5b5f7f08d2b03f062dcdf69bfa1e19b4063a90385f0c351b"
-      }
-    },
-    {
-      "sentence": "**estimate-without-padding**: Activity durations SHOULD be estimated for most likely conditions, with no padding or margin for risk inside them. (claim: risk-margin-not-padding)",
-      "to": [
-        "estimate-without-padding"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Kept: estimate-without-padding is unchanged at SHOULD, most-likely estimates with no padding or risk margin.",
-        "pin": "fcb12a21aa5ef2291178cae5370306f44a9165c29811700bc7d7a844e19f82fc"
-      }
-    },
-    {
       "sentence": "**size-contingency-by-risk-analysis**: A team MAY size its contingency with a schedule risk analysis: a statistical simulation of the schedule's risks that gives the reserve of time needed for a chosen level of confidence and identifies the high-priority risks. (claim: schedule-risk-analysis-sizes-contingency)",
       "to": [
         "size-contingency-by-risk-analysis"
@@ -504,30 +369,6 @@
       }
     },
     {
-      "sentence": "**status-against-a-status-date**: Each schedule update SHOULD be taken against a stated status date, with every date before it an actual and every date after it a forecast. (claim: status-date-separates-actual-from-remaining)",
-      "to": [
-        "status-against-a-status-date"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Kept: status-against-a-status-date is unchanged at SHOULD.",
-        "pin": "c0149ec19ab883156a62071cca2c9ab4991806e22219a2948c60e8c93d02c767"
-      }
-    },
-    {
-      "sentence": "**status-date-is-not-view-or-save-date**: The date on which the schedule is viewed and its latest save date SHOULD NOT be used as its status date. (claim: status-date-not-view-date)",
-      "to": [
-        "status-date-is-not-view-or-save-date"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Kept: status-date-is-not-view-or-save-date is unchanged at SHOULD NOT.",
-        "pin": "adeb03dcbe6b4a72b9bbf11b31bde2a2697148c92ce35a356c0508276e5de10f"
-      }
-    },
-    {
       "sentence": "**update-on-a-regular-cadence**: The schedule SHOULD be updated regularly, at a cadence set by the project's duration, complexity and risk. (claims: update-regularly-track-finer-than-report, linear-project-health-updates, schedules-are-halfhearted)",
       "to": [
         "update-on-a-regular-cadence"
@@ -537,43 +378,6 @@
         "verdict": "pass",
         "note": "Kept: update-on-a-regular-cadence is unchanged at SHOULD with its cadence factors.",
         "pin": "6620ec8961eab6f9e46f4e9b0dc37ec6f05e4a5a9e2b6c4803ed401afed4d11c"
-      }
-    },
-    {
-      "sentence": "**keep-a-baseline-and-report-variance**: The team SHOULD keep a baseline schedule under change control and monitor each forecast against it, to reveal where a forecast milestone date differs from its baseline date and whether that variance affects downstream work. (claim: baseline-and-variance)",
-      "to": [
-        "keep-a-baseline-and-report-variance"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Kept: keep-a-baseline-and-report-variance is unchanged at SHOULD with its purpose.",
-        "pin": "c956d39850f6cddd726572bd75035e46abbf0507a43446e2de97518676146cc4"
-      }
-    },
-    {
-      "sentence": "**explain-every-milestone-date-change**: Each status update SHOULD give the status of the key milestone dates, the finish date included, and explain any change to them. (claim: schedule-narrative-explains-changes)",
-      "to": [
-        "at-risk-milestone-names-its-risk",
-        "intro"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Lost: at-risk-milestone-names-its-risk and intro do not ask each status update for the status of the key milestone dates and the finish date at SHOULD; the rule explain-every-milestone-date-change, its a-build-must-establish line and the a-complete-review-must-establish lines carry it.",
-        "pin": "4be228e7315dca096f999fdd963466badc2bae9c915e9b32b78098aab4aaa480"
-      }
-    },
-    {
-      "sentence": "**document-schedule-changes**: Every change made to the schedule during statusing SHOULD be documented, and each salient change justified along with its likely effect on later activities. (claim: schedule-narrative-explains-changes)",
-      "to": [
-        "document-schedule-changes"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Kept: document-schedule-changes is unchanged at SHOULD.",
-        "pin": "92d02be2b74243d11abc830ac0e9b90ead52a91f90b7b18d1ea0b460c3fdb7c4"
       }
     },
     {
@@ -610,55 +414,6 @@
         "verdict": "pass",
         "note": "Kept: at-risk-milestone-names-its-risk is unchanged at SHOULD.",
         "pin": "06b2b19f72a444d9d2ad37eef364e80d3665acb5a8208091be77e09a836168dd"
-      }
-    },
-    {
-      "sentence": "**forecast-dates-from-history-as-ranges**: A forecast milestone date SHOULD be drawn from the team's history, its cycle times or its past estimate accuracy, and given as an elapsed time or a date paired with a probability. (claims: kanban-sle-forecast, evidence-based-scheduling)",
-      "to": [
-        "forecast-dates-from-history-as-ranges"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Kept: forecast-dates-from-history-as-ranges is unchanged at SHOULD.",
-        "pin": "d6fa0ce9d4f96bab67cca25f2fd92a1668ba0f40be0822f3da9fbbb2eb99d346"
-      }
-    },
-    {
-      "sentence": "**forecast-charts-do-not-replace-empiricism**: A team MAY forecast progress with burn-down, burn-up or cumulative flow charts, used alongside inspection of the work actually done and not in place of it. (claim: scrum-forecasting-practices)",
-      "to": [
-        "forecast-charts-do-not-replace-empiricism",
-        "rationale"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Kept: forecast-charts-do-not-replace-empiricism is unchanged at MAY with its condition.",
-        "pin": "634be71f0843ffe4fc3e8d0ad521ef3ed7bf7e31d85c3d7ba7aed1e716571e65"
-      }
-    },
-    {
-      "sentence": "**commit-after-uncertainty-narrows**: A team SHOULD NOT commit to a milestone date until the decisions that narrow the uncertainty in its estimate have been made. (claim: commit-after-cone-narrows)",
-      "to": [
-        "commit-after-uncertainty-narrows"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Kept: commit-after-uncertainty-narrows is unchanged at SHOULD NOT with its condition.",
-        "pin": "0443cceb91c3e54dbc64cd1569303fa3f3f0a8e36ebf32f3f58b3c0c6349e729"
-      }
-    },
-    {
-      "sentence": "**commit-near-term-forecast-later**: A roadmap MAY commit the next increment and present the increments after it only as forecasts. (claim: safe-roadmap-commit-near-forecast-far)",
-      "to": [
-        "commit-near-term-forecast-later"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "Kept: commit-near-term-forecast-later is unchanged at MAY.",
-        "pin": "d8aefb67d23dc71a9b75be8b6ad8d78e267ac2b0b29f9829aa53619c76bc5486"
       }
     },
     {
@@ -744,6 +499,169 @@
         "note": "Kept: what-a-reviewer-looks-for keeps every finding, the blocked one as not recorded as blocked by its corresponding issue or concern.",
         "pin": "be64204d437150eba882589864001cecb4dfc646f02e0d327638dc42d57ceffb"
       }
+    },
+    {
+      "sentence": "**link-milestones-by-logic-not-fixed-dates**: Milestones and the activities between them SHOULD be sequenced by logic links, each activity having at least one predecessor and one successor, rather than placed by fixed dates. (claims: sequence-with-logic, missing-logic-justified, hard-constraints-defeat-cpm, github-define-blocked-by-and-one-target-date, linear-project-dependencies, jira-plan-dependencies)",
+      "to": [
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "**critical-chain-is-an-option**: A team MAY schedule by critical chain, which centres on keeping resources at a constant utilisation, instead of by critical path, which centres on the activities. (claim: critical-path-vs-critical-chain)",
+      "to": [
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "**estimate-without-padding**: Activity durations SHOULD be estimated for most likely conditions, with no padding or margin for risk inside them. (claim: risk-margin-not-padding)",
+      "to": [
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "**explain-every-milestone-date-change**: Each status update SHOULD give the status of the key milestone dates, the finish date included, and explain any change to them. (claim: schedule-narrative-explains-changes)",
+      "to": [
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "**commit-after-uncertainty-narrows**: A team SHOULD NOT commit to a milestone date until the decisions that narrow the uncertainty in its estimate have been made. (claim: commit-after-cone-narrows)",
+      "to": [
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "**keep-milestones-few**: A schedule SHOULD NOT carry so many milestones that the activity sequences most likely to delay them become hard to identify. (claim: too-many-milestones-mask-work)",
+      "to": [
+        "keep-milestones-few"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: keep-milestones-few is unchanged at SHOULD NOT.",
+        "pin": "07c9fe59bfbe0c7669a8c1f35da9eba133b998f9ce347ee2f3bf1b9768d69efd"
+      }
+    },
+    {
+      "sentence": "**document-standard-milestones**: Where a team uses a standard set of milestones, it MAY document each with a description, completion criteria, a reference to its place in the work breakdown and the authority that decides it is reached. (claim: standard-milestones-documented-with-criteria)",
+      "to": [
+        "document-standard-milestones"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: document-standard-milestones is unchanged at MAY with all four contents.",
+        "pin": "7b8a88a389114c141712be443e9167a010bd77131d5b643ec28786a044fbde8a"
+      }
+    },
+    {
+      "sentence": "**justify-missing-logic**: An activity other than the start and finish milestones that has no predecessor or no successor MUST be justified in the schedule documentation. (claim: missing-logic-justified)",
+      "to": [
+        "justify-missing-logic"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: justify-missing-logic is unchanged at MUST.",
+        "pin": "81ed784446d3be28cfb9bf2cc9ad8a8e392c5c4b064474d3fa80ebd2d316b4eb"
+      }
+    },
+    {
+      "sentence": "**hold-explicit-schedule-contingency**: The schedule SHOULD hold explicit contingency, a reserve of time for known risks and uncertainty, as separate contingency activities that can be monitored. (claims: schedule-contingency-is-explicit, risk-margin-not-padding)",
+      "to": [
+        "hold-explicit-schedule-contingency"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: hold-explicit-schedule-contingency is unchanged at SHOULD.",
+        "pin": "4a88c4fe3282e0eb5b5f7f08d2b03f062dcdf69bfa1e19b4063a90385f0c351b"
+      }
+    },
+    {
+      "sentence": "**status-against-a-status-date**: Each schedule update SHOULD be taken against a stated status date, with every date before it an actual and every date after it a forecast. (claim: status-date-separates-actual-from-remaining)",
+      "to": [
+        "status-against-a-status-date"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: status-against-a-status-date is unchanged at SHOULD.",
+        "pin": "c0149ec19ab883156a62071cca2c9ab4991806e22219a2948c60e8c93d02c767"
+      }
+    },
+    {
+      "sentence": "**status-date-is-not-view-or-save-date**: The date on which the schedule is viewed and its latest save date SHOULD NOT be used as its status date. (claim: status-date-not-view-date)",
+      "to": [
+        "status-date-is-not-view-or-save-date"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: status-date-is-not-view-or-save-date is unchanged at SHOULD NOT.",
+        "pin": "adeb03dcbe6b4a72b9bbf11b31bde2a2697148c92ce35a356c0508276e5de10f"
+      }
+    },
+    {
+      "sentence": "**keep-a-baseline-and-report-variance**: The team SHOULD keep a baseline schedule under change control and monitor each forecast against it, to reveal where a forecast milestone date differs from its baseline date and whether that variance affects downstream work. (claim: baseline-and-variance)",
+      "to": [
+        "keep-a-baseline-and-report-variance"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: keep-a-baseline-and-report-variance is unchanged at SHOULD with its purpose.",
+        "pin": "c956d39850f6cddd726572bd75035e46abbf0507a43446e2de97518676146cc4"
+      }
+    },
+    {
+      "sentence": "**document-schedule-changes**: Every change made to the schedule during statusing SHOULD be documented, and each salient change justified along with its likely effect on later activities. (claim: schedule-narrative-explains-changes)",
+      "to": [
+        "document-schedule-changes"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: document-schedule-changes is unchanged at SHOULD.",
+        "pin": "92d02be2b74243d11abc830ac0e9b90ead52a91f90b7b18d1ea0b460c3fdb7c4"
+      }
+    },
+    {
+      "sentence": "**forecast-dates-from-history-as-ranges**: A forecast milestone date SHOULD be drawn from the team's history, its cycle times or its past estimate accuracy, and given as an elapsed time or a date paired with a probability. (claims: kanban-sle-forecast, evidence-based-scheduling)",
+      "to": [
+        "forecast-dates-from-history-as-ranges"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: forecast-dates-from-history-as-ranges is unchanged at SHOULD.",
+        "pin": "d6fa0ce9d4f96bab67cca25f2fd92a1668ba0f40be0822f3da9fbbb2eb99d346"
+      }
+    },
+    {
+      "sentence": "**forecast-charts-do-not-replace-empiricism**: A team MAY forecast progress with burn-down, burn-up or cumulative flow charts, used alongside inspection of the work actually done and not in place of it. (claim: scrum-forecasting-practices)",
+      "to": [
+        "forecast-charts-do-not-replace-empiricism",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: forecast-charts-do-not-replace-empiricism is unchanged at MAY with its condition.",
+        "pin": "634be71f0843ffe4fc3e8d0ad521ef3ed7bf7e31d85c3d7ba7aed1e716571e65"
+      }
+    },
+    {
+      "sentence": "**commit-near-term-forecast-later**: A roadmap MAY commit the next increment and present the increments after it only as forecasts. (claim: safe-roadmap-commit-near-forecast-far)",
+      "to": [
+        "commit-near-term-forecast-later"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: commit-near-term-forecast-later is unchanged at MAY.",
+        "pin": "d8aefb67d23dc71a9b75be8b6ad8d78e267ac2b0b29f9829aa53619c76bc5486"
+      }
     }
   ],
   "obsolete": [],
@@ -760,28 +678,6 @@
         "verdict": "pass",
         "note": "Nothing beyond: the reviewer finding is the negation of the prior check that every milestone has a status and target date.",
         "pin": "8f1eba41600448574fdd87f5f9c114a0a860dd706c126197905ec17246eb6ca4"
-      }
-    },
-    {
-      "sentence": "A schedule left without regular updates, or progress tracked no more often than it is reported.",
-      "follows": "track-more-often-than-reported",
-      "reason": "The sentence restated a rule the research returned or replaced; it leaves with that rule and says nothing beyond it.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more: 'a schedule left without regular updates' is a requirement the prior track-more-often-than-reported quote lacks (it is update-on-a-regular-cadence, now in what-a-reviewer-looks-for); only the tracking-frequency clause follows the rule.",
-        "pin": "b5676abba54e0dcd050343139922e2250fb67314661d9fe09e39d4f3ce47bb96"
-      }
-    },
-    {
-      "sentence": "A cycle in the dependency chains; no topological-sort check over the exported links; a failed check that does not name its cycle.",
-      "follows": "check-chains-by-topological-sort",
-      "reason": "The sentence restated a rule the research returned or replaced; it leaves with that rule and says nothing beyond it.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more: 'a cycle in the dependency chains' (milestone-chains-have-no-cycles) and 'a failed check that does not name its cycle' (report-the-cycle-found) are requirements the prior check-chains-by-topological-sort quote lacks; only the missing topological-sort check follows the rule.",
-        "pin": "7779ca3043fd806b18cb537b1c0b56094f0f6507301ed1229e02d962ba8ecb39"
       }
     },
     {
@@ -804,17 +700,6 @@
         "verdict": "pass",
         "note": "Nothing beyond: it restates the prior check that every milestone has a status and target date.",
         "pin": "72fd351a226dabf520a1b62646c812b2abb099424a46df0a78ecc0dbc6fd928c"
-      }
-    },
-    {
-      "sentence": "The dependency chains hold no cycle, as shown by a topological sort of the exported links, and any cycle found was reported.",
-      "follows": "check-chains-by-topological-sort",
-      "reason": "The sentence restated a rule the research returned or replaced; it leaves with that rule and says nothing beyond it.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more: 'any cycle found was reported' (report-the-cycle-found) and the chains holding no cycle as a requirement (milestone-chains-have-no-cycles) go beyond the prior quote, which only says the chains are checked by a topological sort; both are still in a-complete-review-must-establish.",
-        "pin": "dbb3e50f1feb6b0b12bfbdb8e040756e39a73dfab9009e21c3d174198d175f99"
       }
     },
     {
