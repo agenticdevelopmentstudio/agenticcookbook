@@ -9,8 +9,8 @@
 
 ### Summary, conformance and scope
 
-- `gf-summary-statement`: a summary of purpose and contents sits directly under the title.
-- `summary-complete-in-itself`: the summary is succinct and reads on its own.
+- `gf-summary-statement`: a summary statement appears immediately after the H1. It sits directly under the title, ahead of the body, and gives the guideline's purpose and contents.
+- `summary-complete-in-itself`: the summary is a concise overview that stands without the body.
 - `summary-leads-with-most-important`: the summary opens with what matters most.
 - `conformance-statement`: a conformance statement says what following the guideline requires.
 - `guideline-defines-scope`: the guideline states its scope.
@@ -20,13 +20,13 @@
 
 ### Parts, slots and labels
 
-- `gf-roled-parts`: every part but the intro and the change history carries one listed role, `slots` included where values are left to the team.
+- `gf-roled-parts`: each part is labelled with the form of documentation it holds. Every part but the intro and the change history carries one listed role, `slots` included where values are left to the team.
 - `declare-values-left-to-implementer`: every value left to the team is one named item of `## Slots` saying what it is and how it is stated, and its rule names the slot instead of fixing a value.
 - `range-for-left-values`: each slot gives its permitted range or set of values where one can be given.
 - `informative-part-says-so`: each informative part says so in its first sentence.
 - `informative-text-not-normative-sounding`: no informative part reads as a requirement.
 - `examples-are-non-normative`: no example states a requirement.
-- `notes-and-figures-non-normative`: no note or figure is normative.
+- `notes-and-figures-non-normative`: no example, diagram, figure or note is made normative.
 
 ### Requirement style
 
@@ -55,7 +55,7 @@
 ### Names
 
 - `gf-named-rules`: each rule has a unique, readable name.
-- `stable-rule-identifiers`: no rule's name changed from the previous version.
+- `stable-rule-identifiers`: rule names are unchanged across revisions.
 - `no-positional-rule-identifiers`: no rule is identified by its position.
 - `retired-rule-marked-not-dropped`: each retired rule is kept and marked deprecated.
 
@@ -76,5 +76,5 @@
 - `change-history-dates-each-version`: each entry shows its release date.
 - `change-history-newest-first`: the latest version comes first.
 - `change-history-not-commit-log`: no entry is a list of commits.
-- `released-versions-immutable`: no released version's content was edited.
+- `released-versions-immutable`: no released version's contents were modified.
 

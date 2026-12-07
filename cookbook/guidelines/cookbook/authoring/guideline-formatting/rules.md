@@ -9,8 +9,8 @@
 
 ### Summary, conformance and scope
 
-- **gf-summary-statement**: A guideline MUST open, directly under its title, with a summary of its purpose and contents (claims: rfc7322-abstract-required, rfc7322-order-required, iso-scope-mandatory)
-- **summary-complete-in-itself**: The summary SHOULD be succinct and complete in itself, so it can be read without the rest of the guideline (claims: rfc7322-abstract-complete-in-itself, iso-scope-succinct-summary)
+- **gf-summary-statement**: A guideline MUST open, directly under its title, with a summary statement of its purpose and contents, ahead of the body (claims: rfc7322-abstract-required, rfc7322-order-required, iso-scope-mandatory)
+- **summary-complete-in-itself**: The summary SHOULD be succinct and complete in itself, a concise overview a reader can take without the body or the rest of the guideline (claims: rfc7322-abstract-complete-in-itself, iso-scope-succinct-summary)
 - **summary-leads-with-most-important**: The summary SHOULD lead with what matters most to its reader (claim: ms-lead-with-most-important)
 - **conformance-statement**: A guideline MUST include a conformance statement that says what following it requires (claims: w3c-include-conformance-clause, w3c-conformance-clause-defines-requirements)
 - **guideline-defines-scope**: A guideline MUST state its scope (claims: w3c-define-scope, iso-scope-mandatory)
@@ -20,13 +20,13 @@
 
 ### Parts, slots and labels
 
-- **gf-roled-parts**: Each part of a guideline but its intro and its change history SHOULD carry one role, shown by its heading, from `rules`, `slots`, `how-to`, `examples`, `review-focus`, `review-bar`, `build-bar`, `rationale` and `references`, where `slots` is the `## Slots` part, read by the builder and the reviewer (claims: diataxis-four-forms, w3c-label-in-heading, w3c-optional-features-own-section)
+- **gf-roled-parts**: Each part of a guideline but its intro and its change history SHOULD be labelled with the form of documentation it holds, by carrying one role, shown by its heading, from `rules`, `slots`, `how-to`, `examples`, `review-focus`, `review-bar`, `build-bar`, `rationale` and `references`, where `slots` is the `## Slots` part, read by the builder and the reviewer (claims: diataxis-four-forms, w3c-label-in-heading, w3c-optional-features-own-section)
 - **declare-values-left-to-implementer**: Each value a guideline leaves to the team SHOULD be declared in the `## Slots` part as one item, `` - `kebab-name`: … ``, whose name identifies it and whose text says what the value is and how the team states it, and named by the rule that uses it in place of a value (claims: w3c-discretionary-items, w3c-variability-discretionary-defined, w3c-optional-features-own-section, w3c-optional-feature-designation, w3c-variability-identifier-per-item, iso-supplier-values-stated, iso-unspecified-values-how-stated, c11-implementation-defined, c11-implementation-choices-listed, vale-params, vale-config-without-touching-rules, eslint-options-schema, eslint-default-options)
 - **range-for-left-values**: A slot SHOULD give the range or set of values it permits, where it can, rather than leave its value open (claim: w3c-range-for-implementation-values)
-- **informative-part-says-so**: Each informative part SHOULD say that it is informative in its first sentence, so that its content is told apart from the normative content (claims: w3c-label-normative-informative, mos-distinguish-informative, mos-informative-say-so)
+- **informative-part-says-so**: A guideline SHOULD clearly distinguish its normative content from its informative content, with each informative part saying that it is informative in its first sentence (claims: w3c-label-normative-informative, mos-distinguish-informative, mos-informative-say-so)
 - **informative-text-not-normative-sounding**: An informative part SHOULD NOT use language that reads as a requirement (claims: w3c-no-normative-language-in-informative, mos-informative-say-so)
 - **examples-are-non-normative**: An example MUST NOT state a requirement (claim: iso-examples-no-requirements)
-- **notes-and-figures-non-normative**: A note or a figure SHOULD NOT be normative (claim: mos-examples-informative)
+- **notes-and-figures-non-normative**: A guideline SHOULD NOT make any example, diagram, figure or note normative (claim: mos-examples-informative)
 
 ### Requirement style
 
@@ -44,7 +44,7 @@
 
 ### Writing each rule
 
-- **one-requirement-per-rule**: Each rule SHOULD state one requirement (claims: nasa-one-thought, nasa-single-shall)
+- **one-requirement-per-rule**: A rule SHOULD express only one thought, so each rule states one requirement (claims: nasa-one-thought, nasa-single-shall)
 - **rule-specific-and-unambiguous**: Each rule SHOULD be specific and unambiguous (claims: agree-specific-unambiguous, nasa-clear-unambiguous)
 - **rules-are-verifiable**: Each rule SHOULD be worded so that keeping it can be objectively verified (claims: iso-requirements-verifiable, nasa-verifiable-by-four-methods, iom-compliance-evaluable)
 - **no-subjective-terms**: A rule SHOULD NOT use a subjective or unverifiable term such as "adequate", "sufficient" or "user-friendly" (claims: iso-no-subjective-phrases, nasa-unverifiable-terms)
@@ -64,8 +64,8 @@
 - **gf-rule-cites-research**: Each rule SHOULD link explicitly to the research claims that support it (claims: agree-explicit-evidence-link, iom-evidence-and-gaps)
 - **gf-research-folder**: A guideline SHOULD keep the research it was written from in the layout the team sets in `research-record-layout` (claims: agree-explicit-evidence-link, iom-evidence-and-gaps)
 - **conv-rationale-to-references**: A rule's reasons and background SHOULD be kept out of the rule's own statement and placed in the rationale and references parts (claims: diataxis-explanation-bounded, nasa-one-thought)
-- **conv-one-source-per-topic**: A topic SHOULD be written once, in one guideline (claims: iso-avoid-duplication, w3c-reuse-not-rewrite)
-- **link-instead-of-repeating**: A guideline SHOULD refer to a requirement or concept another document defines by linking to it rather than restating it (claims: iso-by-reference, diataxis-reference-links-out, w3c-reuse-not-rewrite)
+- **conv-one-source-per-topic**: A guideline SHOULD NOT duplicate what existing documentation already says, so a topic is written once, in one guideline (claims: iso-avoid-duplication, w3c-reuse-not-rewrite)
+- **link-instead-of-repeating**: A guideline SHOULD link to material held in another document rather than contain it, referring to a requirement or concept another document defines by linking to it rather than restating it (claims: iso-by-reference, diataxis-reference-links-out, w3c-reuse-not-rewrite)
 - **references-marked-normative-or-informative**: The references part MUST mark each reference as normative or informative (claim: rfc7322-references-marked)
 
 ### Change history
@@ -75,6 +75,6 @@
 - **change-history-explains-changes**: Each change history entry SHOULD state the noteworthy changes from the previous version (claims: w3c-process-document-new-features, w3c-process-document-substantive-changes, iso-foreword-significant-changes, kac-entry-documents-noteworthy-difference)
 - **change-history-dates-each-version**: Each change history entry SHOULD show its version's release date (claim: kac-release-date)
 - **change-history-newest-first**: The change history SHOULD list the latest version first (claim: kac-latest-first)
-- **change-history-not-commit-log**: The change history SHOULD NOT be a log of commits (claim: kac-not-commit-log)
-- **released-versions-immutable**: The content of a released version MUST NOT be modified (claim: semver-released-immutable)
+- **change-history-not-commit-log**: A change history entry SHOULD NOT be a commit-log diff, so the change history is never a log of commits (claim: kac-not-commit-log)
+- **released-versions-immutable**: Once a version of a guideline is released, its contents MUST NOT be modified (claim: semver-released-immutable)
 

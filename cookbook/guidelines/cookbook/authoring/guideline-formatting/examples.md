@@ -38,7 +38,7 @@ A rule that is not named, and one whose citation is not at its end, both of whic
 - **index-foreign-keys**: Every foreign-key column MUST have an index (claim: fk-index-postgres), on every table.
 ```
 
-One team's `change-history-format` setting, a table, newest first:
+One team's `change-history-format` setting, a table, newest first, where each version is one change history row:
 
 ```markdown
 | Version | Date | Author | Summary |
