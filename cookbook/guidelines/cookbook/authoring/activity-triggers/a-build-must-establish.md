@@ -2,60 +2,57 @@
 - `load-by-activity-not-all`: the agent loads the guidelines its activity's triggers select, not every guideline.
 - `filter-only-when-corpus-outgrows-context`: loading the whole corpus instead of filtering is done only when it fits in the prompt.
 - `guideline-declares-activities`: every guideline built declares the activities it serves.
-- `triggers-field-in-meta`: the triggers sit in the guideline's `triggers` frontmatter field, after `approved-date`.
+- `triggers-field-in-meta`: the triggers sit in the guideline's `triggers` frontmatter field.
 - `query-union-of-triggers`: a query for several triggers loads the union of the guidelines each returns.
 - `principles-always-loaded`: principles are loaded into every task's context.
 - `keep-always-loaded-core-small`: the always-loaded tier holds only what every task needs.
+- `split-large-instruction-files`: a large instruction file is split into smaller, composable files.
 - `trigger-filtered-on-demand`: guidelines load only when an activity's trigger selects them.
-- `fallback-when-tags-miss`: a description- or search-based selection covers tasks whose triggers miss a guideline.
+- `fallback-when-tags-miss`: a description-based selection covers tasks whose triggers miss a guideline.
 - `log-loaded-guidelines`: where logging is built, it records which guidelines loaded, when and why.
-- `escalating-checkpoint-pattern`: light checks run during work and broader ones at checkpoints.
-- `pre-commit-checklist`: the `pre-commit` set is checked before every commit and stays fast.
-- `pre-pr-audit`: the broader `pre-pr` set is checked once before the pull request is opened.
-- `check-cost-proportional-to-stakes`: a checkpoint's checking grows with the stakes of the action it guards.
-- `trigger-index-location`: queries read `cookbook/index/triggers.yaml`.
-- `regenerate-index-after-change`: `cookr update` ran after every trigger change.
-- `trigger-index-not-hand-edited`: the trigger index holds no hand edits.
-- `canonical-values-only`: every `triggers` value is a value of the canonical table in `guide/introduction/trigger-guide.md`.
-- `triggers-from-canonical-taxonomy`: the field's values come from the one canonical taxonomy and no other list.
-- `one-to-five-triggers`: every classified guideline carries one to five triggers.
-- `order-specific-to-general`: each guideline's triggers run from most specific to least specific.
-- `triggers-guideline-only`: only guidelines carry a `triggers` field.
-- `triggers-empty-until-classified`: a guideline not yet classified carries `[]`.
+- `escalating-checkpoint-pattern`: a fast check runs at each commit and a broader one at a later checkpoint.
+- `pre-commit-checklist`: the `pre-commit` set is checked before every commit, stays fast, and holds no more rules than `pre-commit-set-size` sets.
+- `pre-pr-audit`: the broader `pre-pr` set is checked before a change merges.
+- `check-cost-proportional-to-stakes`: where adopted, a checkpoint's checking grows with the stakes of the action it guards.
+- `canonical-values-only`: every `triggers` value is admitted to the vocabulary, and an uncovered activity was nominated as a candidate instead.
+- `triggers-from-canonical-taxonomy`: the field's values come from the one editor-kept vocabulary, each admitted after the editor's review.
+- `few-focused-triggers`: every classified guideline carries no more triggers than `triggers-per-guideline` allows.
 - `favour-existing-trigger-values`: every new value's nomination states why no existing value covers the activity.
-- `add-trigger-to-guide-first`: a missing value was nominated as a candidate, not written unlisted into a guideline.
-- `editor-reviews-candidate-values`: every admitted value was reviewed by the vocabulary's editor first.
-- `canonical-trigger-vocabulary`: every value in the table has a definition, a "when it fires" scope note and example guidelines.
+- `candidate-values-marked-until-approved`: every candidate value is marked as one and held apart until approved.
+- `canonical-trigger-vocabulary`: every value in the vocabulary has one preferred label, a non-redundant definition and a scope note.
 - `trigger-one-meaning-one-label`: no value has more than one meaning.
-- `trigger-single-canonical-label`: no value has more than one canonical label.
+- `trigger-single-canonical-label`: no activity has more than one canonical value, and no value more than one canonical label.
 - `trigger-values-not-redundant`: no two values share a meaning.
 - `trigger-scope-note-per-value`: every value has a scope note saying how its use is limited, beside its definition.
 - `overlapping-values-say-which-applies`: values whose scopes overlap each say which one applies.
-- `trigger-values-carry-key-terms`: every value's description names when it applies in the tasks' own words.
+- `trigger-values-carry-key-terms`: every value's description names when it applies in the tasks' own words, key words first.
+- `aliases-from-observed-usage`: every value carries alternative labels drawn from the words observed in use.
 - `trigger-change-history`: every value has a history note giving its date of entry.
 - `trigger-change-dated-with-person`: every addition, modification and deletion records its date and the person responsible.
-- `significant-changes-in-history-note`: every significant change to a value's meaning or form is in its history note.
+- `significant-changes-in-history-note`: every significant change to a value's meaning, form or scope is in its history note.
 - `administrative-changes-in-change-note`: where change notes are kept, they hold the fine-grained administrative changes.
 - `history-note-records-succession`: where succession is recorded, the history note names the values that preceded or succeeded the value.
 - `rename-dated-in-history-note`: every rename's date is in the value's history note.
 - `rename-keeps-old-value-as-alias`: a renamed value's old name is kept as an alternative label and still resolves to the new one.
-- `old-value-matched-not-shown`: where an old form is a hidden label, search and validation match it and the table does not show it.
+- `old-value-matched-not-shown`: where an old form is a hidden label, search and validation match it and the vocabulary does not show it.
 - `one-for-one-retag-automatically`: where retagging is automated, a one-for-one change retags every guideline carrying the old value.
-- `retire-assesses-impact-and-migrates`: every changed or retired value's tagged guidelines were looked at before the change.
+- `retire-assesses-impact`: every modified or retired value's tagged guidelines were looked at before the change.
 - `retired-value-marked-retrieval-only`: every kept retired value is marked for retrieval only, with the date of its status change in its history note.
 - `retired-value-points-to-successor`: every superseded value cross-references its successor.
 - `no-delete-without-replacement`: no value was deleted while guidelines still carried it without retagging them under a replacement.
 - `vocabulary-periodic-review`: a policy sets the periodic review, the adding of values and the replacing of obsolete ones.
 - `review-tests-the-vocabulary`: each periodic review tested and evaluated the vocabulary.
 - `review-flags-overused-and-rare-values`: each periodic review counted the guidelines per value and listed the values outside the policy's thresholds as candidates.
-- `validate-trigger-values-mechanically`: tooling fails on a value outside the table.
+- `indexing-experiments-expose-vocabulary-problems`: where several people tag the same guidelines, their disagreements are reviewed as vocabulary problems.
+- `validate-trigger-values-mechanically`: tooling fails on a value outside the admitted vocabulary and flags duplicate values.
 - `reject-unparseable-frontmatter`: tooling fails on a guideline whose frontmatter does not parse.
 - `measure-trigger-selection-with-labelled-tasks`: selection is measured on a labelled task set of guidelines, tasks that should and should not load them, and the guidelines each task needs.
+- `near-miss-negative-tasks`: the tasks that should not load a guideline include near misses.
 - `task-set-size-reference-point`: the task set's size was weighed against the IR rule of thumb of a minimum of 50 information needs.
 - `evaluation-before-trigger-text`: the selection evaluation existed before the trigger values and scope notes it tests were written.
 - `evaluation-is-source-of-truth`: claims that selection works rest on the evaluation's results.
-- `hold-out-part-of-task-set`: part of the task set was held out from tuning.
+- `hold-out-part-of-task-set`: part of the task set was held out from tuning, and results are reported on it.
 - `repeat-runs-for-a-rate`: where selection is not deterministic, each task's rate comes from several runs.
+- `rerun-evaluation-after-trigger-text-change`: the evaluation was re-run after every change to trigger text.
 - `report-recall-and-precision`: the measurement reports recall and precision.
-- `tune-recall-first`: tuning raised recall before it improved precision.
 

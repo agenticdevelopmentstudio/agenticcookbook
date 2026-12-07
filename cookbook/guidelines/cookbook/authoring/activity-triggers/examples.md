@@ -1,5 +1,7 @@
 
-A guideline's triggers, in its meta, most specific first (`schema-design` is a part of `database-operations`, and `performance-optimization` also covers rendering):
+This part is informative.
+
+A guideline's triggers, in its meta:
 
 ```yaml
 triggers:
@@ -21,4 +23,6 @@ prefLabel:   ui-implementation
 altLabel:    ui-work            (old value; still resolves to the new one)
 historyNote: 2026-11-21 renamed from ui-work
 ```
+
+A `pre-pr` set might cover testing completeness, accessibility and security headers, checks too slow or too broad for every commit.
 
