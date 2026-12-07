@@ -1,0 +1,969 @@
+{
+  "folder": "cookbook/guidelines/planning/project-management/issue-tracking",
+  "base": "f7736c6943a7d03f4426f4cf02638d12b705ddf8",
+  "draft": false,
+  "copies": [],
+  "checked": 164,
+  "missing": [],
+  "failures": [
+    {
+      "sentence": "`issue-records-minimum-fields`: every issue record carries its identifier, description, impact, owner, status and next steps or target date, and every defect gives steps to reproduce, expected and actual results.",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The build bar drops the impact summary and the target date (next steps survive only as decisions and actions). Impact is carried only as a defect's severity by defect-has-severity-every-issue-has-status and define-issue-severity-levels; the target date appears only in the informative examples record; no rule carries either for every issue.",
+        "pin": "0d2543a6388b53155f275d23b67541a80ce2684aac02a05442af8437cd700e17"
+      },
+      "reason": "judged fail by independent judge (opus): The build bar drops the impact summary and the target date (next steps survive only as decisions and actions). Impact is carried only as a defect's severity by defect-has-severity-every-issue-has-status and define-issue-severity-levels; the target date appears only in the informative examples record; no rule carries either for every issue."
+    },
+    {
+      "sentence": "`issue-has-severity-and-status`: every issue has a severity and a status.",
+      "to": [
+        "defect-has-severity-every-issue-has-status"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Severity on every issue is lost, and the MUST becomes a SHOULD: defect-has-severity-every-issue-has-status requires severity only of defects and lets tasks and enhancements carry none. No other rule or part requires severity on every issue; rationale only records the replacement.",
+        "pin": "d0e17da6a731572ea884bcf8e51bb3130721897203b62de1e9e9d6a68ef498b8"
+      },
+      "reason": "judged fail by independent judge (opus): Severity on every issue is lost, and the MUST becomes a SHOULD: defect-has-severity-every-issue-has-status requires severity only of defects and lets tasks and enhancements carry none. No other rule or part requires severity on every issue; rationale only records the replacement."
+    },
+    {
+      "sentence": "`link-issues-to-findings`: an issue raised by a specialist finding links to that finding.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Rationale only records the old rule's history and states no requirement. The link from an issue to the finding that raised it is carried by link-issues-to-related-records (rule) and its lines in a-build-must-establish and a-complete-review-must-establish.",
+        "pin": "e39507b2bdca0a4a0a5ab83fd8107f5a9e6fdf6d2e866385ed825e94389612c6"
+      },
+      "reason": "judged fail by independent judge (opus): Rationale only records the old rule's history and states no requirement. The link from an issue to the finding that raised it is carried by link-issues-to-related-records (rule) and its lines in a-build-must-establish and a-complete-review-must-establish."
+    },
+    {
+      "sentence": "`identify-assess-severity-and-triage`: every new issue is categorized, assessed for severity by impact, prioritized and decided on.",
+      "to": [
+        "identify-assess-severity-and-triage"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The target rule assesses severity only when the issue is a defect, losing severity for every new issue, and replaces deciding on the issue with organizing it to be actioned. Parts of the decision are carried by every-issue-has-one-owner (by whom), close-unplanned-work-definitively (whether) and severity-informs-priority (when); no rule or part requires severity for non-defect issues.",
+        "pin": "fa18ff380b6471182ebb3f8195b39f4a3eca07a4eb38c119e86a96accc587e8c"
+      },
+      "reason": "judged fail by independent judge (opus): The target rule assesses severity only when the issue is a defect, losing severity for every new issue, and replaces deciding on the issue with organizing it to be actioned. Parts of the decision are carried by every-issue-has-one-owner (by whom), close-unplanned-work-definitively (whether) and severity-informs-priority (when); no rule or part requires severity for non-defect issues."
+    },
+    {
+      "sentence": "`define-issue-severity-levels`: the project's severity scale is defined, small, and leveled by impact alone.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Rationale only records the old wording as history; 'small' and 'impact alone' are no longer required. define-issue-severity-levels (rule and build-bar line) carries a defined scale with levels described by impact and what-a-reviewer-looks-for flags levels judged by something other than impact; no rule or part requires the severity scale to be small.",
+        "pin": "40dec194f9a6efbfce9bf8e50c5a5169267adccc76e60ada007d3240d6fd676b"
+      },
+      "reason": "judged fail by independent judge (opus): Rationale only records the old wording as history; 'small' and 'impact alone' are no longer required. define-issue-severity-levels (rule and build-bar line) carries a defined scale with levels described by impact and what-a-reviewer-looks-for flags levels judged by something other than impact; no rule or part requires the severity scale to be small."
+    },
+    {
+      "sentence": "`escalate-critical-issues`: every critical issue gets immediate attention and a notice beyond the triage queue.",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The notice beyond the triage queue becomes a notice beyond the assignee, a narrower reach (a triager satisfies it). The escalate-critical-issues rule (Mozilla Release Management example, not hidden from those steering the project) and escalation-level-set-by-severity (a critical issue goes to release management, managers or the project board) carry parts of the wider notice.",
+        "pin": "e3265f0e5ac761089920b55791f9a7460ffd8c70a7ef03f5d1e7c142ceb0d68a"
+      },
+      "reason": "judged fail by independent judge (opus): The notice beyond the triage queue becomes a notice beyond the assignee, a narrower reach (a triager satisfies it). The escalate-critical-issues rule (Mozilla Release Management example, not hidden from those steering the project) and escalation-level-set-by-severity (a critical issue goes to release management, managers or the project board) carry parts of the wider notice."
+    },
+    {
+      "sentence": "`critical-issue-owned-or-escalated`: every critical issue is owned within the stated time or escalated.",
+      "to": [
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The intro does not say a critical issue is owned within the stated time or escalated. That is carried by critical-issue-owned-or-escalated (rule and its a-build-must-establish line), a-complete-review-must-establish, triaging-a-new-issue step 5 and what-a-reviewer-looks-for.",
+        "pin": "fae54289a86661e1cd68b9014ec3218e6a21b540f7a8a58eb0e87f345938ea49"
+      },
+      "reason": "judged fail by independent judge (opus): The intro does not say a critical issue is owned within the stated time or escalated. That is carried by critical-issue-owned-or-escalated (rule and its a-build-must-establish line), a-complete-review-must-establish, triaging-a-new-issue step 5 and what-a-reviewer-looks-for."
+    },
+    {
+      "sentence": "`escalate-unresolved-after-time-limit`: every issue unresolved past the agreed time is escalated by the agreed procedure.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The review bar lets an issue past the agreed time be justified instead of escalated, and drops 'by the agreed procedure'. escalate-unresolved-after-time-limit (rule and build-bar line) carries escalation with the same justify alternative, escalation-path-documented and escalation-level-set-by-severity carry the procedure; none requires escalation without the alternative.",
+        "pin": "6b182b12b55f8a18bdbaf7af8e1fc4a490705e17e7adc798bdcc52ec11003b62"
+      },
+      "reason": "judged fail by independent judge (opus): The review bar lets an issue past the agreed time be justified instead of escalated, and drops 'by the agreed procedure'. escalate-unresolved-after-time-limit (rule and build-bar line) carries escalation with the same justify alternative, escalation-path-documented and escalation-level-set-by-severity carry the procedure; none requires escalation without the alternative."
+    },
+    {
+      "sentence": "`verify-resolution-before-close`: every fix is confirmed by the reporter, a named verifier or a test before its issue closes.",
+      "to": [
+        "verify-resolution-before-close"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The target drops a test as an accepted way to confirm a fix, changing the scope of the old choice. Rationale records the drop only as earlier text; no rule or part names a test.",
+        "pin": "d9800ff94597b3fa071b50d2b4ebc03210b5caaa6913609a964b817cc55ad0c8"
+      },
+      "reason": "judged fail by independent judge (opus): The target drops a test as an accepted way to confirm a fix, changing the scope of the old choice. Rationale records the drop only as earlier text; no rule or part names a test."
+    },
+    {
+      "sentence": "`communicate-resolution-to-stakeholders`: where the project tells stakeholders, each resolution is communicated to them.",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Communication to stakeholders is narrowed to the reporter. communicate-resolution-to-stakeholders (rule and build-bar line), close-duplicates-linking-canonical and closing-an-issue carry telling the reporter only; no rule or part carries wider stakeholders.",
+        "pin": "51647df405161874cd168b1d84984459ebd611d33d2e6165ccc667905ad591a3"
+      },
+      "reason": "judged fail by independent judge (opus): Communication to stakeholders is narrowed to the reporter. communicate-resolution-to-stakeholders (rule and build-bar line), close-duplicates-linking-canonical and closing-an-issue carry telling the reporter only; no rule or part carries wider stakeholders."
+    },
+    {
+      "sentence": "Every critical issue reviewed got immediate attention and a notice beyond the triage queue, and was owned within the stated time or escalated.",
+      "to": [
+        "a-complete-review-must-establish",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The review bar's notice beyond the triage queue becomes a notice beyond the assignee, a narrower reach; rationale only records the change. The escalate-critical-issues rule (Mozilla Release Management example, not hidden from those steering) and escalation-level-set-by-severity carry parts of the wider notice; owned-or-escalated is kept.",
+        "pin": "10ab8bf2a8b31186e39d46d5c7d72359c615d1c2bac24d66381918d47b834b8d"
+      },
+      "reason": "judged fail by independent judge (opus): The review bar's notice beyond the triage queue becomes a notice beyond the assignee, a narrower reach; rationale only records the change. The escalate-critical-issues rule (Mozilla Release Management example, not hidden from those steering) and escalation-level-set-by-severity carry parts of the wider notice; owned-or-escalated is kept."
+    },
+    {
+      "sentence": "The escalation process is written down, and every issue unresolved past the agreed time was escalated by it.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The review bar accepts a justified staying-open in place of escalation, weakening it. escalate-unresolved-after-time-limit carries the same alternative and escalation-path-documented the written process; no rule or part requires escalation without the alternative.",
+        "pin": "6034e8d12471b654b96c26a73a722f9714cd79d8c64e30f51840fbb0a834e462"
+      },
+      "reason": "judged fail by independent judge (opus): The review bar accepts a justified staying-open in place of escalation, weakening it. escalate-unresolved-after-time-limit carries the same alternative and escalation-path-documented the written process; no rule or part requires escalation without the alternative."
+    },
+    {
+      "sentence": "Confirm the fix, by the reporter, a named verifier or a test, as the project has chosen.",
+      "to": [
+        "closing-an-issue"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The how-to drops a test as a way to confirm the fix. Rationale records the drop only as earlier text; no rule or part names a test.",
+        "pin": "8a81583bb20d799a2696bd2962ce767ffa757aafa53133c4862139ad02e17834"
+      },
+      "reason": "judged fail by independent judge (opus): The how-to drops a test as a way to confirm the fix. Rationale records the drop only as earlier text; no rule or part names a test."
+    },
+    {
+      "sentence": "Tell its stakeholders how it was resolved, where the project does so.",
+      "to": [
+        "closing-an-issue"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Telling stakeholders is narrowed to telling the reporter. communicate-resolution-to-stakeholders and close-duplicates-linking-canonical carry the reporter only; none carries wider stakeholders.",
+        "pin": "1f39441625d90ef2d22777a5154b31f92a35a475ff7cbc33a72977eb2e99f2ce"
+      },
+      "reason": "judged fail by independent judge (opus): Telling stakeholders is narrowed to telling the reporter. communicate-resolution-to-stakeholders and close-duplicates-linking-canonical carry the reporter only; none carries wider stakeholders."
+    },
+    {
+      "sentence": "The rule `link-issues-to-findings`, kept as the owner's text, uses its own term: a *specialist finding* is a finding reported by a specialist reviewer, one of a team of reviewers that each check one subject, such as security or accessibility.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The specialist-finding definition is kept, but rationale says the rule was kept under the name link-issues-to-related-records, misnaming link-issues-to-findings. No part names link-issues-to-findings as the rule that used the term.",
+        "pin": "6cf6e0c1a5ea287ef99a4c0b44bce0dad2c29ca11e973b67ef390fd8680cb1b4"
+      },
+      "reason": "judged fail by independent judge (opus): The specialist-finding definition is kept, but rationale says the rule was kept under the name link-issues-to-related-records, misnaming link-issues-to-findings. No part names link-issues-to-findings as the rule that used the term."
+    },
+    {
+      "sentence": "The trackers differ: Bugzilla and Google Issue Tracker carry both fields, Jira ships only priority with descriptions that read as severity, GitHub ships neither by default (teams add them as labels or a project field), and Linear has a fixed five-level priority and no severity.",
+      "to": [
+        "rationale"
+      ],
+      "reason": "the matched clause drops its negation (in 'and Linear has a fixed five-level priority')"
+    },
+    {
+      "sentence": "Mozilla's four levels and Atlassian's three share the same criteria (data loss, breadth of impact and whether a workaround exists), which is why the rules ask for a defined scale but leave the scale to the project.",
+      "to": [
+        "rationale",
+        "examples"
+      ],
+      "reason": "the matched clause drops the number(s) 3 (in \"Mozilla's four levels and GitLab's four\")"
+    },
+    {
+      "sentence": "A peer-reviewed study finds that people filing issues inflate their priority, and Mozilla says severity should not be set by people filing bugs.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Rationale no longer asserts that a peer-reviewed study finds filers inflate priority; it reports that as earlier text with no source found. Mozilla's statement is kept; no rule or part carries the study's finding.",
+        "pin": "385b7b6c475780758dd7264cf665c935dbef4eb73cda3dac8b7167dad7b39d89"
+      },
+      "reason": "judged fail by independent judge (opus): Rationale no longer asserts that a peer-reviewed study finds filers inflate priority; it reports that as earlier text with no source found. Mozilla's statement is kept; no rule or part carries the study's finding."
+    },
+    {
+      "sentence": "Spolsky's rule is that only the person who opened a bug closes it; Jira and Google use a verifier and Atlassian a test, so the rules name all three and leave the choice to the project.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Rationale keeps the source facts but says the rules no longer name a test and no longer leave a three-way choice to the project. No rule or part carries a test as a confirmer.",
+        "pin": "396bba930804d608557a413df055fef5c2d9d7e1625da7466048321b02134c71"
+      },
+      "reason": "judged fail by independent judge (opus): Rationale keeps the source facts but says the rules no longer name a test and no longer leave a three-way choice to the project. No rule or part carries a test as a confirmer."
+    },
+    {
+      "sentence": "Two rules are kept in their earlier wording for the owner to decide.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Rationale now says the research settles both rules, so that they are no longer kept for the owner to decide. No part keeps them open for the owner.",
+        "pin": "b107a382c6a8fd8c3f417f95e798cc77eb793ae1a0fc5ac58f21b10a5b552111"
+      },
+      "reason": "judged fail by independent judge (opus): Rationale now says the research settles both rules, so that they are no longer kept for the owner to decide. No part keeps them open for the owner."
+    },
+    {
+      "sentence": "Which severity scale to adopt, whether tasks and enhancements carry a severity, the escalation time limit and its target, who confirms a fix, and whether priority is required are open for the owner.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Rationale records these questions as formerly open and closes most of them by research; no part says the owner still decides them, and only whether priority is required is left unsettled.",
+        "pin": "408be65a0adc951a1abde06a92ff6420b83c1f86bb569b54d40370c84cd3cae9"
+      },
+      "reason": "judged fail by independent judge (opus): Rationale records these questions as formerly open and closes most of them by research; no part says the owner still decides them, and only whether priority is required is left unsettled."
+    },
+    {
+      "sentence": "**one-tracker-everyone-uses**: Every project, whatever its size, SHOULD keep its issues in one tracker or issue log that everyone on the team uses, with filing kept light enough that people do not go around it. (claims: bug-database-everyone-uses, pmbok-issue-log)",
+      "to": [
+        "one-tracker-everyone-uses",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The rule now excepts a weekend project, so 'every project, whatever its size' is narrowed. Rationale records the old scope only as earlier text; no rule or part carries it.",
+        "pin": "f7e77f407aed78e8b30bd476d78357b2312403791e1e83b878ad4a9d71e1bb24"
+      },
+      "reason": "judged fail by independent judge (opus): The rule now excepts a weekend project, so 'every project, whatever its size' is narrowed. Rationale records the old scope only as earlier text; no rule or part carries it."
+    },
+    {
+      "sentence": "**issue-records-minimum-fields**: An issue record SHOULD carry at least a unique identifier, a description, a summary of its impact, its owner, its current status and its next steps or target date, and a defect's description SHOULD give the steps to reproduce it, what was expected and what was seen instead. (claims: issue-log-minimum-fields, spolsky-three-things)",
+      "to": [
+        "issue-records-minimum-fields",
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The rule drops the impact summary and the target date. defect-has-severity-every-issue-has-status and define-issue-severity-levels carry impact only as a defect's severity; the informative examples record shows a target date; no rule requires either for every issue.",
+        "pin": "d9aa48cac705c8e0d174f7626463b8ef79b8f7ae4f6451fcff9a15a558fd27b7"
+      },
+      "reason": "judged fail by independent judge (opus): The rule drops the impact summary and the target date. defect-has-severity-every-issue-has-status and define-issue-severity-levels carry impact only as a defect's severity; the informative examples record shows a target date; no rule requires either for every issue."
+    },
+    {
+      "sentence": "**link-issues-to-findings**: A team SHOULD do this: link issues to specialist findings when applicable (claim: link-issues-to-findings-prior)",
+      "to": [
+        "rationale",
+        "link-fix-change-to-issue"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Neither target carries it: rationale only records history and link-fix-change-to-issue covers fixing changes. The link is carried by link-issues-to-related-records (SHOULD link an issue to the records that raised it) and its lines in a-build-must-establish and a-complete-review-must-establish.",
+        "pin": "5aed73702cdc14cab3c7d0c19158bb8a00636ca7cab0a5b44830873c2f78d7e2"
+      },
+      "reason": "judged fail by independent judge (opus): Neither target carries it: rationale only records history and link-fix-change-to-issue covers fixing changes. The link is carried by link-issues-to-related-records (SHOULD link an issue to the records that raised it) and its lines in a-build-must-establish and a-complete-review-must-establish."
+    },
+    {
+      "sentence": "**identify-assess-severity-and-triage**: Each new issue SHOULD be triaged: identified, categorized by kind and owning area, assessed for severity by its impact, prioritized, and decided on whether, when and by whom it is worked. (claims: triage-identifies-categorizes-prioritizes, severity-describes-impact, triage-sets-severity-on-every-defect, linear-triage-inbox)",
+      "to": [
+        "identify-assess-severity-and-triage"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Severity is now assessed only for defects, and deciding whether, when and by whom becomes organizing the issue to be actioned. every-issue-has-one-owner (by whom), close-unplanned-work-definitively (whether) and severity-informs-priority (when) carry parts; no rule or part requires severity for non-defect issues.",
+        "pin": "748751f2a7bfddd887e0f6e332ffa933d9a8d223ae6045e7579b3a5bd1fb50e3"
+      },
+      "reason": "judged fail by independent judge (opus): Severity is now assessed only for defects, and deciding whether, when and by whom becomes organizing the issue to be actioned. every-issue-has-one-owner (by whom), close-unplanned-work-definitively (whether) and severity-informs-priority (when) carry parts; no rule or part requires severity for non-defect issues."
+    },
+    {
+      "sentence": "**every-issue-has-one-owner**: Each issue SHOULD be assigned to exactly one owner once it is triaged, and stay owned by one person until it is closed. (claim: issue-has-one-owner)",
+      "to": [
+        "every-issue-has-one-owner",
+        "a-build-must-establish",
+        "triage-has-a-named-owner"
+      ],
+      "reason": "the matched clause drops the number(s) 1x (in 'Each issue SHOULD be assigned to exactly one owner')"
+    },
+    {
+      "sentence": "**severity-set-by-assessor-not-reporter**: An issue's severity SHOULD be set by those who assess the issue, not by the person who filed it, because people filing issues inflate the priority of their own. (claim: priority-inflation)",
+      "to": [
+        "severity-set-by-assessor-not-reporter",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The reason, that filers inflate the priority of their own issues, is dropped; rationale reports it only as an unsourced earlier reason. No rule or part carries it.",
+        "pin": "988918a3c85a4791392196c0a8155a96261130fcda0a3e4d2bd326cdde9559b0"
+      },
+      "reason": "judged fail by independent judge (opus): The reason, that filers inflate the priority of their own issues, is dropped; rationale reports it only as an unsourced earlier reason. No rule or part carries it."
+    },
+    {
+      "sentence": "**escalate-critical-issues**: An issue at the most severe level SHOULD get the immediate attention of anyone who can reasonably help, and a notice beyond the triage queue, as Mozilla notifies Release Management of its S1 and S2 bugs. (claims: escalate-critical-full-attention, critical-notifies-beyond-assignee)",
+      "to": [
+        "escalate-critical-issues"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The notice beyond the triage queue becomes a notice beyond the assignee, a narrower reach. escalate-critical-issues keeps the Mozilla Release Management example and adds not hiding it from those steering; escalation-level-set-by-severity routes a critical issue to release management, managers or the project board.",
+        "pin": "db3ae10149be7cfc51ef3db208e7768a6507adb461245e22d5509e9548ad584b"
+      },
+      "reason": "judged fail by independent judge (opus): The notice beyond the triage queue becomes a notice beyond the assignee, a narrower reach. escalate-critical-issues keeps the Mozilla Release Management example and adds not hiding it from those steering; escalation-level-set-by-severity routes a critical issue to release management, managers or the project board."
+    },
+    {
+      "sentence": "**escalate-unresolved-after-time-limit**: An issue that stays unresolved past an agreed time, which trackers tie to its priority, SHOULD be escalated by the agreed escalation procedure. (claim: escalate-unresolved-after-time)",
+      "to": [
+        "escalate-unresolved-after-time-limit",
+        "a-build-must-establish",
+        "what-a-reviewer-looks-for"
+      ],
+      "reason": "the matched clause drops the word(s) 'after' (in 'or an issue unresolved past the agreed time and neither escalated nor justified.')"
+    },
+    {
+      "sentence": "**verify-resolution-before-close**: A fix SHOULD be confirmed, by the reporter, a named verifier or a test, before the issue is closed. (claim: verify-resolution)",
+      "to": [
+        "verify-resolution-before-close"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The rule drops a test as an accepted way to confirm a fix. Rationale records the drop only as earlier text; no rule or part names a test.",
+        "pin": "c5324982926f9387f7a75f7ca9535a33fa9f2204a9d97f7355f1282afa06b6fc"
+      },
+      "reason": "judged fail by independent judge (opus): The rule drops a test as an accepted way to confirm a fix. Rationale records the drop only as earlier text; no rule or part names a test."
+    },
+    {
+      "sentence": "**communicate-resolution-to-stakeholders**: Once an issue is resolved, its stakeholders MAY be told how it was resolved. (claim: communicate-resolution)",
+      "to": [
+        "rationale",
+        "communicate-resolution-to-stakeholders"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Telling stakeholders is narrowed to telling the reporter; rationale records the narrowing. close-duplicates-linking-canonical and closing-an-issue carry the reporter only; none carries wider stakeholders.",
+        "pin": "90117f58fd00b86a088a457a343f94735fe7e37664a30a8cc96654dd7cc14a37"
+      },
+      "reason": "judged fail by independent judge (opus): Telling stakeholders is narrowed to telling the reporter; rationale records the narrowing. close-duplicates-linking-canonical and closing-an-issue carry the reporter only; none carries wider stakeholders."
+    },
+    {
+      "sentence": "**close-duplicates-linking-canonical**: A duplicate issue SHOULD be closed with a link to the original issue and its reporter told, since important issues are often filed again. (claims: close-duplicates-link-canonical, duplicates-refiled)",
+      "to": [
+        "close-duplicates-linking-canonical",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The reason, that important issues are often filed again, is dropped; rationale reports it only as unsourced earlier text. No rule or part carries it.",
+        "pin": "0a9fa390d8d03615cc734f0b99058e63de68a4bc6822abe35d358ae950eb50b7"
+      },
+      "reason": "judged fail by independent judge (opus): The reason, that important issues are often filed again, is dropped; rationale reports it only as unsourced earlier text. No rule or part carries it."
+    },
+    {
+      "sentence": "**close-unplanned-work-definitively**: Work the team will not do SHOULD be closed as not planned, with an honest explanation, rather than left open. (claim: close-not-planned-definitively)",
+      "to": [
+        "close-unplanned-work-definitively"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The rule asks only for an explanation, dropping 'honest'. No rule or part requires the explanation to be honest (only the claim name close-unwanted-honestly).",
+        "pin": "767d9065b7d0bba8f326eb06b464d2bcd25be34d41a2fcc37d9b469db5024511"
+      },
+      "reason": "judged fail by independent judge (opus): The rule asks only for an explanation, dropping 'honest'. No rule or part requires the explanation to be honest (only the claim name close-unwanted-honestly)."
+    },
+    {
+      "sentence": "An issue record missing its identifier, description, impact, owner, status or next step, or a defect report without steps to reproduce, the expected result and the actual one.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The reviewer list no longer flags a missing impact. Only the 'defect with no severity' line of what-a-reviewer-looks-for carries impact, for defects; none for other issues.",
+        "pin": "5cda4fdc3736d1959977db02c0335735254d3adea12005c40373647ee8a16233"
+      },
+      "reason": "judged fail by independent judge (opus): The reviewer list no longer flags a missing impact. Only the 'defect with no severity' line of what-a-reviewer-looks-for carries impact, for defects; none for other issues."
+    },
+    {
+      "sentence": "No written escalation process, or an issue unresolved past the agreed time and not escalated.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The reviewer now flags only an issue neither escalated nor justified, accepting justification in place of escalation. escalate-unresolved-after-time-limit carries the same alternative; none flags a merely justified issue.",
+        "pin": "bc1bfadad716b1c4721ebc5be2aab74167dd07360d09c5adda377f4efb5bdb92"
+      },
+      "reason": "judged fail by independent judge (opus): The reviewer now flags only an issue neither escalated nor justified, accepting justification in place of escalation. escalate-unresolved-after-time-limit carries the same alternative; none flags a merely justified issue."
+    }
+  ],
+  "obsolete": [],
+  "moved": [
+    {
+      "sentence": "`issue-covers-more-than-defects`: where the tracker holds issues other than defects, they are matters that could affect the project, raised by any stakeholder.",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build bar still limits non-defect issues to matters that could affect the project, now raised by anyone, which covers any stakeholder.",
+        "pin": "72dc096799c53463411f2a651a47c90eac35d5635916c287c5e1afa1cb74ce16"
+      }
+    },
+    {
+      "sentence": "`triage-new-issues-promptly`: new issues are triaged within the stated time and marked as awaiting triage until then.",
+      "to": [
+        "a-build-must-establish",
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The triage-new-issues-promptly line of a-build-must-establish and a-complete-review-must-establish both keep triage of new issues within the stated time, now the team's triage-time-limit, and the awaiting-triage mark until then, with no alternative to triage.",
+        "pin": "1b8889a629fa46eadba5906f69c98c0e8c862eb270ba94b4fb3d3bb0aec21589"
+      },
+      "retargeted": true
+    },
+    {
+      "sentence": "`every-issue-has-one-owner`: every triaged issue has exactly one owner until it closes.",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build bar now requires exactly one owner of every issue, not only triaged ones, until it closes, which is stronger.",
+        "pin": "ef754d8082fd79392a9dc9c9d6f8b4df27325027785a77c0ffc19f01e9f0bdcc"
+      }
+    },
+    {
+      "sentence": "`severity-change-needs-rationale`: where the project requires it, every severity change carries a comment giving the reason.",
+      "to": [
+        "severity-change-needs-rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "severity-change-needs-rationale keeps the project's option to require a reason comment on each severity change, and extends it to the first choice.",
+        "pin": "448bc5624cb801e543819d777116e92ba842729ce7a578c89c9488e1b76175c0"
+      }
+    },
+    {
+      "sentence": "`track-resolution-status`: every issue's status moves through a defined workflow to a closed state, and its blockers are worked on.",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build bar keeps a defined workflow to a closed state and working on blockers, and adds regular review.",
+        "pin": "19021cb331132bd66a3ab3781eba528f8ef22e7e9fba3e92d3510da48097f430"
+      }
+    },
+    {
+      "sentence": "`flag-stale-issues`: where the project flags stale issues, an issue with no activity for the set time is flagged.",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build bar keeps the conditional stale flag after the set time, now the team's stale-issue-age.",
+        "pin": "a5f76364660e2a90c4b95c9118bfc44333900426829ab97e56bf495f9ac6eff3"
+      }
+    },
+    {
+      "sentence": "`escalation-path-documented`: the escalation process is written down.",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build bar keeps the written escalation process, now in the project's issue management approach.",
+        "pin": "7ef1b0bcf8bc04b6b6d8e9beb3a661b87fec107cdac6aa6744d718ff25b4fc71"
+      }
+    },
+    {
+      "sentence": "Severity and priority are separate fields, severity follows a defined scale judged by impact, and it was set by an assessor rather than the reporter.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar keeps separate fields, a defined scale judged by impact and an assessor rather than the reporter, and adds more checks.",
+        "pin": "efa41133f28c41c24cc6e3cc9db09f1997a77ca3b6e2c3125842fd157209f1b6"
+      }
+    },
+    {
+      "sentence": "Every new issue reviewed was triaged within the stated time by a named triager or rotation, was marked as awaiting triage until then, and has exactly one owner.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar keeps triage within the stated time (the team's triage-time-limit) by a named triager or rotation, the awaiting-triage mark and exactly one owner.",
+        "pin": "4b85ac4ca88ab5ee720748143cbe9d046c4f0ea8d611284b59d06e8007715d80"
+      }
+    },
+    {
+      "sentence": "A severity scale, here Mozilla's, which levels by impact, breadth, data loss and workaround (Atlassian uses three levels, Critical, Major and Minor; the scale a project adopts is its own choice):",
+      "to": [
+        "examples"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The examples keep Mozilla's scale and its criteria, Atlassian's three levels Critical, Major and Minor, and that the scale is the project's choice.",
+        "pin": "32967d7f5cd7817fcd61b2f4ead8ff27557ee045da8925dfad5385e87d61d9a3"
+      }
+    },
+    {
+      "sentence": "Keep every project issue in one tracker and triage each new one promptly: a named triager gives it one owner and assesses its severity by impact, apart from its priority.",
+      "to": [
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The intro keeps one tracker, prompt triage by a named triager, one owner and severity by impact apart from priority.",
+        "pin": "80f7430387e57b5e45912500119154fd735d12e965d0f07211531a067ef2b76c"
+      }
+    },
+    {
+      "sentence": "Track its status to a closed state, escalate critical issues and issues left unresolved too long by a documented path, and close each issue with a recorded resolution reason, a link to the fixing change and a confirmed fix.",
+      "to": [
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The intro keeps status to close, escalation of critical and long-unresolved issues by a documented path, and the resolution reason, fix link and confirmed fix.",
+        "pin": "4e21bf397457b9126b401f65ce16650b788a67cca066e52ff5c7c104030c12c4"
+      }
+    },
+    {
+      "sentence": "A team conforms to it when its tracker, its triage and its closes meet the rules below.",
+      "to": [
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The intro keeps the conformance statement, adding the team's slot values.",
+        "pin": "e3851bc87acb8eb4de2f005b47680a0c6b8c7ca52ff63765c721d202df2837c5"
+      }
+    },
+    {
+      "sentence": "Triage is the regular step that identifies, categorizes and prioritizes new issues and decides who works them; Atlassian, Kubernetes and Chromium describe it the same way, and Mozilla, Linear and Chromium all give it an explicit owner, often a rotation.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rationale keeps the definition of triage, the sources describing it and the explicit owner, often a rotation, with Chromium attributed to the earlier research.",
+        "pin": "72e186f36d8eb52aca89c6774e364140a3e305f493b25853b2868e8288542680"
+      }
+    },
+    {
+      "sentence": "Mozilla and Atlassian each split a single priority field in two because one field conflated impact with scheduling.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rationale keeps Mozilla and Atlassian splitting the field because one field conflated impact with scheduling.",
+        "pin": "ef3d4c498644781e54182df0793357795d1cd12a32bd36b21678982d137705e0"
+      }
+    },
+    {
+      "sentence": "Mozilla, Kubernetes, Chromium and Google all give the most severe issues immediate attention, and Mozilla and Linear raise a notice beyond the triage queue: Mozilla notifies Release Management and the component's triage owner of S1 and S2 bugs, and Linear sends the assignee an urgent notice.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rationale keeps immediate attention by Mozilla, Kubernetes, Chromium and Google and the notices by Mozilla and Linear, with their details.",
+        "pin": "2bdfc6cf88f09afd21148babb6c9a06ddf7c8874c64a2dd5468f799d937fa5c2"
+      }
+    },
+    {
+      "sentence": "The CDC's issue-management guidance, which quotes the PMBOK Guide, asks for a documented escalation process and escalation of issues left unresolved too long; Linear ties deadlines to priority.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rationale keeps the CDC guidance quoting PMBOK as the source of the documented process and escalation of long-unresolved issues, and Linear tying deadlines to priority.",
+        "pin": "65b66721008f45a927da16d19a55b80cca3566039b7b6d1720a4ea1d22148ca0"
+      }
+    },
+    {
+      "sentence": "The time limits differ by source (Mozilla's two business days for an S1 owner, Linear's example 24 hour SLA for Urgent), so the rules leave them to the project.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rationale keeps the differing time limits and leaving them to the project, now as team slots.",
+        "pin": "f789888318da87fb1edb65ad7a1750d4f3566b7d4f0ad354f24c1cfae37807da"
+      }
+    },
+    {
+      "sentence": "Jira, GitHub, Google Issue Tracker and FogBugz all record why an issue closed from a fixed set of reasons, and in Jira an issue with no resolution reads as Unresolved.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rationale keeps the four trackers recording a fixed resolution reason (FogBugz via the earlier research) and Jira's Unresolved.",
+        "pin": "bde49978aaeef426f18dc6adcbd91c9431430cc8e5c4203f2ada509cca926140"
+      }
+    },
+    {
+      "sentence": "GitHub and Jira link the fixing change to the issue.",
+      "to": [
+        "link-fix-change-to-issue"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "link-fix-change-to-issue states that GitHub (closing keyword) and Jira (issue key) link the fixing change to the issue.",
+        "pin": "0e4ce8d61dcd458af7223899934121a4fbb0c857d1f0e4ab066f1423415c7480"
+      }
+    },
+    {
+      "sentence": "Kubernetes, Linear, GitHub and Google all close a duplicate against its original.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rationale keeps all four trackers closing duplicates against the original, adding GitLab.",
+        "pin": "1c0dab8146fbaf63ef5f6ef19b36cabb0985245542803ad2e769cf339ea3772f"
+      }
+    },
+    {
+      "sentence": "Several rules rest on one source: the severity-change comment (Mozilla), the escalation process, keeping closed issues and communicating resolutions (the CDC newsletter, from 2012), and the defect report's three parts (Spolsky).",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rationale keeps which rules rested on one source in the earlier research, and updates the current sourcing.",
+        "pin": "6e8f970642902bd0da4602ee277f77aee58be326fa4097940e44ba45dfc55d3e"
+      }
+    },
+    {
+      "sentence": "PMBOK, ITIL 4 and ISO 21502 are paywalled, so PMBOK is known here through the CDC newsletter and ITIL's known error through Atlassian.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rationale keeps the three paywalled sources, PMBOK known through the CDC newsletter (earlier research) and ITIL's known error through Atlassian.",
+        "pin": "7c8d3cb000891064177db5aeb4c15b7efb2a75a2f83ee8eb7e46905346efa400"
+      }
+    },
+    {
+      "sentence": "No source covers linking issues to specialist findings: trackers link an issue to related issues, pull requests, incidents and changes, which is the general linking convention of [adc.guideline.planning.project-management.project-record-linking](cookbook:23e55c7c-c16e-40d1-88a0-4b51148d2660). \"Every issue has severity and status\" is contradicted as worded: status holds for every issue, but severity holds for defects, and GitHub, Jira and Linear ship no severity field.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rationale keeps the absence of a source for specialist-finding links, the trackers' general linking and the cross-reference, and the contradiction of 'Every issue has severity and status'.",
+        "pin": "5d84960ddb936da89c03fe9f9c7ddf3e1ae1c681d3380ec607ffecf3bce172bd"
+      }
+    },
+    {
+      "sentence": "**issue-covers-more-than-defects**: The tracker MAY hold as an issue anything that could affect the project, not only a defect: a problem, a concern, an opportunity, a request for change, something off-specification or a matter not yet settled, raised by any stakeholder. (claims: prince2-issue-broad, pmbok-issue-log)",
+      "to": [
+        "issue-covers-more-than-defects"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The MAY still covers anything that could affect the project, so a matter not yet settled stays included, and the raisers widen to any team member, stakeholder or external party.",
+        "pin": "b59a823c20d9119edc7f598eef6105bce7c540dfadbf9e413d105b18982dda4a"
+      }
+    },
+    {
+      "sentence": "**defect-has-severity-every-issue-has-status**: Every issue SHOULD carry a status, and every defect SHOULD carry a severity. (claims: triage-sets-severity-on-every-defect, status-tracks-to-resolution)",
+      "to": [
+        "defect-has-severity-every-issue-has-status"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps status on every issue and severity on every defect at SHOULD.",
+        "pin": "542ae046ff2927ed6b387c9015d094c30e1edc95eed675711b251494242c6248"
+      }
+    },
+    {
+      "sentence": "**keep-priority-scale-small**: A tracker's fields and priority levels SHOULD be kept few, as Linear's five fixed priority values are, because extra fields and finer levels make issues harder to file and to rank for little return. (claims: avoid-extra-fields, linear-priority-five-levels)",
+      "to": [
+        "keep-priority-scale-small"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule is unchanged: few fields and priority levels, Linear's five values, and the reason.",
+        "pin": "15964263045202cd6502d832f6cf1a02b3652ebe252525b1b5c9db41f7cab284"
+      }
+    },
+    {
+      "sentence": "**triage-has-a-named-owner**: Someone SHOULD be explicitly responsible for triaging new issues, a named person or a rotation, so that every new issue is seen and prioritized. (claim: triage-has-named-owner)",
+      "to": [
+        "triage-has-a-named-owner"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps a named owner or rotation for triage, now per area, so that every incoming issue is handled; prioritizing stays required by identify-assess-severity-and-triage.",
+        "pin": "6bc0b760751d39e3b709fd9b5acccd2b915e2cb5fc29cb4cf6d3bfea27819b9d"
+      }
+    },
+    {
+      "sentence": "**severity-kept-apart-from-priority**: An issue's severity (its impact) and its priority (the order in which it is fixed) SHOULD be kept in separate fields, because one field for both conflates impact with scheduling. (claims: severity-separate-from-priority, mozilla-bugzilla-severity-priority-fields, google-issue-tracker-priority-and-severity, jira-priority-conflates-severity)",
+      "to": [
+        "severity-kept-apart-from-priority"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps separate fields for severity and priority and the reason, adding Jira's default scheme as the example.",
+        "pin": "a7d8c2c0c9b53cd75951d3ad8f91c3ee84c33df8b00fba5e7106c661f27a65be"
+      }
+    },
+    {
+      "sentence": "**severity-change-needs-rationale**: A project MAY require each change to an issue's severity to carry a comment giving the reason for it. (claim: severity-change-needs-rationale)",
+      "to": [
+        "severity-change-needs-rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The MAY to require a reason comment on each severity change is kept and extended to the first choice.",
+        "pin": "d1f099bea644a3d3c7b41cbc522e869c4feab0f83cf10547a2cd0fc791124440"
+      }
+    },
+    {
+      "sentence": "**track-resolution-status**: An issue's status SHOULD move through a defined workflow from open to a closed state, and the issue SHOULD be actively managed on the way, its blockers removed. (claims: status-tracks-to-resolution, scrum-impediments-removed, kanban-active-management)",
+      "to": [
+        "track-resolution-status"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps a defined status set to a closed state and active management with blockers removed, adding regular review.",
+        "pin": "0799bd729ece35ad9d63cb28624ffe546c3ec2160fec41f339b61361f741b8ac"
+      }
+    },
+    {
+      "sentence": "**escalation-path-documented**: A project SHOULD agree on its escalation process and write it down as part of planning how it will manage issues. (claim: escalation-procedure-documented)",
+      "to": [
+        "escalation-path-documented"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps agreeing the escalation process and writing it down as part of planning issue management, adding when the project starts.",
+        "pin": "fc98535219b81c5c62f2ce1c10f09ef6c6d763c25395c2116675e1537ea54693"
+      }
+    },
+    {
+      "sentence": "**resolved-issue-references-resolution**: When an issue is resolved, how it was resolved SHOULD be recorded on the issue itself, so that no closed issue reads as unresolved. (claims: record-resolution, jira-resolution-field-unresolved)",
+      "to": [
+        "resolved-issue-references-resolution"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps recording how the issue was resolved on the issue so none reads as unresolved, adding decision, rationale and date.",
+        "pin": "2814e7c4fbf30aa68eff975b43702f971427b3890d4c3955d8b538922bd5c77f"
+      }
+    },
+    {
+      "sentence": "**record-resolution-reason**: A closed issue SHOULD record why it closed as one reason from a fixed set, such as fixed, won't fix, duplicate, cannot reproduce, by design or, for an ITIL problem with a documented root cause and workaround, known error. (claims: resolution-reason-from-fixed-set, itil-known-error)",
+      "to": [
+        "record-resolution-reason"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps one reason from a fixed set, with equivalent example reasons and the ITIL known error.",
+        "pin": "bf352b0350ef605928e3051b2a4a738c43c0faa892c3b8dd5c5d346ac244bced"
+      }
+    },
+    {
+      "sentence": "**link-fix-change-to-issue**: The change that fixes an issue SHOULD be linked to the issue, as a GitHub pull request or commit with a closing keyword, a Jira commit message carrying the issue key, or a Jira Service Management problem linked to its fixing change does. (claim: link-fix-to-issue)",
+      "to": [
+        "link-fix-change-to-issue"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The SHOULD to link the fixing change is kept with GitHub and Jira mechanisms; the Jira Service Management example is only an illustration, recorded in rationale as no longer covered.",
+        "pin": "a9b8878584e5b76b78fe49e34d7dac729aad88f809d74122cb4a025a07518597"
+      }
+    },
+    {
+      "sentence": "**keep-closed-issues-as-history**: Closed issues SHOULD remain in the tracker as a historical record for lessons learned. (claim: keep-closed-as-history)",
+      "to": [
+        "keep-closed-issues-as-history",
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps closed issues in the tracker as a historical record for lessons learned, adding searchable.",
+        "pin": "560bb92bf45f803927d7ebaccf37bff14451b8cbffe6f89679c465a336ca219f"
+      }
+    },
+    {
+      "sentence": "Assess its severity from its impact on the project's defined scale, whoever filed it and whether or not it is a regression.",
+      "to": [
+        "triaging-a-new-issue"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The step keeps assessing severity from impact on the defined scale whoever filed it, and records a regression apart from severity.",
+        "pin": "a155e0ba1a1eb20f3ee28a0a3997a3e6dbe5b7ded370edf8e793e87e365ab0a6"
+      }
+    },
+    {
+      "sentence": "A critical issue gets an owner within the project's stated time, or is escalated by the documented path.",
+      "to": [
+        "triaging-a-new-issue"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The step keeps an owner within the stated time or escalation by the documented path, adding the severity's level.",
+        "pin": "0eb10c740ad4d346960bcf2ae0d3a9b2e3d615497680b40465debd4c94835253"
+      }
+    },
+    {
+      "sentence": "One field standing for both severity and priority, or a severity scale with undefined levels, or levels judged by something other than impact, such as being a regression.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reviewer list keeps a shared field, undefined levels and levels judged by something other than impact, and still treats regression as apart from severity.",
+        "pin": "5f9e531a50be25fba50103536a643453212523d96726726f197eeacb8dcdbb36"
+      }
+    }
+  ],
+  "unused": [],
+  "returned": [
+    {
+      "sentence": "**triage-new-issues-promptly**: A new issue SHOULD be triaged within a stated time, Mozilla's being one week, and until then be visibly marked or held apart as awaiting triage. (claims: triage-within-time-bound, untriaged-is-visible)",
+      "rule": "triage-new-issues-promptly"
+    },
+    {
+      "sentence": "**define-issue-severity-levels**: A project SHOULD define a small severity scale whose levels are described by user impact, data loss and whether a workaround exists, judged by impact alone, so that being a regression neither raises nor lowers an issue's level. (claims: severity-levels-defined, regression-not-severity)",
+      "rule": "define-issue-severity-levels"
+    },
+    {
+      "sentence": "**flag-stale-issues**: An issue that goes a set time without activity MAY be flagged as stale, as Kubernetes does after 90 days, so that it does not age unnoticed. (claims: stale-issues-flagged, kanban-active-management)",
+      "rule": "flag-stale-issues"
+    },
+    {
+      "sentence": "**critical-issue-owned-or-escalated**: A critical issue SHOULD be assigned to one owner within a short, stated time (Mozilla assigns S1 bugs within two business days) or else be escalated, so that it is never left without an owner. (claims: escalate-critical-full-attention, critical-notifies-beyond-assignee, issue-has-one-owner)",
+      "rule": "critical-issue-owned-or-escalated"
+    }
+  ],
+  "replaced": [
+    {
+      "sentence": "**issue-has-severity-and-status**: This MUST hold: Every issue has severity and status (claim: issue-has-severity-and-status-prior)",
+      "rule": "issue-has-severity-and-status",
+      "by": "defect-has-severity-every-issue-has-status"
+    }
+  ],
+  "retired": [],
+  "follows": [],
+  "counts": {
+    "verbatim": 0,
+    "reworded_judged": 39,
+    "reworded_unjudged": 0,
+    "judged_fail": 31,
+    "stale": 0,
+    "obsolete_judged": 0,
+    "obsolete_unjudged": 0,
+    "returned": 4,
+    "replaced": 1,
+    "retired": 0,
+    "follows_judged": 0,
+    "follows_unjudged": 0
+  }
+}
