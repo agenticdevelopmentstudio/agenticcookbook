@@ -1,0 +1,1884 @@
+{
+  "folder": "cookbook/guidelines/cookbook/authoring/activity-triggers",
+  "base": "b4b0dac67452d9cbce20f757133c7d0043293b2a",
+  "draft": false,
+  "copies": [],
+  "checked": 241,
+  "missing": [],
+  "failures": [
+    {
+      "sentence": "`triggers-field-in-meta`: the triggers sit in the guideline's `triggers` frontmatter field, after `approved-date`.",
+      "to": [
+        "rationale",
+        "adding-triggers-to-a-guideline"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Lost: the placement after `approved-date` now sits only in the informative how-to step 3 of adding-triggers-to-a-guideline and in rationale, not in any rule or the build bar, so the old SHOULD-level placement is weakened; the `triggers` frontmatter field itself is kept by triggers-field-in-meta and a-build-must-establish.",
+        "pin": "437a66eb715be43a812ca561fb5c74a57ebbcc1d0d60b819d009d4ac8a018689"
+      },
+      "reason": "judged fail by independent judge (opus): Lost: the placement after `approved-date` now sits only in the informative how-to step 3 of adding-triggers-to-a-guideline and in rationale, not in any rule or the build bar, so the old SHOULD-level placement is weakened; the `triggers` frontmatter field itself is kept by triggers-field-in-meta and a-build-must-establish."
+    },
+    {
+      "sentence": "`trigger-filtered-on-demand`: guidelines load only when an activity's trigger selects them.",
+      "to": [
+        "rationale",
+        "canonical-values-only"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Lost from the targets: rationale says hosts load the rest on demand but not that guidelines load when an activity's trigger selects them, and canonical-values-only is unrelated. load-by-activity-not-all and its build-bar line carry it.",
+        "pin": "33d13534784615b11c33bd3651da0cd51fe330643e71516807b5901c770d754f"
+      },
+      "reason": "judged fail by independent judge (opus): Lost from the targets: rationale says hosts load the rest on demand but not that guidelines load when an activity's trigger selects them, and canonical-values-only is unrelated. load-by-activity-not-all and its build-bar line carry it."
+    },
+    {
+      "sentence": "`escalating-checkpoint-pattern`: light checks run during work and broader ones at checkpoints.",
+      "to": [
+        "rationale",
+        "escalating-checkpoint-pattern",
+        "keep-always-loaded-core-small"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Lost: light checks during active work; the targets keep only escalation from checkpoint to checkpoint (rationale says the rule holds only the escalation in breadth). No rule or part of the artifact carries checks during work.",
+        "pin": "638fe07be503b63461e3bc2242f02afde8c9294f648c200db6328046f7382afe"
+      },
+      "reason": "judged fail by independent judge (opus): Lost: light checks during active work; the targets keep only escalation from checkpoint to checkpoint (rationale says the rule holds only the escalation in breadth). No rule or part of the artifact carries checks during work."
+    },
+    {
+      "sentence": "`pre-pr-audit`: the broader `pre-pr` set is checked once before the pull request is opened.",
+      "to": [
+        "pre-pr-audit",
+        "rationale",
+        "query-union-of-triggers"
+      ],
+      "reason": "the matched clause drops the number(s) 1x (in 'The `pre-pr` set SHOULD be checked before a change merges')"
+    },
+    {
+      "sentence": "`favour-existing-trigger-values`: every new value's nomination states why no existing value covers the activity.",
+      "to": [
+        "a-complete-review-must-establish",
+        "triggers-from-canonical-taxonomy",
+        "canonical-values-only"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Lost: every new value's nomination stating why no existing value covers the activity. None carries it; triggers-from-canonical-taxonomy has the editor decide instead.",
+        "pin": "81edbf049e709ba9b08738b1b23ac883dde06d4bf7e1d76dbd49de234606ee00"
+      },
+      "reason": "judged fail by independent judge (opus): Lost: every new value's nomination stating why no existing value covers the activity. None carries it; triggers-from-canonical-taxonomy has the editor decide instead."
+    },
+    {
+      "sentence": "`canonical-trigger-vocabulary`: every value in the table has a definition, a \"when it fires\" scope note and example guidelines.",
+      "to": [
+        "a-build-must-establish",
+        "near-miss-negative-tasks"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Lost: example guidelines for every value; nothing in the artifact still requires examples. The definition (trigger-values-not-redundant) and the scope note stating the chosen meaning (trigger-scope-note-per-value) are carried; near-miss-negative-tasks is unrelated.",
+        "pin": "36130318ae6b7c62d56d37fb5f3318b2f522e14d1893b6e07023526bfa74edf6"
+      },
+      "reason": "judged fail by independent judge (opus): Lost: example guidelines for every value; nothing in the artifact still requires examples. The definition (trigger-values-not-redundant) and the scope note stating the chosen meaning (trigger-scope-note-per-value) are carried; near-miss-negative-tasks is unrelated."
+    },
+    {
+      "sentence": "`trigger-values-not-redundant`: no two values share a meaning.",
+      "to": [
+        "trigger-values-not-redundant",
+        "rationale"
+      ],
+      "reason": "['trigger-values-not-redundant', 'rationale'] holds 78% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Every `triggers` value of every changed guideline is a value of the canonical table in `guide/introduction/trigger-guide.md`.",
+      "to": [
+        "adding-triggers-to-a-guideline",
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Weakened: the old review bar required every `triggers` value to be in the canonical table without exception (canonical-values-only was MUST); the new review bar lists canonical-values-only as SHOULD, kept or excused. canonical-values-only and adding-triggers-to-a-guideline carry the content only at SHOULD/informative; none at MUST.",
+        "pin": "067b417ff1514b29d1b8a6007f14f19637e6c11244ddbb1e1e859bd27ddbcb36"
+      },
+      "reason": "judged fail by independent judge (opus): Weakened: the old review bar required every `triggers` value to be in the canonical table without exception (canonical-values-only was MUST); the new review bar lists canonical-values-only as SHOULD, kept or excused. canonical-values-only and adding-triggers-to-a-guideline carry the content only at SHOULD/informative; none at MUST."
+    },
+    {
+      "sentence": "Every new value was nominated with the reason no existing value covers it, and reviewed by the editor before it was admitted.",
+      "to": [
+        "triggers-from-canonical-taxonomy",
+        "favour-existing-trigger-values"
+      ],
+      "reason": "['triggers-from-canonical-taxonomy', 'favour-existing-trigger-values'] holds 69% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Every value added or changed in the vocabulary has one meaning, one canonical label, a non-redundant definition, a scope note, an example, task words in its description, and a history note with its date of entry; overlapping values say which applies.",
+      "to": [
+        "rationale",
+        "intro",
+        "trigger-values-carry-key-terms"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Lost: an example for every value; none carries it. The rest is carried by trigger-one-meaning, trigger-single-canonical-label, trigger-values-not-redundant, trigger-scope-note-per-value, trigger-values-carry-key-terms, trigger-change-history and overlapping-values-say-which-applies, few of them among the targets.",
+        "pin": "7a93c2c3da00d4d227e8b68129bd5db0d21ce05f2ce3ff8ad9489fb868850203"
+      },
+      "reason": "judged fail by independent judge (opus): Lost: an example for every value; none carries it. The rest is carried by trigger-one-meaning, trigger-single-canonical-label, trigger-values-not-redundant, trigger-scope-note-per-value, trigger-values-carry-key-terms, trigger-change-history and overlapping-values-say-which-applies, few of them among the targets."
+    },
+    {
+      "sentence": "Every rename is dated and keeps the old value as an alternative label; every change or retirement considered the tagged guidelines; every kept retired value is marked for retrieval only with its dated status change; no value was deleted while guidelines still carried it without retagging them.",
+      "to": "a-build-must-establish",
+      "reason": "'a-build-must-establish' holds 48% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Nominate a candidate value with a definition, a scope note, examples, the task words it should match and why no existing value covers it; it reaches a guideline only after the editor has reviewed it and it is in the table.",
+      "to": "adding-triggers-to-a-guideline",
+      "reason": "the matched clause drops its negation (in 'a scope note and the task words it should match.')"
+    },
+    {
+      "sentence": "Write the values in the guideline's `triggers` field, after `approved-date`, most specific first.",
+      "to": [
+        "adding-triggers-to-a-guideline",
+        "trigger-values-carry-key-terms"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Lost: 'most specific first'; step 3 keeps the `triggers` field after `approved-date` but no ordering. None carries it (rationale says specific-to-general ordering returned to the team).",
+        "pin": "527a8915c7f1e4940adf59405acc1f05bfbd8b9695b86572bd676e8e2c883f71"
+      },
+      "reason": "judged fail by independent judge (opus): Lost: 'most specific first'; step 3 keeps the `triggers` field after `approved-date` but no ordering. None carries it (rationale says specific-to-general ordering returned to the team)."
+    },
+    {
+      "sentence": "A guideline whose triggers are not chosen yet carries `[]`.",
+      "to": [
+        "validate-trigger-values-mechanically",
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Lost: an unclassified guideline carrying `[]`; neither target mentions it, and rationale only says the empty list before classification returned to the team. None carries it.",
+        "pin": "ad93013eb717ca47ccf83cff161dd12fabd01808ac0fa308474a2e4cd6639bf2"
+      },
+      "reason": "judged fail by independent judge (opus): Lost: an unclassified guideline carrying `[]`; neither target mentions it, and rationale only says the empty list before classification returned to the team. None carries it."
+    },
+    {
+      "sentence": "A guideline's triggers, in its meta, most specific first (`schema-design` is a part of `database-operations`, and `performance-optimization` also covers rendering):",
+      "to": [
+        "examples",
+        "rationale"
+      ],
+      "reason": "['examples', 'rationale'] holds 55% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Tag each guideline with the activities it serves, using only values from the cookbook's closed trigger vocabulary, so an agent loads the guidelines its current activity needs on top of a small always-loaded core.",
+      "to": [
+        "fallback-when-tags-miss",
+        "load-by-activity-not-all",
+        "slots"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Lost from the targets: tagging each guideline with its activities from the controlled vocabulary and the small always-loaded core. intro carries the whole sentence; guideline-declares-activities, canonical-values-only and keep-always-loaded-core-small carry its parts.",
+        "pin": "27895f666cb1685013fddeadab04a628a10947eba742eb8112709522c5885b2a"
+      },
+      "reason": "judged fail by independent judge (opus): Lost from the targets: tagging each guideline with its activities from the controlled vocabulary and the small always-loaded core. intro carries the whole sentence; guideline-declares-activities, canonical-values-only and keep-always-loaded-core-small carry its parts."
+    },
+    {
+      "sentence": "Govern that vocabulary as a thesaurus is governed (one meaning per value, a scope note, a dated history, an alias on rename, an impact check on retirement), reject unlisted values with tooling, and measure trigger selection against labelled tasks by recall and precision.",
+      "to": "intro",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Weakened in the target: intro now says tooling 'checks' trigger values, not that it rejects unlisted ones. validate-trigger-values-mechanically carries the rejection; the rest of the sentence is kept by intro.",
+        "pin": "aa23b95c41ef5e66b364abdea5b069dcd729e12e04058c24b7bdf568abd65805"
+      },
+      "reason": "judged fail by independent judge (opus): Weakened in the target: intro now says tooling 'checks' trigger values, not that it rejects unlisted ones. validate-trigger-values-mechanically carries the rejection; the rest of the sentence is kept by intro."
+    },
+    {
+      "sentence": "Tune for recall first, then precision.",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Lost: tuning for recall first, then precision; rationale says only that it returned to the team as its own policy. None carries the instruction.",
+        "pin": "da8c2706f999677aea272efe7b873e4ebe041c6dfc2f2dfea2b1dc791a6c4110"
+      },
+      "reason": "judged fail by independent judge (opus): Lost: tuning for recall first, then precision; rationale says only that it returned to the team as its own policy. None carries the instruction."
+    },
+    {
+      "sentence": "Every agent host now loads context selectively.",
+      "to": "load-by-activity-not-all",
+      "reason": "'load-by-activity-not-all' holds 57% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Cursor has four rule activation modes.",
+      "to": "guideline-declares-activities",
+      "reason": "'guideline-declares-activities' holds 20% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Copilot has `applyTo`, and OpenAI file search and Pinecone filter by metadata.",
+      "to": [
+        "rationale",
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Lost: OpenAI file search filtering by metadata; Copilot's `applyTo` and Pinecone's metadata filter are kept in rationale and references. None carries OpenAI file search.",
+        "pin": "896eb708f84fa3310f767493380cd50549203337ff7fa34ff057b91078cf716b"
+      },
+      "reason": "judged fail by independent judge (opus): Lost: OpenAI file search filtering by metadata; Copilot's `applyTo` and Pinecone's metadata filter are kept in rationale and references. None carries OpenAI file search."
+    },
+    {
+      "sentence": "The published evaluations (Lost in the Middle, IFScale, Chroma's context-rot report, RAG-MCP) all find that more context and more simultaneous instructions make models less reliable.",
+      "to": [
+        "rationale",
+        "references"
+      ],
+      "reason": "['rationale', 'references'] holds 43% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "They give a closed list with one meaning and one preferred label per value, a scope note, examples, a dated history, aliases for old forms, and retirement with an impact check.",
+      "to": "rationale",
+      "reason": "'rationale' holds 48% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "No source supports any count in the prior text (10-20 per query, ~12 for `writing-tests`, ~10 pre-commit rules); its totals of 240 guidelines and 27 principles were stale (the cookbook has 284 and 44) and are dropped, since a total in a rule goes stale with every topic added.",
+      "to": [
+        "rationale",
+        "a-build-must-establish"
+      ],
+      "reason": "['rationale', 'a-build-must-establish'] holds 29% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "No study backs \"most effective\" for graduated checkpoints, and no source states the proportional-cost rule.",
+      "to": "rationale",
+      "reason": "'rationale' holds 38% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Those rules keep their prior text for the owner, as do the open questions research raised: the uncatalogued `refactor` and `research` values, the counts, whether pre-commit stays mandatory, the fallback and its recall trade, the size of the evaluation set, and the cap of five.",
+      "to": [
+        "rationale",
+        "a-build-must-establish"
+      ],
+      "reason": "['rationale', 'a-build-must-establish'] holds 33% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "ANSI/NISO, [Z39.19 Guidelines for the Construction, Format, and Management of Monolingual Controlled Vocabularies](https://groups.niso.org/higherlogic/ws/public/download/6484/Guidelines%20for%20the%20Construction,%20Format,%20and%20Management%20of%20Monolingual%20Controlled%20Vocabularies.pdf)",
+      "to": "references",
+      "reason": "'references' holds 66% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Anthropic, [skill-creator](https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md), [Introducing advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) and [Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)",
+      "to": "references",
+      "reason": "'references' holds 51% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "OpenAI, [File search](https://platform.openai.com/docs/guides/tools-file-search); Pinecone, [Filter by metadata](https://docs.pinecone.io/guides/search/filter-by-metadata)",
+      "to": [
+        "references",
+        "query-union-of-triggers",
+        "reject-unparseable-frontmatter"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Lost: OpenAI's File search reference; Pinecone's Filter by metadata is kept. None carries it.",
+        "pin": "41e056c6e4f4130ff26e92eacc727cdddea737a39e563a366073d9ae4445cd55"
+      },
+      "reason": "judged fail by independent judge (opus): Lost: OpenAI's File search reference; Pinecone's Filter by metadata is kept. None carries it."
+    },
+    {
+      "sentence": "Stack Overflow, [tagging](https://stackoverflow.com/help/tagging), [create new tags](https://stackoverflow.com/help/privileges/create-tags) and [tag synonyms](https://stackoverflow.com/help/privileges/suggest-tag-synonyms)",
+      "to": [
+        "references",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Lost: Stack Overflow's 'create new tags' privilege page; tagging is kept and tag synonyms is cited through the Stack Overflow blog. None carries the create-tags page.",
+        "pin": "ecf692af637c01ca56d6c561e52cd3405f774e099d35ba1e290d248d30c84384"
+      },
+      "reason": "judged fail by independent judge (opus): Lost: Stack Overflow's 'create new tags' privilege page; tagging is kept and tag synonyms is cited through the Stack Overflow blog. None carries the create-tags page."
+    },
+    {
+      "sentence": "Liu et al., [Lost in the Middle](https://arxiv.org/abs/2307.03172); [How Many Instructions Can LLMs Follow at Once?](https://arxiv.org/abs/2507.11538); Chroma, [Context Rot](https://research.trychroma.com/context-rot); [RAG-MCP](https://arxiv.org/abs/2505.03275)",
+      "to": [
+        "references",
+        "rationale"
+      ],
+      "reason": "['references', 'rationale'] holds 62% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Manning, Raghavan and Schütze, [Introduction to Information Retrieval, chapter 8](https://wiki.eecs.yorku.ca/course_archive/2013-14/W/6339/_media/08eval.pdf)",
+      "to": "references",
+      "reason": "'references' holds 39% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "The agent hosts' own documentation on memory, skills, skill authoring, tool search and AGENTS.md, which this guideline's `references` lists in full.",
+      "to": [
+        "references",
+        "rationale",
+        "guideline-declares-activities"
+      ],
+      "reason": "['references', 'rationale', 'guideline-declares-activities'] holds 53% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "**load-by-activity-not-all**: An agent SHOULD load guidelines by activity, not all of them: Instead of loading every guideline into context, agents query by activity to get the 10-20 that matter right now.",
+      "to": [
+        "load-by-activity-not-all",
+        "a-build-must-establish",
+        "rationale"
+      ],
+      "reason": "['load-by-activity-not-all', 'a-build-must-establish', 'rationale'] holds 68% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Guidelines are the opposite: numerous, specific, and most are irrelevant to any given task.",
+      "to": [
+        "trigger-filtered-on-demand",
+        "measure-trigger-selection-with-labelled-tasks"
+      ],
+      "reason": "['trigger-filtered-on-demand', 'measure-trigger-selection-with-labelled-tasks'] holds 44% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "Loading all of them wastes context and dilutes signal. (claim: load-by-activity-not-all-prior)",
+      "to": "rationale",
+      "reason": "'rationale' holds 50% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "**filter-only-when-corpus-outgrows-context**: A corpus of guidelines small enough to fit in the prompt (Anthropic puts the line at about 200,000 tokens) MAY be loaded whole instead of filtered by trigger, since past a point more loaded documents buy little: 50 retrieved documents instead of 20 improved accuracy only marginally. (claims: ev-contextual-retrieval-small-kb-in-prompt, ev-more-docs-marginal)",
+      "to": [
+        "filter-only-when-corpus-outgrows-context",
+        "references"
+      ],
+      "reason": "the matched clause drops the number(s) 50; the word(s) 'instead' (in 'more than 20 retrieved documents improved accuracy only about 1.5% and 1% for the two models tested')"
+    },
+    {
+      "sentence": "An agent about to write tests queries `writing-tests` and gets ~12 guidelines instead of all of them. (claim: guideline-declares-activities-prior)",
+      "to": [
+        "a-build-must-establish",
+        "rationale",
+        "examples"
+      ],
+      "reason": "['a-build-must-establish', 'rationale', 'examples'] holds 60% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "**triggers-field-in-meta**: A guideline SHOULD declare its triggers in a `triggers` field of its own frontmatter, after `approved-date`, the way one agent host's rules declare their scope in a `paths` frontmatter field and Copilot instruction files in an `applyTo` frontmatter block. (claims: ks-claude-path-scoped-rules, ks-copilot-applyto-frontmatter)",
+      "to": [
+        "triggers-field-in-meta",
+        "rationale"
+      ],
+      "reason": "the matched clause drops the number(s) 1 (in 'the way Claude Code rules declare their scope in a `paths` frontmatter field and Copilot instruction files in an `applyTo` frontmatter block.')"
+    },
+    {
+      "sentence": "Few, universal, load-bearing.",
+      "to": "a-complete-review-must-establish",
+      "reason": "'a-complete-review-must-establish' holds 0% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "These are the foundation that applies to every task. (claim: principles-always-loaded-prior)",
+      "to": "rationale",
+      "reason": "'rationale' holds 50% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "**keep-always-loaded-core-small**: The always-loaded tier SHOULD hold only what every task needs, with anything that applies only to some work moved to the on-demand tier, because whatever is always loaded adds to the context on every turn, a longer always-loaded file reduces adherence, and hosts cap or cut that tier: one host stops adding AGENTS.md files at 32 KiB by default, and another drops skill descriptions past its listing budget, removing the keywords used to match them. (claims: pg-claude-md-size-adherence, pg-cursor-rules-focused, ks-keep-few-tools-non-deferred, ks-codex-size-limit, ks-skill-listing-costs-every-turn, ks-skill-listing-budget-drops-descriptions)",
+      "to": [
+        "keep-always-loaded-core-small",
+        "rationale"
+      ],
+      "reason": "the matched clause drops the number(s) 1 (in 'Codex stops adding AGENTS.md files at 32 KiB by default and caps its skill list at 2% of the context window')"
+    },
+    {
+      "sentence": "When an agent is about to write tests, it queries `writing-tests` and gets ~12 specific testing guidelines.",
+      "to": [
+        "examples",
+        "rationale"
+      ],
+      "reason": "['examples', 'rationale'] holds 64% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "When it's about to call an API, it queries `api-integration` and gets the relevant networking and security guidelines. (claim: trigger-filtered-on-demand-prior)",
+      "to": "rationale",
+      "reason": "'rationale' holds 36% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "**log-loaded-guidelines**: A loader MAY log which guidelines it loaded for a task, when and why, as an agent host's hook can log which instruction files load, when they load and why. (claim: pg-instructions-loaded-hook)",
+      "to": [
+        "rationale",
+        "query-union-of-triggers"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Lost from the targets: rationale speaks of hosts logging instruction files, not a loader logging guidelines, and query-union-of-triggers is unrelated. log-loaded-guidelines carries it, strengthened to SHOULD.",
+        "pin": "682d1466995b7b941e61224b01528619e68dfd5fb65de4710b3147905ce41ec4"
+      },
+      "reason": "judged fail by independent judge (opus): Lost from the targets: rationale speaks of hosts logging instruction files, not a loader logging guidelines, and query-union-of-triggers is unrelated. log-loaded-guidelines carries it, strengthened to SHOULD."
+    },
+    {
+      "sentence": "**escalating-checkpoint-pattern**: Checks SHOULD be staged by checkpoint: The most effective usage is graduated — lightweight guardrails during active work, thorough review at natural checkpoints, the pre-commit checklist and the pre-PR audit below. (claim: escalating-checkpoint-pattern-prior)",
+      "to": [
+        "escalating-checkpoint-pattern",
+        "rationale"
+      ],
+      "reason": "['escalating-checkpoint-pattern', 'rationale'] holds 41% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "**pre-pr-audit**: A broader set, triggered by `pre-pr`, SHOULD be checked once before a pull request is opened, more thorough than the commit check and covering testing completeness, accessibility and security headers: a slower second stage after the fast commit stage, run at a later checkpoint such as git's pre-push hook, which can block a push, or as a status check GitHub requires to pass before changes reach a protected branch. (claims: bp-second-stage-build, pg-githooks-pre-push, pg-github-required-status-checks)",
+      "to": [
+        "pre-pr-audit",
+        "examples",
+        "rationale"
+      ],
+      "reason": "['pre-pr-audit', 'examples', 'rationale'] holds 78% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "**favour-existing-trigger-values**: An author SHOULD use an existing trigger value whenever one covers the activity, and propose a new one only when the nomination states why no existing value covers it. (claims: ks-so-favor-existing-tags, bp-editor-reviews-new-terms)",
+      "to": [
+        "favour-existing-trigger-values",
+        "review-flags-overused-and-rare-values"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Lost: a new value proposed only when the nomination states why no existing value covers it; favour-existing-trigger-values keeps nominating only when none does. None carries the stated reason (triggers-from-canonical-taxonomy has the editor decide instead).",
+        "pin": "b15085474618bf50bae09aa23ef53b51a633732deabad15ac749141160424d1c"
+      },
+      "reason": "judged fail by independent judge (opus): Lost: a new value proposed only when the nomination states why no existing value covers it; favour-existing-trigger-values keeps nominating only when none does. None carries the stated reason (triggers-from-canonical-taxonomy has the editor decide instead)."
+    },
+    {
+      "sentence": "**add-trigger-to-guide-first**: When no existing trigger value fits, an author SHOULD nominate a new value as a candidate for the canonical table rather than write an unlisted value into a guideline. (claim: bp-nominate-candidate-term)",
+      "to": [
+        "canonical-values-only",
+        "adding-triggers-to-a-guideline",
+        "rationale"
+      ],
+      "reason": "['canonical-values-only', 'adding-triggers-to-a-guideline', 'rationale'] holds 74% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "**editor-reviews-candidate-values**: A candidate trigger value SHOULD be reviewed by the vocabulary's editor, preferably an editorial board, including whether an existing value already covers it, before it is admitted to the table. (claim: bp-editor-reviews-new-terms)",
+      "to": [
+        "triggers-from-canonical-taxonomy",
+        "overlapping-values-say-which-applies",
+        "adding-triggers-to-a-guideline"
+      ],
+      "reason": "the matched clause drops the word(s) 'before' (in 'It is marked as a candidate and reaches a guideline only after the editor has reviewed and admitted it.')"
+    },
+    {
+      "sentence": "**canonical-trigger-vocabulary**: The cookbook SHOULD keep its trigger values as a controlled vocabulary built and maintained as ISO 25964-1 recommends for retrieval thesauri (a standard kept compatible with SKOS): an explicit list in which every value has an unambiguous, non-redundant definition, a scope note stating the meaning chosen for it (when it fires), and examples of its use (example guidelines), controlled by defining each value's scope, linking synonyms to one preferred value and telling homographs apart, because a controlled vocabulary improves both precision and recall in searching, as Z39.19 states without citing a study. (claims: bp-controlled-vocabulary-defined, bp-vocab-control-three-methods, bp-scope-note-states-meaning, bp-controlled-vocab-improves-precision-recall, pg-skos-scope-note, pg-skos-example, pg-iso25964-maintenance, pg-iso25964-skos-compatible)",
+      "to": [
+        "rationale",
+        "canonical-trigger-vocabulary",
+        "trigger-scope-note-per-value"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Lost: examples of each value's use (example guidelines); none carries them. ISO 25964-1, SKOS compatibility, definitions, the scope note's chosen meaning, the single preferred value and the precision/recall reason are kept across canonical-trigger-vocabulary, trigger-scope-note-per-value, trigger-single-canonical-label and trigger-values-not-redundant.",
+        "pin": "0bba8b9fc8f00b708ffd6e84d8c5875e78fafd499df4f34ae940edd81c8f1272"
+      },
+      "reason": "judged fail by independent judge (opus): Lost: examples of each value's use (example guidelines); none carries them. ISO 25964-1, SKOS compatibility, definitions, the scope note's chosen meaning, the single preferred value and the precision/recall reason are kept across canonical-trigger-vocabulary, trigger-scope-note-per-value, trigger-single-canonical-label and trigger-values-not-redundant."
+    },
+    {
+      "sentence": "**trigger-single-canonical-label**: Each trigger value MUST have no more than one canonical label. (claim: pg-skos-one-preflabel)",
+      "to": [
+        "trigger-single-canonical-label",
+        "trigger-one-meaning-one-label"
+      ],
+      "reason": "the matched clause drops its MUST (in 'with no more than one canonical label for any value.')"
+    },
+    {
+      "sentence": "**trigger-values-not-redundant**: Two trigger values MUST NOT share a meaning: every value's definition is non-redundant. (claim: bp-controlled-vocabulary-defined)",
+      "to": [
+        "trigger-values-not-redundant",
+        "fallback-when-tags-miss"
+      ],
+      "reason": "the matched clause drops its negation; its MUST NOT; the number(s) 2 (in 'Every trigger value MUST have an unambiguous')"
+    },
+    {
+      "sentence": "**overlapping-values-say-which-applies**: Trigger values whose scopes overlap SHOULD each say in their scope notes which one applies, because when a person cannot say which of two options fits a situation, an agent cannot be expected to do better. (claims: bp-scope-note-states-meaning, ev-human-cant-pick-tool)",
+      "to": [
+        "overlapping-values-say-which-applies",
+        "a-build-must-establish",
+        "rationale"
+      ],
+      "reason": "['overlapping-values-say-which-applies', 'a-build-must-establish', 'rationale'] holds 59% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "**trigger-values-carry-key-terms**: Each trigger value's name and description SHOULD say when it applies in the words of the tasks it serves, chosen on warrant (the language of the guidelines, of the agents and people who use them, and the cookbook's own needs), because until a guideline loads, only that text stands for it in matching. (claims: pg-skills-description-key-terms, pg-skills-metadata-only-until-triggered, bp-warrant)",
+      "to": [
+        "trigger-values-carry-key-terms",
+        "rationale"
+      ],
+      "reason": "the matched clause drops the word(s) 'until' (in 'the language of the guidelines') | the word(s) 'only' (in 'because hosts match an instruction by that text and shorten')"
+    },
+    {
+      "sentence": "**retired-value-marked-retrieval-only**: A retired trigger value that is kept MUST be marked as kept for retrieval only, and the date of that change in its status MUST be recorded in its history note. (claim: bp-retained-term-marked)",
+      "to": "retired-value-marked-retrieval-only",
+      "reason": "the matched clause drops its MUST (in 'with the date of its change in status recorded in its history note.')"
+    },
+    {
+      "sentence": "**vocabulary-periodic-review**: The trigger vocabulary SHOULD be maintained under set policies for periodic review, for adding values and for replacing obsolete ones, since a vocabulary is never finished. (claims: bp-vocabulary-needs-maintenance, bp-maintenance-policies)",
+      "to": "vocabulary-periodic-review",
+      "reason": "the matched clause drops its negation (in 'since a vocabulary needs continuing maintenance after it is built.')"
+    },
+    {
+      "sentence": "**repeat-runs-for-a-rate**: Each task MAY be run several times to get a selection rate. (claims: ks-skill-trigger-train-test-split, ks-plugin-eval-trigger-rate)",
+      "to": [
+        "repeat-runs-for-a-rate",
+        "rerun-evaluation-after-trigger-text-change",
+        "review-tests-the-vocabulary"
+      ],
+      "reason": "the matched clause drops its MAY (in 'each task SHOULD be run several times to get a selection rate.')"
+    },
+    {
+      "sentence": "A `triggers` value that is not in the canonical table in `guide/introduction/trigger-guide.md`.",
+      "to": "adding-triggers-to-a-guideline",
+      "reason": "the matched clause drops its negation (in 'the canonical trigger table in `guide/introduction/trigger-guide.md`')"
+    },
+    {
+      "sentence": "A new value proposed with no stated reason why no existing value covers the activity, or admitted with no editor's review.",
+      "to": "what-a-reviewer-looks-for",
+      "reason": "'what-a-reviewer-looks-for' holds 76% of its content words; at least 80% needed"
+    },
+    {
+      "sentence": "A classified guideline with more than five triggers or none.",
+      "to": [
+        "few-focused-triggers",
+        "what-a-reviewer-looks-for"
+      ],
+      "reason": "the matched clause drops its negation; the number(s) 5; the word(s) 'more than' (in \"A classified guideline whose trigger count falls outside the range the team's `triggers-per-guideline` sets\")"
+    },
+    {
+      "sentence": "A `triggers` field on an artifact that is not a guideline.",
+      "to": "validate-trigger-values-mechanically",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Lost: flagging a `triggers` field on an artifact that is not a guideline; validate-trigger-values-mechanically does not say it. None carries it (triggers-guideline-only returned to the team).",
+        "pin": "41a01b60410558e28b83c93ca8a9c1388dd50c5a58a3ba37e35292d49b015d37"
+      },
+      "reason": "judged fail by independent judge (opus): Lost: flagging a `triggers` field on an artifact that is not a guideline; validate-trigger-values-mechanically does not say it. None carries it (triggers-guideline-only returned to the team)."
+    },
+    {
+      "sentence": "A vocabulary value with no definition, no scope note or no example; a value with two meanings or two canonical labels; two values with one meaning; overlapping values whose scope notes do not say which applies.",
+      "to": "what-a-reviewer-looks-for",
+      "reason": "the matched clause drops the number(s) 1 (in 'a value with two meanings')"
+    },
+    {
+      "sentence": "No review policy for the vocabulary, or a review that did not count each value's guidelines against the policy's thresholds.",
+      "to": "what-a-reviewer-looks-for",
+      "reason": "the matched clause drops its negation (in \"count each value's guidelines against the policy's thresholds.\")"
+    }
+  ],
+  "obsolete": [],
+  "moved": [
+    {
+      "sentence": "`load-by-activity-not-all`: the agent loads the guidelines its activity's triggers select, not every guideline.",
+      "to": "load-by-activity-not-all",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "load-by-activity-not-all keeps loading what the activity's triggers select, not every guideline.",
+        "pin": "233dd40763e475675ce4c6b7a691d8d2218930d7b64605a077f18a25646f7851"
+      }
+    },
+    {
+      "sentence": "`fallback-when-tags-miss`: a description- or search-based selection covers tasks whose triggers miss a guideline.",
+      "to": [
+        "fallback-when-tags-miss",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "fallback-when-tags-miss and the build bar keep a description-based selection over all guidelines as the fallback for tasks whose triggers miss; requiring that one method is at least as strong.",
+        "pin": "a812e0333868cdd8f36ef93ba1c99ccbc05be6367db4111398b006e515980ae0"
+      }
+    },
+    {
+      "sentence": "`log-loaded-guidelines`: where logging is built, it records which guidelines loaded, when and why.",
+      "to": [
+        "rationale",
+        "log-loaded-guidelines",
+        "trigger-filtered-on-demand"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "log-loaded-guidelines keeps the loader logging which guidelines loaded, when and why.",
+        "pin": "6808d98e7f63369edb64fb6fe967aefc6dac845576acff0f5a44e37c08f42094"
+      }
+    },
+    {
+      "sentence": "`pre-commit-checklist`: the `pre-commit` set is checked before every commit and stays fast.",
+      "to": [
+        "pre-commit-checklist",
+        "slots"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pre-commit-checklist keeps the `pre-commit` set checked before every commit, kept small and fast; slots sizes it.",
+        "pin": "fd891fc48f36574b6b1289330f094d6fc2c4ad85e4728b973be1e7e13a454d32"
+      }
+    },
+    {
+      "sentence": "`check-cost-proportional-to-stakes`: a checkpoint's checking grows with the stakes of the action it guards.",
+      "to": [
+        "check-cost-proportional-to-stakes",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "check-cost-proportional-to-stakes and the build bar keep checking that grows with the stakes of the action, at MAY.",
+        "pin": "866e46f13174f93a539023c186b8f155ca01aa7a4f18d838f20d43efb6e75def"
+      }
+    },
+    {
+      "sentence": "`add-trigger-to-guide-first`: a missing value was nominated as a candidate, not written unlisted into a guideline.",
+      "to": [
+        "canonical-values-only",
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "canonical-values-only keeps nominating a candidate instead of writing a value outside the vocabulary into a guideline; the reviewer list flags it.",
+        "pin": "0a0cc042e4c2f5c697ab908f2386c507595e082cde2121f9b40a846c086f3dc9"
+      }
+    },
+    {
+      "sentence": "`editor-reviews-candidate-values`: every admitted value was reviewed by the vocabulary's editor first.",
+      "to": [
+        "triggers-from-canonical-taxonomy",
+        "candidate-values-marked-until-approved"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept at SHOULD: triggers-from-canonical-taxonomy has the editor review every new or nominated value, and candidate-values-marked-until-approved holds a candidate apart until the editors approve it, so every admitted value is reviewed first.",
+        "pin": "d16c07f419ecda330b8a4c0189c009b335297cd923aa1d1cf7e9ad8c7451f5fb"
+      },
+      "retargeted": true
+    },
+    {
+      "sentence": "`trigger-single-canonical-label`: no value has more than one canonical label.",
+      "to": "trigger-single-canonical-label",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "trigger-single-canonical-label keeps, at MUST, no more than one canonical label for any value.",
+        "pin": "c8147dbc845012b9a3d07d4c3369f9fc3096d1beb384d53d0a373d0db156814c"
+      }
+    },
+    {
+      "sentence": "`trigger-scope-note-per-value`: every value has a scope note saying how its use is limited, beside its definition.",
+      "to": "trigger-scope-note-per-value",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "trigger-scope-note-per-value keeps a scope note saying how use is limited, apart from the definition.",
+        "pin": "a46fac652e83f5dd36adc91fdaae7b79b75289be40376142e3c656eecc682585"
+      }
+    },
+    {
+      "sentence": "`trigger-values-carry-key-terms`: every value's description names when it applies in the tasks' own words.",
+      "to": [
+        "trigger-values-carry-key-terms",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "trigger-values-carry-key-terms and the build bar keep a description saying when the value applies in the tasks' own words.",
+        "pin": "3c25904420beabb30669ec3cad5c296055fa96ca122eb9a2afc93483aa356ac5"
+      }
+    },
+    {
+      "sentence": "`significant-changes-in-history-note`: every significant change to a value's meaning or form is in its history note.",
+      "to": "significant-changes-in-history-note",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "significant-changes-in-history-note keeps significant changes to meaning and form (and adds scope) in the history note.",
+        "pin": "21a83752c81e887a02664e387d17d26fcb29e7342458d6ae7d134c3ae8f1b460"
+      }
+    },
+    {
+      "sentence": "`old-value-matched-not-shown`: where an old form is a hidden label, search and validation match it and the table does not show it.",
+      "to": [
+        "old-value-matched-not-shown",
+        "changing-the-vocabulary"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "old-value-matched-not-shown and changing-the-vocabulary keep the hidden label that search and validation match and the vocabulary does not display.",
+        "pin": "77a2c1f6f0b527f2d30f0b0da97095e71227b216f23ba551b01a522423bb0df3"
+      }
+    },
+    {
+      "sentence": "`retire-assesses-impact-and-migrates`: every changed or retired value's tagged guidelines were looked at before the change.",
+      "to": [
+        "retire-assesses-impact",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "retire-assesses-impact and the build bar keep looking at a modified or retired value's tagged guidelines before the change.",
+        "pin": "341d64ac98b36c908da50a2ec6b7ce3a09bf9b09ef2aa8de3c78b4423afffb43"
+      }
+    },
+    {
+      "sentence": "`validate-trigger-values-mechanically`: tooling fails on a value outside the table.",
+      "to": "a-build-must-establish",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build bar keeps tooling failing on a value outside the admitted vocabulary (the canonical table).",
+        "pin": "9eba4789c4f27c72e088fea3b9d8c3bf4b929fb0642a7a6f22e7785453274196"
+      }
+    },
+    {
+      "sentence": "`hold-out-part-of-task-set`: part of the task set was held out from tuning.",
+      "to": "hold-out-part-of-task-set",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "hold-out-part-of-task-set keeps part of the task set held out from tuning.",
+        "pin": "39aa4dae19fbb2e737e75bb1df383290217b76a4665974cff0cd6cd1ec68ca9b"
+      }
+    },
+    {
+      "sentence": "Every vocabulary change is recorded with its date and the person responsible.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reviewer list flags a change with no date or no person, and the review bar holds trigger-change-dated-with-person at its SHOULD level, as before.",
+        "pin": "f1092b953d6b3bf54ba48e1ea3a8ba0c20d4ecf3d4cc76155f96e448fc6a5ef1"
+      }
+    },
+    {
+      "sentence": "A periodic review policy exists, and each review counted the guidelines per value and tested the vocabulary.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build bar's policy for periodic review and each review counting guidelines per value and testing the vocabulary, with the reviewer list, keep the whole sentence.",
+        "pin": "31455eb36804301e2a214cb509c89ef23a47ed5ccb0c20d3688374774c99b27f"
+      }
+    },
+    {
+      "sentence": "Tooling rejects values outside the table and frontmatter that does not parse.",
+      "to": [
+        "validate-trigger-values-mechanically",
+        "reject-unparseable-frontmatter"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "validate-trigger-values-mechanically and reject-unparseable-frontmatter keep tooling rejecting values outside the vocabulary and unparseable frontmatter.",
+        "pin": "d4a7702c2221ae6fc6fdbb0f9aeb940eaa12ebdccf80bf14dbbf3eb06e7449cc"
+      }
+    },
+    {
+      "sentence": "The always-loaded tier holds only what every task needs, and on-demand loading keeps a fallback for missed tags.",
+      "to": [
+        "fallback-when-tags-miss",
+        "keep-always-loaded-core-small"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept at SHOULD: keep-always-loaded-core-small limits the always-loaded tier to what every task needs, and fallback-when-tags-miss gives trigger-filtered (on-demand) loading a fallback for tasks whose triggers miss.",
+        "pin": "14d5c4528adb6e15a75c4a1dee46a380791803db3ce8f6558869bd211dec70a6"
+      },
+      "retargeted": true
+    },
+    {
+      "sentence": "Selection is measured on a labelled task set with a held-out part, and recall and precision are reported.",
+      "to": [
+        "measure-trigger-selection-with-labelled-tasks",
+        "hold-out-part-of-task-set",
+        "report-recall-and-precision"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept at SHOULD: measure-trigger-selection-with-labelled-tasks requires measuring selection on a labelled test collection, hold-out-part-of-task-set holds part of it out, and report-recall-and-precision reports both.",
+        "pin": "d2f5b6bbba0185e1723ad9047ee3286b502b7f02c67757013dd6b76e818b3c03"
+      },
+      "retargeted": true
+    },
+    {
+      "sentence": "Read the canonical trigger table in `guide/introduction/trigger-guide.md` and each value's scope note.",
+      "to": "adding-triggers-to-a-guideline",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "adding-triggers-to-a-guideline step 1 keeps reading the canonical trigger table and each value's scope note.",
+        "pin": "39490b8bee4ca8ffb466b0ed47412f5b9c5a961a9a407dc9a48955322f37a90f"
+      }
+    },
+    {
+      "sentence": "Pick the values whose scope covers the activities the guideline serves, from one to five.",
+      "to": [
+        "adding-triggers-to-a-guideline",
+        "slots"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "adding-triggers-to-a-guideline picks values within the `triggers-per-guideline` range, which slots says the cookbook team sets at one to five.",
+        "pin": "d30a10276202cc42063e18dedbdb01c3d4a6780c82fc4cd69140e93a9c7298b1"
+      }
+    },
+    {
+      "sentence": "**Add**: nominate the value, have the editor review it, record its date of entry and the person responsible in its history note, then add it to the table.",
+      "to": "changing-the-vocabulary",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "changing-the-vocabulary's Add step keeps nominating, editor review, recording date of entry and person in the history note, then admitting to the table.",
+        "pin": "b151f5f611fc14c9c6cf8b0747d565338cabbf4708648f076a43e77df7eaf918"
+      }
+    },
+    {
+      "sentence": "**Review**: on the review policy's schedule, count how many guidelines carry each value, treat each value the policy's recorded thresholds mark as overused or rarely assigned as a candidate for change or removal, and re-run the selection evaluation.",
+      "to": "changing-the-vocabulary",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "changing-the-vocabulary's Review step keeps counting per value, treating values past the policy's thresholds as candidates for change or removal, and re-running the selection evaluation.",
+        "pin": "c9294faa696fda124d12b82704f0488412b3eac0b5fa918de53a528d0bc0c2a5"
+      }
+    },
+    {
+      "sentence": "Include tasks that should not load a given guideline.",
+      "to": "measuring-selection",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "measuring-selection step 1 keeps including tasks that should not load a given guideline.",
+        "pin": "1a217e49bd76455e6ba95307b1feb580bdcc7ee28f7b53e60814c5ab1207f96c"
+      }
+    },
+    {
+      "sentence": "The size the cookbook uses is the owner's to set.",
+      "to": [
+        "measuring-selection",
+        "slots"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "measuring-selection keeps the evaluation set's size as the team's to set, and slots holds the team's settings.",
+        "pin": "43f3e55d7ba6a0babbf528d3c79072e4b8cafd621b2ac76fe2fe4965ce87dd41"
+      }
+    },
+    {
+      "sentence": "Hold part of the set out from any tuning of values or scope notes.",
+      "to": "hold-out-part-of-task-set",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "hold-out-part-of-task-set keeps part of the set held out from any tuning of values or scope notes.",
+        "pin": "4c50fabef863c99d27fac459989b82fb6f4388bd80cee22ff18fc801326ddd02"
+      }
+    },
+    {
+      "sentence": "Run each task's selection (several times where selection is not deterministic) and compare the guidelines loaded with the guidelines needed.",
+      "to": "measuring-selection",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "measuring-selection step 3 keeps running each task (several times where not deterministic) and comparing loaded with needed guidelines.",
+        "pin": "32a69d9e385029f964ea44803049a103756b1604f70398d66013f653c609456f"
+      }
+    },
+    {
+      "sentence": "Agent hosts load path-scoped rules and skill bodies on demand.",
+      "to": [
+        "load-by-activity-not-all",
+        "rationale",
+        "guideline-declares-activities"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "load-by-activity-not-all and rationale keep path-scoped rules and skill bodies loaded on demand.",
+        "pin": "47c8b037f7467579d286cff86f43923d035b5eba2fc5e3ae3b4c20064d5728fe"
+      }
+    },
+    {
+      "sentence": "That supports filtering, though no study measures tag-filtered guideline loading for coding agents.",
+      "to": [
+        "rationale",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps that no study measures tag-filtered guideline loading for coding agents, with the evidence supporting filtering.",
+        "pin": "bf7aa71f1a36e4863a6da3ebdbb1b47da9378545657f71617dd099b9f43a2ecf"
+      }
+    },
+    {
+      "sentence": "A small corpus that fits in the prompt can still be loaded whole.",
+      "to": "filter-only-when-corpus-outgrows-context",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "filter-only-when-corpus-outgrows-context keeps that a corpus small enough for the prompt may be loaded whole.",
+        "pin": "ab8548c4cc629f096bdd1b3c24fc8b7db0c9ceaa18c9354f16a298f3cb0f6f03"
+      }
+    },
+    {
+      "sentence": "The vocabulary rules come from ANSI/NISO Z39.19, ISO 25964 and SKOS.",
+      "to": [
+        "canonical-trigger-vocabulary",
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "canonical-trigger-vocabulary and references keep Z39.19, ISO 25964 and SKOS as the vocabulary's sources.",
+        "pin": "2eedc34bddcf96835114cf839835311718030d0eae5233bfaa75dca5c519b02c"
+      }
+    },
+    {
+      "sentence": "SKOS cannot close a vocabulary, and an agent host ignores a frontmatter field it does not know without an error, so tooling has to enforce the list.",
+      "to": [
+        "validate-trigger-values-mechanically",
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "validate-trigger-values-mechanically keeps SKOS not closing a vocabulary, unknown frontmatter fields ignored without error, and tooling enforcing the list.",
+        "pin": "e49211e0674f28d42d075950dccb4a1343cd0e9f1e5b4b3febf2bd87f5c5cc49"
+      }
+    },
+    {
+      "sentence": "Tags miss.",
+      "to": "fallback-when-tags-miss",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "fallback-when-tags-miss keeps 'tags miss'.",
+        "pin": "57592ebedf18e2717ade965be22dc6d2a08a6d469c27ee9690f19cf976350bc4"
+      }
+    },
+    {
+      "sentence": "People tagging from a controlled vocabulary agree only 27.5-39.5% of the time, and selection by description under-triggers, so loading needs a fallback and a measurement.",
+      "to": [
+        "measure-trigger-selection-with-labelled-tasks",
+        "fallback-when-tags-miss"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: fallback-when-tags-miss carries the 27.5-39.5% indexer agreement, description under-triggering and the fallback they call for, and measure-trigger-selection-with-labelled-tasks requires the measurement unconditionally; the link from the miss evidence to the measurement is left implicit across the two rules, with no condition or value lost.",
+        "pin": "13d45ee57607cd1d76aeaebb66e5b6a460e9529950a89ed0896cb7c7d02bffaf"
+      },
+      "retargeted": true
+    },
+    {
+      "sentence": "The measurement uses IIR's test collection of documents, needs and relevance judgments, scored by recall and precision, which usually trade off.",
+      "to": [
+        "rationale",
+        "measuring-selection",
+        "task-set-size-reference-point"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale, measuring-selection and task-set-size-reference-point keep IIR's test collection, recall and precision and their trade-off.",
+        "pin": "edfb5de10530dd882d6303f1781cd48e07734c7500d9dff6acc67b83277eed92"
+      }
+    },
+    {
+      "sentence": "The index location, the regeneration step, the hand-edit ban, specific-to-general ordering, the guideline-only scope and the empty-list default are the cookbook's own design, which no outside source addresses.",
+      "to": [
+        "rationale",
+        "trigger-values-carry-key-terms"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps the index location, regeneration, hand-edit ban, specific-to-general ordering, guideline-only scope and empty list as having no outside source.",
+        "pin": "ef41cdc130aa0d34dc18a39fbe4410a4c3fdd3921604f361a924cd32188fbf1e"
+      }
+    },
+    {
+      "sentence": "RFC 2119 keyword case and lint severity belong to the sibling topic [adc.guideline.cookbook.authoring.requirement-keywords](cookbook:456f23bd-4523-47e8-9541-073ac046f2ad).",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps RFC 2119 keyword case and lint severity belonging to requirement-keywords.",
+        "pin": "462e0b4072dc6529f31c0bab8056fabd6652a521096785f8bba0bb0cf93b9c73"
+      }
+    },
+    {
+      "sentence": "Anthropic, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps Anthropic's Effective context engineering for AI agents.",
+        "pin": "4095a30eef875555224d803ce1b44046e5fc2ba113b7f05d5091de42d43f7a3c"
+      }
+    },
+    {
+      "sentence": "NISO, [ISO 25964: the international standard for thesauri](https://www.niso.org/schemas/iso25964)",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps NISO's ISO 25964 page.",
+        "pin": "55d6681de46ba9c55f9aefffc72f5cb2539f3b11eefeb13a24c7d1181caaee93"
+      }
+    },
+    {
+      "sentence": "W3C, [SKOS Reference](https://www.w3.org/TR/skos-reference/) and [SKOS Primer](https://www.w3.org/TR/skos-primer/)",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps the SKOS Reference and SKOS Primer.",
+        "pin": "8f7fdb68dfc3dcb40306f5cd6e026017578fe2516b9618dc8896f6690b338690"
+      }
+    },
+    {
+      "sentence": "Martin Fowler, [Continuous Integration](https://martinfowler.com/articles/continuousIntegration.html)",
+      "to": "references",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps Fowler's Continuous Integration.",
+        "pin": "aff1a790b062555db80c2f198a381192c60b70aced7aa72a54e69d6a01f1ac7c"
+      }
+    },
+    {
+      "sentence": "Cursor, [Rules](https://cursor.com/docs/context/rules)",
+      "to": [
+        "references",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references cites the Rules documentation under Grok Build, the product rationale names Cursor/Grok Build.",
+        "pin": "df7979c387b85aac38d48725693915a0626f5caf63d477290c727183847ce836"
+      }
+    },
+    {
+      "sentence": "GitHub, [Adding repository custom instructions for GitHub Copilot](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions) and [About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)",
+      "to": [
+        "references",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references and rationale keep both GitHub pages (Copilot repository instructions, protected branches).",
+        "pin": "2ba17f6647fe5eb9bd4c6713736d1ecfaa05f5be4565c55b5d6ba00dce699877"
+      }
+    },
+    {
+      "sentence": "[pre-commit](https://pre-commit.com/); Git, [githooks](https://git-scm.com/docs/githooks)",
+      "to": [
+        "references",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps pre-commit and git's githooks.",
+        "pin": "75d225c29527ec4f50bc1d589125ed2e2470c6c3156270913939fcf997c3a91b"
+      }
+    },
+    {
+      "sentence": "**guideline-declares-activities**: Each guideline SHOULD declare the activities it serves: Triggers solve this.",
+      "to": [
+        "guideline-declares-activities",
+        "triggers-field-in-meta"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "guideline-declares-activities and triggers-field-in-meta keep each guideline declaring its activities through triggers.",
+        "pin": "73ac3982b6ab92fe58745ae9df123890e8857381a39353d6723a2060fe65a953"
+      }
+    },
+    {
+      "sentence": "Each guideline declares the activities where it's relevant.",
+      "to": [
+        "load-by-activity-not-all",
+        "guideline-declares-activities"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "guideline-declares-activities keeps each guideline declaring the activities it serves.",
+        "pin": "d44f2ac43ab1e6b3096b533ac91b055cb47bf355371dd714a3a61e74057b11af"
+      }
+    },
+    {
+      "sentence": "**query-union-of-triggers**: An agent MAY query several triggers at once and load the union of the guidelines they return, the same operation as a metadata filter's `in` over a list of values, and as Copilot using every instruction file that applies. (claims: ks-openai-metadata-filter, ks-pinecone-in-operator, ks-copilot-instructions-combined)",
+      "to": [
+        "query-union-of-triggers",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "query-union-of-triggers keeps the MAY union query, the metadata `$in` filter and Copilot using every applicable instruction file.",
+        "pin": "910c5aafbcb14738e3fc0dd955a672936fc07b1accd4be7ac073ded59b0cefe2"
+      }
+    },
+    {
+      "sentence": "**principles-always-loaded**: Principles SHOULD be the always-loaded tier: **Principles** — always loaded into context.",
+      "to": "principles-always-loaded",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "principles-always-loaded keeps principles as the always-loaded tier, loaded into every task's context.",
+        "pin": "e62ed009643bee364507221a4ff894dbac72009527d7b64edcf51daa81b85b64"
+      }
+    },
+    {
+      "sentence": "**trigger-filtered-on-demand**: Guidelines SHOULD be the on-demand tier: **Trigger-filtered guidelines** — loaded on demand based on current activity.",
+      "to": [
+        "trigger-filtered-on-demand",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "load-by-activity-not-all (the target's alias) keeps guidelines as the on-demand tier loaded by the current activity, at SHOULD.",
+        "pin": "024b9b2bf2698b9d6e7e5d5cc8da0dc0e1805d5ed42a57c9de1dc57750ee0f07"
+      }
+    },
+    {
+      "sentence": "**fallback-when-tags-miss**: Trigger-filtered loading SHOULD have a fallback for a task whose triggers miss a guideline it needs, a selection by description over all guidelines beside the set loaded up front, as Cursor's agent-decided rules and agent skill descriptions select, because people tagging from a controlled vocabulary agree with each other only 27.5-39.5% of the time; selection by description under-triggers too, so neither replaces the other. (claims: bp-hybrid-upfront-plus-on-demand, ks-cursor-rule-types, ks-skill-description-decides-loading, ks-skill-undertrigger, ev-indexer-consistency-low)",
+      "to": [
+        "fallback-when-tags-miss",
+        "rationale",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "fallback-when-tags-miss keeps the description-based fallback over all guidelines, the host analogues, the 27.5-39.5% agreement and that neither replaces the other.",
+        "pin": "966d34b39cf0870f3e0569d659e43567b7c158953800a3ace49ec146cad612e3"
+      }
+    },
+    {
+      "sentence": "**check-cost-proportional-to-stakes**: A checkpoint MAY spend on checking in step with what is at stake: The cost of checking is proportional to the stakes of the action. (claim: check-cost-proportional-to-stakes-prior)",
+      "to": "check-cost-proportional-to-stakes",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "check-cost-proportional-to-stakes keeps, at MAY, checking spent in step with the stakes.",
+        "pin": "76d2ff8050edf5e08a680449346c3bcad8f609459e42849c66055af15fbc81ec"
+      }
+    },
+    {
+      "sentence": "### The trigger index",
+      "to": "rationale",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The heading's subject, the trigger index, is kept in rationale, which says its rules returned to the team.",
+        "pin": "e521a726c72d27ea9028d9c20755b4cbe24a167fcb806adbe786ced7fa491d5b"
+      }
+    },
+    {
+      "sentence": "**trigger-one-meaning-one-label**: Each trigger value MUST have one and only one meaning. (claim: bp-one-meaning-per-term)",
+      "to": [
+        "trigger-one-meaning-one-label",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "trigger-one-meaning keeps, at MUST, one and only one meaning.",
+        "pin": "bd908b2343381a52a0668b177fd650c8dcaf7bfdd066daa7917ec05dc20e295a"
+      }
+    },
+    {
+      "sentence": "**trigger-scope-note-per-value**: Each trigger value SHOULD carry, beside its definition of the complete meaning, a scope note saying how its use is limited. (claims: bp-scope-note-states-meaning, pg-skos-scope-note, pg-skos-definition)",
+      "to": [
+        "trigger-scope-note-per-value",
+        "favour-existing-trigger-values"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "trigger-scope-note-per-value keeps the scope note saying how use is limited, kept apart from the definition.",
+        "pin": "d877685c142838fffedc9b5ebeeaa349778593dbcd3523c4f7ffc039800c927c"
+      }
+    },
+    {
+      "sentence": "**trigger-change-history**: Each trigger value SHOULD have a history note recording the date it entered the vocabulary. (claim: bp-history-note-records-entry)",
+      "to": [
+        "trigger-change-history",
+        "history-note-records-succession"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "trigger-change-history keeps a history note with the date of entry.",
+        "pin": "d16bd1f1ec072b1a8475d6cba0536a5e014fe4f616dc3eabec78d955f4c26f07"
+      }
+    },
+    {
+      "sentence": "**trigger-change-dated-with-person**: Each addition, modification or deletion of a trigger value SHOULD be recorded with its date and the person responsible for it. (claim: bp-change-record-dated)",
+      "to": [
+        "trigger-change-dated-with-person",
+        "candidate-values-marked-until-approved"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "trigger-change-dated-with-person keeps the date and person for every addition, modification or deletion.",
+        "pin": "cb4e0ca8e6fa7491c711643f2411a2b9a51513e323cbd60ba989a88fb19f13db"
+      }
+    },
+    {
+      "sentence": "**significant-changes-in-history-note**: A significant change to a trigger value's meaning or form SHOULD be recorded in its history note. (claim: pg-skos-history-note)",
+      "to": [
+        "significant-changes-in-history-note",
+        "trigger-one-meaning-one-label"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "significant-changes-in-history-note keeps meaning or form changes in the history note.",
+        "pin": "c2176e5535ea22d8f647a54b59b31b37ace6e49e58525cc507b48672ea499dea"
+      }
+    },
+    {
+      "sentence": "**administrative-changes-in-change-note**: A fine-grained administrative change to a trigger value MAY be recorded in a change note, apart from its history note. (claim: pg-skos-change-note)",
+      "to": "administrative-changes-in-change-note",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "administrative-changes-in-change-note keeps the MAY change note apart from the history note.",
+        "pin": "4ab9020ea53f324c40c7d0945df93791d91a2dac1cc85f09188b6f00160d61a6"
+      }
+    },
+    {
+      "sentence": "**history-note-records-succession**: A trigger value's history note MAY name the values that preceded or succeeded it. (claim: bp-history-note-succession)",
+      "to": "history-note-records-succession",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "history-note-records-succession keeps naming preceding or succeeding values, at MAY.",
+        "pin": "7c84d6a87ec0b94d745283e4f60f6494d13b27911e6bc54dd7c1ac6f74d4cae6"
+      }
+    },
+    {
+      "sentence": "**rename-dated-in-history-note**: When a trigger value is renamed, the date of the rename SHOULD be recorded in its history note. (claim: bp-rename-use-reference)",
+      "to": "rename-dated-in-history-note",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rename-dated-in-history-note keeps the rename's date in the history note.",
+        "pin": "187b4a5aba3a447115b448788260d15526a1bbe4da43472122669d98bbbf126c"
+      }
+    },
+    {
+      "sentence": "**rename-keeps-old-value-as-alias**: A renamed trigger value's old form SHOULD be kept as an alternative label referring to the new one, so the old value still resolves. (claims: bp-rename-use-reference, pg-skos-altlabel-synonyms)",
+      "to": [
+        "rename-keeps-old-value-as-alias",
+        "favour-existing-trigger-values"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rename-keeps-old-value-as-alias keeps the old form as an alternative label with a USE reference to the new one, so it resolves.",
+        "pin": "51325a957af499b46e9a3f7f0a07ecc87fb2d2b5f5b1a166654b7a5601a650ad"
+      }
+    },
+    {
+      "sentence": "**old-value-matched-not-shown**: A renamed value's old form MAY be kept as a hidden label, which search and validation still match without the table displaying it. (claim: pg-skos-hidden-label)",
+      "to": [
+        "old-value-matched-not-shown",
+        "adding-triggers-to-a-guideline"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "old-value-matched-not-shown keeps the MAY hidden label matched by search and validation and not displayed.",
+        "pin": "b1b17fa6b83a13f794e4c35e09581d698eb958056f502e20cc64b86616f88b00"
+      }
+    },
+    {
+      "sentence": "**one-for-one-retag-automatically**: When a trigger value is renamed or replaced one for one, the guidelines carrying the old value MAY be retagged automatically, as tag synonyms retag posts, instead of by hand. (claims: bp-one-for-one-auto-migrate, ks-so-tag-synonyms-auto-retag)",
+      "to": "one-for-one-retag-automatically",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "one-for-one-retag-automatically keeps automatic retagging for a one-for-one rename or replacement, with the Stack Overflow analogy.",
+        "pin": "5ec630eff02840e29b2d347f2d37ed96be8c648c3531358960e09f3bebfbe023"
+      }
+    },
+    {
+      "sentence": "**retire-assesses-impact-and-migrates**: Before a trigger value is changed or retired, the impact of the change on finding the guidelines already tagged with it MUST be considered. (claim: bp-retire-consider-impact)",
+      "to": "retire-assesses-impact",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "retire-assesses-impact keeps, at MUST, considering the impact on finding tagged guidelines before a modification or retirement.",
+        "pin": "4f3c85531183a6d7f98f428be41f8b62e6fc4d944efd8819890d9ff2f0bf0253"
+      }
+    },
+    {
+      "sentence": "**retired-value-points-to-successor**: A retired trigger value superseded by a newer value SHOULD carry a cross-reference to its successor. (claim: bp-retained-term-marked)",
+      "to": [
+        "retired-value-points-to-successor",
+        "trigger-one-meaning-one-label"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "retired-value-points-to-successor keeps the cross-reference to the successor at SHOULD.",
+        "pin": "3f8b92060751b6a476fb2fc5fb0ee4d9c58d3f037562ddba231b71a4df029a51"
+      }
+    },
+    {
+      "sentence": "**no-delete-without-replacement**: A trigger value SHOULD NOT be deleted while guidelines still carry it unless they are first retagged under a replacement, since deleting a value without replacement indexing reduces access to those guidelines over time. (claims: bp-delete-without-replacement-loses-access, bp-retire-consider-impact)",
+      "to": [
+        "no-delete-without-replacement",
+        "a-build-must-establish",
+        "keep-always-loaded-core-small"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "no-delete-without-replacement keeps the SHOULD NOT, the retag-first condition and the access reason.",
+        "pin": "34ac0deb7b600650654fd6cd2ea6a94bb040a297ae74cc87e776effd16b03c60"
+      }
+    },
+    {
+      "sentence": "**review-tests-the-vocabulary**: Each periodic review of the trigger vocabulary SHOULD test and evaluate it. (claim: bp-periodic-evaluation)",
+      "to": [
+        "review-tests-the-vocabulary",
+        "evaluation-before-trigger-text"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "review-tests-the-vocabulary keeps testing and evaluating at each periodic review.",
+        "pin": "832e9a854409e983502779f6750e4c6c3c588bfc969cf59eee72dadab10bb992"
+      }
+    },
+    {
+      "sentence": "**review-flags-overused-and-rare-values**: Each periodic review SHOULD count the guidelines carrying each trigger value and treat as a candidate for change or removal every value that the review policy's recorded thresholds mark as overused or as assigned very rarely. (claims: bp-prune-overused-and-rare-terms, bp-maintenance-policies)",
+      "to": [
+        "review-flags-overused-and-rare-values",
+        "trigger-change-dated-with-person"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "review-flags-overused-and-rare-values keeps counting per value and treating values past the policy's thresholds as candidates.",
+        "pin": "cdcc4057f5b6d0b085ad553f391ba67e7877b858addbda0f58c7f0cb2db37331"
+      }
+    },
+    {
+      "sentence": "**validate-trigger-values-mechanically**: Tooling SHOULD reject a guideline whose `triggers` holds a value outside the canonical table, because nothing else will: SKOS has no way to close a vocabulary's boundary, and an agent host ignores a frontmatter field it does not know without an error. (claims: pg-skos-open-boundary, pg-unknown-fields-ignored-silently)",
+      "to": [
+        "validate-trigger-values-mechanically",
+        "rationale",
+        "adding-triggers-to-a-guideline"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "validate-trigger-values-mechanically keeps rejection of values outside the vocabulary and both reasons.",
+        "pin": "05864932c35c6329d96d3445181e9866b05f577dca79b509dd6b26fde55465b1"
+      }
+    },
+    {
+      "sentence": "**reject-unparseable-frontmatter**: Tooling SHOULD reject a guideline whose frontmatter does not parse, because an agent host can load a rule whose frontmatter does not parse as if it had no scope. (claims: pg-bad-frontmatter-loads-always, pg-unknown-fields-ignored-silently)",
+      "to": [
+        "reject-unparseable-frontmatter",
+        "rationale",
+        "validate-trigger-values-mechanically"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "reject-unparseable-frontmatter keeps the rejection and the reason that an unparseable rule loads as if unscoped.",
+        "pin": "fab355b9b7a030a0eac6610861ae8bae228b97fb4b8ef698a6165d6db8e0315f"
+      }
+    },
+    {
+      "sentence": "**measure-trigger-selection-with-labelled-tasks**: Trigger selection SHOULD be measured against a test collection of three parts: the guidelines, a set of tasks (a mix that should and should not load a given guideline), and for each task the guidelines it needs, judged against the task and not against the trigger word; little published work tests controlled vocabularies, so the cookbook builds its own set. (claims: ev-test-collection-three-parts, ev-relevance-to-need-not-query, ks-skill-trigger-eval-set, ev-little-research-vocab-evaluation)",
+      "to": [
+        "measure-trigger-selection-with-labelled-tasks",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "measure-trigger-selection-with-labelled-tasks keeps the three-part collection, judgment against the task and the reason.",
+        "pin": "adb66d2544041890fd8542b34e7a28cb3ab7b50d34b9e26f7f03fda56cc0316c"
+      }
+    },
+    {
+      "sentence": "**task-set-size-reference-point**: The labelled task set's size SHOULD be weighed against the IR rule of thumb that 50 information needs has usually been found a sufficient minimum; the size the cookbook adopts is the owner's to set. (claim: ev-fifty-information-needs)",
+      "to": [
+        "measuring-selection",
+        "task-set-size-reference-point"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: task-set-size-reference-point keeps the SHOULD to weigh the size against IR's 50-information-needs rule of thumb, and measuring-selection step 1 says the size used is the team's to set (the guideline fixes none).",
+        "pin": "f0773c1b118f8591f1724cc6ab304ea491ad3d62175898670870dadb617bfd38"
+      },
+      "retargeted": true
+    },
+    {
+      "sentence": "**evaluation-before-trigger-text**: The selection evaluation SHOULD be built before the trigger values and scope notes it tests are written. (claim: pg-skills-evaluations-first)",
+      "to": "evaluation-before-trigger-text",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "evaluation-before-trigger-text keeps building the evaluation first.",
+        "pin": "0f4f4c0436c7ddeb48289f454b6317916f735895dc30a4af85b1b9e3174fec71"
+      }
+    },
+    {
+      "sentence": "**evaluation-is-source-of-truth**: Whether trigger selection works SHOULD be judged by the selection evaluation, as its source of truth. (claim: pg-skills-evaluations-source-of-truth)",
+      "to": "evaluation-is-source-of-truth",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "evaluation-is-source-of-truth keeps the evaluation as the source of truth.",
+        "pin": "4c7454f439308b9ed2454b6176b23103a7b5792964a60b12e07f807eaba69205"
+      }
+    },
+    {
+      "sentence": "**hold-out-part-of-task-set**: Part of the labelled task set SHOULD be held out from any tuning of trigger values or scope notes. (claim: ks-skill-trigger-train-test-split)",
+      "to": [
+        "hold-out-part-of-task-set",
+        "trigger-one-meaning-one-label"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "hold-out-part-of-task-set keeps holding part out from tuning.",
+        "pin": "5e7b81cc9611c58578b5fb136aa5e46d38dec4ee2b34b9e55ed5bc32a2f1ca68"
+      }
+    },
+    {
+      "sentence": "**report-recall-and-precision**: A selection evaluation SHOULD report recall (whether every guideline a task needs was loaded) and precision (whether only guidelines it needs were loaded), or the failure rate 1 minus recall@k in place of recall. (claims: ev-measure-by-recall-precision, ev-recall-defined, ev-precision-defined, ev-contextual-retrieval-failure-rate)",
+      "to": [
+        "report-recall-and-precision",
+        "measure-trigger-selection-with-labelled-tasks"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "report-recall-and-precision keeps recall, precision and the 1 minus recall@k alternative.",
+        "pin": "fbcfade4ebc0d95c6c2c2e60e2cc8e1e9722eb092a492ac8514e7e25e83addbd"
+      }
+    },
+    {
+      "sentence": "A value's description that does not use the words of the tasks it serves.",
+      "to": "what-a-reviewer-looks-for",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps a description not in the tasks' words.",
+        "pin": "9557b97e9598a33ffbce8ec7c0ae322cdc928977b791b73765194f15c11ff476"
+      }
+    },
+    {
+      "sentence": "Tooling that accepts an unlisted trigger value, or a guideline whose frontmatter does not parse.",
+      "to": "what-a-reviewer-looks-for",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps tooling accepting an unadmitted value or an unparseable frontmatter.",
+        "pin": "ee6963ad4464236c82d9c12c28b36ebfd2f8f40731d810a7bf8362b3223d88be"
+      }
+    },
+    {
+      "sentence": "An always-loaded tier holding material that only some tasks need.",
+      "to": "what-a-reviewer-looks-for",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps an always-loaded tier holding material only some tasks need.",
+        "pin": "98310fcb68812bbf9aba5225f7358abc91943320d9a73caa20d6cc3dac2898be"
+      }
+    },
+    {
+      "sentence": "A selection evaluation with no labelled task set, no tasks that should not load a guideline, no held-out part, or no recall and precision reported.",
+      "to": "what-a-reviewer-looks-for",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps every listed gap in a selection evaluation.",
+        "pin": "189cf42c0f884c2c162c259537a5acbd5c231a1d425d5c4e04a375becab25f8f"
+      }
+    }
+  ],
+  "unused": [],
+  "returned": [
+    {
+      "sentence": "**pre-commit-checklist**: Each commit SHOULD be checked against this set: **Pre-commit checklist** — a small mandatory set (~10 rules) triggered by `pre-commit`.",
+      "rule": "pre-commit-checklist"
+    },
+    {
+      "sentence": "Checked before every commit.",
+      "rule": "pre-commit-checklist"
+    },
+    {
+      "sentence": "Fast, focused, catches common issues. (claim: pre-commit-checklist-prior)",
+      "rule": "pre-commit-checklist"
+    },
+    {
+      "sentence": "**trigger-index-location**: An agent SHOULD query this one index: The trigger index lives at `cookbook/index/triggers.yaml` (generated by `cookr update`).",
+      "rule": "trigger-index-location"
+    },
+    {
+      "sentence": "It lists each guideline by its source folder, relative to `cookbook/`, under each trigger value it declares. (claim: trigger-index-location-prior)",
+      "rule": "trigger-index-location"
+    },
+    {
+      "sentence": "**regenerate-index-after-change**: The trigger index MUST be regenerated after any trigger change: After adding or modifying guideline triggers, regenerate it with `cookr update`. (claim: regenerate-index-after-change-prior)",
+      "rule": "regenerate-index-after-change"
+    },
+    {
+      "sentence": "**trigger-index-not-hand-edited**: The trigger index MUST NOT be edited by hand: The index is a generated artifact — do not edit it manually. (claim: trigger-index-not-hand-edited-prior)",
+      "rule": "trigger-index-not-hand-edited"
+    },
+    {
+      "sentence": "**one-to-five-triggers**: A classified guideline SHOULD carry from one to five triggers, the cap Stack Overflow puts on a question's tags. (claim: ks-so-five-tag-cap)",
+      "rule": "one-to-five-triggers"
+    },
+    {
+      "sentence": "**order-specific-to-general**: A guideline SHOULD list its triggers in this order: Order triggers from most specific to least specific. (claim: order-specific-to-general-prior)",
+      "rule": "order-specific-to-general"
+    },
+    {
+      "sentence": "**triggers-guideline-only**: The `triggers` field MUST be carried by guidelines only, as this row of the conventions' field table says: | `triggers` | Guideline only | Activity or context tags that make this guideline relevant to an AI agent. (claim: triggers-guideline-only-prior)",
+      "rule": "triggers-guideline-only"
+    },
+    {
+      "sentence": "**triggers-empty-until-classified**: A guideline whose triggers are not yet chosen MAY carry an empty list: Empty list `[]` if not yet classified. (claim: triggers-empty-until-classified-prior)",
+      "rule": "triggers-empty-until-classified"
+    },
+    {
+      "sentence": "**tune-recall-first**: Tuning trigger selection SHOULD raise recall first and then improve precision, because the two usually move in opposite directions. (claims: ev-recall-precision-inverse, ev-start-with-recall)",
+      "rule": "tune-recall-first"
+    }
+  ],
+  "replaced": [
+    {
+      "sentence": "**canonical-values-only**: Every value in a guideline's `triggers` MUST be a value of the canonical trigger table in `guide/introduction/trigger-guide.md`, so a new value is in that table before any guideline uses it: the table is an explicit list in which every value has a definition, so a value outside it is no part of the controlled vocabulary, whose purpose is better precision and recall in finding guidelines. (claims: bp-controlled-vocabulary-defined, bp-controlled-vocab-improves-precision-recall)",
+      "rule": "canonical-values-only",
+      "by": "canonical-values-only"
+    },
+    {
+      "sentence": "**triggers-from-canonical-taxonomy**: The `triggers` field MUST take its values from one canonical trigger taxonomy, an explicit list kept by the cookbook as its authority, and from no second list. (claims: bp-controlled-vocabulary-defined, pg-iso25964-maintenance)",
+      "rule": "triggers-from-canonical-taxonomy",
+      "by": "triggers-from-canonical-taxonomy"
+    }
+  ],
+  "retired": [
+    {
+      "sentence": "[AGENTS.md](https://agents.md/)",
+      "url": "https://agents.md/"
+    },
+    {
+      "sentence": "[Evaluation of controlled vocabularies by inter-indexer consistency](https://informationr.net/ir/16-4/paper502.html)",
+      "url": "https://informationr.net/ir/16-4/paper502.html"
+    }
+  ],
+  "follows": [
+    {
+      "sentence": "`trigger-index-location`: queries read `cookbook/index/triggers.yaml`.",
+      "follows": "trigger-index-location",
+      "reason": "Restates `trigger-index-location`, which this run's research returned or replaced; it left with that rule.",
+      "routed": {
+        "trigger-index-location": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote of trigger-index-location says queries read `cookbook/index/triggers.yaml`.",
+        "pin": "103f1b4990a7f96f8a6ce9e38c3514527e6b30405817260b22018a99efa28138"
+      }
+    },
+    {
+      "sentence": "`regenerate-index-after-change`: `cookr update` ran after every trigger change.",
+      "follows": "regenerate-index-after-change",
+      "reason": "Restates `regenerate-index-after-change`, which this run's research returned or replaced; it left with that rule.",
+      "routed": {
+        "regenerate-index-after-change": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote of regenerate-index-after-change requires `cookr update` after any trigger change.",
+        "pin": "f58ec3f2fd861c6cc839f76d82da5226e4ab204c73505121a2dcfefcb7815c1c"
+      }
+    },
+    {
+      "sentence": "`trigger-index-not-hand-edited`: the trigger index holds no hand edits.",
+      "follows": "trigger-index-not-hand-edited",
+      "reason": "Restates `trigger-index-not-hand-edited`, which this run's research returned or replaced; it left with that rule.",
+      "routed": {
+        "trigger-index-not-hand-edited": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote of trigger-index-not-hand-edited forbids hand edits.",
+        "pin": "6e908a6f053ae6c5c46a2dbb9cf8f2bef9afb9b62c582b4ec952323b74da6ab1"
+      }
+    },
+    {
+      "sentence": "`canonical-values-only`: every `triggers` value is a value of the canonical table in `guide/introduction/trigger-guide.md`.",
+      "follows": "canonical-values-only",
+      "reason": "Restates `canonical-values-only`, which this run's research returned or replaced; it left with that rule.",
+      "routed": {
+        "canonical-values-only": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote of canonical-values-only requires every value to be in the canonical table at `guide/introduction/trigger-guide.md`.",
+        "pin": "9ae8a1d03bb79983dd663c4943ca8e519c0457f91f7d895649eb777d1b8095ac"
+      }
+    },
+    {
+      "sentence": "`triggers-from-canonical-taxonomy`: the field's values come from the one canonical taxonomy and no other list.",
+      "follows": "triggers-from-canonical-taxonomy",
+      "reason": "Restates `triggers-from-canonical-taxonomy`, which this run's research returned or replaced; it left with that rule.",
+      "routed": {
+        "triggers-from-canonical-taxonomy": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote of triggers-from-canonical-taxonomy requires values from one canonical taxonomy and no second list.",
+        "pin": "6cda8c491400946b17dcd2067f97599d562606f5566d542aef81c8ea1d098857"
+      }
+    },
+    {
+      "sentence": "`one-to-five-triggers`: every classified guideline carries one to five triggers.",
+      "follows": "one-to-five-triggers",
+      "reason": "Restates `one-to-five-triggers`, which this run's research returned or replaced; it left with that rule.",
+      "routed": {
+        "one-to-five-triggers": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote of one-to-five-triggers says a classified guideline carries one to five triggers.",
+        "pin": "5ec2539f732dd51ac491baee5f4b24694e0002e175038f771e1d2e3c0870dac4"
+      }
+    },
+    {
+      "sentence": "`order-specific-to-general`: each guideline's triggers run from most specific to least specific.",
+      "follows": "order-specific-to-general",
+      "reason": "Restates `order-specific-to-general`, which this run's research returned or replaced; it left with that rule.",
+      "routed": {
+        "order-specific-to-general": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote of order-specific-to-general orders triggers from most to least specific.",
+        "pin": "45e474fbd508610cb51933a25b1b24126e8d568c0b004f89fba9995fb45fd4aa"
+      }
+    },
+    {
+      "sentence": "`triggers-guideline-only`: only guidelines carry a `triggers` field.",
+      "follows": "triggers-guideline-only",
+      "reason": "Restates `triggers-guideline-only`, which this run's research returned or replaced; it left with that rule.",
+      "routed": {
+        "triggers-guideline-only": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote of triggers-guideline-only limits the field to guidelines.",
+        "pin": "a7974c7d1279d46b10273c86f06be99820931ea9ec49da348cc4b10d50e2cc78"
+      }
+    },
+    {
+      "sentence": "`triggers-empty-until-classified`: a guideline not yet classified carries `[]`.",
+      "follows": "triggers-empty-until-classified",
+      "reason": "Restates `triggers-empty-until-classified`, which this run's research returned or replaced; it left with that rule.",
+      "routed": {
+        "triggers-empty-until-classified": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote of triggers-empty-until-classified gives `[]` if not yet classified.",
+        "pin": "66488982eaf28d124377336184a1b41c5af940a20b9b119a1b750b203aef86a5"
+      }
+    },
+    {
+      "sentence": "`tune-recall-first`: tuning raised recall before it improved precision.",
+      "follows": "tune-recall-first",
+      "reason": "Restates `tune-recall-first`, which this run's research returned or replaced; it left with that rule.",
+      "routed": {
+        "tune-recall-first": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote of tune-recall-first raises recall first, then precision.",
+        "pin": "8440474e1e3e6df5c0b5296a07da0ffaac4311c2054c3c390f304126071dbed5"
+      }
+    },
+    {
+      "sentence": "Every changed, classified guideline carries one to five triggers, most specific first, or `[]` if not yet classified; no artifact other than a guideline carries `triggers`.",
+      "follows": [
+        "one-to-five-triggers",
+        "order-specific-to-general",
+        "triggers-empty-until-classified",
+        "triggers-guideline-only"
+      ],
+      "reason": "restates the count, order, empty-until-classified and guideline-only rules the research returned",
+      "routed": {
+        "one-to-five-triggers": "returned",
+        "order-specific-to-general": "returned",
+        "triggers-empty-until-classified": "returned",
+        "triggers-guideline-only": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The four prior quotes together give one to five triggers, most specific first, `[]` when unclassified, and guidelines only.",
+        "pin": "6ec0807c29cdd55a9a23c154cf0acf42c9433cf153ea2cfc38ebdf0de0cae21a"
+      }
+    },
+    {
+      "sentence": "The trigger index was regenerated by `cookr update` after the change and was not edited by hand.",
+      "follows": [
+        "regenerate-index-after-change",
+        "trigger-index-not-hand-edited"
+      ],
+      "reason": "restates the regenerate-index and no-hand-edit rules the research returned",
+      "routed": {
+        "regenerate-index-after-change": "returned",
+        "trigger-index-not-hand-edited": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The two prior quotes require regeneration with `cookr update` after a change and forbid hand edits.",
+        "pin": "e3286a13ab44311c69f689ace1d4e670ea0b35a8705e0d9afb7b1266148b21e5"
+      }
+    },
+    {
+      "sentence": "Regenerate the trigger index with `cookr update`.",
+      "follows": "regenerate-index-after-change",
+      "reason": "restates regenerate-index-after-change, which the research returned",
+      "routed": {
+        "regenerate-index-after-change": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote of regenerate-index-after-change says regenerate with `cookr update`.",
+        "pin": "f2d63ca928e064736f0a2662068c84b351b17495a62f5b1613c2017ac8e32d58"
+      }
+    },
+    {
+      "sentence": "Never edit `cookbook/index/triggers.yaml` by hand.",
+      "follows": "trigger-index-not-hand-edited",
+      "reason": "restates trigger-index-not-hand-edited, which the research returned",
+      "routed": {
+        "trigger-index-not-hand-edited": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote of trigger-index-not-hand-edited says do not edit the index by hand (MUST NOT).",
+        "pin": "5da2236121c3c4046509b93e75dacd219d341ed9622e70d01dc6a5293a521f25"
+      }
+    },
+    {
+      "sentence": "Triggers not ordered from most specific to least specific.",
+      "follows": "order-specific-to-general",
+      "reason": "restates order-specific-to-general, which the research returned",
+      "routed": {
+        "order-specific-to-general": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote of order-specific-to-general requires most-specific-first ordering.",
+        "pin": "261e7257333b58cba98b532a652b2e1dbfeda9b4387311a1f32dcad97f822882"
+      }
+    },
+    {
+      "sentence": "A hand edit to `cookbook/index/triggers.yaml`, or a trigger change committed without the index regenerated.",
+      "follows": [
+        "trigger-index-not-hand-edited",
+        "regenerate-index-after-change"
+      ],
+      "reason": "restates the no-hand-edit and regenerate-index rules the research returned",
+      "routed": {
+        "regenerate-index-after-change": "returned",
+        "trigger-index-not-hand-edited": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The two prior quotes forbid hand edits and require regeneration after any trigger change.",
+        "pin": "fcfc91523863a0e1ab5bbf95e4425c01c0f114c6dcc88285b25288b277ca8b83"
+      }
+    }
+  ],
+  "counts": {
+    "verbatim": 0,
+    "reworded_judged": 81,
+    "reworded_unjudged": 0,
+    "judged_fail": 19,
+    "stale": 0,
+    "obsolete_judged": 0,
+    "obsolete_unjudged": 0,
+    "returned": 12,
+    "replaced": 2,
+    "retired": 2,
+    "follows_judged": 16,
+    "follows_unjudged": 0
+  }
+}
