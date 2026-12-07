@@ -24,7 +24,7 @@
 - `divert-to-important-off-charter-problem`: where used, each diversion to an off-charter problem is logged as opportunity time.
 - `off-charter-ideas-become-new-charters`: each tempting off-charter area is noted as a later charter.
 - `finding-has-summary-title`: each finding has a title that summarises its problem.
-- `report-anomaly-where-what-expected-repeatable`: each finding records where it was seen, what was observed, what was expected unless that is obvious, and how repeatable it was.
+- `report-anomaly-where-observed-expected`: each finding records where it was seen, what was observed, and what was expected unless that is obvious.
 - `finding-gives-steps-to-reproduce`: each finding whose steps are not obvious gives steps detailed enough for someone else to reproduce it, with any logs, screenshots or recordings.
 - `finding-records-environment`: each finding identifies the test object and its environment.
 - `repeatability-states-retry`: each finding states whether and how reproduction was tried, and whether it reproduced at will, occasionally or not at all.

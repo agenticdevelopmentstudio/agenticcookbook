@@ -18,7 +18,8 @@
     {
       "sentence": "`report-anomaly-where-what-expected-repeatable`: each finding records where it was seen, what was observed, what was expected and how repeatable it was.",
       "to": [
-        "report-anomaly-where-what-expected-repeatable",
+        "report-anomaly-where-observed-expected",
+        "repeatability-states-retry",
         "a-build-must-establish"
       ]
     },
@@ -182,7 +183,10 @@
     },
     {
       "sentence": "**report-anomaly-where-what-expected-repeatable**: Each finding SHOULD record where in the product it was seen, what was observed, what was expected instead, and how repeatable it was. (claims: defect-report-expected-and-actual, defect-report-identifies-object-and-environment, iso-incident-report-definition, mozilla-observed-and-expected, mozilla-reproducibility-at-will, apple-expected-results, bolton-peo-example, rst-seen-more-than-once, rst-frequency)",
-      "to": "report-anomaly-where-what-expected-repeatable"
+      "to": [
+        "report-anomaly-where-observed-expected",
+        "repeatability-states-retry"
+      ]
     },
     {
       "sentence": "**finding-gives-steps-to-reproduce**: A finding SHOULD give the steps that led to the problem, each described in enough detail for someone else to reproduce it, with any logs, screenshots or recordings captured. (claims: defect-report-enables-reproduction, defect-report-sufficient-information, mozilla-steps-most-important, apple-steps-to-reproduce, android-steps-to-reproduce, android-not-working-insufficient, rst-not-enough-to-reproduce, azure-action-log-reproduce)",
@@ -282,6 +286,14 @@
       "sentence": "Checks that every session report, clean or not, states what was covered, how, what was not tested and why it was enough, and that a clean session says so plainly, is not padded with severity-free observations and is never returned as a silent empty result.",
       "to": "what-a-reviewer-looks-for",
       "follows": "clean-pass-reports-coverage"
+    },
+    {
+      "sentence": "Its ten-minute heuristic and Azure Test Plans' duplicate search are a single heuristic and a single tool feature, so both are MAY.",
+      "to": [
+        "rationale",
+        "time-box-puzzling-bug-investigation",
+        "check-for-duplicate-before-filing"
+      ]
     }
   ],
   "follows": [
@@ -318,7 +330,7 @@
     {
       "sentence": "`anomaly-carries-all-four-parts`: each reported anomaly carries where (URL or path), what was seen, what was expected and how repeatable it appeared.",
       "follows": "anomaly-carries-all-four-parts",
-      "reason": "A build-bar restatement of the contradicted rule anomaly-carries-all-four-parts, replaced by report-anomaly-where-what-expected-repeatable."
+      "reason": "A build-bar restatement of the contradicted rule anomaly-carries-all-four-parts, replaced by report-anomaly-where-observed-expected."
     },
     {
       "sentence": "`clean-pass-reports-coverage`: each clean pass says so plainly and reports the areas covered, with no padding and no silent empty result.",
