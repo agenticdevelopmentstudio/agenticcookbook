@@ -214,3 +214,9 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
 Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
 
 - R2.1: `rules.md`, `every-issue-has-one-owner`, and its line in `a-build-must-establish.md`: this round narrowed the rule to issues that have been triaged. Instances: (1) the rule now says "assigned to exactly one owner once it is triaged" and cites `triage-has-named-owner`; (2) the build bar now says "every triaged issue has exactly one owner until it closes". The cited claim `issue-has-one-owner` says the opposite: "every bug needs to be assigned to exactly one person at all times, until it is closed". `triage-has-named-owner` is about who triages, not about an issue's owner, so it does not support the narrowing. `rationale.md` paragraph 5 still names "assigned the one owner once the issue is triaged" as the earlier text that Spolsky's "at all times" replaced, so the change puts back the prior wording and makes the rationale false of the rule. It also disagrees with the review parts ("An issue with no owner…"). Fix: restore "Each issue SHOULD be assigned to exactly one owner, and stay owned by one person at all times until it is closed (claim: issue-has-one-owner)", and in the build bar "every issue has exactly one owner until it closes".
+
+## Round 3 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none
