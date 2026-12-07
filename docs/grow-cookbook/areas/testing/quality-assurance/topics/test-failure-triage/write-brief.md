@@ -235,3 +235,9 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
     - `what-a-reviewer-looks-for.md`, "Forced verdicts": "the error Mozilla and Google both record". ev-google-2016-dismissed-as-flaky was refuted (source unreachable, supports-claim no), and the guideline's own Rationale says that claim was not supported.
     - `rationale.md`, "Why classify first": "GitLab's, Mozilla's and Chromium's, all begin by sorting a failure into one of a few named classes". No research claim shows Chromium classifying failures into named classes. Chromium's claims cover the sheriff role, reverting, replicating the bot, and LUCI clustering.
     Fix: credit the revert to Chromium alone (keep ChromiumOS's revert-first), credit the assumed-intermittent error to Mozilla alone (bp-firefox-assumed-intermittent), and drop Chromium from the classify-first sentence or name ISTQB, which the research does have.
+
+## Round 2 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none
