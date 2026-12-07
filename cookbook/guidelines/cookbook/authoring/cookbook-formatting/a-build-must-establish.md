@@ -31,10 +31,10 @@
 - `schema-date-format`: the schema checks `created` and `modified` as RFC 3339 full-dates
 - `schema-closed-objects`: each `"additionalProperties": false` in the schema has a stated reason
 - `closed-objects-keep-an-extension-point`: where taken, the manifest has an open member for other tools
-- `extended-objects-use-unevaluatedproperties`: a closed object extended through `allOf` is closed with `unevaluatedProperties`, not `additionalProperties`
+- `extended-objects-use-unevaluatedproperties`: where taken, a closed object extended through `allOf` is closed with `unevaluatedProperties`, not `additionalProperties`
 - `validate-the-schema-strictly`: the schema passes its meta-schema and compiles in strict mode
 - `schema-paths-are-strings`: `spec` and each `path` are typed as strings holding relative references, resolved against the cookbook directory
-- `schema-has-positive-and-negative-tests`: the schema ships positive and negative test manifests, and a real validator passes the positive ones and fails the negative ones
+- `schema-has-positive-and-negative-tests`: the schema ships positive test manifests, and, where taken, negative ones, and a real validator passes the positive ones and fails the negative ones
 - `schema-association-declared`: where taken, `cookbook.json` names its schema with `$schema`
 - `guideline-generated-from-schema`: where taken, the schema rules are generated from the schema
 

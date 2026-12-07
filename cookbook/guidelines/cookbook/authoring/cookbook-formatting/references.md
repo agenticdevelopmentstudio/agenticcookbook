@@ -4,7 +4,7 @@ This part is informative: it lists the sources behind the rules, each marked nor
 ### Normative references
 
 - [RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format](https://www.rfc-editor.org/rfc/rfc8259.html) (IETF)
-- [RFC 9562: Universally Unique IDentifiers (UUIDs)](https://www.rfc-editor.org/rfc/rfc9562.html) and RFC 4122, which it obsoletes (IETF)
+- [RFC 9562: Universally Unique IDentifiers (UUIDs)](https://www.rfc-editor.org/rfc/rfc9562.html), which obsoletes [RFC 4122](https://www.rfc-editor.org/rfc/rfc4122.html) (IETF)
 - [Semantic Versioning 2.0.0](https://semver.org/) (semver.org)
 - [RFC 3339: Date and Time on the Internet: Timestamps](https://www.rfc-editor.org/rfc/rfc3339.html) (IETF)
 - [RFC 3986: Uniform Resource Identifier (URI): Generic Syntax](https://www.rfc-editor.org/rfc/rfc3986.html) (IETF)

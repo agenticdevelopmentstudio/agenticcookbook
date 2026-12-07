@@ -11,6 +11,15 @@ The smallest manifest, a source cookbook's identity and nothing else, the team's
 }
 ```
 
+A project cookbook's `type` and `structure`, with a team's `manifest-type-value` of `"cookbook"` and its `structure-kinds` of four values, so that `structure.kind` is one of the four values `app`, `library`, `plugin` and `widget` (`cf-type-field`, `cf-structure-kind`):
+
+```json
+{
+  "type": "cookbook",
+  "structure": { "kind": "app" }
+}
+```
+
 Versions against `version-is-semver`:
 
 | `version` | Semantic Versioning 2.0.0 |

@@ -193,9 +193,9 @@
     {
       "sentence": "`closed-objects-keep-an-extension-point`: an extension point, when added, is open for other tools, and a closed object extended through `allOf`, when closed with `unevaluatedProperties`, sees its subschemas' properties",
       "to": [
+        "closed-objects-keep-an-extension-point",
         "extended-objects-use-unevaluatedproperties",
-        "what-a-reviewer-looks-for",
-        "intro"
+        "a-build-must-establish"
       ],
       "judged": {
         "by": "independent judge (opus)",
@@ -242,7 +242,8 @@
         "verdict": "fail",
         "note": "None of the targets types `depends-on`: schema-paths-are-strings covers `spec` and `path`, and guideline-generated-from-schema says nothing of `depends-on`'s type. No rule or part of the artifact carries the MUST to type `depends-on` as an array of strings (examples says only that each entry names an element by its dot-path); the rule schema-depends-on-dot-paths was returned to the team, and this entry does not follow it.",
         "pin": "75dc8fbe25de518a11b013593474d612fa8e760f9f62e6d3028eb751144e3495"
-      }
+      },
+      "follows": "schema-depends-on-dot-paths"
     },
     {
       "sentence": "`depends-on-items-unique`: `depends-on`, when marked, carries `\"uniqueItems\": true`",
@@ -347,7 +348,8 @@
         "verdict": "fail",
         "note": "Every listed SHOULD rule is still checked in a-complete-review-must-establish (schema-dialect-2020-12 under its alias schema-declares-dialect) except `cf-library-tree-mirrors-code`, which no rule or part of the artifact carries. It was returned to the team, and this entry does not follow it.",
         "pin": "df7a3dfc91aecee6ca6a5597543f28fd441808c97201e933354812c1a08f6efb"
-      }
+      },
+      "follows": "cf-library-tree-mirrors-code"
     },
     {
       "sentence": "Every MAY rule that is taken is kept as written: `closed-objects-keep-an-extension-point`, `depends-on-items-unique`, `schema-association-declared`, `guideline-generated-from-schema`",
@@ -365,14 +367,19 @@
     },
     {
       "sentence": "The smallest manifest, a source cookbook's identity and nothing else:",
-      "to": [
-        "cf-type-field"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The target cf-type-field says nothing of the smallest manifest. The lead-in is carried by the examples part (nearly verbatim) and by the rationale part ('The smallest manifest, a source cookbook's, holds its identity fields and nothing else').",
-        "pin": "6d94ab153ffcd44f135a2fd93c286fc7612ca0af90b81bfc5e1e6c1d2a3b100c"
+      "to": "cf-required-identity-fields",
+      "retargeted": {
+        "from": [
+          "cf-type-field"
+        ],
+        "to": "cf-required-identity-fields",
+        "judged": {
+          "by": "independent judge (opus)",
+          "verdict": "fail",
+          "note": "The target cf-type-field says nothing of the smallest manifest. The lead-in is carried by the examples part (nearly verbatim) and by the rationale part ('The smallest manifest, a source cookbook's, holds its identity fields and nothing else').",
+          "pin": "6d94ab153ffcd44f135a2fd93c286fc7612ca0af90b81bfc5e1e6c1d2a3b100c"
+        },
+        "seal": "f7544c1dbc7a24b36e60357114a6e5f87b51eb8dac5f1b0df82fd52327f05e88"
       }
     },
     {
@@ -390,17 +397,28 @@
     {
       "sentence": "A cookbook's `cookbook.json` is UTF-8 JSON that validates against `references/cookbook.schema.json` and carries the cookbook's identity (`format`, `id`, `rdid`); a project cookbook adds the fields and the structure tree it assembles.",
       "to": [
-        "intro"
+        "intro",
+        "cf-required-project-fields"
       ],
       "follows": [
         "cf-required-identity-fields",
         "cf-structure-present"
       ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The intro and the two followed rules keep UTF-8 JSON, the schema, the identity fields and the structure tree. Lost: 'a project cookbook adds the fields', which neither the intro nor either prior quote says; the rule cf-required-project-fields and its line in a-build-must-establish carry it.",
-        "pin": "bb099912c41f8c1b9f297f01c3ecc82324b37d7dad1b199f4e241b6bbf164790"
+      "retargeted": {
+        "from": [
+          "intro"
+        ],
+        "to": [
+          "intro",
+          "cf-required-project-fields"
+        ],
+        "judged": {
+          "by": "independent judge (opus)",
+          "verdict": "fail",
+          "note": "The intro and the two followed rules keep UTF-8 JSON, the schema, the identity fields and the structure tree. Lost: 'a project cookbook adds the fields', which neither the intro nor either prior quote says; the rule cf-required-project-fields and its line in a-build-must-establish carry it.",
+          "pin": "bb099912c41f8c1b9f297f01c3ecc82324b37d7dad1b199f4e241b6bbf164790"
+        },
+        "seal": "5888bd6ab2582b8b4284f72408f58cc61414569c1957f157aa2aaba5231e007f"
       }
     },
     {
@@ -413,20 +431,6 @@
         "verdict": "pass",
         "note": "The intro keeps it almost word for word: the schema checks shape, cookr's code checks resolving paths and cycles, and every error is reported.",
         "pin": "c36aa75f59d9fb4f1d16bdce9a1850680ee613a124af169003d5dfc73999e20d"
-      }
-    },
-    {
-      "sentence": "It cannot make every check: standard JSON Schema has no way to compare one field with another, to look at the file system, or to read another file, so those checks run in code, as Cargo's packaging step checks a package by building it, beyond parsing its manifest.",
-      "to": [
-        "how-to-keep-the-rules",
-        "rationale",
-        "semantic-checks-in-code"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The rationale keeps everything up to 'so those checks run in code', but the comparison with Cargo's packaging step, which checks a package by building it beyond parsing its manifest, is lost. No rule or part of the artifact carries it.",
-        "pin": "2038df651f35585685d12c1aa13d1744d19d5c92283b374c8e37647ff7a45223"
       }
     },
     {
@@ -694,18 +698,6 @@
       }
     },
     {
-      "sentence": "[Cargo: the manifest format](https://doc.rust-lang.org/cargo/reference/manifest.html), [specifying dependencies](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html) and [cargo package](https://doc.rust-lang.org/cargo/commands/cargo-package.html)",
-      "to": [
-        "references"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "references keeps only Cargo's manifest-format page. The 'specifying dependencies' and 'cargo package' links are lost; the Publishing and Dependency Resolution pages that replace them are different sources. No part of the artifact carries the lost two.",
-        "pin": "c89c6641dc651803f44bdfc04e423a9c7c38e9cc3564ae238ffe84c79c4f793e"
-      }
-    },
-    {
       "sentence": "[Bazel: Dependencies](https://bazel.build/concepts/dependencies)",
       "to": [
         "references"
@@ -908,7 +900,8 @@
         "verdict": "fail",
         "note": "The rule semantic-checks-in-code keeps cross-field comparison, the depends-on cycle and path resolution, at SHOULD in the checking tool's code. It drops 'a `source.id` resolves' from the checks made in code, and neither intro nor report-every-error restores it. No rule or part of the artifact carries source.id resolution: cf-source-domains was returned to the team, and this entry does not follow it.",
         "pin": "b60b34a6b0d1741c17353013ca20b4d235bdaea38767fb611105518580d76b4e"
-      }
+      },
+      "follows": "cf-source-domains"
     },
     {
       "sentence": "**report-every-error**: cookr SHOULD report every validation error in a manifest, not only the first, and SHOULD report a `depends-on` cycle by the nodes on it, the first and the last the same. (claims: python-jsonschema-iter-errors, graphlib-cycle-error-reports-cycle)",
@@ -1039,19 +1032,6 @@
       }
     },
     {
-      "sentence": "**schema-paths-are-strings**: The schema SHOULD type `spec`, a resource's `path` and a context entry's `path` as strings holding relative-path references (no leading `/`), resolved against the cookbook directory as a manifest's path is resolved against its manifest, and MAY mark them `\"format\": \"uri-reference\"`, the format that accepts relative references. (claims: rfc3986-relative-path-reference, cargo-path-relative-to-manifest, jsonschema-uri-reference-format)",
-      "to": [
-        "schema-paths-are-strings",
-        "rationale"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Lost: 'relative-path references (no leading `/`)'. schema-paths-are-strings now says 'relative references', and an RFC 3986 relative reference includes an absolute-path reference starting with `/`. No rule or part says it directly; relative-paths-stay-inside-the-cookbook carries it only in effect, by refusing a path that resolves outside the cookbook directory.",
-        "pin": "4cf41118c8081120c9ad5421f44598afdec4fa96a563e74a16e7eff274eca3b2"
-      }
-    },
-    {
       "sentence": "**depends-on-items-unique**: The schema MAY mark each `depends-on` array `\"uniqueItems\": true`, so a list that names the same element twice fails. (claim: jsonschema-unique-items)",
       "to": [
         "depends-on-items-unique",
@@ -1115,19 +1095,36 @@
         "verdict": "fail",
         "note": "how-to-keep-the-rules keeps spec resolution against the cookbook directory, stay-inside and no cycle. Lost: that each `spec` resolves to an existing markdown file, and that each `source.id` resolves in its cookbook's `index.json`; the intro and rationale do not restore either. No rule or part carries them: cf-spec-paths-valid and cf-source-domains left with the research, and this entry does not follow them.",
         "pin": "34c93c43a44e76197608c71dc2891b5335b7cb7a9983109aa17a8dcff28c4d93"
-      }
+      },
+      "follows": [
+        "cf-spec-paths-valid",
+        "cf-source-domains"
+      ]
     },
     {
       "sentence": "In Python, with python-jsonschema and the standard library's `graphlib`:",
       "to": [
         "report-every-error",
+        "cf-no-circular-deps",
         "semantic-checks-in-code"
       ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The targets report-every-error and semantic-checks-in-code do not carry the lead-in. how-to-keep-the-rules carries it ('In Python, with python-jsonschema and the standard library's `graphlib`, ...').",
-        "pin": "13ad1769ac3e54830c2c24a615b271736ebae90c26c60458ead1e426de3f85cc"
+      "retargeted": {
+        "from": [
+          "report-every-error",
+          "semantic-checks-in-code"
+        ],
+        "to": [
+          "report-every-error",
+          "cf-no-circular-deps",
+          "semantic-checks-in-code"
+        ],
+        "judged": {
+          "by": "independent judge (opus)",
+          "verdict": "fail",
+          "note": "The targets report-every-error and semantic-checks-in-code do not carry the lead-in. how-to-keep-the-rules carries it ('In Python, with python-jsonschema and the standard library's `graphlib`, ...').",
+          "pin": "13ad1769ac3e54830c2c24a615b271736ebae90c26c60458ead1e426de3f85cc"
+        },
+        "seal": "1c60278cc4b60b9539a98b9ac092f73de60eaa47188e9ab397f331a4306adb44"
       }
     },
     {
@@ -1248,7 +1245,8 @@
         "verdict": "fail",
         "note": "what-a-reviewer-looks-for keeps path existence, paths climbing out, cycles, field comparison, checks in code and reporting every failure, but drops 'cross-file `source.id` resolution'; uuid-compared-not-parsed does not restore it. No rule or part of the artifact carries it (cf-source-domains was returned, and this entry does not follow it).",
         "pin": "48dab5661bf2db5f26eadbdb5c43aa547295bb6a72846ab8b95a36767fd78c2d"
-      }
+      },
+      "follows": "cf-source-domains"
     },
     {
       "sentence": "The project rules hold: `type` is `\"cookbook\"`, the project fields are present, `structure` has a `description`, `structure.kind` is one of the four values, a library's tree is its arrangement, and code roots and dependencies live in `.cookr.json`, not `cookbook.json`.",
@@ -1295,7 +1293,8 @@
         "verdict": "fail",
         "note": "The target rationale does not type `structure.kind`. cf-structure-kind (the rule's alias) keeps an `enum` at SHOULD with the values left to the structure-kinds slot, so nothing in the artifact carries the MUST typing with the fixed values app, library, plugin and widget. schema-structure-kind-enum was returned to the team, and this entry does not follow it.",
         "pin": "703657620e6cdf9dacd50f0dd4bb3c1b32577b03ac259dea80d47d56b484c9d7"
-      }
+      },
+      "follows": "schema-structure-kind-enum"
     }
   ],
   "follows": [
@@ -1562,6 +1561,25 @@
         "note": "Says nothing beyond the prior quote: an anchored rdid pattern of a lowercase letter, then lowercase letters, digits and hyphens.",
         "pin": "ebb5fe384b96999c1fff66e873f481ded7dc21f27d88ded3999e8587ad3743c3"
       }
+    }
+  ],
+  "retargets": [
+    "The smallest manifest, a source cookbook's identity and nothing else:",
+    "A cookbook's `cookbook.json` is UTF-8 JSON that validates against `references/cookbook.schema.json` and carries the cookbook's identity (`format`, `id`, `rdid`); a project cookbook adds the fields and the structure tree it assembles.",
+    "In Python, with python-jsonschema and the standard library's `graphlib`:"
+  ],
+  "dropped": [
+    {
+      "sentence": "It cannot make every check: standard JSON Schema has no way to compare one field with another, to look at the file system, or to read another file, so those checks run in code, as Cargo's packaging step checks a package by building it, beyond parsing its manifest.",
+      "reason": "Its Cargo comparison rests on cargo-package-verify-build, a claim research.json does not hold, from The Cargo Book's cargo package page, a source research.json does not list; the rest of the sentence, that standard JSON Schema cannot compare fields or read files so those checks run in code, now rests on jsonschema-no-core-keyword-loads-input, ajv-data-option and ajv-nonstandard-not-portable in semantic-checks-in-code and its rationale."
+    },
+    {
+      "sentence": "[Cargo: the manifest format](https://doc.rust-lang.org/cargo/reference/manifest.html), [specifying dependencies](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html) and [cargo package](https://doc.rust-lang.org/cargo/commands/cargo-package.html)",
+      "reason": "Rests on sources research.json does not list (Cargo's specifying-dependencies and cargo package pages); the Cargo sources research read are the manifest format, publishing and dependency resolution pages, which references keeps and claims cargo-metadata-table-ignored, cargo-warns-unused-keys, cargo-version-three-numeric-parts, cargo-publish-permanent, cargo-license-spdx-expression and cargo-resolver-no-cycles cite."
+    },
+    {
+      "sentence": "**schema-paths-are-strings**: The schema SHOULD type `spec`, a resource's `path` and a context entry's `path` as strings holding relative-path references (no leading `/`), resolved against the cookbook directory as a manifest's path is resolved against its manifest, and MAY mark them `\"format\": \"uri-reference\"`, the format that accepts relative references. (claims: rfc3986-relative-path-reference, cargo-path-relative-to-manifest, jsonschema-uri-reference-format)",
+      "reason": "Its 'relative-path references (no leading `/`)' and manifest-relative resolution rest on rfc3986-relative-path-reference and cargo-path-relative-to-manifest, claims research.json does not hold; schema-paths-are-strings now rests on jsonschema-format-uri-reference, rfc3986-relative-reference and npm-main-relative-to-package-root, none of which excludes a leading `/`, and relative-paths-stay-inside-the-cookbook (owasp-path-traversal, cwe22-canonicalize-path, cwe22-path-checked-against-directory) refuses any path that resolves outside the cookbook directory."
     }
   ]
 }

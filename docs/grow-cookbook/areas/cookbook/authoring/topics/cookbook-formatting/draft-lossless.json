@@ -7,55 +7,22 @@
   "missing": [],
   "failures": [
     {
-      "sentence": "Every MUST rule is kept, with no exception: `cf-valid-json`, `manifest-is-utf8-without-bom`, `cf-schema-valid`, `cf-required-identity-fields`, `cf-format-is-integer`, `cf-uuid-format`, `cf-rdid-format`, `cf-type-field`, `cf-required-project-fields`, `cf-dependencies-in-cookr-config`, `cf-semver-fields`, `released-version-is-immutable`, `cf-structure-present`, `cf-structure-kind`, `cf-library-tree-is-arrangement`, `cf-library-elements-consistent`, `cf-spec-paths-valid`, `cf-source-domains`, `cf-no-circular-deps`, `cf-code-roots`, `cf-code-root-fields`, `cf-code-root-coverage`, `schema-required-identity`, `schema-format-const-2`, `schema-rdid-pattern`, `schema-version-pattern`, `schema-structure-kind-enum`, `schema-depends-on-dot-paths`",
-      "to": [
-        "a-complete-review-must-establish"
-      ],
-      "reason": "'a-complete-review-must-establish' holds 67% of its content words; at least 80% needed"
+      "sentence": "It cannot make every check: standard JSON Schema has no way to compare one field with another, to look at the file system, or to read another file, so those checks run in code, as Cargo's packaging step checks a package by building it, beyond parsing its manifest.",
+      "dropped": "Its Cargo comparison rests on cargo-package-verify-build, a claim research.json does not hold, from The Cargo Book's cargo package page, a source research.json does not list; the rest of the sentence, that standard JSON Schema cannot compare fields or read files so those checks run in code, now rests on jsonschema-no-core-keyword-loads-input, ajv-data-option and ajv-nonstandard-not-portable in semantic-checks-in-code and its rationale.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     },
     {
-      "sentence": "The `type` value, the project fields, `structure`, the `kind` values, the library layout, source provenance and code roots are this cookbook's own design; no outside source requires them, and npm, for one, requires only `name` and `version`, and only of a package it publishes.",
-      "to": [
-        "rationale"
-      ],
-      "reason": "the matched clause drops the word(s) 'only' (in \"requires `name` and `version` to publish a package. npm requires a package's identity fields\") | the word(s) 'only' (in \"requires `name` and `version` to publish a package. npm requires a package's identity fields\")"
+      "sentence": "[Cargo: the manifest format](https://doc.rust-lang.org/cargo/reference/manifest.html), [specifying dependencies](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html) and [cargo package](https://doc.rust-lang.org/cargo/commands/cargo-package.html)",
+      "dropped": "Rests on sources research.json does not list (Cargo's specifying-dependencies and cargo package pages); the Cargo sources research read are the manifest format, publishing and dependency resolution pages, which references keeps and claims cargo-metadata-table-ignored, cargo-warns-unused-keys, cargo-version-three-numeric-parts, cargo-publish-permanent, cargo-license-spdx-expression and cargo-resolver-no-cycles cite.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     },
     {
-      "sentence": "[RFC 9562: Universally Unique IDentifiers (UUIDs)](https://www.rfc-editor.org/rfc/rfc9562.html) and [RFC 4122](https://www.rfc-editor.org/rfc/rfc4122.html)",
-      "to": [
-        "references"
-      ],
-      "reason": "the matched clause drops the number(s) 4122 (in 'UUIDs)](https://www.rfc-editor.org/rfc/rfc9562.html')"
-    },
-    {
-      "sentence": "**closed-objects-keep-an-extension-point**: The schema MAY leave the manifest an open member for other tools' data, which cookr neither reads nor rejects, as Cargo leaves its `package.metadata` table open, so a property a newer tool adds need not be an error; a closed object meant to be extended through `allOf` MAY be closed with `unevaluatedProperties`, which sees the properties its subschemas declare, where `additionalProperties` sees only those declared beside it. (claims: cargo-metadata-ignored, schemastore-new-properties-should-not-error, additionalproperties-same-subschema, unevaluatedproperties-sees-subschemas)",
-      "to": [
-        "closed-objects-keep-an-extension-point",
-        "extended-objects-use-unevaluatedproperties"
-      ],
-      "reason": "the matched clause drops its MAY (in 'A closed object meant to be extended through `allOf` SHOULD be closed with `unevaluatedProperties` rather than `additionalProperties`')"
-    },
-    {
-      "sentence": "**schema-has-positive-and-negative-tests**: The schema SHOULD ship with positive test manifests, which must validate, and MAY ship negative ones, which must fail, every one run against the schema with a real validator; the validator itself MAY be checked against the JSON Schema Test Suite. (claims: schemastore-test-files, schemastore-validate-with-ajv, json-schema-test-suite)",
-      "to": [
-        "schema-has-positive-and-negative-tests",
-        "cf-schema-valid"
-      ],
-      "reason": "the matched clause drops its MAY (in 'and negative ones')"
-    },
-    {
-      "sentence": "Every `pattern` is anchored with `^` and `$`; the UUID patterns match the 8-4-4-4-12 hex-and-dash form; the rdid pattern admits only lowercase letters, digits and hyphens after a leading letter.",
-      "to": [
-        "what-a-reviewer-looks-for"
-      ],
-      "reason": "the matched clause drops the word(s) 'after' (in 'digits and hyphens.')"
-    },
-    {
-      "sentence": "The project rules hold: `type` is `\"cookbook\"`, the project fields are present, `structure` has a `description`, `structure.kind` is one of the four values, a library's tree is its arrangement, and code roots and dependencies live in `.cookr.json`, not `cookbook.json`.",
-      "to": [
-        "what-a-reviewer-looks-for"
-      ],
-      "reason": "the matched clause drops the number(s) 4 (in '`structure.kind` MUST be one of `app`')"
+      "sentence": "**schema-paths-are-strings**: The schema SHOULD type `spec`, a resource's `path` and a context entry's `path` as strings holding relative-path references (no leading `/`), resolved against the cookbook directory as a manifest's path is resolved against its manifest, and MAY mark them `\"format\": \"uri-reference\"`, the format that accepts relative references. (claims: rfc3986-relative-path-reference, cargo-path-relative-to-manifest, jsonschema-uri-reference-format)",
+      "dropped": "Its 'relative-path references (no leading `/`)' and manifest-relative resolution rest on rfc3986-relative-path-reference and cargo-path-relative-to-manifest, claims research.json does not hold; schema-paths-are-strings now rests on jsonschema-format-uri-reference, rfc3986-relative-reference and npm-main-relative-to-package-root, none of which excludes a leading `/`, and relative-paths-stay-inside-the-cookbook (owasp-path-traversal, cwe22-canonicalize-path, cwe22-path-checked-against-directory) refuses any path that resolves outside the cookbook directory.",
+      "unjudged": true,
+      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
     }
   ],
   "obsolete": [],
@@ -65,20 +32,41 @@
       "to": [
         "a-complete-review-must-establish",
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-build-must-establish keeps the check that no object repeats a member name, and a-complete-review-must-establish keeps it as a SHOULD that is kept or the review says why not.",
+        "pin": "f4b1308eba0f753896b867b25cc8e09e0e144e37f2295c6c55634be710c40d74"
+      },
+      "stale": true
     },
     {
       "sentence": "`uuid-compared-not-parsed`: code compares UUIDs without regard to case and does not parse their fields, or says why",
       "to": [
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-build-must-establish keeps the check word for word, without the 'or says why' escape, which is the same or stronger; the review bar keeps the rule as a SHOULD.",
+        "pin": "85bfca15bff4b6130176765d02e9d500090002c5f9f8f4e092915e0178f5d9d3"
+      },
+      "stale": true
     },
     {
       "sentence": "`version-is-semver`: every `version` is a Semantic Versioning 2.0.0 version with no leading zeroes, or the change says why",
       "to": [
         "a-build-must-establish",
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-build-must-establish keeps Semantic Versioning 2.0.0 with no leading zeroes, and the review bar keeps the rule as a SHOULD that is kept or the review says why not.",
+        "pin": "6ec256f7eeada226115467d1a80a2e6c5755531a220523027044edaa29bb992a"
+      },
+      "stale": true
     },
     {
       "sentence": "`relative-paths-stay-inside-the-cookbook`: no relative path resolves outside the cookbook directory, or the change says why",
@@ -86,13 +74,26 @@
         "how-to-keep-the-rules",
         "a-complete-review-must-establish",
         "what-a-reviewer-looks-for"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "how-to-keep-the-rules, what-a-reviewer-looks-for and the review bar keep it: every relative path stays inside the cookbook directory once canonicalized, at SHOULD with the reason-why-not escape.",
+        "pin": "a7993ef940acf7725d8dc429bf3f5f6d247231c745a224e5f5aa3175fd6c9426"
+      },
+      "stale": true
     },
     {
       "sentence": "`cf-no-circular-deps`: the `depends-on` graph has no cycle",
       "to": [
         "cf-no-circular-deps"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule cf-no-circular-deps keeps it at MUST: depends-on entries form no cycle, direct or indirect.",
+        "pin": "cc405afb0d6e05a0a083c478c5d2028093ae83d91eebbe6a7bd2b333cb313b39"
+      }
     },
     {
       "sentence": "`semantic-checks-in-code`: the checks the schema cannot express run in cookr's code, or the change says why",
@@ -100,7 +101,14 @@
         "semantic-checks-in-code",
         "a-complete-review-must-establish",
         "released-version-is-immutable"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule semantic-checks-in-code keeps at SHOULD that checks the schema cannot express run in the checking tool's code (cookr being such a tool), and the review bar keeps the why-not escape.",
+        "pin": "aa18e225d858782bde285751fc3eddfcb95a9edd637672298f08c05dc376235a"
+      },
+      "stale": true
     },
     {
       "sentence": "`report-every-error`: cookr reports every validation error, and a cycle by its nodes, or the change says why",
@@ -108,7 +116,14 @@
         "report-every-error",
         "a-complete-review-must-establish",
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "report-every-error keeps every validation error and a cycle reported by its nodes, at SHOULD, made by the checking tool (cookr is one), and the review bar keeps the why-not escape.",
+        "pin": "206634984bd0cf62a9b5d50eb94b818529fe87d2c016b7bdcd330e39544c4e22"
+      },
+      "stale": true
     },
     {
       "sentence": "`schema-has-stable-absolute-id`: the schema's root has an absolute-URI `$id`, and a new format version's schema sits beside the old one, or the change says why",
@@ -116,7 +131,14 @@
         "schema-has-stable-absolute-id",
         "a-complete-review-must-establish",
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "schema-has-stable-absolute-id keeps an absolute-URI root `$id` and a new format version's schema published beside the old one, both at SHOULD.",
+        "pin": "4be2571c843e0741f956cdeb0779dd0cba603376c122b1195170edb81ea268ee"
+      },
+      "stale": true
     },
     {
       "sentence": "`schema-id-uuid-pattern`: `id` has an anchored hex-and-dash UUID pattern, or the change says why",
@@ -124,7 +146,14 @@
         "schema-id-uuid-pattern",
         "a-complete-review-must-establish",
         "released-version-is-immutable"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "schema-id-uuid-pattern keeps an anchored pattern for the hyphenated hex UUID form at SHOULD.",
+        "pin": "5ce6a59475770936042a11792b44c19f9d6114d13e6511f9ffbce407d95f893f"
+      },
+      "stale": true
     },
     {
       "sentence": "`schema-source-id-pattern`: `source.id` has an anchored pattern for a UUID, optionally after a cookbook UUID and a slash, or the change says why",
@@ -132,7 +161,14 @@
         "schema-source-id-pattern",
         "a-complete-review-must-establish",
         "released-version-is-immutable"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "schema-source-id-pattern keeps an anchored UUID pattern, optionally after a cookbook UUID and a slash, at SHOULD.",
+        "pin": "7effa3a58a5659a85e64dac23a862b0a3d160cabdace0044872bd0c12249f3f5"
+      },
+      "stale": true
     },
     {
       "sentence": "`schema-license-spdx`: `license` uses SPDX short identifiers, or the change says why",
@@ -140,14 +176,28 @@
         "a-complete-review-must-establish",
         "schema-license-spdx",
         "schema-association-declared"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "schema-license-spdx keeps `license` in SPDX standard short identifiers at SHOULD, and the review bar keeps the why-not escape.",
+        "pin": "68cc0f599ffaf7f2e6cd2830f2400c7718f4ac987b4ad737e091670632467bff"
+      },
+      "stale": true
     },
     {
       "sentence": "`schema-date-format`: `created` and `modified` are checked as RFC 3339 full-dates, or the change says why",
       "to": [
         "schema-date-format",
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "schema-date-format keeps checking `created` and `modified` as RFC 3339 full-dates at SHOULD.",
+        "pin": "567a25a11974541c5a0a17824fff4122e62fb51d90685d48ae14734f992feff9"
+      },
+      "stale": true
     },
     {
       "sentence": "`enable-format-assertion`: no field relies on `format` alone without format assertion on, or the change says why",
@@ -155,7 +205,14 @@
         "enable-format-assertion",
         "a-complete-review-must-establish",
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "enable-format-assertion keeps at SHOULD that no field relies on `format` alone without assertion on, and the review bar keeps the why-not escape.",
+        "pin": "bc0a5fb80189fa59ea958981b649b63cc55d8dad6ae7ce00a6a39610f134aa68"
+      },
+      "stale": true
     },
     {
       "sentence": "`schema-closed-objects`: each object closed with `\"additionalProperties\": false` is closed to catch misspelt keys by choice, or the change says why",
@@ -163,15 +220,29 @@
         "schema-closed-objects",
         "a-complete-review-must-establish",
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "schema-closed-objects keeps at SHOULD that each object closed with additionalProperties false is closed to catch misspelt keys, by choice for that object.",
+        "pin": "3ef5cf3204cfc26e73afd5bb72921ae9d6f444df79dc1f98cca02b96932316cb"
+      },
+      "stale": true
     },
     {
       "sentence": "`closed-objects-keep-an-extension-point`: an extension point, when added, is open for other tools, and a closed object extended through `allOf`, when closed with `unevaluatedProperties`, sees its subschemas' properties",
       "to": [
+        "closed-objects-keep-an-extension-point",
         "extended-objects-use-unevaluatedproperties",
-        "what-a-reviewer-looks-for",
-        "intro"
-      ]
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The extended-through-allOf half is kept (extended-objects-use-unevaluatedproperties, at SHOULD), but none of the targets says an extension point, when added, is open for other tools; that half is carried by the rule closed-objects-keep-an-extension-point and its line in a-build-must-establish.",
+        "pin": "8b6b5570d844a8140c50a73140a2daf7c8247b1fce64ea0c75a3b17e1e17f9ca"
+      },
+      "stale": true
     },
     {
       "sentence": "`validate-the-schema-strictly`: the schema compiles under strict checking, or the change says why",
@@ -179,34 +250,76 @@
         "validate-the-schema-strictly",
         "released-version-is-immutable",
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "validate-the-schema-strictly keeps that the schema compiles strictly, at SHOULD, and adds the meta-schema check.",
+        "pin": "dcc4585612873474806cfcadb6fc3d81cbae1f5e08afff1ab30861f6aad0c273"
+      },
+      "stale": true
     },
     {
       "sentence": "`schema-paths-are-strings`: `spec` and each `path` are strings holding relative-path references, or the change says why",
       "to": [
         "schema-paths-are-strings",
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "schema-paths-are-strings keeps at SHOULD that `spec` and each `path` are typed as strings holding relative references.",
+        "pin": "0517f966830e6260fdbff80dc589597448a239a76314df3903fc89996cdc0309"
+      },
+      "stale": true
     },
     {
       "sentence": "`schema-structure-kind-enum`: `structure.kind` is typed as the rule writes it",
       "to": [
         "rationale"
-      ]
+      ],
+      "follows": "schema-structure-kind-enum",
+      "routed": {
+        "schema-structure-kind-enum": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The target rationale does not type `structure.kind`. cf-structure-kind (the rule's alias) keeps an `enum` at SHOULD with the values left to the structure-kinds slot, so nothing in the artifact carries the MUST typing with the fixed values app, library, plugin and widget. schema-structure-kind-enum was returned to the team, and this entry does not follow it.",
+        "pin": "703657620e6cdf9dacd50f0dd4bb3c1b32577b03ac259dea80d47d56b484c9d7"
+      },
+      "stale": true
     },
     {
       "sentence": "`schema-depends-on-dot-paths`: `depends-on` is typed as the rule writes it",
       "to": [
         "schema-paths-are-strings",
         "guideline-generated-from-schema"
-      ]
+      ],
+      "follows": "schema-depends-on-dot-paths",
+      "routed": {
+        "schema-depends-on-dot-paths": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "None of the targets types `depends-on`: schema-paths-are-strings covers `spec` and `path`, and guideline-generated-from-schema says nothing of `depends-on`'s type. No rule or part of the artifact carries the MUST to type `depends-on` as an array of strings (examples says only that each entry names an element by its dot-path); the rule schema-depends-on-dot-paths was returned to the team, and this entry does not follow it.",
+        "pin": "75dc8fbe25de518a11b013593474d612fa8e760f9f62e6d3028eb751144e3495"
+      },
+      "stale": true
     },
     {
       "sentence": "`depends-on-items-unique`: `depends-on`, when marked, carries `\"uniqueItems\": true`",
       "to": [
         "depends-on-items-unique",
         "intro"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "depends-on-items-unique keeps at MAY that a marked depends-on array carries uniqueItems true.",
+        "pin": "dc37f3b078ae67b96365f49dba440711820eccfc1794170d29e56a864f2d0f06"
+      }
     },
     {
       "sentence": "`schema-has-positive-and-negative-tests`: the schema has positive test manifests, run with a real validator, or the change says why",
@@ -214,21 +327,105 @@
         "schema-has-positive-and-negative-tests",
         "a-complete-review-must-establish",
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "schema-has-positive-and-negative-tests keeps positive test manifests run with a real validator at SHOULD, and raises the negative ones to SHOULD.",
+        "pin": "34fe9d8b5eea96bae13aeb55e4fcbf6336bd534a46d5c4b7568cea73df5584a8"
+      },
+      "stale": true
     },
     {
       "sentence": "`schema-association-declared`: a `$schema` member, when present, names the cookbook schema",
       "to": [
         "schema-association-declared",
         "intro"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "schema-association-declared keeps at MAY that a top-level `$schema` member names the manifest's own schema.",
+        "pin": "4d829c7adca8fc91b89e43aec920ff68c4397afc9d456fc34cbd825077e159a3"
+      }
     },
     {
       "sentence": "`guideline-generated-from-schema`: generated schema rules, when generated, come from `references/cookbook.schema.json`",
       "to": [
         "guideline-generated-from-schema",
         "intro"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "guideline-generated-from-schema keeps at MAY that generated schema rules come from the schema, which the intro identifies as references/cookbook.schema.json.",
+        "pin": "0addc495c56b29e3226b68c3ea7f8e8e8fc3cc0aa44f64618be0df0a45e3b3cc"
+      }
+    },
+    {
+      "sentence": "Every MUST rule is kept, with no exception: `cf-valid-json`, `manifest-is-utf8-without-bom`, `cf-schema-valid`, `cf-required-identity-fields`, `cf-format-is-integer`, `cf-uuid-format`, `cf-rdid-format`, `cf-type-field`, `cf-required-project-fields`, `cf-dependencies-in-cookr-config`, `cf-semver-fields`, `released-version-is-immutable`, `cf-structure-present`, `cf-structure-kind`, `cf-library-tree-is-arrangement`, `cf-library-elements-consistent`, `cf-spec-paths-valid`, `cf-source-domains`, `cf-no-circular-deps`, `cf-code-roots`, `cf-code-root-fields`, `cf-code-root-coverage`, `schema-required-identity`, `schema-format-const-2`, `schema-rdid-pattern`, `schema-version-pattern`, `schema-structure-kind-enum`, `schema-depends-on-dot-paths`",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "follows": [
+        "cf-schema-valid",
+        "cf-required-identity-fields",
+        "cf-format-is-integer",
+        "cf-uuid-format",
+        "cf-rdid-format",
+        "cf-type-field",
+        "cf-required-project-fields",
+        "cf-dependencies-in-cookr-config",
+        "cf-semver-fields",
+        "cf-structure-present",
+        "cf-structure-kind",
+        "cf-library-tree-is-arrangement",
+        "cf-library-elements-consistent",
+        "cf-spec-paths-valid",
+        "cf-source-domains",
+        "cf-code-roots",
+        "cf-code-root-fields",
+        "cf-code-root-coverage",
+        "schema-required-identity",
+        "schema-format-const-2",
+        "schema-rdid-pattern",
+        "schema-version-pattern",
+        "schema-structure-kind-enum",
+        "schema-depends-on-dot-paths"
+      ],
+      "routed": {
+        "cf-code-root-coverage": "returned",
+        "cf-code-root-fields": "returned",
+        "cf-code-roots": "returned",
+        "cf-dependencies-in-cookr-config": "returned",
+        "cf-format-is-integer": "replaced",
+        "cf-library-elements-consistent": "returned",
+        "cf-library-tree-is-arrangement": "returned",
+        "cf-rdid-format": "returned",
+        "cf-required-identity-fields": "returned",
+        "cf-required-project-fields": "returned",
+        "cf-schema-valid": "replaced",
+        "cf-semver-fields": "replaced",
+        "cf-source-domains": "returned",
+        "cf-spec-paths-valid": "replaced",
+        "cf-structure-kind": "returned",
+        "cf-structure-present": "returned",
+        "cf-type-field": "returned",
+        "cf-uuid-format": "replaced",
+        "schema-depends-on-dot-paths": "returned",
+        "schema-format-const-2": "returned",
+        "schema-rdid-pattern": "returned",
+        "schema-required-identity": "returned",
+        "schema-structure-kind-enum": "returned",
+        "schema-version-pattern": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar keeps cf-valid-json, manifest-is-utf8-without-bom, released-version-is-immutable and cf-no-circular-deps as MUST. Every other rule in the list is one the entry follows, and its prior quote states it at MUST, so the list is carried in full.",
+        "pin": "4a3b524eb928c2a9f3599946d7aa4e9314fdc27461b553453daaa8439349f6aa"
+      },
+      "stale": true
     },
     {
       "sentence": "Every SHOULD rule is kept, or the change says why not: `no-duplicate-member-names`, `uuid-compared-not-parsed`, `version-is-semver`, `cf-library-tree-mirrors-code`, `relative-paths-stay-inside-the-cookbook`, `semantic-checks-in-code`, `report-every-error`, `schema-dialect-2020-12`, `schema-has-stable-absolute-id`, `schema-id-uuid-pattern`, `schema-source-id-pattern`, `schema-license-spdx`, `schema-date-format`, `enable-format-assertion`, `schema-closed-objects`, `validate-the-schema-strictly`, `schema-paths-are-strings`, `schema-has-positive-and-negative-tests`",
@@ -236,7 +433,18 @@
         "no-duplicate-member-names",
         "uuid-compared-not-parsed",
         "a-complete-review-must-establish"
-      ]
+      ],
+      "follows": "cf-library-tree-mirrors-code",
+      "routed": {
+        "cf-library-tree-mirrors-code": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Every listed SHOULD rule is still checked in a-complete-review-must-establish (schema-dialect-2020-12 under its alias schema-declares-dialect) except `cf-library-tree-mirrors-code`, which no rule or part of the artifact carries. It was returned to the team, and this entry does not follow it.",
+        "pin": "df7a3dfc91aecee6ca6a5597543f28fd441808c97201e933354812c1a08f6efb"
+      },
+      "stale": true
     },
     {
       "sentence": "Every MAY rule that is taken is kept as written: `closed-objects-keep-an-extension-point`, `depends-on-items-unique`, `schema-association-declared`, `guideline-generated-from-schema`",
@@ -244,25 +452,39 @@
         "closed-objects-keep-an-extension-point",
         "depends-on-items-unique",
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-complete-review-must-establish lists all four MAY rules as kept as written when taken.",
+        "pin": "5a95b8242d4915cc780df0e3d4d807d31e0753530260070e931cb74f1657d27a"
+      },
+      "stale": true
     },
     {
       "sentence": "The smallest manifest, a source cookbook's identity and nothing else:",
-      "to": [
-        "cf-type-field"
-      ],
-      "lead_in": true
+      "to": "cf-required-identity-fields",
+      "lead_in": true,
+      "retargeted": true
     },
     {
       "sentence": "A `depends-on` cycle, reported by its nodes (`report-every-error`): an element `app.ui` that depends on `app.store`, which depends on `app.ui`, gives `['app.ui', 'app.store', 'app.ui']`.",
       "to": [
         "examples"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The examples part keeps the app.ui / app.store cycle and its reported nodes, citing report-every-error.",
+        "pin": "d07a1e4f3e1c096fdfa49780f915d9fd78ce5ec32742677b65ca092cd19554b7"
+      },
+      "stale": true
     },
     {
       "sentence": "A cookbook's `cookbook.json` is UTF-8 JSON that validates against `references/cookbook.schema.json` and carries the cookbook's identity (`format`, `id`, `rdid`); a project cookbook adds the fields and the structure tree it assembles.",
       "to": [
-        "intro"
+        "intro",
+        "cf-required-project-fields"
       ],
       "follows": [
         "cf-required-identity-fields",
@@ -271,27 +493,32 @@
       "routed": {
         "cf-required-identity-fields": "returned",
         "cf-structure-present": "returned"
-      }
+      },
+      "retargeted": true
     },
     {
       "sentence": "The schema checks the shape; cookr's code checks what a schema cannot, such as paths that resolve and a `depends-on` graph without cycles, and reports every error it finds.",
       "to": [
         "intro"
-      ]
-    },
-    {
-      "sentence": "It cannot make every check: standard JSON Schema has no way to compare one field with another, to look at the file system, or to read another file, so those checks run in code, as Cargo's packaging step checks a package by building it, beyond parsing its manifest.",
-      "to": [
-        "how-to-keep-the-rules",
-        "rationale",
-        "semantic-checks-in-code"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The intro keeps it almost word for word: the schema checks shape, cookr's code checks resolving paths and cycles, and every error is reported.",
+        "pin": "c36aa75f59d9fb4f1d16bdce9a1850680ee613a124af169003d5dfc73999e20d"
+      }
     },
     {
       "sentence": "A schema that relies on `\"format\": \"date\"` with assertion off checks nothing.",
       "to": [
         "schema-date-format"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "schema-date-format keeps it: `\"format\": \"date\"` alone asserts nothing while format assertion is off.",
+        "pin": "0c3a4aa0295a92c5ab1a75de18d03b29f5c421b4036d5577f7a7fba7449a4821"
+      }
     },
     {
       "sentence": "Closed objects catch misspelt keys, which is why Cargo warns on unused keys; SchemaStore's maintainers warn against closing objects by reflex, because a property a newer tool adds then becomes an error.",
@@ -299,20 +526,41 @@
         "rationale",
         "schema-closed-objects",
         "examples"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps all of it: Cargo warns on unused keys to catch typos, SchemaStore says not to close objects blindly, and a property a newer tool adds should not error.",
+        "pin": "548d9cbf27ca902f2b1c4c7d0e65ec8b801f52e3570fb42a760239434acad38a"
+      },
+      "stale": true
     },
     {
       "sentence": "Cargo keeps an ignored `package.metadata` table for other tools.",
       "to": [
         "closed-objects-keep-an-extension-point",
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "closed-objects-keep-an-extension-point and the rationale keep that Cargo leaves package.metadata open for other tools' data, which it neither reads nor rejects.",
+        "pin": "0ccc990441a8044d16f4e569135b6ec9e018b6d81cf90f072187cc466088fc7d"
+      },
+      "stale": true
     },
     {
       "sentence": "`additionalProperties` sees only the properties declared beside it, so a closed object cannot be extended through `allOf`; `unevaluatedProperties` can.",
       "to": [
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps it word for word, and extended-objects-use-unevaluatedproperties repeats it.",
+        "pin": "d8975703cb56ed661290fa2980c802b13cbf88af44a53d6e786c5c1b8b6e5024"
+      },
+      "stale": true
     },
     {
       "sentence": "RFC 9562 obsoletes RFC 4122 and represents a UUID as the hex-and-dash string, in upper, lower or mixed case, and recommends treating UUIDs as opaquely as possible.",
@@ -320,177 +568,391 @@
         "rationale",
         "cf-uuid-format",
         "uuid-pattern-accepts-either-case"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps all of it: RFC 9562 obsoletes RFC 4122, the hyphenated hex form with letters in any case, and treating UUIDs as opaquely as possible.",
+        "pin": "409e9193e3dfbc55c90db67eb5e43c0db6be1568c8ddfdc60d79f71a7eb892ac"
+      },
+      "stale": true
     },
     {
       "sentence": "Semantic Versioning 2.0.0 forbids leading zeroes, which `^\\d+\\.\\d+\\.\\d+$` accepts, and allows pre-release and build suffixes, which it rejects.",
       "to": [
         "version-is-semver",
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps all of it: no leading zeroes, pre-release and build metadata allowed, and `^\\d+\\.\\d+\\.\\d+$` wrong both ways. version-is-semver adds the MAY for suffixes.",
+        "pin": "1417b0b24cb10d1e64a583021fc7cfa897d516c683be7a1c2bbe2a628bd42f95"
+      },
+      "stale": true
     },
     {
       "sentence": "A released version's contents must not change.",
       "to": [
         "released-version-is-immutable"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "released-version-is-immutable keeps it at MUST.",
+        "pin": "18925f5bc442de1ae41f3ed6c98a668e9dba40e608178d0e799c14e64cc2343d"
+      }
     },
     {
       "sentence": "Circular dependencies make build ordering impossible: a complete build order exists only for a graph without cycles.",
       "to": [
         "rationale",
         "cf-no-circular-deps"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps it word for word, and cf-no-circular-deps gives the same reason.",
+        "pin": "5d2357e866bcc8e1cc153041897df0ba1688086d2e558e095e98ce649f4d3ffb"
+      },
+      "stale": true
+    },
+    {
+      "sentence": "The `type` value, the project fields, `structure`, the `kind` values, the library layout, source provenance and code roots are this cookbook's own design; no outside source requires them, and npm, for one, requires only `name` and `version`, and only of a package it publishes.",
+      "to": [
+        "rationale"
+      ],
+      "follows": [
+        "cf-library-tree-is-arrangement",
+        "cf-source-domains",
+        "cf-code-roots"
+      ],
+      "routed": {
+        "cf-code-roots": "returned",
+        "cf-library-tree-is-arrangement": "returned",
+        "cf-source-domains": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The rationale keeps that the type value, project fields, structure and kind values are the cookbook's own design. It drops the claim that the library layout, source provenance and code roots are its own design that no outside source requires (the prior quotes state those rules, not that claim), and it drops npm's 'only' ('requires `name` and `version` to publish a package' no longer says npm requires nothing more). No rule or part of the artifact carries either.",
+        "pin": "231b5d1989b6ada719efc5efe8525912e86c208e437d0479850991d40220d028"
+      },
+      "stale": true
     },
     {
       "sentence": "[RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format](https://www.rfc-editor.org/rfc/rfc8259.html)",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps RFC 8259 with its link.",
+        "pin": "94795a22176c3e8726221ce1521b96874ab6361b02cf3fe78a6acae7eed3baa0"
+      },
+      "stale": true
     },
     {
       "sentence": "[JSON Schema 2020-12 Core](https://json-schema.org/draft/2020-12/json-schema-core) and [Validation](https://json-schema.org/draft/2020-12/json-schema-validation)",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps JSON Schema Core and Validation 2020-12 with both links.",
+        "pin": "c61cd304ba4a8b5361d52937022198d47a63ede376708916978841376581cb90"
+      },
+      "stale": true
     },
     {
       "sentence": "[The IETF JSON Schema draft](https://www.ietf.org/archive/id/draft-ietf-jsonschema-json-schema-04.html)",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps the IETF JSON Schema draft -04 link.",
+        "pin": "ebb99eed8a4307b66da36eb13d08dca55b79048e423d2e9d4d658c602c80575f"
+      },
+      "stale": true
     },
     {
       "sentence": "[Understanding JSON Schema: object](https://json-schema.org/understanding-json-schema/reference/object)",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps Understanding JSON Schema: object with its link.",
+        "pin": "6dc623a3147b1a55d7bb7457b585e8806a8c89ddd6f4ad964e2333c41d3468f1"
+      },
+      "stale": true
+    },
+    {
+      "sentence": "[RFC 9562: Universally Unique IDentifiers (UUIDs)](https://www.rfc-editor.org/rfc/rfc9562.html) and [RFC 4122](https://www.rfc-editor.org/rfc/rfc4122.html)",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps RFC 9562 with its link and still cites RFC 4122 by number, as the RFC it obsoletes.",
+        "pin": "be39b426b201e442ff6bca6b16431fe0d42eaac83bdd9a405c9a7f252dad855f"
+      },
+      "stale": true
     },
     {
       "sentence": "[RFC 3986: URI Generic Syntax](https://www.rfc-editor.org/rfc/rfc3986.html)",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps RFC 3986 with its link.",
+        "pin": "63f7e92a10a7b435a96c484c809b0f9e28a6eb43780888b740d0698af3b90afe"
+      },
+      "stale": true
     },
     {
       "sentence": "[RFC 3339: Date and Time on the Internet](https://www.rfc-editor.org/rfc/rfc3339.html)",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps RFC 3339 with its link.",
+        "pin": "f0a5b33900092c0d616c0eae372b548b97da92b57c419aa3d213b5ea6fd441ba"
+      },
+      "stale": true
     },
     {
       "sentence": "[Semantic Versioning 2.0.0](https://semver.org/)",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps Semantic Versioning 2.0.0 with its link.",
+        "pin": "e2ae5b1ac56880fac5ca0823b18b051d8dd41c7a0dd8db64394ac07c19e1fed5"
+      },
+      "stale": true
     },
     {
       "sentence": "[SPDX License List](https://spdx.org/licenses/)",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps the SPDX License List with its link.",
+        "pin": "dc796072b489cdabe03954cc655d9a9de3035645415cb777028850aabed3b0dd"
+      },
+      "stale": true
     },
     {
       "sentence": "[python-jsonschema: Schema Validation](https://python-jsonschema.readthedocs.io/en/stable/validate/)",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps python-jsonschema Schema Validation with its link.",
+        "pin": "3691fed5d53a1298434ef9f72b23aff4b8306772794fc3a88037428bdfae9005"
+      },
+      "stale": true
     },
     {
       "sentence": "[Ajv: formats](https://ajv.js.org/guide/formats.html), [strict mode](https://ajv.js.org/strict-mode.html) and [combining schemas](https://ajv.js.org/guide/combining-schemas.html)",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps Ajv's formats, strict mode and combining schemas pages with their links.",
+        "pin": "ef100077d939f863556a2cd376d852a7c28466987066ec8335822077a92a1624"
+      },
+      "stale": true
     },
     {
       "sentence": "[npm: package.json](https://docs.npmjs.com/cli/v10/configuring-npm/package-json)",
       "to": [
         "references"
-      ]
-    },
-    {
-      "sentence": "[Cargo: the manifest format](https://doc.rust-lang.org/cargo/reference/manifest.html), [specifying dependencies](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html) and [cargo package](https://doc.rust-lang.org/cargo/commands/cargo-package.html)",
-      "to": [
-        "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps npm package.json with its link.",
+        "pin": "cc1e39a4702cfa896ec617f8568b6b230f116e331657c387ceb079a46a9965b9"
+      },
+      "stale": true
     },
     {
       "sentence": "[Bazel: Dependencies](https://bazel.build/concepts/dependencies)",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps Bazel Dependencies with its link.",
+        "pin": "73f11ef95eecf571bdcb16eeeb14b6ca82a2c78e7cc70af0265f5a57f1d7cdc7"
+      },
+      "stale": true
     },
     {
       "sentence": "[Python graphlib](https://docs.python.org/3/library/graphlib.html)",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps Python graphlib with its link.",
+        "pin": "cf9fe5be08463bb2b195554e7ca42c82a73554a05de6cf70fde24f2d8f144800"
+      },
+      "stale": true
     },
     {
       "sentence": "[VS Code: JSON](https://code.visualstudio.com/docs/languages/json)",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps VS Code JSON with its link.",
+        "pin": "9e82033fa44ba4bf76398924bacfbcb6c7ece5a22d0cfa2765b20c6852bdf8ec"
+      },
+      "stale": true
     },
     {
       "sentence": "[SchemaStore: CONTRIBUTING](https://github.com/SchemaStore/schemastore/blob/master/CONTRIBUTING.md)",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps SchemaStore CONTRIBUTING.md with its link.",
+        "pin": "fc9cb5f49f1e46e4f14086fc7151a38245e2451ed476af3904912b07efdef8cb"
+      },
+      "stale": true
     },
     {
       "sentence": "[JSON Schema Test Suite](https://github.com/json-schema-org/JSON-Schema-Test-Suite)",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps JSON-Schema-Test-Suite with its link.",
+        "pin": "bac3b60864a8841d3754c69fdba2c68ef48b2f7d574ec5b980fc3b4f388648ae"
+      },
+      "stale": true
     },
     {
       "sentence": "[Cloudflare: Cloudflare's JSON-powered documentation generator](https://blog.cloudflare.com/cloudflares-json-powered-documentation-generator/)",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references keeps Cloudflare's JSON-powered documentation generator with its link.",
+        "pin": "1df92ed0a965e929e2d27b20b8a8f1d338446575d7dd683d1815a49ad6fcd77a"
+      },
+      "stale": true
     },
     {
       "sentence": "**cf-valid-json**: The file MUST be valid JSON: text that conforms to the JSON grammar of RFC 8259, which every conforming JSON parser accepts. (claim: rfc8259-parser-accepts-grammar)",
       "to": [
         "cf-valid-json",
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "cf-valid-json keeps at MUST JSON text that conforms to the JSON grammar every conforming parser accepts, and the rationale ties it to RFC 8259.",
+        "pin": "47ce10e63f00fef709e068406c00de48503abacc641f4d98845a42a738e5ed1a"
+      },
+      "stale": true
     },
     {
       "sentence": "**manifest-is-utf8-without-bom**: The file MUST be encoded in UTF-8 and MUST NOT begin with a byte order mark (U+FEFF). (claims: rfc8259-utf8-exchange, rfc8259-no-bom)",
       "to": [
         "manifest-is-utf8-without-bom",
         "how-to-keep-the-rules"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "manifest-is-utf8-without-bom keeps at MUST UTF-8 and no byte order mark, and how-to-keep-the-rules gives the mark's bytes.",
+        "pin": "cd417e1370a03354431f784c242010828a448d195075015c83a70e3addfbd8c1"
+      }
     },
     {
       "sentence": "**no-duplicate-member-names**: The member names within each object of the file SHOULD be unique: software that reads an object with duplicate names behaves unpredictably, and a schema validator sees only the member its parser kept. (claims: rfc8259-names-should-be-unique, rfc8259-duplicate-names-unpredictable)",
       "to": [
         "no-duplicate-member-names",
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "no-duplicate-member-names keeps the SHOULD and the unpredictable behaviour. The rationale keeps that a schema validator sees only the member its parser kept.",
+        "pin": "3c12abdebcb820cd7c9e6678a407940913caa1d66a4592bd5dc7d032cefaba69"
+      },
+      "stale": true
     },
     {
       "sentence": "**uuid-compared-not-parsed**: Tools SHOULD treat the `id` and every `source.id` UUID as opaque: compare them without regard to letter case, and not parse their fields for meaning. (claims: rfc9562-treat-uuids-opaquely, rfc9562-mixed-case, rfc4122-lowercase-output)",
       "to": [
         "uuid-compared-not-parsed",
         "slots"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "uuid-compared-not-parsed keeps at SHOULD that the id and every source.id UUID are opaque, compared without regard to case and not parsed for meaning.",
+        "pin": "dcdea8270bc9fad36fc778eef997c9e43ac04d0dab142f51f5008da1164032dc"
+      }
     },
     {
       "sentence": "**version-is-semver**: Every `version` in the manifest SHOULD be a Semantic Versioning 2.0.0 version, as Swift Package Manager and npm require of a package version: three numeric parts, as Cargo requires, each a non-negative integer with no leading zeroes (`1.2.3`, never `01.2.3`), which semver.org's suggested regular expression checks. (claims: semver-normal-version-form, semver-no-leading-zeroes, semver-suggested-regex, swiftpm-version-semver, npm-version-node-semver, cargo-version-three-numeric-parts)",
       "to": [
         "version-is-semver",
         "schema-id-uuid-pattern"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "version-is-semver keeps every clause at SHOULD: Swift Package Manager and npm, Cargo's three numeric parts, no leading zeroes, and checking with semver.org's suggested regular expressions.",
+        "pin": "a3012dbd2df927504bfac4389aeee8b8c5057724804145fc3931be977f717532"
+      }
     },
     {
       "sentence": "**released-version-is-immutable**: Once a version of a cookbook is released, its contents MUST NOT be modified: any change is released under a new `version`. (claim: semver-released-version-immutable)",
       "to": [
         "released-version-is-immutable",
         "cf-type-field"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "released-version-is-immutable keeps at MUST that released contents are not modified and any change is released under a new version.",
+        "pin": "541bf49b232581f5c1209e9eb3837eaf9a7de12507fbce197d556182cbed4653"
+      }
     },
     {
       "sentence": "**relative-paths-stay-inside-the-cookbook**: Every relative path in the manifest (`spec`, a resource's `path`, a context entry's `path`) SHOULD, once its `.` and `..` segments are resolved, point at the exact file it names inside the cookbook directory, never climb out of it. (claims: rfc3986-dot-segments, cargo-path-must-point-to-folder)",
@@ -498,14 +960,27 @@
         "relative-paths-stay-inside-the-cookbook",
         "rationale",
         "how-to-keep-the-rules"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "relative-paths-stay-inside-the-cookbook keeps at SHOULD that every relative path (spec, resource path, context entry path), once its dot segments are resolved, lies inside the cookbook directory, never climbing out. The how-to and rationale back it.",
+        "pin": "d8994b74135a1671c3c082a5be78ae212d36117e3cbf99c983f9ed4c9b870ee5"
+      },
+      "stale": true
     },
     {
       "sentence": "**cf-no-circular-deps**: The `depends-on` dot-paths in the structure tree MUST NOT form circular dependencies, direct or indirect.",
       "to": [
         "cf-no-circular-deps",
         "relative-paths-stay-inside-the-cookbook"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "cf-no-circular-deps keeps at MUST that the depends-on entries in the structure tree form no circular dependency, direct or indirect.",
+        "pin": "0967ccaf1b8343ac128111e0447ea80ac1066ec220ed2ad8b2e72cec5f619101"
+      }
     },
     {
       "sentence": "Circular dependencies make build ordering impossible. (claims: dependency-graph-is-a-dag, go-import-cycles-illegal, topological-order-needs-dag)",
@@ -513,7 +988,14 @@
         "cf-no-circular-deps",
         "rationale",
         "how-to-keep-the-rules"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale and cf-no-circular-deps keep that circular dependencies make build ordering impossible.",
+        "pin": "685762bad6f28bef968b670eb5496d144bc914c8b8ad02ac38acf9ccecb4bfc3"
+      },
+      "stale": true
     },
     {
       "sentence": "**semantic-checks-in-code**: A check standard JSON Schema cannot express (comparing one field with another, finding a cycle in `depends-on`, finding that a path or a `source.id` resolves) SHOULD be made in cookr's code on the parsed manifest, beyond schema validation, not through a non-standard keyword such as Ajv's `$data`. (claims: ajv-data-reference, cargo-package-verify-build, graphlib-cycle-error-reports-cycle, jsonschema-defined-over-json)",
@@ -521,96 +1003,206 @@
         "semantic-checks-in-code",
         "intro",
         "report-every-error"
-      ]
+      ],
+      "follows": "cf-source-domains",
+      "routed": {
+        "cf-source-domains": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The rule semantic-checks-in-code keeps cross-field comparison, the depends-on cycle and path resolution, at SHOULD in the checking tool's code. It drops 'a `source.id` resolves' from the checks made in code, and neither intro nor report-every-error restores it. No rule or part of the artifact carries source.id resolution: cf-source-domains was returned to the team, and this entry does not follow it.",
+        "pin": "b60b34a6b0d1741c17353013ca20b4d235bdaea38767fb611105518580d76b4e"
+      },
+      "stale": true
     },
     {
       "sentence": "**report-every-error**: cookr SHOULD report every validation error in a manifest, not only the first, and SHOULD report a `depends-on` cycle by the nodes on it, the first and the last the same. (claims: python-jsonschema-iter-errors, graphlib-cycle-error-reports-cycle)",
       "to": [
         "report-every-error",
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "report-every-error keeps both SHOULDs: every error and not only the first, and a cycle reported by its nodes with the first and last the same.",
+        "pin": "b71b8ddc59988e66fbabc48242ccd43dff571e93344abe81d6cb73ab51ad565a"
+      },
+      "stale": true
     },
     {
       "sentence": "**schema-has-stable-absolute-id**: The schema's root SHOULD carry an `$id` that is an absolute URI, and the schema for a new format version SHOULD be published beside the old one rather than over it. (claims: jsonschema-id-absolute-uri, schemastore-version-suffixed-schemas)",
       "to": [
         "schema-has-stable-absolute-id",
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "schema-has-stable-absolute-id keeps both SHOULDs: an absolute-URI root `$id` and a new format version's schema published beside the old one.",
+        "pin": "200ac9d1c83b030a8816222e03d1e05dc53db756e255c8e4907e8a30a4772059"
+      },
+      "stale": true
     },
     {
       "sentence": "**schema-id-uuid-pattern**: The schema SHOULD give `id` a string pattern, anchored with `^` and `$`, that matches the hex-and-dash UUID form: 8, 4, 4, 4 and 12 hex digits joined by hyphens. (claims: rfc9562-hex-and-dash, jsonschema-pattern-not-anchored)",
       "to": [
         "schema-id-uuid-pattern",
         "cf-uuid-format"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "schema-id-uuid-pattern keeps an anchored pattern for the hyphenated hex form at SHOULD, and cf-uuid-format keeps the 8-4-4-4-12 grouping.",
+        "pin": "ab30e50efa2e0837b5e63d8c53ae151b5f7d70f1bb167d73a203ac22b5e6f809"
+      }
     },
     {
       "sentence": "**schema-source-id-pattern**: The schema SHOULD give `source.id` a string pattern, anchored with `^` and `$`, that matches a hex-and-dash UUID, optionally preceded by another and a slash (`<cookbook-uuid>/<artifact-uuid>`). (claims: rfc9562-hex-and-dash, jsonschema-pattern-not-anchored)",
       "to": [
         "schema-source-id-pattern"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "schema-source-id-pattern keeps the anchored UUID pattern, optionally preceded by a cookbook UUID and a slash, at SHOULD.",
+        "pin": "30c6581610a8241798e4ffd1ff90e02b8b4c394e2fc3cdc2a784bcd1586d7275"
+      }
     },
     {
       "sentence": "**schema-license-spdx**: A manifest's `license` SHOULD name its license in SPDX terms, with the SPDX License List's standard short identifiers, as npm's and Cargo's license fields do. (claims: spdx-short-identifiers, npm-license-spdx-identifier, cargo-license-spdx-expression)",
       "to": [
         "schema-license-spdx"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "schema-license-spdx keeps the SPDX short identifiers and the npm and Cargo precedent, at SHOULD.",
+        "pin": "3c1d4c4c71976d4fdb235d3d546a593c9521339da9bdd8178b4ea996d9474e6a"
+      }
     },
     {
       "sentence": "**schema-date-format**: The schema SHOULD check `created` and `modified` as RFC 3339 full-dates (`YYYY-MM-DD`), the profile of ISO 8601 that JSON Schema's `\"format\": \"date\"` names; `\"format\": \"date\"` alone asserts nothing while format assertion is off (see `enable-format-assertion`). (claims: jsonschema-date-is-rfc3339-full-date, rfc3339-iso8601-profile, jsonschema-format-assertion-off-by-default)",
       "to": [
         "schema-date-format",
         "enable-format-assertion"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "schema-date-format keeps RFC 3339 full-dates, the ISO 8601 profile `\"format\": \"date\"` names, and that format alone asserts nothing with assertion off. enable-format-assertion carries the cross-reference.",
+        "pin": "35838490e16b0d59a3eec2c4d9bd77fe8a18a6a56f0296d643ed87bfdbb2458d"
+      }
     },
     {
       "sentence": "**enable-format-assertion**: Every field whose check rests on `format` SHOULD either be validated with format assertion turned on (python-jsonschema with a format checker hooked into its validator and the packages its formats need installed, or Ajv with the ajv-formats plugin, which supplies `uuid`, `date` and `uri-reference`) or carry a `pattern` as well: by default `format` asserts nothing, and python-jsonschema passes a format whose checker package is missing. (claims: jsonschema-format-assertion-off-by-default, python-jsonschema-format-off-by-default, python-jsonschema-format-checker-opt-in, python-jsonschema-format-deps-silent, ajv-formats-not-included, ajv-formats-uuid-rfc4122)",
       "to": [
         "enable-format-assertion",
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "enable-format-assertion keeps every clause at SHOULD: assertion on through python-jsonschema with its checker and packages or Ajv with ajv-formats, or a pattern too, and the reasons.",
+        "pin": "0f724fd8e83725a26dc5464fbc1dc1b93eb6e62ce9278c12826d2e0acd126abc"
+      },
+      "stale": true
     },
     {
       "sentence": "**schema-closed-objects**: Where the schema closes an object with `\"additionalProperties\": false` (as it closes the top-level object, `context`, `structural-element`, `source`, `resource` and `context-entry`), it SHOULD be to report a misspelt key rather than ignore it, a choice made for that object and not by reflex. (claims: cargo-warns-unused-keys, schemastore-stricter-checking-for-typos, schemastore-dont-blindly-close)",
       "to": [
         "schema-closed-objects",
         "examples"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "schema-closed-objects keeps the SHOULD and its typo-catching, not-by-reflex condition. The examples part keeps the list of objects the schema closes.",
+        "pin": "ea2b688f16c51d05fa99f033608c961a37908f460ff6a4d36adc0172677681b4"
+      },
+      "stale": true
+    },
+    {
+      "sentence": "**closed-objects-keep-an-extension-point**: The schema MAY leave the manifest an open member for other tools' data, which cookr neither reads nor rejects, as Cargo leaves its `package.metadata` table open, so a property a newer tool adds need not be an error; a closed object meant to be extended through `allOf` MAY be closed with `unevaluatedProperties`, which sees the properties its subschemas declare, where `additionalProperties` sees only those declared beside it. (claims: cargo-metadata-ignored, schemastore-new-properties-should-not-error, additionalproperties-same-subschema, unevaluatedproperties-sees-subschemas)",
+      "to": [
+        "closed-objects-keep-an-extension-point",
+        "extended-objects-use-unevaluatedproperties"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "closed-objects-keep-an-extension-point keeps the open-member MAY. extended-objects-use-unevaluatedproperties carries the allOf/unevaluatedProperties clause at SHOULD, which is stronger, with its reason.",
+        "pin": "22a4b098231daef79b36edf4ebff8dd869ce7a7dc6c5a6089e3958ea7f1c118a"
+      },
+      "stale": true
     },
     {
       "sentence": "**validate-the-schema-strictly**: The schema itself SHOULD be compiled strictly, so an unknown or misspelt keyword in it is an error, as Ajv's strict mode makes it by default, rather than an annotation that constrains nothing, as JSON Schema 2020-12 says unknown keywords should be treated. (claims: ajv-strict-mode-purpose, ajv-unknown-keywords-fail, jsonschema-unknown-keywords-annotations)",
       "to": [
         "validate-the-schema-strictly",
         "rationale"
-      ]
-    },
-    {
-      "sentence": "**schema-paths-are-strings**: The schema SHOULD type `spec`, a resource's `path` and a context entry's `path` as strings holding relative-path references (no leading `/`), resolved against the cookbook directory as a manifest's path is resolved against its manifest, and MAY mark them `\"format\": \"uri-reference\"`, the format that accepts relative references. (claims: rfc3986-relative-path-reference, cargo-path-relative-to-manifest, jsonschema-uri-reference-format)",
-      "to": [
-        "schema-paths-are-strings",
-        "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "validate-the-schema-strictly keeps the SHOULD, the Ajv strict-mode default and the annotation behaviour of unknown keywords.",
+        "pin": "cad809d5476322e1e4272a16a0c21bfa2289fd52e9adf84216525fe2ed87a6bf"
+      },
+      "stale": true
     },
     {
       "sentence": "**depends-on-items-unique**: The schema MAY mark each `depends-on` array `\"uniqueItems\": true`, so a list that names the same element twice fails. (claim: jsonschema-unique-items)",
       "to": [
         "depends-on-items-unique",
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "depends-on-items-unique keeps the MAY and that a list naming one element twice fails.",
+        "pin": "5e6e4c7c64f21db37026e1b269f0d7365abee8e88e18df7abe0a94e5f2293425"
+      },
+      "stale": true
+    },
+    {
+      "sentence": "**schema-has-positive-and-negative-tests**: The schema SHOULD ship with positive test manifests, which must validate, and MAY ship negative ones, which must fail, every one run against the schema with a real validator; the validator itself MAY be checked against the JSON Schema Test Suite. (claims: schemastore-test-files, schemastore-validate-with-ajv, json-schema-test-suite)",
+      "to": [
+        "schema-has-positive-and-negative-tests",
+        "cf-schema-valid"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "schema-has-positive-and-negative-tests keeps positive tests at SHOULD, raises negative ones from MAY to SHOULD, keeps running them with a real validator, and keeps the MAY for the JSON Schema Test Suite.",
+        "pin": "3a0b5ec2693a02d18b962d25662702bffc1064db718697ffb9ab0919cfd63571"
+      },
+      "stale": true
     },
     {
       "sentence": "**schema-association-declared**: A `cookbook.json` MAY name its schema with a top-level `$schema` member, which editors such as VS Code use to associate the file with its schema; the other way is VS Code's `json.schemas` setting. (claim: vscode-schema-association)",
       "to": [
         "schema-association-declared",
         "schema-declares-dialect"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "schema-association-declared keeps the MAY, VS Code's use of `$schema` for association, and the `json.schemas` alternative.",
+        "pin": "8fe38d4676b20c1f88b86588f74ca2907af752b87b91e5dcec2b93c6d0a5cbc3"
+      }
     },
     {
       "sentence": "**guideline-generated-from-schema**: The schema rules of this guideline MAY be generated from `references/cookbook.schema.json` by a tool that writes documentation from a JSON Schema, as Cloudflare generates its API documentation from the schemas that describe the API. (claims: json-schema-for-humans-generates-docs, cloudflare-docs-from-schema)",
       "to": [
         "guideline-generated-from-schema",
         "cf-valid-json"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "guideline-generated-from-schema keeps the MAY and the Cloudflare precedent. The schema it names is the intro's references/cookbook.schema.json.",
+        "pin": "8ef9324e1cb35fdbb2fb5c552a61013488f50d33ced96f6d5807dc674b4ad049"
+      }
     },
     {
       "sentence": "**Run the semantic checks in code** (`semantic-checks-in-code`): each `spec` resolves to an existing markdown file inside the cookbook directory (`cf-spec-paths-valid`, `relative-paths-stay-inside-the-cookbook`); each `source.id` resolves in its cookbook's `index.json` (`cf-source-domains`); `depends-on` has no cycle (`cf-no-circular-deps`).",
@@ -618,21 +1210,44 @@
         "how-to-keep-the-rules",
         "intro",
         "rationale"
-      ]
+      ],
+      "follows": [
+        "cf-spec-paths-valid",
+        "cf-source-domains"
+      ],
+      "routed": {
+        "cf-source-domains": "returned",
+        "cf-spec-paths-valid": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "how-to-keep-the-rules keeps spec resolution against the cookbook directory, stay-inside and no cycle. Lost: that each `spec` resolves to an existing markdown file, and that each `source.id` resolves in its cookbook's `index.json`; the intro and rationale do not restore either. No rule or part carries them: cf-spec-paths-valid and cf-source-domains left with the research, and this entry does not follow them.",
+        "pin": "34c93c43a44e76197608c71dc2891b5335b7cb7a9983109aa17a8dcff28c4d93"
+      },
+      "stale": true
     },
     {
       "sentence": "In Python, with python-jsonschema and the standard library's `graphlib`:",
       "to": [
         "report-every-error",
+        "cf-no-circular-deps",
         "semantic-checks-in-code"
       ],
-      "lead_in": true
+      "lead_in": true,
+      "retargeted": true
     },
     {
       "sentence": "return error.args[1] # the cycle's nodes, the first and the last the same",
       "to": [
         "how-to-keep-the-rules"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "how-to-keep-the-rules keeps `return error.args[1]` with the comment that these are the cycle's nodes, the first and last the same.",
+        "pin": "2d7c035bf7697e589813cd0f50721b933edf1eebf4788658a5de1dbf11fcf525"
+      }
     },
     {
       "sentence": "Check the schema itself the same way before any manifest: compile it strictly (`validate-the-schema-strictly`; in Ajv, strict mode is the default) and run it against its positive and negative test manifests (`schema-has-positive-and-negative-tests`).",
@@ -640,14 +1255,28 @@
         "validate-the-schema-strictly",
         "schema-has-positive-and-negative-tests",
         "how-to-keep-the-rules"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "how-to-keep-the-rules keeps checking the schema before any manifest, compiling strictly and running the positive and negative test manifests. validate-the-schema-strictly keeps that Ajv's strict mode is on by default.",
+        "pin": "3581017db269cd6eb614c04ff6f613ce28d145abcf3c2cdee4cb3b15fb91ebc4"
+      },
+      "stale": true
     },
     {
       "sentence": "The manifest is read as bytes: a byte order mark is refused, the text decoded as UTF-8, and a repeated member name caught before the schema sees the parsed object.",
       "to": [
         "how-to-keep-the-rules",
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "how-to-keep-the-rules steps 1 and 2 keep it: read bytes, refuse the BOM, decode as UTF-8, catch a repeated name. The rationale keeps that this happens before the schema sees the parsed object.",
+        "pin": "3455ddc0db635dd8559b481fdebc93a3540449eb00fac41d46de94111d54a915"
+      },
+      "stale": true
     },
     {
       "sentence": "The schema declares draft 2020-12 with `$schema`, carries an absolute-URI `$id`, requires `format`, `id` and `rdid`, and pins `format` with `const`.",
@@ -663,33 +1292,119 @@
       "routed": {
         "schema-dialect-2020-12": "returned",
         "schema-required-identity": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quotes keep draft 2020-12 via `$schema` and `required` listing format, id and rdid. schema-has-stable-absolute-id keeps the absolute-URI `$id`, and cf-format-is-integer keeps pinning format with const.",
+        "pin": "bd0b62b2d7d3d2f6d5aa4ede32117ac187d0c075b0732f20820b684e4957ed60"
       }
+    },
+    {
+      "sentence": "Every `pattern` is anchored with `^` and `$`; the UUID patterns match the 8-4-4-4-12 hex-and-dash form; the rdid pattern admits only lowercase letters, digits and hyphens after a leading letter.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "follows": "schema-rdid-pattern",
+      "routed": {
+        "schema-rdid-pattern": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps anchoring every pattern and the 8-4-4-4-12 UUID form. The schema-rdid-pattern prior keeps the rdid pattern of a leading lowercase letter, then lowercase letters, digits and hyphens.",
+        "pin": "1752a2cf50946f7356af984224e88cdb4f6f189dbc0ffe836a384afd6dae0285"
+      },
+      "stale": true
     },
     {
       "sentence": "No field relies on `format` alone while the validator runs without format assertion, and no format's checker package is silently missing.",
       "to": [
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-build-must-establish's enable-format-assertion line keeps both halves.",
+        "pin": "86b431b5f0401e882fe9328d3844d2b1016b3b24a636adab698080b38990ebf1"
+      },
+      "stale": true
     },
     {
       "sentence": "`version` checks: a semver claim that the `^\\d+\\.\\d+\\.\\d+$` pattern does not keep (it accepts leading zeroes); a released version whose contents changed without a new `version`.",
       "to": [
         "what-a-reviewer-looks-for",
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps both checks: the `^\\d+\\.\\d+\\.\\d+$` pattern that accepts leading zeroes and so does not keep the semver claim, and a released version changed without a new version.",
+        "pin": "e02aa5ccfe38098ac6a38f017269ff79a1ecda133c07c3faa21baa2204396928"
+      },
+      "stale": true
     },
     {
       "sentence": "Objects closed with `\"additionalProperties\": false` are closed for typo detection by choice; an object meant to be extended through `allOf`, if closed, is closed with `unevaluatedProperties` rather than `additionalProperties`, or the change says why.",
       "to": [
         "what-a-reviewer-looks-for"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps both: objects closed for typo detection by choice, and an allOf-extended object closed with unevaluatedProperties rather than additionalProperties unless a reason is given.",
+        "pin": "eb558401c34bcef1d848fb0930d7ca12dc71d364c4e63387bf921be1cd51e370"
+      },
+      "stale": true
     },
     {
       "sentence": "Checks the schema cannot make (path existence, paths climbing out with `..`, cycles, cross-file `source.id` resolution, one field compared with another) live in cookr's code and report every failure, not the first.",
       "to": [
         "what-a-reviewer-looks-for",
         "uuid-compared-not-parsed"
-      ]
+      ],
+      "follows": "cf-source-domains",
+      "routed": {
+        "cf-source-domains": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "what-a-reviewer-looks-for keeps path existence, paths climbing out, cycles, field comparison, checks in code and reporting every failure, but drops 'cross-file `source.id` resolution'; uuid-compared-not-parsed does not restore it. No rule or part of the artifact carries it (cf-source-domains was returned, and this entry does not follow it).",
+        "pin": "48dab5661bf2db5f26eadbdb5c43aa547295bb6a72846ab8b95a36767fd78c2d"
+      },
+      "stale": true
+    },
+    {
+      "sentence": "The project rules hold: `type` is `\"cookbook\"`, the project fields are present, `structure` has a `description`, `structure.kind` is one of the four values, a library's tree is its arrangement, and code roots and dependencies live in `.cookr.json`, not `cookbook.json`.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "follows": [
+        "cf-type-field",
+        "cf-required-project-fields",
+        "cf-structure-present",
+        "cf-structure-kind",
+        "cf-library-tree-is-arrangement",
+        "cf-code-roots",
+        "cf-dependencies-in-cookr-config"
+      ],
+      "routed": {
+        "cf-code-roots": "returned",
+        "cf-dependencies-in-cookr-config": "returned",
+        "cf-library-tree-is-arrangement": "returned",
+        "cf-required-project-fields": "returned",
+        "cf-structure-kind": "returned",
+        "cf-structure-present": "returned",
+        "cf-type-field": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quotes of the followed rules carry each project rule: type \"cookbook\", the project fields, structure with a description, the four kind values, the library tree as arrangement, and code roots and dependencies kept in .cookr.json. what-a-reviewer-looks-for keeps the check.",
+        "pin": "93da1e6b30c702aca363ce65070947962d0ad084fae75d0d84e987edd995e654"
+      },
+      "stale": true
     },
     {
       "sentence": "The schema ships with test manifests, run with a real validator, and is compiled strictly.",
@@ -697,7 +1412,14 @@
         "how-to-keep-the-rules",
         "what-a-reviewer-looks-for",
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "a-build-must-establish, what-a-reviewer-looks-for and how-to-keep-the-rules keep all three: test manifests, a real validator, strict compilation.",
+        "pin": "040d5bdc43789bbdcce63e5e5ca8b6a1501613a72db0dcdbf395b67369216176"
+      },
+      "stale": true
     }
   ],
   "unused": [],
@@ -877,6 +1599,12 @@
       "reason": "Restates `cf-schema-valid`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "cf-schema-valid": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: validation against references/cookbook.schema.json with a real validator.",
+        "pin": "c9a6ff740b67f19b6918f166a6e2f1b029d25c2eff792dbcc68341ce5d365693"
       }
     },
     {
@@ -885,6 +1613,12 @@
       "reason": "Restates `cf-required-identity-fields`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "cf-required-identity-fields": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: format (2), id and rdid present.",
+        "pin": "d19d8bc916ba63e5f0e574beb18972a93910602e575ffa77269ea748e434b3c2"
       }
     },
     {
@@ -893,6 +1627,12 @@
       "reason": "Restates `cf-format-is-integer`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "cf-format-is-integer": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: format a whole number, not a semver string.",
+        "pin": "bb0a045d38156c4d728a5d74b59d2b26e489e1c228c1cffd2a4aa7af7bd1d562"
       }
     },
     {
@@ -901,6 +1641,12 @@
       "reason": "Restates `cf-uuid-format`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "cf-uuid-format": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: id a valid UUID.",
+        "pin": "dd7ee6586438839d0836c1f865c8d932339e15d1a8762b929d071c55b96fdb82"
       }
     },
     {
@@ -909,6 +1655,12 @@
       "reason": "Restates `cf-rdid-format`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "cf-rdid-format": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: rdid one lowercase kebab-case segment.",
+        "pin": "cfcdb8d4940161f1065b906ba486f76122b058906d2707fe95ecd0f3c34d092d"
       }
     },
     {
@@ -917,6 +1669,12 @@
       "reason": "Restates `cf-type-field`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "cf-type-field": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: type \"cookbook\" on project cookbook manifests.",
+        "pin": "3e40add84f7b1ddb12a88b9e3b20f466cbd5240a68a2c9ce2531cd38df695a35"
       }
     },
     {
@@ -925,6 +1683,12 @@
       "reason": "Restates `cf-required-project-fields`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "cf-required-project-fields": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: the same nine project fields.",
+        "pin": "f341571e1d3da746cd0d2ebd84642dcb9f33d8a915b8256fc99a21c8e4b58d0c"
       }
     },
     {
@@ -933,6 +1697,12 @@
       "reason": "Restates `cf-dependencies-in-cookr-config`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "cf-dependencies-in-cookr-config": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: no linked cookbook in cookbook.json, kept as dependencies in .cookr.json.",
+        "pin": "710bad30824b518c7125301c5d3ed832dc62e37db424d9bd0da7e321d1c40715"
       }
     },
     {
@@ -941,6 +1711,12 @@
       "reason": "Restates `cf-semver-fields`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "cf-semver-fields": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: version a semver string matching `^\\d+\\.\\d+\\.\\d+$`.",
+        "pin": "91af1cdde23f4995e867dd25d0c91faf9fbf2f78fe87e181c1c9a8c6074cc6df"
       }
     },
     {
@@ -949,6 +1725,12 @@
       "reason": "Restates `cf-structure-present`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "cf-structure-present": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: structure present with a description (the prior applies to every manifest, which includes a project one).",
+        "pin": "e7a82e0c66e4479a56bc710aaeb1993adeccd356302b66d9f92340a1957f482d"
       }
     },
     {
@@ -957,6 +1739,12 @@
       "reason": "Restates `cf-structure-kind`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "cf-structure-kind": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: when present, structure.kind is app, library, plugin or widget.",
+        "pin": "71dc5e9634faade55898796cfc53ca1bc0d1f3c5b32a6914c87c41975cbfded4"
       }
     },
     {
@@ -965,6 +1753,12 @@
       "reason": "Restates `cf-library-tree-is-arrangement`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "cf-library-tree-is-arrangement": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: a library's directory tree is its arrangement of groups and components.",
+        "pin": "cf3a5c1f522d0f21c9c9f06bf553530f4aa455562135e1265f07e11fb12d1bad"
       }
     },
     {
@@ -973,6 +1767,12 @@
       "reason": "Restates `cf-library-tree-mirrors-code`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "cf-library-tree-mirrors-code": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: the SHOULD to mirror the code's arrangement (the why-not escape is the SHOULD's own).",
+        "pin": "ef4d93d0d2909e48bb31c635e66b5391999f90efc2881f3b996491a0abe13b9a"
       }
     },
     {
@@ -981,6 +1781,12 @@
       "reason": "Restates `cf-library-elements-consistent`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "cf-library-elements-consistent": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: structural-elements, when present, does not contradict the tree.",
+        "pin": "ee5a29c318469df2200ec326cacb1d919450b576e1ad518ea0af2f0708521bb9"
       }
     },
     {
@@ -989,6 +1795,12 @@
       "reason": "Restates `cf-spec-paths-valid`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "cf-spec-paths-valid": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: every spec an existing markdown file relative to the cookbook directory.",
+        "pin": "02fbd8f991204d5444e9f2200644b3883a0205da7285b225b14176a5ae6d0213"
       }
     },
     {
@@ -997,6 +1809,12 @@
       "reason": "Restates `cf-source-domains`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "cf-source-domains": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: every source.id an ingredient's or recipe's UUID that resolves in its cookbook's index.json.",
+        "pin": "810b4ed442408329e12896e757b4f8dd23208d9c9e6c5f9496e346a6d6a87a3e"
       }
     },
     {
@@ -1005,6 +1823,12 @@
       "reason": "Restates `cf-code-roots`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "cf-code-roots": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: cookbook.json carries no code block.",
+        "pin": "fa4db8e0f3ff3939a7543e079acc6c44d0986d94b4e6b08207ff59816bc8d7b7"
       }
     },
     {
@@ -1013,6 +1837,12 @@
       "reason": "Restates `cf-code-root-fields`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "cf-code-root-fields": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: each root in .cookr.json names an existing path and a valid platform.",
+        "pin": "14b8bd9a495b64b8285f720e4f90ae93540b0317f6ccc48f4ef861d0581bde40"
       }
     },
     {
@@ -1021,6 +1851,12 @@
       "reason": "Restates `cf-code-root-coverage`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "cf-code-root-coverage": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: every source file under a root is covered by some artifact's implementations.",
+        "pin": "628d4cc48485aea0478ec80965e09c9c6d57e1f57cff697e5cbadcfe4d15049e"
       }
     },
     {
@@ -1029,6 +1865,12 @@
       "reason": "Restates `schema-dialect-2020-12`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "schema-dialect-2020-12": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: the SHOULD to declare the 2020-12 dialect with `$schema` (the why-not escape is the SHOULD's own).",
+        "pin": "ae119c0af0d4f37a93622fcdc7048152a42ff7d10290dd2c40b3d572a5f70dfc"
       }
     },
     {
@@ -1037,6 +1879,12 @@
       "reason": "Restates `schema-required-identity`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "schema-required-identity": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: the schema's top-level required lists format, id and rdid.",
+        "pin": "913a1f56628a4a69f9e9e145878d97b4dae4095a6fa8c58853d292de897d42d2"
       }
     },
     {
@@ -1045,6 +1893,12 @@
       "reason": "Restates `schema-format-const-2`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "schema-format-const-2": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: the schema pins format with \"const\": 2.",
+        "pin": "d406017cfb4b69cc8dd4537f4c12f58e175535fc98c377cc3887e5aa1e176703"
       }
     },
     {
@@ -1053,6 +1907,12 @@
       "reason": "Restates `schema-rdid-pattern`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "schema-rdid-pattern": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: an anchored rdid pattern of a lowercase letter, then lowercase letters, digits and hyphens.",
+        "pin": "ebb5fe384b96999c1fff66e873f481ded7dc21f27d88ded3999e8587ad3743c3"
       }
     },
     {
@@ -1061,24 +1921,30 @@
       "reason": "Restates `schema-version-pattern`, which this run's research returned or replaced; it left with that rule.",
       "routed": {
         "schema-version-pattern": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: version typed as the rule writes it.",
+        "pin": "b79d4aeed138a3e6aad00ca777d6e477ba8b1327500240ab430a04ba0aa76999"
       }
     }
   ],
   "dropped": [],
   "counts": {
     "verbatim": 0,
-    "reworded_judged": 0,
-    "reworded_unjudged": 90,
+    "reworded_judged": 20,
+    "reworded_unjudged": 74,
     "judged_fail": 0,
-    "stale": 0,
+    "stale": 71,
     "obsolete_judged": 0,
     "obsolete_unjudged": 0,
     "returned": 28,
     "replaced": 7,
     "retired": 4,
-    "follows_judged": 0,
-    "follows_unjudged": 24,
+    "follows_judged": 24,
+    "follows_unjudged": 0,
     "dropped_judged": 0,
-    "dropped_unjudged": 0
+    "dropped_unjudged": 3
   }
 }
