@@ -5,20 +5,7 @@
   "copies": [],
   "checked": 395,
   "missing": [],
-  "failures": [
-    {
-      "sentence": "`tmpl-accessibility-options`: `## Accessibility Options` is an Option, Behavior table covering Reduce Motion, Increase Contrast, Differentiate Without Color and, where offered, Dynamic Type",
-      "dropped": "unsupported in part: no claim in research.json gives the Accessibility Options section a table layout (the claims hig-reduce-motion, wcag-animation-interactions, hig-increase-contrast, hig-more-than-color, wcag-use-of-color, hig-dynamic-type, mdn-prefers-reduced-motion, mdn-prefers-contrast speak to which options the component responds to and what each does, not to how the section is laid out), so the Option, Behavior table form is dropped; the four options, Dynamic Type where offered, are kept at SHOULD in tmpl-accessibility-options and its build line, and How to keep the rules still shows the table as one way to write the section",
-      "unjudged": true,
-      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
-    },
-    {
-      "sentence": "**tmpl-accessibility-options**: An `## Accessibility Options` section SHOULD document which accessibility display options the component responds to, in a table of `| Option | Behavior |` with rows for Reduce Motion (fewer automatic and repetitive animations, and motion triggered by interaction can be disabled unless it is essential), Increase Contrast (a higher-contrast color scheme), Differentiate Without Color (information conveyed by more than color alone) and, on Apple platforms that offer it, Dynamic Type (text the person resizes); on the web, Reduce Motion and Increase Contrast are read with the `prefers-reduced-motion` and `prefers-contrast` media features. (claims: apple-reduce-motion, apple-increase-contrast, apple-more-than-color, wcag-use-of-color, apple-dynamic-type, mq5-prefers-reduced-motion, mq5-prefers-contrast, wcag-animation-from-interactions)",
-      "dropped": "unsupported in part: no claim in research.json gives the Accessibility Options section a table layout (the claims hig-reduce-motion, wcag-animation-interactions, hig-increase-contrast, hig-more-than-color, wcag-use-of-color, hig-dynamic-type, mdn-prefers-reduced-motion, mdn-prefers-contrast, the ids research.json holds for the sources the base sentence cited, speak to the options and their meanings, not to the section's layout), so 'in a table of | Option | Behavior |' is dropped; the options, their meanings and the web media features are kept at SHOULD in tmpl-accessibility-options, and How to keep the rules still shows the table as one way to write the section",
-      "unjudged": true,
-      "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
-    }
-  ],
+  "failures": [],
   "obsolete": [],
   "moved": [
     {
@@ -2569,6 +2556,16 @@
       }
     },
     {
+      "sentence": "`tmpl-accessibility-options`: `## Accessibility Options` is an Option, Behavior table covering Reduce Motion, Increase Contrast, Differentiate Without Color and, where offered, Dynamic Type",
+      "reason": "unsupported in part: no claim in research.json gives the Accessibility Options section a table layout (the claims hig-reduce-motion, wcag-animation-interactions, hig-increase-contrast, hig-more-than-color, wcag-use-of-color, hig-dynamic-type, mdn-prefers-reduced-motion, mdn-prefers-contrast speak to which options the component responds to and what each does, not to how the section is laid out), so the Option, Behavior table form is dropped; the four options, Dynamic Type where offered, are kept at SHOULD in tmpl-accessibility-options and its build line, and How to keep the rules still shows the table as one way to write the section",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "None of the named claims (hig-reduce-motion through mdn-prefers-contrast) nor any other research claim gives Accessibility Options a table layout, so the Option, Behavior form is unsupported and, as with tmpl-states-table and tmpl-localization-table, no rule should fix it; the four options with Dynamic Type on Apple platforms stay at SHOULD in tmpl-accessibility-options and its build line.",
+        "pin": "2111991c77f4b9ac8701b1ee0027c05ac6b6036d06c8544f70954d6c5a718e34"
+      }
+    },
+    {
       "sentence": "Every MUST rule was checked against the ingredient, with no exception: `if-applicability`, `if-frontmatter-complete`, `if-type-field`, `if-title-heading`, `if-section-order`, `component-recipe-sections-in-order`, `if-overview`, `if-behavioral-requirements`, `behavioral-requirements-keyword-levels`, `behavioral-requirements-one-style`, `if-appearance`, `if-states`, `if-accessibility`, `accessibility-role`, `accessibility-label`, `accessibility-state-announcements`, `if-test-vectors`, `if-edge-cases`, `if-configuration`, `accessibility-options-include-text-size`, `tmpl-feature-flags-table`, `analytics-event-names-fit-platform-limits`, `if-logging`, `if-platform-notes`, `if-reference-implementations`, `if-design-decisions`, `if-compliance`, `if-change-history`, `released-version-immutable`",
       "reason": "History: it lists the base's MUST rules, a set this run changed (if-applicability, if-type-field, if-logging and if-reference-implementations went back to the team as unsupported; if-frontmatter-complete, if-section-order and component-recipe-sections-in-order became slots; if-title-heading, if-appearance, if-states, if-test-vectors, if-edge-cases, if-configuration, accessibility-options-include-text-size, if-platform-notes, if-design-decisions and if-compliance were rewritten from their contradicting claims). The practice, every MUST rule kept with no exception, is carried by the first line of 'A complete review must establish' with the current list.",
       "judged": {
@@ -3129,6 +3126,16 @@
       }
     },
     {
+      "sentence": "**tmpl-accessibility-options**: An `## Accessibility Options` section SHOULD document which accessibility display options the component responds to, in a table of `| Option | Behavior |` with rows for Reduce Motion (fewer automatic and repetitive animations, and motion triggered by interaction can be disabled unless it is essential), Increase Contrast (a higher-contrast color scheme), Differentiate Without Color (information conveyed by more than color alone) and, on Apple platforms that offer it, Dynamic Type (text the person resizes); on the web, Reduce Motion and Increase Contrast are read with the `prefers-reduced-motion` and `prefers-contrast` media features. (claims: apple-reduce-motion, apple-increase-contrast, apple-more-than-color, wcag-use-of-color, apple-dynamic-type, mq5-prefers-reduced-motion, mq5-prefers-contrast, wcag-animation-from-interactions)",
+      "reason": "unsupported in part: no claim in research.json gives the Accessibility Options section a table layout (the claims hig-reduce-motion, wcag-animation-interactions, hig-increase-contrast, hig-more-than-color, wcag-use-of-color, hig-dynamic-type, mdn-prefers-reduced-motion, mdn-prefers-contrast, the ids research.json holds for the sources the base sentence cited, speak to the options and their meanings, not to the section's layout), so 'in a table of | Option | Behavior |' is dropped; the options, their meanings and the web media features are kept at SHOULD in tmpl-accessibility-options, and How to keep the rules still shows the table as one way to write the section",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Only the `| Option | Behavior |` table form is dropped, and no research claim supports a layout for the section; tmpl-accessibility-options keeps at SHOULD every option with its meaning (motion disableable unless essential, higher-contrast scheme, more than colour, Dynamic Type on Apple platforms) and the web media features, citing the hig-/mdn-/wcag- ids that replace the base's claim ids.",
+        "pin": "da88ad29eae5a12a8ec1b9f4cfb864563acef3cc723357acf68633c53284e738"
+      }
+    },
+    {
       "sentence": "**tmpl-logging-subsystem-category**: Where the `## Logging` section names a subsystem and a category (both optional on Apple's Logger), they SHOULD carry Apple's meaning: the subsystem a large functional area of the app, the category a specific area within it (the template's `{{bundle_id}}` and `ComponentName`). (claims: apple-logger-subsystem-category, apple-logger-optional)",
       "reason": "Its claim that subsystem and category are optional on Apple's Logger rests on Apple's Logger page, which research.json neither lists as a source nor quotes (apple-logger-optional is no claim of it), so research leaves it unsupported (review round 1, references finding). Apple's meaning for subsystem and category, and that other platforms name them differently, is carried by the rule tmpl-logging-subsystem-category and rationale 'Context for log messages' (claims apple-log-subsystem, apple-log-category, apple-log-any-convention).",
       "judged": {
@@ -3162,8 +3169,8 @@
     "retired": 0,
     "follows_judged": 27,
     "follows_unjudged": 0,
-    "dropped_judged": 60,
-    "dropped_unjudged": 2,
+    "dropped_judged": 62,
+    "dropped_unjudged": 0,
     "revised_judged": 11,
     "revised_unjudged": 0
   }
