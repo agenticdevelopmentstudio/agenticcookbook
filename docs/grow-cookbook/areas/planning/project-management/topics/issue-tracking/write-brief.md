@@ -1,7 +1,7 @@
 # Write brief: issue-tracking
 
 Today is 2026-12-07.
-Artifact: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/cookbook/guidelines/planning/project-management/issue-tracking (existing topic, its current text in docs/grow-cookbook/areas/planning/project-management/topics/issue-tracking/current.md)
+Artifact: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/cookbook/guidelines/planning/project-management/issue-tracking (existing topic, its current text in /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/planning/project-management/topics/issue-tracking/current.md)
 Research: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/cookbook/guidelines/planning/project-management/issue-tracking/research/research.md and research.json. Write
 from these alone: not from the current text, the devteam's text or memory.
 Second check: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/planning/project-management/topics/issue-tracking/second-check.md (its corrections are below).
@@ -198,38 +198,8 @@ Two or more rules of this guideline that require the same practice are written a
 
 none
 
-## Round 1 findings
+## From task-breakdown's review
 
-Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+R1.2 (task-breakdown review round 1; ruled `routed` in round 2, after issue-tracking's review round 2 passed):
 
-- R1.1: `rules.md`, **assign-higher-severity-when-unsure**: the rule's text goes beyond the claim it cites. It says an issue "that falls between two severity levels, or meets the description of several, SHOULD be given the higher one". The second check refuted `higher-severity-when-unsure` in part (trust 52 -> 32). Its basis says GitLab's text covers only an issue that "seems to fall between two severity labels". No text covers an issue that "meets several" levels, so that half of the rule follows from no supported claim. The SHOULD strength is right, because a refuted claim cannot carry MUST and this rule is not MUST. This is the only rule that carries the refuted part. The how-to step 4, the build-bar line, the review bar, the reviewer focus and the rationale all say only "between two". Fix: delete ", or meets the description of several," so the rule reads "An issue that falls between two severity levels SHOULD be given the higher one. (claim: higher-severity-when-unsure)".
-- R1.2: `rules.md`, **communicate-resolution-to-stakeholders** against **close-duplicates-linking-canonical** and **close-unplanned-work-definitively**: two separate rules state the same practice at different strengths. There are two instances:
-    1. Telling the reporter about a duplicate. **close-duplicates-linking-canonical** requires at SHOULD that a duplicate be closed "and its reporter told". **communicate-resolution-to-stakeholders** says at MAY that the person who raised an issue may be told "which issue it duplicates". Both rest on the same Kubernetes quote ("If a duplicate is found, let the issue reporter know, reference the original issue, and close the duplicate"), which `close-duplicates-link-canonical` and `tell-reporter-the-outcome` both cite.
-    2. Explaining a decline. **close-unplanned-work-definitively** requires at SHOULD that work the team will not do be closed "with an explanation". **communicate-resolution-to-stakeholders** says at MAY that the reporter may be told "why it was declined".
-    As written, a reader gets SHOULD and MAY for the same act. Under criterion 5 the narrower carve-out binds, so the duplicate rule and the not-planned rule hold at SHOULD. Fix: remove "including why it was declined or which issue it duplicates" from **communicate-resolution-to-stakeholders**, so it covers only the general notice of how an issue was resolved, or state there that duplicates and declined work are covered at SHOULD by those two rules. Keep the citation `(claims: tell-reporter-the-outcome, only-opener-closes)`, and check that its build-bar line still matches.
-
-## Round 2 findings
-
-Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
-
-none
-
-## Lossless failure after round 2
-
-Nothing the topic held may be lost. Restore each sentence below in the draft, or dispute it in disputes.md; the next review rules on each.
-
-When carrying a lost sentence into a rule, every word added to the rule must be covered by a claim the rule cites (add the claim to its citations, at the strength the claims allow); a lost sentence no cited claim can cover is disputed in disputes.md instead of added uncovered.
-
-- L2.1: Lossless failure: "Severity and priority are separate fields, severity follows a defined scale judged by impact, and it was set by an assessor rather than the reporter.": judged fail by independent judge (opus): Says more than define-issue-severity-levels' prior quote: 'severity and priority are separate fields' and 'set by an assessor rather than the reporter' are not in it; they are carried by severity-kept-apart-from-priority, severity-set-by-assessor-not-reporter and the review bar's second bullet.
-- L2.2: Lossless failure: "Every new issue reviewed was triaged within the stated time by a named triager or rotation, was marked as awaiting triage until then, and has exactly one owner.": judged fail by independent judge (opus): Says more than triage-new-issues-promptly's prior quote: 'by a named triager or rotation' and 'has exactly one owner' are not in it; they are carried by triage-has-a-named-owner, every-issue-has-one-owner and the review bar's third bullet.
-- L2.3: Lossless failure: "Every critical issue reviewed got immediate attention and a notice beyond the triage queue, and was owned within the stated time or escalated.": judged fail by independent judge (opus): Says more than critical-issue-owned-or-escalated's prior quote: 'got immediate attention and a notice beyond the triage queue' is not in it; escalate-critical-issues and the review bar's fourth bullet carry immediate attention and raising beyond the assignee.
-- L2.4: Lossless failure: "A critical issue gets an owner within the project's stated time, or is escalated by the documented path.": judged fail by independent judge (opus): Says more than critical-issue-owned-or-escalated's prior quote: escalation 'by the documented path' is not in it; it is carried by escalation-path-documented and step 5 of triaging-a-new-issue.
-- L2.5: Lossless failure: "One field standing for both severity and priority, or a severity scale with undefined levels, or levels judged by something other than impact, such as being a regression.": judged fail by independent judge (opus): Says more than define-issue-severity-levels' prior quote: 'one field standing for both severity and priority' is not in it; it is carried by severity-kept-apart-from-priority and the review focus's fifth bullet.
-- L2.6: Lossless failure: "New issues that no named person or rotation triages, untriaged issues that look the same as triaged ones, or issues left untriaged past the stated time.": judged fail by independent judge (opus): Says more than triage-new-issues-promptly's prior quote: 'new issues that no named person or rotation triages' is not in it; it is carried by triage-has-a-named-owner and the review focus's seventh bullet.
-- L2.7: Lossless failure: "An issue with no owner or more than one, or a critical issue left without an owner past the stated time and not escalated.": judged fail by independent judge (opus): Says more than critical-issue-owned-or-escalated's prior quote: 'an issue with no owner or more than one' (every issue, not only critical) is not in it; it is carried by every-issue-has-one-owner and the review focus's eighth bullet.
-
-## Round 3 findings
-
-Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
-
-none
+- Sibling `issue-tracking` (routed there, criteria 7): its rule **every-issue-has-one-owner** ("Each issue SHOULD be assigned to exactly one person at all times until it is closed", claim `issue-has-one-owner`, a Spolsky quote about bugs) contradicts this guideline's **defer-assignment-until-work-starts** and its how-to step 6 ("A task still waiting in the backlog has no assignee yet") for any task tracked as an issue, as this guideline's own GitHub sub-issue and Linear examples are; task-breakdown's research contradicted the very practice of assigning every todo up front. Cookbook-compliance `must-not-contradict-applicable-guidelines` / `must-satisfy-all-applicable-guidelines-together`. Fix (in issue-tracking): narrow **every-issue-has-one-owner** to what its claim supports, a defect or bug report, or carve out a backlog task not yet started, linking to [adc.guideline.planning.project-management.task-breakdown](cookbook:f264cc0b-45d3-4593-a437-7371610c5a8a); task-breakdown's text needs no change for this one.
