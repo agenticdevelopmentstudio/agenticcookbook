@@ -1,0 +1,1120 @@
+{
+  "folder": "/Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/cookbook/guidelines/planning/project-management/issue-tracking",
+  "base": "f7736c6943a7d03f4426f4cf02638d12b705ddf8",
+  "draft": true,
+  "copies": [],
+  "checked": 164,
+  "missing": [],
+  "failures": [
+    {
+      "sentence": "`issue-records-minimum-fields`: every issue record carries its identifier, description, impact, owner, status and next steps or target date, and every defect gives steps to reproduce, expected and actual results.",
+      "dropped": "unsupported in part: prince2-issue-register gives the identifier, description, status, owner, decisions and actions, and no claim gives an impact summary or a target date; the practice, as supported, is kept in issue-records-minimum-fields",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: prince2-issue-register gives identifier, status, decisions and actions, and no claim makes an impact summary or target date a minimum record field; the supported fields and the defect's three parts are kept in the build bar.",
+        "pin": "a855bacb44e90088add9a3026b3515642cead5839045dfa37e76491dfff498ee"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "`link-issues-to-findings`: an issue raised by a specialist finding links to that finding.",
+      "dropped": "no claim covers specialist findings (its only basis was the prior claim link-issues-to-findings-prior); references-between-records supports linking an issue to related records, kept in link-issues-to-related-records",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim covers specialist findings; references-between-records supports linking an issue to the records that raised it, which link-issues-to-related-records carries and which covers a finding that raised an issue.",
+        "pin": "1b106e46e679313443e1950402173885a7ebe520ed0ad359862b22a732f7c22b"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "`identify-assess-severity-and-triage`: every new issue is categorized, assessed for severity by impact, prioritized and decided on.",
+      "dropped": "'decided on' is unsupported (triage-identifies-categorizes-prioritizes says triaged issues are actioned) and severity applies to defects only (task-may-have-no-severity); the supported practice is kept in identify-assess-severity-and-triage",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: task-may-have-no-severity limits severity to defects, and the rest is kept: categorizing and prioritizing in identify-assess-severity-and-triage, who works it in every-issue-has-one-owner, whether in close-unplanned-work-definitively.",
+        "pin": "490b759d00a2ad265bdc475201a86dbda3edd6a15f328925cab232f83aca10e3"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "`every-issue-has-one-owner`: every triaged issue has exactly one owner until it closes.",
+      "to": [
+        "a-build-must-establish",
+        "triaging-a-new-issue"
+      ],
+      "revised": "issue-has-one-owner states the one-owner practice for bugs (Spolsky: every bug needs to be assigned to exactly one person at all times, until it is closed), so the carrier now requires one owner of a defect, not of every issue; a backlog task not yet started is left to task-breakdown; issue-has-one-owner also holds the owner at all times until close, not only from triage",
+      "unjudged": true,
+      "reason": "revised, and no judged pass (a revision passes only judged, draft or not)"
+    },
+    {
+      "sentence": "`escalate-critical-issues`: every critical issue gets immediate attention and a notice beyond the triage queue.",
+      "dropped": "critical-notifies-beyond-assignee raises the issue beyond its assignee, not beyond a triage queue; kept in escalate-critical-issues",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: critical-notifies-beyond-assignee raises the issue beyond its assignee to release management or managers; escalate-critical-issues keeps immediate attention and that wider notice.",
+        "pin": "f76a94f99f565a2d0db105ca8faaddc5a56961f40d493d206e693a5acaa7ca3e"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "`escalate-unresolved-after-time-limit`: every issue unresolved past the agreed time is escalated by the agreed procedure.",
+      "dropped": "open-severe-issues-reviewed-past-limit covers severe issues only and allows review by management or a justification, not escalation of every issue; kept in escalate-unresolved-after-time-limit",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: escalate-unresolved-after-time is no claim and open-severe-issues-reviewed-past-limit covers severe issues with review or justification; no claim supports escalating every unresolved issue.",
+        "pin": "9efce09141d6f7807e00bf0bcb122f9859251e6046567f7c8f24e016d60b4630"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "`verify-resolution-before-close`: every fix is confirmed by the reporter, a named verifier or a test before its issue closes.",
+      "dropped": "'a test' is unsupported: verify-resolution and only-opener-closes name a person, the reporter or a named verifier; kept in verify-resolution-before-close",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: verify-resolution and only-opener-closes name a person (reporter or verifier) and no claim names a test; the person-based confirmation is kept.",
+        "pin": "24d2be8fc3d5345aa96f813fbb833dd6d8bf93d9293abb055c4d59243d66587c"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "`communicate-resolution-to-stakeholders`: where the project tells stakeholders, each resolution is communicated to them.",
+      "dropped": "tell-reporter-the-outcome supports telling the person who raised the issue, not stakeholders at large; kept in communicate-resolution-to-stakeholders",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: tell-reporter-the-outcome supports telling the person who raised the issue, not stakeholders at large; that is kept in communicate-resolution-to-stakeholders.",
+        "pin": "2df58b35578ebfff098e145235e15ca774a93878d8b3c67f68e762afedf5cf7e"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Every new issue reviewed was triaged within the stated time by a named triager or rotation, was marked as awaiting triage until then, and has exactly one owner.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "follows": "triage-new-issues-promptly",
+      "routed": {
+        "triage-new-issues-promptly": "returned"
+      },
+      "revised": "issue-has-one-owner states the one-owner practice for bugs (Spolsky: every bug needs to be assigned to exactly one person at all times, until it is closed), so the carrier now requires one owner of a defect, not of every issue; a backlog task not yet started is left to task-breakdown",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: the review bar keeps triage within the stated time (triage-time-limit) by a named triager or rotation, the awaiting-triage mark and exactly one owner.",
+        "pin": "24369108f6a7be19ba322fb0ea154fcdbbd7c9fedd9f8db6236838b0b46cdbfa"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "revised, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a revision passes only judged, draft or not)"
+    },
+    {
+      "sentence": "The escalation process is written down, and every issue unresolved past the agreed time was escalated by it.",
+      "dropped": "open-severe-issues-reviewed-past-limit covers severe issues and allows review or justification, not escalation of every unresolved issue; the review bar follows escalate-unresolved-after-time-limit",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim supports escalating every unresolved issue; the written escalation process stays in the review bar and severe issues past the point are reviewed or justified.",
+        "pin": "1532297a02ea45d7734c50b627e4be37569653f7cad693bfb1a4912a2b004ad7"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Confirm the fix, by the reporter, a named verifier or a test, as the project has chosen.",
+      "dropped": "'a test' is unsupported: verify-resolution and only-opener-closes name the reporter or a named verifier; the how-to step now names those",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim supports a test as the confirmer; closing-an-issue step 1 keeps confirmation by the reporter or a named verifier.",
+        "pin": "b2d1ecb96ece75d3e0e94504e7b1bee6296111dbe73a1f53c8663508bb3fdc16"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Tell its stakeholders how it was resolved, where the project does so.",
+      "dropped": "tell-reporter-the-outcome supports telling the person who raised the issue, not stakeholders; the how-to step now says so",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: tell-reporter-the-outcome covers the person who raised the issue, not stakeholders; closing-an-issue step 4 tells the reporter where the project does so.",
+        "pin": "cbf7c6dd290f943eb652b5a377386d9e0d952f9a38f7e2e3e4c16e54e4e74092"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "A severity scale, here Mozilla's, which levels by impact, breadth, data loss and workaround (Atlassian uses three levels, Critical, Major and Minor; the scale a project adopts is its own choice):",
+      "dropped": "Atlassian's three levels are in no claim (severity-levels-defined gives Mozilla's and GitLab's scales) and that Atlassian page is not among research.json's sources",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim gives Atlassian's three levels and the Atlassian triage page is not among research.json's sources; the Mozilla scale and 'the scale is the project's own' are kept in examples.",
+        "pin": "28ffefe9ac07bb3abb5157a19e901a0ec20a14f99f0bd3b93ea0e59b2abac190"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Keep every project issue in one tracker and triage each new one promptly: a named triager gives it one owner and assesses its severity by impact, apart from its priority.",
+      "to": [
+        "intro",
+        "every-issue-has-one-owner"
+      ],
+      "revised": "issue-has-one-owner supports one owner for a defect (a bug) and triage-sets-severity-on-every-defect with task-may-have-no-severity a severity for a defect, so the intro now has the triager give a defect one owner",
+      "unjudged": true,
+      "reason": "revised, and no judged pass (a revision passes only judged, draft or not)"
+    },
+    {
+      "sentence": "The rule `link-issues-to-findings`, kept as the owner's text, uses its own term: a *specialist finding* is a finding reported by a specialist reviewer, one of a team of reviewers that each check one subject, such as security or accessibility.",
+      "dropped": "the guideline's own history: the term served only link-issues-to-findings, now link-issues-to-related-records, which cites references-between-records for related records in general",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Guideline's own history: the term served only the owner-text rule link-issues-to-findings, now aliased to link-issues-to-related-records.",
+        "pin": "ad22dddb9c41e7dc7c10b24f0d9098c8bbb2fbe92ee5545f90c79c6dff77d29a"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Triage is the regular step that identifies, categorizes and prioritizes new issues and decides who works them; Atlassian, Kubernetes and Chromium describe it the same way, and Mozilla, Linear and Chromium all give it an explicit owner, often a rotation.",
+      "dropped": "Chromium and the Atlassian bug-triage page are not among research.json's sources; the rationale is rewritten from triage-identifies-categorizes-prioritizes and triage-has-named-owner",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Chromium and Atlassian's bug-triage page are not among research.json's sources; the rationale keeps triage's definition and named owner from triage-identifies-categorizes-prioritizes and triage-has-named-owner.",
+        "pin": "37bc43af56c2e9d1db363f4e4256a6a6ddc1dcdc10ab178cffdd5cc05e477e03"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Mozilla and Atlassian each split a single priority field in two because one field conflated impact with scheduling.",
+      "dropped": "the Atlassian realigning blog is not among research.json's sources and no claim states that split; the rationale now rests on severity-separate-from-priority and jira-priority-conflates-severity",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the Atlassian blog is not among the sources and no claim states the split; the conflation reason stays in severity-kept-apart-from-priority and the rationale.",
+        "pin": "65e28270d18509ca0cfab9ab0c19eabf415ab9ef7fb7a5b2a23ea333ae7b3f2a"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "The trackers differ: Bugzilla and Google Issue Tracker carry both fields, Jira ships only priority with descriptions that read as severity, GitHub ships neither by default (teams add them as labels or a project field), and Linear has a fixed five-level priority and no severity.",
+      "dropped": "no claim states that GitHub ships neither field or that Linear has no severity; only jira-priority-conflates-severity and severity-separate-from-priority apply, and the rationale now rests on them",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim says GitHub ships neither field or Linear has no severity; Bugzilla, Google and Jira's fields stay in the rationale from severity-separate-from-priority and jira-priority-conflates-severity.",
+        "pin": "eab14b65617728a054ced2606ad0bca5f76e11bbe8dc806446d7b35bfb2f0d94"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Mozilla's four levels and Atlassian's three share the same criteria (data loss, breadth of impact and whether a workaround exists), which is why the rules ask for a defined scale but leave the scale to the project.",
+      "dropped": "Atlassian's three levels are in no claim (severity-levels-defined gives Mozilla's and GitLab's scales); the rationale is rewritten from severity-levels-defined",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim gives Atlassian's three levels; the rationale now draws the shared criteria from severity-levels-defined (Mozilla and GitLab).",
+        "pin": "9b0be011487e4f5cccdb0b53c78f4cf21a78c61fa9abd7161459104121428195"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "A peer-reviewed study finds that people filing issues inflate their priority, and Mozilla says severity should not be set by people filing bugs.",
+      "dropped": "research.json limitations: no source was found for filers inflating their priority, and the openalex study is not among the sources; severity-set-by-assessor supports the practice, kept",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: research.json limitations state no source was found for filers inflating priority and the study is not among the sources; Mozilla's 'not set by filers' stays in the rationale.",
+        "pin": "6e8f144d517a5d54f44d771ae41cad57b6d770810ecf8a6f9d701a6264cc9ed7"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Mozilla, Kubernetes, Chromium and Google all give the most severe issues immediate attention, and Mozilla and Linear raise a notice beyond the triage queue: Mozilla notifies Release Management and the component's triage owner of S1 and S2 bugs, and Linear sends the assignee an urgent notice.",
+      "dropped": "Chromium is not among research.json's sources and critical-notifies-beyond-assignee gives Mozilla and GitLab, not Linear; the rationale is rewritten from escalate-critical-full-attention and critical-notifies-beyond-assignee",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Chromium is not among the sources, and escalate-critical-full-attention and critical-notifies-beyond-assignee give Mozilla, Kubernetes and GitLab, not Google or Linear; the rationale is rewritten from them.",
+        "pin": "3d6150cdecd5d8ced428d3eb7f3ee4f9a43d8c48f726b8773a1500bdb8097081"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "The CDC's issue-management guidance, which quotes the PMBOK Guide, asks for a documented escalation process and escalation of issues left unresolved too long; Linear ties deadlines to priority.",
+      "dropped": "research.json limitations: PMBOK could not be read (403), and the CDC newsletter is not among the sources; the escalation rationale rests on escalation-procedure-documented and open-severe-issues-reviewed-past-limit",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: limitations record PMBOK as unreadable (403) and the CDC newsletter is not among the sources; Linear tying limits to priority stays in the rationale.",
+        "pin": "589d5d1064de86c2aafa3cee3fe63f679d5e415ae1862c2b875b2479e0039829"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Jira, GitHub, Google Issue Tracker and FogBugz all record why an issue closed from a fixed set of reasons, and in Jira an issue with no resolution reads as Unresolved.",
+      "dropped": "FogBugz is in no claim (resolution-reason-from-fixed-set gives Jira, GitHub and Google Issue Tracker); the rationale is rewritten from resolution-reason-from-fixed-set and jira-resolution-field-unresolved",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: resolution-reason-from-fixed-set gives Jira, GitHub and Google, not FogBugz; the rest stays in the rationale.",
+        "pin": "aa58a32477e0f44b9cf7c583dc715e5941fdaf7af2bf58e725dcf3092dfb22e3"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Spolsky's rule is that only the person who opened a bug closes it; Jira and Google use a verifier and Atlassian a test, so the rules name all three and leave the choice to the project.",
+      "dropped": "'a test' is unsupported (verify-resolution and only-opener-closes name a person) and the Atlassian page is not among the sources; the rationale is rewritten from those claims",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim supports a test or Jira's verifier and the Atlassian page is not among the sources; the rationale keeps Spolsky, Google's Verifier and Bugzilla's QA Contact.",
+        "pin": "9ec84b62af090ccc90d45d36d3f182ed9c7483584c85b87982faeefb1455ad7c"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Kubernetes, Linear, GitHub and Google all close a duplicate against its original.",
+      "dropped": "Google is in neither close-duplicates-link-canonical nor tracker-duplicate-closes-to-original; the rationale is rewritten from those claims",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: neither duplicate claim cites Google; the rationale keeps the sources those claims give.",
+        "pin": "f1b85d5ab1ea1df81541b69091fb98083b3a879c282677277ac6b1ead68f1aca"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Several rules rest on one source: the severity-change comment (Mozilla), the escalation process, keeping closed issues and communicating resolutions (the CDC newsletter, from 2012), and the defect report's three parts (Spolsky).",
+      "dropped": "the guideline's own history: the CDC newsletter and the single-source notes it lists are no longer in research.json's sources, and every rule now cites its own claims",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Guideline's own history: an evidence note about the earlier source set (the CDC newsletter is not among the sources); the rationale now has its own single-source note.",
+        "pin": "45c414d3ff2c804dcae50ca80808bdfd3e4097284b6e2b10a50146fcb5608822"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "PMBOK, ITIL 4 and ISO 21502 are paywalled, so PMBOK is known here through the CDC newsletter and ITIL's known error through Atlassian.",
+      "dropped": "research.json limitations name PMBOK (403) and ISO 21502 (unreachable) as unread, no claim cites them, and the CDC newsletter is not among the sources",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: limitations record PMBOK (403) and ISO 21502 as unreadable and the CDC newsletter is not among the sources; ITIL through Atlassian stays in the rationale.",
+        "pin": "6a015970b1c5131ba41aadeccc52a1b565ea2d967e365929275249a3c3e20da2"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Two rules are kept in their earlier wording for the owner to decide.",
+      "dropped": "the guideline's own history: the research routed both owner-text rules (issue-has-severity-and-status replaced, link-issues-to-findings renamed to link-issues-to-related-records)",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Guideline's own history: both owner-text rules were routed by the research (one replaced, one aliased).",
+        "pin": "8499e9895c6a3bbf9a22f9e0140cee9a98541841dc56292121f2eb41f2dd2e56"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "No source covers linking issues to specialist findings: trackers link an issue to related issues, pull requests, incidents and changes, which is the general linking convention of [adc.guideline.planning.project-management.project-record-linking](cookbook:23e55c7c-c16e-40d1-88a0-4b51148d2660). \"Every issue has severity and status\" is contradicted as worded: status holds for every issue, but severity holds for defects, and GitHub, Jira and Linear ship no severity field.",
+      "dropped": "the guideline's own history, superseded by the research verdicts: references-between-records now supports linking related records, and issue-has-severity-and-status was replaced by defect-has-severity-every-issue-has-status (task-may-have-no-severity)",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Guideline's own history, superseded: references-between-records now backs linking related records, and the severity contradiction is settled by defect-has-severity-every-issue-has-status.",
+        "pin": "ef18dd979c0ab243bed98dcf387ded9eb0750853bc96e0d6cfbcef00065a5fa2"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Which severity scale to adopt, whether tasks and enhancements carry a severity, the escalation time limit and its target, who confirms a fix, and whether priority is required are open for the owner.",
+      "dropped": "the guideline's own history: research.json's open_questions is empty, and the four slots plus task-may-have-no-severity and verify-resolution settle these questions",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Guideline's own history: research.json open_questions is empty and the slots, task-may-have-no-severity and verify-resolution settle these questions.",
+        "pin": "4bc3707d097fad407e4e9a937bfab4b99ab578077d82e92bdd1db0a4fd04e4b8"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Atlassian, [Bug triage: A guide to efficient bug management](https://www.atlassian.com/agile/software-development/bug-triage), [Realigning priority categorization in our public bug repository](https://www.atlassian.com/blog/development/realigning-priority-categorization-public-bug-repository) and [Problem management process](https://www.atlassian.com/itsm/problem-management/process)",
+      "dropped": "its source is no longer among research.json's sources; the research's own sources replace this reference list",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: none of these three Atlassian pages is among research.json's sources; a reference line states no practice.",
+        "pin": "a061a94eae74cad1a17995fc488b71bdb615025e94e79a45ff07815f290878c9"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Atlassian, [What are work item statuses, priorities, and resolutions?](https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-statuses-priorities-and-resolutions/), [Configuring statuses, resolutions, and priorities](https://confluence.atlassian.com/servicedeskcloud/configuring-statuses-resolutions-and-priorities-1097176115.html) and [Reference work items in your development spaces](https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/)",
+      "dropped": "Configuring statuses, resolutions, and priorities (confluence.atlassian.com) is not among research.json's sources; the references part is rebuilt from research.json's sources, which keep this line's other pages",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the confluence 'Configuring statuses' page is not among the sources; the line's other two pages stay in references.",
+        "pin": "14cb5baceaf9212f1cb459fcfd694b3ceb1683a95f9186cb0b1bf0366fe3f2a3"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Kubernetes, [Issue Triage Guidelines](https://raw.githubusercontent.com/kubernetes/community/master/contributors/guide/issue-triage.md)",
+      "dropped": "this raw.githubusercontent.com URL is not among research.json's sources, which read the same guide at kubernetes.dev/docs/guide/issue-triage; the references part is rebuilt from those sources",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the raw.githubusercontent URL is not among the sources; the same guide stays in references at kubernetes.dev.",
+        "pin": "abf3c8413aa7fba6afdcd2f25fb92dace5712962f86a622f1071db686ef2f0a2"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "The Chromium Projects, [Triage Best Practices](https://www.chromium.org/for-testers/bug-reporting-guidelines/triage-best-practices/)",
+      "dropped": "its source is no longer among research.json's sources; the research's own sources replace this reference list",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Chromium's page is not among research.json's sources.",
+        "pin": "eec5f191a724eae69f75483a9b61b22815e0ccd9f2d9e02b5b4a817928caf91d"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Mozilla, [Triage for Bugzilla](https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html), [Defect Severity](https://firefox-source-docs.mozilla.org/bug-mgmt/guides/severity.html), [BMO/UserGuide/BugFields](https://wiki.mozilla.org/BMO/UserGuide/BugFields) and Emma Humphries, [Changes to the Firefox Bug Triage Process](https://groups.google.com/g/mozilla.tools.bmo/c/uAZpsT_vd64)",
+      "dropped": "Emma Humphries' groups.google.com post is not among research.json's sources; the references part is rebuilt from research.json's sources, which keep this line's other pages",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Emma Humphries' post is not among the sources; the Mozilla pages stay in references.",
+        "pin": "acc26ab563d9778e657ecaf19e4991468d3d3ba8f2f7505ca5be0bf7542d234c"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Linear, [Triage](https://linear.app/docs/triage), [How to manage unplanned work](https://linear.app/docs/triage-manage-unplanned-work) and [Issue properties](https://linear.app/docs/issue-property)",
+      "dropped": "How to manage unplanned work (linear.app/docs/triage-manage-unplanned-work) is not among research.json's sources; the references part is rebuilt from research.json's sources, which keep this line's other pages",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Linear's unplanned-work page is not among the sources; Triage and Issue properties stay in references.",
+        "pin": "ac964c4314e3523cdfcbf1b7f8fb380aa2bb2a519c76089225da93f6868c59f2"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "GitHub, [Closing an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/administering-issues/closing-an-issue), [Linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue), [About issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues), [Managing labels](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels), [Best practices for Projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects) and [REST API endpoints for issues](https://docs.github.com/en/rest/issues/issues)",
+      "dropped": "Managing labels, Best practices for Projects and REST API endpoints for issues are not among research.json's sources; the references part is rebuilt from research.json's sources, which keep this line's other pages",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Managing labels, Best practices for Projects and the REST API page are not among the sources; the other GitHub pages stay in references.",
+        "pin": "ea328d7fb8d1fdbd43d20e5ae037f9b82d6ed8e12ebde286841bdad02911b156"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Daniel Vitek, U.S.",
+      "dropped": "split by the sentence splitter from the CDC reference line; the CDC newsletter is not among research.json's sources",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: a fragment of the CDC reference line, and the CDC newsletter is not among the sources.",
+        "pin": "f10df06fb7082e1219564440da00cdb2e836938f3de9aa4c68b2595620928b37"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "CDC, [Issues Management (CDC Unified Process Project Management Newsletter)](https://stacks.cdc.gov/view/cdc/78626/cdc_78626_DS1.pdf)",
+      "dropped": "its source is no longer among research.json's sources; the research's own sources replace this reference list",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the CDC newsletter is not among research.json's sources.",
+        "pin": "86acb1668e08813a68bf912dc169421b4db00473100a32b62b41784270490e10"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Brad Bigelow, PeopleCert, [PRINCE2 7 Issues: not every issue equals a change](https://www.peoplecert.org/news-and-announcements/prince2-7-issues)",
+      "dropped": "its source is no longer among research.json's sources; the research's own sources replace this reference list",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the PeopleCert PRINCE2 7 article is not among research.json's sources (PRINCE2 is read through prince2.wiki).",
+        "pin": "3ca4e298aec27c39191e630e9d593c4c1b88ef1a70a87826ad48ccc584a0875c"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Gavidia-Calderon, Sarro, Harman and Barr, [The Assessor's Dilemma: Improving Bug Repair via Empirical Game Theory](https://api.openalex.org/works/doi:10.1109/tse.2019.2944608) (abstract)",
+      "dropped": "its source is no longer among research.json's sources; the research's own sources replace this reference list",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the Gavidia-Calderon study is not among the sources and limitations say no source supports the inflation reason.",
+        "pin": "dc3a7984904bea12ef3ba8e88bae3a774e9220f5f9a646e1af645cbf43e3ca7f"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "**one-tracker-everyone-uses**: Every project, whatever its size, SHOULD keep its issues in one tracker or issue log that everyone on the team uses, with filing kept light enough that people do not go around it. (claims: bug-database-everyone-uses, pmbok-issue-log)",
+      "dropped": "narrowed by the research: pmbok-issue-log is no claim (research.json limitations: PMBOK could not be read, 403); bug-database-everyone-uses and prince2-issue-register support the practice, kept in one-tracker-everyone-uses without 'whatever its size'",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: pmbok-issue-log is no claim (PMBOK unreadable), and bug-database-everyone-uses scopes the practice beyond a weekend project; the rest is kept at SHOULD in one-tracker-everyone-uses.",
+        "pin": "01dc31bcafa5dad891b651ba404296897ca04473821f77f1e5048ba73aad962e"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "**issue-covers-more-than-defects**: The tracker MAY hold as an issue anything that could affect the project, not only a defect: a problem, a concern, an opportunity, a request for change, something off-specification or a matter not yet settled, raised by any stakeholder. (claims: prince2-issue-broad, pmbok-issue-log)",
+      "dropped": "narrowed by the research: pmbok-issue-log is no claim (research.json limitations: PMBOK could not be read, 403); prince2-issue-broad and issue-tracks-more-than-bugs support the practice, kept in issue-covers-more-than-defects without 'a matter not yet settled'",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: pmbok-issue-log is no claim (PMBOK unreadable); the broad scope is kept at MAY in issue-covers-more-than-defects, whose 'anything the team needs to discuss' and 'anyone at any time' cover the rest.",
+        "pin": "54c28f4fe266d98429ece88ce4f1077c543ab1cd23e2da4da2bcb24e93c525e7"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "**issue-records-minimum-fields**: An issue record SHOULD carry at least a unique identifier, a description, a summary of its impact, its owner, its current status and its next steps or target date, and a defect's description SHOULD give the steps to reproduce it, what was expected and what was seen instead. (claims: issue-log-minimum-fields, spolsky-three-things)",
+      "dropped": "unsupported in part: issue-log-minimum-fields is no claim, and prince2-issue-register gives no impact summary or target date; the supported fields are kept in issue-records-minimum-fields",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: issue-log-minimum-fields is no claim and no claim gives an impact summary or target date as minimum fields; the supported fields and the defect's three parts are kept at SHOULD.",
+        "pin": "9a35c15184ba6477d0e53d843c58d9ee1fcb637a0b84dc34be89e51e402c32eb"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "**link-issues-to-findings**: A team SHOULD do this: link issues to specialist findings when applicable (claim: link-issues-to-findings-prior)",
+      "dropped": "its only basis was the prior claim link-issues-to-findings-prior; references-between-records supports linking related records, kept in link-issues-to-related-records",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: link-issues-to-findings-prior was the only basis; references-between-records backs link-issues-to-related-records at SHOULD, which covers the record that raised an issue.",
+        "pin": "b27e0f6a73a8e9764f05668b0375f98d32b5027ecfe3b68bc8eb4823c6b4ef73"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "**identify-assess-severity-and-triage**: Each new issue SHOULD be triaged: identified, categorized by kind and owning area, assessed for severity by its impact, prioritized, and decided on whether, when and by whom it is worked. (claims: triage-identifies-categorizes-prioritizes, severity-describes-impact, triage-sets-severity-on-every-defect, linear-triage-inbox)",
+      "dropped": "'decided on' and linear-triage-inbox are unsupported (no such claim; triage-identifies-categorizes-prioritizes), and severity applies to defects only (task-may-have-no-severity); kept in identify-assess-severity-and-triage",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: linear-triage-inbox is no claim and task-may-have-no-severity limits severity to defects; categorizing, prioritizing and actioning stay in identify-assess-severity-and-triage, who works it in every-issue-has-one-owner.",
+        "pin": "19777935bbc0abafd93a231305043ecff62fb83da024e7c16ca3ca50be3f716c"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "**every-issue-has-one-owner**: Each issue SHOULD be assigned to exactly one owner once it is triaged, and stay owned by one person until it is closed. (claim: issue-has-one-owner)",
+      "to": [
+        "every-issue-has-one-owner",
+        "triaging-a-new-issue",
+        "a-build-must-establish"
+      ],
+      "revised": "issue-has-one-owner states the one-owner practice for bugs (Spolsky: every bug needs to be assigned to exactly one person at all times, until it is closed), so the carrier now requires one owner of a defect, not of every issue; a backlog task not yet started is left to task-breakdown; issue-has-one-owner also holds the owner at all times until close, not only from triage",
+      "unjudged": true,
+      "reason": "revised, and no judged pass (a revision passes only judged, draft or not)"
+    },
+    {
+      "sentence": "**severity-set-by-assessor-not-reporter**: An issue's severity SHOULD be set by those who assess the issue, not by the person who filed it, because people filing issues inflate the priority of their own. (claim: priority-inflation)",
+      "dropped": "research.json limitations: no source was found for the inflation reason (priority-inflation is no claim); severity-set-by-assessor supports the practice, kept in severity-set-by-assessor-not-reporter",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: limitations state no source supports the inflation reason; the practice is kept at SHOULD in severity-set-by-assessor-not-reporter.",
+        "pin": "2289b25ee6bfe47695cececb5e741c8334ae47f73c3682e27f3ce3f063eb07dd"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "**escalate-critical-issues**: An issue at the most severe level SHOULD get the immediate attention of anyone who can reasonably help, and a notice beyond the triage queue, as Mozilla notifies Release Management of its S1 and S2 bugs. (claims: escalate-critical-full-attention, critical-notifies-beyond-assignee)",
+      "dropped": "critical-notifies-beyond-assignee raises the issue beyond its assignee, not a triage queue; kept in escalate-critical-issues",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: critical-notifies-beyond-assignee raises the issue beyond the assignee; escalate-critical-issues keeps immediate attention, the wider notice and the Mozilla example at SHOULD.",
+        "pin": "2807e6e96f2187bc192645b0b9282bd4008812eabcb5262688fcf262d00143b8"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "**escalate-unresolved-after-time-limit**: An issue that stays unresolved past an agreed time, which trackers tie to its priority, SHOULD be escalated by the agreed escalation procedure. (claim: escalate-unresolved-after-time)",
+      "dropped": "escalate-unresolved-after-time is no claim; open-severe-issues-reviewed-past-limit covers severe issues and allows review or justification; kept in escalate-unresolved-after-time-limit",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: escalate-unresolved-after-time is no claim and open-severe-issues-reviewed-past-limit covers only severe issues with review or justification; no claim supports escalating every unresolved issue.",
+        "pin": "a0ccda995d3e8a4c3402f3a007b89beb9a924cd851a9638ff582fafacb8fca0a"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "**link-fix-change-to-issue**: The change that fixes an issue SHOULD be linked to the issue, as a GitHub pull request or commit with a closing keyword, a Jira commit message carrying the issue key, or a Jira Service Management problem linked to its fixing change does. (claim: link-fix-to-issue)",
+      "dropped": "the Jira Service Management problem-to-change example is not in link-fix-to-issue; kept in link-fix-change-to-issue",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: link-fix-to-issue gives GitHub and Jira only, not a Jira Service Management problem linked to a change; the rest is kept at SHOULD.",
+        "pin": "728fe381ed15d6b223130cccc9e269bf98bccdd0e3a236223014d13553f8e935"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "**verify-resolution-before-close**: A fix SHOULD be confirmed, by the reporter, a named verifier or a test, before the issue is closed. (claim: verify-resolution)",
+      "dropped": "'a test' is unsupported: verify-resolution and only-opener-closes name the reporter or a named verifier; kept in verify-resolution-before-close",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: verify-resolution and only-opener-closes name a person and no claim names a test; the rest is kept at SHOULD.",
+        "pin": "f3ee7192545773c09d2d108858e4d215bb844252e19f59105d4de2851dad59e4"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "**communicate-resolution-to-stakeholders**: Once an issue is resolved, its stakeholders MAY be told how it was resolved. (claim: communicate-resolution)",
+      "dropped": "communicate-resolution is no claim; tell-reporter-the-outcome supports telling the person who raised it, not stakeholders; kept in communicate-resolution-to-stakeholders",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: communicate-resolution is no claim and tell-reporter-the-outcome covers the person who raised it; kept at MAY for that person.",
+        "pin": "44e39d6547dfbcfc95689847c4c7e45a50063ff31d8a1268b2ab34ab6936611a"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "**close-duplicates-linking-canonical**: A duplicate issue SHOULD be closed with a link to the original issue and its reporter told, since important issues are often filed again. (claims: close-duplicates-link-canonical, duplicates-refiled)",
+      "dropped": "research.json limitations: no source was found that important issues are often filed again (duplicates-refiled is no claim); close-duplicates-link-canonical supports the practice, kept",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: limitations state no source supports the refiling reason; the practice is kept at SHOULD in close-duplicates-linking-canonical.",
+        "pin": "e868a0105826bffe6d377465de4d9e908d5f82f70826c5775257c33333950dde"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "**close-unplanned-work-definitively**: Work the team will not do SHOULD be closed as not planned, with an honest explanation, rather than left open. (claim: close-not-planned-definitively)",
+      "dropped": "close-not-planned-definitively is no claim; close-as-not-planned and close-unwanted-honestly ask for an explanation, not an 'honest' one; kept in close-unplanned-work-definitively",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: close-not-planned-definitively is no claim and close-as-not-planned asks for an explanation; the practice is kept at SHOULD with an explanation.",
+        "pin": "5f5a0901e3a0d3ba08c68db1c413d9fa67911baa88f317a7b2fae051a6e57be9"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Assign it to one owner.",
+      "to": [
+        "triaging-a-new-issue",
+        "every-issue-has-one-owner"
+      ],
+      "revised": "issue-has-one-owner states the one-owner practice for bugs (Spolsky: every bug needs to be assigned to exactly one person at all times, until it is closed), so the carrier now requires one owner of a defect, not of every issue; a backlog task not yet started is left to task-breakdown; the step now assigns one owner to a defect",
+      "unjudged": true,
+      "reason": "revised, and no judged pass (a revision passes only judged, draft or not)"
+    },
+    {
+      "sentence": "An issue record missing its identifier, description, impact, owner, status or next step, or a defect report without steps to reproduce, the expected result and the actual one.",
+      "dropped": "unsupported in part: prince2-issue-register gives no impact or next step; the review focus now names the supported fields",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim makes impact or next step a minimum record field; the review focus keeps the supported fields and the defect's three parts.",
+        "pin": "f47b83a8b74e54da4fcdc72f8f19423b4d40d9dc69fcd10a8c1c21bc7ba73de1"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "An issue with no owner or more than one, or a critical issue left without an owner past the stated time and not escalated.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "follows": "critical-issue-owned-or-escalated",
+      "routed": {
+        "critical-issue-owned-or-escalated": "returned"
+      },
+      "revised": "issue-has-one-owner states the one-owner practice for bugs (Spolsky: every bug needs to be assigned to exactly one person at all times, until it is closed), so the carrier now requires one owner of a defect, not of every issue; a backlog task not yet started is left to task-breakdown",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: the review focus keeps no owner or more than one, and a critical issue unowned past the stated time (critical-issue-assignment-time) and not escalated.",
+        "pin": "681e5c1c0e21cb89aa335f18ca58d6b62ccee6b48ad1ec63005f8351cb3088d9"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "revised, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a revision passes only judged, draft or not)"
+    },
+    {
+      "sentence": "No written escalation process, or an issue unresolved past the agreed time and not escalated.",
+      "dropped": "open-severe-issues-reviewed-past-limit covers severe issues and allows review or justification, not escalation of every unresolved issue; the review focus now says so",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim supports escalating every unresolved issue; the review focus keeps 'no written escalation process' and the severe-issue review or justification.",
+        "pin": "01a7fe4f1765dee1b59474f589ba4752f99095fe3000a957aa9487f1151d930d"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    }
+  ],
+  "obsolete": [],
+  "moved": [
+    {
+      "sentence": "Severity and priority are separate fields, severity follows a defined scale judged by impact, and it was set by an assessor rather than the reporter.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "follows": "define-issue-severity-levels",
+      "routed": {
+        "define-issue-severity-levels": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: the review bar keeps separate fields, a defined scale (issue-severity-scale) and severity set by an assessor; judging levels by impact alone is in the prior quote of define-issue-severity-levels.",
+        "pin": "2d5ec2e7478d22c90cbfdb619cfd2697e7a86efce075a0db2695644db8c7df79"
+      },
+      "stale": true
+    },
+    {
+      "sentence": "Every critical issue reviewed got immediate attention and a notice beyond the triage queue, and was owned within the stated time or escalated.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "follows": "critical-issue-owned-or-escalated",
+      "routed": {
+        "critical-issue-owned-or-escalated": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: the review bar keeps immediate attention, a wider notice (raised beyond its assignee) and ownership within the stated time (critical-issue-assignment-time) or escalation.",
+        "pin": "d8c47730574b604e06dfd7704d24472af5b47229fa94af746e89dbbf75276ac4"
+      },
+      "stale": true
+    },
+    {
+      "sentence": "**defect-has-severity-every-issue-has-status**: Every issue SHOULD carry a status, and every defect SHOULD carry a severity. (claims: triage-sets-severity-on-every-defect, status-tracks-to-resolution)",
+      "to": [
+        "defect-has-severity-every-issue-has-status"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept at SHOULD: every issue carries a status (now from the tracker's defined set) and every defect a severity.",
+        "pin": "05d56e232364dedbf43dfd9a7bd993cc5fbee0208d7a6f57a73e9ed5b62b65cc"
+      }
+    },
+    {
+      "sentence": "**keep-priority-scale-small**: A tracker's fields and priority levels SHOULD be kept few, as Linear's five fixed priority values are, because extra fields and finer levels make issues harder to file and to rank for little return. (claims: avoid-extra-fields, linear-priority-five-levels)",
+      "to": [
+        "keep-priority-scale-small"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept word for word: few fields and priority levels, Linear's five values, and the reason.",
+        "pin": "ca55426c08a4608d377d6dda420dd3e126bdb410aafaa1fa1d884b76463c0083"
+      }
+    },
+    {
+      "sentence": "**triage-has-a-named-owner**: Someone SHOULD be explicitly responsible for triaging new issues, a named person or a rotation, so that every new issue is seen and prioritized. (claim: triage-has-named-owner)",
+      "to": [
+        "triage-has-a-named-owner"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept word for word: a named person or rotation responsible for triage, so every new issue is seen and prioritized.",
+        "pin": "8fea94a8756217c2cd51c5871fc6f9afb104c0236fbbc4f5bd2309ff4ef9686a"
+      }
+    },
+    {
+      "sentence": "**severity-kept-apart-from-priority**: An issue's severity (its impact) and its priority (the order in which it is fixed) SHOULD be kept in separate fields, because one field for both conflates impact with scheduling. (claims: severity-separate-from-priority, mozilla-bugzilla-severity-priority-fields, google-issue-tracker-priority-and-severity, jira-priority-conflates-severity)",
+      "to": [
+        "severity-kept-apart-from-priority"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept word for word: severity and priority in separate fields, with the conflation reason.",
+        "pin": "3cfe4eaf3440b6b841ac34de3879bd135daada34941a53e25afc5a3e4392b0e2"
+      }
+    },
+    {
+      "sentence": "**severity-change-needs-rationale**: A project MAY require each change to an issue's severity to carry a comment giving the reason for it. (claim: severity-change-needs-rationale)",
+      "to": [
+        "severity-change-needs-rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept word for word at MAY: a project may require a comment giving the reason for each severity change.",
+        "pin": "56aa21bca9a2c072a0be6e8dbd2380590b78ab8b878be67f5a5ee5b638c21a07"
+      }
+    },
+    {
+      "sentence": "**track-resolution-status**: An issue's status SHOULD move through a defined workflow from open to a closed state, and the issue SHOULD be actively managed on the way, its blockers removed. (claims: status-tracks-to-resolution, scrum-impediments-removed, kanban-active-management)",
+      "to": [
+        "track-resolution-status"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept and extended: status moves through a defined workflow to a closed state, and the issue is actively managed with its blockers removed (plus regular review and ageing).",
+        "pin": "3eb10d70c6acd3f79eb46223af354bd2a4f2a03dd82cde2357908456a0903ad3"
+      }
+    },
+    {
+      "sentence": "**escalation-path-documented**: A project SHOULD agree on its escalation process and write it down as part of planning how it will manage issues. (claim: escalation-procedure-documented)",
+      "to": [
+        "escalation-path-documented"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept word for word: agree on the escalation process and write it down when planning issue management.",
+        "pin": "57f0a61c6101d670826a927ae4e7b8642b25fdd982e5972d7f71dd97059140ca"
+      }
+    },
+    {
+      "sentence": "**resolved-issue-references-resolution**: When an issue is resolved, how it was resolved SHOULD be recorded on the issue itself, so that no closed issue reads as unresolved. (claims: record-resolution, jira-resolution-field-unresolved)",
+      "to": [
+        "resolved-issue-references-resolution"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept and extended: how the issue was resolved is recorded on the issue (now with decision and rationale), so no closed issue reads as unresolved.",
+        "pin": "b08b498613fbc2c2b112c76723b8dfa0bd4079f33ff54d68c82610ea35ee8b6f"
+      }
+    },
+    {
+      "sentence": "**record-resolution-reason**: A closed issue SHOULD record why it closed as one reason from a fixed set, such as fixed, won't fix, duplicate, cannot reproduce, by design or, for an ITIL problem with a documented root cause and workaround, known error. (claims: resolution-reason-from-fixed-set, itil-known-error)",
+      "to": [
+        "record-resolution-reason"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept word for word: one resolution reason from a fixed set, with the same examples including ITIL known error.",
+        "pin": "9a947f903f1af8713505675d80ed20cf1a0871747838b7e6531a47420f9ff716"
+      }
+    },
+    {
+      "sentence": "**keep-closed-issues-as-history**: Closed issues SHOULD remain in the tracker as a historical record for lessons learned. (claim: keep-closed-as-history)",
+      "to": [
+        "keep-closed-issues-as-history"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: closed issues remain in the tracker (now also searchable) as a historical record for lessons learned.",
+        "pin": "b224a07e0a67d280f2ec1709265cd4355f745ee53d0bd312063d6bfb0f9892bc"
+      }
+    },
+    {
+      "sentence": "A critical issue gets an owner within the project's stated time, or is escalated by the documented path.",
+      "to": [
+        "triaging-a-new-issue"
+      ],
+      "follows": "critical-issue-owned-or-escalated",
+      "routed": {
+        "critical-issue-owned-or-escalated": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: triage step 5 gives a critical issue an owner within critical-issue-assignment-time or escalates it by the documented path.",
+        "pin": "c64c71bb68ea8bfda74a1a2d7fb065950aea625095531b5446f6a028556ba53d"
+      },
+      "stale": true
+    },
+    {
+      "sentence": "One field standing for both severity and priority, or a severity scale with undefined levels, or levels judged by something other than impact, such as being a regression.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "follows": "define-issue-severity-levels",
+      "routed": {
+        "define-issue-severity-levels": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: the review focus keeps one field for both and a scale with undefined levels; levels judged by impact alone, so a regression neither raises nor lowers one, is in the prior quote of define-issue-severity-levels.",
+        "pin": "48887db854df8d06018b4d87d0a353834d49509e8379f90a3f2ef450c10f70e0"
+      },
+      "stale": true
+    },
+    {
+      "sentence": "New issues that no named person or rotation triages, untriaged issues that look the same as triaged ones, or issues left untriaged past the stated time.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "follows": "triage-new-issues-promptly",
+      "routed": {
+        "triage-new-issues-promptly": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: the review focus keeps no named triager or rotation, untriaged issues indistinguishable from triaged ones, and issues untriaged past the stated time (triage-time-limit).",
+        "pin": "be3d2ee6e26b249836545decd7f7ecc8dc6a1dfa02c7f8542a9f13362ed44613"
+      },
+      "stale": true
+    }
+  ],
+  "unused": [],
+  "returned": [
+    {
+      "sentence": "**triage-new-issues-promptly**: A new issue SHOULD be triaged within a stated time, Mozilla's being one week, and until then be visibly marked or held apart as awaiting triage. (claims: triage-within-time-bound, untriaged-is-visible)",
+      "rule": "triage-new-issues-promptly"
+    },
+    {
+      "sentence": "**define-issue-severity-levels**: A project SHOULD define a small severity scale whose levels are described by user impact, data loss and whether a workaround exists, judged by impact alone, so that being a regression neither raises nor lowers an issue's level. (claims: severity-levels-defined, regression-not-severity)",
+      "rule": "define-issue-severity-levels"
+    },
+    {
+      "sentence": "**flag-stale-issues**: An issue that goes a set time without activity MAY be flagged as stale, as Kubernetes does after 90 days, so that it does not age unnoticed. (claims: stale-issues-flagged, kanban-active-management)",
+      "rule": "flag-stale-issues"
+    },
+    {
+      "sentence": "**critical-issue-owned-or-escalated**: A critical issue SHOULD be assigned to one owner within a short, stated time (Mozilla assigns S1 bugs within two business days) or else be escalated, so that it is never left without an owner. (claims: escalate-critical-full-attention, critical-notifies-beyond-assignee, issue-has-one-owner)",
+      "rule": "critical-issue-owned-or-escalated"
+    }
+  ],
+  "replaced": [
+    {
+      "sentence": "**issue-has-severity-and-status**: This MUST hold: Every issue has severity and status (claim: issue-has-severity-and-status-prior)",
+      "rule": "issue-has-severity-and-status",
+      "by": "defect-has-severity-every-issue-has-status"
+    }
+  ],
+  "retired": [],
+  "follows": [
+    {
+      "sentence": "`issue-has-severity-and-status`: every issue has a severity and a status.",
+      "follows": "issue-has-severity-and-status",
+      "reason": "restates the routed rule, whose research verdict sets the new wording",
+      "routed": {
+        "issue-has-severity-and-status": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: every issue has a severity and a status.",
+        "pin": "c33e2d9629d3632fecb808e474c0bad996c173e040135814a3f73b68d567db30"
+      }
+    },
+    {
+      "sentence": "`triage-new-issues-promptly`: new issues are triaged within the stated time and marked as awaiting triage until then.",
+      "follows": "triage-new-issues-promptly",
+      "reason": "restates the routed rule, whose research verdict sets the new wording",
+      "routed": {
+        "triage-new-issues-promptly": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: triaged within a stated time and marked as awaiting triage until then.",
+        "pin": "c29b248c9e79b2da83fc1bd07e4089d3fd222d3b50ace8fbb92358b18c8661ef"
+      }
+    },
+    {
+      "sentence": "`define-issue-severity-levels`: the project's severity scale is defined, small, and leveled by impact alone.",
+      "follows": "define-issue-severity-levels",
+      "reason": "restates the routed rule, whose research verdict sets the new wording",
+      "routed": {
+        "define-issue-severity-levels": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: a defined, small scale judged by impact alone.",
+        "pin": "32364c3f9daa6986cdb81f7c6bfdeb4148ce4814ca4cb27a428718a6da704503"
+      }
+    },
+    {
+      "sentence": "`flag-stale-issues`: where the project flags stale issues, an issue with no activity for the set time is flagged.",
+      "follows": "flag-stale-issues",
+      "reason": "restates the routed rule, whose research verdict sets the new wording",
+      "routed": {
+        "flag-stale-issues": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: MAY flag an issue inactive for a set time as stale.",
+        "pin": "52afd96c35980b872e0b81ac3f2610a66e4616798256067f18f7011d9c845442"
+      }
+    },
+    {
+      "sentence": "`critical-issue-owned-or-escalated`: every critical issue is owned within the stated time or escalated.",
+      "follows": "critical-issue-owned-or-escalated",
+      "reason": "restates the routed rule, whose research verdict sets the new wording",
+      "routed": {
+        "critical-issue-owned-or-escalated": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: a critical issue is owned within a stated time or escalated.",
+        "pin": "232e0f74cd3d5102d0518bd5f41d6223c1c01551c5d4062273d22f3b4427c331"
+      }
+    },
+    {
+      "sentence": "Assess its severity from its impact on the project's defined scale, whoever filed it and whether or not it is a regression.",
+      "follows": "define-issue-severity-levels",
+      "reason": "restates the routed rule, whose research verdict sets the new wording",
+      "routed": {
+        "define-issue-severity-levels": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: severity assessed on the defined scale by impact alone, so neither the filer nor being a regression changes it.",
+        "pin": "d1ac3b42c7cdce57d753f4e57f22010c38e8eb2bdadd0a66afc864342c9e1cda"
+      }
+    }
+  ],
+  "dropped": [],
+  "counts": {
+    "verbatim": 0,
+    "reworded_judged": 10,
+    "reworded_unjudged": 5,
+    "judged_fail": 0,
+    "stale": 60,
+    "obsolete_judged": 0,
+    "obsolete_unjudged": 0,
+    "returned": 4,
+    "replaced": 1,
+    "retired": 0,
+    "follows_judged": 6,
+    "follows_unjudged": 0,
+    "dropped_judged": 0,
+    "dropped_unjudged": 53,
+    "revised_judged": 0,
+    "revised_unjudged": 6
+  }
+}

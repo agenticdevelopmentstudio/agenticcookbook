@@ -4,15 +4,15 @@
     "id": "f77eeffe-2699-4028-9195-4bfc23c75e91",
     "title": "Issue Tracking",
     "type": "guideline",
-    "version": "2.0.0",
+    "version": "1.0.3",
     "status": "draft",
     "language": "en",
     "created": "2026-11-24",
-    "modified": "2026-12-07",
+    "modified": "2026-11-24",
     "author": "Mike Fullerton",
     "copyright": "2026 Mike Fullerton",
     "license": "MIT",
-    "summary": "Track issues to close: triage each in the team's time, severity apart from priority, one owner, escalate by severity, record and verify the resolution.",
+    "summary": "Track issues to close: triage each in the team's time, severity apart from priority, one owner per defect, escalate by severity, record and verify the fix.",
     "platforms": [],
     "tags": [
       "issue-tracking",
@@ -26,7 +26,8 @@
       "2041fbd9-d210-485e-9a3a-b2d8295ed924",
       "86671e07-24b3-476c-88be-91ed8f83eb30",
       "a55182ef-3144-407c-b64a-6377f37f5c63",
-      "23e55c7c-c16e-40d1-88a0-4b51148d2660"
+      "23e55c7c-c16e-40d1-88a0-4b51148d2660",
+      "f264cc0b-45d3-4593-a437-7371610c5a8a"
     ],
     "references": [
       "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html",
@@ -61,11 +62,11 @@
       "https://www.joelonsoftware.com/2000/11/08/painless-bug-tracking/"
     ],
     "approved-by": "approve-artifact v2.0.0",
-    "approved-date": "2026-12-07",
+    "approved-date": "2026-11-24",
     "triggers": []
   },
   "rule_aliases": {"issue-has-severity-and-status": "defect-has-severity-every-issue-has-status", "link-issues-to-findings": "link-issues-to-related-records"},
-  "synced": "7ea56e4e421cbf74",
+  "synced": "8a50de7bcf9f88b0",
   "parts": [
     {"part": "intro"},
     {"part": "rules", "heading": "Rules", "role": "rules"},

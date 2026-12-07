@@ -1,14 +1,14 @@
 
 - `one-tracker-everyone-uses`: the project's issues are kept in one tracker that everyone uses, and filing in it is light.
 - `issue-covers-more-than-defects`: where the tracker holds issues other than defects, they are matters that could affect the project, raised by any stakeholder.
-- `issue-records-minimum-fields`: every issue record carries its identifier, description, owner, status and the decisions and actions taken, and every defect gives steps to reproduce, expected and actual results.
+- `issue-records-minimum-fields`: every issue record carries its identifier, description, status and the decisions and actions taken, and every defect's record names its owner and gives steps to reproduce, expected and actual results.
 - `defect-has-severity-every-issue-has-status`: every issue carries a status, and every defect a severity.
 - `keep-priority-scale-small`: the tracker has few fields and few priority levels.
 - `link-issues-to-related-records`: every issue links the records that raised it or relate to it.
 - `identify-assess-severity-and-triage`: every new issue is categorized by kind, owning area and priority, and every new defect is given a severity by its impact.
 - `triage-has-a-named-owner`: a named person or rotation is responsible for triaging new issues.
 - `triage-new-issues-promptly`: new issues are triaged within the team's `triage-time-limit` and marked as awaiting triage until then.
-- `every-issue-has-one-owner`: every issue has exactly one owner at all times until it closes.
+- `every-issue-has-one-owner`: every defect stays owned by exactly one person at all times until it closes.
 - `severity-kept-apart-from-priority`: severity and priority are separate fields.
 - `define-issue-severity-levels`: the team's `issue-severity-scale` is defined, small, described by impact, and apart from incident severity.
 - `severity-set-by-assessor-not-reporter`: severity is set by whoever assesses the issue, not its reporter.

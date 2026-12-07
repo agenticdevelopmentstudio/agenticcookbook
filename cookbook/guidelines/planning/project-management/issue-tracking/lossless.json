@@ -145,7 +145,8 @@
         "verdict": "pass",
         "note": "Kept: the review bar keeps triage within the stated time (triage-time-limit) by a named triager or rotation, the awaiting-triage mark and exactly one owner.",
         "pin": "24369108f6a7be19ba322fb0ea154fcdbbd7c9fedd9f8db6236838b0b46cdbfa"
-      }
+      },
+      "revised": "issue-has-one-owner states the one-owner practice for bugs (Spolsky: every bug needs to be assigned to exactly one person at all times, until it is closed), so the carrier now requires one owner of a defect, not of every issue; a backlog task not yet started is left to task-breakdown"
     },
     {
       "sentence": "Every critical issue reviewed got immediate attention and a notice beyond the triage queue, and was owned within the stated time or escalated.",
@@ -210,7 +211,41 @@
         "verdict": "pass",
         "note": "Kept: the review focus keeps no owner or more than one, and a critical issue unowned past the stated time (critical-issue-assignment-time) and not escalated.",
         "pin": "681e5c1c0e21cb89aa335f18ca58d6b62ccee6b48ad1ec63005f8351cb3088d9"
-      }
+      },
+      "revised": "issue-has-one-owner states the one-owner practice for bugs (Spolsky: every bug needs to be assigned to exactly one person at all times, until it is closed), so the carrier now requires one owner of a defect, not of every issue; a backlog task not yet started is left to task-breakdown"
+    },
+    {
+      "sentence": "`every-issue-has-one-owner`: every triaged issue has exactly one owner until it closes.",
+      "to": [
+        "a-build-must-establish",
+        "triaging-a-new-issue"
+      ],
+      "revised": "issue-has-one-owner states the one-owner practice for bugs (Spolsky: every bug needs to be assigned to exactly one person at all times, until it is closed), so the carrier now requires one owner of a defect, not of every issue; a backlog task not yet started is left to task-breakdown; issue-has-one-owner also holds the owner at all times until close, not only from triage"
+    },
+    {
+      "sentence": "**every-issue-has-one-owner**: Each issue SHOULD be assigned to exactly one owner once it is triaged, and stay owned by one person until it is closed. (claim: issue-has-one-owner)",
+      "to": [
+        "every-issue-has-one-owner",
+        "triaging-a-new-issue",
+        "a-build-must-establish"
+      ],
+      "revised": "issue-has-one-owner states the one-owner practice for bugs (Spolsky: every bug needs to be assigned to exactly one person at all times, until it is closed), so the carrier now requires one owner of a defect, not of every issue; a backlog task not yet started is left to task-breakdown; issue-has-one-owner also holds the owner at all times until close, not only from triage"
+    },
+    {
+      "sentence": "Keep every project issue in one tracker and triage each new one promptly: a named triager gives it one owner and assesses its severity by impact, apart from its priority.",
+      "to": [
+        "intro",
+        "every-issue-has-one-owner"
+      ],
+      "revised": "issue-has-one-owner supports one owner for a defect (a bug) and triage-sets-severity-on-every-defect with task-may-have-no-severity a severity for a defect, so the intro now has the triager give a defect one owner"
+    },
+    {
+      "sentence": "Assign it to one owner.",
+      "to": [
+        "triaging-a-new-issue",
+        "every-issue-has-one-owner"
+      ],
+      "revised": "issue-has-one-owner states the one-owner practice for bugs (Spolsky: every bug needs to be assigned to exactly one person at all times, until it is closed), so the carrier now requires one owner of a defect, not of every issue; a backlog task not yet started is left to task-breakdown; the step now assigns one owner to a defect"
     }
   ],
   "follows": [
@@ -310,16 +345,6 @@
         "verdict": "pass",
         "note": "True: task-may-have-no-severity limits severity to defects, and the rest is kept: categorizing and prioritizing in identify-assess-severity-and-triage, who works it in every-issue-has-one-owner, whether in close-unplanned-work-definitively.",
         "pin": "490b759d00a2ad265bdc475201a86dbda3edd6a15f328925cab232f83aca10e3"
-      }
-    },
-    {
-      "sentence": "`every-issue-has-one-owner`: every triaged issue has exactly one owner until it closes.",
-      "reason": "narrowed by issue-has-one-owner, which holds one owner at all times, not only once triaged; kept in every-issue-has-one-owner",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "True: issue-has-one-owner holds one owner at all times until closed; every-issue-has-one-owner's build bar now states that stronger form.",
-        "pin": "e4af15595325a53511c020a6222d757febf2f9d42036a5971ecb1c4c35399d3e"
       }
     },
     {
@@ -720,16 +745,6 @@
         "verdict": "pass",
         "note": "True: linear-triage-inbox is no claim and task-may-have-no-severity limits severity to defects; categorizing, prioritizing and actioning stay in identify-assess-severity-and-triage, who works it in every-issue-has-one-owner.",
         "pin": "19777935bbc0abafd93a231305043ecff62fb83da024e7c16ca3ca50be3f716c"
-      }
-    },
-    {
-      "sentence": "**every-issue-has-one-owner**: Each issue SHOULD be assigned to exactly one owner once it is triaged, and stay owned by one person until it is closed. (claim: issue-has-one-owner)",
-      "reason": "narrowed by issue-has-one-owner, which holds one owner at all times until closed, not from triage; kept in every-issue-has-one-owner",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "True: issue-has-one-owner holds one owner at all times until closed, a stronger form now in every-issue-has-one-owner at SHOULD.",
-        "pin": "88196791a1a380a4adbef58e4e7e88dbef27000bd223f49c4405712c0252cf2a"
       }
     },
     {
