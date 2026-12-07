@@ -124,9 +124,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Rationale keeps safety and precision as the two axes but loses the order 'judged first on safety ... then on precision'; no rule or part states that safety comes before precision (fail-closed-when-unsure carries only its consequence for unsure changes).",
-        "pin": "d9019af27a141c723206a5a88db9cf9c8a79998b943d674940861b116a361f82"
+        "verdict": "pass",
+        "note": "The Rationale keeps the sentence word for word: judged first on safety, selecting every affected test, then on precision, selecting no unaffected one.",
+        "pin": "04748f3395430639139d4419212210c11fa62066ff7d4d4a115f243bd7265839"
       }
     },
     {
@@ -137,8 +137,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Rationale keeps the Ekstazi 16.99% figure with its source and caveat and the Testar resource-file case re-running all tests.",
-        "pin": "985aebeaee2fdb943f9e21187c374a17153be7a24462017feac9d0ffc0f563ba"
+        "note": "The Rationale keeps the Ekstazi 16.99% figure with its source and same-group caveat, and the Testar tool Hammant describes re-running all tests for a resource file the user does not list.",
+        "pin": "a8f6357a191a80404430fff709c5d7225ccd74d98040510bb3e256507a3122a1"
       }
     },
     {
@@ -149,8 +149,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Rationale keeps Nx's latest-successful-commit base (preferring it over the plain tip is implied by the recommendation), Target Determinator's two-commit diff and Turborepo's full-history need and shallow-checkout fallback.",
-        "pin": "ee9e60f41f92f353b01bdbdb7dec8ff44184e5e29d009ef3790d59e377be1806"
+        "note": "The Rationale keeps Nx's latest-green-commit base on main (the contrast with the plain tip is implied by the recommendation and its reason), Target Determinator's two-commit diff, and Turborepo's full-history need and shallow-checkout all-changed fallback.",
+        "pin": "a4fc2edaba254243e068667d0ffc2ed0c233bb66e6b22763023536d372ab7e11"
       }
     },
     {
@@ -161,8 +161,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Rationale keeps GitLab compare_to naming a base for a pipeline with none (ref, which includes a branch, per gitlab-compare-to-ref) and the bazel-diff content-hash sentence verbatim with its MAY reason.",
-        "pin": "aef0279204e11dacc127d7bb5da525a12966ab42525f2f694b1adfde4b842fcf"
+        "note": "The Rationale keeps GitLab compare_to naming a base for a pipeline that otherwise has none (a ref, which includes a branch, per gitlab-compare-to-ref) and the bazel-diff content-hash sentence word for word with its MAY reason.",
+        "pin": "c28d077e4e0959ca6bfd44d19dc4be852461f439f6f05ed05c0491b0f543aa0f"
       }
     },
     {
@@ -172,10 +172,11 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Rationale keeps Meta over-selecting and 63K of 5.5 million affected tests failing, but loses the sample 'over 500K changes in a month' (and 'test targets' becomes 'tests'); no rule or part carries it, and the entry is not marked revised although tap-affected-tests-rarely-fail gives only 'a time period'.",
-        "pin": "5d6a21cdf79a21b04e3d233a237e2e533fe134e5d91f7f02776f34b64c84ca50"
-      }
+        "verdict": "pass",
+        "note": "The Rationale keeps Meta over-selecting and 63 thousand of 5.5 million affected tests ever failing (Memon et al.); the revision to 'affected tests analysed over a period' is exactly what tap-affected-tests-rarely-fail quotes, and no claim gives the 500K changes or the month.",
+        "pin": "1530a5ac198c8d402277e12260a5b2d4221636c8511f7f610fcdbb78323d97cd"
+      },
+      "revised": "The sample 'over 500K changes in a month' and the unit 'test targets' are replaced by 'affected tests analysed over a period': claim tap-affected-tests-rarely-fail quotes only 'of the 5.5 Million affected tests that we analyzed for a time period, only 63K ever failed', and no claim of the research gives the 500K changes or the month; Meta's over-selection stays, from meta-build-deps-overselect."
     },
     {
       "sentence": "Google's churn rules out running every affected target per change, so TAP batches consecutive commits into milestones, cut as often as compute allows, and runs every target affected since the previous one; batching is an option for a team whose change rate rules out per-change runs, and it is a MAY because the research shows it at Google alone.",
@@ -184,10 +185,11 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Rationale keeps batching into milestones, running every target affected since the previous one and the MAY reason, but replaces 'cut as often as compute allows' with 'cut by heuristics that weigh delay against fresh results'; no rule or part carries the old cadence, and the change is not marked revised (tap-milestones-batch-commits supports the new wording).",
-        "pin": "4387a9b683d32b42efa7eff34d897d2fdc27dba031dabdb63e31e85ad0f6fb76"
-      }
+        "verdict": "pass",
+        "note": "The Rationale keeps the churn reason, batching consecutive commits into milestones, running every target affected since the previous one, the option for high-change-rate teams and the MAY reason; the new cadence wording is what tap-milestones-batch-commits quotes (heuristics trading delay against freshest CL).",
+        "pin": "25ea102d12923602aeb8201c002cbb8ac5433acf071bd9f2defb3fcd0aabd5cb"
+      },
+      "revised": "'cut as often as compute allows' is replaced by 'cut by heuristics that weigh delay against fresh results': claim tap-milestones-batch-commits quotes TAP cutting a milestone 'using heuristics based on the tradeoff between delay to execute work, and getting the data about the freshest CL possible', and no claim says milestones are cut as often as compute allows; the churn reason stays from tap-all-affected-infeasible-per-change."
     },
     {
       "sentence": "Android's TEST_MAPPING keeps presubmit and postsubmit groups apart in one mapping, so a mapped test can run after a change is submitted rather than before it; that is an option for tests a team keeps out of its pre-merge check, and it is a MAY because the research shows it in Android alone.",
@@ -197,8 +199,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Rationale keeps Android's presubmit/postsubmit groups, running a mapped test after submit, the option for tests kept out of the pre-merge check and the MAY level, its evidence widened to Google TAP by leong-presubmit-and-postsubmit-stages.",
-        "pin": "3f85bee652bd501894362557de7643232dcaeea0e3725a2f1f18c1f81d0adb1d"
+        "note": "The Rationale keeps Android's presubmit/postsubmit groups in one mapping, a mapped test running after submit, the option for tests kept out of the pre-merge check and the MAY level, its evidence widened to Google TAP.",
+        "pin": "cf075c1f93b6b7304680e56857fc710128fea5d099c047eb293baba8434fa7f5"
       }
     },
     {
@@ -208,9 +210,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Rationale keeps that no source speaks to judgments on commit messages or branch names, but loses 'path-based mapping (Nx inputs, GitHub Actions path filters, Android TEST_MAPPING) is the platform norm', now only that path-selecting sources select by pattern, with Nx inputs dropped; no rule or part carries it.",
-        "pin": "dc2ab7b3606ee25f619dc2a01f2e1284033aae15c8f703083f073a6621eda084"
+        "verdict": "pass",
+        "note": "The Rationale keeps that no source speaks to judgments on commit messages or branch names, and that path-based mapping is the platform norm, naming Nx inputs, GitHub Actions path filters and Android TEST_MAPPING.",
+        "pin": "7aabd1c176c46f2ebd808d1a45aaa4ebfe564b82491bd20e9e876c8fd46ed65c"
       }
     },
     {
@@ -659,8 +661,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: it describes the guideline's own history (the terms of the four owner-text rules), not a practice, and those rules were replaced.",
-        "pin": "c122c1a9a4e2fad9c7c416840969ab09d4bfe4353dbef1dba9842a5c3c8c02c6"
+        "note": "True: it describes the guideline's own history (the terms of the four owner-text rules), not a practice; routing.md shows all four replaced.",
+        "pin": "eecdbc82a2112d059d2bf701b0f62ff2c22e42a5d76f456f3eda6c77fab296fb"
       }
     },
     {
@@ -669,8 +671,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Evidence true: pants-lockfile-change-all-users is held at trust 78 and quotes the behaviour, not a stated limit; the practice clause is kept in the Rationale and in fail-closed-when-unsure.",
-        "pin": "20f72d9e5eb1d10d4bc77778427f2fd78eaa23086f5aca06d03f2b44b0e46393"
+        "note": "Evidence true: pants-lockfile-change-all-users is held at trust 78 (Nx's at 80), not reduced, and quotes the lockfile behaviour, not a limit stated of its own tool; the practice is kept in fail-closed-when-unsure, How-to step 6 and the Rationale's lockfile sentence.",
+        "pin": "a2619dc07455fc45913f67c21c0580f83ebb237317b7b836d65306d0c09021a7"
       }
     },
     {
@@ -679,8 +681,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Evidence true: the only Mill claims say nothing of a post-merge heuristic-free run, and AWS and Meta add to the count; Microsoft, Launchable and Develocity are kept in the Rationale and run-the-full-suite-periodically.",
-        "pin": "41ae5eaa5c331cbaa32367aa41554563ff0f21aa16909b11dd8bf8de32fe4d20"
+        "note": "Evidence true: the only Mill claims (folder selection not enough, module-graph granularity) say nothing of a heuristic-free post-merge run, and aws-full-suite-runs-asynchronously and meta-stabilization-runs-all-tests change the count; Microsoft, Launchable and Develocity are kept in the Rationale and run-the-full-suite-periodically.",
+        "pin": "392c0ca0901375cde932e21aedc9501b43d3f1fb83a6725f6634ae3147cd8ca7"
       }
     },
     {
@@ -689,8 +691,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Evidence true: hammant-nightly-all-tests quotes only teams choosing a nightly all-tests job, with no criticism; that job is kept in the Rationale at low trust and in run-the-full-suite-periodically.",
-        "pin": "a85a6761235b629ffccdc5137b34120bff6c333a5aa0977a3af7d626d8acee5d"
+        "note": "Evidence true: hammant-nightly-all-tests quotes only teams choosing a nightly all-tests job, with no criticism of it; that job is kept at low trust in the Rationale and in run-the-full-suite-periodically.",
+        "pin": "ec11c5aa6426f8c3c4170760b0bb9be355bd5ea589de791d99c68dfe64a11528"
       }
     },
     {
@@ -699,8 +701,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Evidence true: apple-test-plans-subset-and-full supports a subset test plan, not one target's tests; the subset-while-developing and umbrella-before-integrating practice is kept in the Rationale and step 9.",
-        "pin": "bf1ea3767aa063137f0dd9efbe5db856f5d9d6366b2bc9994734bf6812dfd422"
+        "note": "Evidence true: apple-test-plans-subset-and-full supports a subset test plan while developing and the umbrella scheme before integrating, not one target's tests; both supported parts are kept in the Rationale and How-to step 9.",
+        "pin": "50570b4f666c05b1527b559cab905b2a1906129f28ced7eb5ec5172b63d9bc92"
       }
     },
     {
@@ -709,8 +711,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Evidence true: no Launchable claim says it retrains its model; Meta's retraining is kept in retrain-a-learned-selector and the Rationale.",
-        "pin": "8384d93cd6469aecef8604ee5e35010ccae3a7646e9469d64f2c86093b09fe73"
+        "note": "Evidence true: no Launchable claim says it retrains its model (launchable-model-inputs gives only its inputs); Meta's retraining is kept in retrain-a-learned-selector and the Rationale.",
+        "pin": "ef841ec76478457bf57911990cbcf30aaab46a7f85ee0be32744c02efd5e0351"
       }
     },
     {
@@ -719,8 +721,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Evidence true: meta-retrain-weekly and develocity-model-updated-each-scan give cadences, refuting 'none with a number'; that the team sets and records the window and cadence is kept in the slots and the Rationale.",
-        "pin": "2523c1ec329f7407aa1d22e9f9af7baab1dab65c828e495255da9b37a8ef0911"
+        "note": "Evidence true: meta-retrain-weekly and develocity-model-updated-each-scan give cadences, refuting 'none with a number'; no fixed window and the team-set, recorded window and cadence are kept in the two slots and the Rationale.",
+        "pin": "4a70c3d17323737556811be044593279a4fbdbe083dd4f180e41414ca785c9fc"
       }
     },
     {
@@ -729,8 +731,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: it records guideline history, the strength given to the four owner-text rules since replaced; no MUST rule remains.",
-        "pin": "caa4c27b6937ea44a54c1891f680a8d4ce5299248f1ea413041441bc90323805"
+        "note": "True: it records guideline history, the MUST strength the previous run gave the four owner-text rules, all replaced per routing.md; no MUST rule remains.",
+        "pin": "942bc6b899a2c85b8493a7852dd487ae80d498974a2c51d6c22fa4eb6e6c4557"
       }
     },
     {
@@ -739,8 +741,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: it is guideline process, questions left to the owner, and the topic's owner-list.md and research.json show no open question; it states no practice.",
-        "pin": "b2a7259d5e888aa3cef011105f0f7d21c4c10df2329a2cdd21ef7736a6814041"
+        "note": "True: it is guideline process, questions left to the owner, and the topic's owner-list.md lists no real split and no open question; it states no practice.",
+        "pin": "a15408f885aebc90b92b278372c37b9836c6c5b4aeeca9e3871579950f58f320"
       }
     },
     {
@@ -749,8 +751,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Evidence true: no claim names --changed-since or says it runs only direct files (pants-changed-dependents quotes only the --changed-dependents flags); the practice is kept in How-to step 4.",
-        "pin": "21592593d111992e634e02f922be165e30a0d358aba226fb0258b8f434415aae"
+        "note": "Evidence true: no claim names --changed-since or says it runs only the directly changed files (pants-changed-dependents quotes only the --changed-dependents flags); the dependents practice is kept in How-to step 4.",
+        "pin": "a919c6acc0db3b242b60c33b842bfe2b1d5273311532dea22e7d5ed2d389a672"
       }
     },
     {
@@ -759,8 +761,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: it records an open question the routing settled (owner-list.md shows none open); shared inputs selecting everything is kept in fail-closed-when-unsure and How-to step 6.",
-        "pin": "217b5279222dfc3ebe29a454ac7619c126e0759e0a6d510c4ee74ca5a9962747"
+        "note": "True: it records an open question that the routing settled (owner-list.md lists none open); shared inputs selecting everything is kept in fail-closed-when-unsure and How-to step 6.",
+        "pin": "771b3c83f2e99f18abf7ea312b5e7cbce94f89f8f5a224370dac6bf6e5f9740a"
       }
     },
     {
@@ -769,8 +771,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Evidence true: no Mill claim supports a post-merge heuristic-free run; the other full runs it lists are kept in How-to step 9 and run-the-full-suite-periodically.",
-        "pin": "3ae6a9ddf8a78d4a96a3b4978bfa911922875411e994c32198c82bd9085b2640"
+        "note": "Evidence true: no Mill claim supports a heuristic-free post-merge run; the other full runs it lists (Azure TIA, Launchable, Develocity, Xcode's umbrella scheme) are kept in How-to step 9 and run-the-full-suite-periodically.",
+        "pin": "c58cf5f0f253907c8222ab5fcd932e9aec809c4f050808212bb13fedbe1697d4"
       }
     }
   ]
