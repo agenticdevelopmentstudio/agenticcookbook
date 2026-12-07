@@ -14,7 +14,7 @@ This part is informative: it lists what a review of a principle looks for.
 - A body past the team's `principle-body-line-cap`, or principles whose always-loaded total is not weighed against the hosts' limits
 - Detailed guidance copied in from a guideline instead of linked, linked through a file that links on, or the same guidance stated in two artifacts in different forms
 - No change history under a required heading, a version with no entry, an entry with no date, or the oldest listed first
-- A check a script can decide left to prose or to the reviewer, a style guide or a linter's job copied into the text, or an exceptionless requirement left to emphasis in the text
+- A check a script can decide left to prose or to the reviewer, a linter's job copied into the text, or an exceptionless requirement left to emphasis in the text
 - Research missing from the principle's `research/` folder
 - In a roled principle: an intro or change history that carries a role, another part with no role, a rule bullet that is not `- **kebab-name**: …` with an RFC 2119 keyword, `rationale` or `references` placed in a SKILL.md, or skill names that follow no one consistent pattern
 
