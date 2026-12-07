@@ -3,15 +3,15 @@
 
 - `gf-frontmatter-complete`: the meta holds every field the team's `required-meta-fields` setting lists, and no field it refuses.
 - `single-h1`: the guideline has exactly one top-level heading, its title, counting a front-matter `title` as that heading.
-- `no-skipped-heading-levels`: no heading skips a level.
+- `no-skipped-heading-levels`: no heading level is skipped.
 - `consistent-reference-layout`: the guideline's parts and headings follow the layout guidelines share.
 - `check-guidelines-automatically`: the guideline's structure is checked by a tool.
 
 ### Summary, conformance and scope
 
-- `gf-summary-statement`: a summary statement appears immediately after the H1. It sits directly under the title, ahead of the body, and gives the guideline's purpose and contents.
+- `gf-summary-statement`: a summary statement appears immediately after the H1 or the front-matter title, ahead of the body, and gives the guideline's purpose and contents.
 - `summary-complete-in-itself`: the summary is a concise overview that stands without the body.
-- `summary-leads-with-most-important`: the summary opens with what matters most.
+- `summary-leads-with-most-important`: the summary puts the most important information first.
 - `conformance-statement`: a conformance statement says what following the guideline requires.
 - `guideline-defines-scope`: the guideline states its scope.
 - `scope-at-beginning`: the scope statement sits at the start.
@@ -26,19 +26,19 @@
 - `informative-part-says-so`: each informative part says so in its first sentence.
 - `informative-text-not-normative-sounding`: no informative part reads as a requirement.
 - `examples-are-non-normative`: no example states a requirement.
-- `notes-and-figures-non-normative`: no example, diagram, figure or note is made normative.
+- `notes-and-figures-non-normative`: no note, diagram or figure is made normative.
 
 ### Requirement style
 
 - `gf-structured-guidance`: every requirement is written in one style that sets it apart, so each rule is easy to pick out.
 - `gf-rfc-keywords`: each rule states its level with an RFC 2119 keyword.
-- `normative-keywords-only-where-required`: every keyword marks a real requirement.
-- `keywords-impose-no-method`: no keyword imposes a method the outcome does not need.
+- `normative-keywords-only-where-required`: each keyword is used only where an obligation is required.
+- `keywords-impose-no-method`: no keyword imposes a method that is not required.
 - `rule-in-standardized-form`: each rule reads subject, keyword, action.
 
 ### Lists
 
-- `guidance-in-discrete-components`: the text is in headings, lists and tables a reader can scan.
+- `guidance-in-discrete-components`: the guidance is in headings, bulleted lists, tables and subsections a reader can scan.
 - `list-items-share-one-structure`: the items of each list share one structure.
 - `keep-rule-lists-short`: no list has one item, and lists run to seven items where they can.
 
@@ -64,7 +64,7 @@
 - `gf-rule-cites-research`: each rule links to the research claims that support it.
 - `gf-research-folder`: the research record follows the team's `research-record-layout` setting.
 - `conv-rationale-to-references`: no rule's statement holds its reasons or background.
-- `conv-one-source-per-topic`: the topic has one guideline.
+- `conv-one-source-per-topic`: the topic is written once, in one guideline.
 - `link-instead-of-repeating`: concepts defined elsewhere are linked, not restated.
 - `references-marked-normative-or-informative`: each reference is marked normative or informative.
 
@@ -73,7 +73,7 @@
 - `gf-change-history`: the change history follows the team's `change-history-format` setting.
 - `change-history-entry-per-version`: every version has an entry.
 - `change-history-explains-changes`: each entry states its version's noteworthy changes.
-- `change-history-dates-each-version`: each entry shows its release date.
+- `change-history-dates-each-version`: each version's date is shown.
 - `change-history-newest-first`: the latest version comes first.
 - `change-history-not-commit-log`: no entry is a list of commits.
 - `released-versions-immutable`: no released version's contents were modified.

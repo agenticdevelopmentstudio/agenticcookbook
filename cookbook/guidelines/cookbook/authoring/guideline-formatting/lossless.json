@@ -1,0 +1,1132 @@
+{
+  "base": "b37bf7e88b235f11a88fdb7b91718061e31b00bd",
+  "moved": [
+    {
+      "sentence": "`single-h1`: there is one unique level-1 heading.",
+      "to": [
+        "single-h1",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "`gf-summary-statement`: a summary statement appears immediately after the H1.",
+      "to": [
+        "a-build-must-establish",
+        "gf-summary-statement"
+      ]
+    },
+    {
+      "sentence": "`conformance-and-scope-statement`: the guideline says what following it requires.",
+      "to": [
+        "conformance-statement"
+      ]
+    },
+    {
+      "sentence": "`guideline-defines-scope`: the guideline defines its scope.",
+      "to": [
+        "guideline-defines-scope",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "`scope-holds-no-requirements`: the scope statement holds no requirement.",
+      "to": [
+        "scope-holds-no-requirements",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`gf-structured-guidance`: the requirements are written in one consistent style that sets them apart.",
+      "to": [
+        "gf-structured-guidance",
+        "a-build-must-establish",
+        "what-a-reviewer-looks-for"
+      ]
+    },
+    {
+      "sentence": "`guidance-in-discrete-components`: the guidance is in bulleted lists, tables or subsections.",
+      "to": [
+        "guidance-in-discrete-components",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`list-items-share-one-structure`: the items of each list share one structure where possible.",
+      "to": [
+        "list-items-share-one-structure",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`keep-rule-lists-short`: each list has at least two and, where possible, no more than seven items.",
+      "to": [
+        "keep-rule-lists-short",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "`key-rules-identifiable`: the key rules are easy to find.",
+      "to": [
+        "gf-structured-guidance",
+        "what-a-reviewer-looks-for"
+      ]
+    },
+    {
+      "sentence": "`one-requirement-per-rule`: each rule expresses one thought.",
+      "to": [
+        "one-requirement-per-rule"
+      ]
+    },
+    {
+      "sentence": "`rule-specific-and-unambiguous`: each rule is specific and unambiguous.",
+      "to": [
+        "rule-specific-and-unambiguous"
+      ]
+    },
+    {
+      "sentence": "`rules-are-verifiable`: compliance with each rule can be evaluated.",
+      "to": [
+        "rules-are-verifiable",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "`rule-in-standardized-form`: each rule is in the standard form and states precisely the action it requires.",
+      "to": [
+        "rule-in-standardized-form",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "`rule-states-when-it-applies`: each rule states the circumstances in which it applies.",
+      "to": [
+        "rule-states-when-it-applies"
+      ]
+    },
+    {
+      "sentence": "`rule-has-rationale`: each rule has a rationale with its assumptions and its evidence.",
+      "to": [
+        "rule-has-rationale"
+      ]
+    },
+    {
+      "sentence": "`conv-rationale-to-references`: rationale sits in a bounded rationale part, not in the rules' bullets.",
+      "to": [
+        "conv-rationale-to-references",
+        "rationale",
+        "how-to-keep-the-rules"
+      ]
+    },
+    {
+      "sentence": "`informative-part-says-so`: each informative part says so at its start.",
+      "to": [
+        "informative-part-says-so",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "`mark-normative-and-informative`: normative content is told apart from informative content.",
+      "to": [
+        "informative-part-says-so",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "`informative-text-not-normative-sounding`: no informative part uses language that sounds normative.",
+      "to": [
+        "informative-text-not-normative-sounding"
+      ]
+    },
+    {
+      "sentence": "`examples-are-non-normative`: no example, diagram or note is normative.",
+      "to": [
+        "examples-are-non-normative",
+        "notes-and-figures-non-normative"
+      ]
+    },
+    {
+      "sentence": "`conv-research-cited`: each rule links explicitly to its evidence.",
+      "to": [
+        "gf-rule-cites-research",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "`conv-one-source-per-topic`: the guideline does not repeat what existing documentation says.",
+      "to": [
+        "link-instead-of-repeating"
+      ]
+    },
+    {
+      "sentence": "`link-instead-of-repeating`: material held in another document is linked to, not copied in.",
+      "to": [
+        "link-instead-of-repeating"
+      ]
+    },
+    {
+      "sentence": "`change-history-explains-changes`: each entry explains or links to its significant changes.",
+      "to": [
+        "change-history-explains-changes",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "`change-history-not-commit-log`: no entry is a commit-log diff.",
+      "to": [
+        "change-history-not-commit-log"
+      ]
+    },
+    {
+      "sentence": "`released-versions-immutable`: no released version's content is modified.",
+      "to": [
+        "released-versions-immutable",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`check-guidelines-automatically`: the guideline's structure is checked by tools as code is.",
+      "to": [
+        "check-guidelines-automatically"
+      ]
+    },
+    {
+      "sentence": "Every SHOULD rule is kept, or the review says why not: `single-h1`, `no-skipped-heading-levels`, `summary-complete-in-itself`, `summary-leads-with-most-important`, `conformance-and-scope-statement`, `guideline-defines-scope`, `scope-holds-no-requirements`, `guidance-in-discrete-components`, `list-items-share-one-structure`, `keep-rule-lists-short`, `key-rules-identifiable`, `normative-keywords-only-where-required`, `conv-named-rules`, `one-requirement-per-rule`, `rule-specific-and-unambiguous`, `rules-are-verifiable`, `rule-in-standardized-form`, `rule-states-when-it-applies`, `rule-has-rationale`, `conv-rationale-to-references`, `stable-rule-identifiers`, `no-positional-rule-identifiers`, `conv-roled-parts`, `informative-part-says-so`, `mark-normative-and-informative`, `informative-text-not-normative-sounding`, `examples-are-non-normative`, `references-marked-normative-or-informative`, `conv-research-cited`, `conv-one-source-per-topic`, `link-instead-of-repeating`, `change-history-entry-per-version`, `change-history-explains-changes`, `change-history-dates-each-version`, `change-history-newest-first`, `change-history-not-commit-log`, `gf-triggers-field`, `check-guidelines-automatically`",
+      "to": [
+        "a-complete-review-must-establish"
+      ]
+    },
+    {
+      "sentence": "These examples are informative.",
+      "to": [
+        "examples"
+      ]
+    },
+    {
+      "sentence": "**Lay out the parts in order.** The headings are `## Rules`, `## How to keep the rules`, `## Examples`, `## What a reviewer looks for`, `## A complete review must establish`, `## A build must establish`, `## Rationale`, `## References` and `## Change History`.",
+      "to": [
+        "how-to-keep-the-rules"
+      ]
+    },
+    {
+      "sentence": "Each informative part opens with a sentence saying it is informative.",
+      "to": [
+        "informative-part-says-so",
+        "how-to-keep-the-rules"
+      ]
+    },
+    {
+      "sentence": "The why goes in the rationale part.",
+      "to": [
+        "how-to-keep-the-rules"
+      ]
+    },
+    {
+      "sentence": "**Cite the claim, at the end.** Write `(claim: <id>)` or `(claims: <id>, <id>)` as the bullet's last text, with nothing after it, not even a full stop.",
+      "to": [
+        "how-to-keep-the-rules"
+      ]
+    },
+    {
+      "sentence": "**Keep names once they ship.** A rule's name is how other docs and reviews link to it; a rename comes only with a new version, and rules are never numbered by position.",
+      "to": [
+        "how-to-keep-the-rules",
+        "stable-rule-identifiers",
+        "no-positional-rule-identifiers"
+      ]
+    },
+    {
+      "sentence": "Following this guideline means keeping every absolute rule in `## Rules`, and keeping every recommended rule there or saying why not; the keywords mean what [adc.guideline.cookbook.authoring.requirement-keywords](cookbook:456f23bd-4523-47e8-9541-073ac046f2ad) says they mean.",
+      "to": [
+        "intro",
+        "conformance-statement"
+      ]
+    },
+    {
+      "sentence": "The reviewer and build parts restate its rules as checks, and every other part is informative.",
+      "to": [
+        "intro"
+      ]
+    },
+    {
+      "sentence": "This guideline covers the structure of a guideline artifact in this cookbook: its frontmatter, headings, summary, parts and their roles, named rules and their research citations, and its change history.",
+      "to": [
+        "intro"
+      ]
+    },
+    {
+      "sentence": "The trigger vocabulary belongs to [adc.guideline.cookbook.authoring.activity-triggers](cookbook:1b7b83f9-3b8a-46f7-81b7-9a55291a23a2), and the shape of the research document to [adc.guideline.researching.evidence.research-results-document](cookbook:2795e06d-b081-43ac-97d9-20ff3d0a93b1).",
+      "to": [
+        "intro"
+      ]
+    },
+    {
+      "sentence": "**The summary comes first and stands alone.** RFC 7322 requires every RFC to have an abstract, complete in itself, and Microsoft's style guide leads with what is most important, since the first screen is what is most likely to be read.",
+      "to": [
+        "rationale",
+        "summary-leads-with-most-important"
+      ]
+    },
+    {
+      "sentence": "Microsoft's style guide organises text into discrete components to support scanning, Google's gives every item of a list the same structure where it can, and Microsoft keeps a list to between two and, if possible, seven items.",
+      "to": [
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "**A rule is worded so compliance can be judged, and says what it asks and when.** NASA's checklist asks whether the system can be tested, demonstrated, inspected or analysed against each requirement; the IOM's standard for trustworthy guidelines asks that strong recommendations be worded so compliance can be evaluated, in a standardized form that states precisely the action and the circumstances in which it applies; the W3C QA Framework describes test assertions as measurable or testable statements; and WCAG provides testable success criteria for each guideline.",
+      "to": [
+        "rationale",
+        "test-assertion-per-rule",
+        "rules-are-verifiable"
+      ]
+    },
+    {
+      "sentence": "Diátaxis's four forms of documentation are the reason each part is labelled with the form it holds.",
+      "to": [
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "This part is informative: it lists the sources the rules were researched from.",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "### Normative",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "[RFC 2119: Key words for use in RFCs to Indicate Requirement Levels](https://www.rfc-editor.org/rfc/rfc2119) (IETF)",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "### Informative",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "[Appendix C: How to Write a Good Requirement](https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/) (NASA)",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "[AGREE II: advancing guideline development, reporting and evaluation in health care](https://pmc.ncbi.nlm.nih.gov/articles/PMC3001530) (CMAJ (Canadian Medical Association Journal))",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "[markdownlint Rules (doc/Rules.md)](https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md) (GitHub (DavidAnson/markdownlint))",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "[RFC 7322: RFC Style Guide](https://www.rfc-editor.org/rfc/rfc7322) (RFC Editor)",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "[Diátaxis](https://diataxis.fr/) (diataxis.fr)",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "[Reference](https://diataxis.fr/reference/) (diataxis.fr)",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "[Explanation](https://diataxis.fr/explanation/) (diataxis.fr)",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "**single-h1**: A guideline SHOULD have one unique level-1 heading. (claims: google-unique-h1, markdownlint-md025-front-matter-title)",
+      "to": [
+        "single-h1"
+      ]
+    },
+    {
+      "sentence": "**no-skipped-heading-levels**: A guideline SHOULD NOT skip levels of the heading hierarchy. (claim: google-no-skipped-heading-levels)",
+      "to": [
+        "no-skipped-heading-levels"
+      ]
+    },
+    {
+      "sentence": "**gf-summary-statement**: A summary statement MUST appear immediately after the H1 heading, ahead of the body. (claims: rfc7322-abstract-required, rfc7322-required-elements)",
+      "to": [
+        "gf-summary-statement"
+      ]
+    },
+    {
+      "sentence": "**summary-complete-in-itself**: The summary statement SHOULD be complete in itself, a concise overview a reader can take without the body. (claim: rfc7322-abstract-complete-in-itself)",
+      "to": [
+        "summary-complete-in-itself"
+      ]
+    },
+    {
+      "sentence": "**summary-leads-with-most-important**: The summary statement SHOULD put the most important information first. (claim: ms-lead-with-most-important)",
+      "to": [
+        "summary-leads-with-most-important"
+      ]
+    },
+    {
+      "sentence": "**guidance-in-discrete-components**: A guideline SHOULD organise its guidance into discrete components: bulleted lists, tables or subsections. (claim: ms-discrete-components)",
+      "to": [
+        "guidance-in-discrete-components"
+      ]
+    },
+    {
+      "sentence": "**list-items-share-one-structure**: Every item of a list SHOULD have the same structure, where possible. (claims: google-bulleted-lists, diataxis-reference-consistent)",
+      "to": [
+        "list-items-share-one-structure"
+      ]
+    },
+    {
+      "sentence": "**keep-rule-lists-short**: A list SHOULD have at least two items and, if possible, no more than seven. (claim: ms-list-length)",
+      "to": [
+        "keep-rule-lists-short"
+      ]
+    },
+    {
+      "sentence": "**key-rules-identifiable**: A guideline's key rules SHOULD be easy to identify. (claim: agree-key-recommendations-identifiable)",
+      "to": [
+        "gf-structured-guidance"
+      ]
+    },
+    {
+      "sentence": "**keywords-impose-no-method**: A rule MUST NOT use a normative keyword to impose a particular method where the method is not required. (claim: rfc2119-no-method-imposition)",
+      "to": [
+        "keywords-impose-no-method"
+      ]
+    },
+    {
+      "sentence": "**one-requirement-per-rule**: A rule SHOULD express only one thought. (claims: nasa-one-thought-per-requirement, nasa-requirements-and-rationale-mixed)",
+      "to": [
+        "one-requirement-per-rule"
+      ]
+    },
+    {
+      "sentence": "**rule-specific-and-unambiguous**: A rule SHOULD be specific and unambiguous. (claim: agree-specific-unambiguous)",
+      "to": [
+        "rule-specific-and-unambiguous"
+      ]
+    },
+    {
+      "sentence": "**rules-are-verifiable**: A rule SHOULD be worded so that compliance with it can be evaluated, by test, demonstration, inspection or analysis. (claims: nasa-requirements-verifiable, iom-compliance-evaluable, w3c-qa-test-assertions, wcag-success-criteria-testable)",
+      "to": [
+        "rules-are-verifiable",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "**rule-in-standardized-form**: A rule SHOULD be written in a standardized form that states precisely the action it requires. (claim: iom-standardized-form-and-circumstances)",
+      "to": [
+        "rule-in-standardized-form"
+      ]
+    },
+    {
+      "sentence": "**rule-states-when-it-applies**: A rule SHOULD state the circumstances in which it applies. (claim: iom-standardized-form-and-circumstances)",
+      "to": [
+        "rule-states-when-it-applies"
+      ]
+    },
+    {
+      "sentence": "**rule-has-rationale**: Each rule SHOULD be accompanied by an intelligible rationale, including its assumptions and a summary of the relevant evidence and its gaps. (claims: nasa-rationale-accompanies-requirement, iom-evidence-per-recommendation)",
+      "to": [
+        "rule-has-rationale"
+      ]
+    },
+    {
+      "sentence": "**conv-rationale-to-references**: A rule's rationale SHOULD be kept in a closely bounded rationale part, out of the rule's bullet. (claims: nasa-rationale-accompanies-requirement, nasa-requirements-and-rationale-mixed, diataxis-explanation-bounded, fowler-normative-part-of-standard)",
+      "to": [
+        "conv-rationale-to-references",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "**stable-rule-identifiers**: A rule's name SHOULD stay the same across revisions. (claims: w3c-mos-dont-break-links, asvs-versioned-identifiers)",
+      "to": [
+        "stable-rule-identifiers",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "**no-positional-rule-identifiers**: A rule SHOULD NOT be identified by its position. (claims: asvs-versioned-identifiers, asvs-positional-ids-problematic)",
+      "to": [
+        "no-positional-rule-identifiers"
+      ]
+    },
+    {
+      "sentence": "**conv-roled-parts**: Each part of a guideline SHOULD be labelled with the form of documentation it holds. (claims: w3c-qa-distinguish-normative, diataxis-four-forms)",
+      "to": [
+        "gf-roled-parts"
+      ]
+    },
+    {
+      "sentence": "**informative-part-says-so**: Each informative part of a guideline SHOULD say so at its start. (claim: w3c-mos-label-each-section)",
+      "to": [
+        "informative-part-says-so"
+      ]
+    },
+    {
+      "sentence": "**mark-normative-and-informative**: A guideline SHOULD clearly distinguish its normative content from its informative content. (claims: w3c-qa-distinguish-normative, w3c-mos-distinguish-informative, fowler-normative-part-of-standard)",
+      "to": [
+        "informative-part-says-so",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "**informative-text-not-normative-sounding**: An informative part SHOULD NOT use language that sounds normative. (claim: w3c-qa-avoid-normative-sounding-informative)",
+      "to": [
+        "informative-text-not-normative-sounding",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "**examples-are-non-normative**: A guideline SHOULD NOT make any example, diagram or note normative. (claims: w3c-mos-examples-never-normative, wcag-examples-notes-informative)",
+      "to": [
+        "examples-are-non-normative",
+        "notes-and-figures-non-normative"
+      ]
+    },
+    {
+      "sentence": "**conv-research-cited**: Each rule SHOULD have an explicit link to its supporting evidence. (claims: agree-explicit-link-to-evidence, iom-evidence-per-recommendation)",
+      "to": [
+        "gf-rule-cites-research",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "**conv-one-source-per-topic**: A guideline SHOULD NOT duplicate what existing documentation already says. (claim: govuk-dont-duplicate)",
+      "to": [
+        "conv-one-source-per-topic"
+      ]
+    },
+    {
+      "sentence": "**link-instead-of-repeating**: A guideline SHOULD link to material held in another document rather than contain it. (claims: diataxis-how-to-link-out, diataxis-reference-link-out)",
+      "to": [
+        "link-instead-of-repeating"
+      ]
+    },
+    {
+      "sentence": "**change-history-entry-per-version**: The change history SHOULD have an entry for every version. (claim: keepachangelog-entry-per-version)",
+      "to": [
+        "change-history-entry-per-version"
+      ]
+    },
+    {
+      "sentence": "**change-history-explains-changes**: Each change history entry SHOULD explain, or link to an explanation of, the significant changes from the previous version. (claim: w3c-process-status-explains-changes)",
+      "to": [
+        "change-history-explains-changes",
+        "rationale"
+      ]
+    },
+    {
+      "sentence": "**change-history-dates-each-version**: The change history SHOULD show the date of each version. (claim: keepachangelog-date-displayed)",
+      "to": [
+        "change-history-dates-each-version",
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "**change-history-newest-first**: The change history SHOULD put the latest version first. (claim: keepachangelog-latest-first)",
+      "to": [
+        "change-history-newest-first"
+      ]
+    },
+    {
+      "sentence": "**change-history-not-commit-log**: A change history entry SHOULD NOT be a commit-log diff. (claim: keepachangelog-commit-diffs-bad)",
+      "to": [
+        "change-history-not-commit-log"
+      ]
+    },
+    {
+      "sentence": "**released-versions-immutable**: Once a version of a guideline is released, its contents MUST NOT be modified. (claim: semver-released-immutable)",
+      "to": [
+        "released-versions-immutable"
+      ]
+    },
+    {
+      "sentence": "**check-guidelines-automatically**: A guideline's structure SHOULD be checked automatically, with the same kind of tools and tests as code. (claims: writethedocs-docs-as-code, astro-schema-enforces-frontmatter, markdownlint-md043-required-headings, vale-existence-check)",
+      "to": [
+        "check-guidelines-automatically"
+      ]
+    },
+    {
+      "sentence": "An H1 that differs from the `title`, more than one H1, or a skipped heading level.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "single-h1",
+        "no-skipped-heading-levels"
+      ],
+      "follows": "gf-title-heading"
+    },
+    {
+      "sentence": "A summary that is not directly under the H1, that needs the body to make sense, or that buries the most important information.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ]
+    },
+    {
+      "sentence": "No statement of what following the guideline requires, no scope, or a scope that states a requirement.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "scope-holds-no-requirements"
+      ]
+    },
+    {
+      "sentence": "A rule with no rationale, or with its rationale written into its bullet.",
+      "to": [
+        "rule-has-rationale",
+        "what-a-reviewer-looks-for",
+        "how-to-keep-the-rules"
+      ]
+    },
+    {
+      "sentence": "A keyword used where nothing requires it, or used to impose a method.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "keywords-impose-no-method",
+        "normative-keywords-only-where-required"
+      ]
+    },
+    {
+      "sentence": "An informative part that does not say so at its start, sounds normative, or holds an example, diagram or note that reads as a requirement; a reference not marked normative or informative.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "notes-and-figures-non-normative",
+        "examples-are-non-normative"
+      ]
+    },
+    {
+      "sentence": "A rule renamed or numbered by position, or a released version's content changed, without a new version.",
+      "to": [
+        "how-to-keep-the-rules",
+        "what-a-reviewer-looks-for",
+        "released-versions-immutable"
+      ]
+    },
+    {
+      "sentence": "A change history that is not the last section, is missing a column, lacks a dated row for a version, has a row that does not explain its changes, is oldest-first, or is a commit-log dump.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "change-history-newest-first",
+        "change-history-not-commit-log"
+      ],
+      "follows": "gf-change-history"
+    }
+  ],
+  "follows": [
+    {
+      "sentence": "`gf-frontmatter-complete`: every required meta field is present.",
+      "follows": "gf-frontmatter-complete",
+      "reason": "restates the prior fixed field list of gf-frontmatter-complete, which the routing returned as the required-meta-fields slot; the rule now names that slot"
+    },
+    {
+      "sentence": "`no-domain-field`: the meta has no `domain` field.",
+      "follows": "no-domain-field",
+      "reason": "restates no-domain-field, which the research left unsupported (no-domain-field-prior; no outside source speaks to the domain field) and the routing returned"
+    },
+    {
+      "sentence": "`gf-type-field`: `type` is `guideline`.",
+      "follows": "gf-type-field",
+      "reason": "restates gf-type-field, which the research left unsupported (gf-type-field-prior) and the routing returned"
+    },
+    {
+      "sentence": "`gf-title-heading`: the first H1 matches the frontmatter `title` exactly.",
+      "follows": "gf-title-heading",
+      "reason": "restates gf-title-heading, contradicted (mdl-md025-front-matter-title, mdl-md041-first-line-heading) and replaced by single-h1"
+    },
+    {
+      "sentence": "`gf-rfc-keywords`: requirements use RFC 2119 keywords, in bold or uppercase when normative.",
+      "follows": "gf-rfc-keywords",
+      "reason": "restates gf-rfc-keywords, contradicted at MUST (rfc8174-keywords-not-required, w3c-requirement-styles-vary) and replaced from those claims at SHOULD"
+    },
+    {
+      "sentence": "`gf-named-rules`: every bullet in a `rules` part is a named rule with a unique kebab-case name and an RFC 2119 keyword.",
+      "follows": "gf-named-rules",
+      "reason": "restates gf-named-rules, contradicted and replaced from iso-list-item-unique-identifier, w3c-variability-identifier-per-item, w3c-optional-feature-designation and mdl-rule-names-and-aliases"
+    },
+    {
+      "sentence": "`conv-named-rules`: each rule can be referenced uniquely by its name.",
+      "follows": "gf-named-rules",
+      "reason": "restates conv-named-rules, merged into gf-named-rules, which was contradicted and replaced from iso-list-item-unique-identifier, w3c-variability-identifier-per-item, w3c-optional-feature-designation and mdl-rule-names-and-aliases; the replacement keeps a unique name by which other text refers to a rule"
+    },
+    {
+      "sentence": "`gf-roled-parts`: every part but the intro and the history has a role from the list, the four required roles are present, and no `routes` or `hosts/` is set.",
+      "follows": "gf-roled-parts",
+      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section"
+    },
+    {
+      "sentence": "`conv-roled-artifact-complete`: every other part has a role, each rule is named, and no `routes` or `hosts/` is set.",
+      "follows": "conv-roled-artifact-complete",
+      "reason": "restates conv-roled-artifact-complete, cookr tool behaviour the research left unsupported (conv-roled-artifact-complete-prior) and the routing returned"
+    },
+    {
+      "sentence": "`conv-role-values`: every `role` is one of the listed values, and the intro and history carry none.",
+      "follows": "conv-role-values",
+      "reason": "restates conv-role-values, contradicted (its role list lacks slots) and merged into the replaced gf-roled-parts"
+    },
+    {
+      "sentence": "`conv-no-roles-under-reviewing`: no roled artifact is under `guidelines/reviewing/`, and no ingredient or recipe is roled.",
+      "follows": "conv-no-roles-under-reviewing",
+      "reason": "restates conv-no-roles-under-reviewing, cookr tool behaviour the research left unsupported (conv-no-roles-under-reviewing-prior) and the routing returned"
+    },
+    {
+      "sentence": "`conv-four-skills`: a roled artifact compiles to the builder, build-verifier, reviewer and review-verifier skills.",
+      "follows": "conv-four-skills",
+      "reason": "restates conv-four-skills, cookr tool behaviour the research left unsupported (conv-four-skills-prior) and the routing returned"
+    },
+    {
+      "sentence": "`conv-skill-names`: the compiled skills are named as documented, and no two artifacts' skills share a name.",
+      "follows": "conv-skill-names",
+      "reason": "restates conv-skill-names, cookr tool behaviour the research left unsupported (conv-skill-names-prior) and the routing returned"
+    },
+    {
+      "sentence": "`conv-legacy-keeps-working`: unroled artifacts compile as before, and unresearched ones are listed in `cookbook/research-exempt.json`.",
+      "follows": "conv-legacy-keeps-working",
+      "reason": "restates conv-legacy-keeps-working, cookr tool behaviour the research left unsupported (conv-legacy-keeps-working-prior) and the routing returned"
+    },
+    {
+      "sentence": "`gf-research-folder`: `research/research.json` and `research/research.md` are present in the documented shape, and every cited claim is named by a verdict.",
+      "follows": "gf-research-folder",
+      "reason": "restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot"
+    },
+    {
+      "sentence": "`gf-rule-cites-research`: each named rule ends with one citation of claims in `research/research.json`.",
+      "follows": "gf-rule-cites-research",
+      "reason": "restates gf-rule-cites-research, contradicted at MUST and replaced from agree-explicit-evidence-link and iom-evidence-and-gaps at SHOULD"
+    },
+    {
+      "sentence": "`gf-change-history`: the file ends with a `## Change History` table with Version, Date, Author and Summary columns.",
+      "follows": "gf-change-history",
+      "reason": "restates the prior fixed table of gf-change-history, which the routing returned as the change-history-format slot; the rule now names that slot"
+    },
+    {
+      "sentence": "`gf-compliance-section`: a `## Compliance` section, where present, lists evaluated compliance checks and their status.",
+      "follows": "gf-compliance-section",
+      "reason": "restates gf-compliance-section, which the research left unsupported (gf-compliance-section-prior; no source found for a compliance section) and the routing returned"
+    },
+    {
+      "sentence": "`gf-triggers-field`: `triggers` is present, a YAML list of names from the trigger guide, or `[]`.",
+      "follows": "gf-triggers-field",
+      "reason": "restates gf-triggers-field, which the research left unsupported (gf-triggers-field-prior) and the routing returned"
+    },
+    {
+      "sentence": "Every MUST rule is kept, with no exception: `gf-frontmatter-complete`, `no-domain-field`, `gf-type-field`, `gf-title-heading`, `gf-summary-statement`, `gf-structured-guidance`, `gf-rfc-keywords`, `keywords-impose-no-method`, `gf-named-rules`, `gf-roled-parts`, `conv-roled-artifact-complete`, `conv-role-values`, `conv-no-roles-under-reviewing`, `conv-four-skills`, `conv-skill-names`, `conv-legacy-keeps-working`, `gf-research-folder`, `gf-rule-cites-research`, `gf-change-history`, `released-versions-immutable`",
+      "follows": [
+        "gf-frontmatter-complete",
+        "no-domain-field",
+        "gf-type-field",
+        "gf-title-heading",
+        "gf-rfc-keywords",
+        "gf-named-rules",
+        "gf-roled-parts",
+        "conv-roled-artifact-complete",
+        "conv-role-values",
+        "conv-no-roles-under-reviewing",
+        "conv-four-skills",
+        "conv-skill-names",
+        "conv-legacy-keeps-working",
+        "gf-research-folder",
+        "gf-rule-cites-research",
+        "gf-change-history"
+      ],
+      "reason": "restates the review bar's list of MUST rules; of the twenty it names, these sixteen were routed this run (returned unsupported or as slots, or replaced from their claims at SHOULD), and gf-structured-guidance was merged at SHOULD; the survivors still at MUST (gf-summary-statement, keywords-impose-no-method, released-versions-immutable) are named in the new review bar's MUST line"
+    },
+    {
+      "sentence": "Every MAY rule that is taken is kept as written: `gf-compliance-section`",
+      "follows": "gf-compliance-section",
+      "reason": "the only MAY rule it names, gf-compliance-section, was left unsupported by the research (gf-compliance-section-prior; no source found for a compliance section) and the routing returned it; the draft has no MAY rule"
+    },
+    {
+      "sentence": "The build bar has exactly one line per named rule and no other line naming anything.",
+      "follows": "gf-roled-parts",
+      "reason": "restates the build-bar row of gf-roled-parts' role table (one line per named rule, no other line), which the routing replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section; no claim covers the build bar's line count"
+    },
+    {
+      "sentence": "A change history row:",
+      "follows": "gf-change-history",
+      "reason": "labels the example of the prior gf-change-history table, which the routing returned as the change-history-format slot; the example now shows one team's setting"
+    },
+    {
+      "sentence": "**Start from the frontmatter.** Fill every required field, set `type: guideline`, give the artifact a new UUID as its `id`, and leave `domain` out.",
+      "follows": [
+        "gf-frontmatter-complete",
+        "gf-type-field",
+        "no-domain-field"
+      ],
+      "reason": "restates the prior fixed field list of gf-frontmatter-complete, which the routing returned as the required-meta-fields slot; the rule now names that slot; restates gf-type-field, which the research left unsupported (gf-type-field-prior) and the routing returned; restates no-domain-field, which the research left unsupported (no-domain-field-prior; no outside source speaks to the domain field) and the routing returned"
+    },
+    {
+      "sentence": "Leave `approved-by` and `approved-date` as `\"\"` until approval stamps them.",
+      "follows": "gf-frontmatter-complete",
+      "reason": "restates the prior fixed field list of gf-frontmatter-complete, which the routing returned as the required-meta-fields slot; the rule now names that slot"
+    },
+    {
+      "sentence": "Set `triggers` to names from `guide/introduction/trigger-guide.md`, or `[]` when none fits.",
+      "follows": "gf-triggers-field",
+      "reason": "restates gf-triggers-field, which the research left unsupported (gf-triggers-field-prior) and the routing returned"
+    },
+    {
+      "sentence": "Every id is a claim in `research/research.json` that some verdict names.",
+      "follows": [
+        "gf-rule-cites-research",
+        "gf-research-folder"
+      ],
+      "reason": "restates gf-rule-cites-research, contradicted at MUST and replaced from agree-explicit-evidence-link and iom-evidence-and-gaps at SHOULD; restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot"
+    },
+    {
+      "sentence": "**Write the build bar from the rules.** It has exactly one line per named rule, `` - `rule-name`: … ``, and no line naming anything else.",
+      "follows": "gf-roled-parts",
+      "reason": "restates the build-bar row of gf-roled-parts' role table (exactly one line per named rule, no other line naming anything), which the routing replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section; no claim covers the build bar's line count"
+    },
+    {
+      "sentence": "**Record each version.** `cookr bump <folder> --summary \"...\"` writes the version, the `modified` date and a row of the change history table, with the date and a summary a reader can follow.",
+      "follows": "gf-change-history",
+      "reason": "restates the prior fixed table of gf-change-history, which the routing returned as the change-history-format slot; the rule now names that slot"
+    },
+    {
+      "sentence": "A cookbook guideline carries complete frontmatter with `type: guideline`, opens with a summary statement under an H1 that matches its title, states each requirement as a named rule with an RFC 2119 keyword that ends by citing the research claims it stands on, and ends with a change history.",
+      "follows": [
+        "gf-frontmatter-complete",
+        "gf-type-field",
+        "gf-title-heading",
+        "gf-named-rules",
+        "gf-rfc-keywords",
+        "gf-rule-cites-research",
+        "gf-change-history"
+      ],
+      "reason": "the intro's summary of the prior rules gf-frontmatter-complete, gf-type-field, gf-title-heading, gf-named-rules, gf-rfc-keywords, gf-rule-cites-research and gf-change-history, each routed this run (returned or replaced); the new intro summarises the replacements"
+    },
+    {
+      "sentence": "A roled guideline gives every part but the intro and the history a role, and a guideline not listed in `cookbook/research-exempt.json` keeps the research it was written from in its folder.",
+      "follows": [
+        "gf-roled-parts",
+        "gf-research-folder"
+      ],
+      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section; restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot"
+    },
+    {
+      "sentence": "**Frontmatter is the document's metadata, and a schema can check it.** RFC 7322 lists the elements every RFC carries and marks the required ones, and xml2rfc v3 holds a document's metadata in a front element ahead of the abstract.",
+      "follows": "gf-frontmatter-complete",
+      "reason": "restates the prior fixed field list of gf-frontmatter-complete, which the routing returned as the required-meta-fields slot; the rule now names that slot"
+    },
+    {
+      "sentence": "JSON Schema's `required` names the fields an object must have, `additionalProperties: false` refuses one the format forbids, such as `domain`, and `enum` holds a field such as `type` to a fixed set; remark-lint-frontmatter-schema applies such a schema to Markdown frontmatter.",
+      "follows": [
+        "gf-frontmatter-complete",
+        "no-domain-field",
+        "gf-type-field"
+      ],
+      "reason": "restates the prior fixed field list of gf-frontmatter-complete, which the routing returned as the required-meta-fields slot; the rule now names that slot; restates no-domain-field, which the research left unsupported (no-domain-field-prior; no outside source speaks to the domain field) and the routing returned; restates gf-type-field, which the research left unsupported (gf-type-field-prior) and the routing returned"
+    },
+    {
+      "sentence": "Diátaxis's four forms of documentation are why the type is a closed set.",
+      "follows": "gf-type-field",
+      "reason": "restates gf-type-field, which the research left unsupported (gf-type-field-prior) and the routing returned"
+    },
+    {
+      "sentence": "**Headings follow the documentation norms.** Google's style guide uses one unique level-1 heading per page and does not skip levels; markdownlint's MD025 treats a frontmatter title as the top-level heading, MD041 checks that a document has a title, and a custom rule can check what the built-ins lack, such as an H1 that equals the frontmatter title.",
+      "follows": "gf-title-heading",
+      "reason": "the rationale of the prior gf-title-heading (an H1 equal to the frontmatter title), which the routing replaced by single-h1 from google-single-h1, mdl-md025-single-title, mdl-md025-front-matter-title and mdl-md041-first-line-heading; the One title, one hierarchy rationale carries those claims"
+    },
+    {
+      "sentence": "The cookbook's own rule that requirements use the keywords, bold or uppercase, is kept for the owner: the W3C QA Framework requires a consistent, distinguishable style and gives the keywords as one technique for it.",
+      "follows": "gf-rfc-keywords",
+      "reason": "restates gf-rfc-keywords, contradicted at MUST (rfc8174-keywords-not-required, w3c-requirement-styles-vary) and replaced from those claims at SHOULD"
+    },
+    {
+      "sentence": "**A named rule can be referenced, checked and linked.** NASA's requirements checklist asks for one thought per statement, each uniquely referenceable, and flags a paragraph that holds both requirements and rationale; AGREE II asks that recommendations be specific and unambiguous.",
+      "follows": "gf-named-rules",
+      "reason": "the rationale of the prior gf-named-rules, which was contradicted and replaced from iso-list-item-unique-identifier, w3c-variability-identifier-per-item, w3c-optional-feature-designation and mdl-rule-names-and-aliases; its NASA and AGREE II halves are carried by the One clear, verifiable thought rationale (nasa-one-thought, agree-specific-unambiguous)"
+    },
+    {
+      "sentence": "The cookbook's research folder and its citation form are its own design for that link, kept for the owner.",
+      "follows": [
+        "gf-research-folder",
+        "gf-rule-cites-research"
+      ],
+      "reason": "restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot; restates gf-rule-cites-research, contradicted at MUST and replaced from agree-explicit-evidence-link and iom-evidence-and-gaps at SHOULD"
+    },
+    {
+      "sentence": "[Understanding JSON Schema: Enumerated values](https://json-schema.org/understanding-json-schema/reference/enum) (json-schema.org)",
+      "follows": "gf-type-field",
+      "reason": "the source of the prior gf-type-field's closed set (JSON Schema enum), a page research.json does not list; gf-type-field was left unsupported (gf-type-field-prior) and the routing returned it"
+    },
+    {
+      "sentence": "[remark-lint-frontmatter-schema](https://github.com/JulianCataldo/remark-lint-frontmatter-schema) (GitHub)",
+      "follows": "gf-frontmatter-complete",
+      "reason": "the source of the prior gf-frontmatter-complete's schema check, a page research.json does not list; the routing returned gf-frontmatter-complete as the required-meta-fields slot, now resting on json-schema-required and json-schema-additional-properties"
+    },
+    {
+      "sentence": "**conv-named-rules**: Each rule SHOULD be stated so that it can be uniquely referenced, by its name. (claims: nasa-uniquely-referenced, w3c-qa-consistent-requirement-style)",
+      "follows": "gf-named-rules",
+      "reason": "restates conv-named-rules, merged into gf-named-rules, which was contradicted and replaced from iso-list-item-unique-identifier, w3c-variability-identifier-per-item, w3c-optional-feature-designation and mdl-rule-names-and-aliases; the replacement keeps a unique name by which other text refers to a rule"
+    },
+    {
+      "sentence": "What each role holds (`guidelines/implementing/data/indexing` is a worked example; its parts are `rules`, `look-for`, `a-complete-review-must-establish` and `a-build-must-establish`, among others):",
+      "follows": "gf-roled-parts",
+      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section"
+    },
+    {
+      "sentence": "| Role | Holds | Goes to |",
+      "follows": "gf-roled-parts",
+      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section"
+    },
+    {
+      "sentence": "| none (`intro`) | the summary statement | every skill |",
+      "follows": "gf-roled-parts",
+      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section"
+    },
+    {
+      "sentence": "| `rules` | the named rules | builder, reviewer |",
+      "follows": "gf-roled-parts",
+      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section"
+    },
+    {
+      "sentence": "| `how-to`, `examples` | how to keep the rules | builder |",
+      "follows": "gf-roled-parts",
+      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section"
+    },
+    {
+      "sentence": "| `review-focus` | what a reviewer looks for | reviewer |",
+      "follows": "gf-roled-parts",
+      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section"
+    },
+    {
+      "sentence": "| `review-bar` | what a complete review must establish | review-verifier |",
+      "follows": "gf-roled-parts",
+      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section"
+    },
+    {
+      "sentence": "| `build-bar` | what a complete build must establish: exactly one line per named rule, `` - `rule-name`: … ``, and no line naming anything else | build-verifier |",
+      "follows": "gf-roled-parts",
+      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section"
+    },
+    {
+      "sentence": "| `rationale`, `references` | why, and the sources | each skill's references |",
+      "follows": "gf-roled-parts",
+      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section"
+    },
+    {
+      "sentence": "| none (`history`) | the change history | none |",
+      "follows": "gf-roled-parts",
+      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section"
+    },
+    {
+      "sentence": "**Applies when:** any part of the guideline carries a `role`. (claim: gf-roled-parts-prior)",
+      "follows": "gf-roled-parts",
+      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section"
+    },
+    {
+      "sentence": "(claim: conv-four-skills-prior)",
+      "follows": "conv-four-skills",
+      "reason": "restates conv-four-skills, cookr tool behaviour the research left unsupported (conv-four-skills-prior) and the routing returned"
+    },
+    {
+      "sentence": "Each claim in `research.json`'s `claims` list is the per-claim record: `id` (kebab-case, unique), `question` (`best-practices`, `known-solutions`, `platform-guidelines` or `experts-view`), `claim`, `citations` (each with `title`, `author`, `publisher`, `date`, `url`, `accessed`), `source_type`, `quote`, `generated_by`, `query`, `trust` (`{\"score\": 0-100, \"basis\"}`) and `independence` (`multi-independent`, `single` or `uncorroborated`).",
+      "follows": "gf-research-folder",
+      "reason": "restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot"
+    },
+    {
+      "sentence": "The `verdicts` list gives each rule checked a verdict, `supported`, `contradicted`, `unsupported` or `new`, and the claims it rests on, at least one; every claim a rule cites MUST be named by a verdict.",
+      "follows": "gf-research-folder",
+      "reason": "restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot"
+    },
+    {
+      "sentence": "A rule the research cannot support is recorded as a claim itself, its source the cookbook's own text at the topic's base commit, with an `unsupported` verdict (`contradicted` when the research finds against it) naming that claim; a rule kept for the owner cites it, and `cookr validate` passes it with an `owner-decides` warning naming the rule and the claim.",
+      "follows": "gf-research-folder",
+      "reason": "restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot"
+    },
+    {
+      "sentence": "**Applies when:** always, unless the guideline is listed in `cookbook/research-exempt.json` as a topic written before research-first whose research is still to come. (claim: gf-research-folder-prior)",
+      "follows": "gf-research-folder",
+      "reason": "restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot"
+    },
+    {
+      "sentence": "**Applies when:** the guideline has a `research/` folder.",
+      "follows": "gf-rule-cites-research",
+      "reason": "restates gf-rule-cites-research, contradicted at MUST and replaced from agree-explicit-evidence-link and iom-evidence-and-gaps at SHOULD"
+    },
+    {
+      "sentence": "In a roled guideline the named rules are its `rules` parts' bullets; in an unroled one, every named bullet that states MUST, SHOULD or MAY outside the intro and the history. (claim: gf-rule-cites-research-prior)",
+      "follows": "gf-rule-cites-research",
+      "reason": "restates gf-rule-cites-research, contradicted at MUST and replaced from agree-explicit-evidence-link and iom-evidence-and-gaps at SHOULD"
+    },
+    {
+      "sentence": "Frontmatter missing a required field, carrying `domain`, with a `type` other than `guideline`, or with a `triggers` name not in the trigger guide.",
+      "follows": [
+        "gf-frontmatter-complete",
+        "no-domain-field",
+        "gf-type-field",
+        "gf-triggers-field"
+      ],
+      "reason": "restates the prior fixed field list of gf-frontmatter-complete, which the routing returned as the required-meta-fields slot; the rule now names that slot; restates no-domain-field, which the research left unsupported (no-domain-field-prior; no outside source speaks to the domain field) and the routing returned; restates gf-type-field, which the research left unsupported (gf-type-field-prior) and the routing returned; restates gf-triggers-field, which the research left unsupported (gf-triggers-field-prior) and the routing returned"
+    },
+    {
+      "sentence": "A bullet in a `rules` part that has no kebab-case name, states no RFC 2119 keyword, or shares its name with another rule.",
+      "follows": [
+        "gf-named-rules",
+        "gf-rfc-keywords"
+      ],
+      "reason": "restates gf-named-rules, contradicted and replaced from iso-list-item-unique-identifier, w3c-variability-identifier-per-item, w3c-optional-feature-designation and mdl-rule-names-and-aliases; restates gf-rfc-keywords, contradicted at MUST (rfc8174-keywords-not-required, w3c-requirement-styles-vary) and replaced from those claims at SHOULD"
+    },
+    {
+      "sentence": "A rule with no citation, a citation before its end, an id that is no claim in `research/research.json`, or a claim no verdict names.",
+      "follows": [
+        "gf-rule-cites-research",
+        "gf-research-folder"
+      ],
+      "reason": "restates gf-rule-cites-research, contradicted at MUST and replaced from agree-explicit-evidence-link and iom-evidence-and-gaps at SHOULD; restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot"
+    },
+    {
+      "sentence": "A missing `research/research.json` or `research/research.md`, or one not in the documented shape.",
+      "follows": "gf-research-folder",
+      "reason": "restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot"
+    },
+    {
+      "sentence": "A part without a role, a role not in the list, a role on the intro or the history, a roled guideline missing a `rules`, `review-focus`, `review-bar` or `build-bar` part, `routes` or `hosts/` set, or a roled guideline under `guidelines/reviewing/`.",
+      "follows": [
+        "gf-roled-parts",
+        "conv-role-values",
+        "conv-roled-artifact-complete",
+        "conv-no-roles-under-reviewing"
+      ],
+      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section; restates conv-role-values, contradicted (its role list lacks slots) and merged into the replaced gf-roled-parts; restates conv-roled-artifact-complete, cookr tool behaviour the research left unsupported (conv-roled-artifact-complete-prior) and the routing returned; restates conv-no-roles-under-reviewing, cookr tool behaviour the research left unsupported (conv-no-roles-under-reviewing-prior) and the routing returned"
+    },
+    {
+      "sentence": "A build bar with a missing line for a rule, two lines for one rule, or a line naming something that is not a rule.",
+      "follows": "gf-roled-parts",
+      "reason": "restates the build-bar row of gf-roled-parts' role table (one line per named rule, no other line), which the routing replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section; no claim covers the build bar's line count"
+    },
+    {
+      "sentence": "A `## Compliance` section that does not list evaluated checks and their status.",
+      "follows": "gf-compliance-section",
+      "reason": "restates gf-compliance-section, which the research left unsupported (gf-compliance-section-prior; no source found for a compliance section) and the routing returned"
+    }
+  ],
+  "dropped": [
+    {
+      "sentence": "**Choose the keyword from the evidence.** A rule reads truest at the strength of the weakest claim it cites: a claim that says must supports a MUST, and a claim that says should, or that a second check found only partly supported, supports a SHOULD.",
+      "reason": "describes the cookbook's own process for setting a rule's strength, which this guideline now leaves to adc.guideline.cookbook.authoring.rule-ownership-and-strength and links to; no claim in research.json states it (the base's own rationale said no claim in its research does), and the second-check wording it quotes is this team's process, not a practice of the topic"
+    },
+    {
+      "sentence": "WCAG gives each success criterion a number and a short name, xml2rfc gives blocks anchors, and Vale can scope a check to list items.",
+      "reason": "rests on sources research.json does not list (WCAG 2.2, RFC 7991 xml2rfc, Vale's scopes page); rule naming now rests on iso-list-item-unique-identifier, w3c-variability-identifier-per-item and mdl-rule-names-and-aliases, which the Names rationale carries"
+    },
+    {
+      "sentence": "The W3C Manual of Style asks editors to be careful not to break links in revisions, and OWASP ASVS notes that its identifiers, which are positional, may change between versions, so a reference to one without its version becomes a problem as the standard grows and changes.",
+      "reason": "its OWASP ASVS half rests on a source research.json does not list (no asvs-* claim); its W3C half is carried by mos-keep-anchors-across-versions in the Names rationale, and positional ids now rest on iso-dated-references-renumbering"
+    },
+    {
+      "sentence": "Diátaxis keeps explanation closely bounded rather than mixed with instruction, and Martin Fowler reads normative text as the standard itself, which is why the rationale lives in its own part and the rules hold only requirements.",
+      "reason": "its Martin Fowler half rests on a source research.json does not list (no fowler-* claim); its Diátaxis half and the practice, reasons kept out of the rules, are carried by conv-rationale-to-references and the Each rule has its reasons rationale (diataxis-explanation-bounded)"
+    },
+    {
+      "sentence": "**Normative and informative are labelled.** The W3C QA Framework has a specification say how normative content is told from informative; the W3C Manual of Style asks that informative material be clearly distinguished, that each informative section say so at its start, and that no figure, example or note be made normative, as WCAG 2.2 treats its diagrams, examples and notes; editors are warned against informative text that sounds normative; and RFC 7322 has a reference list mark each reference normative or informative.",
+      "reason": "its WCAG 2.2 half rests on a source research.json does not list (no wcag-* claim); its W3C, Manual of Style and RFC 7322 halves are carried by the Normative and informative are labelled rationale and by informative-part-says-so, informative-text-not-normative-sounding, notes-and-figures-non-normative and references-marked-normative-or-informative (w3c-label-normative-informative, mos-distinguish-informative, mos-informative-say-so, mos-examples-informative, w3c-no-normative-language-in-informative, rfc7322-references-marked)"
+    },
+    {
+      "sentence": "**One topic, one place.** GOV.UK's documentation style tells writers not to duplicate what existing documentation says, a Diátaxis how-to guide links to material that would get in its way, and Diátaxis reference links to how-to guides and explanation rather than containing them.",
+      "reason": "rests on sources research.json does not list (the GOV.UK documentation style guide and Diátaxis's how-to guides page; no govuk-* or diataxis-how-to claim); one source per topic and linking out now rest on iso-avoid-duplication, iso-by-reference, w3c-reuse-not-rewrite and diataxis-reference-links-out, carried in the rationale's One home per topic"
+    },
+    {
+      "sentence": "The W3C Process has a revised draft publicly document its substantive changes, and a report's status section explain or link to its significant changes.",
+      "reason": "its status-section half rests on no claim research.json holds (no W3C Process status-section claim); its substantive-changes half is carried by w3c-process-document-substantive-changes in the Versions rationale and change-history-explains-changes"
+    },
+    {
+      "sentence": "**Structure is checked like code.** Write the Docs' docs-as-code practice writes documentation with the same tools as code; Astro content collections enforce frontmatter with a schema, markdownlint's MD043 checks headings against a required list, and Vale's existence check looks for listed tokens.",
+      "reason": "its Astro content collections and Vale existence-check halves rest on sources research.json does not list (no astro-* or vale existence claim); docs as code and MD043 are carried by check-guidelines-automatically and the A shared layout can be checked rationale (wtd-docs-as-code, mdl-md043-required-headings)"
+    },
+    {
+      "sentence": "**Questions left to the owner.** Whether gf-research-folder, gf-rule-cites-research, gf-rfc-keywords and gf-roled-parts stay MUST, since the outside sources put their substance at should or good-practice strength; whether gf-title-heading is kept, given markdownlint's default; whether gf-compliance-section is kept, since no source speaks to it; whether examples-are-non-normative is written as MUST NOT; whether normative-keywords-only-where-required belongs here or to requirement-keywords; whether keep-rule-lists-short applies to a rules part; whether the change history is ordered newest-first or oldest-first; whether the conv-* rules that state tool behaviour stay as design statements without outside research; and whether a rule is held to the strength of the weakest claim it cites, which no claim in this research states.",
+      "reason": "describes the guideline's own process: the questions the base left to the owner, each answered this run by the routing (gf-research-folder, gf-change-history as slots; gf-rfc-keywords, gf-roled-parts, gf-rule-cites-research, gf-title-heading replaced; gf-compliance-section and the conv-* tool rules returned unsupported) and by the strength rule"
+    },
+    {
+      "sentence": "[Clinical Practice Guidelines We Can Trust, Chapter 5: Current Best Practices and Standards for Development of Trustworthy CPGs: Part II, Traversing the Process](https://www.nationalacademies.org/read/13058/chapter/7) (The National Academies Press)",
+      "reason": "rests on a source research.json lists as unreadable: the National Academies Press copy of the IOM standards returned 403 (limitations); the IOM standards are now cited from the USPSTF-hosted standards sheet"
+    },
+    {
+      "sentence": "[Clinical Practice Guidelines We Can Trust, Chapter 1: Introduction](https://www.nationalacademies.org/read/13058/chapter/3) (The National Academies Press)",
+      "reason": "rests on a source research.json lists as unreadable: the National Academies Press copy of the IOM standards returned 403 (limitations); the IOM standards are now cited from the USPSTF-hosted standards sheet"
+    },
+    {
+      "sentence": "[Documentation style guide](https://docs.publishing.service.gov.uk/manual/docs-style-guide.html) (GOV.UK Developer Documentation)",
+      "reason": "a source research.json does not list and no claim cites (no govuk-* claim); avoiding duplication now rests on iso-avoid-duplication and w3c-reuse-not-rewrite"
+    },
+    {
+      "sentence": "[markdownlint Custom Rules (doc/CustomRules.md)](https://github.com/DavidAnson/markdownlint/blob/main/doc/CustomRules.md) (GitHub (DavidAnson/markdownlint))",
+      "reason": "a page research.json does not list; custom markdownlint rules now rest on mdl-custom-rules, taken from markdownlint's README, which the references list"
+    },
+    {
+      "sentence": "[Existence](https://docs.vale.sh/checks/existence) (docs.vale.sh)",
+      "reason": "a page research.json does not list and no claim cites (no vale existence claim); Vale is now cited only for vale-rule-per-file, vale-params and vale-config-without-touching-rules, from its Styles page"
+    },
+    {
+      "sentence": "[Scopes](https://docs.vale.sh/topics/scopes) (docs.vale.sh)",
+      "reason": "a page research.json does not list and no claim cites (no vale scopes claim); Vale is now cited from its Styles page"
+    },
+    {
+      "sentence": "[Content collections](https://docs.astro.build/en/guides/content-collections/) (docs.astro.build)",
+      "reason": "a source research.json does not list and no claim cites (no astro-* claim); checking guidelines automatically now rests on wtd-docs-as-code, mdl-md043-required-headings, mdl-custom-rules and vale-rule-per-file"
+    },
+    {
+      "sentence": "[OWASP Application Security Verification Standard (README)](https://github.com/OWASP/ASVS/blob/master/README.md) (GitHub (OWASP/ASVS))",
+      "reason": "a source research.json does not list and no claim cites (no asvs-* claim); stable and non-positional rule names now rest on mos-keep-anchors-across-versions, mdl-rule-names-and-aliases and iso-dated-references-renumbering"
+    },
+    {
+      "sentence": "[RFC 7991: The \"xml2rfc\" Version 3 Vocabulary](https://www.rfc-editor.org/rfc/rfc7991) (RFC Editor (IAB stream))",
+      "reason": "a source research.json does not list and no claim cites (no xml2rfc or rfc7991 claim)"
+    },
+    {
+      "sentence": "[Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/) (W3C)",
+      "reason": "a source research.json does not list and no claim cites (no wcag-* claim); keeping examples, notes and figures informative now rests on iso-examples-no-requirements and mos-examples-informative"
+    },
+    {
+      "sentence": "[How-to guides](https://diataxis.fr/how-to-guides/) (diataxis.fr)",
+      "reason": "a page research.json does not list and no claim cites (no diataxis-how-to claim); linking out now rests on diataxis-reference-links-out, iso-by-reference and w3c-reuse-not-rewrite"
+    },
+    {
+      "sentence": "[Standards Speak](https://www.martinfowler.com/bliki/StandardsSpeak.html) (martinfowler.com)",
+      "reason": "a source research.json does not list and no claim cites (no fowler-* claim); keeping reasons out of the rules now rests on diataxis-explanation-bounded and nasa-one-thought"
+    },
+    {
+      "sentence": "**conformance-and-scope-statement**: A guideline SHOULD include a statement describing what is required of those who follow it. (claim: w3c-qa-conformance-clause)",
+      "reason": "w3c-include-conformance-clause and w3c-conformance-clause-defines-requirements make the conformance statement a requirement, so its SHOULD level is refuted; the practice is carried at MUST by conformance-statement"
+    },
+    {
+      "sentence": "**guideline-defines-scope**: A guideline SHOULD define its scope. (claim: w3c-qa-define-scope)",
+      "reason": "w3c-define-scope and iso-scope-mandatory make the scope mandatory, so its SHOULD level is refuted; the practice is carried at MUST by guideline-defines-scope"
+    },
+    {
+      "sentence": "**scope-holds-no-requirements**: A guideline's scope statement SHOULD NOT include any requirements. (claim: w3c-qa-no-requirements-in-scope)",
+      "reason": "iso-scope-no-requirements bars requirements from the scope, so its SHOULD NOT level is refuted; the practice is carried at MUST NOT by scope-holds-no-requirements"
+    },
+    {
+      "sentence": "**gf-structured-guidance**: The guideline MUST write its requirements in one consistent style that tells them apart from the rest of its text. (claim: w3c-qa-consistent-requirement-style)",
+      "reason": "its MUST level is refuted by the merge with key-rules-identifiable: agree-key-recommendations-identifiable (a rating) and w3c-stick-to-style (advice) cover the same practice at SHOULD, the lowest strength among them; the practice is carried at SHOULD by gf-structured-guidance"
+    },
+    {
+      "sentence": "**normative-keywords-only-where-required**: A rule SHOULD use the RFC 2119 keywords with care and sparingly, only where they are required for interoperation or to limit harmful behaviour. (claim: rfc2119-use-sparingly)",
+      "reason": "rfc2119-sparingly says the keywords are used only where required, so its SHOULD level is refuted; the practice is carried at MUST by normative-keywords-only-where-required"
+    },
+    {
+      "sentence": "**references-marked-normative-or-informative**: A guideline's reference list SHOULD say whether each reference is normative or informative. (claim: rfc7322-references-normative-informative)",
+      "reason": "rfc7322-references-marked says the RFC Style Guide requires each reference to be marked, so its SHOULD level is refuted; the practice is carried at MUST by references-marked-normative-or-informative"
+    }
+  ]
+}
