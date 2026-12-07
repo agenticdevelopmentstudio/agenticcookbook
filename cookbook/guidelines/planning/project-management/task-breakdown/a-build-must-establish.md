@@ -5,7 +5,7 @@
 - `tasks-do-not-overlap`: no two tasks of the breakdown overlap in scope.
 - `split-into-vertical-slices`: each story or backlog item is split into vertical slices, not by architectural layer.
 - `doers-size-their-tasks`: every task's size was set by the people who will do it.
-- `task-sized-hours-to-a-few-days`: every backlog item or task too big to finish in hours to a couple of days is broken into smaller tasks, and none, including any task estimated at a week or more, is left unsplit.
+- `task-sized-hours-to-a-few-days`: every backlog item or task too big to finish in hours to a few days is broken into smaller tasks, and none, including any task estimated at a week or more, is left unsplit.
 - `split-unestimable-tasks`: no task whose duration cannot be estimated is left unsplit.
 - `story-fits-one-iteration`: every user story fits within one iteration.
 - `work-package-within-eighty-hours`: where a WBS is used, every lowest-level work package is about 80 hours of effort or less.
