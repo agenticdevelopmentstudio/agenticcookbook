@@ -221,3 +221,13 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
     - Fix: name each old rule by its old name (as renames.json maps them), cut the earlier-second-check list down to what this research's second check found (the Jira flag and rolling wave, already stated), and say the open questions were settled by the routing, in one sentence.
 - R1.5: intro.md and rationale.md, the reference to the project-record-linking guideline; artifact.json `related`: both parts name "the general convention for linking project records by its own guideline" and "the project-record-linking guideline" in plain text. That guideline exists in the cookbook (`adc.guideline.planning.project-management.project-record-linking`, id `23e55c7c-c16e-40d1-88a0-4b51148d2660`), but neither part links it and `related` leaves it out (criterion 6; cross-recipe-consistency). Fix: link it in both parts as `[adc.guideline.planning.project-management.project-record-linking](cookbook:23e55c7c-c16e-40d1-88a0-4b51148d2660)` and add the UUID to `related`.
 - R1.6: what-a-reviewer-looks-for.md, the cycle bullet: "(earlier, no topological-sort check over the exported links)" gives the reviewer the old value of the `cycle-check-method` slot as something to look for. That reads as a rule fixing the slot's value, which criterion 5 makes a finding. Fix: delete the parenthetical, leaving "no check over the links by the team's `cycle-check-method`".
+
+## Round 2 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none
+
+Disputes so far (disputes.md):
+
+- R1.4(b): the "earlier second check" paragraph is a sentence of the topic's own base text (current.md, Rationale), already marked in the draft as the earlier research's second check, not this one's; the lossless gate (cookr roles lossless) requires every base sentence to survive, and a base sentence of the topic is never obsolete, so it is kept as history and no rule rests on it (the rest of R1.4, old rule names and the open-questions sentence, is fixed)

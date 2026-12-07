@@ -2,47 +2,49 @@
 
 ## Findings
 
-- rules.md, `consider-tracking-more-often-than-reported` (and every part that carries it): the rule is at SHOULD ("SHOULD consider tracking…"). Its only claim, `consider-tracking-finer-than-reporting`, has a `trust.basis` that says "GAO's wording is 'should consider', an option to weigh, which supports MAY, not SHOULD". The prior claim was also marked contradicted in strength because the claim "supports MAY". The routing says to write the replacement "at the strength research.md says they support". So the rule outruns its claim, which breaks criteria 2 and 3. The same strength shows up as a requirement in three other parts: a-build-must-establish.md ("tracking progress more often than it is reported was considered"), a-complete-review-must-establish.md (the status-date bullet: "and tracking progress more often than it is reported was considered") and what-a-reviewer-looks-for.md ("or no thought given to tracking progress more often than it is reported"). Fix: write the rule at MAY, e.g. "A team MAY track progress in the schedule more often than it reports it, for example weekly when the reporting period is monthly. (claim: consider-tracking-finer-than-reporting)". Reword the build-bar line to "where the team tracks more often than it reports, …" (or a neutral statement), take the clause out of the review bar and drop it from the reviewer focus. Also update the rationale sentence that explains the rewrite: it should say the rule is now a MAY. I checked every other rule for this class against its claims' `trust.basis` and found one more, `at-risk-milestone-names-its-risk`, below.
-- rules.md, `at-risk-milestone-names-its-risk`: the rule is SHOULD, and it cites `github-status-updates`. That claim's `trust.basis` says the update message "is optional ('can also contain'), so it supports naming a reason as a permitted practice, not a required one". Naming the risk is exactly the practice this rule requires, so its weakest cited claim supports only MAY for it (criterion 3). Fix: drop `github-status-updates` from this rule's citation. `schedule-narrative-explains-changes`, `variance-root-cause-and-impact`, `linear-project-health-updates` and the PRINCE2 claims carry the SHOULD. The claim stays cited by `identify-at-risk-or-blocked-milestones` and `status-update-carries-status-and-target-date`, where it supports carrying a status. The other choice is to lower the rule to MAY.
-- rules.md, `status-update-carries-status-and-target-date` and `explain-every-milestone-date-change`: two rules require the same practice, which is a finding under criterion 5 (merge). The first requires each status update to carry "the status of the target date". The second requires each status update to "give the status of the key milestone dates, the finish date included". The target ship date is the finish date, and both rules cite `schedule-narrative-explains-changes` for it. The bars repeat the overlap: the review bar's "carries a status and the status of the target date" is a separate bullet from "every change to a key milestone date … is explained". Fix: in `status-update-carries-status-and-target-date`, keep only the update's own status (On track, At risk, Off track) and the optional milestone date, and leave the date's status to `explain-every-milestone-date-change`. If the two rules are merged instead, record the merged-away name in renames.json. Both are SHOULD, so the strength does not change. Bring the build-bar, review-bar and reviewer-focus lines into line with whichever fix is chosen.
-- rationale.md, paragraphs 2, 5 and 6: the rationale mangles rule names and carries history that this research does not hold.
-  - (a) Old rule names were overwritten by the new ones, so three sentences say nothing:
-    - "required one in `check-chains-for-cycles`; … and the rule is `check-chains-for-cycles`": the old rule was `check-chains-by-topological-sort`.
-    - "Two rules were kept word for word from projectteam's checks …: `status-update-carries-status-and-target-date` and …": the old rule was `milestone-has-status-and-target-date`.
-    - "`consider-tracking-more-often-than-reported` was contradicted too … so the rule is now `consider-tracking-more-often-than-reported`": the old rule was `track-more-often-than-reported`.
-  - (b) Paragraph 5 ("An earlier second check found twelve claims supported only in part …", including "GAO does not call either a 'common error'" and "Microsoft Project's cancel option (not stated as the default)") is carried from the current text. Nothing in this topic's research.json or second-check.md records it. The brief says to write from the research alone, never the old text (source fidelity).
-  - (c) Paragraph 6 still lists "The owner's open questions" as the frame, but owner-list.md has no splits and no open questions.
-  - Fix: name each old rule by its old name (as renames.json maps them), cut the earlier-second-check list down to what this research's second check found (the Jira flag and rolling wave, already stated), and say the open questions were settled by the routing, in one sentence.
-- intro.md and rationale.md, the reference to the project-record-linking guideline; artifact.json `related`: both parts name "the general convention for linking project records by its own guideline" and "the project-record-linking guideline" in plain text. That guideline exists in the cookbook (`adc.guideline.planning.project-management.project-record-linking`, id `23e55c7c-c16e-40d1-88a0-4b51148d2660`), but neither part links it and `related` leaves it out (criterion 6; cross-recipe-consistency). Fix: link it in both parts as `[adc.guideline.planning.project-management.project-record-linking](cookbook:23e55c7c-c16e-40d1-88a0-4b51148d2660)` and add the UUID to `related`.
-- what-a-reviewer-looks-for.md, the cycle bullet: "(earlier, no topological-sort check over the exported links)" gives the reviewer the old value of the `cycle-check-method` slot as something to look for. That reads as a rule fixing the slot's value, which criterion 5 makes a finding. Fix: delete the parenthetical, leaving "no check over the links by the team's `cycle-check-method`".
+none
 
 ## Checked
 
-- Every rule ends with exactly one citation and nothing after it. All 43 rules' cited ids exist in research.json, and a verdict names each one. No rule cites a `-prior` claim.
-- Every claim with a `supported` or `new` verdict is cited by at least one rule. The only uncited claims are the four `-prior` claims.
-- All six `new` verdicts have a rule: `milestone-has-completion-criteria`, `float-is-not-contingency`, `contingency-under-change-control`, `find-variance-cause-and-impact`, `reforecast-work-left-before-the-status-date` and `plan-near-term-in-detail`. Every `supported` rule is kept under its own name.
-- The refuted claims carry no MUST. `jira-flag-impediment` is cited only by SHOULD rules (`identify-at-risk-or-blocked-milestones`, `blocked-milestone-has-issue-or-concern`). `rolling-wave-near-term-detail` is cited only by the MAY rule `plan-near-term-in-detail`, which says only what the quote holds (near-term detail).
-- Each of the three MUSTs follows from its claims at must strength:
-  - `justify-missing-logic` rests on `missing-logic-justified` (GAO "must").
-  - `justify-unavoidable-hard-constraints` rests on `justify-unavoidable-hard-constraint` (GAO "must").
-  - `milestone-chains-have-no-cycles` rests on GAO's "cannot validly exist", Microsoft Project's inability to calculate dates across a cycle, and graphlib.
-- The MAYs match permissive claims: `document-standard-milestones` (an example, not a requirement), `size-contingency-by-risk-analysis` (NASA's several methods), `critical-chain-is-an-option`, `forecast-charts-do-not-replace-empiricism`, `commit-near-term-forecast-later` and `fix-the-date-flex-the-scope`.
-- Replace: `blocked-milestone-has-issue-or-concern` is rewritten at SHOULD from the four routed claims, not in its prior words. Its "comment suggested but not required" matches `jira-flag-impediment`. `status-update-carries-status-and-target-date` is rewritten from its routed claims and leaves a milestone's own date optional.
-- Slot: `cycle-check-method` is declared in `## Slots` with its permitted values and the earlier setting. `check-chains-for-cycles` names the slot and fixes no value. The how-to presents the topological sort only as one setting.
-- renames.json maps all three renamed rules to their new names, matching artifact.json `rule_aliases`. Leave out, Real splits and Merge from the routing are all `none`.
-- `cookr roles check` is ok: 43 rules, no findings, four skills compiled. Every rule has exactly one build-bar line, and no line names something that is not a rule.
-- `cookr validate` passes for this folder. Its repo-wide failures are in `task-breakdown`, `project-record-linking` and `test-impact-analysis`, not this topic.
-- The examples run as stated. graphlib gives the order `start, api-freeze, docs-ready, beta, launch`, and the cyclic case prints exactly `api-freeze -> docs-ready -> launch -> start -> api-freeze`. Worked by hand, the weighted longest path is start, api-freeze, beta, launch (30 days against 23).
-- Frontmatter: `summary` is 155 characters and describes the new text. `tags` fit and `platforms` is empty, which suits a tool-neutral planning topic. `version`, `modified` and Change History are left for stage 5.
-- The structure follows guideline-formatting: an intro, Rules in subsections, Slots, three how-tos marked informative, Examples, the reviewer focus, the review bar, the build bar, Rationale, References (all informative) and Change History.
+- rules.md, `consider-tracking-more-often-than-reported`: now "A team MAY track progress in the schedule more often than it reports it…", at the MAY that `consider-tracking-finer-than-reporting`'s `trust.basis` supports; it is the only claim cited.
+- The build bar's line for that rule is now conditional ("where the team tracks progress more often than it reports it, …"). The clause is gone from the review bar's status-date bullet and from the reviewer focus. The rationale now calls the rule "a MAY".
+- rules.md, `at-risk-milestone-names-its-risk`: `github-status-updates` is dropped from its citation. The remaining claims (`schedule-narrative-explains-changes`, `variance-root-cause-and-impact`, `linear-project-health-updates`, `prince2-highlight-reports-issues`, `prince2-issue-includes-concern`) carry the SHOULD.
+- rules.md, `status-update-carries-status-and-target-date` is merged into `explain-every-milestone-date-change`. That rule now covers the update's status, the status of the key milestone dates (finish date included), the explanation of changes and the optional milestone date. It cites the union of both rules' claims and stays at SHOULD.
+- In that merge, `github-status-updates` supports the status clause, which its basis allows; only its message is optional. `linear-milestones-optional-date` (basis: vendor documentation, no limit) supports the optional-date clause. No claim is cited above its strength.
+- renames.json maps `status-update-carries-status-and-target-date` and `milestone-has-status-and-target-date` to `explain-every-milestone-date-change`. artifact.json `rule_aliases` carries the three old base names: `check-chains-by-topological-sort`, `milestone-has-status-and-target-date` and `track-more-often-than-reported`. `status-update-carries-status-and-target-date` existed only in draft 1, never in the base.
+- The build bar, review bar and reviewer focus are brought into line with the merge. The separate `status-update-carries-…` build-bar line is gone. The review bar and reviewer focus now ask for "a status and the status of the key milestone dates, the finish date included". The milestone date stays optional.
+- rationale.md, paragraphs 2 and 6: old rules are named by their old names: "check-chains-by-topological-sort", "milestone-has-status-and-target-date" and "track-more-often-than-reported". Each new name matches renames.json.
+- rationale.md, paragraph 6 says in one sentence that the routing settled the open questions. owner-list.md confirms it lists no real split and no open question.
+- intro.md and rationale.md now link `[adc.guideline.planning.project-management.project-record-linking](cookbook:23e55c7c-c16e-40d1-88a0-4b51148d2660)`, and artifact.json `related` carries `23e55c7c-c16e-40d1-88a0-4b51148d2660`.
+- what-a-reviewer-looks-for.md, the cycle bullet: the parenthetical with the slot's old value is deleted. The bullet reads "no check over the links by the team's `cycle-check-method`".
+- R1.4(b) dispute: the "earlier second check" paragraph is a sentence of the topic's own base (current.md line 293). Under stage 5's lossless rules (references/stage-5.md, Step 1.2), `obsolete` is open only to a folded copy's sentence, and `follows` only to a sentence restating a returned or replaced rule. This paragraph is neither, so it has to survive. The draft labels it the earlier research's second check, separate from this research's check, and no rule rests on it.
+- Every claim cited in rules.md exists in research.json. No rule cites a `-prior` claim.
+- `cookr roles check` on the folder completes and compiles all four skills.
+
+## Rulings
+
+- R1.1: fixed — the rule is MAY; the build bar is conditional; the clause is out of the review bar and reviewer focus; the rationale says MAY.
+- R1.2: fixed — `github-status-updates` is dropped from `at-risk-milestone-names-its-risk`'s citation.
+- R1.3: fixed — the two rules are merged into `explain-every-milestone-date-change` at SHOULD, the merged-away name is recorded in renames.json, and the bars and reviewer focus match.
+- R1.4: disputed-accepted — (a) and (c) are fixed. For (b), the author is right: the paragraph is a base sentence that the lossless gate cannot account for as obsolete or follows. It is labelled as the earlier check's history, and no rule rests on it.
+- R1.5: fixed — both parts link project-record-linking by UUID, and `related` carries it.
+- R1.6: fixed — the parenthetical is deleted.
 
 ## Lint
 
-/lint-artifact on `cookbook/guidelines/planning/project-management/milestone-scheduling`: Pass 28, Warn 2, Fail 0. RESULT: CLEAN.
-- WARN GF-04: no `## Compliance` section. The guideline uses the review-bar and build-bar parts instead.
-- WARN keep-rule-lists-short: some rule subsections are longer than seven items ("Defining milestones" has nine).
-- The FM-01 to FM-13, GF-01 to GF-03 and link checks all pass, and `cookr validate` reports nothing for this folder.
+/lint-artifact on cookbook/guidelines/planning/project-management/milestone-scheduling (cookr run as instructed):
+
+```
+FM-01..FM-13, GF-01..GF-04, gf-summary-statement, gf-rfc-keywords, gf-named-rules,
+gf-rule-cites-research, gf-roled-parts, declare-values-left-to-implementer,
+guideline-defines-scope, references-marked-normative-or-informative, gf-research-folder: PASS
+=== LINT SUMMARY ===
+Artifact: milestone-scheduling
+Type: guideline
+Pass: 24 | Warn: 0 | Fail: 0
+RESULT: CLEAN — artifact passes all checks.
+```
 
 lint: clean
 
-verdict: fail
+verdict: pass
