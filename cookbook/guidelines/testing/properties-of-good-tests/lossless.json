@@ -238,7 +238,7 @@
     {
       "sentence": "`must-be-composable`: every test can run in any subset and any order",
       "follows": "must-be-composable",
-      "reason": "Restates must-be-composable's prior definition, which the research replaced: Beck's Composable is testing dimensions of variability separately and combining the results (beck-composable-definition); running in any subset or order is now part of should-be-isolated (first-same-in-suite-or-alone, beck-isolated-order-independent) and is probed by check-composability-with-subset-runs (go-run, jest-testnamepattern)."
+      "reason": "Restates must-be-composable's prior definition, which the research replaced: Beck's Composable is testing dimensions of variability separately and combining the results (beck-composable-definition); running in any subset or order is now part of should-be-isolated (first-same-in-suite-or-alone, beck-isolated-order-independent) and is probed by check-isolation-with-subset-runs (go-run, jest-testnamepattern)."
     },
     {
       "sentence": "`must-be-composable`: a test that fails when run alone, in a subset, or in a different order",

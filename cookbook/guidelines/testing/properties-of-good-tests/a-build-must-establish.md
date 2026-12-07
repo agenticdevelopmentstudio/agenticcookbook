@@ -2,7 +2,6 @@
 - `should-be-isolated`: no test shares mutable state with another or relies on another having run first, or a note says why not
 - `should-be-composable`: the tests vary each dimension of variability separately, or a note says why not
 - `should-be-deterministic`: the code under test reads no clock, random number or outside state its tests do not control, or a note says why not
-- `pass-clock-and-random-values-in`: each clock and random value the code under test uses is passed in by its unit tests, or a note says why not
 - `should-be-fast`: test timings show each test within the team's `test-speed-budget` for its size, or a note says why not
 - `should-be-writable`: tests need little setup to author, or a note says why not
 - `should-be-readable`: each failure output names what broke and why, or a note says why not
@@ -17,7 +16,7 @@
 - `weigh-conflicting-properties-by-test-purpose`: each test that gives up a property states the purpose it gives it up for, or a note says why not
 - `check-order-independence-with-shuffled-runs`: where used, the suite passes when run in a randomized order
 - `reproduce-shuffled-runs-from-seed`: where used, each shuffled run's seed is in its log
-- `check-composability-with-subset-runs`: where used, a subset of the tests, run alone, passes
+- `check-isolation-with-subset-runs`: where used, a subset of the tests, run alone, passes
 - `check-determinism-with-repeated-runs`: where used, repeated runs of the suite give the same result
 - `should-isolate-test-vectors`: every test vector is independent: none shares mutable state with or depends on the order of another. Where one is not, a note says why.
 - `should-make-expected-results-deterministic`: every expected result is unambiguous, with one output per input. Where one is not, a note says why.

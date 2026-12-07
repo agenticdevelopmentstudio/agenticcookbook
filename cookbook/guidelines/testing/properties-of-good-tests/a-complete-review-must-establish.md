@@ -2,7 +2,6 @@
 - `should-be-isolated`: no test shares mutable state or depends on execution order. Where one does, the code says why.
 - `should-be-composable`: the suite tests each dimension of variability separately and combines the results, or the code says why not
 - `should-be-deterministic`: every test produces the same result every time. Where one does not, the code says why.
-- `pass-clock-and-random-values-in`: code under test that uses a clock or random numbers is passed those values by its unit tests, or the code says why not
 - `should-be-fast`: each test runs within the team's `test-speed-budget` for its size, or the code says why not
 - `should-be-writable`: tests are easy to author with low ceremony, or the code says why not
 - `should-be-readable`: a failing test tells you what broke and why, or the code says why not
@@ -17,7 +16,7 @@
 - `weigh-conflicting-properties-by-test-purpose`: each property a test gives up is one its purpose trades for another, or the code says why
 - `check-order-independence-with-shuffled-runs`: where the build shuffles, the shuffled runs pass
 - `reproduce-shuffled-runs-from-seed`: where the build sets a seed, each shuffled run's seed is recorded
-- `check-composability-with-subset-runs`: where the build runs subsets, each subset passes
+- `check-isolation-with-subset-runs`: where the build runs subsets, each subset passes
 - `check-determinism-with-repeated-runs`: where the build repeats tests, every repeat gives the same result
 - `should-isolate-test-vectors`: no shared mutable state or ordering dependency exists between any two test vectors. Where one does, the artifact says why.
 - `should-make-expected-results-deterministic`: every expected result is unambiguous and the same input always produces the same output. Where one is not, the artifact says why.

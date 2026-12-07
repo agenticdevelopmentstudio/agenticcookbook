@@ -2,7 +2,6 @@
 - `should-be-isolated`: shared mutable state between tests, or a test that relies on another having run first
 - `should-be-composable`: a test that varies several dimensions of the code at once where testing each dimension separately and combining the results would do
 - `should-be-deterministic`: a test whose result varies between runs
-- `pass-clock-and-random-values-in`: code under test that reads the system clock or a random number generator its unit tests cannot set
 - `should-be-fast`: a test that takes longer than the team's `test-speed-budget` for its size
 - `should-be-writable`: heavy setup ceremony that makes a test hard to author
 - `should-be-readable`: a failure message that does not say what broke and why
@@ -17,7 +16,7 @@
 - `weigh-conflicting-properties-by-test-purpose`: a test held to a property its purpose trades away, such as a large end-to-end test held to a unit test's speed
 - `check-order-independence-with-shuffled-runs`: where the build shuffles, a test that fails only in some orders
 - `reproduce-shuffled-runs-from-seed`: where the build shuffles, a failing shuffled run whose seed cannot be found
-- `check-composability-with-subset-runs`: where the build runs subsets, a test that passes in the full suite and fails in a subset, or the reverse
+- `check-isolation-with-subset-runs`: where the build runs subsets, a test that passes in the full suite and fails in a subset, or the reverse
 - `check-determinism-with-repeated-runs`: where the build repeats tests, a test that both passes and fails over the repeats
 - `should-isolate-test-vectors`: a vector that relies on state left by another vector, or on running in a set order
 - `should-make-expected-results-deterministic`: an expected result that admits more than one reading, or that could differ for the same input
