@@ -227,3 +227,9 @@ When carrying a lost sentence into a rule, every word added to the rule must be 
 - L2.5: Lossless failure: "One field standing for both severity and priority, or a severity scale with undefined levels, or levels judged by something other than impact, such as being a regression.": judged fail by independent judge (opus): Says more than define-issue-severity-levels' prior quote: 'one field standing for both severity and priority' is not in it; it is carried by severity-kept-apart-from-priority and the review focus's fifth bullet.
 - L2.6: Lossless failure: "New issues that no named person or rotation triages, untriaged issues that look the same as triaged ones, or issues left untriaged past the stated time.": judged fail by independent judge (opus): Says more than triage-new-issues-promptly's prior quote: 'new issues that no named person or rotation triages' is not in it; it is carried by triage-has-a-named-owner and the review focus's seventh bullet.
 - L2.7: Lossless failure: "An issue with no owner or more than one, or a critical issue left without an owner past the stated time and not escalated.": judged fail by independent judge (opus): Says more than critical-issue-owned-or-escalated's prior quote: 'an issue with no owner or more than one' (every issue, not only critical) is not in it; it is carried by every-issue-has-one-owner and the review focus's eighth bullet.
+
+## Round 3 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none
