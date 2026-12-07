@@ -1,74 +1,91 @@
 
-- `if-applicability`: every file under `ingredients/` but `_template.md` has `type: ingredient`, and every file with that type is checked as an ingredient
-- `if-frontmatter-complete`: the frontmatter holds every required field the conventions list, and no `domain` field
-- `tmpl-approval-fields`: the frontmatter carries `approved-by: ""` and `approved-date: ""`, as the template does
-- `if-type-field`: the `type` field is `ingredient`
-- `if-title-heading`: the first H1 is the frontmatter `title`, exactly
-- `if-section-order`: the sections appear in the 22-entry order, every section not marked MAY is present, and none is out of order
-- `short-required-core-labelled-optional-rest`: every section of the format is either required (unmarked in `if-section-order`; `## Appearance` and `## States` by UI ingredients only) or labelled optional (marked MAY there)
-- `present-section-uses-specified-heading`: each present section uses its specified heading and heading level
-- `inapplicable-section-stated-not-omitted`: no section the ingredient carries is empty: each with nothing to say says so in one line
-- `informative-sections-labelled`: any section marked non-normative states no requirement
-- `section-structure-machine-checked`: any tool check of the structure (heading list, required headings, frontmatter schema, ordered sections) passes
-- `requirement-keywords-without-section-flagged`: any tool check for RFC 2119 keywords without a `## Behavioral Requirements` section passes
-- `component-recipe-sections-in-order`: a component recipe carries Overview, Behavioral Requirements, Appearance, States, Accessibility, Conformance Test Vectors and Edge Cases, in that order
-- `if-overview`: `## Overview` describes briefly what the component is
-- `overview-states-when-to-use`: `## Overview` says when to use the component
-- `overview-states-when-not-to-use`: `## Overview` says when not to use the component
-- `overview-states-why-to-use`: `## Overview` says why the component should be used
-- `if-behavioral-requirements`: a `## Behavioral Requirements` section states the ingredient's conformance requirements
-- `behavioral-requirements-keyword-levels`: every requirement carries an RFC 2119 keyword giving its level: MUST, SHOULD or MAY
-- `behavioral-requirements-one-style`: every requirement is written in the same style, set apart from the section's other text
-- `behavioral-requirements-named`: every requirement carries a unique bold kebab-case name
-- `if-appearance`: a UI ingredient's `## Appearance` defines corner radius, padding, font, background, foreground, border, shadow and size constraints
-- `tmpl-appearance-properties`: any visual property `## Appearance` gives carries its value
-- `appearance-contrast-in-all-states`: the colors given keep text at 4.5:1 and icons at 3:1 against their background in every interactive state
-- `if-states`: a UI ingredient with interactive states has a `## States` table defining its visual state changes (default, pressed, disabled, focused, loading, etc.)
-- `tmpl-states-table`: `## States` is a `| State | Appearance change |` table with a row for each state the component takes
-- `states-include-hover-and-selected`: a component that can be hovered or selected has Hover and Selected rows
-- `if-accessibility`: a `## Accessibility` section is present
-- `accessibility-role`: a UI ingredient's `## Accessibility` gives the component's role or trait
-- `accessibility-role-from-apg`: where APG has a pattern for the component, the role given is that pattern's
-- `accessibility-label`: a UI ingredient's `## Accessibility` states the component's label requirements
-- `accessibility-state-announcements`: a UI ingredient's `## Accessibility` states how each change to the component's states is notified to assistive technologies
-- `accessibility-min-target-size`: `## Accessibility` gives a minimum target size
-- `accessibility-not-applicable-stated`: an infrastructure ingredient's `## Accessibility` says accessibility is out of scope for it, and why
-- `accessibility-keyboard-interaction`: `## Accessibility` describes the component's keyboard interaction
-- `per-platform-target-sizes`: the minimum target size is given for each platform from that platform's own guidelines
-- `tmpl-accessibility-min-tap-target`: `## Accessibility` holds the template's items: role/trait, label requirements, announced state changes and a minimum tap target of 44×44pt
-- `if-test-vectors`: `## Conformance Test Vectors` is present, each vector pairing an input with its expected outcome
-- `test-vectors-table`: the vectors are a `| ID | Requirements | Input | Expected |` table
-- `tmpl-test-vector-id-format`: every test vector has a unique ID in the `component-001` form
-- `test-vectors-map-to-requirements`: every test vector names in its Requirements column the named requirements it tests
-- `test-vectors-cover-pass-fail-inapplicable`: each requirement has vectors expecting passed, failed and inapplicable
-- `template-carries-test-vectors`: `_template.md` carries a `## Conformance Test Vectors` section
-- `if-edge-cases`: `## Edge Cases` describes boundary conditions, error states and unexpected input
-- `assumptions-and-limitations-stated`: `## Edge Cases` lists the known assumptions, limitations and exceptions
-- `out-of-scope-cases-stated`: `## Edge Cases` says which cases are out of scope, and why
-- `if-configuration`: `## Configuration` is an Option, Type, Default, Description table, or the note "This ingredient has no configurable options."
-- `tmpl-deep-linking-patterns`: `## Deep Linking` is a Platform, URL Pattern table with the template's rows: Apple `{{app_scheme}}://component-name`, Android `https://{{app_domain}}/component-name` and Web `/component-name`
-- `deep-links-use-verified-https-links`: each deep link is a verified https link (a universal link on Apple platforms, an App Link on Android)
-- `tmpl-localization-table`: `## Localization` is a String Key, Default (en), Context table with each string's context
-- `tmpl-accessibility-options`: `## Accessibility Options` is an Option, Behavior table covering Reduce Motion, Increase Contrast, Differentiate Without Color and, where offered, Dynamic Type
-- `accessibility-options-include-text-size`: an ingredient that shows text carries `## Accessibility Options`, and it says how the text resizes to 200 percent without loss of content or function
-- `tmpl-feature-flags-table`: every flag in `## Feature Flags` has its key and its default value
-- `tmpl-analytics-events`: `## Analytics` is an Event, Properties, When table with the template's rows: `component_name.viewed` (`{}`, Component appears on screen) and `component_name.interacted` (`{ action: string }`, User interacts with component)
-- `analytics-event-names-fit-platform-limits`: every event sent to Firebase Analytics has a name of letters, digits and underscores, starting with a letter, at most 40 characters
-- `tmpl-privacy-fields`: `## Privacy` states Data collected, Storage, Transmission and Retention
-- `privacy-states-none-collected`: the `## Privacy` of an ingredient that collects no data says that none is collected
-- `privacy-states-encryption-in-transit`: `## Privacy` says whether data leaving the device is encrypted in transit
-- `if-logging`: `## Logging` defines subsystem, category and an Event, Level, Message table
-- `tmpl-logging-subsystem-category`: any subsystem named is a large functional area and any category a specific area within it
-- `if-platform-notes`: `## Platform Notes` gives per-platform guidance for SwiftUI, Compose and React/Web at least, or only the target platform of a single-platform ingredient
-- `tmpl-platform-notes-platforms`: each targeted platform the template lists has an entry
-- `platform-notes-none-stated`: a platform with nothing to add says so in one line
-- `if-reference-implementations`: no authored `## Reference Implementations` section exists, and every implementation recorded in `index.json` exists unless `planned`
-- `if-design-decisions`: `## Design Decisions` exists, each decision in the form **Decision**: Description. **Rationale**: Why. **Approved**: yes | pending
-- `tmpl-design-decisions-approved`: each decision carries its status: pending until its stakeholders agree, then yes
-- `if-compliance`: `## Compliance` is a Check, Status, Category table, its status values `passed`, `failed`, `partial`, each check linked to its definition in the relevant compliance category file
-- `tmpl-compliance-link-form`: each compliance row links its check by UUID, `[adc.check.<document>.<check-name>](cookbook:<check-uuid>)`
-- `compliance-status-includes-inapplicable`: a check that does not apply is reported `inapplicable`, not passed
-- `if-change-history`: the file ends with a Version, Date, Author, Summary `## Change History` table
-- `change-history-iso-dates`: every Change History date is ISO 8601
-- `released-version-immutable`: no released version's contents were changed; every change is a new version
+### The file and its sections
+
+- `if-frontmatter-complete`: the frontmatter holds every field the team's `ingredient-required-fields` setting lists.
+- `if-title-heading`: the H1 and the frontmatter `title` are the same text.
+- `if-section-order`: the sections follow the order the team's `ingredient-section-order` setting gives.
+- `short-required-core-labelled-optional-rest`: the section list keeps few sections required and labels the rest optional.
+- `present-section-uses-specified-heading`: each section carried uses the heading the list specifies.
+- `inapplicable-section-stated-not-omitted`: a required section with nothing to say is kept with one line saying so.
+- `informative-sections-labelled`: an informative section may open with a non-normative label.
+- `normative-and-informative-distinguished`: normative and informative text are told apart, with no requirement keywords in informative text.
+- `section-structure-machine-checked`: the headings and order may be checked by a tool.
+- `requirement-keywords-without-section-flagged`: keywords with no requirements section may be flagged.
+
+### Overview and requirements
+
+- `if-overview`: an Overview describes the component and its scope.
+- `overview-states-when-to-use`: the Overview says when to use the component.
+- `overview-states-when-not-to-use`: the Overview says when not to use it and, where known, what to use instead.
+- `overview-states-why-to-use`: the Overview says in one line how the component helps users.
+- `component-research-summarized`: the research behind the component is summarised.
+- `if-behavioral-requirements`: a Behavioral Requirements section states what conformance requires.
+- `behavioral-requirements-keyword-levels`: each requirement states its level with an RFC 2119 keyword.
+- `behavioral-requirements-one-style`: the requirements share one style.
+- `behavioral-requirements-named`: each requirement has a unique name in the team's `requirement-name-format`.
+- `deprecated-features-identified`: each deprecated feature is identified.
+- `security-and-privacy-considerations-stated`: the security and privacy considerations are stated.
+
+### Appearance, states and accessibility
+
+- `if-appearance`: a visual component's ingredient names its parts and their visual properties in writing.
+- `tmpl-appearance-properties`: values may be given for each property in the team's `appearance-properties`.
+- `appearance-contrast-in-all-states`: text reaches 4.5:1 and icons and boundaries 3:1 in every interactive state.
+- `disabled-state-exempt-from-contrast`: a disabled state may fall below those ratios.
+- `if-states`: an interactive component's ingredient documents its states, a press state among them.
+- `tmpl-states-table`: the States section covers each state in the team's `component-state-rows` that the component takes.
+- `states-include-hover-and-selected`: hover and selected states are included where the component takes them.
+- `if-accessibility`: an Accessibility section is present.
+- `accessibility-role`: each part's role is given.
+- `accessibility-role-from-apg`: the role matches the APG pattern where one exists.
+- `accessibility-label`: how each part gets its accessible name is given.
+- `accessibility-state-announcements`: how state changes and status messages are exposed is given.
+- `accessibility-keyboard-interaction`: the keyboard interaction for each operable part is given.
+- `accessibility-focus-order-documented`: the flow of focus is documented.
+- `accessibility-not-applicable-stated`: an ingredient with no user interface says so in one line.
+- `per-platform-target-sizes`: a minimum target size is given per targeted platform, from that platform's guidelines.
+- `tmpl-accessibility-options`: the response to reduce-motion, increase-contrast and text-size settings, and meaning beyond colour, are given.
+- `accessibility-options-include-text-size`: text enlarges to 200 percent, 140 percent on watchOS, without loss.
+
+### Test vectors, edge cases and scope
+
+- `if-test-vectors`: a Conformance Test Vectors section of sample tests is present.
+- `tmpl-test-vector-id-format`: each vector has a unique ID in the team's `test-vector-id-format`.
+- `test-vectors-table`: each vector pairs an input with its expected outcome.
+- `test-vectors-map-to-requirements`: each vector names the requirement it checks.
+- `test-vectors-cover-pass-fail-inapplicable`: the vectors include passed, failed and inapplicable outcomes.
+- `if-edge-cases`: an Edge Cases section defines how errors are handled.
+- `assumptions-and-limitations-stated`: assumptions, limitations and known issues are stated.
+- `out-of-scope-cases-stated`: what is out of scope is stated.
+
+### Configuration, platforms and links
+
+- `if-configuration`: a Configuration table describes each option.
+- `configuration-marks-required-and-defaults`: each option is marked required or optional, with its default.
+- `if-platform-notes`: a Platform Notes section is present.
+- `tmpl-platform-notes-platforms`: each targeted platform has an entry.
+- `platform-notes-none-stated`: a platform with nothing to add says so in one line.
+- `deep-links-use-verified-https-links`: links use universal links and App Links, not a custom URL scheme.
+
+### Logging, localization, flags, analytics and privacy
+
+- `tmpl-logging-subsystem-category`: an Apple Logging section names its subsystem and category.
+- `tmpl-localization-table`: each string has its key, default English text and context.
+- `tmpl-feature-flags-table`: each flag has its key and default.
+- `tmpl-analytics-events`: event names use letters, digits and underscores and start with a letter.
+- `analytics-event-names-fit-platform-limits`: event names sent to Firebase or Google Analytics are 1 to 40 such characters.
+- `tmpl-privacy-fields`: data collected, storage, transmission and retention are given.
+- `privacy-states-none-collected`: an ingredient that collects nothing says so.
+- `privacy-states-encryption-in-transit`: whether collected data is encrypted in transit is said.
+
+### Decisions, compliance and history
+
+- `if-design-decisions`: significant decisions are recorded as short records.
+- `tmpl-design-decisions-approved`: each decision carries its status.
+- `if-compliance`: a Compliance section reports each check's outcome.
+- `compliance-status-includes-inapplicable`: each outcome is passed, failed or inapplicable.
+- `if-change-history`: a non-normative Change History records a version per merged change.
+- `change-history-iso-dates`: each date is YYYY-MM-DD.
+- `change-history-latest-first`: the latest version is listed first.
+- `released-version-immutable`: no released version's content is changed.
 

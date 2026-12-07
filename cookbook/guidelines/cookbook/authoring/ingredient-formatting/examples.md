@@ -1,33 +1,19 @@
 
-A States table for a toggle that can be hovered and selected:
+This part is informative: the examples below show the rules applied, and the text inside them is sample text.
+
+A behavioral requirement, named, with its level stated by a keyword:
 
 ```markdown
-| State | Appearance change |
-|-------|-------------------|
-| Default | Track grey, thumb left |
-| Hover | Track one step darker |
-| Pressed | Thumb grows 10% |
-| Selected | Track accent color, thumb right |
-| Disabled | 40% opacity, no hover or press |
-| Focused | 2pt focus ring outside the track |
+- **ordered-list**: The control MUST keep its messages in the order they arrived.
 ```
 
-Conformance test vectors with all three outcomes for one requirement:
+A test vector that names the requirement it checks and pairs an input with its expected outcome:
 
 ```markdown
-| ID | Requirements | Input | Expected |
-|----|--------------|-------|----------|
-| toggle-001 | must-announce-state | A screen reader focuses the toggle while it is on | "On" is announced: passed |
-| toggle-002 | must-announce-state | The toggle announces nothing when focused | failed |
-| toggle-003 | must-announce-state | The toggle is hidden from the accessibility tree by its container | inapplicable |
-```
-
-A Feature Flags section, in the template's table, each flag with its key and its default:
-
-```markdown
-| Flag Key | Default | Description |
-|----------|---------|-------------|
-| `{{app_prefix}}.component_name` | `true` | Enables this component |
+| ID | Requirement | Input | Expected |
+|----|-------------|-------|----------|
+| tv-01 | ordered-list | three messages arrive in order | they are shown in arrival order (passed) |
+| tv-02 | ordered-list | the list is empty | inapplicable |
 ```
 
 A Privacy section for a component that collects nothing:
@@ -35,25 +21,13 @@ A Privacy section for a component that collects nothing:
 ```markdown
 ## Privacy
 
-- **Data collected**: None
-- **Storage**: None
-- **Transmission**: No data leaves the device
-- **Retention**: None
-- **Encryption in transit**: Not applicable: nothing is transmitted
+This component collects no data: nothing leaves the device.
 ```
 
-Event names that Firebase Analytics accepts:
+Analytics event names that fit Firebase and Google Analytics, and one that does not:
 
 ```markdown
-| Event | Properties | When |
-|-------|------------|------|
-| `toggle_viewed` | `{}` | Component appears on screen |
-| `toggle_changed` | `{ value: boolean }` | User changes the toggle |
-```
-
-A Design Decisions entry with its status:
-
-```markdown
-- **Decision**: The toggle animates its thumb over 150 ms. **Rationale**: Matches the platform switch. **Approved**: pending
+- `chat_message_sent` fits.
+- `chat.message.sent` does not: a dot is not allowed.
 ```
 
