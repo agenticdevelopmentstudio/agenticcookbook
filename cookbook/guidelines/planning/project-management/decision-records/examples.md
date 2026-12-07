@@ -17,12 +17,15 @@ The record that replaces it:
 
 Status: accepted
 Date: 2026-11-10
+Owner: platform architect
 Decision-makers: platform team lead
-Owner: platform engineer on call for sessions
 Supersedes: [7. Keep session data in the database](0007-session-database.md)
+Reviewed: platform team review, 2026-11-08
+Links: issue #482, pull request #497
 
 ## Context
-Session reads now dominate database load at peak traffic. Record 7 kept sessions in the database; that choice changed because of this load.
+Session reads now dominate database load at peak traffic.
+Record 7 kept sessions in the database; that load is why the decision changes.
 
 ## Decision drivers
 - Read-after-write consistency for sessions.
@@ -34,6 +37,7 @@ Session reads now dominate database load at peak traffic. Record 7 kept sessions
 
 ## Decision
 Session data moves to a shared cache.
+It is the only option that keeps read-after-write consistency while taking session reads off the database.
 
 ## Consequences
 - Good: database load at peak falls.

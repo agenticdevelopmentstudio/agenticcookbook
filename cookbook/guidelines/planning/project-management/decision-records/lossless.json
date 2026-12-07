@@ -1,0 +1,262 @@
+{
+  "base": "f7736c6943a7d03f4426f4cf02638d12b705ddf8",
+  "moved": [
+    {
+      "sentence": "A later decision that changes an earlier one never silently contradicts it: it is a new record rather than an edit, it marks the old one superseded, and the old record's status should link to its replacement.",
+      "to": [
+        "intro"
+      ]
+    },
+    {
+      "sentence": "**record-decisions-with-full-context**: A decision record SHOULD state the context that forced the decision, the forces at play, alongside the decision itself and its consequences; these three are the minimum a record holds. (claim: record-context-of-decision)",
+      "to": [
+        "record-decisions-with-full-context"
+      ]
+    },
+    {
+      "sentence": "**capture-rationale-alternatives-and-decider**: A decision record SHOULD give the reason for the decision, not only the decision, since a record without its justification loses its value when circumstances change. (claim: record-rationale-justification)",
+      "to": [
+        "capture-rationale-alternatives-and-decider"
+      ]
+    },
+    {
+      "sentence": "**decision-has-rationale-and-decider**: A decision record SHOULD name who made the decision, as MADR's decision-makers field, the PEP-Delegate header and DACI's Approver do, so the decision-makers are accountable for enforcing it. (claims: record-who-decided, zimmermann-identify-decision-makers)",
+      "to": [
+        "decision-has-rationale-and-decider"
+      ]
+    },
+    {
+      "sentence": "**alternatives-are-recorded**: A decision record SHOULD list the options that were considered and ruled out, with why each was not chosen. (claims: record-alternatives-considered, proposal-processes-record-alternatives)",
+      "to": [
+        "alternatives-are-recorded"
+      ]
+    },
+    {
+      "sentence": "**no-dummy-alternatives**: A decision record SHOULD NOT list a made-up option that does not work in the given context, presented to make the preferred option shine and to give the impression that several alternatives were evaluated. (claim: zimmermann-dummy-alternative-and-sprint)",
+      "to": [
+        "no-dummy-alternatives"
+      ]
+    },
+    {
+      "sentence": "**record-consequences-good-and-bad**: A decision record SHOULD list all the decision's consequences, the costs as well as the benefits, and SHOULD NOT hide them or justify the decision with pros only. (claims: record-consequences-good-and-bad, zimmermann-anti-patterns)",
+      "to": [
+        "record-consequences-good-and-bad"
+      ]
+    },
+    {
+      "sentence": "**record-decision-date**: A decision record SHOULD carry the date the decision was made or last updated. (claim: record-decision-date)",
+      "to": [
+        "record-decision-date"
+      ]
+    },
+    {
+      "sentence": "**record-status-lifecycle**: A decision record SHOULD carry a status, such as proposed while under discussion, accepted once the team accepts it, or superseded once it is replaced; MADR adds rejected and deprecated. (claim: status-lifecycle)",
+      "to": [
+        "record-status-lifecycle"
+      ]
+    },
+    {
+      "sentence": "**one-decision-per-short-record**: A decision record SHOULD hold one decision and be kept short, a couple of pages at most, rather than growing into multi-page architecture documentation. (claims: one-decision-short-record, zimmermann-mega-adr)",
+      "to": [
+        "one-decision-per-short-record"
+      ]
+    },
+    {
+      "sentence": "**record-significant-decisions-only**: A team SHOULD write a record for each decision of significant impact, a choice that affects the system's structure or key quality attributes or is difficult to reverse, and not for every choice; each team agrees what counts as significant. (claim: record-significant-decisions)",
+      "to": [
+        "record-significant-decisions-only"
+      ]
+    },
+    {
+      "sentence": "**record-rejected-proposals**: A proposal that is rejected SHOULD still be recorded, with the reason for the rejection, so the same question is not reopened. (claim: record-rejected-decisions)",
+      "to": [
+        "record-rejected-proposals"
+      ]
+    },
+    {
+      "sentence": "**record-confidence-level**: A decision record MAY state the confidence level of the decision and the changes in context that would trigger the team to re-evaluate it. (claim: record-confidence-level)",
+      "to": [
+        "record-confidence-level"
+      ]
+    },
+    {
+      "sentence": "**decisions-findable-and-linked**: A decision log SHOULD be stored openly, where everyone the decisions affect can find it, and in a store that keeps a history of what was changed, who by and when. (claims: store-openly-findable, store-with-the-code)",
+      "to": [
+        "decisions-findable-and-linked"
+      ]
+    },
+    {
+      "sentence": "**decision-links-to-its-work**: A decision record SHOULD be linked to the work it affects: the issues that carry it out and the code review that checks changes against it. (claims: link-decisions-to-work, github-issue-pr-linking)",
+      "to": [
+        "decision-links-to-its-work"
+      ]
+    },
+    {
+      "sentence": "**supersede-never-edit-accepted-records**: An accepted decision record SHOULD NOT be edited to change its decision; a changed decision is proposed as a new record that, once accepted, supersedes the old one, whose status alone is updated to point to it. (claims: accepted-records-immutable, adr-tools-supersede-command, clarifications-may-amend)",
+      "to": [
+        "supersede-never-edit-accepted-records"
+      ]
+    },
+    {
+      "sentence": "**supersession-links-both-ways**: When one record supersedes another, the superseded record's status SHOULD link to the record that replaces it. (claims: supersede-and-link, supersession-header-fields, gds-way-supersede-must)",
+      "to": [
+        "supersession-links-both-ways"
+      ]
+    },
+    {
+      "sentence": "**backfill-undocumented-decisions**: When a decision log is started for an existing system, decisions already made but never written down MAY be recorded retroactively, where the data on them is available. (claim: backfill-undocumented)",
+      "to": [
+        "backfill-undocumented-decisions"
+      ]
+    },
+    {
+      "sentence": "Above all, checks that no decision contradicts an earlier one without a new record that names it, that no accepted record was edited to change its decision, and that each superseded record's status links to its replacement.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ]
+    },
+    {
+      "sentence": "Linking between project records in general belongs to project record linking; only the links between a decision and the decisions it supersedes are this guideline's.",
+      "to": [
+        "intro"
+      ]
+    },
+    {
+      "sentence": "Each SHOULD rule is kept or its departure is stated: `record-decisions-with-full-context`, `capture-rationale-alternatives-and-decider`, `decision-has-rationale-and-decider`, `alternatives-are-recorded`, `no-dummy-alternatives`, `record-consequences-good-and-bad`, `record-decision-date`, `record-status-lifecycle`, `one-decision-per-short-record`, `record-significant-decisions-only`, `record-rejected-proposals`, `decisions-findable-and-linked`, `decision-links-to-its-work`, `supersede-never-edit-accepted-records`, `supersession-links-both-ways`.",
+      "to": [
+        "a-complete-review-must-establish"
+      ]
+    }
+  ],
+  "follows": [
+    {
+      "sentence": "Following it means keeping every MUST rule below and keeping each SHOULD rule or stating why a record departs from it.",
+      "follows": "acknowledge-contradicted-decisions",
+      "reason": "The only MUST rule the sentence refers to was acknowledge-contradicted-decisions, which the routing replaced at SHOULD; with no MUST rule left, the intro now says following the guideline means keeping each SHOULD rule or stating the departure, and noting each MAY rule used."
+    },
+    {
+      "sentence": "The MUST rule is kept, with no exception: `acknowledge-contradicted-decisions`: every decision that changes or reverses an earlier one is a new record that names it, and the earlier record is marked superseded.",
+      "follows": "acknowledge-contradicted-decisions",
+      "reason": "It restates acknowledge-contradicted-decisions at MUST, which the routing replaced at SHOULD; the review bar now lists the rule among the SHOULD rules that are kept or whose departure is stated."
+    },
+    {
+      "sentence": "`acknowledge-contradicted-decisions`: no decision changes an earlier one without a new record naming it and the earlier record marked superseded.",
+      "follows": "acknowledge-contradicted-decisions",
+      "reason": "It is the build line of acknowledge-contradicted-decisions, which the routing replaced; the new build line restates the rewritten rule."
+    }
+  ],
+  "dropped": [
+    {
+      "sentence": "Spotify's teams reach such decisions through RFCs or engineering meetings and write the record of the outcome.",
+      "reason": "Unsupported: the only Spotify claims, spotify-team-defines-significant, spotify-undocumented-decisions and spotify-peer-review-finds-undocumented, say nothing of RFCs or engineering meetings; step 1 now carries what spotify-team-defines-significant supports."
+    },
+    {
+      "sentence": "MADR adds Decision Drivers, Considered Options with pros and cons, and optional decision-makers, consulted and informed metadata.",
+      "reason": "Unsupported in part: madr-decision-makers-field quotes the field without marking it optional, and no claim names consulted or informed metadata; the fields the claims do support (madr-decision-drivers, madr-considered-options, madr-good-and-bad-consequences, madr-chosen-option-justified, madr-decision-makers-field) are named in step 2."
+    },
+    {
+      "sentence": "A Y-statement puts the context, the requirement, the chosen option, the rejected options and the accepted downside in one sentence.",
+      "reason": "Unsupported: y-statement-neglected-alternatives supports only that a Y-statement records the alternatives not chosen, and y-statements-leaner that it is leaner than Nygard's sections; no claim gives its context, requirement and accepted-downside structure or its one-sentence form. Step 2 carries what the two claims support."
+    },
+    {
+      "sentence": "On GitHub a pull request links to its issues by a keyword in its description or a commit message, across repositories.",
+      "reason": "Unsupported in part: github-docs-link-pr-to-issue says a pull request links to an issue by a supported keyword in its description or a commit message, and says nothing of linking across repositories; step 5 carries what the claim supports."
+    },
+    {
+      "sentence": "Jira's link types are configurable and none of its defaults expresses supersession; Linear relates issues as related, blocking or blocked.",
+      "reason": "Rests on a source research.json lists as unread (its limitations: Linear's documentation was not read), and jira-link-work-items says only that linked work items connect work across teams and spaces, not that link types are configurable or that no default expresses supersession; step 5 carries what the claim supports."
+    },
+    {
+      "sentence": "Mark the old one superseded, with a \"Status: superseded\" line directly under its heading and a link to the new record, and name the old record in the new one. adr-tools does both with `adr new -s <number>`; PEPs carry the same pair as the `Superseded-By` and `Replaces` headers.",
+      "reason": "Unsupported in part: no claim places a status line directly under the record's heading, and adr-tools-supersede-command does not name the `adr new -s <number>` command; step 7 carries the supported practice (aws-blog-link-superseded, adr-tools-supersede-command, adr-tools-reverse-link, pep1-superseded-by-replaces), including the PEP headers."
+    },
+    {
+      "sentence": "Tools that keep a log: adr-tools creates numbered records in the repository; log4brains publishes repository records as a searchable static site with a timeline, uses MADR by default and needs no sequential file numbers; Confluence's Decisions blueprint indexes a space's decisions as a decision log.",
+      "reason": "Unsupported in part: no claim says adr-tools numbers its records, and log4brains-searchable (refuted at the second check, trust 38) quotes only publishing as a static website, with no claim for search, a timeline, MADR by default or no sequential numbers; the tools paragraph now carries what adr-tools-supersede-command, log4brains-immutable-status-changes, confluence-decision-log-index and adr-tooling-backstage-search support."
+    },
+    {
+      "sentence": "Without a recorded motivation, a later team either accepts a decision blindly or reverses it blindly, and a decision that is never recorded is likely to be forgotten, debated again or contradicted without anyone knowing.",
+      "reason": "Unsupported in part: no claim says a later team accepts or reverses a decision blindly; aws-intro-unjustified-decision and azure-stored-openly support the rest, which the rationale's first sentence now carries in their words."
+    },
+    {
+      "sentence": "Writing the record also clarifies a group's thinking, and brevity matters most.",
+      "reason": "Unsupported in part: no claim says writing the record clarifies a group's thinking; the brevity point is carried in the rationale from fowler-brevity-single-page."
+    },
+    {
+      "sentence": "That is why the minimum is context, decision and consequences, why the rationale and the losing options go in, and why the one firm rule is that a changed decision acknowledges the one it changes.",
+      "reason": "Describes the guideline's own history: 'the one firm rule' was acknowledge-contradicted-decisions at MUST, a changed rule the routing replaced at SHOULD; the minimum, the rationale, the losing options and the acknowledgement are carried by the rationale's rewritten sentence and by the rules."
+    },
+    {
+      "sentence": "The acknowledgement is the strongest consensus in the research: AWS, Microsoft, Google Cloud, Nygard, Fowler, the GDS Way and PEP 1 all keep the earlier decision visible.",
+      "reason": "Unsupported in part: it names the GDS Way, which no claim in research.json cites and its sources do not list; the rationale now states the consensus from the sources the claims name (aws-accepted-immutable-supersede, azure-append-only-supersede, gcp-include-previous-decision, nygard-keep-superseded, fowler-status-lifecycle, pep1-superseded-by-replaces)."
+    },
+    {
+      "sentence": "Nygard's original record and the GOV.UK template have no alternatives section, and MADR marks its decision-makers field optional, so the research supports naming the decider and recording alternatives as recommendations.",
+      "reason": "Unsupported in part: madr-decision-makers-field does not mark the field optional; the rest (adr-templates-nygard-structure, gds-template-fields) is carried by the rationale's rewritten sentence."
+    },
+    {
+      "sentence": "Immutability is a recommendation too: the GDS Way allows a clarification to update a record during implementation, and Henderson's teams find amending records works better for them, while Microsoft, AWS and Fowler keep accepted records unchanged.",
+      "reason": "Unsupported: neither the GDS Way nor Henderson's README is a source research.json lists or any claim cites, and no claim supports amending an accepted record; the rationale's rewritten sentence carries what pep1-historical-document, azure-append-only-supersede, aws-accepted-immutable-supersede and fowler-status-lifecycle support."
+    },
+    {
+      "sentence": "Several questions are the owner's and are left open here: whether naming the decider is required; whether alternatives belong on every record or only where two or more options were real; whether a clarification may edit an accepted record in place; whether records live in the code repository, a wiki readable by non-developers, or both; which template to standardise on; whether deprecated is a status distinct from superseded, and whether a superseded record may ever be deleted; and whether records are numbered sequentially.",
+      "reason": "Describes the guideline's own process: the owner questions of an earlier run, since answered; this run's owner list is empty and routing.md raises no owner or open question."
+    },
+    {
+      "sentence": "The research found no study that measures whether recording alternatives or deciders improves outcomes; the support is consensus guidance.",
+      "reason": "Unsupported: no claim or limitation in research.json concerns studies that measure outcomes of recording alternatives or deciders."
+    },
+    {
+      "sentence": "One mining study of GitHub repositories found adoption of decision records low but growing, which is context, not support.",
+      "reason": "Unsupported: no claim in research.json and none of its sources is a mining study of GitHub repositories."
+    },
+    {
+      "sentence": "The Scrum and Kanban Guides define no decision record, and the primary texts of PMBOK, ISO 21502, PRINCE2, SAFe and LeSS were not reachable.",
+      "reason": "Unsupported in part: scrum-decisions-visible-in-artifacts shows the Scrum Guide was read and speaks to decisions, and research.json's limitations list the Kanban Guide, PMBOK, ISO 21502, ISO 31000, the official PRINCE2 text, SAFe, LeSS and Linear as not read; the rationale's last sentence now carries those limitations as research.json states them."
+    },
+    {
+      "sentence": "An imperfect log that is accurate and current is still better than none.",
+      "reason": "Unsupported: no claim in research.json says an imperfect log is better than none; the nearest, azure-start-at-onset, is carried by record-decision-when-made."
+    },
+    {
+      "sentence": "Google Cloud, *Architecture decision records overview*: https://docs.cloud.google.com/architecture/architecture-decision-records",
+      "reason": "Unsupported as written: the Google Cloud claims (gcp-include-previous-decision and others) cite https://cloud.google.com/architecture/architecture-decision-records, not the docs.cloud.google.com URL; the reference now gives the URL the claims cite."
+    },
+    {
+      "sentence": "The GDS Way, *Architecture decisions*: https://gds-way.digital.cabinet-office.gov.uk/standards/architecture-decisions.html",
+      "reason": "Unsupported: no claim in research.json cites this source and research.json's sources do not list it."
+    },
+    {
+      "sentence": "MADR template and minimal template: https://raw.githubusercontent.com/adr/madr/main/template/adr-template.md, https://raw.githubusercontent.com/adr/madr/main/template/adr-template-minimal.md, https://adr.github.io/madr/",
+      "reason": "Unsupported in part: the raw template URLs are not sources research.json lists or any claim cites; the MADR claims cite https://adr.github.io/madr/, which the new MADR reference gives."
+    },
+    {
+      "sentence": "adr-tools: https://github.com/npryce/adr-tools",
+      "reason": "Unsupported as written: the adr-tools claims (adr-tools-supersede-command, adr-tools-reverse-link) cite the raw README and src/adr-new URLs, which the new adr-tools reference gives."
+    },
+    {
+      "sentence": "Design Practice Repository, *Y-statement ADR template*: https://github.com/socadk/design-practice-repository/blob/master/artifact-templates/DPR-ArchitecturalDecisionRecordYForm.md",
+      "reason": "Unsupported: no claim in research.json cites this source and research.json's sources do not list it."
+    },
+    {
+      "sentence": "Spotify Engineering, *When should I write an Architecture Decision Record*: https://engineering.atspotify.com/2020/04/when-should-i-write-an-architecture-decision-record",
+      "reason": "Unsupported as written: the Spotify claims (spotify-team-defines-significant, spotify-undocumented-decisions, spotify-peer-review-finds-undocumented) cite https://engineering.atspotify.com/2020/4/when-should-i-write-an-architecture-decision-record, which the new Spotify reference gives."
+    },
+    {
+      "sentence": "Thoughtworks Technology Radar, *Lightweight Architecture Decision Records*: https://www.thoughtworks.com/radar/techniques/lightweight-architecture-decision-records",
+      "reason": "Unsupported: no claim in research.json cites this source and research.json's sources do not list it."
+    },
+    {
+      "sentence": "Joel Parker Henderson, *Architecture decision record*: https://raw.githubusercontent.com/joelparkerhenderson/architecture-decision-record/main/README.md",
+      "reason": "Unsupported: no claim in research.json cites this source and research.json's sources do not list it."
+    },
+    {
+      "sentence": "RFC 7322, *RFC Style Guide*: https://www.rfc-editor.org/rfc/rfc7322.txt",
+      "reason": "Unsupported: no claim in research.json cites this source and research.json's sources do not list it."
+    },
+    {
+      "sentence": "Atlassian, DACI decision template and Decisions blueprint: https://www.atlassian.com/software/confluence/templates/decision, https://confluence.atlassian.com/doc/decisions-blueprint-339739406.html",
+      "reason": "Unsupported in part: the DACI decision template URL is not a source research.json lists or any claim cites; the DACI claims (daci-single-approver, daci-driver) cite the DACI play and confluence-decision-log-index the Decisions blueprint, which the new Atlassian references give."
+    }
+  ]
+}
