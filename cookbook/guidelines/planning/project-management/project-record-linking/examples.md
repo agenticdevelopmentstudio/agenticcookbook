@@ -26,6 +26,14 @@ A realised risk and the issue it became:
 | R-7 Vendor API rate limits | realised | see I-01 |
 | I-01 Sync fails under vendor rate limits | open | came from R-7 |
 
+A duplicate, a record raised from a review finding, and a link to another project:
+
+| Record | Status | Link |
+|---|---|---|
+| I-09 Sync fails on large files | duplicate | duplicates I-03 |
+| T-20 Escape user input in search | open | raised from review finding F-14 |
+| T-21 Adopt the shared token client | blocked | is blocked by platform/DEP-2 |
+
 A link check's report:
 
 ```text
