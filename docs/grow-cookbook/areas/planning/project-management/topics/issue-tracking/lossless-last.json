@@ -5,108 +5,57 @@
   "copies": [],
   "checked": 164,
   "missing": [],
-  "failures": [
+  "failures": [],
+  "obsolete": [],
+  "moved": [
     {
       "sentence": "Severity and priority are separate fields, severity follows a defined scale judged by impact, and it was set by an assessor rather than the reporter.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
       "follows": "define-issue-severity-levels",
-      "reason": "judged fail by independent judge (opus): Says more than define-issue-severity-levels' prior quote: 'severity and priority are separate fields' and 'set by an assessor rather than the reporter' are not in it; they are carried by severity-kept-apart-from-priority, severity-set-by-assessor-not-reporter and the review bar's second bullet.",
       "routed": {
         "define-issue-severity-levels": "returned"
       },
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than define-issue-severity-levels' prior quote: 'severity and priority are separate fields' and 'set by an assessor rather than the reporter' are not in it; they are carried by severity-kept-apart-from-priority, severity-set-by-assessor-not-reporter and the review bar's second bullet.",
-        "pin": "d46932bf70d2edc1db93b93c04b396d0c25a852e884da86fd9247737a98b407d"
+        "verdict": "pass",
+        "note": "Kept: the review bar keeps separate fields, a defined scale (issue-severity-scale) and severity set by an assessor; judging levels by impact alone is in the prior quote of define-issue-severity-levels.",
+        "pin": "2d5ec2e7478d22c90cbfdb619cfd2697e7a86efce075a0db2695644db8c7df79"
       }
     },
     {
       "sentence": "Every new issue reviewed was triaged within the stated time by a named triager or rotation, was marked as awaiting triage until then, and has exactly one owner.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
       "follows": "triage-new-issues-promptly",
-      "reason": "judged fail by independent judge (opus): Says more than triage-new-issues-promptly's prior quote: 'by a named triager or rotation' and 'has exactly one owner' are not in it; they are carried by triage-has-a-named-owner, every-issue-has-one-owner and the review bar's third bullet.",
       "routed": {
         "triage-new-issues-promptly": "returned"
       },
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than triage-new-issues-promptly's prior quote: 'by a named triager or rotation' and 'has exactly one owner' are not in it; they are carried by triage-has-a-named-owner, every-issue-has-one-owner and the review bar's third bullet.",
-        "pin": "a34740eb56a020c49ff1743dd7873ea36cb448221f12a32978a13148eb265ef0"
+        "verdict": "pass",
+        "note": "Kept: the review bar keeps triage within the stated time (triage-time-limit) by a named triager or rotation, the awaiting-triage mark and exactly one owner.",
+        "pin": "24369108f6a7be19ba322fb0ea154fcdbbd7c9fedd9f8db6236838b0b46cdbfa"
       }
     },
     {
       "sentence": "Every critical issue reviewed got immediate attention and a notice beyond the triage queue, and was owned within the stated time or escalated.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
       "follows": "critical-issue-owned-or-escalated",
-      "reason": "judged fail by independent judge (opus): Says more than critical-issue-owned-or-escalated's prior quote: 'got immediate attention and a notice beyond the triage queue' is not in it; escalate-critical-issues and the review bar's fourth bullet carry immediate attention and raising beyond the assignee.",
       "routed": {
         "critical-issue-owned-or-escalated": "returned"
       },
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than critical-issue-owned-or-escalated's prior quote: 'got immediate attention and a notice beyond the triage queue' is not in it; escalate-critical-issues and the review bar's fourth bullet carry immediate attention and raising beyond the assignee.",
-        "pin": "82490909e83cf860c20e4d7f7db75eb4dae043ea96a17e39aff0576c7bdee9f7"
+        "verdict": "pass",
+        "note": "Kept: the review bar keeps immediate attention, a wider notice (raised beyond its assignee) and ownership within the stated time (critical-issue-assignment-time) or escalation.",
+        "pin": "d8c47730574b604e06dfd7704d24472af5b47229fa94af746e89dbbf75276ac4"
       }
     },
-    {
-      "sentence": "A critical issue gets an owner within the project's stated time, or is escalated by the documented path.",
-      "follows": "critical-issue-owned-or-escalated",
-      "reason": "judged fail by independent judge (opus): Says more than critical-issue-owned-or-escalated's prior quote: escalation 'by the documented path' is not in it; it is carried by escalation-path-documented and step 5 of triaging-a-new-issue.",
-      "routed": {
-        "critical-issue-owned-or-escalated": "returned"
-      },
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than critical-issue-owned-or-escalated's prior quote: escalation 'by the documented path' is not in it; it is carried by escalation-path-documented and step 5 of triaging-a-new-issue.",
-        "pin": "0f15e9cc7ab02a1ed185dd573c4e3403db3982b3d1716b9dff797e7373f88cb4"
-      }
-    },
-    {
-      "sentence": "One field standing for both severity and priority, or a severity scale with undefined levels, or levels judged by something other than impact, such as being a regression.",
-      "follows": "define-issue-severity-levels",
-      "reason": "judged fail by independent judge (opus): Says more than define-issue-severity-levels' prior quote: 'one field standing for both severity and priority' is not in it; it is carried by severity-kept-apart-from-priority and the review focus's fifth bullet.",
-      "routed": {
-        "define-issue-severity-levels": "returned"
-      },
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than define-issue-severity-levels' prior quote: 'one field standing for both severity and priority' is not in it; it is carried by severity-kept-apart-from-priority and the review focus's fifth bullet.",
-        "pin": "c378e1fe8a5b31661d5b9449230f43e5bc616a9466134bdbf942e98a8443062d"
-      }
-    },
-    {
-      "sentence": "New issues that no named person or rotation triages, untriaged issues that look the same as triaged ones, or issues left untriaged past the stated time.",
-      "follows": "triage-new-issues-promptly",
-      "reason": "judged fail by independent judge (opus): Says more than triage-new-issues-promptly's prior quote: 'new issues that no named person or rotation triages' is not in it; it is carried by triage-has-a-named-owner and the review focus's seventh bullet.",
-      "routed": {
-        "triage-new-issues-promptly": "returned"
-      },
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than triage-new-issues-promptly's prior quote: 'new issues that no named person or rotation triages' is not in it; it is carried by triage-has-a-named-owner and the review focus's seventh bullet.",
-        "pin": "6a737a871694c4c7f51c4bc829fe51a024879448d1f3bd5c1189301939cbdcf3"
-      }
-    },
-    {
-      "sentence": "An issue with no owner or more than one, or a critical issue left without an owner past the stated time and not escalated.",
-      "follows": "critical-issue-owned-or-escalated",
-      "reason": "judged fail by independent judge (opus): Says more than critical-issue-owned-or-escalated's prior quote: 'an issue with no owner or more than one' (every issue, not only critical) is not in it; it is carried by every-issue-has-one-owner and the review focus's eighth bullet.",
-      "routed": {
-        "critical-issue-owned-or-escalated": "returned"
-      },
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Says more than critical-issue-owned-or-escalated's prior quote: 'an issue with no owner or more than one' (every issue, not only critical) is not in it; it is carried by every-issue-has-one-owner and the review focus's eighth bullet.",
-        "pin": "09e8c182be0e739dd55b4e2a62a342a03955804044faca477a574e44e93d35bd"
-      }
-    }
-  ],
-  "obsolete": [],
-  "moved": [
     {
       "sentence": "**defect-has-severity-every-issue-has-status**: Every issue SHOULD carry a status, and every defect SHOULD carry a severity. (claims: triage-sets-severity-on-every-defect, status-tracks-to-resolution)",
       "to": [
@@ -225,6 +174,70 @@
         "verdict": "pass",
         "note": "Kept: closed issues remain in the tracker (now also searchable) as a historical record for lessons learned.",
         "pin": "b224a07e0a67d280f2ec1709265cd4355f745ee53d0bd312063d6bfb0f9892bc"
+      }
+    },
+    {
+      "sentence": "A critical issue gets an owner within the project's stated time, or is escalated by the documented path.",
+      "to": [
+        "triaging-a-new-issue"
+      ],
+      "follows": "critical-issue-owned-or-escalated",
+      "routed": {
+        "critical-issue-owned-or-escalated": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: triage step 5 gives a critical issue an owner within critical-issue-assignment-time or escalates it by the documented path.",
+        "pin": "c64c71bb68ea8bfda74a1a2d7fb065950aea625095531b5446f6a028556ba53d"
+      }
+    },
+    {
+      "sentence": "One field standing for both severity and priority, or a severity scale with undefined levels, or levels judged by something other than impact, such as being a regression.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "follows": "define-issue-severity-levels",
+      "routed": {
+        "define-issue-severity-levels": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: the review focus keeps one field for both and a scale with undefined levels; levels judged by impact alone, so a regression neither raises nor lowers one, is in the prior quote of define-issue-severity-levels.",
+        "pin": "48887db854df8d06018b4d87d0a353834d49509e8379f90a3f2ef450c10f70e0"
+      }
+    },
+    {
+      "sentence": "New issues that no named person or rotation triages, untriaged issues that look the same as triaged ones, or issues left untriaged past the stated time.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "follows": "triage-new-issues-promptly",
+      "routed": {
+        "triage-new-issues-promptly": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: the review focus keeps no named triager or rotation, untriaged issues indistinguishable from triaged ones, and issues untriaged past the stated time (triage-time-limit).",
+        "pin": "be3d2ee6e26b249836545decd7f7ecc8dc6a1dfa02c7f8542a9f13362ed44613"
+      }
+    },
+    {
+      "sentence": "An issue with no owner or more than one, or a critical issue left without an owner past the stated time and not escalated.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "follows": "critical-issue-owned-or-escalated",
+      "routed": {
+        "critical-issue-owned-or-escalated": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Kept: the review focus keeps no owner or more than one, and a critical issue unowned past the stated time (critical-issue-assignment-time) and not escalated.",
+        "pin": "681e5c1c0e21cb89aa335f18ca58d6b62ccee6b48ad1ec63005f8351cb3088d9"
       }
     }
   ],
@@ -895,9 +908,9 @@
   ],
   "counts": {
     "verbatim": 0,
-    "reworded_judged": 10,
+    "reworded_judged": 17,
     "reworded_unjudged": 0,
-    "judged_fail": 7,
+    "judged_fail": 0,
     "stale": 0,
     "obsolete_judged": 0,
     "obsolete_unjudged": 0,

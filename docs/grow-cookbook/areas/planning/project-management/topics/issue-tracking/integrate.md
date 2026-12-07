@@ -1,5 +1,7 @@
 # Integrate: issue-tracking
 
+integrated: 2026-12-07
+
 ## From task-breakdown's review
 
 R1.2 (task-breakdown review round 1; ruled `routed` in round 2, after issue-tracking's review round 2 passed):
