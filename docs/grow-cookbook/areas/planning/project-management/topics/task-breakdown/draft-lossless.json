@@ -4,9 +4,7 @@
   "draft": true,
   "copies": [],
   "checked": 187,
-  "missing": [
-    "DORA and Spolsky independently give hours to a couple of days, with a week as too big; the Scrum Guide says decomposition into items of one day or less is often done; SAFe and INVEST bound stories at an iteration; the WBS 80-hour rule bounds a work package, which is coarser than a task."
-  ],
+  "missing": [],
   "failures": [
     {
       "sentence": "The second check found five claims that support their statement only in part, so no rule citing them carries a MUST: `decompose-to-one-day-or-less` (cited by `break-down-assign-and-prioritize-tasks` and `task-sized-hours-to-a-few-days`), `trackers-record-blocked-by-links` (cited by `mark-blocked-tasks` and `blocker-links-the-blocking-item`), `waiting-for-names-whom` (cited by `mark-blocked-tasks`), `split-vertically-not-by-layer` (cited by `split-into-vertical-slices`) and `wbs-hundred-percent-rule` (cited by `breakdown-covers-all-scope` and `work-package-activities-add-up`).",
@@ -43,13 +41,6 @@
       "dropped": "Unsupported source: FacileThings' next-action page is not among research.json's sources and no claim cites it; the David Allen GTD page, which next-action-physical-and-visible and waiting-for-names-whom cite, stays in the references.",
       "unjudged": true,
       "reason": "dropped, and no judged pass (a drop passes only judged, draft or not)"
-    },
-    {
-      "sentence": "**break-down-assign-and-prioritize-tasks**: Planning SHOULD break each backlog item too big to finish in hours to a couple of days into smaller tasks. (claims: refinement-breaks-down-and-sizes, decompose-to-one-day-or-less, github-sub-issues-break-down-work)",
-      "to": [
-        "task-sized-hours-to-a-few-days"
-      ],
-      "reason": "'task-sized-hours-to-a-few-days' holds 79% of its content words; at least 80% needed"
     }
   ],
   "obsolete": [],
@@ -168,6 +159,12 @@
       ]
     },
     {
+      "sentence": "DORA and Spolsky independently give hours to a couple of days, with a week as too big; the Scrum Guide says decomposition into items of one day or less is often done; SAFe and INVEST bound stories at an iteration; the WBS 80-hour rule bounds a work package, which is coarser than a task.",
+      "to": [
+        "rationale"
+      ]
+    },
+    {
       "sentence": "The sources agree on \"small\" but not on one number, so the size rules are SHOULDs, and the number the guideline settles on is an open question for the owner.",
       "to": [
         "rationale",
@@ -200,6 +197,12 @@
       "sentence": "GitHub, [Adding sub-issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues), [Creating issue dependencies](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies), [About milestones](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones) and [Assigning issues and pull requests](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users)",
       "to": [
         "references"
+      ]
+    },
+    {
+      "sentence": "**break-down-assign-and-prioritize-tasks**: Planning SHOULD break each backlog item too big to finish in hours to a couple of days into smaller tasks. (claims: refinement-breaks-down-and-sizes, decompose-to-one-day-or-less, github-sub-issues-break-down-work)",
+      "to": [
+        "task-sized-hours-to-a-few-days"
       ]
     },
     {
@@ -473,7 +476,7 @@
   "counts": {
     "verbatim": 0,
     "reworded_judged": 0,
-    "reworded_unjudged": 53,
+    "reworded_unjudged": 55,
     "judged_fail": 0,
     "stale": 0,
     "obsolete_judged": 0,
