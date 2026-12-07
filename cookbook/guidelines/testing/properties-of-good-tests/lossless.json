@@ -1,5 +1,8 @@
 {
-  "base": "0005775",
+  "base": "d5563d9128a9b645232fb583634cc7cb4f6362b1",
+  "copies": [
+    "cookbook/guidelines/cookbook/testing/properties-of-good-tests"
+  ],
   "moved": [
     {
       "sentence": "From Kent Beck's Test Desiderata — tests should be:",
@@ -130,7 +133,122 @@
         "note": "Kept at SHOULD: confidence to refactor and ship.",
         "pin": "da905831078001174740bfe040793033ab21303403fa594bec8011926a5f979c"
       }
+    },
+    {
+      "sentence": "`must-be-isolated`: the suite passes when run in a randomized order",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`must-be-composable`: a subset of the tests, run alone, passes",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`must-be-deterministic`: repeated runs of the suite give the same result",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`must-isolate-test-vectors`: every test vector is independent: none shares mutable state with or depends on the order of another",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`must-make-expected-results-deterministic`: every expected result is unambiguous, with one output per input",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`must-make-vectors-readable`: every vector states what it tests and its expected outcome",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`must-isolate-test-vectors`: no shared mutable state or ordering dependency exists between any two test vectors",
+      "to": [
+        "a-complete-review-must-establish"
+      ]
+    },
+    {
+      "sentence": "`must-make-expected-results-deterministic`: every expected result is unambiguous and the same input always produces the same output",
+      "to": [
+        "a-complete-review-must-establish"
+      ]
+    },
+    {
+      "sentence": "`must-make-vectors-readable`: every vector clearly communicates what it tests and what the expected outcome is",
+      "to": [
+        "a-complete-review-must-establish"
+      ]
+    },
+    {
+      "sentence": "When writing test vectors in cookbook artifacts (ingredients and recipes), each test vector should exhibit these properties — adapted from Kent Beck's Test Desiderata.",
+      "to": [
+        "intro"
+      ]
+    },
+    {
+      "sentence": "**should-verify-behavior-not-internals**: **Behavioral** — test vectors SHOULD verify what the component does, not how it does it internally",
+      "to": [
+        "should-verify-behavior-not-internals"
+      ]
+    },
+    {
+      "sentence": "**should-target-one-behavior-per-vector**: **Specific** — each vector SHOULD target one behavior or edge case; a failure points to exactly one cause",
+      "to": [
+        "should-target-one-behavior-per-vector"
+      ]
+    },
+    {
+      "sentence": "**should-make-vector-set-predictive**: **Predictive** — the set of test vectors SHOULD be sufficient to catch real bugs; if all vectors pass, the implementation is likely correct",
+      "to": [
+        "should-make-vector-set-predictive"
+      ]
     }
   ],
-  "obsolete": []
+  "obsolete": [],
+  "follows": [
+    {
+      "sentence": "`should-be-fast`: test timings show milliseconds per unit test and seconds per integration test, or a note says why not",
+      "follows": "should-be-fast",
+      "reason": "Restates the prior should-be-fast figures (should-be-fast-prior), which the research returned to the team as the test-speed-budget slot: no source fixes a figure (beck-fast, dotnet-fast-milliseconds, bazel-large-timeout, google-small-tests-single-process); the build-bar line now checks each test against the team's test-speed-budget."
+    },
+    {
+      "sentence": "`should-be-fast`: unit tests run in milliseconds and integration tests in seconds, or the code says why not",
+      "follows": "should-be-fast",
+      "reason": "Restates the prior should-be-fast figures, returned to the team as the test-speed-budget slot (beck-fast, dotnet-fast-milliseconds, bazel-large-timeout); the review-bar line now checks each test against the team's test-speed-budget."
+    },
+    {
+      "sentence": "`should-be-fast`: a unit test taking more than milliseconds, or an integration test more than seconds",
+      "follows": "should-be-fast",
+      "reason": "Restates the prior should-be-fast figures, returned to the team as the test-speed-budget slot (beck-fast, dotnet-fast-milliseconds, bazel-large-timeout); the look-for line now names a test over the team's test-speed-budget."
+    },
+    {
+      "sentence": "`must-be-isolated`: no test shares mutable state or depends on execution order",
+      "follows": "must-be-isolated",
+      "reason": "Restates must-be-isolated at MUST, which the research replaced at SHOULD (beck-isolated-order-independent, junit-unit-tests-not-order-dependent, google-hermetic-order, fowler-keep-tests-isolated); the review-bar line for should-be-isolated keeps these words and adds where the code says why one departs."
+    },
+    {
+      "sentence": "`must-be-composable`: every test can run in any subset and any order",
+      "follows": "must-be-composable",
+      "reason": "Restates must-be-composable's prior definition, which the research replaced: Beck's Composable is testing dimensions of variability separately and combining the results (beck-composable-definition); running in any subset or order is now part of should-be-isolated (first-same-in-suite-or-alone, beck-isolated-order-independent) and is probed by check-composability-with-subset-runs (go-run, jest-testnamepattern)."
+    },
+    {
+      "sentence": "`must-be-composable`: a test that fails when run alone, in a subset, or in a different order",
+      "follows": "must-be-composable",
+      "reason": "Restates must-be-composable's prior definition, replaced by Beck's own (beck-composable-definition); a test that fails alone, in a subset or in another order is now a breach of should-be-isolated (first-same-in-suite-or-alone, beck-isolated-order-independent), and the look-for line for should-be-composable names the new meaning."
+    },
+    {
+      "sentence": "`must-be-deterministic`: every test produces the same result every time",
+      "follows": "must-be-deterministic",
+      "reason": "Restates must-be-deterministic at MUST, which the research replaced at SHOULD (beck-deterministic, dotnet-repeatable, google-speed-and-determinism); the review-bar line for should-be-deterministic keeps these words and adds where the code says why one departs."
+    }
+  ]
 }

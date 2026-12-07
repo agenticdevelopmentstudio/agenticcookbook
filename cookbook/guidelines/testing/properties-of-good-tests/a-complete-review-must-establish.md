@@ -1,13 +1,29 @@
 
-- `must-be-isolated`: no test shares mutable state or depends on execution order
-- `must-be-composable`: every test can run in any subset and any order
-- `must-be-deterministic`: every test produces the same result every time
-- `should-be-fast`: unit tests run in milliseconds and integration tests in seconds, or the code says why not
+- `should-be-isolated`: no test shares mutable state or depends on execution order. Where one does, the code says why.
+- `should-be-composable`: the suite tests each dimension of variability separately and combines the results, or the code says why not
+- `should-be-deterministic`: every test produces the same result every time. Where one does not, the code says why.
+- `pass-clock-and-random-values-in`: code under test that uses a clock or random numbers is passed those values by its unit tests, or the code says why not
+- `should-be-fast`: each test runs within the team's `test-speed-budget` for its size, or the code says why not
 - `should-be-writable`: tests are easy to author with low ceremony, or the code says why not
 - `should-be-readable`: a failing test tells you what broke and why, or the code says why not
+- `should-be-specific`: each failure points to exactly one cause, or the code says why not
+- `keep-logic-out-of-tests`: test code is straight-line code, or the code says why not
 - `should-be-behavioral`: tests verify what the code does, not how, or the code says why not
 - `should-be-structure-insensitive`: refactoring internals does not break the tests, or the code says why
 - `should-be-automated`: tests need no manual step or human judgment, or the code says why
-- `should-be-specific`: each failure points to exactly one cause, or the code says why not
 - `should-be-predictive`: passing tests mean the code works in production, or the code says why not
 - `should-be-inspiring`: the suite gives confidence to refactor and ship, or the code says why not
+- `do-not-equate-coverage-with-predictiveness`: no coverage figure stands as the measure of how well the tests detect faults, or the code says why
+- `weigh-conflicting-properties-by-test-purpose`: each property a test gives up is one its purpose trades for another, or the code says why
+- `check-order-independence-with-shuffled-runs`: where the build shuffles, the shuffled runs pass
+- `reproduce-shuffled-runs-from-seed`: where the build sets a seed, each shuffled run's seed is recorded
+- `check-composability-with-subset-runs`: where the build runs subsets, each subset passes
+- `check-determinism-with-repeated-runs`: where the build repeats tests, every repeat gives the same result
+- `should-isolate-test-vectors`: no shared mutable state or ordering dependency exists between any two test vectors. Where one does, the artifact says why.
+- `should-make-expected-results-deterministic`: every expected result is unambiguous and the same input always produces the same output. Where one is not, the artifact says why.
+- `should-verify-behavior-not-internals`: whether the vectors verify what the component does, not how it does it internally
+- `should-target-one-behavior-per-vector`: whether each vector targets one behavior or edge case
+- `should-make-vectors-readable`: every vector clearly communicates what it tests and what the expected outcome is. Where one does not, the artifact says why.
+- `should-make-vector-set-predictive`: whether the set of vectors is sufficient to catch real bugs
+- `keep-vector-steps-few`: each vector written as steps holds 3 to 5 steps, or the artifact says why not
+

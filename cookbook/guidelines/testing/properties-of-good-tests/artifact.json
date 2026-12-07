@@ -12,15 +12,53 @@
     "author": "Mike Fullerton",
     "copyright": "2026 Mike Fullerton",
     "license": "MIT",
-    "summary": "From Kent Beck's Test Desiderata, good tests are isolated, composable, deterministic, fast, writable, readable, behavioral, structure-insensitive, and automated.",
+    "summary": "Beck's twelve test properties as SHOULDs weighed by a test's purpose, the runner checks that probe them, and the properties a test vector shares.",
     "platforms": [],
     "tags": [
       "properties-of-good-tests",
-      "testing"
+      "testing",
+      "test-design",
+      "test-vectors",
+      "determinism"
     ],
     "depends-on": [],
-    "related": [],
-    "references": [],
+    "related": [
+      "05d00147-5c49-42d8-bdbd-cf8fd7dc2379",
+      "7df29f51-703a-4fc8-992d-64591ffd9e61",
+      "59ffd7c7-2bdc-4f7b-b6f3-07d1f24599a3",
+      "eb82d5d7-4f42-4417-8104-a14f6a27899f",
+      "a8f9c003-e970-4f28-bb7d-30a23b891b3f",
+      "db58f79d-1040-4bb2-a862-93ebd390ee12"
+    ],
+    "references": [
+      "https://testdesiderata.com/",
+      "https://newsletter.kentbeck.com/p/desirable-unit-tests",
+      "https://abseil.io/resources/swe-book/html/ch11.html",
+      "https://abseil.io/resources/swe-book/html/ch12.html",
+      "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices",
+      "http://agileinaflash.blogspot.com/2009/02/first.html",
+      "https://martinfowler.com/articles/nonDeterminism.html",
+      "https://martinfowler.com/articles/mocksArentStubs.html",
+      "https://techleadjournal.dev/episodes/58/",
+      "https://docs.junit.org/6.0.3/writing-tests/test-execution-order.html",
+      "https://docs.pytest.org/en/stable/explanation/flaky.html",
+      "https://docs.pytest.org/en/stable/how-to/parametrize.html",
+      "https://github.com/pytest-dev/pytest-randomly",
+      "https://developer.apple.com/tutorials/data/documentation/testing/parallelization.json",
+      "https://developer.apple.com/tutorials/data/documentation/testing/migratingfromxctest.json",
+      "https://developer.apple.com/tutorials/data/documentation/xcode/running-tests-and-interpreting-results.json",
+      "https://developer.apple.com/tutorials/data/documentation/xctest/defining-test-cases-and-test-methods.json",
+      "https://pkg.go.dev/cmd/go/internal/test",
+      "https://go.dev/wiki/TableDrivenTests",
+      "https://go.dev/wiki/CodeReviewComments",
+      "https://jestjs.io/docs/cli",
+      "https://vitest.dev/config/sequence",
+      "https://developer.android.com/training/testing/fundamentals/strategies",
+      "https://bazel.build/reference/test-encyclopedia",
+      "https://cucumber.io/docs/bdd/better-gherkin/",
+      "https://cucumber.io/docs/gherkin/reference/",
+      "https://pitest.org/"
+    ],
     "approved-by": "approve-artifact v2.0.0",
     "approved-date": "2026-11-19",
     "triggers": [
@@ -28,14 +66,19 @@
       "code-review"
     ]
   },
-  "synced": "f333eff9878bcb42",
+  "rule_aliases": {"must-be-composable": "should-be-composable", "must-be-deterministic": "should-be-deterministic", "must-be-isolated": "should-be-isolated", "must-isolate-test-vectors": "should-isolate-test-vectors", "must-make-expected-results-deterministic": "should-make-expected-results-deterministic", "must-make-vectors-readable": "should-make-vectors-readable", "remaining-desiderata-apply-to-generated-code": "keep-vector-steps-few"},
+  "synced": "2a0cbc7958d0c5e5",
   "parts": [
     {"part": "intro"},
     {"part": "rules", "heading": "Rules", "role": "rules"},
+    {"part": "slots", "heading": "Slots", "role": "slots"},
+    {"part": "keeping-the-properties", "heading": "Keeping the properties", "role": "how-to"},
+    {"part": "examples", "heading": "Examples", "role": "examples"},
     {"part": "look-for", "heading": "What a reviewer looks for", "role": "review-focus"},
     {"part": "a-complete-review-must-establish", "heading": "A complete review must establish", "role": "review-bar"},
     {"part": "a-build-must-establish", "heading": "A build must establish", "role": "build-bar"},
     {"part": "rationale", "heading": "Rationale", "role": "rationale"},
+    {"part": "references", "heading": "References", "role": "references"},
     {"part": "history", "heading": "Change History"}
   ]
 }

@@ -1,13 +1,29 @@
 
-- `must-be-isolated`: shared mutable state between tests, or a test that relies on another having run first
-- `must-be-composable`: a test that fails when run alone, in a subset, or in a different order
-- `must-be-deterministic`: a test whose result varies between runs
-- `should-be-fast`: a unit test taking more than milliseconds, or an integration test more than seconds
+- `should-be-isolated`: shared mutable state between tests, or a test that relies on another having run first
+- `should-be-composable`: a test that varies several dimensions of the code at once where testing each dimension separately and combining the results would do
+- `should-be-deterministic`: a test whose result varies between runs
+- `pass-clock-and-random-values-in`: code under test that reads the system clock or a random number generator its unit tests cannot set
+- `should-be-fast`: a test that takes longer than the team's `test-speed-budget` for its size
 - `should-be-writable`: heavy setup ceremony that makes a test hard to author
 - `should-be-readable`: a failure message that does not say what broke and why
+- `should-be-specific`: a test whose failure could have several causes
+- `keep-logic-out-of-tests`: a conditional, loop, switch or string concatenation in test code
 - `should-be-behavioral`: assertions on how the code does its work rather than what it does
 - `should-be-structure-insensitive`: tests coupled to internals, which break on a refactor that keeps behavior
 - `should-be-automated`: a test needing a manual step or a human judgment
-- `should-be-specific`: a test whose failure could have several causes
 - `should-be-predictive`: passing tests that do not exercise what runs in production
 - `should-be-inspiring`: a suite too weak or brittle to give confidence to refactor and ship
+- `do-not-equate-coverage-with-predictiveness`: a coverage figure offered as proof that the tests catch faults, or tests that run code and assert nothing
+- `weigh-conflicting-properties-by-test-purpose`: a test held to a property its purpose trades away, such as a large end-to-end test held to a unit test's speed
+- `check-order-independence-with-shuffled-runs`: where the build shuffles, a test that fails only in some orders
+- `reproduce-shuffled-runs-from-seed`: where the build shuffles, a failing shuffled run whose seed cannot be found
+- `check-composability-with-subset-runs`: where the build runs subsets, a test that passes in the full suite and fails in a subset, or the reverse
+- `check-determinism-with-repeated-runs`: where the build repeats tests, a test that both passes and fails over the repeats
+- `should-isolate-test-vectors`: a vector that relies on state left by another vector, or on running in a set order
+- `should-make-expected-results-deterministic`: an expected result that admits more than one reading, or that could differ for the same input
+- `should-verify-behavior-not-internals`: a vector whose expected result names internal mechanics rather than what the component does
+- `should-target-one-behavior-per-vector`: a vector that exercises several behaviors or edge cases at once, so a failure has more than one cause
+- `should-make-vectors-readable`: a vector whose purpose or expected outcome cannot be read from it
+- `should-make-vector-set-predictive`: a real bug the set of vectors would let pass
+- `keep-vector-steps-few`: a vector written as steps that runs past five steps
+

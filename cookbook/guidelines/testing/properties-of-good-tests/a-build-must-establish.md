@@ -1,13 +1,29 @@
 
-- `must-be-isolated`: the suite passes when run in a randomized order
-- `must-be-composable`: a subset of the tests, run alone, passes
-- `must-be-deterministic`: repeated runs of the suite give the same result
-- `should-be-fast`: test timings show milliseconds per unit test and seconds per integration test, or a note says why not
+- `should-be-isolated`: no test shares mutable state with another or relies on another having run first, or a note says why not
+- `should-be-composable`: the tests vary each dimension of variability separately, or a note says why not
+- `should-be-deterministic`: the code under test reads no clock, random number or outside state its tests do not control, or a note says why not
+- `pass-clock-and-random-values-in`: each clock and random value the code under test uses is passed in by its unit tests, or a note says why not
+- `should-be-fast`: test timings show each test within the team's `test-speed-budget` for its size, or a note says why not
 - `should-be-writable`: tests need little setup to author, or a note says why not
 - `should-be-readable`: each failure output names what broke and why, or a note says why not
+- `should-be-specific`: each test asserts a single cause of failure, or a note says why not
+- `keep-logic-out-of-tests`: the test code holds no conditional, loop, switch or string concatenation, or a note says why not
 - `should-be-behavioral`: tests assert outcomes, not implementation steps, or a note says why not
 - `should-be-structure-insensitive`: tests pass unchanged after a behavior-preserving refactor, or a note says why
 - `should-be-automated`: the suite runs from one command with no manual step, or a note says why
-- `should-be-specific`: each test asserts a single cause of failure, or a note says why not
 - `should-be-predictive`: tests exercise the code paths that run in production, or a note says why not
 - `should-be-inspiring`: the suite is trusted as a gate for refactor and ship, or a note says why not
+- `do-not-equate-coverage-with-predictiveness`: every test asserts on what it runs, and no coverage figure is reported as the suite's fault-detection measure, or a note says why
+- `weigh-conflicting-properties-by-test-purpose`: each test that gives up a property states the purpose it gives it up for, or a note says why not
+- `check-order-independence-with-shuffled-runs`: where used, the suite passes when run in a randomized order
+- `reproduce-shuffled-runs-from-seed`: where used, each shuffled run's seed is in its log
+- `check-composability-with-subset-runs`: where used, a subset of the tests, run alone, passes
+- `check-determinism-with-repeated-runs`: where used, repeated runs of the suite give the same result
+- `should-isolate-test-vectors`: every test vector is independent: none shares mutable state with or depends on the order of another. Where one is not, a note says why.
+- `should-make-expected-results-deterministic`: every expected result is unambiguous, with one output per input. Where one is not, a note says why.
+- `should-verify-behavior-not-internals`: the vectors check observable behavior, or any vector on internals is explained
+- `should-target-one-behavior-per-vector`: each vector targets one behavior or edge case, so a failure points to one cause
+- `should-make-vectors-readable`: every vector states what it tests and its expected outcome. Where one does not, a note says why.
+- `should-make-vector-set-predictive`: the set of vectors is sufficient that passing all of them makes the implementation likely correct
+- `keep-vector-steps-few`: each vector written as steps holds 3 to 5 steps, or a note says why not
+
