@@ -230,8 +230,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The intro keeps both halves: general record linking belongs to project-record-linking (now linked), and only the supersession links are this guideline's.",
-        "pin": "4f77016a710dcc6cc37cf94a1e14980102190871d106e7e484367c62bf891829"
+        "note": "The intro keeps general record linking with project-record-linking and the supersession links as this guideline's; the widening to issue and code-review links is what aws-code-review-links-adr, aws-reference-in-reviews, madr-links-to-issue-systems, github-docs-link-pr-to-issue and jira-link-work-items support.",
+        "pin": "182b141021e939cb5a8b0e48a932d4f0c776bb0fd7478e289e7ea94b2e2bd11b"
       }
     },
     {
@@ -291,7 +291,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "Step 2 keeps the Y-statement's single sentence with the context, the concern (the requirement faced), the chosen option, the rejected options and the accepted downside, and adds the quality achieved.",
-        "pin": "4da95e5e65d69e8857e79ad1b34a1c3b0fe675e205cd690af3d495020e77a817"
+        "pin": "4a2f0b329320f3873a8da79e82cdc6f26b47d44936680d677abcde20626edb99"
       }
     },
     {
@@ -316,8 +316,34 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The intro keeps keeping each SHOULD rule or stating a departure; keeping the MUST rule is what the acknowledge-contradicted-decisions prior quote carries at MUST.",
-        "pin": "7c3caac93d082cc936a3fd9681bb10fed057510522316f6c6f186775031bb104"
+        "note": "The intro keeps keeping each SHOULD rule or stating a departure; keeping the MUST rule is what the acknowledge-contradicted-decisions prior quote carries at MUST, and no MUST rule remains.",
+        "pin": "bed4c541de096791f7d3494731e89ab533ec086a7b67e8b295991cfcbc646bbe"
+      }
+    },
+    {
+      "sentence": "Microsoft Azure Well-Architected, *Architecture decision record*: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record",
+      "to": [
+        "references"
+      ],
+      "revised": "The reference line is carried with its title corrected to the source's own, \"Maintain an architecture decision record (ADR)\", as research.json records it in the citations of the claims from that page (azure-append-only-supersede, azure-stored-openly, azure-justification-keeps-value, azure-start-at-onset); review finding R1.3.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references.md keeps the Azure line and URL with the title 'Maintain an architecture decision record (ADR)', the title research.json records in the citations of azure-append-only-supersede, azure-stored-openly, azure-justification-keeps-value and azure-start-at-onset.",
+        "pin": "e7105bfda8bcc0739cb8a8bb419963905daf9dd2640244f9d713e41534461b30"
+      }
+    },
+    {
+      "sentence": "Olaf Zimmermann, *ADR creation*: https://ozimmer.ch/practices/2023/04/03/ADRCreation.html",
+      "to": [
+        "references"
+      ],
+      "revised": "The reference line is carried with its title corrected to the source's own, \"How to create Architectural Decision Records (ADRs) — and how not to\" (2023), as research.json records it in the citations of the claims from that page (zimmermann-single-template, zimmermann-detail-in-separate-documents, zimmermann-dummy-alternative, zimmermann-do-not-defer); review finding R1.3.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "references.md keeps the Zimmermann 2023 line and URL with the title 'How to create Architectural Decision Records (ADRs) - and how not to' (2023), the title research.json records in the citations of the zimmermann-single-template, -detail-in-separate-documents, -dummy-alternative and -do-not-defer claims.",
+        "pin": "3e069c42bacdf6eb695847947485b4da025239fc34475231887b979808d8b646"
       }
     }
   ],
@@ -353,7 +379,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the three Spotify claims say nothing of RFCs or engineering meetings, and the team-defined significance they support is carried in step 1 and record-significant-decisions-only.",
-        "pin": "84f3b1f887eb98e61133f59d4e571d346bea0b281fdf15d886a049b4fa4de0fc"
+        "pin": "f071a305a42c34660f687ccb9ff51d24fd664314c11b1d8b9f55dac22de812d6"
       }
     },
     {
@@ -362,8 +388,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: madr-decision-makers-field's quote does not mark the field optional and no claim names consulted or informed metadata; step 2 carries the drivers, considered options with good and bad consequences, justified choice and decision-makers field.",
-        "pin": "cd53f7bf13d4430f0ee5398fbeb8f05bb87fc9bbd19a670cda6eb91de4dcbbd2"
+        "note": "True: madr-decision-makers-field's quote does not mark the field optional and no claim gives MADR consulted or informed metadata (gds-template-fields names stakeholders consulted for GOV.UK only); step 2 carries the drivers, considered options with good and bad consequences, justified choice and decision-makers field.",
+        "pin": "74eb07e08a84ea9ba8ebc56ef925551b88e799b45f07990dec8c0e40d6d063be"
       }
     },
     {
@@ -373,7 +399,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: github-docs-link-pr-to-issue says nothing of linking across repositories, and step 5 carries the keyword linking it supports.",
-        "pin": "ebd4b85abee5ff5c84c092144ee9c554ac6734c21198d14334420905976dae89"
+        "pin": "9d9a825e4efd0400ee09414714fa22f4f8a895cf627021d1faa8510ff5bf705b"
       }
     },
     {
@@ -383,7 +409,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: research.json's limitations list Linear's documentation as not read, and jira-link-work-items says nothing of configurable link types or supersession; step 5 carries what it supports.",
-        "pin": "a20e09dee684fd573fb63f2a2f0cc26f4967a467940625bc6d90b6c9d9cdde34"
+        "pin": "6cd4288a6b740790382ba03feb42ac6344a080e301a59d77cbbb4e951b2540bf"
       }
     },
     {
@@ -392,8 +418,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim places the status line under the heading and adr-tools-supersede-command names no `adr new -s` command; step 7 carries the supported practice with the PEP Superseded-By and Replaces headers, and the example still shows the status under the heading.",
-        "pin": "d249edaae46cd0b361661d1d9652e500fa972d7a39e4214d7e0fb41888c934ea"
+        "note": "True: no claim places the status line under the heading and adr-tools-supersede-command names no `adr new -s` command; step 7 carries the supported practice with the PEP Superseded-By and Replaces headers, and superseded-record-links-to-replacement keeps the link.",
+        "pin": "c2726037abf1f2551ad3d9b52582f0869cb565a3bc761f83c9da100eed8f7ec0"
       }
     },
     {
@@ -403,7 +429,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: neither adr-tools claim says records are numbered, and log4brains-searchable was refuted at the second check (trust 38) with no claim for search, timeline, MADR default or numbering; the tools paragraph carries what the claims support.",
-        "pin": "208f049f5a4b102d7ce68cc7c4439280a39749963446ab51b36278de952eaafe"
+        "pin": "7e6d06a566bce190e23dbc8f6551cd1285fd65d6f6fa5aa8ef5251eb92ef5114"
       }
     },
     {
@@ -413,7 +439,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim says a later team accepts or reverses a decision blindly; the rationale's first sentence carries the rest from aws-intro-unjustified-decision and azure-stored-openly.",
-        "pin": "b29f2d60592ef845fe719e4319bea13dcbcf5468549d94335d732522615e53fc"
+        "pin": "908b3b31dc3e7108b1512ae26ed913b64add57dd75b7f50d3e07533a9ff8bfdf"
       }
     },
     {
@@ -423,7 +449,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim says writing a record clarifies a group's thinking; the rationale carries brevity from fowler-brevity-single-page, and one-decision-per-short-record keeps the record short.",
-        "pin": "17f2487236e4ab93581ac28535902acc9aaadd658d8e07a7e716db5c3a01418e"
+        "pin": "2f09ae56b646688b54b52dcab2f128ba6aa1f5c7e270146b1cf449ffbdb5333e"
       }
     },
     {
@@ -432,8 +458,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: 'the one firm rule' describes acknowledge-contradicted-decisions at MUST, a changed rule the research moved to SHOULD; the rationale carries the minimum, the rationale and losing options, and the acknowledgement with its reason.",
-        "pin": "7ec1fc2ecc625390c14c0f0ca76739dc2c7384c2e039d454e9490fdf9c5eed10"
+        "note": "True: 'the one firm rule' describes acknowledge-contradicted-decisions at MUST, a changed rule now at SHOULD; the rationale carries the minimum, the rationale and losing options, and the acknowledgement with its reason, and the rules carry each.",
+        "pin": "54ac9cb9921c3940f04e3087c4d628cbc8b5d605d94a3014333b2806657a4e05"
       }
     },
     {
@@ -443,7 +469,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the GDS Way is not among research.json's sources and no claim cites it; the rationale states the consensus from the AWS, Azure, Google Cloud, Nygard, Fowler and PEP 1 claims named.",
-        "pin": "a380b4a54b9858fd6df9b1c0538671091ed39a253c6c22fe70aa8a605381ef61"
+        "pin": "b3183b21907bde0fc253fd1ec89c58eb0699e3fd8c0ed7354538618bb08cd658"
       }
     },
     {
@@ -453,7 +479,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: madr-decision-makers-field does not mark the field optional; the rationale carries the missing alternatives section in Nygard's and the GOV.UK template and that the rules are recommendations.",
-        "pin": "51f1119c1132bcedfe7bb49f6e9a668cbc280b8e7394f148c9b6164a26e5de99"
+        "pin": "923de59b3e707acc387331c4ece451a224faf1de36dd6723da7bcaadeb0460bf"
       }
     },
     {
@@ -463,7 +489,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: neither the GDS Way nor Henderson's README is a listed source or cited by any claim, and gds-regular-review's 'update' is expressly not taken; the rationale carries immutability as a recommendation from pep1-historical-document and the AWS, Azure and Fowler claims.",
-        "pin": "4c8159a1deb9a040348169ba34629a1739277ef7e6a48d4ab24bc4cccac3a297"
+        "pin": "ac158752e62406dc50ab0ad5a0b2007b4e0f20b67f134f2122455f0cd8757c10"
       }
     },
     {
@@ -472,8 +498,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: it lists an earlier run's owner questions, process rather than practice; research.json has no open questions, and the practices since decided are carried by rules such as use-one-agreed-template and keep-superseded-records-in-log.",
-        "pin": "0cb25e07359b37e0877f93e17462bcffda6a2b041780492e0c4c47196f1e44cc"
+        "note": "True: it lists an earlier run's owner questions, process rather than practice; research.json has no open questions, and the practices since decided are carried by rules such as record-names-decider, use-one-agreed-template and keep-superseded-records-in-log.",
+        "pin": "cbcaa672e93eb731e148897683d45162731f337a6516471705144f9d00bc1671"
       }
     },
     {
@@ -483,7 +509,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim or limitation in research.json concerns studies measuring the outcomes of recording alternatives or deciders; it states no practice.",
-        "pin": "9ffdb9ada10f97708eac8fb0c6ada884df6400c66deff9b46d27e7bb269b3035"
+        "pin": "6ac5b7a27b57c4b9161aef945b4929956423be522bc1403978766499a5e3bc1d"
       }
     },
     {
@@ -493,7 +519,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim or source in research.json is a mining study of GitHub repositories; it states no practice.",
-        "pin": "a86d2327bc1bfeb5d9a7f160909a758e7c7322b65d6293cea5f439555a1b361b"
+        "pin": "1aa8f543089c992d93d91224a6c0004d95ad226d54fdb78a0cd931a968b29a2c"
       }
     },
     {
@@ -503,7 +529,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the Scrum Guide was read (scrum-decisions-visible-in-artifacts) and the limitations say not read rather than not reachable and add ISO 31000 and Linear; the rationale's last sentence carries what research.json states.",
-        "pin": "b3433c977c5b8bb2637d17138729b4a859a0aff22dc9840b9f30e8366dabd5f1"
+        "pin": "c8b08e44d09fe5a18e62f5dbf573e76e789cbe88c6aa9c960209a06b86cbcd3c"
       }
     },
     {
@@ -512,8 +538,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim says an imperfect log is better than none; the nearest practice, azure-start-at-onset, is carried by start-decision-log-with-the-work (the reason names record-decision-when-made).",
-        "pin": "f14d2ffe00efb40270f83b44854fff123c7b3083f6d2f15b004f081d0e013158"
+        "note": "True: no claim says an imperfect log is better than none; the nearest practice, azure-start-at-onset, is carried by start-decision-log-with-the-work, with record-decision-when-made beside it.",
+        "pin": "133e5fd769f2d37836a02e3385b04f75c6ae8951de4368c3acf9ed103c5e8e5e"
       }
     },
     {
@@ -523,7 +549,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the Google Cloud claims cite https://cloud.google.com/architecture/architecture-decision-records, which references.md now gives.",
-        "pin": "734ae2369ae5542e6c054976a88cc5dcb8d41ac3b18700f21188adcb72ad09cb"
+        "pin": "2d6529f2de5372b446fdf8bb218b2fd856cfe1498c1741c24eb2ceda5e5ce343"
       }
     },
     {
@@ -533,7 +559,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the GDS Way page is not among research.json's sources and no claim cites it.",
-        "pin": "48ef15200ec44345492e0e2fdfeb28e2bc6c8b30e315e6e889d492fa7899d207"
+        "pin": "68c69aa1f314648b8f64010eaaa7659870a7bc04f684b151220bbc66ae9a0748"
       }
     },
     {
@@ -543,7 +569,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the raw MADR template URLs are not listed sources or cited by any claim; the MADR claims cite https://adr.github.io/madr/, which references.md gives.",
-        "pin": "0d5f6977405a699f53e82f6b0ee1d36f13631b58023559474aabfeb36649156c"
+        "pin": "73f217e1db41d54f3ef54fd19fae35de9ab2ae5480349eca000dd4e675e69af8"
       }
     },
     {
@@ -553,7 +579,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the adr-tools claims cite the raw README and src/adr-new URLs, which references.md now gives.",
-        "pin": "0842395f18d2192cc80e6f44dac9f3bf4a23becd334787628bceef487ddc7e9e"
+        "pin": "8d59963e43a98bdbaa595bbebc1275fc6d0a8b43c87a49761be04a2901af3bdb"
       }
     },
     {
@@ -563,7 +589,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the Design Practice Repository template is not among research.json's sources and no claim cites it; the Y-statement claims cite Zimmermann's 2020 post, which references.md gives.",
-        "pin": "49c056ffa42e3b07e3e6d3c7bf24f01a84870c53fc9a64535b7af1d09c28c119"
+        "pin": "8e3529be526108dac283813f006462ca40e32d042d844da2b677a93f6d1ffa3c"
       }
     },
     {
@@ -573,7 +599,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the Spotify claims cite the 2020/4 URL, which references.md now gives.",
-        "pin": "548fb08056a10229f22774bed656ee831ef97907e64d8964bedee84dae57ad1f"
+        "pin": "7d3916470f84ef109dbe9239524562d3fcc56a64c005be8be60e0e84df3c19fe"
       }
     },
     {
@@ -583,7 +609,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the Thoughtworks Radar page is not among research.json's sources and no claim cites it.",
-        "pin": "449f94391dfa5d04529bbf94ad9fce31e5854452832292c1cd835c8a8a0e408b"
+        "pin": "566504d44ec3b0ac4c7960653fd63ab41a51bf134cafe577965c4a10c24e85dc"
       }
     },
     {
@@ -593,7 +619,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: Henderson's README is not among research.json's sources and no claim cites it.",
-        "pin": "f23e1c7a186d5b0a9fe7ef2e7f433afad8d46e82757f2b0fe0f28b79aa3d0413"
+        "pin": "f1de61f17eeb881e463a52a05e76ef36d0c0d40cab20df91d4312530158ecc5e"
       }
     },
     {
@@ -603,7 +629,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: RFC 7322 is not among research.json's sources and no claim cites it.",
-        "pin": "1f0bbd1b777ef16a1e8ab792c03a1df44f07fd61fbf926368f091e122f701e3e"
+        "pin": "7f01daa7e13c68d230e1dc47909f5eaf0ddcd7461ed796f16cfe44d32a1c2c4a"
       }
     },
     {
@@ -613,7 +639,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the DACI template URL is not a listed source; the DACI claims cite the team-playbook play and confluence-decision-log-index the Decisions blueprint, both in references.md.",
-        "pin": "bb46b4e98d08175390181e6af66d334bdb5dee2d951ff87ccdf909a247773e72"
+        "pin": "85121273a202a7ca66ec5dffac083a2af02cb2e92183bcf5ec89457a7626a2c5"
       }
     },
     {
@@ -623,7 +649,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim makes template disagreement the reason for the rules' strength; the claims set it by their wording (AWS and Fowler should, Azure imperative, Nygard may, PEP 1 must in its own process), which the rationale now gives.",
-        "pin": "a6a721c388d39ed06297839ccfc56043408149ed98cf18e6cd6db33a16a9d65e"
+        "pin": "f333e6f5d9e637203e7cb5ad82e4a7b6c54a88f7bf8ef59454998f208ffebdfc"
       }
     }
   ]
