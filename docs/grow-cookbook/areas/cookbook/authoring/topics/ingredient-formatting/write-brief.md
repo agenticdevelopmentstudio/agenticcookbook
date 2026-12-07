@@ -348,3 +348,9 @@ Two or more rules of this guideline that require the same practice are written a
 ## Deduped questions
 
 none
+
+## From ingredient-formatting's review (run-3, round 3)
+
+The stopped run's last review (run-3/review-3.md) failed on one finding, which the artifact still holds. Fix it in this round:
+
+- R3.1: `a-build-must-establish.md`, the `section-structure-machine-checked` line: the clause "and any such check that is run passes" makes the build check stronger than both its own rule and the rules the checks enforce. `section-structure-machine-checked` is a MAY that says only that a tool may check the structure; none of its claims says every check run must pass, and the checks cover `if-frontmatter-complete`, `if-section-order` and `present-section-uses-specified-heading`, all SHOULD. Fix: remove the clause so the line restates its MAY rule, and in `lossless.json` add `if-frontmatter-complete`, `if-section-order` and `present-section-uses-specified-heading` to that base sentence's `to` (beside `section-structure-machine-checked` and `a-build-must-establish`). Do not add the requirement to a part.
