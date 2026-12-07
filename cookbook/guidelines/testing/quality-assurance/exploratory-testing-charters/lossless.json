@@ -37,9 +37,9 @@
       "revised": "The expected result is now recorded unless it is obvious: bp-rst-indicate-oracles asks a report to say why the behaviour is a bug \"unless it is obvious\" and not to state silly expectations such as \"the product should not crash\", and bp-rst-pedantic names a common-knowledge expectation pedantic reporting. The routing replaced anomaly-carries-all-four-parts from these claims and merged it with report-anomaly-where-what-expected-repeatable into report-anomaly-where-observed-expected, so the narrower carve-out binds; pg-ctfl-defect-report-expected-actual lists expected results only among what a defect report typically includes.",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Where, observed and repeatability are kept, but the expected result is now required only 'unless that expectation is obvious' in report-anomaly-where-observed-expected and the build bar, weakening an unconditional requirement. No rule or part carries an unconditional expected result: finding-states-its-oracle, the how-to step 8 and the review focus all carry the same 'unless obvious' exception.",
-        "pin": "ab06bda11cb79ef012f0959928f09aeec67598fde0759c7e8a52c3f018322526"
+        "verdict": "pass",
+        "note": "report-anomaly-where-observed-expected, repeatability-states-retry and the build bar keep where, observed, expected and how repeatable at SHOULD; the one change, expected 'unless that expectation is obvious', is what bp-rst-indicate-oracles and bp-rst-pedantic support (no silly or common-knowledge expectation).",
+        "pin": "0d07affc48ac7975f8447f5bc7dc2cebd2101e3c2554e8cb9734e7f9ca57667c"
       }
     },
     {
@@ -51,9 +51,9 @@
       "revised": "The steps are now given where they are not obvious: bp-rst-steps-if-not-obvious (\"Provide steps to reproduce if those steps are not obvious\") is named by finding-gives-steps-to-reproduce's own supported verdict and by the routing's replacement of anomaly-carries-all-four-parts, and where two rules require the same practice the narrower carve-out binds.",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "finding-gives-steps-to-reproduce and the build bar now require the steps only 'where they are not obvious', so the unconditional steps requirement is weakened. No rule or part carries it unconditionally; session-notes-support-reproduction asks only that session notes show how each problem was found, not that each finding give steps.",
-        "pin": "91fffeae897f224e298bf055c969c9c4fe4cbb8d3bd4d60cb86986b8b5696954"
+        "verdict": "pass",
+        "note": "The build bar's finding-gives-steps-to-reproduce line keeps steps detailed enough for someone else to reproduce, with logs, screenshots or recordings; the one change, 'whose steps are not obvious', is exactly bp-rst-steps-if-not-obvious.",
+        "pin": "ea6447b62306f98dcc3ac713167ad549f2b88485e27545073d97da11c56cd288"
       }
     },
     {
@@ -122,9 +122,9 @@
       "revised": "The steps are now given where they are not obvious: bp-rst-steps-if-not-obvious (\"Provide steps to reproduce if those steps are not obvious\") is named by finding-gives-steps-to-reproduce's own supported verdict and by the routing's replacement of anomaly-carries-all-four-parts, and where two rules require the same practice the narrower carve-out binds. The expected result likewise stands unless it is obvious (bp-rst-indicate-oracles, bp-rst-pedantic).",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The intro and the anomaly-carries-all-four-parts prior quote together keep observation, where (URL or path), observed, expected, environment, why it is a problem, repeatability and the coverage report, but the steps to reproduce are now required only 'unless they are obvious' and the prior quote does not mention steps. No rule or part carries an unconditional steps requirement (finding-gives-steps-to-reproduce, the how-to step 8 and the review focus all carry the same exception).",
-        "pin": "d5d5bc8ae73e8aa429c7f4998589b6dd96decec19bb90893902c6095eb6f59f0"
+        "verdict": "pass",
+        "note": "The intro keeps observation, where, observed, expected, steps, environment, why it is a problem, repeatability and the coverage report, and the prior quote carries the URL or path; the 'unless obvious' carve-outs on expected and steps are what bp-rst-steps-if-not-obvious, bp-rst-indicate-oracles and bp-rst-pedantic support.",
+        "pin": "04e26b35179e987fe1e279374a42ed4d99805f7d613fc60a9cfeda9796eafc0d"
       }
     },
     {
@@ -151,8 +151,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The rationale keeps Lyndsay's duration as the time the team is prepared to spend (and how-to step 2 'not a forecast'), and the prior quote of charter-names-scope-cap-focus-and-exclusions carries focus areas ranked with the features users rely on most highest, which is the ranking Whittaker's landmark advice grounded.",
-        "pin": "e2edcc159ccb0128fd184507a98f841be2ca80d3b4c8081b739ffd48f5156ddd"
+        "note": "The rationale keeps Lyndsay's duration as the time the team is prepared to spend and Whittaker's concentrate-on-landmark-features advice, and the prior quote of charter-names-scope-cap-focus-and-exclusions carries the duration 'rather than an estimate' and the focus areas ranked with the features users rely on most highest.",
+        "pin": "c8b97c39e091c0c470b81731326b4beb1b3de49c7ac9bac88da7f7ae044d1a12"
       }
     },
     {
@@ -162,8 +162,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The rationale keeps the sentence word for word and adds the Agile Tester range and the slot.",
-        "pin": "9929bc5bebbe59d680d90e2bef60c1e7de5fa252856bfb4dc97282fd4fc3296e"
+        "note": "The rationale keeps the sentence word for word (no study, ninety minutes one team's practice, 10 to 120 one practitioner's range, so a MAY) and adds the Agile Tester range and the slot.",
+        "pin": "fb706a40bc4bdb32977b37374ae09328701dc47b5b82df114c31848bb3f3321d"
       }
     },
     {
@@ -173,7 +173,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "The rationale keeps 'These give the opportunity-time, diversion and new-charter rules', a superset.",
-        "pin": "da1aa7bce9405eba2ba7f2a6f986639bc981badf83e6597b5a03ee4736ad0e3e"
+        "pin": "491256a21501347c989dfd176169f1eb36cb353925110c36ee1c31b82679501b"
       }
     },
     {
@@ -182,9 +182,9 @@
       "revised": "The Heuristic Test Strategy Model attribution and the \"curios\" are gone: research.json holds no claim of the Heuristic Test Strategy Model on reporting (its claims ks-htsm-patterns, ks-htsm-product-elements, ks-htsm-time, ks-htsm-challenge-claims and ev-htsm-cover-what-matters are about choosing tests, coverage and challenging claims) and no claim names curios. The reporting story now rests on Bolton's claims ev-framing-tell-story, ev-going-product-story, ev-going-configured-operated, ev-going-coverage and ev-going-how-good.",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The rationale keeps Bolton's two stories and the testing story (operated, observed, not tested, why good enough) and an assessment told as a story including bugs, but it no longer attributes that to the Heuristic Test Strategy Model and drops the 'curios'. No rule or part carries the HTSM reporting source or curios, and research.json holds no claim for either.",
-        "pin": "93d06fdd08e916a5fd3b5c9d147192062c2fcb08e3f3f5e2fe32e82c8c0718a7"
+        "verdict": "pass",
+        "note": "The rationale keeps Bolton's two stories, the testing story (configured, operated, observed, not tested, why good enough) and the result as an assessment told as a story including bugs; dropping the HTSM attribution and 'curios' is what the revision explains, since research.json's HTSM claims are about test design and coverage and no claim names curios.",
+        "pin": "b46def5e13393894a6650bb31ff4118c3eceb6ec88326a544b61da066a0daaf6"
       }
     },
     {
@@ -193,8 +193,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The rationale keeps the how-to bar of broad independent consensus and SHOULD, specifying it as low-to-medium.",
-        "pin": "d17478c63178aee167065f37fd8361b80b951270d4c866875914566979643801"
+        "note": "The rationale keeps the how-to bar of broad independent consensus and the SHOULD level, specifying it as low-to-medium.",
+        "pin": "5fc95b816fd58357eabd5fbfa1c15117c3e2965f7699bf5c924fd99fda59f527"
       }
     },
     {
@@ -203,9 +203,9 @@
       "revised": "Microsoft and Lyndsay are no longer named: the research verdict for finding-gives-steps-to-reproduce names pg-ctfl-defect-report-reproduction, pg-mozilla-steps-most-important, pg-apple-steps, pg-android-steps and bp-rst-steps-if-not-obvious and no Microsoft claim (ks-azure-action-log describes a tool feature and backs record-sessions-with-a-session-tool), and the verdict for session-is-time-boxed names pg-ctfl-session-time-box, ks-sbtm-session-defined and bp-gov-timebox-focus, GOV.UK in Lyndsay's place, and no Lyndsay claim (ks-lyndsay-session-10-120 backs the session-time-box-length slot).",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The rationale keeps the multi-publisher sentence but drops Microsoft from the steps-to-reproduce rule's publishers and Lyndsay from the time-box rule's (GOV.UK replaces her). No rule or part names them for those rules; record-sessions-with-a-session-tool and how-to step 7 carry Microsoft's action log only as a session-tool feature, and Lyndsay appears only for session length.",
-        "pin": "ab4cf500c163300377b32f1f4b5444f320cf92e51c14937e8f2eef2c3523313e"
+        "verdict": "pass",
+        "note": "The rationale keeps the multi-publisher sentence with ISTQB, Mozilla, Apple, Android and RST for the steps rule and ISTQB and SBTM for the time box; dropping Microsoft and swapping Lyndsay for GOV.UK matches the research verdicts, whose claims for those rules include no Azure or Lyndsay claim and do include bp-gov-timebox-focus.",
+        "pin": "d49257cbfc58ea8da394d17bd32b06c4e32880c0ed60f6b65ed148a388e2688a"
       }
     },
     {
@@ -214,9 +214,9 @@
       "revised": "The new-charter and documentation rules no longer rest on one publisher: off-charter-ideas-become-new-charters now also cites bp-gov-ideas-further-testing (GOV.UK) beside ks-hend-temptations-new-charters, and treat-documentation-as-unconfirmed cites ks-htsm-challenge-claims beside ev-bolton-docs-rumour, so the rationale now says they draw on Hendrickson and GOV.UK, and on Bolton and the Heuristic Test Strategy Model.",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The rationale keeps the opportunity-time and to-do-sheet rules on session-based test management, the finishable-target, splitting and stakeholder rules on Hendrickson and the vacuous-expectation rule on RST, but drops the new-charter rule as resting on Hendrickson alone and the documentation rule as resting on Bolton alone. No rule or part carries those single-publisher statements (the research now adds bp-gov-ideas-further-testing and ks-htsm-challenge-claims, so they no longer hold, which an obsolete entry rather than a move would record).",
-        "pin": "1758abb1b62f6b27be90264498ede27f7dbdf2abb20708b9f73e09201a1afed8"
+        "verdict": "pass",
+        "note": "The rationale keeps opportunity-time and to-do-sheet on SBTM alone, finishable-target, splitting and stakeholder on Hendrickson and vacuous-expectation on RST; the new-charter and documentation rules now name a second publisher, which the verdicts' added claims bp-gov-ideas-further-testing and ks-htsm-challenge-claims support.",
+        "pin": "726bfb9ebb36a3128b95645f94de99823d1bfee5471f5fd897d80489934f37f0"
       }
     },
     {
@@ -418,9 +418,9 @@
       "revised": "The expected result is now recorded unless it is obvious: bp-rst-indicate-oracles asks a report to say why the behaviour is a bug \"unless it is obvious\" and not to state silly expectations such as \"the product should not crash\", and bp-rst-pedantic names a common-knowledge expectation pedantic reporting. The routing replaced anomaly-carries-all-four-parts from these claims and merged it with report-anomaly-where-what-expected-repeatable into report-anomaly-where-observed-expected, so the narrower carve-out binds; pg-ctfl-defect-report-expected-actual lists expected results only among what a defect report typically includes.",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "report-anomaly-where-observed-expected and repeatability-states-retry keep where, observed and how repeatable at SHOULD, but the expected result is now required only 'unless that expectation is obvious', weakening the unconditional requirement. No rule or part carries an unconditional expected result: finding-states-its-oracle, the how-to step 8 and the review focus carry the same exception.",
-        "pin": "d32315c6c1868582a05fa31f89cd7459eb132c7a2bab4e8613e168ae826a5afb"
+        "verdict": "pass",
+        "note": "report-anomaly-where-observed-expected and repeatability-states-retry keep where in the product, observed, expected and how repeatable at SHOULD; expected 'unless that expectation is obvious' is the change bp-rst-indicate-oracles and bp-rst-pedantic support.",
+        "pin": "6e61e4e3de0ebe3f3099959df232b01c7fb1e23247bcf0c7188951107b4fded3"
       }
     },
     {
@@ -429,9 +429,9 @@
       "revised": "The steps are now given where they are not obvious: bp-rst-steps-if-not-obvious (\"Provide steps to reproduce if those steps are not obvious\") is named by finding-gives-steps-to-reproduce's own supported verdict and by the routing's replacement of anomaly-carries-all-four-parts, and where two rules require the same practice the narrower carve-out binds.",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "finding-gives-steps-to-reproduce keeps the detail, reproducibility by someone else and the logs, screenshots or recordings at SHOULD, but now requires the steps only 'where they are not obvious', weakening the rule. No rule or part carries the steps unconditionally; session-notes-support-reproduction covers session notes, not each finding.",
-        "pin": "b9b8caeece2b2e34665e414b41e9c23d9a3fb8625473372d5fa220d2b4e130a0"
+        "verdict": "pass",
+        "note": "finding-gives-steps-to-reproduce keeps the steps, the detail for someone else to reproduce and the logs, screenshots or recordings at SHOULD; 'where they are not obvious' is exactly bp-rst-steps-if-not-obvious.",
+        "pin": "d3eda20de96f94b0a1d9cef3b3cd9c68cb12e2a3d9b0feef995a7179d2b159cc"
       }
     },
     {
@@ -593,9 +593,9 @@
       "revised": "The expected result is now recorded unless it is obvious: bp-rst-indicate-oracles asks a report to say why the behaviour is a bug \"unless it is obvious\" and not to state silly expectations such as \"the product should not crash\", and bp-rst-pedantic names a common-knowledge expectation pedantic reporting. The routing replaced anomaly-carries-all-four-parts from these claims and merged it with report-anomaly-where-what-expected-repeatable into report-anomaly-where-observed-expected, so the narrower carve-out binds; pg-ctfl-defect-report-expected-actual lists expected results only among what a defect report typically includes. The steps are now given where they are not obvious: bp-rst-steps-if-not-obvious (\"Provide steps to reproduce if those steps are not obvious\") is named by finding-gives-steps-to-reproduce's own supported verdict and by the routing's replacement of anomaly-carries-all-four-parts, and where two rules require the same practice the narrower carve-out binds.",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "How-to step 8 keeps where, observed, specific expectation, why it is a problem where not obvious, environment and retries, but now gives the expected result only 'where that is not obvious' and the steps and data only 'where they are not obvious', both unconditional before. No rule or part carries either unconditionally (report-anomaly-where-observed-expected, finding-gives-steps-to-reproduce and the review focus carry the same exceptions).",
-        "pin": "e1f16d7d8f7e87f62a04e2ef34afb3c8cddbfef602a461128fb4787754516869"
+        "verdict": "pass",
+        "note": "How-to step 8 keeps where, observed, a specific non-vacuous expectation, why it is a problem where not obvious, steps and data, test object and environment, and retries and frequency; the 'where not obvious' carve-outs on expected and steps are what bp-rst-indicate-oracles, bp-rst-pedantic and bp-rst-steps-if-not-obvious support.",
+        "pin": "a70859ba695a1fdb042a02df5ec1fafb75b2a59daae819a71b978fdd65775cfa"
       }
     },
     {
@@ -605,8 +605,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The review focus keeps target, resources, information sought, direction without tests and narrowness, and the prior quote of charter-names-scope-cap-focus-and-exclusions carries scope, planned duration, ranked focus areas and exclusions.",
-        "pin": "9fa74c7392140d6a520962de4b65dcf67137c644a22820e9bd5b824aca031a00"
+        "note": "The review focus keeps target, resources, information sought, direction without tests and narrowness to tell when done, and the prior quote of charter-names-scope-cap-focus-and-exclusions carries scope, planned duration, ranked focus areas and exclusions.",
+        "pin": "16d5ace14c90aa85256f7996a6c6cb5b029919cf62bdb2316fc023ad98cc3ed2"
       }
     },
     {
@@ -616,7 +616,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "The review focus keeps the check that documentation was treated as unconfirmed until the product was tried.",
-        "pin": "e4b95cfb7a487042cedbe915b165568cd34464fdfde418ec76dbdfdae68bcc52"
+        "pin": "74469d3ef4c8a68c92dd620fc00b60c11bccf3c56193dbf460a0bffcfafe0bb7"
       }
     },
     {
@@ -630,8 +630,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The review focus keeps time-boxed, the sheet with bugs, issues and notes apart, the debrief and opportunity logging; the prior quotes carry the 25-step cap, the own-origin rule and the out-of-charter handling.",
-        "pin": "4eff5241603173ccb18a8a2a09a879445c401b52dcd53463a5c65300bcdb2dbd"
+        "note": "The review focus keeps time-boxed (uninterrupted), the sheet with bugs, issues and notes apart, the debrief and opportunity logging; the prior quotes carry the 25-step cap, the own-origin rule and the out-of-charter handling.",
+        "pin": "38e581acbb67dc6a1bd091169d73dfc38a27b710ccbfead3246fd6bb58e77a70"
       }
     },
     {
@@ -641,9 +641,9 @@
       "revised": "The steps are now given where they are not obvious: bp-rst-steps-if-not-obvious (\"Provide steps to reproduce if those steps are not obvious\") is named by finding-gives-steps-to-reproduce's own supported verdict and by the routing's replacement of anomaly-carries-all-four-parts, and where two rules require the same practice the narrower carve-out binds.",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The review focus and the anomaly-carries-all-four-parts prior quote keep observation, where (URL or path), observed, expected, environment, retries and frequency, one problem, oracle unless obvious and no vacuous expectation, but the steps check now reads 'gives steps to reproduce unless obvious', and the prior quote says nothing of steps. No rule or part carries the steps unconditionally.",
-        "pin": "df4262f4b67a53353f372f2258ebf4a79d8e3d6e48c4a8b92db40c33abc12de7"
+        "verdict": "pass",
+        "note": "The review focus keeps observed behaviour, where, observed, expected, environment, retries and repeatability, one problem, oracle unless obvious and no vacuous expectation, the prior quote carries the URL or path and the expectation; steps 'unless obvious' is exactly bp-rst-steps-if-not-obvious.",
+        "pin": "7c483cec6b0161292ab7c29a71e7b88b9bd809881ed11f40289addba23c00eea"
       }
     },
     {
@@ -652,9 +652,9 @@
       "follows": "clean-pass-reports-coverage",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The review focus and the clean-pass-reports-coverage prior quote keep covered, how, not tested, saying so plainly, no padding and no silent empty result, but the review focus no longer checks why the testing was enough (it checks how good the testing was instead). That check is carried by clean-session-reports-coverage-and-gaps and its a-build-must-establish line, not by the targets.",
-        "pin": "c7d73b51167fd8ff0115691894b411ab34fc076d9a58a719a0f1fca0450dfd9b"
+        "verdict": "pass",
+        "note": "The review focus keeps covered, how, not tested, why the testing was good enough, saying so plainly and no silent empty result, and the prior quote of clean-pass-reports-coverage carries the no-padding check.",
+        "pin": "ebfd0d143e96fde66cc00670c5d3dd00a4de2f3be0995670e78dbf23711ce7af"
       }
     },
     {
@@ -667,8 +667,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The rationale keeps the sentence, naming the RST guide's ten-minute heuristic and Azure's duplicate search as single sources and both MAY, and the two MAY rules stand.",
-        "pin": "b97787f97bbc24b44927a5cc192a0698ff1c62f683468692af5c8e666a734173"
+        "note": "The rationale keeps the RST guide's ten-minute heuristic and Azure's duplicate search as a single heuristic and a single tool feature, both MAY, and the two MAY rules stand.",
+        "pin": "2189446c9627b8a143ca4da84006fce2878de26c1e60c4058eedb13324d8d674"
       }
     }
   ],
@@ -830,8 +830,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: research.json's limitations list the ISTQB Test Analyst v4.0 syllabus as unreadable (HTTP 403), research.json lists no Ghazi source, and no source was found for exit criteria or limitations; what the research supports (mission, scope, the Hendrickson format, optional fields) is carried by charter-states-target-resources-and-information-sought, charter-may-carry-optional-contents and its slot.",
-        "pin": "4a0f41cca345eb6bddbd87130fe68b0530b683833d0f98e7d9fde57b586c20a0"
+        "note": "True: research.json's limitations list the Test Analyst v4.0 PDF as unreadable (HTTP 403), its sources name no Ghazi paper, and it records no source for exit criteria or limitations as charter contents; the researched parts (mission, scope, the Hendrickson format, optional fields) are carried by charter-states-target-resources-and-information-sought, charter-may-carry-optional-contents and the charter-optional-fields slot.",
+        "pin": "e3e7d18f2e98b8f75690fef250004bf5de3d182c83d9df3304540fa0d4400d0d"
       }
     },
     {
@@ -841,7 +841,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the sentence rests on the v4.0 syllabus research.json lists as unreadable, and its practice (those contents are options) is carried by the MAY rule charter-may-carry-optional-contents.",
-        "pin": "ff588f2f5eafb22c777cabeb1153cfe718a33aff5d4ef01d63c66fce3d69c7f4"
+        "pin": "4a274de5bf4086ecb90b986a419d20b1da772c527e923bbadbf272656ad1276c"
       }
     },
     {
@@ -850,8 +850,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: the sentence tells an earlier run's second check, a guideline process statement, not a practice.",
-        "pin": "72f058852f1655d8cd9bd6ee20b91c308734de6a76ee178f32a9d62fcfd1a127"
+        "note": "True: the sentence tells what an earlier run's second check found, the guideline's own process rather than a practice.",
+        "pin": "08b600251a4bc968cfd8fb775a139acb7cb216dda8e0fe0deab49e20ce8ead22"
       }
     },
     {
@@ -860,8 +860,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: the second-check clause is the guideline's own process, and the abort rule's ground (the standing order, ks-sbtm-abort) is kept in the rationale's session paragraph.",
-        "pin": "731eb3d07f02a8572846856d8537cdaa179ab5c675dd97e1587c670f1ba0bfb7"
+        "note": "True: the second-check clause is the guideline's own process, and the abort rule's ground (the standing order to abort, ks-sbtm-abort) is kept in the rationale's session paragraph.",
+        "pin": "b45f95478e4ad3d6bfe694a5c2a48a99b448541c48ae00ca950643affc1b4613"
       }
     },
     {
@@ -870,8 +870,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: it tells the guideline's earlier history of keeping five rules as owner's text; research.json's verdicts route all five (two unsupported, three contradicted), owner-list.md has no split or open question, and the research findings it named are carried in the rationale's finding and reporting paragraphs.",
-        "pin": "8cb4d38519c6d382edccfdcafd7c2215ce36b56b19c15861534c111b5dfe2302"
+        "note": "True: it tells the guideline's earlier history of keeping five rules as owner's text; research.json's verdicts route all five (two unsupported, three contradicted) and the topic's owner-list.md lists no split and no open question.",
+        "pin": "0353b5349e010f0ae8c6360a88ba622981096961787c3c68eda53b9788c9cbe1"
       }
     },
     {
@@ -881,7 +881,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: it is the guideline's own process, and the topic's owner-list.md records no real split and no open question.",
-        "pin": "566606dc41bb7c4138caf6789bc2ffdc9d4613dd788f5131a7b934983a96e469"
+        "pin": "f780b2f7b81d7632f56332f07380b23698edb40d1d6909a88ead8435f5e9a71d"
       }
     },
     {
@@ -890,8 +890,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: research.json's limitations list the ISTQB Test Analyst v4.0 PDF as unreadable (HTTP 403), and its sources and the references list v3.1.2 instead.",
-        "pin": "7384def484933c8b6041ba1970b4460ecb732c4b7cbbedabfbb3612446e514fa"
+        "note": "True: research.json's limitations list the Test Analyst v4.0 PDF as unreadable (HTTP 403), and its sources and references.md cite v3.1.2 instead.",
+        "pin": "523f684190916a9cb192b0054657e5f0123360ba3f4915aea7e04344ef5debd2"
       }
     },
     {
@@ -900,8 +900,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: research.json lists no Ghazi source and no claim cites one, its limitations record no source for exit criteria or limitations as charter contents, and the named claims ground the charter fields that charter-may-carry-optional-contents and its slot carry.",
-        "pin": "48f539e88e03f69abf7507c087e4465ebc75b86a6a555d43c2e2b1827461ba02"
+        "note": "True: research.json lists no Ghazi source and no claim cites one, its limitations record no source for exit criteria or limitations as charter contents, and the named claims ground the fields that charter-may-carry-optional-contents and its slot carry.",
+        "pin": "8b6588521c85e546c585ba357abb115c3dd43f0ed253cf61a9c1aa4dd4eb565b"
       }
     },
     {
@@ -911,7 +911,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: research.json lists no Ghazi source and no claim cites one; the charter contents it was cited for rest on the named Agile Tester, Test Analyst and Lyndsay claims, which the rules carry.",
-        "pin": "67e5558eff21807ba33a31eb40ab51c812f0fc1a81878057f07cb126d2319bce"
+        "pin": "0fc249e4e5a4b52dce43878f2a6f96b93bc46101c7d540db8eb9935b52cbe12f"
       }
     },
     {
@@ -921,7 +921,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the attribution rests on the unreadable v4.0 syllabus and no claim ties the format to ISTQB; the format itself is kept through Lyndsay in how-to step 2 and charter-states-target-resources-and-information-sought.",
-        "pin": "55b6ba12877798901620495dd93d704007d9bbbbfddbc2af90024def95691dc6"
+        "pin": "79f6286b24151cd99c486883bff6ff8588f914fc342edee2f77cab4026785436"
       }
     },
     {
@@ -931,7 +931,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the list rests on the unreadable v4.0 syllabus and research.json's limitations record no source for exit criteria or limitations; the researched optional fields (such as the test environment) are carried by the charter-optional-fields slot.",
-        "pin": "6b8ab84ab7783c3e48d5040b5dbc2be9df8821851549922408c6d6701efedcf8"
+        "pin": "6c1ada3b283825087c8de3681a5b5b6c15f921013614b76133abaeefba17bbfb"
       }
     },
     {
@@ -941,7 +941,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: it rests on the unreadable v4.0 syllabus and explains the limitations content for which research.json records no source; its point that naming techniques constrains the tester is carried by charter-gives-direction-not-tests.",
-        "pin": "1570a3d19da0414c177a5bfe7c051b2e0dcf1cf0d4a85c6e34423f26565e132a"
+        "pin": "c176cb9377f715af8d0f1e1312d37514014f489d937793d2dd06e0208270cf41"
       }
     }
   ]
