@@ -2,20 +2,6 @@
   "base": "b4b0dac67452d9cbce20f757133c7d0043293b2a",
   "moved": [
     {
-      "sentence": "`should-is-recommendation`: every deviation from a SHOULD or SHOULD NOT was made only after its implications were weighed",
-      "to": [
-        "what-a-reviewer-looks-for",
-        "weigh-before-deviating-from-should",
-        "weigh-before-doing-what-should-not-advises"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "weigh-before-deviating-from-should keeps weighing before deviating from a SHOULD at MUST, but weighing before deviating from a SHOULD NOT, which this MUST rule's build line required, is now only a SHOULD (weigh-before-doing-what-should-not-advises, what-a-reviewer-looks-for); no rule or part of the artifact carries it at MUST.",
-        "pin": "3d0f831c608e97b32bd7cf2899d647bed20ff09434239ecfc483548733287fd6"
-      }
-    },
-    {
       "sentence": "`keywords-meaningful-only-in-uppercase`: every keyword meant to carry its BCP 14 meaning is uppercase, unless the document declares another convention",
       "to": [
         "keywords-meaningful-only-in-uppercase"
@@ -47,8 +33,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "what-a-reviewer-looks-for checks, as a SHOULD rule, for no 'MUST not' and no 'MAY NOT'.",
-        "pin": "3d19425cc883608e609873ff8e3bf772890ef653486d03a57f2ff4dd55e15dcd"
+        "note": "what-a-reviewer-looks-for checks, among the SHOULD rules, for one core keyword set with no 'MUST not' and no 'MAY NOT', the same SHOULD-level check the old build-bar line stated.",
+        "pin": "a520dc52c1022f6efa0935dd6f3fa26cfb4ca56347e28c50bcca7f319ecdc5e6"
       }
     },
     {
@@ -79,8 +65,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "what-a-reviewer-looks-for keeps 'Every MUST rule is kept, with no exception', which covers the listed rules still at MUST; the listed rules that were replaced or returned are carried by their prior quotes.",
-        "pin": "33f52d9cf109b3a4e6eb8909f8e4603e6069ec05dcc8f73251c1945b7907f018"
+        "note": "what-a-reviewer-looks-for keeps 'Every MUST rule is kept, with no exception', covering must-is-absolute-requirement, should-is-recommendation, may-is-optional-behavior and keywords-meaningful-only-in-uppercase, still MUST; the six replaced or returned rules' MUST content is carried by their prior quotes.",
+        "pin": "b64b90a5a0fef33446fbf2d4b042e27a649d805cfa96650685b9c921e1508229"
       }
     },
     {
@@ -141,19 +127,6 @@
         "verdict": "pass",
         "note": "must-is-absolute-requirement is unchanged in text and level.",
         "pin": "1e7647a12077dc53396c59da69cab0f648a1209e74e945a3aeb5ebf3c5241ddd"
-      }
-    },
-    {
-      "sentence": "**should-is-recommendation**: A builder or reviewer MUST treat a rule's SHOULD as a recommendation, a preferred but not obligatory course, and its SHOULD NOT as a negative recommendation, a course deprecated but not prohibited; valid reasons to deviate can exist, and a builder who deviates MUST first understand and carefully weigh the full implications. (claims: rfc2119-should-recommendation, rfc2119-should-not-recommendation, iso-should-preferred)",
-      "to": [
-        "should-is-recommendation",
-        "weigh-before-deviating-from-should"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "should-is-recommendation keeps the treatment of SHOULD and SHOULD NOT and weigh-before-deviating-from-should keeps weighing before deviating from a SHOULD at MUST, but the MUST to weigh before deviating from a SHOULD NOT is weakened to SHOULD in weigh-before-doing-what-should-not-advises (also what-a-reviewer-looks-for); no rule or part carries it at MUST.",
-        "pin": "247b73311c38e291dc5bd81802b960428837ee5b8e4263e83839d75918096b4b"
       }
     },
     {
@@ -325,8 +298,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "what-a-reviewer-looks-for keeps reading each keyword as RFC 2119 defines it, uppercase-only meaning with bold adding none, and zero-FAIL approval; the keyword-on-every-requirement and uppercase checks are carried by the prior quotes of gf-rfc-keywords and gf-rfc-keywords-uppercase.",
-        "pin": "58261797824242cc2af78dec04abe8f684ebea793e175891bd440e48dd6494a5"
+        "note": "what-a-reviewer-looks-for keeps reading each keyword as RFC 2119 defines it, uppercase-only meaning with bold adding none, and zero-FAIL approval; the keyword-on-every-requirement, unconditional UPPERCASE and approve-only-at-zero-FAIL MUSTs are carried by the prior quotes of gf-rfc-keywords, gf-rfc-keywords-uppercase and approve-on-zero-fail.",
+        "pin": "9ec98adb872e06437312eef7ee388d06fb8464e632122560e1bb790d899494c7"
       }
     },
     {
@@ -337,8 +310,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "what-a-reviewer-looks-for keeps each listed SHOULD check: subject-keyword-operation form, stated interpretation, keywords out of informative text, one keyword set with no 'MUST not' or 'MAY NOT', and severity from the keyword.",
-        "pin": "05199273fb803b5674843d0b39244f611780b329b878dba902ecf42d8f1e2f96"
+        "note": "what-a-reviewer-looks-for keeps, for each SHOULD rule, the keep-or-state-why check over the subject-keyword-operation form, the stated interpretation, keywords out of informative text, one keyword set with no 'MUST not' or 'MAY NOT', and severity from the keyword.",
+        "pin": "2e397587ea683371bd78b6bfa715e504e8a2979af98b88c651084d55af5d3f4d"
       }
     }
   ],
@@ -407,6 +380,28 @@
         "verdict": "pass",
         "note": "The line says nothing beyond approve-on-zero-fail's prior quote: stamp only at zero FAIL findings, and report the issues without approving on failure.",
         "pin": "3e2c50410043d513e7b7edad760d255967c50e0e626e9956b1080e142885ed79"
+      }
+    }
+  ],
+  "dropped": [
+    {
+      "sentence": "`should-is-recommendation`: every deviation from a SHOULD or SHOULD NOT was made only after its implications were weighed",
+      "reason": "Research claim rfc2119-should-not-weigh-before-implementing quotes RFC 2119 as \"the full implications should be understood and the case carefully weighed before implementing any behavior described with this label\", a lowercase should, so it supports weighing before deviating from a SHOULD NOT at SHOULD and not at MUST; weigh-before-doing-what-should-not-advises carries it at SHOULD, and weigh-before-deviating-from-should carries the SHOULD case at MUST (claim rfc2119-should-weigh-before-deviating). The MUST this sentence gave the SHOULD NOT case came only from prior text (should-is-recommendation-prior), which is never evidence, so no rule of the topic should carry it at MUST.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: claim rfc2119-should-not-weigh-before-implementing quotes RFC 2119's lowercase 'should be understood and the case carefully weighed', so research supports the SHOULD NOT weighing only at SHOULD, where weigh-before-doing-what-should-not-advises carries it, while weigh-before-deviating-from-should keeps the SHOULD case at MUST; only the unsupported MUST on the SHOULD NOT case is lost (the cited id should-is-recommendation-prior is not in research.json, but the decisive claim holds).",
+        "pin": "fdf6342eee898714d9dffe592ad176992b4a12069b49780ea525a0942c2a930d"
+      }
+    },
+    {
+      "sentence": "**should-is-recommendation**: A builder or reviewer MUST treat a rule's SHOULD as a recommendation, a preferred but not obligatory course, and its SHOULD NOT as a negative recommendation, a course deprecated but not prohibited; valid reasons to deviate can exist, and a builder who deviates MUST first understand and carefully weigh the full implications. (claims: rfc2119-should-recommendation, rfc2119-should-not-recommendation, iso-should-preferred)",
+      "reason": "Research claim rfc2119-should-not-weigh-before-implementing supports weighing before deviating from a SHOULD NOT only at SHOULD (RFC 2119: \"should be understood and the case carefully weighed\"), not the MUST this sentence's \"a builder who deviates MUST first understand and carefully weigh\" gave it; that MUST came only from prior text (should-is-recommendation-prior), which is never evidence. The rest is carried at its supported strength: should-is-recommendation (MUST) treats SHOULD and SHOULD NOT and the valid reasons to deviate, weigh-before-deviating-from-should (MUST, claim rfc2119-should-weigh-before-deviating) the SHOULD case, and weigh-before-doing-what-should-not-advises (SHOULD) the SHOULD NOT case.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: rfc2119-should-not-weigh-before-implementing supports weighing before doing what a SHOULD NOT advises only at SHOULD, and every other part is carried at its supported strength by should-is-recommendation (MUST), weigh-before-deviating-from-should (MUST) and weigh-before-doing-what-should-not-advises (SHOULD); only the unsupported MUST on the SHOULD NOT case is dropped (should-is-recommendation-prior is not a claim in research.json, but the decisive evidence holds).",
+        "pin": "96cd62d45eeb2fae2f0d0faaa246291b6db6ed355fe1eb61be4b60076ed3da71"
       }
     }
   ]
