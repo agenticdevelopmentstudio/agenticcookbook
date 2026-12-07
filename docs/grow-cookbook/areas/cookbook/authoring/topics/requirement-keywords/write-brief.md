@@ -225,3 +225,9 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
     - Sources the claims do cite are missing: `https://unpkg.com/markdownlint@0.40.0/README.md` (`markdownlint-error-warning-config`) and `https://unpkg.com/markdownlint-cli2@0.23.2/README.md` (`markdownlint-cli2-exit-codes`).
     - `references.md` misattributes the mailing-list posts. It names Marcos Caceres for spec-prod 0024, but his cited post is 0020 (`caceres-avoid-lowercase-in-non-normative`). It leaves 0020 (Caceres), 0021 (Martin J. Dürst) and 0022 (Tab Atkins Jr.) unattributed.
     Fix: make `meta.references` and `references.md` exactly the research's `sources` list. Drop the 12 uncited entries, add the two unpkg READMEs, and label each spec-prod post with the author research.json gives it.
+
+## Round 2 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+none

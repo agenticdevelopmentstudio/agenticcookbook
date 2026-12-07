@@ -2,62 +2,71 @@
 
 ## Findings
 
-- `rules.md`, `should-is-recommendation`, and its line in `a-build-must-establish.md`: the MUST outruns the claims it cites. The rule names SHOULD and SHOULD NOT, then says "a builder who deviates MUST first understand and carefully weigh the full implications", which covers deviating from a SHOULD NOT as well. The cited claim `rfc2119-should-not-weigh-before-implementing` puts that weighing at "should" ("its full implications should be understood and weighed"). Only `rfc2119-should-weigh-before-deviating` supports "must". The build-bar line repeats the overreach: "every deviation from a SHOULD or SHOULD NOT was made only after its implications were weighed". No other MUST rule outruns its claims. I checked `must-is-absolute-requirement`, `may-is-optional-behavior` and `keywords-meaningful-only-in-uppercase`. Fix: keep the MUST weighing for deviating from a SHOULD only. State the weighing before doing what a SHOULD NOT advises against at SHOULD, as its own rule or clause citing `rfc2119-should-not-weigh-before-implementing`. Match the build-bar and review-bar lines to that split.
-- `rules.md`, `follow-must-address-should-checks`: the rule restates practices that other rules already require, at a different strength.
-  - "as well as following every check of an absolute requirement" is the practice of `must-is-absolute-requirement` (MUST), restated here at SHOULD. That reads as if following MUST checks were only recommended.
-  - "after understanding and weighing its full implications" is the weighing that `should-is-recommendation` requires at MUST, restated here at SHOULD.
-
-  Both are overlaps left as separate rules (criteria 5). Separately, `rationale.md` says "a current BCP expects a documented reason". The second check refuted `rfc9325-document-compelling-reasons` because RFC 9325 sets that expectation only for designers of new application protocols, not for everyone who departs from a recommendation. Fix: cut the rule to what only it requires. A builder or reviewer SHOULD document the reason for skipping a SHOULD check, and skipping one leaves conformance at the MUST level (claims `rfc9325-document-compelling-reasons`, `qa-conformance-levels`, `rfc2119-should-weigh-before-deviating`). Leave following MUST checks to `must-is-absolute-requirement` and the weighing to `should-is-recommendation`. Narrow the rationale bullet to RFC 9325's stated scope, for example "one BCP expects designers who depart from it to document compelling reasons". Update the build-bar line ("every SHOULD check is addressed, or skipped with a documented reason after its implications were weighed") to match.
-- `a-build-must-establish.md`, the line for `keywords-meaningful-only-in-uppercase`: "every keyword meant to carry its BCP 14 meaning is uppercase, unless the document declares another convention". The rule binds a reader: "a reader MUST take only the UPPERCASE form … as carrying its defined meaning". The build-bar line turns it into a writing requirement at MUST, and the review bar lists the rule under MUST. As a result:
-  - it fixes UPPERCASE as the default case, a value the routing made the slot `keyword-case-convention`;
-  - it duplicates `keyword-case-follows-convention` (SHOULD) at a higher strength.
-
-  Fix: rewrite the line in reader terms, for example "every keyword is read by the document's declared convention; under RFC 8174 only the uppercase form carries its defined meaning and a lowercase one states no requirement". Leave the case a keyword is written in to `keyword-case-follows-convention`.
-- `rules.md`, `one-keyword-set-never-mixed` (and its build-bar line): the rule offers "the RFC 2119 set or the ISO/IEC verbal forms" as equal choices. That contradicts `use-core-keyword-subset` ("using MUST rather than SHALL") and the intro, which fixes the RFC 2119 / BCP 14 keywords. An artifact that chose the ISO set would satisfy one rule and break the other. Fix: rewrite the rule so it requires keeping to the one set `use-core-keyword-subset` names and never mixing in another set's verbs, such as 'shall' beside 'must'. Move the ISO explanation (keywords by definition, working without capitals; `sperberg-mcqueen-iso-without-uppercase`, `duerst-shall-rare-in-prose`) to the rationale. Alternatively, merge the rule into `use-core-keyword-subset` at SHOULD and record the merge in renames.json.
-- `rules.md`, compound rules that bundle two requirements in one named rule. This breaks recipe-quality `behavioral-requirements` `must-not-bundle-behaviors-into-one-requirement` and guideline-formatting `one-requirement-per-rule`, and it leaves each build-bar line checking two things. The instances:
-  - `should-is-recommendation`: how a builder or reviewer reads SHOULD/SHOULD NOT, plus the builder's duty to weigh before deviating.
-  - `follow-must-address-should-checks`: addressing SHOULD checks, plus following MUST checks (see the overlap finding above).
-  - `approve-on-zero-fail`: the approval gate, plus reporting the issues on failure.
-  - `state-the-keyword-interpretation`: the document states its interpretation, plus "a linter SHOULD warn when … that statement is missing".
-  - `state-how-keywordless-text-is-read`: "state its requirements in one consistent style", plus "tell readers which styles it uses and how to tell them apart".
-  - `no-keywords-in-non-normative-text`: informative content SHOULD NOT use keywords, plus "a linter MAY flag a keyword found in a non-normative section".
-  - `no-mixed-case-negation-or-may-not`: no 'MUST not', plus no 'MAY NOT'.
-  - `one-keyword-set-never-mixed`: use one set, plus never mix 'must' and 'shall'.
-
-  Fix: split each second requirement into its own named rule, each ending in its own citation and with its own build-bar line, or drop the second clause where another rule already holds it. For example, the linter clauses become linter rules citing `idnits-boilerplate-warning` and `atkins-lint-unmarked-keywords`, and the consistent-style half of `state-how-keywordless-text-is-read` cites `qa-whatever-style-stick-to-it`.
-- `references.md` and `artifact.json` `meta.references`: the reference list is not the research's source list.
-  - 12 references are cited by no claim and listed in no research source. They are carried over from the old text: OASIS keyword guidelines (`https://www.oasis-open.org/?p=3585`), ETSI requirements FAQ, plainlanguage.gov "Shall and must", W3C wiki RfcKeywords, ReSpec documentation, the idnits source (`raw.githubusercontent.com/ietf-tools/idnits`), spec-prod 0016, spec-prod 0024, Vale MinAlertLevel, github.com/DavidAnson/markdownlint, github.com/DavidAnson/markdownlint-cli2, and GitHub "Editing your configuration of default setup".
-  - Sources the claims do cite are missing: `https://unpkg.com/markdownlint@0.40.0/README.md` (`markdownlint-error-warning-config`) and `https://unpkg.com/markdownlint-cli2@0.23.2/README.md` (`markdownlint-cli2-exit-codes`).
-  - `references.md` misattributes the mailing-list posts. It names Marcos Caceres for spec-prod 0024, but his cited post is 0020 (`caceres-avoid-lowercase-in-non-normative`). It leaves 0020 (Caceres), 0021 (Martin J. Dürst) and 0022 (Tab Atkins Jr.) unattributed.
-
-  Fix: make `meta.references` and `references.md` exactly the research's `sources` list. Drop the 12 uncited entries, add the two unpkg READMEs, and label each spec-prod post with the author research.json gives it.
+none
 
 ## Checked
 
-- Every rule ends with exactly one citation and nothing after it. Every cited claim exists in research.json and is named by some verdict. No rule cites a `-prior` claim.
-- Every claim of every `supported` or `new` verdict is cited by some rule, and every non-prior claim a verdict names is used.
-- Contradicted rules (routing "Replace"): `gf-rfc-keywords`, with `use-rfc-2119-keywords-for-behavioral-requirements` and `rule-uses-rfc-2119-keywords` merged into it, `follow-must-address-should-checks` and `approve-on-zero-fail` are rewritten at SHOULD from the claims their routing names, not in their prior words. The merged `gf-rfc-keywords` sits at SHOULD, the lowest of the three.
-- `follow-must-address-should-checks` cites the refuted `rfc9325-document-compelling-reasons` and carries no MUST, as criteria 3 requires.
-- Slot: `keyword-case-convention` is declared in `## Slots` with its values (all capitals per RFC 8174, lowercase per Infra/Bikeshed, bold lowercase per the QA Framework). `keyword-case-follows-convention` names the slot rather than fixing a value, at SHOULD (weakest cited claim `iesg-declare-lowercase-convention`).
-- renames.json maps all three merged or renamed names (`use-rfc-2119-keywords-for-behavioral-requirements`, `rule-uses-rfc-2119-keywords` → `gf-rfc-keywords`; `gf-rfc-keywords-uppercase` → `keyword-case-follows-convention`), and `rule_aliases` in artifact.json mirrors it.
-- Owner list has no real splits and routing has no leave-outs, so nothing is owed on either.
-- The new rules `label-normative-and-informative-content` and `non-keyword-verbs-in-informative-text` are present at SHOULD, citing their verdicts' claims.
-- `keyword-sets-finding-severity`, `warn-findings-do-not-block` and `approve-on-zero-fail` stay at SHOULD as defaults with configurable levels, as research.md says the linter consensus supports.
-- `a-build-must-establish.md` has exactly one line per named rule (21) and names nothing else. `cookr roles check` reports ok with no findings, 21 rules and four skills.
-- `a-complete-review-must-establish.md` sorts each rule under MUST or SHOULD in line with its keyword in `rules.md`.
-- Parts are roled per gf-roled-parts. The intro states the keyword interpretation and scope. Informative parts are labelled as such, and `references.md` marks each reference normative or informative.
-- The informative parts use no keyword in its own voice. Keywords appear only in the examples' quoted specimen sentences and in the reading table's keyword column, as mention rather than use.
-- Frontmatter: `summary` is 147 characters and describes the new text (declared case convention, keywordless and informative text, severity, approval). `tags` add `keyword-case` and `normative-text`. `platforms` is empty, as fits a cookbook-authoring topic. `related` names guideline-formatting, recipe-quality behavioral-requirements and rule-ownership-and-strength, which the text links or relies on.
+- Scope: round 2, a scoped re-review. I reviewed the text diff-2.md shows changed, plus a factual check of every claim cited by a changed or new rule.
+- `should-is-recommendation` now only says how a builder or reviewer reads SHOULD and SHOULD NOT. Its MUST stands on definitional claims. The weighing is split out:
+  - `weigh-before-deviating-from-should` is at MUST, citing only `rfc2119-should-weigh-before-deviating`, whose quote reads "must be understood and carefully weighed".
+  - `weigh-before-doing-what-should-not-advises` is at SHOULD, citing only `rfc2119-should-not-weigh-before-implementing`, whose quote reads "should be understood".
+  - The build bar, the review bar (the first under MUST, the second under SHOULD) and "What a reviewer looks for" follow the split.
+- `follow-must-address-should-checks` is cut to documenting a skipped SHOULD check and the conformance consequence, at SHOULD. It no longer restates following MUST checks or the weighing. It cites `rfc9325-document-compelling-reasons` (refuted, so no MUST), `qa-conformance-levels` and `rfc2119-should-weigh-before-deviating`. Its rationale bullet now limits RFC 9325 to "designers of new application protocols", which is the claim's quoted scope, and its build-bar line matches.
+- The build-bar line for `keywords-meaningful-only-in-uppercase` now binds a reader: the document's declared convention, and under RFC 8174 only the uppercase form carries meaning. It no longer fixes the `keyword-case-convention` slot value or duplicates `keyword-case-follows-convention`.
+- `one-keyword-set-never-mixed` is merged into `use-core-keyword-subset` at SHOULD. The merged rule no longer offers the ISO/IEC set as an equal choice, and it adds `iso-no-must-for-shall`, which supports the no-mixing clause. renames.json and `rule_aliases` in artifact.json both record `one-keyword-set-never-mixed` → `use-core-keyword-subset` and `no-mixed-case-negation-or-may-not` → `no-mixed-case-negation`.
+- Decision recorded: the ISO explanation claims `sperberg-mcqueen-iso-without-uppercase` and `duerst-shall-rare-in-prose` (verdict `one-keyword-set-never-mixed`, supported) are now cited only in the rationale, not by a rule. Round 1 asked for exactly this move.
+  - The claims explain why ISO's forms work without capitals. They state no practice, so no rule could rest on them.
+  - The verdict's rule survives through its merge into `use-core-keyword-subset`.
+  - Criteria 4 makes the verdict's `claims` list stage 2's record of the old rule, not a list to compare against citations.
+  - For those reasons I did not raise this as a finding, and rule 3 bars asking to reverse the fix.
+- Compound rules are split. Each new rule ends in its own citation, cites claims that exist and that a verdict names, and has its own build-bar line:
+  - `failed-approval-reports-issues` (SHOULD). `github-code-scanning-error-fails-check` says "the error is reported in the check results".
+  - `missing-interpretation-warned` (SHOULD, `idnits-boilerplate-warning`).
+  - `keep-one-requirement-style` (SHOULD, `qa-whatever-style-stick-to-it`).
+  - `non-normative-keyword-flagged` (MAY, `atkins-lint-unmarked-keywords`, which says "suggesting you either mark them up or reword").
+  - `no-mixed-case-negation` and `no-may-not-for-prohibition` (SHOULD NOT).
+  - The parent rules keep only their first requirement.
+- No new rule merely restates another. `keep-one-requirement-style` (one requirement style) is distinct from `use-core-keyword-subset` (one keyword set). `non-normative-keyword-flagged` (non-normative sections, MAY) is distinct from `lowercase-keyword-in-rule-text-flagged` (named-rule text, SHOULD).
+- Citation sweep over all 27 rules:
+  - Every rule ends with a citation, and every cited claim exists in research.json and is named by some verdict.
+  - No rule cites a `-prior` claim.
+  - Every claim of a supported or new verdict is cited by some rule, except the two ISO explanation claims above.
+- References: `meta.references` (26) and `references.md` (26) match research.json `sources` exactly, in both directions.
+  - The 12 uncited entries are gone, and the two unpkg READMEs are added.
+  - The spec-prod posts carry their research.json authors: 0020 Marcos Caceres, 0021 Martin J. Dürst, 0022 Tab Atkins Jr. 0024 is gone.
+- The review bar lists the 5 MUST rules under MUST and the 21 SHOULD rules under SHOULD, and adds a MAY line for `non-normative-keyword-flagged`. The build bar has one line per rule (27 = 27). `cookr roles check` gives ok, 27 rules, no findings, four skills.
+- The changed rationale bullets match their claims: RFC 2119's must/should weighing, idnits' warning, RFC 9325's scope, HTTP/1.1 per the QA Framework, GitHub reporting errors in the failed check, and ISO's forbidding 'must' for 'shall'. Their lowercase "must"/"should" report what RFC 2119 says. That is a mention, not a keyword used in the rationale's own voice, so it does not break `no-keywords-in-non-normative-text`.
+- Frontmatter: `summary` is 147 characters and still describes the text. `version`, `modified` and the history are left to stage 5.
+
+## Rulings
+
+- R1.1: fixed — the weighing is split into `weigh-before-deviating-from-should` (MUST, `rfc2119-should-weigh-before-deviating`) and `weigh-before-doing-what-should-not-advises` (SHOULD, `rfc2119-should-not-weigh-before-implementing`), and the build bar, review bar and reviewer text match.
+- R1.2: fixed — `follow-must-address-should-checks` is cut to the documented skip and the conformance level, with the MUST-following and weighing clauses removed. The rationale limits RFC 9325 to designers of new application protocols, and the build-bar line is updated.
+- R1.3: fixed — the build-bar line is now in reader terms (the declared convention, uppercase-only under RFC 8174), which leaves the written case to `keyword-case-follows-convention`.
+- R1.4: fixed — `one-keyword-set-never-mixed` is merged into `use-core-keyword-subset` at SHOULD without the ISO-as-equal choice. The ISO explanation is moved to the rationale, and the merge is recorded in renames.json and `rule_aliases`.
+- R1.5: fixed — all eight compound rules are split or trimmed. The new rules are `weigh-before-deviating-from-should`, `failed-approval-reports-issues`, `missing-interpretation-warned`, `keep-one-requirement-style`, `non-normative-keyword-flagged` and `no-may-not-for-prohibition`. `follow-must-address-should-checks` lost its duplicate clauses, and `one-keyword-set-never-mixed` merged away. Each has its own citation and build-bar line.
+- R1.6: fixed — `meta.references` and `references.md` equal research.json's 26 sources, and the spec-prod posts are attributed as research.json gives them.
 
 ## Lint
 
-/lint-artifact on `cookbook/guidelines/cookbook/authoring/requirement-keywords` (guideline, against `guideline-formatting/rules.md`):
+/lint-artifact on cookbook/guidelines/cookbook/authoring/requirement-keywords, with cookr run as the prompt specifies: Pass 34 | Warn 6 | Fail 0. RESULT: CLEAN.
 
-- PASS FM-01 to FM-13 (frontmatter, UUID, index entry, type, semver, required fields, license, copyright, dates, summary, H1, links resolve, Change History, no placeholders)
-- PASS GF-01 summary statement after the H1; GF-02 structured guidance (21 named rules); GF-03 every rule uses RFC 2119 keywords; GF-04 Rules, Slots, review-focus and build-bar parts present with conformance statement and scope
-- WARN no-keywords-in-non-normative-text (self-check): the informative Examples part has MUST in its quoted sample sentences. These are quoted demonstrations, and an explicit "quoted, not binding" note would remove the ambiguity.
-- Summary: Pass 18 | Warn 1 | Fail 0, RESULT: CLEAN. Repo-wide `cookr validate` errors (`unknown-claim` under `guidelines/testing/...`) do not concern this artifact.
+- Checks:
+  - `cookr compile` succeeded.
+  - `cookr validate` passed Frontmatter & links, Index, Compiled docs, Neutrality, Host additions, Guideline twins, Guideline rules and Roles. Its Research section lists repo-wide "prior-rule-kept" warnings.
+  - `cookr lint` passed phase A, the deterministic checks.
+- WARNs, all advisory:
+  1. informative-text-not-normative-sounding: lowercase must/should in the rationale and quoted keywords in the examples. Both are mentions, as recorded above.
+  2. rule-in-standardized-form / conv-rationale-to-references: rule text gives reasons ("since …") in `gf-rfc-keywords`, `keywords-only-where-required`, `lowercase-keyword-in-rule-text-flagged` and `keyword-case-follows-convention`.
+  3. gf-change-history: the Slots part is not yet recorded. That belongs to stage 5's `cookr bump`.
+  4. There are 6 tags, where the conventions allow 1 to 5.
+  5. The status is `draft` while approval is stamped, and the stamp predates the changes.
+  6. The LLM pass flagged possible overlaps, tool-mechanism rules and rule names.
+- No WARN was raised as a finding:
+  - Most of the flagged text is unchanged this round, so it is outside a round-2 re-review.
+  - Version and history are stage 5's.
+  - The changed rationale's lowercase verbs are reported speech.
 
 lint: clean
 
-verdict: fail
+verdict: pass
