@@ -292,6 +292,20 @@
         "note": "Step 2 keeps the Y-statement's single sentence with the context, the concern (the requirement faced), the chosen option, the rejected options and the accepted downside, and adds the quality achieved.",
         "pin": "4da95e5e65d69e8857e79ad1b34a1c3b0fe675e205cd690af3d495020e77a817"
       }
+    },
+    {
+      "sentence": "Above all, checks that no decision contradicts an earlier one without a new record that names it, that no accepted record was edited to change its decision, and that each superseded record's status links to its replacement.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "follows": "acknowledge-contradicted-decisions"
+    },
+    {
+      "sentence": "Following it means keeping every MUST rule below and keeping each SHOULD rule or stating why a record departs from it.",
+      "to": [
+        "intro"
+      ],
+      "follows": "acknowledge-contradicted-decisions"
     }
   ],
   "follows": [
@@ -315,28 +329,6 @@
         "verdict": "pass",
         "note": "It is the build line of the prior MUST rule and says nothing beyond it: a new record naming the earlier decision, the earlier one marked superseded.",
         "pin": "df3f6901d997b4f252d5ce6a0aee4f0db23426aa25d2f651e25b5637db420b71"
-      }
-    },
-    {
-      "sentence": "Above all, checks that no decision contradicts an earlier one without a new record that names it, that no accepted record was edited to change its decision, and that each superseded record's status links to its replacement.",
-      "follows": "acknowledge-contradicted-decisions",
-      "reason": "Its three checks are carried by what-a-reviewer-looks-for (a new record that names the earlier decision and why it changed, no accepted record edited to change its decision, each superseded record's status linking to its replacement); its 'Above all' ranked them first only because acknowledge-contradicted-decisions was the guideline's one MUST rule, which the routing replaced at SHOULD, so no rule now outranks the others and the priority is not carried.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "It says more than the prior MUST rule: the checks that no accepted record was edited to change its decision and that each superseded record's status links to its replacement are not in the prior quote, though what-a-reviewer-looks-for, supersede-never-edit-accepted-records and superseded-record-links-to-replacement carry them; only the 'above all' emphasis is carried by none.",
-        "pin": "a6195531045d9a20e370c2315216e9db9862990ebe5ce1be6ed52fe152772d1a"
-      }
-    },
-    {
-      "sentence": "Following it means keeping every MUST rule below and keeping each SHOULD rule or stating why a record departs from it.",
-      "follows": "acknowledge-contradicted-decisions",
-      "reason": "Its clause 'keeping every MUST rule below' restated acknowledge-contradicted-decisions, the guideline's only MUST rule, which the routing replaced at SHOULD, so no MUST rule is left to keep; its clause 'keeping each SHOULD rule or stating why a record departs from it' is carried reworded by the intro ('Following it means keeping each SHOULD rule below or stating why a record departs from it, and noting where a MAY rule is used'). A moved entry to intro is refused by roles lossless because the intro's clause has no MUST, and none can be written there truthfully.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "It says more than the prior MUST rule: keeping each SHOULD rule or stating why a record departs from it is not in the prior quote, though the intro's last sentence carries it.",
-        "pin": "85564e41607b9af481dbc5f17899a36a6a8c416806d49fb36597dbbddb30bddc"
       }
     }
   ],

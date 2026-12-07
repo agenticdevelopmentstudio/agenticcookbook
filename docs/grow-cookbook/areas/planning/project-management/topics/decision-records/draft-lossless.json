@@ -1,0 +1,750 @@
+{
+  "folder": "cookbook/guidelines/planning/project-management/decision-records",
+  "base": "f7736c6943a7d03f4426f4cf02638d12b705ddf8",
+  "draft": true,
+  "copies": [],
+  "checked": 130,
+  "missing": [],
+  "failures": [
+    {
+      "sentence": "Without a recorded motivation, a later team either accepts a decision blindly or reverses it blindly, and a decision that is never recorded is likely to be forgotten, debated again or contradicted without anyone knowing.",
+      "dropped": "Unsupported in part: no claim says a later team accepts or reverses a decision blindly; aws-intro-unjustified-decision and azure-stored-openly support the rest, which the rationale's first sentence now carries in their words.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim says a later team accepts or reverses a decision blindly; the rationale's first sentence carries the rest from aws-intro-unjustified-decision and azure-stored-openly.",
+        "pin": "16b95ae30fd1ee8e5661d3753002bad824721a73e12928e377143775e5da5ce6"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Writing the record also clarifies a group's thinking, and brevity matters most.",
+      "dropped": "Unsupported in part: no claim says writing the record clarifies a group's thinking; the brevity point is carried in the rationale from fowler-brevity-single-page.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim says writing a record clarifies a group's thinking; the rationale carries brevity from fowler-brevity-single-page, and one-decision-per-short-record keeps the record short.",
+        "pin": "d787c59498e04937697816379ff22528109cfa0f1407980cdb20d3c6f49ba0fe"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "That is why the minimum is context, decision and consequences, why the rationale and the losing options go in, and why the one firm rule is that a changed decision acknowledges the one it changes.",
+      "dropped": "Describes the guideline's own history: 'the one firm rule' was acknowledge-contradicted-decisions at MUST, a changed rule the routing replaced at SHOULD; the minimum, the rationale, the losing options and the acknowledgement are carried by the rationale's rewritten sentence and by the rules.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: 'the one firm rule' describes acknowledge-contradicted-decisions at MUST, a changed rule the research moved to SHOULD; the rationale carries the minimum, the rationale and losing options, and the acknowledgement with its reason.",
+        "pin": "4bfdae7da2d6c78a2a00c437336f45b8b2366c2bc5c5e55a1fe6bdd7b98771d0"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "The acknowledgement is the strongest consensus in the research: AWS, Microsoft, Google Cloud, Nygard, Fowler, the GDS Way and PEP 1 all keep the earlier decision visible.",
+      "dropped": "Unsupported in part: it names the GDS Way, which no claim in research.json cites and its sources do not list; the rationale now states the consensus from the sources the claims name (aws-accepted-immutable-supersede, azure-append-only-supersede, gcp-include-previous-decision, nygard-keep-superseded, fowler-status-lifecycle, pep1-superseded-by-replaces).",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the GDS Way is not among research.json's sources and no claim cites it; the rationale states the consensus from the AWS, Azure, Google Cloud, Nygard, Fowler and PEP 1 claims named.",
+        "pin": "d6eb8f891f6178d9ba53641dccf795711d3d03ee0eac76d034dc41b3197dd8b6"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Most rules are recommendations because the sources disagree on the template.",
+      "dropped": "Unsupported: no claim makes template disagreement the reason for the rules' strength; the sources set it by their own wording, AWS and Fowler at \"should\" (aws-immutable-after-accept-or-reject, fowler-status-lifecycle), Azure as an imperative inside advisory guidance (azure-append-only-supersede), Nygard at \"may\" (nygard-status-values), and only PEP 1 at \"must\" inside its own process (pep1-superseded-by-replaces); the rationale now gives that reason (round 1 finding R1.5).",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim makes template disagreement the reason for the rules' strength; the claims set it by their wording (AWS and Fowler should, Azure imperative, Nygard may, PEP 1 must in its own process), which the rationale now gives.",
+        "pin": "5ed154692bf467f3c739514d32896be60949530df50f14bde42abbcd9b9a1955"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Nygard's original record and the GOV.UK template have no alternatives section, and MADR marks its decision-makers field optional, so the research supports naming the decider and recording alternatives as recommendations.",
+      "dropped": "Unsupported in part: madr-decision-makers-field does not mark the field optional; the rest (adr-templates-nygard-structure, gds-template-fields) is carried by the rationale's rewritten sentence.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: madr-decision-makers-field does not mark the field optional; the rationale carries the missing alternatives section in Nygard's and the GOV.UK template and that the rules are recommendations.",
+        "pin": "8cefcc709ab6b8e4d82713f946abecbf265ee5ff814b2c9696edf7f9b19049e2"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Immutability is a recommendation too: the GDS Way allows a clarification to update a record during implementation, and Henderson's teams find amending records works better for them, while Microsoft, AWS and Fowler keep accepted records unchanged.",
+      "dropped": "Unsupported: neither the GDS Way nor Henderson's README is a source research.json lists or any claim cites, and no claim supports amending an accepted record; the rationale's rewritten sentence carries what pep1-historical-document, azure-append-only-supersede, aws-accepted-immutable-supersede and fowler-status-lifecycle support.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: neither the GDS Way nor Henderson's README is a listed source or cited by any claim, and gds-regular-review's 'update' is expressly not taken; the rationale carries immutability as a recommendation from pep1-historical-document and the AWS, Azure and Fowler claims.",
+        "pin": "89e810501df1fb8b976015a7d86bb0c38500cd4ec9bc88409b4d5a21dbe3ac6f"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Several questions are the owner's and are left open here: whether naming the decider is required; whether alternatives belong on every record or only where two or more options were real; whether a clarification may edit an accepted record in place; whether records live in the code repository, a wiki readable by non-developers, or both; which template to standardise on; whether deprecated is a status distinct from superseded, and whether a superseded record may ever be deleted; and whether records are numbered sequentially.",
+      "dropped": "Describes the guideline's own process: the owner questions of an earlier run, since answered; this run's owner list is empty and routing.md raises no owner or open question.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: it lists an earlier run's owner questions, process rather than practice; research.json has no open questions, and the practices since decided are carried by rules such as use-one-agreed-template and keep-superseded-records-in-log.",
+        "pin": "e47aff7a72a1a8fb8b5fe7ff97caa3292e7a873bcd83299aba653a4508c8a07e"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "The research found no study that measures whether recording alternatives or deciders improves outcomes; the support is consensus guidance.",
+      "dropped": "Unsupported: no claim or limitation in research.json concerns studies that measure outcomes of recording alternatives or deciders.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim or limitation in research.json concerns studies measuring the outcomes of recording alternatives or deciders; it states no practice.",
+        "pin": "a20179046653dd04079a110e14ef9be4edf2adbc0df9bd6b09a108d50be96f38"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "One mining study of GitHub repositories found adoption of decision records low but growing, which is context, not support.",
+      "dropped": "Unsupported: no claim in research.json and none of its sources is a mining study of GitHub repositories.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim or source in research.json is a mining study of GitHub repositories; it states no practice.",
+        "pin": "54224d59dee91be02ca8dd6bf68b56b9844c0ba0e684af4aa6526311061ad3f5"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "The Scrum and Kanban Guides define no decision record, and the primary texts of PMBOK, ISO 21502, PRINCE2, SAFe and LeSS were not reachable.",
+      "dropped": "Unsupported in part: scrum-decisions-visible-in-artifacts shows the Scrum Guide was read and speaks to decisions, and research.json's limitations list the Kanban Guide, PMBOK, ISO 21502, ISO 31000, the official PRINCE2 text, SAFe, LeSS and Linear as not read; the rationale's last sentence now carries those limitations as research.json states them.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the Scrum Guide was read (scrum-decisions-visible-in-artifacts) and the limitations say not read rather than not reachable and add ISO 31000 and Linear; the rationale's last sentence carries what research.json states.",
+        "pin": "57724752654f23ec8b103d5664ee0b33f4624afc81f357fb10a4a58fed12c47e"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "An imperfect log that is accurate and current is still better than none.",
+      "dropped": "Unsupported: no claim in research.json says an imperfect log is better than none; the nearest, azure-start-at-onset, is carried by record-decision-when-made.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim says an imperfect log is better than none; the nearest practice, azure-start-at-onset, is carried by start-decision-log-with-the-work (the reason names record-decision-when-made).",
+        "pin": "5b0608d9be8018c274130dbf76929f3dff3fbee8ad36ad505e8fd63d32ac14e1"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Google Cloud, *Architecture decision records overview*: https://docs.cloud.google.com/architecture/architecture-decision-records",
+      "dropped": "Unsupported as written: the Google Cloud claims (gcp-include-previous-decision and others) cite https://cloud.google.com/architecture/architecture-decision-records, not the docs.cloud.google.com URL; the reference now gives the URL the claims cite.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the Google Cloud claims cite https://cloud.google.com/architecture/architecture-decision-records, which references.md now gives.",
+        "pin": "ab40ca73a02de556d63080a69d8b5784c87748c46ac4d40360a0f87ea7b2b3bd"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "The GDS Way, *Architecture decisions*: https://gds-way.digital.cabinet-office.gov.uk/standards/architecture-decisions.html",
+      "dropped": "Unsupported: no claim in research.json cites this source and research.json's sources do not list it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the GDS Way page is not among research.json's sources and no claim cites it.",
+        "pin": "fb5f67ede3646fc9d0a711e1c63f6c4a7d79c8ca425d8579664e56edb0029f73"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "MADR template and minimal template: https://raw.githubusercontent.com/adr/madr/main/template/adr-template.md, https://raw.githubusercontent.com/adr/madr/main/template/adr-template-minimal.md, https://adr.github.io/madr/",
+      "dropped": "Unsupported in part: the raw template URLs are not sources research.json lists or any claim cites; the MADR claims cite https://adr.github.io/madr/, which the new MADR reference gives.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the raw MADR template URLs are not listed sources or cited by any claim; the MADR claims cite https://adr.github.io/madr/, which references.md gives.",
+        "pin": "2de52657ea97b2df69e22375ae20cdeb54bc8cfff848e5cf1b506be47017b491"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "adr-tools: https://github.com/npryce/adr-tools",
+      "dropped": "Unsupported as written: the adr-tools claims (adr-tools-supersede-command, adr-tools-reverse-link) cite the raw README and src/adr-new URLs, which the new adr-tools reference gives.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the adr-tools claims cite the raw README and src/adr-new URLs, which references.md now gives.",
+        "pin": "71a866cec40475433228027de5114158f3cfd55761a992ad138aea0a6a21bcb3"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Design Practice Repository, *Y-statement ADR template*: https://github.com/socadk/design-practice-repository/blob/master/artifact-templates/DPR-ArchitecturalDecisionRecordYForm.md",
+      "dropped": "Unsupported: no claim in research.json cites this source and research.json's sources do not list it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the Design Practice Repository template is not among research.json's sources and no claim cites it.",
+        "pin": "8ae78a56b93302916bacb80ead22dcdbc2e402419eb9a261f38e58214a2e6519"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Spotify Engineering, *When should I write an Architecture Decision Record*: https://engineering.atspotify.com/2020/04/when-should-i-write-an-architecture-decision-record",
+      "dropped": "Unsupported as written: the Spotify claims (spotify-team-defines-significant, spotify-undocumented-decisions, spotify-peer-review-finds-undocumented) cite https://engineering.atspotify.com/2020/4/when-should-i-write-an-architecture-decision-record, which the new Spotify reference gives.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the Spotify claims cite the 2020/4 URL, which references.md now gives.",
+        "pin": "e8a8f733f4d90755175cafc9e4f3c2d74e382bc74dcd66b7d47ea35040e35c0e"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Thoughtworks Technology Radar, *Lightweight Architecture Decision Records*: https://www.thoughtworks.com/radar/techniques/lightweight-architecture-decision-records",
+      "dropped": "Unsupported: no claim in research.json cites this source and research.json's sources do not list it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the Thoughtworks Radar page is not among research.json's sources and no claim cites it.",
+        "pin": "43b7c7bbabcd605a435eed13d06dc241136d3bd1bbe192d2df5afa5a35d7e5de"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Joel Parker Henderson, *Architecture decision record*: https://raw.githubusercontent.com/joelparkerhenderson/architecture-decision-record/main/README.md",
+      "dropped": "Unsupported: no claim in research.json cites this source and research.json's sources do not list it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Henderson's README is not among research.json's sources and no claim cites it.",
+        "pin": "d82704ad3a07d97fecb8e44b4b7995092a4e97e17cd168d84fbf73e5f0cd5428"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "RFC 7322, *RFC Style Guide*: https://www.rfc-editor.org/rfc/rfc7322.txt",
+      "dropped": "Unsupported: no claim in research.json cites this source and research.json's sources do not list it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: RFC 7322 is not among research.json's sources and no claim cites it.",
+        "pin": "31b06434908d014096aa31e11e5a4d365f030989c8b499ef8ec6ce198283f8f3"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Atlassian, DACI decision template and Decisions blueprint: https://www.atlassian.com/software/confluence/templates/decision, https://confluence.atlassian.com/doc/decisions-blueprint-339739406.html",
+      "dropped": "Unsupported in part: the DACI decision template URL is not a source research.json lists or any claim cites; the DACI claims (daci-single-approver, daci-driver) cite the DACI play and confluence-decision-log-index the Decisions blueprint, which the new Atlassian references give.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the DACI template URL is not a listed source; the DACI claims cite the team-playbook play and confluence-decision-log-index the Decisions blueprint, both in references.md.",
+        "pin": "965c47c445bf7a17adf46b16898face5ddbb0e1b8e8e62551c795459421e45c0"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Spotify's teams reach such decisions through RFCs or engineering meetings and write the record of the outcome.",
+      "dropped": "Unsupported: the only Spotify claims, spotify-team-defines-significant, spotify-undocumented-decisions and spotify-peer-review-finds-undocumented, say nothing of RFCs or engineering meetings; step 1 now carries what spotify-team-defines-significant supports.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the three Spotify claims say nothing of RFCs or engineering meetings, and the team-defined significance they support is carried in step 1 and record-significant-decisions-only.",
+        "pin": "6fcd68db6b1ef751ee03b2e8a3805deff6b4be4046be1fdee83525ed8d6dff18"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "MADR adds Decision Drivers, Considered Options with pros and cons, and optional decision-makers, consulted and informed metadata.",
+      "dropped": "Unsupported in part: madr-decision-makers-field quotes the field without marking it optional, and no claim names consulted or informed metadata; the fields the claims do support (madr-decision-drivers, madr-considered-options, madr-good-and-bad-consequences, madr-chosen-option-justified, madr-decision-makers-field) are named in step 2.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: madr-decision-makers-field's quote does not mark the field optional and no claim names consulted or informed metadata; step 2 carries the drivers, considered options with good and bad consequences, justified choice and decision-makers field.",
+        "pin": "68978b0d38059fac79ccb894e48e0465559424a59df02ca58d168b50be5a3962"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "On GitHub a pull request links to its issues by a keyword in its description or a commit message, across repositories.",
+      "dropped": "Unsupported in part: github-docs-link-pr-to-issue says a pull request links to an issue by a supported keyword in its description or a commit message, and says nothing of linking across repositories; step 5 carries what the claim supports.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: github-docs-link-pr-to-issue says nothing of linking across repositories, and step 5 carries the keyword linking it supports.",
+        "pin": "0469de865fd3c89e40cb01cf164aa57cce9ddcb50e4a6319be98ec0045ab28a1"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Jira's link types are configurable and none of its defaults expresses supersession; Linear relates issues as related, blocking or blocked.",
+      "dropped": "Rests on a source research.json lists as unread (its limitations: Linear's documentation was not read), and jira-link-work-items says only that linked work items connect work across teams and spaces, not that link types are configurable or that no default expresses supersession; step 5 carries what the claim supports.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: research.json's limitations list Linear's documentation as not read, and jira-link-work-items says nothing of configurable link types or supersession; step 5 carries what it supports.",
+        "pin": "3ca768a90ed202596aaa992520cabb9095e38ee81dca92da7c1d819547a6fee3"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Mark the old one superseded, with a \"Status: superseded\" line directly under its heading and a link to the new record, and name the old record in the new one. adr-tools does both with `adr new -s <number>`; PEPs carry the same pair as the `Superseded-By` and `Replaces` headers.",
+      "dropped": "Unsupported in part: no claim places a status line directly under the record's heading, and adr-tools-supersede-command does not name the `adr new -s <number>` command; step 7 carries the supported practice (aws-blog-link-superseded, adr-tools-supersede-command, adr-tools-reverse-link, pep1-superseded-by-replaces), including the PEP headers.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim places the status line under the heading and adr-tools-supersede-command's quote names no `adr new -s` command; step 7 carries the supported practice with the PEP Superseded-By and Replaces headers, and the example still shows the status under the heading.",
+        "pin": "b098922946241c36356116c9f60583db73320a98acf02538401c5c29f3cc0456"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Tools that keep a log: adr-tools creates numbered records in the repository; log4brains publishes repository records as a searchable static site with a timeline, uses MADR by default and needs no sequential file numbers; Confluence's Decisions blueprint indexes a space's decisions as a decision log.",
+      "dropped": "Unsupported in part: no claim says adr-tools numbers its records, and log4brains-searchable (refuted at the second check, trust 38) quotes only publishing as a static website, with no claim for search, a timeline, MADR by default or no sequential numbers; the tools paragraph now carries what adr-tools-supersede-command, log4brains-immutable-status-changes, confluence-decision-log-index and adr-tooling-backstage-search support.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: neither adr-tools claim says records are numbered, and log4brains-searchable was refuted at the second check (trust 38) with no claim for search, timeline, MADR default or numbering; the tools paragraph carries what the claims support.",
+        "pin": "ee06d517bbf5615a711534ab9f2fb30519eb3f3472625260ef2cf3cab11348ac"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "dropped, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a drop passes only judged, draft or not)"
+    }
+  ],
+  "obsolete": [],
+  "moved": [
+    {
+      "sentence": "`supersede-never-edit-accepted-records`: no accepted record was edited to change its decision.",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build line keeps that no accepted record was edited to change its decision, and adds that only its status was updated.",
+        "pin": "7ae0a0d83ed7fb8a6a636c49c5f6ea87c385fa85b97a9d6df497ef79a44048a7"
+      }
+    },
+    {
+      "sentence": "Each SHOULD rule is kept or its departure is stated: `record-decisions-with-full-context`, `capture-rationale-alternatives-and-decider`, `decision-has-rationale-and-decider`, `alternatives-are-recorded`, `no-dummy-alternatives`, `record-consequences-good-and-bad`, `record-decision-date`, `record-status-lifecycle`, `one-decision-per-short-record`, `record-significant-decisions-only`, `record-rejected-proposals`, `decisions-findable-and-linked`, `decision-links-to-its-work`, `supersede-never-edit-accepted-records`, `supersession-links-both-ways`.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar still lists every old SHOULD rule, under its new name where renamed (record-gives-rationale, record-names-decider, store-decision-log-openly-with-history, superseded-record-links-to-replacement), with the same kept-or-departure-stated bar.",
+        "pin": "035e31fcef84562e5c1f72ae7b5f76273e5fa83741655bc8b108e7c5c1c95611"
+      }
+    },
+    {
+      "sentence": "A later decision that changes an earlier one never silently contradicts it: it is a new record rather than an edit, it marks the old one superseded, and the old record's status should link to its replacement.",
+      "to": [
+        "acknowledge-contradicted-decisions",
+        "superseded-record-links-to-replacement",
+        "keep-superseded-records-in-log"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "acknowledge-contradicted-decisions keeps the new record (not an edit) that names the earlier decision so it is not contradicted unknowingly, keep-superseded-records-in-log keeps the old one marked superseded, and superseded-record-links-to-replacement keeps the status link at SHOULD.",
+        "pin": "8b6550a0c661fa5bcc13db312584fa5069973d4361fd090d3c38d2c0ebe26e0f"
+      }
+    },
+    {
+      "sentence": "Linking between project records in general belongs to project record linking; only the links between a decision and the decisions it supersedes are this guideline's.",
+      "to": [
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The intro keeps both halves: general record linking belongs to project-record-linking (now linked), and only the supersession links are this guideline's.",
+        "pin": "cf9960764b2b819103db85698044dfc371889f209dea18cb81ecdf17494aafe1"
+      },
+      "stale": true
+    },
+    {
+      "sentence": "Following it means keeping every MUST rule below and keeping each SHOULD rule or stating why a record departs from it.",
+      "to": [
+        "intro"
+      ],
+      "follows": "acknowledge-contradicted-decisions",
+      "routed": {
+        "acknowledge-contradicted-decisions": "replaced"
+      }
+    },
+    {
+      "sentence": "**record-decisions-with-full-context**: A decision record SHOULD state the context that forced the decision, the forces at play, alongside the decision itself and its consequences; these three are the minimum a record holds. (claim: record-context-of-decision)",
+      "to": [
+        "record-decisions-with-full-context"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "record-decisions-with-full-context restates the rule word for word at SHOULD: context with its forces, the decision and its consequences as the minimum.",
+        "pin": "57f8a73af3415010b1027409c77da9b2e0ddfe0c553592afae150a392791519b"
+      }
+    },
+    {
+      "sentence": "**capture-rationale-alternatives-and-decider**: A decision record SHOULD give the reason for the decision, not only the decision, since a record without its justification loses its value when circumstances change. (claim: record-rationale-justification)",
+      "to": [
+        "record-gives-rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "record-gives-rationale restates the rule word for word at SHOULD, reason included: a record without its justification loses its value when circumstances change.",
+        "pin": "f61d0aa0ddf39e1678a031bb74ac798aa61772576c7e1ffa14220a42c86dcd9a"
+      }
+    },
+    {
+      "sentence": "**decision-has-rationale-and-decider**: A decision record SHOULD name who made the decision, as MADR's decision-makers field, the PEP-Delegate header and DACI's Approver do, so the decision-makers are accountable for enforcing it. (claims: record-who-decided, zimmermann-identify-decision-makers)",
+      "to": [
+        "record-names-decider"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "record-names-decider restates the rule word for word at SHOULD, with the MADR, PEP-Delegate and DACI examples and the accountability reason.",
+        "pin": "9b5eb1e8d50ac604fdc32f896429b3b7ab6de57d320d5e642ceb2aa1b03c4612"
+      }
+    },
+    {
+      "sentence": "**alternatives-are-recorded**: A decision record SHOULD list the options that were considered and ruled out, with why each was not chosen. (claims: record-alternatives-considered, proposal-processes-record-alternatives)",
+      "to": [
+        "alternatives-are-recorded"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "alternatives-are-recorded restates the rule word for word at SHOULD: the options considered and ruled out, with why each was not chosen.",
+        "pin": "89e327299ba5f9c52dd30039b5d86054858c40c155676519aa9e0a7c550f0968"
+      }
+    },
+    {
+      "sentence": "**no-dummy-alternatives**: A decision record SHOULD NOT list a made-up option that does not work in the given context, presented to make the preferred option shine and to give the impression that several alternatives were evaluated. (claim: zimmermann-dummy-alternative-and-sprint)",
+      "to": [
+        "no-dummy-alternatives"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "no-dummy-alternatives restates the rule word for word at SHOULD NOT, with the made-up option's purpose kept.",
+        "pin": "2939ded8855106611575428903b2c52e27762ff155ec008be9d2b6f1a0a5fa6b"
+      }
+    },
+    {
+      "sentence": "**record-consequences-good-and-bad**: A decision record SHOULD list all the decision's consequences, the costs as well as the benefits, and SHOULD NOT hide them or justify the decision with pros only. (claims: record-consequences-good-and-bad, zimmermann-anti-patterns)",
+      "to": [
+        "record-consequences-good-and-bad"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "record-consequences-good-and-bad restates the rule word for word: all consequences, costs and benefits, at SHOULD and SHOULD NOT.",
+        "pin": "5a598cbccff044e81ec4e3ca140f3ae63b34dcdae7cd4a8ab04c1f6d68806c49"
+      }
+    },
+    {
+      "sentence": "**record-decision-date**: A decision record SHOULD carry the date the decision was made or last updated. (claim: record-decision-date)",
+      "to": [
+        "record-decision-date"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "record-decision-date restates the rule word for word at SHOULD: the date made or last updated.",
+        "pin": "efedc8b706cab39fc0b736ca6a706250b769ec4ec72f9a830e73e7ff25e78dcf"
+      }
+    },
+    {
+      "sentence": "**record-status-lifecycle**: A decision record SHOULD carry a status, such as proposed while under discussion, accepted once the team accepts it, or superseded once it is replaced; MADR adds rejected and deprecated. (claim: status-lifecycle)",
+      "to": [
+        "record-status-lifecycle"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "record-status-lifecycle restates the rule word for word at SHOULD, with the proposed, accepted, superseded states and MADR's rejected and deprecated.",
+        "pin": "17502bdad0cc4cb3802df3adce9d7e1285fe7aa28e03452aae582ebfaad51d06"
+      }
+    },
+    {
+      "sentence": "**one-decision-per-short-record**: A decision record SHOULD hold one decision and be kept short, a couple of pages at most, rather than growing into multi-page architecture documentation. (claims: one-decision-short-record, zimmermann-mega-adr)",
+      "to": [
+        "one-decision-per-short-record"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "one-decision-per-short-record restates the rule word for word at SHOULD: one decision, a couple of pages at most, not multi-page documentation.",
+        "pin": "a18cfcbbd0cba73819836b4010d01f7424b5aa9b0120155896c179d966af5c61"
+      }
+    },
+    {
+      "sentence": "**record-significant-decisions-only**: A team SHOULD write a record for each decision of significant impact, a choice that affects the system's structure or key quality attributes or is difficult to reverse, and not for every choice; each team agrees what counts as significant. (claim: record-significant-decisions)",
+      "to": [
+        "record-significant-decisions-only"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "record-significant-decisions-only restates the rule word for word at SHOULD, with the significance test and the team's agreement on it.",
+        "pin": "d259e57ef3cd91923bd669747004423cff9eb43a3932d1309f17232658a80bc7"
+      }
+    },
+    {
+      "sentence": "**record-rejected-proposals**: A proposal that is rejected SHOULD still be recorded, with the reason for the rejection, so the same question is not reopened. (claim: record-rejected-decisions)",
+      "to": [
+        "record-rejected-proposals"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "record-rejected-proposals restates the rule word for word at SHOULD, reason included: so the same question is not reopened.",
+        "pin": "fab0f906003b5adf74b7d6a69831ad0cadbe6f179b64a9b6f9b238c20014ccea"
+      }
+    },
+    {
+      "sentence": "**record-confidence-level**: A decision record MAY state the confidence level of the decision and the changes in context that would trigger the team to re-evaluate it. (claim: record-confidence-level)",
+      "to": [
+        "record-confidence-level"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "record-confidence-level restates the rule word for word at MAY: confidence level and the context changes that would trigger re-evaluation.",
+        "pin": "42d6d4e4115719218ba436401c14ee5afdbaf8b8585f45cd6db5a902a93cc738"
+      }
+    },
+    {
+      "sentence": "**decisions-findable-and-linked**: A decision log SHOULD be stored openly, where everyone the decisions affect can find it, and in a store that keeps a history of what was changed, who by and when. (claims: store-openly-findable, store-with-the-code)",
+      "to": [
+        "store-decision-log-openly-with-history"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "store-decision-log-openly-with-history restates the rule word for word at SHOULD: stored openly where everyone affected finds it, in a store that keeps what changed, who by and when.",
+        "pin": "bfcef04a3c5a4ef1257f6c6738d1be8c2db66e4aaf7d95857c981cfaf769c05a"
+      }
+    },
+    {
+      "sentence": "**decision-links-to-its-work**: A decision record SHOULD be linked to the work it affects: the issues that carry it out and the code review that checks changes against it. (claims: link-decisions-to-work, github-issue-pr-linking)",
+      "to": [
+        "decision-links-to-its-work"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "decision-links-to-its-work restates the rule word for word at SHOULD: linked to the issues that carry it out and the code review that checks changes against it.",
+        "pin": "c53028202717ca292b92f0685ab597a7c14fa8a83cd2b377fce5763b10247022"
+      }
+    },
+    {
+      "sentence": "**supersede-never-edit-accepted-records**: An accepted decision record SHOULD NOT be edited to change its decision; a changed decision is proposed as a new record that, once accepted, supersedes the old one, whose status alone is updated to point to it. (claims: accepted-records-immutable, adr-tools-supersede-command, clarifications-may-amend)",
+      "to": [
+        "supersede-never-edit-accepted-records",
+        "acknowledge-contradicted-decisions",
+        "superseded-record-links-to-replacement"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "supersede-never-edit-accepted-records keeps SHOULD NOT edit with only the status updated, acknowledge-contradicted-decisions keeps the new record that once accepted supersedes the old one, and superseded-record-links-to-replacement keeps the status pointing to it.",
+        "pin": "68d1eadd3977209c11f6ba7eb5afea09b2c5f190369df2b8d0b5a5afa038b4c3"
+      }
+    },
+    {
+      "sentence": "**supersession-links-both-ways**: When one record supersedes another, the superseded record's status SHOULD link to the record that replaces it. (claims: supersede-and-link, supersession-header-fields, gds-way-supersede-must)",
+      "to": [
+        "superseded-record-links-to-replacement"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "superseded-record-links-to-replacement keeps the same condition and SHOULD: the superseded record's status links to the record that replaces it.",
+        "pin": "47549566b0c18aaf29f25622b480798075b4c310185373dd21082da326fdd775"
+      }
+    },
+    {
+      "sentence": "**backfill-undocumented-decisions**: When a decision log is started for an existing system, decisions already made but never written down MAY be recorded retroactively, where the data on them is available. (claim: backfill-undocumented)",
+      "to": [
+        "backfill-undocumented-decisions"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "backfill-undocumented-decisions restates the rule word for word at MAY, with the existing-system and data-available conditions.",
+        "pin": "5f3cf69bea2d6ee7d2f1b727a82a065fe2eb812a5540d60110e015b02b96215f"
+      }
+    },
+    {
+      "sentence": "Above all, checks that no decision contradicts an earlier one without a new record that names it, that no accepted record was edited to change its decision, and that each superseded record's status links to its replacement.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "follows": "acknowledge-contradicted-decisions",
+      "routed": {
+        "acknowledge-contradicted-decisions": "replaced"
+      }
+    },
+    {
+      "sentence": "A Y-statement puts the context, the requirement, the chosen option, the rejected options and the accepted downside in one sentence.",
+      "to": [
+        "writing-a-decision-record"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Step 2 keeps the Y-statement's single sentence with the context, the concern (the requirement faced), the chosen option, the rejected options and the accepted downside, and adds the quality achieved.",
+        "pin": "4da95e5e65d69e8857e79ad1b34a1c3b0fe675e205cd690af3d495020e77a817"
+      }
+    }
+  ],
+  "unused": [
+    {
+      "sentence": "`capture-rationale-alternatives-and-decider`: each record gives the reason for its decision.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`decision-has-rationale-and-decider`: each record names who made the decision.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`decisions-findable-and-linked`: the log is stored openly, in a store that keeps its history.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    },
+    {
+      "sentence": "`supersession-links-both-ways`: each superseded record's status links to its replacement.",
+      "to": [
+        "a-build-must-establish"
+      ]
+    }
+  ],
+  "returned": [],
+  "replaced": [
+    {
+      "sentence": "**acknowledge-contradicted-decisions**: A decision that changes or reverses an earlier recorded decision MUST acknowledge the change: it is written as a new record that names the earlier decision, and the earlier record is marked superseded, so no decision contradicts an earlier one unknowingly. (claims: supersede-and-link, records-prevent-relitigation, cloud-providers-agree-on-supersession)",
+      "rule": "acknowledge-contradicted-decisions",
+      "by": "acknowledge-contradicted-decisions"
+    }
+  ],
+  "retired": [],
+  "follows": [
+    {
+      "sentence": "`acknowledge-contradicted-decisions`: no decision changes an earlier one without a new record naming it and the earlier record marked superseded.",
+      "follows": "acknowledge-contradicted-decisions",
+      "reason": "It is the build line of acknowledge-contradicted-decisions, which the routing replaced; the new build line restates the rewritten rule.",
+      "routed": {
+        "acknowledge-contradicted-decisions": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "It is the build line of the prior MUST rule and says nothing beyond it: a new record naming the earlier decision, the earlier one marked superseded.",
+        "pin": "df3f6901d997b4f252d5ce6a0aee4f0db23426aa25d2f651e25b5637db420b71"
+      }
+    },
+    {
+      "sentence": "The MUST rule is kept, with no exception: `acknowledge-contradicted-decisions`: every decision that changes or reverses an earlier one is a new record that names it, and the earlier record is marked superseded.",
+      "follows": "acknowledge-contradicted-decisions",
+      "reason": "It restates acknowledge-contradicted-decisions at MUST, which the routing replaced at SHOULD; the review bar now lists the rule among the SHOULD rules that are kept or whose departure is stated.",
+      "routed": {
+        "acknowledge-contradicted-decisions": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "It restates the prior MUST rule only: a changing or reversing decision is a new record naming the earlier one, which is marked superseded, with MUST's no-exception force.",
+        "pin": "0a919c982623ea9faec5738b1583179afe98d517b36673d563358fe471f7ab90"
+      }
+    }
+  ],
+  "dropped": [],
+  "counts": {
+    "verbatim": 0,
+    "reworded_judged": 21,
+    "reworded_unjudged": 3,
+    "judged_fail": 0,
+    "stale": 29,
+    "obsolete_judged": 0,
+    "obsolete_unjudged": 0,
+    "returned": 0,
+    "replaced": 1,
+    "retired": 0,
+    "follows_judged": 2,
+    "follows_unjudged": 0,
+    "dropped_judged": 0,
+    "dropped_unjudged": 28,
+    "revised_judged": 0,
+    "revised_unjudged": 0
+  }
+}
