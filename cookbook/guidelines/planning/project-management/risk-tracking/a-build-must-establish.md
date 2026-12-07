@@ -20,18 +20,18 @@
 - `owned-risk-still-needs-a-response`: each owned risk has a response assigned beyond its owner's name.
 - `no-open-risk-without-review`: every open risk has been reviewed and revised as it changed.
 - `keep-register-up-to-date`: the register is current.
-- `risk-review-cadence`: the team reviews its risks at its stated `risk-review-cadence`, with responsibility defined, built into its normal management flow.
+- `risk-review-cadence`: the team reviews its risks at its stated `risk-review-interval`, with responsibility defined, built into its normal management flow.
 - `check-register-at-each-review`: each review checked the register for new or revised risks.
 - `keep-register-visible-and-shared`: the team and its stakeholders can open the register.
 - `flag-overdue-risk-reviews`: where used, a record overdue for update is marked as such.
 - `distinguish-immediate-action-from-monitoring`: each risk is marked as needing action now or watched.
-- `response-from-team-vocabulary`: each risk's response comes from the team's defined options, its stated `response-from-team-vocabulary`.
+- `response-from-team-vocabulary`: each risk's response comes from the team's defined options, its stated `risk-response-vocabulary`.
 - `weigh-response-cost-against-benefit`: each response was chosen by weighing its benefit against its cost.
 - `record-why-a-risk-is-accepted`: each accepted risk records why it was accepted.
 - `risk-becomes-issue-when-it-happens`: each risk whose event happened is closed and raised as an issue.
 - `agree-escalation-criteria`: clear escalation criteria are agreed.
-- `escalate-risks-beyond-tolerance`: every risk beyond the team's `escalate-risks-beyond-tolerance` was escalated, not accepted.
-- `escalate-early-without-blame`: each escalated risk was escalated when its exposure was first seen, a risk affecting several teams to the level that manages them all.
+- `escalate-risks-beyond-tolerance`: every risk beyond the team's `risk-tolerance-threshold` was escalated, not accepted.
+- `escalate-early-without-blame`: each escalated risk was escalated in good time, not held back, a risk affecting several teams to the level that manages them all.
 - `keep-risk-scoring-simple`: where used, scores are probability times impact.
 - `track-risks-in-the-team-tracker`: where used, the register is a custom issue type with fields, or part of an integrated log.
 - `flag-project-at-risk`: where used, a threatened project carries a health indicator.
