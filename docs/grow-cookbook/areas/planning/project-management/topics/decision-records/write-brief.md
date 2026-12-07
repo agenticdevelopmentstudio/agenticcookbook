@@ -219,3 +219,12 @@ none
 Disputes so far (disputes.md):
 
 - L2.1: the judge's remedy, a `moved` entry to intro, is refused by `cookr roles lossless` ("the matched clause drops its MUST (in 'Following it means keeping each SHOULD rule below')"): the sentence's MUST clause restated acknowledge-contradicted-decisions, the only MUST rule, which the routing replaced at SHOULD from aws-immutable-after-accept-or-reject, fowler-status-lifecycle and azure-append-only-supersede, so no MUST rule is left for the intro to name truthfully; the entry stays a `follows` entry of acknowledge-contradicted-decisions, its reason now naming the intro sentence that carries the SHOULD clause reworded.
+
+## Lossless failure after round 3
+
+Nothing the topic held may be lost. Restore each sentence below in the draft, or dispute it in disputes.md; the next review rules on each.
+
+When carrying a lost sentence into a rule, every word added to the rule must be covered by a claim the rule cites (add the claim to its citations, at the strength the claims allow); a lost sentence no cited claim can cover is disputed in disputes.md instead of added uncovered.
+
+- L3.1: Lossless failure: "Following it means keeping every MUST rule below and keeping each SHOULD rule or stating why a record departs from it.": judged fail by independent judge (opus): It says more than the prior MUST rule: keeping each SHOULD rule or stating why a record departs from it is not in the prior quote, though the intro's last sentence carries it.
+- L3.2: Lossless failure: "Above all, checks that no decision contradicts an earlier one without a new record that names it, that no accepted record was edited to change its decision, and that each superseded record's status links to its replacement.": judged fail by independent judge (opus): It says more than the prior MUST rule: the checks that no accepted record was edited to change its decision and that each superseded record's status links to its replacement are not in the prior quote, though what-a-reviewer-looks-for, supersede-never-edit-accepted-records and superseded-record-links-to-replacement carry them; only the 'above all' emphasis is carried by none.
