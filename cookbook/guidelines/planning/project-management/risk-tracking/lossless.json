@@ -6,185 +6,359 @@
       "sentence": "`surface-new-risks-continually`: the team has a recurring point, such as its daily meeting, where new risks and impediments are raised.",
       "to": [
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build bar still requires recurring points, such as the daily meeting (now also status meetings), where new risks and impediments are raised.",
+        "pin": "94f089639106aa408e8c8c6b5c0edfdafa9b6c6fb1c44387c79f9f2bf1168189"
+      }
     },
     {
       "sentence": "`owner-most-capable-of-managing`: each owner is the person most capable of managing the risk.",
       "to": [
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build bar still requires each owner to be the person most capable of managing the risk, judged by the team; the rule itself is unchanged at SHOULD.",
+        "pin": "3a44c195b2ae1de07a214e34b130b8354c476b5d968a7f08854667b261e68515"
+      }
     },
     {
       "sentence": "`no-owner-holds-too-many-risks`: no one person holds too many risks.",
       "to": [
         "no-owner-holds-too-many-risks",
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule is unchanged at SHOULD NOT and the build check still requires no owner to hold more risks than can be managed.",
+        "pin": "6369ffcc754f6862ec1241291ae95a892bb90317b3f7a1f1d7e5501dbafb21cd"
+      }
     },
     {
       "sentence": "`no-concern-open-without-review`: every open risk has been reviewed and revised as it changed.",
       "to": [
         "a-complete-review-must-establish",
         "keeping-a-risk-register"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The complete-review bar requires no-open-risk-without-review and keep-register-up-to-date (updated when a risk changes) to be kept, and the register walk-through reviews and updates every open risk.",
+        "pin": "84c9d909ffc75bd7923ff66b2d60d00989928e7217baeae25d1995cedf1d0140"
+      }
     },
     {
       "sentence": "`keep-register-up-to-date`: the register is current.",
       "to": [
         "keep-register-up-to-date"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule now requires the register to reflect the latest information on each risk, between reviews too, which is stronger than 'current'.",
+        "pin": "57db5b545a5f3a0e697e168cbcf8b1c922bedb355dd23c222940c9191ec00b57"
+      }
     },
     {
       "sentence": "`risk-review-cadence`: the team has a planned review cadence, with responsibility defined, built into its normal management flow.",
       "to": [
         "risk-review-cadence"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps a formal review at the team's set interval, with responsibility defined, inside the normal management flow.",
+        "pin": "4f23f319cb9314eb230210fc312af21586a1c4daa51ab663a71be287239e1801"
+      }
     },
     {
       "sentence": "`check-register-at-each-review`: each review checked the register for new or revised risks.",
       "to": [
         "check-register-at-each-review"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule requires each planned review to check the register for new or changed risks.",
+        "pin": "d8582be3ffbd3beae22525d84cd55286acf51fcd9db082291eecea0303000db2"
+      }
     },
     {
       "sentence": "`distinguish-immediate-action-from-monitoring`: each risk is marked as needing action now or watched.",
       "to": [
         "a-build-must-establish",
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build check still marks each risk as action now or watched (adding the trigger), and the complete-review bar requires the rule kept.",
+        "pin": "0912009254d27ecaf9a238cb18bd8f73bde9f86a1a91cc18171ee10d02edb6d1"
+      }
     },
     {
       "sentence": "`risk-response-triage`: each risk's response comes from the team's defined options.",
       "to": [
         "response-from-team-vocabulary",
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Each risk's response must still come from the team's defined option set, now named as the risk-response-vocabulary slot.",
+        "pin": "c1509b1c1d71bdbb0d70e162ff3a9c69fb08232156cb09e7dcca5aadcf4607b2"
+      }
     },
     {
       "sentence": "`agree-escalation-criteria`: clear escalation criteria are agreed.",
       "to": [
         "agree-escalation-criteria"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule requires clear escalation criteria (and triggers) agreed in advance.",
+        "pin": "c7d8ec2075d7709d2fa3b81e356efeae29b9a7a6ad1c010bd51cfddc37d7a177"
+      }
     },
     {
       "sentence": "`escalate-risks-beyond-tolerance`: every risk beyond tolerance was escalated, not accepted.",
       "to": [
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build check keeps that every risk beyond tolerance, now the team's risk-tolerance-threshold, was escalated, not accepted.",
+        "pin": "40ee973c3b4ac0d791b906c3d198fef9fc3e6d37f8eed583a969f4e0d75ca700"
+      }
     },
     {
       "sentence": "`track-risks-in-the-team-tracker`: where used, the register is a custom issue type with fields, or part of an integrated log.",
       "to": [
         "track-risks-in-the-team-tracker",
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The MAY rule and build check keep the register as a custom issue (or work) type with fields, or part of an integrated log.",
+        "pin": "288bde59318ca027d88f33fa8b08b8b78ced989d312ac2964b247e55c6c58dac"
+      }
     },
     {
       "sentence": "Each SHOULD rule is kept or its departure is stated: `risk-identification-and-attention-flagging`, `surface-new-risks-continually`, `record-risk-when-identified`, `describe-risk-as-cause-event-effect`, `no-duplicate-risk-entries`, `risk-uniquely-identified`, `link-concerns-to-related-elements`, `concern-has-status-and-raiser`, `risk-has-active-or-closed-status`, `status-shows-response-progress`, `keep-risk-status-history`, `record-risk-proximity`, `risk-has-single-named-owner`, `owner-most-capable-of-managing`, `no-owner-holds-too-many-risks`, `risk-response-has-an-actionee`, `no-concern-open-without-review`, `keep-register-up-to-date`, `risk-review-cadence`, `check-register-at-each-review`, `distinguish-immediate-action-from-monitoring`, `risk-response-triage`, `weigh-response-cost-against-benefit`, `agree-escalation-criteria`, `escalate-risks-beyond-tolerance`, `risk-becomes-issue-when-it-happens`.",
       "to": [
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The complete-review bar still requires each SHOULD rule kept or its departure recorded, listing every old rule under its current key plus the new ones.",
+        "pin": "1f5fb695bba663b788e59f9363434df3cf2b53d4876bf06770b389f7f26319a3"
+      }
     },
     {
       "sentence": "This section is informative; the entry below is an illustration, not a template the guideline requires.",
       "to": [
         "examples"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Examples still says it is informative and its entries are illustrations, not a required template.",
+        "pin": "262592337206004e6cfd9e0f3795ce973d2a50ef9a1df41c3ccc2022490ed2b0"
+      }
     },
     {
       "sentence": "A risk entry kept as a tracker issue:",
       "to": [
         "track-risks-in-the-team-tracker",
         "flag-overdue-risk-reviews"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The tracker rule says a register may be kept as tracker issues, and the examples part still introduces a risk entry kept as a tracker issue.",
+        "pin": "7ca82acddb2b362d4088aca810116c6005c43b89270f59791daed0928643356d"
+      }
     },
     {
       "sentence": "Next review: sprint review, 2026-11-28",
       "to": [
         "examples"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The example still shows the next review as sprint review, 2026-11-28 (adding who runs it).",
+        "pin": "57757a4983f56438c811691f0f18dd590eb14e9af517807a14192df3876cc518"
+      }
     },
     {
       "sentence": "Identify a project's risks early, from anyone, and record each one in a register as soon as it is seen: described as cause, event and effect, with its raiser, its status, the product it concerns and one named owner.",
       "to": [
         "intro"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The new intro drops 'the product it concerns', 'early' and 'from anyone', and narrows 'each one' to 'each significant one'. The product is carried by risk-names-what-it-concerns, 'from anyone' and 'each risk' by record-risk-when-identified, and nothing in the artifact carries 'early' (surface-new-risks-continually says only 'throughout the work, not only at planning').",
+        "pin": "e4eeee46c26254a8f3825ff8f4d31b54aa19e12adfe512ef14778f741e7b1572"
+      }
     },
     {
       "sentence": "Decide for each risk whether it needs action now or is watched, choose its response by weighing cost against benefit, review the register on a planned cadence so no open risk goes stale, escalate what exceeds tolerance, and close a risk that has happened into an issue.",
       "to": [
         "a-complete-review-must-establish",
         "intro"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The complete-review bar requires every rule this summary names (distinguish-immediate-action-from-monitoring, weigh-response-cost-against-benefit, risk-review-cadence, no-open-risk-without-review, escalate-risks-beyond-tolerance, risk-becomes-issue-when-it-happens) and the intro restates the rest.",
+        "pin": "2f39b8cb97c1535e9167f63b686dee6c1cde2988b78eb29e352a3653433f3a3d"
+      }
     },
     {
       "sentence": "This guideline covers how a delivery team identifies, records, owns, reviews, responds to and closes project risks and open concerns, in a risk register, a RAID log or the team's tracker.",
       "to": [
         "intro"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The intro's scope drops 'and open concerns', which the research scope still names; no rule or part carries it, and keep-register-to-significant-risks with the reviewer part now exclude a worry without an event from the register.",
+        "pin": "577aaf6c8613dd985f85c093488bea75161f98c8569c425595c42b2a05d2eec0"
+      }
     },
     {
       "sentence": "It does not cover issues: a risk that has happened is raised as an issue under [adc.guideline.planning.project-management.issue-tracking](cookbook:f77eeffe-2699-4028-9195-4bfc23c75e91), which covers issue severity and triage.",
       "to": [
         "intro"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The intro still excludes issues and sends a happened risk to the issue-tracking guideline, which covers severity and triage.",
+        "pin": "72d2da8107785c1be96c69f11442e5831cd8a647ebfa30aedc83f0a72a40feea"
+      }
     },
     {
       "sentence": "Technical risks of one practice, such as backup and recovery or feature flags, belong to their own guidelines.",
       "to": [
         "intro"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The intro still assigns one practice's technical risks, such as backup and recovery or feature flags, to that practice's guidelines.",
+        "pin": "c351ced5b07307208b725b4aa1f73af47f794359f523e4b776fc889c8e0ded65"
+      }
     },
     {
       "sentence": "Following it means keeping each SHOULD rule below or stating why a register departs from it; the MAY rules are options.",
       "to": [
         "intro"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The intro keeps 'keep each SHOULD rule or record why a register departs; MAY rules are options'.",
+        "pin": "6fd21fbe136d47e140da500c3ca608e2c70ca13f660a0b509c769f6fe595f984"
+      }
     },
     {
       "sentence": "A small team can define a Risk issue type in GitHub (which ships task, bug and feature and allows up to 25 organisation types) or Jira, with fields for impact, probability, proximity, owner and actionee.",
       "to": [
         "keeping-a-risk-register"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Step 1 keeps the GitHub Risk issue type (shipped types, 25-type limit) or Jira, with impact, probability, proximity, owner and actionee fields.",
+        "pin": "072412bad0f80a4eb9ce7fec207a0c5bd6bf59f861cf8fa45994f2f187d5ba4a"
+      }
     },
     {
       "sentence": "PRINCE2 also allows a separate register, a tool entry, or one part of an integrated register of risks, actions, decisions, assumptions, issues and lessons, the shape a RAID log takes.",
       "to": [
         "keeping-a-risk-register"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Step 1 drops 'lessons' from PRINCE2's integrated register of risks, actions, decisions, assumptions, issues and lessons; no rule or part carries it (track-risks-in-the-team-tracker also omits lessons).",
+        "pin": "50e96a43752c6ea4f7f6d6a214179a866e33ed36a2f3839db0bba1e097fe0bd2"
+      }
     },
     {
       "sentence": "Linear's project health indicator marks a project, not a single risk.",
       "to": [
         "flag-project-at-risk",
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "flag-project-at-risk now says Linear's health indicator marks the project as a whole and not a single risk.",
+        "pin": "284d9acf3dcb864ddaec97580118045c9558431f5d0e0b0f922ba562d30b0fae"
+      }
     },
     {
       "sentence": "When anyone spots a risk, at a Daily Scrum, a review or in passing, add it at once with its own identifier.",
       "to": [
         "keeping-a-risk-register"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Step 3 keeps adding a risk at once with its own identifier when anyone spots it, at a daily meeting or in passing, and step 7 adds new risks at each review.",
+        "pin": "4daa2123e436101d6bf8b527799248b0068acea0c498432a20c01d4ab2b731f3"
+      }
     },
     {
       "sentence": "Write the description as cause, event and effect, check that it is not an existing entry in other words, and record the raiser, the product it concerns and how soon the event is expected (imminent, within the stage, within the project or beyond it).",
       "to": [
         "keeping-a-risk-register",
         "record-risk-proximity"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Step 3 keeps cause-event-effect, the duplicate check, raiser, product and expected timing, and record-risk-proximity keeps the imminent/stage/project/beyond scale.",
+        "pin": "dbbb4945eb2ab524df96d5ec0b0cfe505e1561fdfdf7dd18758d7efc30733ac6"
+      }
     },
     {
       "sentence": "Agree its owner, the one person most capable of managing it, checking that person does not already hold too many risks, and name the actionee who will carry out the response.",
       "to": [
         "keeping-a-risk-register",
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Steps 4 and 5 keep agreeing the most capable owner, checking their load, and naming the actionee who carries out the response.",
+        "pin": "8223a5936700eb7639b4c7c4747651a71ad10d458871b68962954b23cbe09b54"
+      }
     },
     {
       "sentence": "Score it simply if the team scores at all; Atlassian's register uses probability times impact.",
       "to": [
         "keeping-a-risk-register"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Step 5 keeps scoring simply if at all, citing Atlassian's probability-times-impact.",
+        "pin": "e8fb264dc29444e8ce8fa2671bda27c2ab98328943c113edac0f122d684d44e3"
+      }
     },
     {
       "sentence": "Then choose a response, weighing its benefit against its cost: reduce it now, prepare a contingent plan that waits for its trigger, avoid, share or retain it, or escalate it if its exposure exceeds tolerance under the team's escalation criteria.",
@@ -192,26 +366,50 @@
         "keeping-a-risk-register",
         "distinguish-immediate-action-from-monitoring",
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Step 5 keeps weighing benefit against cost and every listed response, including escalation when exposure exceeds tolerance under the criteria.",
+        "pin": "69880fdad914a52db755fc0877056ffee7ce3f1be76a84146ec5790e6ef16627"
+      }
     },
     {
       "sentence": "At each planned review, a stage end, a progress review, a regular risk meeting or a fixed interval the team has set, walk every open risk, update its status and exposure, add new risks, escalate those beyond tolerance, and close what no longer applies.",
       "to": [
         "keeping-a-risk-register",
         "risk-review-cadence"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Step 7 keeps walking every open risk at each review the interval sets, updating status and exposure, adding new risks and closing what no longer applies; step 8 escalates beyond-tolerance risks even sooner, and risk-review-cadence names stage ends, progress reviews, status meetings and the team's interval.",
+        "pin": "fead4b611372ef2ed28351d012d631844b1818ff37bb652447965b895a5fd683"
+      }
     },
     {
       "sentence": "When a risk's event happens, close the risk and raise an issue for it, carrying its owner and its contingency plan across.",
       "to": [
         "keeping-a-risk-register"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Step 9 keeps closing the risk and raising an issue, carrying the owner and any contingency plan across.",
+        "pin": "01de3981f1ce5adaf4b2cabcb4cfe2ee0fe904fa590823b1a6ddb013546848b1"
+      }
     },
     {
       "sentence": "A register is only as useful as it is current.",
       "to": [
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps that a register is only as useful as it is current (adding 'and owned').",
+        "pin": "93706f1b6269c8a30931b48fe916f7745a89c4358255063f4b935edbf43a4c4d"
+      }
     },
     {
       "sentence": "The National Audit Office names stale registers and missing ownership among the reasons government risks go unmanaged, and practitioner guidance lists static records, vague or duplicated entries, unclear accountability and over-complex scoring as the common failures.",
@@ -219,304 +417,604 @@
         "rationale",
         "risk-has-single-named-owner",
         "intro"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps NAO's up-to-date and ownership findings and the practitioner failure list (static records, vague or duplicated entries, unclear accountability, over-complex scoring).",
+        "pin": "34ddc5919847249afee1436a7152db3553e4e452cf6804482812d614d5974f2a"
+      }
     },
     {
       "sentence": "A risk with one owner, a clear description and a planned review is one somebody will act on; a risk with none of these is a line in a document.",
       "to": [
         "rationale",
         "risk-has-single-named-owner"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps that one owner, a clear description and a planned review make a risk acted on, and none makes it a line in a document.",
+        "pin": "c74a52d9060141759bf7d22c46055d105c336498d1f7d6d1e64c76873dec0db8"
+      }
     },
     {
       "sentence": "The rules are recommendations, not requirements, because the sources state them that way: ISO 31000 uses \"should\", PRINCE2 \"recommends\" and lists the register's fields under what \"should be recorded\", and the Orange Book and NAO give guidance rather than mandates.",
       "to": [
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps that the rules are recommendations because ISO 31000, PRINCE2, the Orange Book and NAO state them as guidance, with PRINCE2's recommended register fields.",
+        "pin": "f7d2889e15a4afd7fd3ea8a3a507a5a12e0c9900bb522f7b496e1ead038224c3"
+      }
     },
     {
       "sentence": "Several rules rest on PRINCE2 alone, such as the raiser, proximity and status-history fields, and several secondary claims were only partly supported by their quotes on a second check, so none carries more than SHOULD.",
       "to": [
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps the PRINCE2-only rules, the partly supported claims found on a second check, and that no rule carries more than SHOULD (all rules are stated as recommendations).",
+        "pin": "ebe0769e114da4c127aca687a0ca2bff9fe1e406f60a22327b19f6bc107ec2ab"
+      }
     },
     {
       "sentence": "Scoring and keeping the register in a tracker are options: the scoring rule rests on a vendor guide and a training provider's view with no study behind it, and the trackers offer custom types and fields rather than a risk record.",
       "to": [
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps scoring and the tracker as options, for the same reasons.",
+        "pin": "08f6dc06c7473b5645b8038a79c1119326e60788c21ffb5fbd9c5d12470cc017"
+      }
     },
     {
       "sentence": "The Scrum Guide prescribes no register at all and controls risk through short iterations, which is why a team using it may keep a lighter register than PRINCE2 describes.",
       "to": [
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The rationale keeps that the Scrum Guide prescribes no register and controls risk through short iterations, but drops the conclusion that a Scrum team may keep a lighter register than PRINCE2 describes; no rule or part carries it.",
+        "pin": "093c4784dbec8f0fb5c52e9cf6e6246eec85174164ae9f98a589efd374139113"
+      }
     },
     {
       "sentence": "Several questions are the owner's and are left open here: which review cadence the rule names, or whether the team sets its own; which response vocabulary the cookbook adopts, ISO 31000's, PRINCE2's, PMBOK 8's or ROAM's; whether opportunities, positive risks, are in this topic's scope; whether a separate actionee is required beside the owner; and which tracker mapping a small team is recommended.",
       "to": [
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "All five questions are still named in the rationale and each is now answered by a slot or rule, which supersedes leaving them open.",
+        "pin": "0aa441c6afe5e46cd6d6434954837a7225d3880d24bdf7978b1ff7ac393feda2"
+      }
     },
     {
       "sentence": "The research found no study measuring how review cadence or scoring affects register outcomes; the support is standards and practitioner consensus.",
       "to": [
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps that no study measures cadence or scoring effects and that support is standards and practitioner consensus.",
+        "pin": "032cb919eff056b2577f4ad7a8e291efc068a24c26204977c38644b66bc7e531"
+      }
     },
     {
       "sentence": "ISO 31000 and PRINCE2 were read from third-party copies, and PMBOK 8 only through its public errata and a secondary summary.",
       "to": [
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps the third-party copies of ISO 31000 and PRINCE2 and PMBOK 8 read through errata and a secondary summary.",
+        "pin": "e7620637c9f1537b943ffa5a6c79f81ec6ddc69ca5d574cfec39a10e65ea8c10"
+      }
     },
     {
       "sentence": "HM Treasury, *The Orange Book: Management of Risk – Principles and Concepts*: https://www.gov.uk/government/publications/orange-book/the-orange-book-management-of-risk-principles-and-concepts",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References still cite HM Treasury's Orange Book, now by its published PDF.",
+        "pin": "f6d89832067f434caac65adf2346bdb275b0cf40d46dff26981c819a9485653f"
+      }
     },
     {
       "sentence": "Project Management Institute, *PMBOK Guide Eighth Edition errata*: https://www.pmi.org/-/media/pmi/documents/public/pdf/pmbok-standards/pg8-errata---second-printing.pdf",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keep the PMBOK 8 errata at the same URL.",
+        "pin": "94308036bc83d34972869ca024eb8857f7bb71a946a6bc556a2c4aaaec084cad"
+      }
     },
     {
       "sentence": "William Meller, *Inside PMBOK 8: Risk Performance Domain*: https://projectmanagementcompass.substack.com/p/inside-pmbok-8-risk-performance-domain",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keep Meller's Inside PMBOK 8 at the same URL.",
+        "pin": "bade69f95f05bcb7c679712c3abad74824a0b755b5edd9ef209a58dbf33ca41b"
+      }
     },
     {
       "sentence": "Open Practice Library, *ROAM Boards*: https://openpracticelibrary.com/practice/roam-boards/",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keep the Open Practice Library's ROAM Boards at the same URL.",
+        "pin": "0b4eeec6d2a4d5c6d310ad9b1ea32c4adb00baba7e17976115e8f3aa8579e91b"
+      }
     },
     {
       "sentence": "*The Kanban Guide* (2025): https://kanbanguides.org/english/",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keep the Kanban Guide (2025) at the same URL.",
+        "pin": "1b5b9f9256a53f3b597d6ec745c56cda76f57e8498d2e67f342bece6f899f075"
+      }
     },
     {
       "sentence": "Linear, *Initiative and project updates*: https://linear.app/docs/initiative-and-project-updates",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keep the Linear page at the same URL, under its current title.",
+        "pin": "02b94c6c18359ed0e8594016abc04c2de51555e10bd1a914314866171e54b551"
+      }
     },
     {
       "sentence": "Atlassian, *Risk register*: https://www.atlassian.com/work-management/project-management/risk-register",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keep Atlassian's risk register page at the same URL, under its current title.",
+        "pin": "34a17c1562b8f4b24bf08e97705ca5bbf30030243c3709aaf3b762303ab5bf2e"
+      }
     },
     {
       "sentence": "Atlassian, *How to create a RAID log*: https://www.atlassian.com/agile/project-management/raid-log",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keep Atlassian's RAID log page at the same URL, under its current title.",
+        "pin": "39a967f47488bd9c2f8b3c5a955b40b102540e86b1700543e92d7c90268603fb"
+      }
     },
     {
       "sentence": "National Audit Office, *Overcoming challenges to managing risks in government* (2023): https://www.nao.org.uk/wp-content/uploads/2023/12/overcoming-challenges-to-managing-risks-in-government.pdf",
       "to": [
         "references"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keep the NAO 2023 report at the same URL.",
+        "pin": "cce9cdff888ce09c64750d8392359489ac68fde2ff2993bd722d235242cf7975"
+      }
     },
     {
       "sentence": "### Recording a risk",
       "to": [
         "keep-risk-status-history"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The heading grouped the identification and recording rules; keep-risk-status-history does not carry that grouping. The rules part carries it under '### Identifying risks' and '### Describing a risk', and record-risk-when-identified carries recording a risk.",
+        "pin": "5c7bd62216d372cdfe7c7acbf6c0ca9b58bc41568b92b794ead61f674beb471e"
+      }
     },
     {
       "sentence": "**risk-identification-and-attention-flagging**: A team SHOULD identify the risks to its objectives, whether or not their sources are under its control. (claim: iso-identify-risks-whatever-their-source)",
       "to": [
         "identify-risks-from-any-source"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "identify-risks-from-any-source keeps the SHOULD to identify risks to the objectives whether or not their source is under the team's control.",
+        "pin": "e422d1bb73a96a94c5d281eab547e12cdd476b4d5d09886d295a2e345572b323"
+      }
     },
     {
       "sentence": "**surface-new-risks-continually**: A team SHOULD keep looking for new risks and impediments throughout the project, such as at its daily meeting. (claims: scrum-daily-identifies-impediments, pmbok8-monitoring-never-stops)",
       "to": [
         "surface-new-risks-continually"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps the SHOULD to keep looking for new risks and impediments throughout the work, such as at the daily meeting.",
+        "pin": "e15853cd2e05f6f9b494f31aec67c177e60d6955ff16fd7629780784a8d76959"
+      }
     },
     {
       "sentence": "**record-risk-when-identified**: Each risk SHOULD be entered in the register as soon as it is identified, whoever on the project or among its stakeholders raised it. (claim: prince2-capture-risks-when-identified)",
       "to": [
         "record-risk-when-identified"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule is unchanged.",
+        "pin": "2e84b08b22ef527e01a939ada261a11bf87f974eedd182e51f8e4ac1bd9f47b2"
+      }
     },
     {
       "sentence": "**describe-risk-as-cause-event-effect**: Each risk SHOULD be described in terms of its cause, the event that may happen and its effect. (claim: prince2-risk-description-cause-event-effect)",
       "to": [
         "describe-risk-as-cause-event-effect"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule is unchanged.",
+        "pin": "4fda190870531343ff4a87253818c2ef240197abd9b6efbd7d2859f43237a4df"
+      }
     },
     {
       "sentence": "**no-duplicate-risk-entries**: Each risk entry SHOULD be specific and distinct from every other entry, not repeated in slightly different forms. (claim: ilx-vague-or-duplicated-risks)",
       "to": [
         "no-duplicate-risk-entries"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule is unchanged, adding that the register holds no duplicates.",
+        "pin": "d88636aab84b95c41ff0fe71b775973dd797ee71c7fa890b359bac1498273836"
+      }
     },
     {
       "sentence": "**risk-uniquely-identified**: Each risk record SHOULD carry an identifier unique in the register. (claim: prince2-risk-refers-to-product)",
       "to": [
         "risk-uniquely-identified"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule is unchanged.",
+        "pin": "6eabcd8d41572e25783831e7d4eef3acda0d4c4e3e277d70695185a8455933c6"
+      }
     },
     {
       "sentence": "**link-concerns-to-related-elements**: Each risk record SHOULD name the product or business process it concerns. (claims: prince2-risk-refers-to-product, orange-book-register-holds-owners-and-links)",
       "to": [
         "risk-names-what-it-concerns"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "risk-names-what-it-concerns keeps the same SHOULD to name the product or business process.",
+        "pin": "cd284ef5cde32cf816c478eff73ccc98a4e7dde0cc13bd4ca54902f5f633a7aa"
+      }
     },
     {
       "sentence": "**concern-has-status-and-raiser**: Each risk record SHOULD name its author, the person who raised it. (claim: prince2-risk-author-field)",
       "to": [
         "risk-names-its-raiser"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "risk-names-its-raiser keeps the SHOULD to name the person who raised it.",
+        "pin": "b1df01685e51a2e98faec23b04096d6581e51ba8c4ec754d5a66644b62e189dd"
+      }
     },
     {
       "sentence": "**risk-has-active-or-closed-status**: Each risk record SHOULD carry a status that shows whether the risk is active or closed. (claim: prince2-risk-status-field)",
       "to": [
         "risk-has-active-or-closed-status"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule is unchanged, adding when a risk is closed.",
+        "pin": "f5f9fcb910aa4cf33584592b2314482225c6db04abeeabc56573c5011ed732d8"
+      }
     },
     {
       "sentence": "**status-shows-response-progress**: Each risk's status SHOULD show whether its response actions are complete, ongoing or pending. (claims: prince2-status-shows-action-taken, ilx-current-status)",
       "to": [
         "status-shows-response-progress"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule is unchanged.",
+        "pin": "b1b4ef1a8e58d4ad155f3b80db7786fbddb6d80fe8cbd6045433d055e204a1aa"
+      }
     },
     {
       "sentence": "**keep-risk-status-history**: The register SHOULD keep the history of each risk's status. (claim: prince2-register-records-status-and-history)",
       "to": [
         "keep-risk-status-history"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule is unchanged.",
+        "pin": "731bb4eaaf7adb7d48acf5d02e040a5dded3a82ea347e68cf80e14da11de99a9"
+      }
     },
     {
       "sentence": "**record-risk-proximity**: Each risk record SHOULD state how soon its event is expected to happen, such as imminent, within the stage, within the project or beyond it. (claim: prince2-proximity-field)",
       "to": [
         "record-risk-proximity"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule is unchanged, with the same proximity scale.",
+        "pin": "62218897220bf05cce8fe0f8b16686c39c60654d54ab718b6ed130cbc972264b"
+      }
     },
     {
       "sentence": "**risk-has-single-named-owner**: Each risk SHOULD have exactly one named owner, responsible for its management and escalation, a complex risk that spans parts of the organisation or delivery partners included. (claims: prince2-single-risk-owner, roam-single-owner, atlassian-risk-register-components, nao-lack-of-ownership, nao-clarity-of-ownership-complex-risks, ilx-lack-of-accountability, orange-book-first-line-ownership)",
       "to": [
         "risk-has-single-named-owner"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule is unchanged, complex cross-organisation risks included.",
+        "pin": "947aa0fc49611690765abbcc63f57e287716bfdb6878d3c72a670db0004af5ad"
+      }
     },
     {
       "sentence": "**owner-most-capable-of-managing**: A risk's owner SHOULD be the person most capable of managing it. (claim: prince2-owner-and-actionee-agreed)",
       "to": [
         "owner-most-capable-of-managing"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule is unchanged.",
+        "pin": "160c8f4114bbb1b1d8dbd980743f147bd4ceb4c1f784a0269fed36b2135433d6"
+      }
     },
     {
       "sentence": "**no-owner-holds-too-many-risks**: A team SHOULD NOT allocate too many risks to any one person. (claim: prince2-owner-and-actionee-agreed)",
       "to": [
         "no-owner-holds-too-many-risks"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule is unchanged at SHOULD NOT.",
+        "pin": "e37bb6569b5f854eaa518d1b10430cb4b3b5239eee5ca50b5195992e4541e86e"
+      }
     },
     {
       "sentence": "**risk-response-has-an-actionee**: Each risk response SHOULD name its actionee, the person or people who will carry it out. (claims: prince2-risk-actionee, iso-treatment-plan-names-responsible-and-timing, ilx-owner-and-actionee, pmbok8-unassigned-response-is-a-wish)",
       "to": [
         "risk-response-has-an-actionee"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule is unchanged, adding that the actionee may or may not be the owner.",
+        "pin": "e04d2dc31b428c69d60046f79a7266ad56b3269e5fe1faac9df7da74fd8075c7"
+      }
     },
     {
       "sentence": "**no-concern-open-without-review**: Each open risk, a risk that no treatment can sufficiently reduce included, SHOULD be kept under ongoing review and revised as it changes. (claims: iso-untreatable-risk-kept-under-review, orange-book-regularly-reviewed, orange-book-continuous-monitoring, pmbok8-monitoring-never-stops)",
       "to": [
         "no-open-risk-without-review",
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "no-open-risk-without-review keeps ongoing monitoring of every open risk, untreatable ones included, until closed; revision as it changes is required by keep-register-up-to-date, which the complete-review bar requires kept.",
+        "pin": "cc12889b9076608970e412882ccb99863374d1b8ba794cedbe560c77e2e2c34c"
+      }
     },
     {
       "sentence": "**keep-register-up-to-date**: The risk register SHOULD be kept up to date. (claim: nao-registers-up-to-date)",
       "to": [
         "keep-register-up-to-date"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule is stronger: updated when a risk changes, between reviews as well.",
+        "pin": "209f1f5499e8c0fff526194c24f31f31c605eca3a04895d757029757b7f1f154"
+      }
     },
     {
       "sentence": "**risk-review-cadence**: A team SHOULD plan when its risks are formally reviewed, with responsibility for the review clearly defined and the review built into its normal management flow, such as stage boundaries, progress reviews or team reviews. (claims: prince2-risk-timing-set-in-approach, iso-monitoring-planned-with-responsibilities, orange-book-risk-in-normal-management-flow, atlassian-regular-risk-meeting, nao-monthly-review-example, ilx-static-records, kanban-review-active-items-age)",
       "to": [
         "risk-review-cadence"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps formal review at a set interval (the slot is the plan), defined responsibility, and the normal management flow, with the same examples plus status meetings.",
+        "pin": "b0f2bdeaedbd8a211fe50b3682e73f708e8443eca8a6dce2ba19ab073c7acd0f"
+      }
     },
     {
       "sentence": "**check-register-at-each-review**: At each planned review, a team SHOULD check the register for new or revised risks. (claim: prince2-review-register-at-progress-reviews)",
       "to": [
         "check-register-at-each-review"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps checking the register for new or changed risks at each planned review.",
+        "pin": "7b307c796437108c611c935293912a6bb4101abd3501ced0dd498d06a0e40066"
+      }
     },
     {
       "sentence": "**flag-overdue-risk-reviews**: A tracker MAY mark a record that is overdue for its update, so a stale entry is visible. (claim: linear-overdue-updates-flagged)",
       "to": [
         "flag-overdue-risk-reviews"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The MAY rule is unchanged.",
+        "pin": "c1ff105db90c27f0b72ae890ebf8bb31ce0256fa7edca524a47042c84862fb49"
+      }
     },
     {
       "sentence": "### Response and escalation",
       "to": [
         "record-opportunities-as-well-as-threats"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The heading grouped the response and escalation rules; record-opportunities-as-well-as-threats does not carry that grouping. The rules part carries it under '### Response' and '### Escalation'.",
+        "pin": "fc4fdda64d861a848b8ec00d323515915cd35a768a19a1dc0ce9cb0e3e3e50da"
+      }
     },
     {
       "sentence": "**distinguish-immediate-action-from-monitoring**: A team SHOULD evaluate each risk against its agreed risk criteria to decide whether it needs definite action now or is watched, with any plan for a watched risk prepared now and carried out only if its trigger condition occurs. (claims: iso-evaluation-decides-action, prince2-reduce-is-action-now, prince2-contingent-plans-wait, pmbok8-contingent-responses-on-trigger)",
       "to": [
         "distinguish-immediate-action-from-monitoring"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule is unchanged.",
+        "pin": "6ce832e9f6595ee009607a1d600275cb04da899ced46f75c1bee03ccd03f77ae"
+      }
     },
     {
       "sentence": "**risk-response-triage**: A team SHOULD choose each risk's response from a defined set of response options, such as avoiding, reducing, sharing or retaining the risk, preparing a contingent plan, or escalating it. (claims: iso-treatment-options, prince2-reduce-is-action-now, prince2-contingent-plans-wait, pmbok8-threat-responses-include-escalation, roam-four-categories)",
       "to": [
         "response-from-team-vocabulary",
         "distinguish-immediate-action-from-monitoring"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "response-from-team-vocabulary keeps choosing from a defined set of options with the same examples, now the risk-response-vocabulary slot.",
+        "pin": "916638f3e75c4df28fa0def250eef4c03a4abd40906fc9010828c1cad6d22eb2"
+      }
     },
     {
       "sentence": "**weigh-response-cost-against-benefit**: A team SHOULD choose a risk's response by weighing what it gains toward the objectives against its cost, effort and disadvantages. (claim: iso-select-treatment-by-cost-benefit)",
       "to": [
         "weigh-response-cost-against-benefit"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule is unchanged.",
+        "pin": "eb75aa594bcea174f9e22d81d67743402c4a4965bfdfdccfd653c894c413ef19"
+      }
     },
     {
       "sentence": "**agree-escalation-criteria**: A team SHOULD agree clear criteria for when a risk is escalated. (claims: orange-book-timely-escalation, nao-escalation-criteria-immediate-action)",
       "to": [
         "agree-escalation-criteria"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps agreeing clear escalation criteria, adding triggers and 'in advance'.",
+        "pin": "8560d293dcb063d52489705fc661837a864e91a4d7668ecbe09450d4836489a6"
+      }
     },
     {
       "sentence": "**escalate-risks-beyond-tolerance**: A risk whose exposure exceeds or threatens the agreed tolerance SHOULD be escalated in good time rather than accepted. (claims: orange-book-timely-escalation, nao-escalation-criteria-immediate-action, prince2-escalate-when-tolerance-threatened, prince2-accept-not-beyond-tolerance, nao-monthly-review-example)",
       "to": [
         "escalate-risks-beyond-tolerance"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The rule keeps escalation rather than acceptance beyond the team's threshold but drops 'in good time'. escalate-early-without-blame (escalate as early as it can) and keeping-a-risk-register step 8 carry the timing.",
+        "pin": "9963cfc72f477da0529012696602293ee09cd89fbd05caf742ac2144372cb656"
+      }
     },
     {
       "sentence": "**risk-becomes-issue-when-it-happens**: A risk whose event has happened SHOULD be closed in the risk register and raised as an issue, which needs management action now. (claims: prince2-issue-is-event-that-happened, atlassian-raid-issues-need-immediate-attention, pmbok8-issue-already-happened, orange-book-contingency-if-risks-crystallise, prince2-risk-status-field)",
       "to": [
         "risk-becomes-issue-when-it-happens"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule is unchanged.",
+        "pin": "61b953e8df24648baf0ec934e1a33133db40b47337ffc1be305960748e027c78"
+      }
     },
     {
       "sentence": "**keep-risk-scoring-simple**: A team MAY score each risk simply, as its probability multiplied by its impact, rather than with a scoring model that needs excessive interpretation. (claims: atlassian-probability-times-impact, ilx-overly-complex-scoring)",
       "to": [
         "keep-risk-scoring-simple"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The MAY rule is unchanged.",
+        "pin": "705e332cd794e44258c5d186202fa51255ac6460b00eba233012c1f1b0b0a45e"
+      }
     },
     {
       "sentence": "**track-risks-in-the-team-tracker**: A team MAY keep its risk register in the tracker it already works in, as a custom issue type with structured fields such as impact or priority, or as part of an integrated log of risks, actions, decisions, assumptions and issues. (claims: prince2-register-formats, github-custom-issue-types, github-custom-issue-fields, iso-record-and-report-outcomes)",
       "to": [
         "track-risks-in-the-team-tracker"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The MAY rule is unchanged, adding work types.",
+        "pin": "399c10ac516fa71cad3ec9ff6b4d6a8af79ad1fcb76deec662c4e85b1fea11b9"
+      }
     },
     {
       "sentence": "**flag-project-at-risk**: A team MAY mark a project its risks threaten with a health indicator such as on track, at risk or off track. (claim: linear-health-at-risk)",
       "to": [
         "flag-project-at-risk"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The MAY rule is unchanged, naming Linear's indicator.",
+        "pin": "da6e305f6db5dfc721b9d7c6a39890aab8e5c40bcf1e54f3a873c5b75d098d72"
+      }
     },
     {
       "sentence": "Checks that the team looks for risks beyond its own control and keeps surfacing new ones, and that every known risk is in the register, entered as soon as it was seen.",
@@ -524,14 +1022,26 @@
         "a-complete-review-must-establish",
         "surface-new-risks-continually",
         "record-risk-when-identified"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The complete-review bar requires identify-risks-from-any-source kept, and the two named rules require continual surfacing and entry as soon as seen.",
+        "pin": "f51285982b8114aa04a3f0a1343450ad2eadfa9588331e24d3405ef839ada8a7"
+      }
     },
     {
       "sentence": "Checks that each entry has its own identifier, a cause, event and effect description distinct from every other entry, the product it concerns, its raiser, a status that shows whether it is active or closed and how far its response has got, a kept status history and its proximity.",
       "to": [
         "a-complete-review-must-establish",
         "keeping-a-risk-register"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The complete-review bar requires every named field rule kept, and the register walk-through records each field.",
+        "pin": "3c269f6db952f61c3750b7763cc4f5af1027cdd427b3a815e623a751666f5fd6"
+      }
     },
     {
       "sentence": "Checks that each risk has one named owner who is the person most capable of managing it, that no one holds too many risks, and that each response names its actionee.",
@@ -539,14 +1049,26 @@
         "risk-response-has-an-actionee",
         "no-owner-holds-too-many-risks",
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The targets keep the load and actionee checks but not that each risk has one named owner who is the person most capable of managing it (rationale only says 'one owner' as an argument). risk-has-single-named-owner, owner-most-capable-of-managing, the build and complete-review bars, and the reviewer part's Ownership bullet carry it.",
+        "pin": "ba1540b6c9417e2d8cb72aa909520fd799555a5f2ff9a6c334900bca140d7329"
+      }
     },
     {
       "sentence": "Checks that each risk was evaluated to act now or watch, that its response was chosen from the team's options by weighing cost against benefit, that escalation criteria exist, and that no risk beyond tolerance was accepted instead of escalated.",
       "to": [
         "a-complete-review-must-establish",
         "keeping-a-risk-register"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The complete-review bar requires the evaluate, vocabulary, cost-benefit, criteria and tolerance rules kept, and step 5 restates them.",
+        "pin": "8dbf48fb31e834479c88e8312efe84e54a11ff109f8b982e1e6778f257f57643"
+      }
     },
     {
       "sentence": "Checks that the team has a planned review cadence with a named responsibility, that the register is checked for new or revised risks at each review, that no open risk has gone unreviewed and the register is current, and that a risk whose event happened was closed and raised as an issue.",
@@ -554,14 +1076,26 @@
         "a-complete-review-must-establish",
         "check-register-at-each-review",
         "risk-becomes-issue-when-it-happens"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The complete-review bar requires the cadence, register-check, review, up-to-date and issue rules kept.",
+        "pin": "69f130e876adaac3f9db079239b5fb7af61837a213127fb8647c58158d3a81ae"
+      }
     },
     {
       "sentence": "Notes whether the team scores risks simply, keeps the register in its tracker, and flags project health or overdue updates.",
       "to": [
         "a-complete-review-must-establish",
         "keeping-a-risk-register"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The complete-review bar notes each MAY rule (scoring, tracker, project health, overdue flag) where used.",
+        "pin": "5dd876e9735ac38248d4fc237e12c2593c940c0346d2fb5d216d65740c4d14f9"
+      }
     }
   ],
   "obsolete": []
