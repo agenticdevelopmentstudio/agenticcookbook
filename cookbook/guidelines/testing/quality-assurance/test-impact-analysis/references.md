@@ -2,11 +2,11 @@
 This section is informative; every reference below is informative, and none is normative.
 
 - Microsoft, *Test Impact Analysis* (Azure Pipelines): https://learn.microsoft.com/en-us/azure/devops/pipelines/test/test-impact-analysis
-- AWS, *Balance developer feedback and test coverage using advanced test selection* (Well-Architected DevOps Guidance): https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/qa.ft.4-balance-developer-feedback-and-test-coverage-using-advanced-test-selection.html
-- Nx, *Affected*: https://nx.dev/docs/features/ci-features/affected
+- AWS, *Balance developer feedback and test coverage using advanced test selection* (DevOps Guidance QA.FT.4): https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/qa.ft.4-balance-developer-feedback-and-test-coverage-using-advanced-test-selection.html
+- Nx, *Run only tasks affected by a PR*: https://nx.dev/docs/features/ci-features/affected
 - Turborepo, *run* reference: https://turborepo.dev/docs/reference/run
 - Bazel, *Query language*: https://bazel.build/query/language
-- target-determinator: https://github.com/bazel-contrib/target-determinator
+- Target Determinator: https://github.com/bazel-contrib/target-determinator
 - bazel-diff: https://github.com/Tinder/bazel-diff
 - Pants, *Advanced target selection*: https://www.pantsbuild.org/stable/docs/using-pants/advanced-target-selection
 - Develocity, *Predictive Test Selection*: https://docs.develocity.ai/predictive-test-selection/
