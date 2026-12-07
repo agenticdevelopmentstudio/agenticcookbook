@@ -1,6 +1,6 @@
-You are reviewing a cookbook guideline you did not write. Today is 2026-12-06.
-Do not edit any file except the one you are told to write, and run no
-background work: reply only once review.md is complete.
+You are re-reviewing a cookbook guideline you did not write. Today is
+2026-12-06. Do not edit any file except the one you are told to write, and run
+no background work: reply only once review.md is complete.
 
 The guideline: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/cookbook/guidelines/testing/quality-assurance/exploratory-testing-charters/ (artifact.json and one .md per part).
 Its research: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/cookbook/guidelines/testing/quality-assurance/exploratory-testing-charters/research/research.json and research.md.
@@ -8,13 +8,15 @@ The second check: /Users/mfullerton/Development/projects/myagenticteams/teamtest
 The owner list: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/testing/quality-assurance/topics/exploratory-testing-charters/owner-list.md.
 What the rules settled: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/testing/quality-assurance/topics/exploratory-testing-charters/routing.md; renames and merges:
 /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/testing/quality-assurance/topics/exploratory-testing-charters/renames.json (absent when there are none).
-The write brief the author worked from: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/testing/quality-assurance/topics/exploratory-testing-charters/write-brief.md.
+The earlier reviews: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/testing/quality-assurance/topics/exploratory-testing-charters/review-1.md
+The author's disputes: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/testing/quality-assurance/topics/exploratory-testing-charters/disputes.md (absent when there are none).
+What changed this round: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/testing/quality-assurance/topics/exploratory-testing-charters/diff-2.md (the diff from the previous draft).
 
 Run cookr exactly as `/Users/mfullerton/.cache/grow-cookbook/cookr-venv/bin/python -P /Users/mfullerton/.local/bin/cookr -p /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook <command>`: for example
-`/Users/mfullerton/.cache/grow-cookbook/cookr-venv/bin/python -P /Users/mfullerton/.local/bin/cookr -p /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook roles check cookbook/guidelines/testing/quality-assurance/exploratory-testing-charters`, or `/Users/mfullerton/.cache/grow-cookbook/cookr-venv/bin/python -P /Users/mfullerton/.local/bin/cookr -p /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook compile cookbook/guidelines/testing/quality-assurance/exploratory-testing-charters` to read
-the guideline as one doc (delete the doc afterwards).
+`/Users/mfullerton/.cache/grow-cookbook/cookr-venv/bin/python -P /Users/mfullerton/.local/bin/cookr -p /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook roles check cookbook/guidelines/testing/quality-assurance/exploratory-testing-charters`.
 
-This is round 1 of at most 3: a full review.
+This is round 2 of at most 3: a scoped re-review, not a
+fresh one.
 
 Review criteria. Stage 4 reviews against exactly these, and the author writes to them:
 
@@ -60,26 +62,42 @@ Review criteria. Stage 4 reviews against exactly these, and the author writes to
    sibling, and the orchestrator routes it there; it is not this topic's to
    fix.
 
-A finding names every instance of its class, not one example: when one rule's
-MUST outruns its claims, check every rule for the same and list them all in
-that one finding. A rule returned to its team (left out) and the choice on a
-real split are never findings (criteria 5); an unmerged overlap and a merge
-above the lower strength are.
+The findings still open, to rule on:
+- R1.1: `rules.md`, rule `finding-gives-steps-to-reproduce`: the rule cites `bp-rst-steps-if-not-obvious` ("A report gives steps to reproduce when they are not obvious") but requires steps from every finding with no condition, so it does not follow from that claim at the strength it states. The routing names this claim for the replacement of the contradicted `anomaly-carries-all-four-parts`, and research.md gives "steps only if those steps are not obvious" as one reason that rule was contradicted. Its sibling rules keep their carve-outs: `finding-states-its-oracle` has "unless the problem is obvious" and `report-anomaly-where-what-expected-repeatable` has "except where that expectation is common knowledge". This is the only rule that drops the condition of a claim it cites. The matching lines repeat the unconditional wording: the `a-build-must-establish.md` line for `finding-gives-steps-to-reproduce`, step 8 of `running-a-chartered-session.md` ("the steps and data"), and the `what-a-reviewer-looks-for.md` Findings bullet ("steps too thin for someone else to reproduce"). Fix: add the carve-out to the rule, for example "A finding SHOULD give the steps that led to the problem, unless they are obvious, each described …", and carry the same condition into the build-bar line and step 8. The other way to fix it is to remove `bp-rst-steps-if-not-obvious` from the rule's citation.
+
+1. Rule on every open finding above, in `## Rulings`, one line each:
+   `- <id>: fixed|disputed-accepted|routed|open — <reason>`.
+   - `fixed`: the change resolves it.
+   - `disputed-accepted`: the author disputed it in disputes.md and is
+     right. A dispute you reject is `open`, with why.
+   - `routed`: the finding belongs to a named sibling topic and was recorded
+     in that sibling's write-brief.md if it has not passed stage 4, or in its
+     integrate.md if it has. Name the sibling in the reason.
+   - `open`: it still stands.
+2. Raise a new finding only on text the diff shows changed this round, or for
+   a factual error against a cited claim (name the claim). Nothing else is
+   reviewed again.
+3. Never ask to reverse a fix an earlier round asked for unless you cite the
+   claim that makes that fix wrong.
+A new finding names every instance of its class in the changed text. A rule
+returned to its team (left out) and the choice on a real split are never
+findings (criteria 5); an unmerged overlap and a merge above the lower
+strength are.
 
 Then run the /lint-artifact skill on /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/cookbook/guidelines/testing/quality-assurance/exploratory-testing-charters, telling it to run cookr as
 above, and include its result. A lint WARN is not an error.
 
 Write /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/testing/quality-assurance/topics/exploratory-testing-charters/review.md:
 - `# Review: exploratory-testing-charters`
-- `## Findings`: findings only, one top-level `- ` bullet each: the file, the
-  rule or line, what is wrong (every instance), and the fix. Write `none` if
-  there are none.
-- `## Checked`: what you checked and found right, one bullet each. Positive
-  notes never go under Findings.
+- `## Findings`: new findings only, one top-level `- ` bullet each: the file,
+  the rule or line, what is wrong (every instance), and the fix. Write `none`
+  if there are none.
+- `## Checked`: what you checked and found right, one bullet each.
+- `## Rulings`: one line per open finding, as above.
 - `## Lint`: the /lint-artifact result, then, as the section's last line,
   exactly `lint: clean` (no lint error) or `lint: fail <n>` (n lint errors).
   A script reads only that line; without it the round counts as a lint
   failure.
 - last, a line of its own, exactly `verdict: pass` or `verdict: fail`.
-  `fail` when any finding or lint error stands.
+  `fail` when a new finding, a ruling of `open`, or a lint error stands.
 Reply with the verdict line only.

@@ -25,7 +25,7 @@
 - `off-charter-ideas-become-new-charters`: each tempting off-charter area and each idea for further testing is noted as a later charter.
 - `finding-has-summary-title`: each finding has a short summary title.
 - `report-anomaly-where-what-expected-repeatable`: each finding records where it was seen, what was observed, how repeatable it was, and what was expected unless that is common knowledge.
-- `finding-gives-steps-to-reproduce`: each finding gives steps detailed enough for someone else to reproduce it, with any logs, screenshots or recordings.
+- `finding-gives-steps-to-reproduce`: each finding whose steps are not obvious gives steps detailed enough for someone else to reproduce it, with any logs, screenshots or recordings.
 - `finding-records-environment`: each finding identifies the test object, its version and its environment.
 - `repeatability-states-retry`: each finding states whether reproduction was tried and with what steps.
 - `occasional-finding-carries-more-information`: each occasional finding carries information beyond its steps, such as other sightings.
