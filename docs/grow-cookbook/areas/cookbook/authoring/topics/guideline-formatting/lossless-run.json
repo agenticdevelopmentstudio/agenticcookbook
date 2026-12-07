@@ -1,0 +1,2690 @@
+{
+  "folder": "cookbook/guidelines/cookbook/authoring/guideline-formatting",
+  "base": "b37bf7e88b235f11a88fdb7b91718061e31b00bd",
+  "draft": false,
+  "copies": [],
+  "checked": 300,
+  "missing": [],
+  "failures": [
+    {
+      "sentence": "`gf-research-folder`: `research/research.json` and `research/research.md` are present in the documented shape, and every cited claim is named by a verdict.",
+      "follows": "gf-research-folder",
+      "reason": "judged fail by independent judge (opus): 'Every cited claim is named by a verdict' is beyond the gf-research-folder prior, which names only the research files and their shape; no part carries the verdict requirement.",
+      "routed": {
+        "gf-research-folder": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "'Every cited claim is named by a verdict' is beyond the gf-research-folder prior, which names only the research files and their shape; no part carries the verdict requirement.",
+        "pin": "74027cdc63fe71d0e469747b0a0af4bdf4ae18b2b8c08e85bce358712c90b6a2"
+      }
+    },
+    {
+      "sentence": "Every MUST rule is kept, with no exception: `gf-frontmatter-complete`, `no-domain-field`, `gf-type-field`, `gf-title-heading`, `gf-summary-statement`, `gf-structured-guidance`, `gf-rfc-keywords`, `keywords-impose-no-method`, `gf-named-rules`, `gf-roled-parts`, `conv-roled-artifact-complete`, `conv-role-values`, `conv-no-roles-under-reviewing`, `conv-four-skills`, `conv-skill-names`, `conv-legacy-keeps-working`, `gf-research-folder`, `gf-rule-cites-research`, `gf-change-history`, `released-versions-immutable`",
+      "follows": [
+        "gf-frontmatter-complete",
+        "no-domain-field",
+        "gf-type-field",
+        "gf-title-heading",
+        "gf-rfc-keywords",
+        "gf-named-rules",
+        "gf-roled-parts",
+        "conv-roled-artifact-complete",
+        "conv-role-values",
+        "conv-no-roles-under-reviewing",
+        "conv-four-skills",
+        "conv-skill-names",
+        "conv-legacy-keeps-working",
+        "gf-research-folder",
+        "gf-rule-cites-research",
+        "gf-change-history"
+      ],
+      "reason": "judged fail by independent judge (opus): Names gf-summary-statement, gf-structured-guidance, keywords-impose-no-method and released-versions-immutable as MUST rules, none of them followed; the review bar's MUST line carries three, while gf-structured-guidance is carried only at SHOULD (gf-structured-guidance rule and the review bar's SHOULD line).",
+      "routed": {
+        "conv-four-skills": "returned",
+        "conv-legacy-keeps-working": "returned",
+        "conv-no-roles-under-reviewing": "returned",
+        "conv-role-values": "replaced",
+        "conv-roled-artifact-complete": "returned",
+        "conv-skill-names": "returned",
+        "gf-change-history": "returned",
+        "gf-frontmatter-complete": "returned",
+        "gf-named-rules": "replaced",
+        "gf-research-folder": "returned",
+        "gf-rfc-keywords": "replaced",
+        "gf-roled-parts": "replaced",
+        "gf-rule-cites-research": "replaced",
+        "gf-title-heading": "replaced",
+        "gf-type-field": "returned",
+        "no-domain-field": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Names gf-summary-statement, gf-structured-guidance, keywords-impose-no-method and released-versions-immutable as MUST rules, none of them followed; the review bar's MUST line carries three, while gf-structured-guidance is carried only at SHOULD (gf-structured-guidance rule and the review bar's SHOULD line).",
+        "pin": "03395c68c845844c0c766de6a2ed01dfd420fbb6ba3861fc9d81f5ffa58fd311"
+      }
+    },
+    {
+      "sentence": "Every SHOULD rule is kept, or the review says why not: `single-h1`, `no-skipped-heading-levels`, `summary-complete-in-itself`, `summary-leads-with-most-important`, `conformance-and-scope-statement`, `guideline-defines-scope`, `scope-holds-no-requirements`, `guidance-in-discrete-components`, `list-items-share-one-structure`, `keep-rule-lists-short`, `key-rules-identifiable`, `normative-keywords-only-where-required`, `conv-named-rules`, `one-requirement-per-rule`, `rule-specific-and-unambiguous`, `rules-are-verifiable`, `rule-in-standardized-form`, `rule-states-when-it-applies`, `rule-has-rationale`, `conv-rationale-to-references`, `stable-rule-identifiers`, `no-positional-rule-identifiers`, `conv-roled-parts`, `informative-part-says-so`, `mark-normative-and-informative`, `informative-text-not-normative-sounding`, `examples-are-non-normative`, `references-marked-normative-or-informative`, `conv-research-cited`, `conv-one-source-per-topic`, `link-instead-of-repeating`, `change-history-entry-per-version`, `change-history-explains-changes`, `change-history-dates-each-version`, `change-history-newest-first`, `change-history-not-commit-log`, `gf-triggers-field`, `check-guidelines-automatically`",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The base SHOULD list includes gf-triggers-field, which the current review bar's SHOULD line drops; no rule or part carries a triggers requirement (the intro only says cookr checks the `triggers` field per guide/introduction/conventions.md, at no requirement level).",
+        "pin": "2a930864002031e6712da8f512e63724e97d1fc9a66b3d1d1e6208209204cfd8"
+      },
+      "reason": "judged fail by independent judge (opus): The base SHOULD list includes gf-triggers-field, which the current review bar's SHOULD line drops; no rule or part carries a triggers requirement (the intro only says cookr checks the `triggers` field per guide/introduction/conventions.md, at no requirement level)."
+    },
+    {
+      "sentence": "The build bar has exactly one line per named rule and no other line naming anything.",
+      "follows": "gf-roled-parts",
+      "reason": "judged fail by independent judge (opus): 'Exactly one line per named rule and no other line naming anything' is beyond the gf-roled-parts prior, which holds only the role list; how-to-keep-the-rules carries 'one line per rule' informatively and no part carries 'no other line'.",
+      "routed": {
+        "gf-roled-parts": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "'Exactly one line per named rule and no other line naming anything' is beyond the gf-roled-parts prior, which holds only the role list; how-to-keep-the-rules carries 'one line per rule' informatively and no part carries 'no other line'.",
+        "pin": "ceb3b2a7657b499f0ef9f163b1a286668374dde6511a88a65293b4cf61d692f5"
+      }
+    },
+    {
+      "sentence": "Set `triggers` to names from `guide/introduction/trigger-guide.md`, or `[]` when none fits.",
+      "follows": "gf-triggers-field",
+      "reason": "judged fail by independent judge (opus): 'Or [] when none fits' changes the prior's condition (an empty list only when not yet classified); no rule or part carries it.",
+      "routed": {
+        "gf-triggers-field": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "'Or [] when none fits' changes the prior's condition (an empty list only when not yet classified); no rule or part carries it.",
+        "pin": "411143fc130a73bd400c41c2baf9c93127c8d04d1a271d94db9b8ecd0fcc0ebc"
+      }
+    },
+    {
+      "sentence": "Every id is a claim in `research/research.json` that some verdict names.",
+      "follows": [
+        "gf-rule-cites-research",
+        "gf-research-folder"
+      ],
+      "reason": "judged fail by independent judge (opus): 'That some verdict names' is beyond the gf-rule-cites-research and gf-research-folder priors; no part carries a verdict requirement.",
+      "routed": {
+        "gf-research-folder": "returned",
+        "gf-rule-cites-research": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "'That some verdict names' is beyond the gf-rule-cites-research and gf-research-folder priors; no part carries a verdict requirement.",
+        "pin": "00445ab347aa65288203ee8fd40980159324762a51fbf2aa5f01669397783794"
+      }
+    },
+    {
+      "sentence": "**Write the build bar from the rules.** It has exactly one line per named rule, `` - `rule-name`: \u2026 ``, and no line naming anything else.",
+      "follows": "gf-roled-parts",
+      "reason": "judged fail by independent judge (opus): 'Exactly one line per named rule and no line naming anything else' is beyond the gf-roled-parts prior; how-to-keep-the-rules carries 'one line per rule' and no part carries 'no line naming anything else'.",
+      "routed": {
+        "gf-roled-parts": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "'Exactly one line per named rule and no line naming anything else' is beyond the gf-roled-parts prior; how-to-keep-the-rules carries 'one line per rule' and no part carries 'no line naming anything else'.",
+        "pin": "747e744364a336aaab9f76e540d921a5fa39381ee9cdab3230af0c0c3a43affe"
+      }
+    },
+    {
+      "sentence": "**Record each version.** `cookr bump <folder> --summary \"...\"` writes the version, the `modified` date and a row of the change history table, with the date and a summary a reader can follow.",
+      "follows": "gf-change-history",
+      "reason": "judged fail by independent judge (opus): cookr bump writing the version and the modified date, and 'a summary a reader can follow', are beyond the gf-change-history prior; how-to-keep-the-rules 'Record each version' and change-history-explains-changes carry them.",
+      "routed": {
+        "gf-change-history": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "cookr bump writing the version and the modified date, and 'a summary a reader can follow', are beyond the gf-change-history prior; how-to-keep-the-rules 'Record each version' and change-history-explains-changes carry them.",
+        "pin": "92edcfc5c20b1334a81bfb5bfac1f32662107571891da7798b5c7c0ace07fa76"
+      }
+    },
+    {
+      "sentence": "A cookbook guideline carries complete frontmatter with `type: guideline`, opens with a summary statement under an H1 that matches its title, states each requirement as a named rule with an RFC 2119 keyword that ends by citing the research claims it stands on, and ends with a change history.",
+      "follows": [
+        "gf-frontmatter-complete",
+        "gf-type-field",
+        "gf-title-heading",
+        "gf-named-rules",
+        "gf-rfc-keywords",
+        "gf-rule-cites-research",
+        "gf-change-history"
+      ],
+      "reason": "judged fail by independent judge (opus): The summary statement under the H1 is gf-summary-statement, which this entry does not follow; the intro and gf-summary-statement carry it.",
+      "routed": {
+        "gf-change-history": "returned",
+        "gf-frontmatter-complete": "returned",
+        "gf-named-rules": "replaced",
+        "gf-rfc-keywords": "replaced",
+        "gf-rule-cites-research": "replaced",
+        "gf-title-heading": "replaced",
+        "gf-type-field": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The summary statement under the H1 is gf-summary-statement, which this entry does not follow; the intro and gf-summary-statement carry it.",
+        "pin": "0f5e3b0560d4e776978acc2cfd925012b2254c5b02765e6350c97865e442d7c9"
+      }
+    },
+    {
+      "sentence": "A roled guideline gives every part but the intro and the history a role, and a guideline not listed in `cookbook/research-exempt.json` keeps the research it was written from in its folder.",
+      "follows": [
+        "gf-roled-parts",
+        "gf-research-folder"
+      ],
+      "reason": "judged fail by independent judge (opus): The cookbook/research-exempt.json exception is beyond the gf-roled-parts and gf-research-folder priors (their first paragraphs only); no rule or part carries it.",
+      "routed": {
+        "gf-research-folder": "returned",
+        "gf-roled-parts": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The cookbook/research-exempt.json exception is beyond the gf-roled-parts and gf-research-folder priors (their first paragraphs only); no rule or part carries it.",
+        "pin": "e23455943ffca5dec312b1dd53eea65744cc7c74200cf94e1d95041cb4007f8e"
+      }
+    },
+    {
+      "sentence": "**The summary comes first and stands alone.** RFC 7322 requires every RFC to have an abstract, complete in itself, and Microsoft's style guide leads with what is most important, since the first screen is what is most likely to be read.",
+      "to": [
+        "rationale",
+        "summary-leads-with-most-important"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The reason 'since the first screen is what is most likely to be read' is lost: the rationale and summary-leads-with-most-important keep only that Microsoft leads with what matters most, and no part carries it.",
+        "pin": "5ec47ccf831d03cc4c17e148b6f2ef9baa3bc81893d0a053d0b072c3a577f571"
+      },
+      "reason": "judged fail by independent judge (opus): The reason 'since the first screen is what is most likely to be read' is lost: the rationale and summary-leads-with-most-important keep only that Microsoft leads with what matters most, and no part carries it."
+    },
+    {
+      "sentence": "**A rule is worded so compliance can be judged, and says what it asks and when.** NASA's checklist asks whether the system can be tested, demonstrated, inspected or analysed against each requirement; the IOM's standard for trustworthy guidelines asks that strong recommendations be worded so compliance can be evaluated, in a standardized form that states precisely the action and the circumstances in which it applies; the W3C QA Framework describes test assertions as measurable or testable statements; and WCAG provides testable success criteria for each guideline.",
+      "to": [
+        "rationale",
+        "test-assertion-per-rule",
+        "rules-are-verifiable"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The WCAG clause (WCAG provides testable success criteria for each guideline) is not carried by rationale, test-assertion-per-rule, rules-are-verifiable or any other part; the NASA, IOM and W3C test-assertion halves are carried by the Writing each rule rationale.",
+        "pin": "1fb709c90fd163dec432c7da1f93d8d981c3e0c210139e562f3739d6257d7f2c"
+      },
+      "reason": "judged fail by independent judge (opus): The WCAG clause (WCAG provides testable success criteria for each guideline) is not carried by rationale, test-assertion-per-rule, rules-are-verifiable or any other part; the NASA, IOM and W3C test-assertion halves are carried by the Writing each rule rationale."
+    },
+    {
+      "sentence": "**gf-structured-guidance**: The guideline MUST write its requirements in one consistent style that tells them apart from the rest of its text. (claim: w3c-qa-consistent-requirement-style)",
+      "dropped": "its MUST level is refuted by the merge with key-rules-identifiable: agree-key-recommendations-identifiable (a rating) and w3c-stick-to-style (advice) cover the same practice at SHOULD, the lowest strength among them; the practice is carried at SHOULD by gf-structured-guidance",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The evidence does not refute MUST: w3c-consistent-requirement-style says the W3C QA Framework requires a consistent requirement style, and the reason rests on a merge decision, not a claim against it; gf-structured-guidance and the review bar carry the practice only at SHOULD.",
+        "pin": "9dfdf6ee2da26b17ccff7076caa866a87bcedac39741b4e078c9b43b0909855a"
+      },
+      "reason": "judged fail by independent judge (opus): The evidence does not refute MUST: w3c-consistent-requirement-style says the W3C QA Framework requires a consistent requirement style, and the reason rests on a merge decision, not a claim against it; gf-structured-guidance and the review bar carry the practice only at SHOULD."
+    },
+    {
+      "sentence": "| none (`intro`) | the summary statement | every skill |",
+      "follows": "gf-roled-parts",
+      "reason": "judged fail by independent judge (opus): The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list. Its 'the summary statement' is carried by the intro and gf-summary-statement.",
+      "routed": {
+        "gf-roled-parts": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list. Its 'the summary statement' is carried by the intro and gf-summary-statement.",
+        "pin": "ba84adf260518669d8abde7daa3d144463962bb350029289dd7447369b2a65a9"
+      }
+    },
+    {
+      "sentence": "| `rules` | the named rules | builder, reviewer |",
+      "follows": "gf-roled-parts",
+      "reason": "judged fail by independent judge (opus): The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list.",
+      "routed": {
+        "gf-roled-parts": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list.",
+        "pin": "7db5692cf8fff9e564632a02f3218d80dea7c741009ae19d673199de22e62e67"
+      }
+    },
+    {
+      "sentence": "| `how-to`, `examples` | how to keep the rules | builder |",
+      "follows": "gf-roled-parts",
+      "reason": "judged fail by independent judge (opus): The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list.",
+      "routed": {
+        "gf-roled-parts": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list.",
+        "pin": "52560524cfb10e3ed564210f00a45723cb190e5bc8c712261630c1b8a8f99600"
+      }
+    },
+    {
+      "sentence": "| `review-focus` | what a reviewer looks for | reviewer |",
+      "follows": "gf-roled-parts",
+      "reason": "judged fail by independent judge (opus): The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list.",
+      "routed": {
+        "gf-roled-parts": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list.",
+        "pin": "4576860101cb7729f81af1eacf51d782e9682b09af9515a7a338c849ecf9202c"
+      }
+    },
+    {
+      "sentence": "| `review-bar` | what a complete review must establish | review-verifier |",
+      "follows": "gf-roled-parts",
+      "reason": "judged fail by independent judge (opus): The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list.",
+      "routed": {
+        "gf-roled-parts": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list.",
+        "pin": "64ef0d6b39e0544bdff7cdc0e7e3bf795671e90dca3bdb40060921b1fc56f920"
+      }
+    },
+    {
+      "sentence": "| `build-bar` | what a complete build must establish: exactly one line per named rule, `` - `rule-name`: \u2026 ``, and no line naming anything else | build-verifier |",
+      "follows": "gf-roled-parts",
+      "reason": "judged fail by independent judge (opus): The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list. Its 'exactly one line per named rule and no line naming anything else' is beyond every prior; how-to-keep-the-rules carries only 'one line per rule'.",
+      "routed": {
+        "gf-roled-parts": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list. Its 'exactly one line per named rule and no line naming anything else' is beyond every prior; how-to-keep-the-rules carries only 'one line per rule'.",
+        "pin": "7243d03054066c89412f85216fd2583dfe7ac82fd836227337dc320d3d4b8158"
+      }
+    },
+    {
+      "sentence": "| `rationale`, `references` | why, and the sources | each skill's references |",
+      "follows": "gf-roled-parts",
+      "reason": "judged fail by independent judge (opus): The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list. 'Each skill's references' adds content no prior carries.",
+      "routed": {
+        "gf-roled-parts": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list. 'Each skill's references' adds content no prior carries.",
+        "pin": "89490ebd14e2638a4a9508ac53f66d1bcb404bdacc19ef3c30fbea17b5b334e7"
+      }
+    },
+    {
+      "sentence": "| none (`history`) | the change history | none |",
+      "follows": "gf-roled-parts",
+      "reason": "judged fail by independent judge (opus): The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list.",
+      "routed": {
+        "gf-roled-parts": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list.",
+        "pin": "f0c7e10720408afdd895ebd18703a1f46a9077fad40519201ec21a277fcdf214"
+      }
+    },
+    {
+      "sentence": "Each claim in `research.json`'s `claims` list is the per-claim record: `id` (kebab-case, unique), `question` (`best-practices`, `known-solutions`, `platform-guidelines` or `experts-view`), `claim`, `citations` (each with `title`, `author`, `publisher`, `date`, `url`, `accessed`), `source_type`, `quote`, `generated_by`, `query`, `trust` (`{\"score\": 0-100, \"basis\"}`) and `independence` (`multi-independent`, `single` or `uncorroborated`).",
+      "follows": "gf-research-folder",
+      "reason": "judged fail by independent judge (opus): The per-claim record's field names and values are beyond the gf-research-folder prior (its first paragraph only); neither the research-record-layout slot nor research-results-document lists them, so no part carries them.",
+      "routed": {
+        "gf-research-folder": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The per-claim record's field names and values are beyond the gf-research-folder prior (its first paragraph only); neither the research-record-layout slot nor research-results-document lists them, so no part carries them.",
+        "pin": "b10d0e2ecbe401fd5c4290bfbff90e6176caeab75c78e8d133625d188d7ef0dc"
+      }
+    },
+    {
+      "sentence": "The `verdicts` list gives each rule checked a verdict, `supported`, `contradicted`, `unsupported` or `new`, and the claims it rests on, at least one; every claim a rule cites MUST be named by a verdict.",
+      "follows": "gf-research-folder",
+      "reason": "judged fail by independent judge (opus): The verdicts list, its values and 'every claim a rule cites MUST be named by a verdict' are beyond the gf-research-folder prior; no rule or part carries them.",
+      "routed": {
+        "gf-research-folder": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The verdicts list, its values and 'every claim a rule cites MUST be named by a verdict' are beyond the gf-research-folder prior; no rule or part carries them.",
+        "pin": "6fa215a5196246d51c3d07e8450718d3fc60fad9a752ed35b8990f07c5f26cd6"
+      }
+    },
+    {
+      "sentence": "A rule the research cannot support is recorded as a claim itself, its source the cookbook's own text at the topic's base commit, with an `unsupported` verdict (`contradicted` when the research finds against it) naming that claim; a rule kept for the owner cites it, and `cookr validate` passes it with an `owner-decides` warning naming the rule and the claim.",
+      "follows": "gf-research-folder",
+      "reason": "judged fail by independent judge (opus): Recording an unsupported rule as its own claim with an unsupported or contradicted verdict, kept for the owner, is beyond the gf-research-folder prior; no rule or part carries it.",
+      "routed": {
+        "gf-research-folder": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Recording an unsupported rule as its own claim with an unsupported or contradicted verdict, kept for the owner, is beyond the gf-research-folder prior; no rule or part carries it.",
+        "pin": "8b80c2bd5f325aae6d410fecc29bc8c587694d279588b9b6cbcea78821d6650b"
+      }
+    },
+    {
+      "sentence": "**Applies when:** always, unless the guideline is listed in `cookbook/research-exempt.json` as a topic written before research-first whose research is still to come. (claim: gf-research-folder-prior)",
+      "follows": "gf-research-folder",
+      "reason": "judged fail by independent judge (opus): The research-exempt.json exception is beyond the gf-research-folder prior (its first paragraph only); no rule or part carries it.",
+      "routed": {
+        "gf-research-folder": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The research-exempt.json exception is beyond the gf-research-folder prior (its first paragraph only); no rule or part carries it.",
+        "pin": "f5dfcbd4c4d8b77539d0707e35e0cf2699381df84fe556129f5b17942c3af012"
+      }
+    },
+    {
+      "sentence": "**Applies when:** the guideline has a `research/` folder.",
+      "follows": "gf-rule-cites-research",
+      "reason": "judged fail by independent judge (opus): The Applies-when condition (the guideline has a research/ folder) is beyond the gf-rule-cites-research prior's first paragraph; no part carries it.",
+      "routed": {
+        "gf-rule-cites-research": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The Applies-when condition (the guideline has a research/ folder) is beyond the gf-rule-cites-research prior's first paragraph; no part carries it.",
+        "pin": "3ea8c0364038bb5701d5921d6aec632a74ea51d52799db2a9af61012f96ea24c"
+      }
+    },
+    {
+      "sentence": "In a roled guideline the named rules are its `rules` parts' bullets; in an unroled one, every named bullet that states MUST, SHOULD or MAY outside the intro and the history. (claim: gf-rule-cites-research-prior)",
+      "follows": "gf-rule-cites-research",
+      "reason": "judged fail by independent judge (opus): The roled/unroled scope of which bullets are named rules is beyond the gf-rule-cites-research prior's first paragraph; no part carries it.",
+      "routed": {
+        "gf-rule-cites-research": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The roled/unroled scope of which bullets are named rules is beyond the gf-rule-cites-research prior's first paragraph; no part carries it.",
+        "pin": "7b9de305ddf251e8ba8f3a5db83cc4985a86d18aa33ac8d65930a3b9710d19a3"
+      }
+    },
+    {
+      "sentence": "A rule with no citation, a citation before its end, an id that is no claim in `research/research.json`, or a claim no verdict names.",
+      "follows": [
+        "gf-rule-cites-research",
+        "gf-research-folder"
+      ],
+      "reason": "judged fail by independent judge (opus): 'A claim no verdict names' is beyond the gf-rule-cites-research and gf-research-folder priors; no part carries a verdict requirement.",
+      "routed": {
+        "gf-research-folder": "returned",
+        "gf-rule-cites-research": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "'A claim no verdict names' is beyond the gf-rule-cites-research and gf-research-folder priors; no part carries a verdict requirement.",
+        "pin": "5c63e36f022033e58770390dd48c6662ae4b5bc6d63cfc5cc5bfb27bc3720d25"
+      }
+    },
+    {
+      "sentence": "A build bar with a missing line for a rule, two lines for one rule, or a line naming something that is not a rule.",
+      "follows": "gf-roled-parts",
+      "reason": "judged fail by independent judge (opus): 'A line naming something that is not a rule' and 'two lines for one rule' (one line per rule, no other line) are beyond the gf-roled-parts prior; how-to-keep-the-rules carries only 'one line per rule'.",
+      "routed": {
+        "gf-roled-parts": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "'A line naming something that is not a rule' and 'two lines for one rule' (one line per rule, no other line) are beyond the gf-roled-parts prior; how-to-keep-the-rules carries only 'one line per rule'.",
+        "pin": "885c5daacc808938e1af9f74b3d0d71038726fc1a411f2e754658dda8d6f9655"
+      }
+    }
+  ],
+  "obsolete": [],
+  "moved": [
+    {
+      "sentence": "`single-h1`: there is one unique level-1 heading.",
+      "to": [
+        "single-h1",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "8be06a28fbad9b8aa5596f639fd597f16671f8fdfc3e950fa57012a3ec54f9b3"
+      }
+    },
+    {
+      "sentence": "`gf-summary-statement`: a summary statement appears immediately after the H1.",
+      "to": [
+        "a-build-must-establish",
+        "gf-summary-statement"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "1ab2201fca1a6f59df9755e7625692460fa5b0d0e18621f2dc64f3a67648733b"
+      }
+    },
+    {
+      "sentence": "`conformance-and-scope-statement`: the guideline says what following it requires.",
+      "to": [
+        "conformance-statement"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "conformance-statement carries the statement of what following the guideline requires, at MUST, stronger than the base.",
+        "pin": "8dcab0b4b07a7724fa8bed23c1e28f5f6cbac852242c020e6da669cd776c50da"
+      }
+    },
+    {
+      "sentence": "`guideline-defines-scope`: the guideline defines its scope.",
+      "to": [
+        "guideline-defines-scope",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "efc2e385357904a6e7b9a3f72f4d2fc550ca4e02def772196b9848e7cea98784"
+      }
+    },
+    {
+      "sentence": "`scope-holds-no-requirements`: the scope statement holds no requirement.",
+      "to": [
+        "scope-holds-no-requirements",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "a9cc43f5b9b354b83a8e6b8b55f3b7d7e64dd3f0d2128157191c0063ad0aefbb"
+      }
+    },
+    {
+      "sentence": "`gf-structured-guidance`: the requirements are written in one consistent style that sets them apart.",
+      "to": [
+        "gf-structured-guidance",
+        "a-build-must-establish",
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "890af08328169b7bd5bf8fc444080cf245162ab56f00fc7b2e663e4721fcf74e"
+      }
+    },
+    {
+      "sentence": "`guidance-in-discrete-components`: the guidance is in bulleted lists, tables or subsections.",
+      "to": [
+        "guidance-in-discrete-components",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "3dc4829fbd2fee2859b57aa1622dcaa8c1c16303bb2cb759b69b879d4a08984b"
+      }
+    },
+    {
+      "sentence": "`list-items-share-one-structure`: the items of each list share one structure where possible.",
+      "to": [
+        "list-items-share-one-structure",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "b12268e5d1be934cc0154fc9d879da3ca18a5cb818f312822d8302fcad1d2c51"
+      }
+    },
+    {
+      "sentence": "`keep-rule-lists-short`: each list has at least two and, where possible, no more than seven items.",
+      "to": [
+        "keep-rule-lists-short",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "579e1583fa086ce48213d9e1e6eeb638a4399e6f784ba95277e98ec675068a58"
+      }
+    },
+    {
+      "sentence": "`key-rules-identifiable`: the key rules are easy to find.",
+      "to": [
+        "gf-structured-guidance",
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "924705dcf759efcd6f8806f75c9051bc6d6645bfbddbd60c6ce2ff2d99998383"
+      }
+    },
+    {
+      "sentence": "`one-requirement-per-rule`: each rule expresses one thought.",
+      "to": [
+        "one-requirement-per-rule"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "bfe90c4de23eb2dcdd953b8c28f79875850493c2ec394f50a3888498126c342f"
+      }
+    },
+    {
+      "sentence": "`rule-specific-and-unambiguous`: each rule is specific and unambiguous.",
+      "to": [
+        "rule-specific-and-unambiguous"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "088e12b70ed4bcdf3c824b821ec58f1f4bd5cf188d4fb41195dd6081fcdc4f85"
+      }
+    },
+    {
+      "sentence": "`rules-are-verifiable`: compliance with each rule can be evaluated.",
+      "to": [
+        "rules-are-verifiable",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "15e070421fd79f511f473f2f56e51b530496d0199b3539ce60d944b68f6d4644"
+      }
+    },
+    {
+      "sentence": "`rule-in-standardized-form`: each rule is in the standard form and states precisely the action it requires.",
+      "to": [
+        "rule-in-standardized-form",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "ea1c8f5c3a7eb816b4744884433b7c6fae069e248fcdc5bdc550f32d335e016f"
+      }
+    },
+    {
+      "sentence": "`rule-states-when-it-applies`: each rule states the circumstances in which it applies.",
+      "to": [
+        "rule-states-when-it-applies"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "0aca147fff7939651dd3bba802c3b84e4567a9b4365d627058c40bde251b8e38"
+      }
+    },
+    {
+      "sentence": "`rule-has-rationale`: each rule has a rationale with its assumptions and its evidence.",
+      "to": [
+        "rule-has-rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "b17583cbc9455c20a576d3bf06087176d6eb94a0a87f2915d136568196a4e4cb"
+      }
+    },
+    {
+      "sentence": "`conv-rationale-to-references`: rationale sits in a bounded rationale part, not in the rules' bullets.",
+      "to": [
+        "conv-rationale-to-references",
+        "rationale",
+        "how-to-keep-the-rules"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "2da61b025beedf38049759dbafe1d576918356b1660b3806a4d368f9af31e767"
+      }
+    },
+    {
+      "sentence": "`informative-part-says-so`: each informative part says so at its start.",
+      "to": [
+        "informative-part-says-so",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "ec5e2e3095efb84c51f88d5942ea9e74a026a5180763adf296169926116e1f43"
+      }
+    },
+    {
+      "sentence": "`mark-normative-and-informative`: normative content is told apart from informative content.",
+      "to": [
+        "informative-part-says-so",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "294111255c33f795745f629729884720291b09cf93eb2dfc3f1093ca422a29dd"
+      }
+    },
+    {
+      "sentence": "`informative-text-not-normative-sounding`: no informative part uses language that sounds normative.",
+      "to": [
+        "informative-text-not-normative-sounding"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "1d59b5bcc37265464ca71c5a43b42a00fd955eb5946eeca6a6986281c86f9faf"
+      }
+    },
+    {
+      "sentence": "`examples-are-non-normative`: no example, diagram or note is normative.",
+      "to": [
+        "examples-are-non-normative",
+        "notes-and-figures-non-normative"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "8bf68009a4b811ba7598d9fe2067def445c7096af9d9bc7769f624a404269753"
+      }
+    },
+    {
+      "sentence": "`conv-research-cited`: each rule links explicitly to its evidence.",
+      "to": [
+        "gf-rule-cites-research",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "05bd3ea1de979dbfb1f83b338e204be0d9ce0b8cdf37f556fe4f497dcc6a886e"
+      }
+    },
+    {
+      "sentence": "`conv-one-source-per-topic`: the guideline does not repeat what existing documentation says.",
+      "to": [
+        "conv-one-source-per-topic"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "b901bf603d2c560cbf05a821adea480b77b7a91b7597ff1767f0afb59dbe7fa3"
+      }
+    },
+    {
+      "sentence": "`link-instead-of-repeating`: material held in another document is linked to, not copied in.",
+      "to": [
+        "link-instead-of-repeating"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "037d45f6b3336aca2b6b195446154bd369f60b221f5780a897bbbdbc5ad29881"
+      }
+    },
+    {
+      "sentence": "`change-history-explains-changes`: each entry explains or links to its significant changes.",
+      "to": [
+        "change-history-explains-changes",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "change-history-explains-changes requires stating the noteworthy changes, dropping the link-only alternative, which is stricter; the rationale carries the sources.",
+        "pin": "24a421863bc9391a3eeee20f18057868d363b4ed0d417c1f30abdcf0d82ff4a9"
+      }
+    },
+    {
+      "sentence": "`change-history-not-commit-log`: no entry is a commit-log diff.",
+      "to": [
+        "change-history-not-commit-log"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "7872b667636df4bb2abad0869c27835f01cd1932905f3609ea6b953432cfe652"
+      }
+    },
+    {
+      "sentence": "`released-versions-immutable`: no released version's content is modified.",
+      "to": [
+        "released-versions-immutable",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "7d806f150460c73aca7bb81c363375524bf445677d3d692f4c23bdeacb9d22c0"
+      }
+    },
+    {
+      "sentence": "`check-guidelines-automatically`: the guideline's structure is checked by tools as code is.",
+      "to": [
+        "check-guidelines-automatically"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "c32c641874e1511622b7754447e6f9b6cbc1e4e9fddf4e32ceca6714b45c8465"
+      }
+    },
+    {
+      "sentence": "These examples are informative.",
+      "to": [
+        "examples"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "e1a56a67e634749d16cb463c0e8ad76201924c4403fee81c56d04f6f409a969f"
+      }
+    },
+    {
+      "sentence": "**Start from the frontmatter.** Fill every required field, set `type: guideline`, give the artifact a new UUID as its `id`, and leave `domain` out.",
+      "to": [
+        "how-to-keep-the-rules"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "69a14f1fc1576579540b6908be098675bcea2a22a84a296b122e56ec7538922b"
+      }
+    },
+    {
+      "sentence": "**Lay out the parts in order.** The headings are `## Rules`, `## How to keep the rules`, `## Examples`, `## What a reviewer looks for`, `## A complete review must establish`, `## A build must establish`, `## Rationale`, `## References` and `## Change History`.",
+      "to": [
+        "how-to-keep-the-rules"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "36a5475058cfe31275996ee2624438f5d882065402ee40a564cfb135f9ae9fe8"
+      }
+    },
+    {
+      "sentence": "Each informative part opens with a sentence saying it is informative.",
+      "to": [
+        "informative-part-says-so",
+        "how-to-keep-the-rules"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "fdac571361052af2578b4ca42cbd4801447abb1f5e7beb4c5b1a29397cc41fdf"
+      }
+    },
+    {
+      "sentence": "The why goes in the rationale part.",
+      "to": [
+        "how-to-keep-the-rules"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "cc6a00f42d836454207f310ba5c746d39a9279ce8b761fdb6245d64ad1eb4a39"
+      }
+    },
+    {
+      "sentence": "**Cite the claim, at the end.** Write `(claim: <id>)` or `(claims: <id>, <id>)` as the bullet's last text, with nothing after it, not even a full stop.",
+      "to": [
+        "how-to-keep-the-rules"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "25b85ce96f8ce2d0def5467905a70594d6bfebb4456086f1c1f2a70b6b4cb591"
+      }
+    },
+    {
+      "sentence": "**Keep names once they ship.** A rule's name is how other docs and reviews link to it; a rename comes only with a new version, and rules are never numbered by position.",
+      "to": [
+        "how-to-keep-the-rules",
+        "stable-rule-identifiers",
+        "no-positional-rule-identifiers"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "05c07bfa08472b55bf05c64bc03abd1a09047051827a20d2d5db72aa345b1fd1"
+      }
+    },
+    {
+      "sentence": "Following this guideline means keeping every absolute rule in `## Rules`, and keeping every recommended rule there or saying why not; the keywords mean what [adc.guideline.cookbook.authoring.requirement-keywords](cookbook:456f23bd-4523-47e8-9541-073ac046f2ad) says they mean.",
+      "to": [
+        "intro",
+        "conformance-statement"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "e4d24ffafb181282ba4710fdc04c91ebf09b3b74609ddfb5a94c89d17919eb95"
+      }
+    },
+    {
+      "sentence": "The reviewer and build parts restate its rules as checks, and every other part is informative.",
+      "to": [
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "d71d416c53a1bcaab86d25cd02e435dc98b962329691b73b207e5fb4517fd17e"
+      }
+    },
+    {
+      "sentence": "This guideline covers the structure of a guideline artifact in this cookbook: its frontmatter, headings, summary, parts and their roles, named rules and their research citations, and its change history.",
+      "to": [
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "927c60366ee8446eb50352ab320f944505331efb5604b29cc7a573eb33b8e707"
+      }
+    },
+    {
+      "sentence": "The trigger vocabulary belongs to [adc.guideline.cookbook.authoring.activity-triggers](cookbook:1b7b83f9-3b8a-46f7-81b7-9a55291a23a2), and the shape of the research document to [adc.guideline.researching.evidence.research-results-document](cookbook:2795e06d-b081-43ac-97d9-20ff3d0a93b1).",
+      "to": [
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "2cdc6c39b409e2a2c126d83b6d1e7dd61562e263c616fdb170493b826500c8c1"
+      }
+    },
+    {
+      "sentence": "**Headings follow the documentation norms.** Google's style guide uses one unique level-1 heading per page and does not skip levels; markdownlint's MD025 treats a frontmatter title as the top-level heading, MD041 checks that a document has a title, and a custom rule can check what the built-ins lack, such as an H1 that equals the frontmatter title.",
+      "to": [
+        "rationale",
+        "single-h1",
+        "check-guidelines-automatically"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale carries Google's single H1 and no skipped levels, MD025's front-matter title, MD041 and custom rules; the 'H1 that equals the frontmatter title' example illustrated the replaced gf-title-heading check, which mdl-md025-front-matter-title now counts as two titles.",
+        "pin": "bfabff3445b4adcd5c0efc9e399f566f336adbbe77c56808df71b4cab59c3423"
+      }
+    },
+    {
+      "sentence": "Microsoft's style guide organises text into discrete components to support scanning, Google's gives every item of a list the same structure where it can, and Microsoft keeps a list to between two and, if possible, seven items.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "5751c7e68ddb8cf7f474ceea7fac5b6e17b5d9c73b601d177b1245a6a23bdeea"
+      }
+    },
+    {
+      "sentence": "**A named rule can be referenced, checked and linked.** NASA's requirements checklist asks for one thought per statement, each uniquely referenceable, and flags a paragraph that holds both requirements and rationale; AGREE II asks that recommendations be specific and unambiguous.",
+      "to": [
+        "rationale",
+        "gf-named-rules",
+        "one-requirement-per-rule"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "9beb34eae7f86b31856bbfe22115eb938acb6ba5435af663c0ae59bb76274aea"
+      }
+    },
+    {
+      "sentence": "Di\u00e1taxis's four forms of documentation are the reason each part is labelled with the form it holds.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "68c9f4fa2fc5536a2bed15aa0a1564abedca1556175dc16d2e28aea0c63091ff"
+      }
+    },
+    {
+      "sentence": "This part is informative: it lists the sources the rules were researched from.",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "9190d36e120050f09d00cbdce799f35e252ba081874a39e339bc18e09845c333"
+      }
+    },
+    {
+      "sentence": "### Normative",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "a1970d5263bd319720cdac0985f87535a9652e775a33d16e890ce6aa8f058395"
+      }
+    },
+    {
+      "sentence": "[RFC 2119: Key words for use in RFCs to Indicate Requirement Levels](https://www.rfc-editor.org/rfc/rfc2119) (IETF)",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "83abdbbb4defa403839db808a0e282294cf6aaf17aac4593a04da544b26d5864"
+      }
+    },
+    {
+      "sentence": "### Informative",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "7ca33a2b0d4119d5f2a640eb5ad53210e8a3d768bb68c98339812269526548cf"
+      }
+    },
+    {
+      "sentence": "[Appendix C: How to Write a Good Requirement](https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/) (NASA)",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "045caeaf912137c7d3c78506f46fbfcf0119d920a966152ef95da46a84771734"
+      }
+    },
+    {
+      "sentence": "[AGREE II: advancing guideline development, reporting and evaluation in health care](https://pmc.ncbi.nlm.nih.gov/articles/PMC3001530) (CMAJ (Canadian Medical Association Journal))",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "80331a6a20cd70133b9ab91ff837592406bc9bb7c30365e4855caa2d932f50c8"
+      }
+    },
+    {
+      "sentence": "[markdownlint Rules (doc/Rules.md)](https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md) (GitHub (DavidAnson/markdownlint))",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "7855585aed7217924b4161ba28cc812ad619a1c21f9f0f3a9ad2e285ea9369a4"
+      }
+    },
+    {
+      "sentence": "[RFC 7322: RFC Style Guide](https://www.rfc-editor.org/rfc/rfc7322) (RFC Editor)",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "e1a9d41ac630a98deb463162d41409d12b76b30bde97a443e86fabee373827c5"
+      }
+    },
+    {
+      "sentence": "[Di\u00e1taxis](https://diataxis.fr/) (diataxis.fr)",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "d19f093361a478c20c47c295e3ee7ef84bcacdc2850f9fba3216a176d9d3d240"
+      }
+    },
+    {
+      "sentence": "[Reference](https://diataxis.fr/reference/) (diataxis.fr)",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "05b38c205fcb836225610ad69ff0e0fd647450fb0291e148b68144bcb9d44e9d"
+      }
+    },
+    {
+      "sentence": "[Explanation](https://diataxis.fr/explanation/) (diataxis.fr)",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "f1ad769b3110c31c8921a81bee063e9ec1a01549e3952fa403e424c9a1164b12"
+      }
+    },
+    {
+      "sentence": "**single-h1**: A guideline SHOULD have one unique level-1 heading. (claims: google-unique-h1, markdownlint-md025-front-matter-title)",
+      "to": [
+        "single-h1"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "02c73e0a3bd6959929240f36c2cccda13168ceab4cf2945195aed497fd83728b"
+      }
+    },
+    {
+      "sentence": "**no-skipped-heading-levels**: A guideline SHOULD NOT skip levels of the heading hierarchy. (claim: google-no-skipped-heading-levels)",
+      "to": [
+        "no-skipped-heading-levels"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "083cd79f09c4a951304a540b709550d71babacfa13c885b105ed321642de9eea"
+      }
+    },
+    {
+      "sentence": "**gf-summary-statement**: A summary statement MUST appear immediately after the H1 heading, ahead of the body. (claims: rfc7322-abstract-required, rfc7322-required-elements)",
+      "to": [
+        "gf-summary-statement"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "ce2f4322137745812e00aba2e5aeb348e8da451efecbd92ae512802dc68e76ec"
+      }
+    },
+    {
+      "sentence": "**summary-complete-in-itself**: The summary statement SHOULD be complete in itself, a concise overview a reader can take without the body. (claim: rfc7322-abstract-complete-in-itself)",
+      "to": [
+        "summary-complete-in-itself"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "a8e4fd1b705fca627395d88335f187fe8e990d1572de7512e2f58ec77108dc79"
+      }
+    },
+    {
+      "sentence": "**summary-leads-with-most-important**: The summary statement SHOULD put the most important information first. (claim: ms-lead-with-most-important)",
+      "to": [
+        "summary-leads-with-most-important"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "733b486db3f19dc5540bf716fa1fe888138837100df2714f5c79ff9e17141435"
+      }
+    },
+    {
+      "sentence": "**guidance-in-discrete-components**: A guideline SHOULD organise its guidance into discrete components: bulleted lists, tables or subsections. (claim: ms-discrete-components)",
+      "to": [
+        "guidance-in-discrete-components"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "45e241e22427d5f16b33963ad12a65d7484bbab5bbed28351ad73ed9522f6366"
+      }
+    },
+    {
+      "sentence": "**list-items-share-one-structure**: Every item of a list SHOULD have the same structure, where possible. (claims: google-bulleted-lists, diataxis-reference-consistent)",
+      "to": [
+        "list-items-share-one-structure"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "666d833e763e40b9af081d2655c48fd07bfd3e22c9afb2c306afd3d1e2c230d3"
+      }
+    },
+    {
+      "sentence": "**keep-rule-lists-short**: A list SHOULD have at least two items and, if possible, no more than seven. (claim: ms-list-length)",
+      "to": [
+        "keep-rule-lists-short"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "76cad227d28a7a0a951e44671d0c66f4fd71852d4128884ab010ab850a1da544"
+      }
+    },
+    {
+      "sentence": "**key-rules-identifiable**: A guideline's key rules SHOULD be easy to identify. (claim: agree-key-recommendations-identifiable)",
+      "to": [
+        "gf-structured-guidance"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "972aa3581b557490baec086cf9f759b91911909b596bdad25ae09fa42708e377"
+      }
+    },
+    {
+      "sentence": "**keywords-impose-no-method**: A rule MUST NOT use a normative keyword to impose a particular method where the method is not required. (claim: rfc2119-no-method-imposition)",
+      "to": [
+        "keywords-impose-no-method"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "899d95b39d33e9b5dbe6c3e0dd1fd7c2a9e9bdb89a6a8efaff8cdfd5d2dd2e9f"
+      }
+    },
+    {
+      "sentence": "**one-requirement-per-rule**: A rule SHOULD express only one thought. (claims: nasa-one-thought-per-requirement, nasa-requirements-and-rationale-mixed)",
+      "to": [
+        "one-requirement-per-rule"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "e7ef3d81feb8a2f99e33191c0a2ca9cdbb0f02583dc53c62f51ac0a940521157"
+      }
+    },
+    {
+      "sentence": "**rule-specific-and-unambiguous**: A rule SHOULD be specific and unambiguous. (claim: agree-specific-unambiguous)",
+      "to": [
+        "rule-specific-and-unambiguous"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "0081301d7156a074ac93c85bd31b8b0f29103649837983df15b4cd896ca58bed"
+      }
+    },
+    {
+      "sentence": "**rules-are-verifiable**: A rule SHOULD be worded so that compliance with it can be evaluated, by test, demonstration, inspection or analysis. (claims: nasa-requirements-verifiable, iom-compliance-evaluable, w3c-qa-test-assertions, wcag-success-criteria-testable)",
+      "to": [
+        "rules-are-verifiable",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "ceb34cec711181025bb62ab777173c67c369711eea993f12980408c7fd9a032b"
+      }
+    },
+    {
+      "sentence": "**rule-in-standardized-form**: A rule SHOULD be written in a standardized form that states precisely the action it requires. (claim: iom-standardized-form-and-circumstances)",
+      "to": [
+        "rule-in-standardized-form"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "b7b5c7b65fd8cad2b65b290fe4a431affaa0b5361e554c493e382d421ecd86cb"
+      }
+    },
+    {
+      "sentence": "**rule-states-when-it-applies**: A rule SHOULD state the circumstances in which it applies. (claim: iom-standardized-form-and-circumstances)",
+      "to": [
+        "rule-states-when-it-applies"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "bef3b933e118d699de669e2cf0f971a8c04ed4f5f0d9527caa3bdbb68449d99c"
+      }
+    },
+    {
+      "sentence": "**rule-has-rationale**: Each rule SHOULD be accompanied by an intelligible rationale, including its assumptions and a summary of the relevant evidence and its gaps. (claims: nasa-rationale-accompanies-requirement, iom-evidence-per-recommendation)",
+      "to": [
+        "rule-has-rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "ed5b699650589fd20686eed954d484d43df1c04e818439c946ad4f2544e99433"
+      }
+    },
+    {
+      "sentence": "**conv-rationale-to-references**: A rule's rationale SHOULD be kept in a closely bounded rationale part, out of the rule's bullet. (claims: nasa-rationale-accompanies-requirement, nasa-requirements-and-rationale-mixed, diataxis-explanation-bounded, fowler-normative-part-of-standard)",
+      "to": [
+        "conv-rationale-to-references",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "4a0426ca3291a3bb8335a8f923de97603462e56960b429e3244e680d3409e71c"
+      }
+    },
+    {
+      "sentence": "**stable-rule-identifiers**: A rule's name SHOULD stay the same across revisions. (claims: w3c-mos-dont-break-links, asvs-versioned-identifiers)",
+      "to": [
+        "stable-rule-identifiers",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "6f9b0b621617bed76a718f755d43067fe346f2b9fd7d3d71a7f117b721680284"
+      }
+    },
+    {
+      "sentence": "**no-positional-rule-identifiers**: A rule SHOULD NOT be identified by its position. (claims: asvs-versioned-identifiers, asvs-positional-ids-problematic)",
+      "to": [
+        "no-positional-rule-identifiers"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "8903a6c219f1def94f012b50829f8ae8b4390e87741a19cc0c9970b0b7871bb6"
+      }
+    },
+    {
+      "sentence": "**conv-roled-parts**: Each part of a guideline SHOULD be labelled with the form of documentation it holds. (claims: w3c-qa-distinguish-normative, diataxis-four-forms)",
+      "to": [
+        "gf-roled-parts"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "820474b547a28670205c6b638efe26207890846a866578f5991b2741eb2733f1"
+      }
+    },
+    {
+      "sentence": "**informative-part-says-so**: Each informative part of a guideline SHOULD say so at its start. (claim: w3c-mos-label-each-section)",
+      "to": [
+        "informative-part-says-so"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "3fc5baa90f62da9f652d428e6dce86df0adce5ee94c447e6ee935da24504731f"
+      }
+    },
+    {
+      "sentence": "**mark-normative-and-informative**: A guideline SHOULD clearly distinguish its normative content from its informative content. (claims: w3c-qa-distinguish-normative, w3c-mos-distinguish-informative, fowler-normative-part-of-standard)",
+      "to": [
+        "informative-part-says-so",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "ae5bada30ca164d58390197e00b40b3b4d7a6777efef4bca9fe5af79f521e203"
+      }
+    },
+    {
+      "sentence": "**informative-text-not-normative-sounding**: An informative part SHOULD NOT use language that sounds normative. (claim: w3c-qa-avoid-normative-sounding-informative)",
+      "to": [
+        "informative-text-not-normative-sounding",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "5edf5f5e33d821f9f543ce52ef72566c3bc28226199e6c35e56aef9c59cc0d88"
+      }
+    },
+    {
+      "sentence": "**examples-are-non-normative**: A guideline SHOULD NOT make any example, diagram or note normative. (claims: w3c-mos-examples-never-normative, wcag-examples-notes-informative)",
+      "to": [
+        "examples-are-non-normative",
+        "notes-and-figures-non-normative"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "34395eedf3a050ea56d37e4d80c8a542ab06265119debbb7e795af28e5c66e55"
+      }
+    },
+    {
+      "sentence": "**conv-research-cited**: Each rule SHOULD have an explicit link to its supporting evidence. (claims: agree-explicit-link-to-evidence, iom-evidence-per-recommendation)",
+      "to": [
+        "gf-rule-cites-research",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "7d8b29058403b566d343fd5de38db88a1fae577905b95894be757dca4bc664d9"
+      }
+    },
+    {
+      "sentence": "**conv-one-source-per-topic**: A guideline SHOULD NOT duplicate what existing documentation already says. (claim: govuk-dont-duplicate)",
+      "to": [
+        "conv-one-source-per-topic"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "20a59732df10fab2b1158cc56c1db9db74a0d9f8c799c850e2ec34c09b1f6781"
+      }
+    },
+    {
+      "sentence": "**link-instead-of-repeating**: A guideline SHOULD link to material held in another document rather than contain it. (claims: diataxis-how-to-link-out, diataxis-reference-link-out)",
+      "to": [
+        "link-instead-of-repeating"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "ca89ed3e5de66afa95ec2682c4fb2aa1b48b502457464ebc45e1dd4e16aa053a"
+      }
+    },
+    {
+      "sentence": "**change-history-entry-per-version**: The change history SHOULD have an entry for every version. (claim: keepachangelog-entry-per-version)",
+      "to": [
+        "change-history-entry-per-version"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "eb5527e663a4a47a769af77194086e5c17fd11193edfe7f608c24736bbabbbf8"
+      }
+    },
+    {
+      "sentence": "**change-history-explains-changes**: Each change history entry SHOULD explain, or link to an explanation of, the significant changes from the previous version. (claim: w3c-process-status-explains-changes)",
+      "to": [
+        "change-history-explains-changes",
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "change-history-explains-changes requires stating the noteworthy changes, dropping the link-only alternative, which is stricter; the rationale carries the W3C Process and ISO reasons.",
+        "pin": "568f18432f0d072788d2ffa52b1463cb0e3e6f747f3c1ab79447ff248bcd5130"
+      }
+    },
+    {
+      "sentence": "**change-history-dates-each-version**: The change history SHOULD show the date of each version. (claim: keepachangelog-date-displayed)",
+      "to": [
+        "change-history-dates-each-version",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "daa8fa0c6266c63b23aca5ef549fbb8009dedd6acabec7ff04dd3b720d066b32"
+      }
+    },
+    {
+      "sentence": "**change-history-newest-first**: The change history SHOULD put the latest version first. (claim: keepachangelog-latest-first)",
+      "to": [
+        "change-history-newest-first"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "c477f6ae62bca56359719aac25f267b429db6d7525079bd60364a8a34968147e"
+      }
+    },
+    {
+      "sentence": "**change-history-not-commit-log**: A change history entry SHOULD NOT be a commit-log diff. (claim: keepachangelog-commit-diffs-bad)",
+      "to": [
+        "change-history-not-commit-log"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "2d0f07bccacecfd64807f7d893bc5c5e5f2e7ca840a7f97716989756f05690e2"
+      }
+    },
+    {
+      "sentence": "**released-versions-immutable**: Once a version of a guideline is released, its contents MUST NOT be modified. (claim: semver-released-immutable)",
+      "to": [
+        "released-versions-immutable"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "ab4e32a0b53c828341027d175a2f26a1eccf9d5164a0e51665a9d0e36f272c93"
+      }
+    },
+    {
+      "sentence": "**check-guidelines-automatically**: A guideline's structure SHOULD be checked automatically, with the same kind of tools and tests as code. (claims: writethedocs-docs-as-code, astro-schema-enforces-frontmatter, markdownlint-md043-required-headings, vale-existence-check)",
+      "to": [
+        "check-guidelines-automatically"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "0dd8cab9f6a007fa014cfebb54e514d47e2b1eb4dbe0a15cdea63c17502427cb"
+      }
+    },
+    {
+      "sentence": "An H1 that differs from the `title`, more than one H1, or a skipped heading level.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "single-h1",
+        "no-skipped-heading-levels"
+      ],
+      "follows": "gf-title-heading",
+      "routed": {
+        "gf-title-heading": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reviewer focus, single-h1 and no-skipped-heading-levels carry more than one H1 and a skipped level; an H1 differing from the title is within the gf-title-heading prior.",
+        "pin": "b498c184d1831c97a5f085787f7c4e5e2931c646346c36a34b141ca5f3034244"
+      }
+    },
+    {
+      "sentence": "A summary that is not directly under the H1, that needs the body to make sense, or that buries the most important information.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "1b9582b0d60e2990c7d1e858e9146c92f19257dfd997096aff46f390f23ede01"
+      }
+    },
+    {
+      "sentence": "No statement of what following the guideline requires, no scope, or a scope that states a requirement.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "scope-holds-no-requirements"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "125ef2bb38234708582cc3384d1cdeb8f3dbd2f7535b2ac7d9064ad7860d6140"
+      }
+    },
+    {
+      "sentence": "A rule with no rationale, or with its rationale written into its bullet.",
+      "to": [
+        "rule-has-rationale",
+        "what-a-reviewer-looks-for",
+        "how-to-keep-the-rules"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "8e3b20d361bca8eb4750c1e6730e68f5eda1ab814f1253857b9ac0ba9ad370e9"
+      }
+    },
+    {
+      "sentence": "A keyword used where nothing requires it, or used to impose a method.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "keywords-impose-no-method",
+        "normative-keywords-only-where-required"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "b02a97420921f3be61eac1b4ba0151efc50b419d4f94a63b9b5e85b08bbf2388"
+      }
+    },
+    {
+      "sentence": "An informative part that does not say so at its start, sounds normative, or holds an example, diagram or note that reads as a requirement; a reference not marked normative or informative.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "notes-and-figures-non-normative",
+        "examples-are-non-normative"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "ad5964b743f94f89175e3daf656f71195ca21015f2251900c21187c3a308a770"
+      }
+    },
+    {
+      "sentence": "A rule renamed or numbered by position, or a released version's content changed, without a new version.",
+      "to": [
+        "how-to-keep-the-rules",
+        "what-a-reviewer-looks-for",
+        "released-versions-immutable"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
+        "pin": "248341ab8199a2b080dbcfddd8d0582374a78748e7fd8dc133927085623c4525"
+      }
+    },
+    {
+      "sentence": "A change history that is not the last section, is missing a column, lacks a dated row for a version, has a row that does not explain its changes, is oldest-first, or is a commit-log dump.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "change-history-newest-first",
+        "change-history-not-commit-log"
+      ],
+      "follows": "gf-change-history",
+      "routed": {
+        "gf-change-history": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reviewer focus, change-history-newest-first and change-history-not-commit-log carry the dated-row, explanation, order and commit-log points; last section and the column set are within the gf-change-history prior.",
+        "pin": "37505a128a6929fdf060b36708a3203f8060c57399e2e5be04c437db9e8e3fbf"
+      }
+    }
+  ],
+  "unused": [],
+  "returned": [
+    {
+      "sentence": "**gf-frontmatter-complete**: All required meta fields (the frontmatter of the compiled doc) MUST be present per `guide/introduction/conventions.md`: id, title, type, version, status, language, created, modified, author, copyright, license, summary, platforms, tags, depends-on, related and references. (claims: rfc7322-required-elements, rfc7991-front-matter-metadata, json-schema-required, remark-lint-frontmatter-schema)",
+      "rule": "gf-frontmatter-complete"
+    },
+    {
+      "sentence": "**no-domain-field**: The meta MUST NOT carry a `domain` field. (claim: json-schema-no-additional-properties)",
+      "rule": "no-domain-field"
+    },
+    {
+      "sentence": "**gf-type-field**: The `type` field MUST be `guideline`. (claims: json-schema-enum, diataxis-four-forms)",
+      "rule": "gf-type-field"
+    },
+    {
+      "sentence": "|---|---|---|",
+      "rule": "conv-four-skills"
+    },
+    {
+      "sentence": "**conv-roled-artifact-complete**: A roled artifact gives every other part a role, names each rule in its `rules` parts (`- **kebab-name**: \u2026 MUST|SHOULD|MAY \u2026`), and sets no `routes` and no `hosts/`.",
+      "rule": "conv-roled-artifact-complete"
+    },
+    {
+      "sentence": "`cookr validate` lists what is wrong. (claim: conv-roled-artifact-complete-prior)",
+      "rule": "conv-roled-artifact-complete"
+    },
+    {
+      "sentence": "**conv-no-roles-under-reviewing**: Roles MUST be placed as follows: A guideline with roles may live under any use-case folder but `guidelines/reviewing/`, which is folded into each topic and never roled; a principle may carry roles too, an ingredient or a recipe never. (claim: conv-no-roles-under-reviewing-prior)",
+      "rule": "conv-no-roles-under-reviewing"
+    },
+    {
+      "sentence": "**conv-four-skills**: A roled artifact MUST compile as follows: It compiles to four skills, each the intro plus the parts of its roles:",
+      "rule": "conv-four-skills"
+    },
+    {
+      "sentence": "| Skill | Roles | Name |",
+      "rule": "conv-four-skills"
+    },
+    {
+      "sentence": "| builder | `rules`, `how-to`, `examples` | `<use-case>-<tail>` |",
+      "rule": "conv-four-skills"
+    },
+    {
+      "sentence": "| build-verifier | `build-bar` | `verifying-build-<tail>` |",
+      "rule": "conv-four-skills"
+    },
+    {
+      "sentence": "| reviewer | `rules`, `review-focus` | `reviewing-<tail>` |",
+      "rule": "conv-four-skills"
+    },
+    {
+      "sentence": "| review-verifier | `review-bar` | `verifying-review-<tail>` |",
+      "rule": "conv-four-skills"
+    },
+    {
+      "sentence": "**conv-skill-names**: The compiled skills MUST be named as follows: The builder keeps the name the artifact would have unroled; the other three replace only its use case: `guidelines/planning/data/t` gives `planning-data-t` and `reviewing-data-t`, and `principles/t`, which has no use case, keeps its type: `principle-t` and `reviewing-principle-t`.",
+      "rule": "conv-skill-names"
+    },
+    {
+      "sentence": "Two artifacts whose skills would share a name, after a long name is cut to the hosts' limit, are refused, each naming the other. (claim: conv-skill-names-prior)",
+      "rule": "conv-skill-names"
+    },
+    {
+      "sentence": "**conv-legacy-keeps-working**: The cookbook MUST keep this true: An artifact written before this design keeps working as it is: an unroled artifact compiles as it always did, and one with no research is listed in `cookbook/research-exempt.json` until its research is written. (claim: conv-legacy-keeps-working-prior)",
+      "rule": "conv-legacy-keeps-working"
+    },
+    {
+      "sentence": "**gf-research-folder**: The guideline MUST keep the research it was written from in `research/` in its folder: `research/research.json`, in the shape of the research-results document (`guidelines/researching/evidence/research-results-document`), and `research/research.md`, the same, readable, under the four question headings in this order: `## Best practices`, `## Known solutions`, `## Platform guidelines`, `## The expert's view`.",
+      "rule": "gf-research-folder"
+    },
+    {
+      "sentence": "**gf-change-history**: The file MUST end with a `## Change History` section containing a table with columns: Version, Date, Author, Summary. (claim: w3c-process-document-substantive-changes)",
+      "rule": "gf-change-history"
+    },
+    {
+      "sentence": "**gf-compliance-section**: The guideline MAY include a `## Compliance` section listing evaluated compliance checks and their status.",
+      "rule": "gf-compliance-section"
+    },
+    {
+      "sentence": "This is recommended when the guideline is referenced by compliance checks in other categories.",
+      "rule": "gf-compliance-section"
+    },
+    {
+      "sentence": "**Applies when:** the guideline is referenced by one or more compliance check definitions. (claim: gf-compliance-section-prior)",
+      "rule": "gf-compliance-section"
+    },
+    {
+      "sentence": "**gf-triggers-field**: The `triggers` field SHOULD be present in guideline frontmatter.",
+      "rule": "gf-triggers-field"
+    },
+    {
+      "sentence": "It MUST be a YAML list of trigger names from the canonical taxonomy defined in `introduction/trigger-guide.md`.",
+      "rule": "gf-triggers-field"
+    },
+    {
+      "sentence": "Empty list `[]` is acceptable for guidelines not yet classified.",
+      "rule": "gf-triggers-field"
+    }
+  ],
+  "replaced": [
+    {
+      "sentence": "**gf-title-heading**: The first H1 heading MUST match the frontmatter `title` field exactly.",
+      "rule": "gf-title-heading",
+      "by": "single-h1"
+    },
+    {
+      "sentence": "**Applies when:** always. (claim: gf-title-heading-prior)",
+      "rule": "gf-title-heading",
+      "by": "single-h1"
+    },
+    {
+      "sentence": "**gf-rfc-keywords**: Requirements within the guideline MUST use RFC 2119 keywords (MUST, MUST NOT, SHOULD, SHOULD NOT, MAY) to indicate obligation levels.",
+      "rule": "gf-rfc-keywords",
+      "by": "gf-rfc-keywords"
+    },
+    {
+      "sentence": "Keywords MUST be bold or uppercase when used normatively.",
+      "rule": "gf-rfc-keywords",
+      "by": "gf-rfc-keywords"
+    },
+    {
+      "sentence": "**Applies when:** the guideline contains requirements or rules (not purely informational content). (claim: gf-rfc-keywords-prior)",
+      "rule": "gf-rfc-keywords",
+      "by": "gf-rfc-keywords"
+    },
+    {
+      "sentence": "**gf-named-rules**: Every bullet in a `rules` part MUST be a named rule: `- **kebab-name**: \u2026 MUST|SHOULD|MAY \u2026`, its name unique in the guideline and its obligation an RFC 2119 keyword. (claims: w3c-qa-consistent-requirement-style, wcag-sc-number-and-short-name, rfc7991-anchor-attribute, vale-markup-aware-scopes)",
+      "rule": "gf-named-rules",
+      "by": "gf-named-rules"
+    },
+    {
+      "sentence": "**gf-roled-parts**: A roled guideline MUST give every part but the intro and the history a `role` in `artifact.json`, one of `rules`, `how-to`, `examples`, `review-focus`, `review-bar`, `build-bar`, `rationale` or `references`, and MUST have at least one part of each of `rules`, `review-focus`, `review-bar` and `build-bar`.",
+      "rule": "gf-roled-parts",
+      "by": "gf-roled-parts"
+    },
+    {
+      "sentence": "It sets no `routes` and no `hosts/`, and does not live under `guidelines/reviewing/`.",
+      "rule": "gf-roled-parts",
+      "by": "gf-roled-parts"
+    },
+    {
+      "sentence": "**conv-role-values**: Roles MUST be used as follows: A part may carry a `role` in `artifact.json`: `rules`, `how-to`, `examples`, `review-focus`, `review-bar`, `build-bar`, `rationale` or `references`.",
+      "rule": "conv-role-values",
+      "by": "gf-roled-parts"
+    },
+    {
+      "sentence": "The intro and the history never carry one.",
+      "rule": "conv-role-values",
+      "by": "gf-roled-parts"
+    },
+    {
+      "sentence": "An artifact with no role is compiled as it always was. (claim: conv-role-values-prior)",
+      "rule": "conv-role-values",
+      "by": "gf-roled-parts"
+    },
+    {
+      "sentence": "**gf-rule-cites-research**: Each named rule MUST cite the claims of its research it stands on, once, at the end of its bullet: `(claim: <id>)`, or `(claims: <id>, <id>)` for several.",
+      "rule": "gf-rule-cites-research",
+      "by": "gf-rule-cites-research"
+    },
+    {
+      "sentence": "Nothing follows the citation.",
+      "rule": "gf-rule-cites-research",
+      "by": "gf-rule-cites-research"
+    },
+    {
+      "sentence": "Every id cited MUST be a claim in `research/research.json`.",
+      "rule": "gf-rule-cites-research",
+      "by": "gf-rule-cites-research"
+    },
+    {
+      "sentence": "The citation names the claim, never the document (`cite-the-claim-not-the-document`), so a reader can follow a rule to the quote and source behind it.",
+      "rule": "gf-rule-cites-research",
+      "by": "gf-rule-cites-research"
+    },
+    {
+      "sentence": "**Applies when:** always. (claim: gf-triggers-field-prior)",
+      "rule": "gf-title-heading",
+      "by": "single-h1"
+    }
+  ],
+  "retired": [],
+  "follows": [
+    {
+      "sentence": "`gf-frontmatter-complete`: every required meta field is present.",
+      "follows": "gf-frontmatter-complete",
+      "reason": "restates the prior fixed field list of gf-frontmatter-complete, which the routing returned as the required-meta-fields slot; the rule now names that slot",
+      "routed": {
+        "gf-frontmatter-complete": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "f53bda6f11f47e732a28eb8c87646613b03e72e8b5a9ba34393352e42898d6f2"
+      }
+    },
+    {
+      "sentence": "`no-domain-field`: the meta has no `domain` field.",
+      "follows": "no-domain-field",
+      "reason": "restates no-domain-field, which the research left unsupported (no-domain-field-prior; no outside source speaks to the domain field) and the routing returned",
+      "routed": {
+        "no-domain-field": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "09d1b316c9497f512b97f5c5126dfdb3e00cd288cd7a453597e0ad5cb0019c47"
+      }
+    },
+    {
+      "sentence": "`gf-type-field`: `type` is `guideline`.",
+      "follows": "gf-type-field",
+      "reason": "restates gf-type-field, which the research left unsupported (gf-type-field-prior) and the routing returned",
+      "routed": {
+        "gf-type-field": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "72a83f68cfc2226813d4e8615d6b0f71205b6841df31e54d768038cd3e00227c"
+      }
+    },
+    {
+      "sentence": "`gf-title-heading`: the first H1 matches the frontmatter `title` exactly.",
+      "follows": "gf-title-heading",
+      "reason": "restates gf-title-heading, contradicted (mdl-md025-front-matter-title, mdl-md041-first-line-heading) and replaced by single-h1",
+      "routed": {
+        "gf-title-heading": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "b35428afc5ae97169c7bab4b217b2590f8d98ce71a12dd68afb6f79d1d50d122"
+      }
+    },
+    {
+      "sentence": "`gf-rfc-keywords`: requirements use RFC 2119 keywords, in bold or uppercase when normative.",
+      "follows": "gf-rfc-keywords",
+      "reason": "restates gf-rfc-keywords, contradicted at MUST (rfc8174-keywords-not-required, w3c-requirement-styles-vary) and replaced from those claims at SHOULD",
+      "routed": {
+        "gf-rfc-keywords": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "94d25e6e9644b10c86c405ee7110d137913fc7404791b0476a7bc965d53586a1"
+      }
+    },
+    {
+      "sentence": "`gf-named-rules`: every bullet in a `rules` part is a named rule with a unique kebab-case name and an RFC 2119 keyword.",
+      "follows": "gf-named-rules",
+      "reason": "restates gf-named-rules, contradicted and replaced from iso-list-item-unique-identifier, w3c-variability-identifier-per-item, w3c-optional-feature-designation and mdl-rule-names-and-aliases",
+      "routed": {
+        "gf-named-rules": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "95b3407eced757d8f29b2932def263916dd91b1d285cb5c5706c86e35810664c"
+      }
+    },
+    {
+      "sentence": "`conv-named-rules`: each rule can be referenced uniquely by its name.",
+      "follows": "gf-named-rules",
+      "reason": "restates conv-named-rules, merged into gf-named-rules, which was contradicted and replaced from iso-list-item-unique-identifier, w3c-variability-identifier-per-item, w3c-optional-feature-designation and mdl-rule-names-and-aliases; the replacement keeps a unique name by which other text refers to a rule",
+      "routed": {
+        "gf-named-rules": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "16d0073cf76b88217dcb7f4c91496c522f8f799602eaef0c4c0827a6509dcff5"
+      }
+    },
+    {
+      "sentence": "`gf-roled-parts`: every part but the intro and the history has a role from the list, the four required roles are present, and no `routes` or `hosts/` is set.",
+      "follows": "gf-roled-parts",
+      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section",
+      "routed": {
+        "gf-roled-parts": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "5247b3d3aac07122940802bf89abd445cca4b06f51739ef09486faefec4bf60e"
+      }
+    },
+    {
+      "sentence": "`conv-roled-artifact-complete`: every other part has a role, each rule is named, and no `routes` or `hosts/` is set.",
+      "follows": "conv-roled-artifact-complete",
+      "reason": "restates conv-roled-artifact-complete, cookr tool behaviour the research left unsupported (conv-roled-artifact-complete-prior) and the routing returned",
+      "routed": {
+        "conv-roled-artifact-complete": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "2ad6923a1ce8e9ff4b64a793c4aea2e06c5d1d908915891d1e66d1e9380319df"
+      }
+    },
+    {
+      "sentence": "`conv-role-values`: every `role` is one of the listed values, and the intro and history carry none.",
+      "follows": "conv-role-values",
+      "reason": "restates conv-role-values, contradicted (its role list lacks slots) and merged into the replaced gf-roled-parts",
+      "routed": {
+        "conv-role-values": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "d152d3fe98bfe99fb86f55c8c9958e22885045f5e8e9b3315163b1abbfb5285f"
+      }
+    },
+    {
+      "sentence": "`conv-no-roles-under-reviewing`: no roled artifact is under `guidelines/reviewing/`, and no ingredient or recipe is roled.",
+      "follows": "conv-no-roles-under-reviewing",
+      "reason": "restates conv-no-roles-under-reviewing, cookr tool behaviour the research left unsupported (conv-no-roles-under-reviewing-prior) and the routing returned",
+      "routed": {
+        "conv-no-roles-under-reviewing": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "bd3fb71d1a48cf0ee594a3db540912070fb1c88019bf722eae8c3bf3faaab833"
+      }
+    },
+    {
+      "sentence": "`conv-four-skills`: a roled artifact compiles to the builder, build-verifier, reviewer and review-verifier skills.",
+      "follows": "conv-four-skills",
+      "reason": "restates conv-four-skills, cookr tool behaviour the research left unsupported (conv-four-skills-prior) and the routing returned",
+      "routed": {
+        "conv-four-skills": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "745fa114de8eb3fbf5b1aaaf1796405b54f6f4dd3e52f0384d8975e54f773096"
+      }
+    },
+    {
+      "sentence": "`conv-skill-names`: the compiled skills are named as documented, and no two artifacts' skills share a name.",
+      "follows": "conv-skill-names",
+      "reason": "restates conv-skill-names, cookr tool behaviour the research left unsupported (conv-skill-names-prior) and the routing returned",
+      "routed": {
+        "conv-skill-names": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "96ed5d7f94e1f9ea31c5f8532a73b0a7ec2867a7c725e1e14891157758dba5ce"
+      }
+    },
+    {
+      "sentence": "`conv-legacy-keeps-working`: unroled artifacts compile as before, and unresearched ones are listed in `cookbook/research-exempt.json`.",
+      "follows": "conv-legacy-keeps-working",
+      "reason": "restates conv-legacy-keeps-working, cookr tool behaviour the research left unsupported (conv-legacy-keeps-working-prior) and the routing returned",
+      "routed": {
+        "conv-legacy-keeps-working": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "462ce75f8b337c1195f39cbd294c439a2d4f0e599390b79409b6c768bb53ade6"
+      }
+    },
+    {
+      "sentence": "`gf-rule-cites-research`: each named rule ends with one citation of claims in `research/research.json`.",
+      "follows": "gf-rule-cites-research",
+      "reason": "restates gf-rule-cites-research, contradicted at MUST and replaced from agree-explicit-evidence-link and iom-evidence-and-gaps at SHOULD",
+      "routed": {
+        "gf-rule-cites-research": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "7300835d9b661afa538fc40cdd969e218acf8e9f057b9f56d770f0debd3beecc"
+      }
+    },
+    {
+      "sentence": "`gf-change-history`: the file ends with a `## Change History` table with Version, Date, Author and Summary columns.",
+      "follows": "gf-change-history",
+      "reason": "restates the prior fixed table of gf-change-history, which the routing returned as the change-history-format slot; the rule now names that slot",
+      "routed": {
+        "gf-change-history": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "6cb0896d2ea36df05226d9682991dfe7eb4ff628123ab31f6eb618ee0ebbc301"
+      }
+    },
+    {
+      "sentence": "`gf-compliance-section`: a `## Compliance` section, where present, lists evaluated compliance checks and their status.",
+      "follows": "gf-compliance-section",
+      "reason": "restates gf-compliance-section, which the research left unsupported (gf-compliance-section-prior; no source found for a compliance section) and the routing returned",
+      "routed": {
+        "gf-compliance-section": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "62e081b98222bdad2357f12098d22f33b713b2f4a40b8f5e0899eba9d4feb233"
+      }
+    },
+    {
+      "sentence": "`gf-triggers-field`: `triggers` is present, a YAML list of names from the trigger guide, or `[]`.",
+      "follows": "gf-triggers-field",
+      "reason": "restates gf-triggers-field, which the research left unsupported (gf-triggers-field-prior) and the routing returned",
+      "routed": {
+        "gf-triggers-field": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "eed81c960b62fffbdaaf0115e60b3368cb584a174be817cd56d22c62d3875aa5"
+      }
+    },
+    {
+      "sentence": "Every MAY rule that is taken is kept as written: `gf-compliance-section`",
+      "follows": "gf-compliance-section",
+      "reason": "the only MAY rule it names, gf-compliance-section, was left unsupported by the research (gf-compliance-section-prior; no source found for a compliance section) and the routing returned it; the draft has no MAY rule",
+      "routed": {
+        "gf-compliance-section": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "6b37df1383d37192180d7daa7abed50dc14a114a744d8ea1c57a1127b2faa43a"
+      }
+    },
+    {
+      "sentence": "A change history row:",
+      "follows": "gf-change-history",
+      "reason": "labels the example of the prior gf-change-history table, which the routing returned as the change-history-format slot; the example now shows one team's setting",
+      "routed": {
+        "gf-change-history": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "376c8e687a264e07189ebdb72a13bdc89ff6ddfe7e973bd5b474819231db9b33"
+      }
+    },
+    {
+      "sentence": "Di\u00e1taxis's four forms of documentation are why the type is a closed set.",
+      "follows": "gf-type-field",
+      "reason": "restates gf-type-field, which the research left unsupported (gf-type-field-prior) and the routing returned",
+      "routed": {
+        "gf-type-field": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "be3d8677739bc679ec8b57aab4e9b24c7cd03f28372c93ce00635b99802ae090"
+      }
+    },
+    {
+      "sentence": "The cookbook's own rule that requirements use the keywords, bold or uppercase, is kept for the owner: the W3C QA Framework requires a consistent, distinguishable style and gives the keywords as one technique for it.",
+      "follows": "gf-rfc-keywords",
+      "reason": "restates gf-rfc-keywords, contradicted at MUST (rfc8174-keywords-not-required, w3c-requirement-styles-vary) and replaced from those claims at SHOULD",
+      "routed": {
+        "gf-rfc-keywords": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "8ded3471641ce7565991ce27e924a6ac665ba103114a06239ab2db80a3f0ace0"
+      }
+    },
+    {
+      "sentence": "The cookbook's research folder and its citation form are its own design for that link, kept for the owner.",
+      "follows": [
+        "gf-research-folder",
+        "gf-rule-cites-research"
+      ],
+      "reason": "restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot; restates gf-rule-cites-research, contradicted at MUST and replaced from agree-explicit-evidence-link and iom-evidence-and-gaps at SHOULD",
+      "routed": {
+        "gf-research-folder": "returned",
+        "gf-rule-cites-research": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "f358abbada78f5ad7a84e36223edf5d7a2d8777e2b823bcddb7bc95146cc53d6"
+      }
+    },
+    {
+      "sentence": "[Understanding JSON Schema: Enumerated values](https://json-schema.org/understanding-json-schema/reference/enum) (json-schema.org)",
+      "follows": "gf-type-field",
+      "reason": "the source of the prior gf-type-field's closed set (JSON Schema enum), a page research.json does not list; gf-type-field was left unsupported (gf-type-field-prior) and the routing returned it",
+      "routed": {
+        "gf-type-field": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "fb446d1ded1fb0de8ff034f2c6eb27f53a6ee3e66ee2e9e2dad29e6602ac9e5e"
+      }
+    },
+    {
+      "sentence": "[remark-lint-frontmatter-schema](https://github.com/JulianCataldo/remark-lint-frontmatter-schema) (GitHub)",
+      "follows": "gf-frontmatter-complete",
+      "reason": "the source of the prior gf-frontmatter-complete's schema check, a page research.json does not list; the routing returned gf-frontmatter-complete as the required-meta-fields slot, now resting on json-schema-required and json-schema-additional-properties",
+      "routed": {
+        "gf-frontmatter-complete": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "cacca162f25f7b8509216550f062c067126d77676159b578d1cd5f273c139986"
+      }
+    },
+    {
+      "sentence": "**conv-named-rules**: Each rule SHOULD be stated so that it can be uniquely referenced, by its name. (claims: nasa-uniquely-referenced, w3c-qa-consistent-requirement-style)",
+      "follows": "gf-named-rules",
+      "reason": "restates conv-named-rules, merged into gf-named-rules, which was contradicted and replaced from iso-list-item-unique-identifier, w3c-variability-identifier-per-item, w3c-optional-feature-designation and mdl-rule-names-and-aliases; the replacement keeps a unique name by which other text refers to a rule",
+      "routed": {
+        "gf-named-rules": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "17070c412cc790f7f4934938735ef0fa678861f5aaeb44610f4bb737a7cfc5ad"
+      }
+    },
+    {
+      "sentence": "What each role holds (`guidelines/implementing/data/indexing` is a worked example; its parts are `rules`, `look-for`, `a-complete-review-must-establish` and `a-build-must-establish`, among others):",
+      "follows": "gf-roled-parts",
+      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section",
+      "routed": {
+        "gf-roled-parts": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "d48f817d2a69a99230340fbad8ec558f833dc41a5c32a0100e99fa73d6d7c95d"
+      }
+    },
+    {
+      "sentence": "| Role | Holds | Goes to |",
+      "follows": "gf-roled-parts",
+      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section",
+      "routed": {
+        "gf-roled-parts": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "1bb118c50cc6a7acbd65f0e5c948e3e4d2006f3c85cb28a1d9ffcfc400b27df5"
+      }
+    },
+    {
+      "sentence": "**Applies when:** any part of the guideline carries a `role`. (claim: gf-roled-parts-prior)",
+      "follows": "gf-roled-parts",
+      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section",
+      "routed": {
+        "gf-roled-parts": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "a567988a0358ca5d352b872e501d148f6dce8ed25d0a329b4e988062901fbac8"
+      }
+    },
+    {
+      "sentence": "(claim: conv-four-skills-prior)",
+      "follows": "conv-four-skills",
+      "reason": "restates conv-four-skills, cookr tool behaviour the research left unsupported (conv-four-skills-prior) and the routing returned",
+      "routed": {
+        "conv-four-skills": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "5c64b147b8b04d49b9201a330eaabdbf7089c225a66eb27152d5979a8e4abb3f"
+      }
+    },
+    {
+      "sentence": "Frontmatter missing a required field, carrying `domain`, with a `type` other than `guideline`, or with a `triggers` name not in the trigger guide.",
+      "follows": [
+        "gf-frontmatter-complete",
+        "no-domain-field",
+        "gf-type-field",
+        "gf-triggers-field"
+      ],
+      "reason": "restates the prior fixed field list of gf-frontmatter-complete, which the routing returned as the required-meta-fields slot; the rule now names that slot; restates no-domain-field, which the research left unsupported (no-domain-field-prior; no outside source speaks to the domain field) and the routing returned; restates gf-type-field, which the research left unsupported (gf-type-field-prior) and the routing returned; restates gf-triggers-field, which the research left unsupported (gf-triggers-field-prior) and the routing returned",
+      "routed": {
+        "gf-frontmatter-complete": "returned",
+        "gf-triggers-field": "returned",
+        "gf-type-field": "returned",
+        "no-domain-field": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "5cdcb24e04dde11766d636a3d8dbb01a0384cee65016c4b5d2845c31430d5a24"
+      }
+    },
+    {
+      "sentence": "A bullet in a `rules` part that has no kebab-case name, states no RFC 2119 keyword, or shares its name with another rule.",
+      "follows": [
+        "gf-named-rules",
+        "gf-rfc-keywords"
+      ],
+      "reason": "restates gf-named-rules, contradicted and replaced from iso-list-item-unique-identifier, w3c-variability-identifier-per-item, w3c-optional-feature-designation and mdl-rule-names-and-aliases; restates gf-rfc-keywords, contradicted at MUST (rfc8174-keywords-not-required, w3c-requirement-styles-vary) and replaced from those claims at SHOULD",
+      "routed": {
+        "gf-named-rules": "replaced",
+        "gf-rfc-keywords": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "8002b10829038eb9c20f96310f038e4af802c609d271bf6afb8485571e7d1bf6"
+      }
+    },
+    {
+      "sentence": "A missing `research/research.json` or `research/research.md`, or one not in the documented shape.",
+      "follows": "gf-research-folder",
+      "reason": "restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot",
+      "routed": {
+        "gf-research-folder": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "b9b4419b3b443db83dd38c4ab4e8ffe3b80cf444524df08c1e30ea9c46128de8"
+      }
+    },
+    {
+      "sentence": "A part without a role, a role not in the list, a role on the intro or the history, a roled guideline missing a `rules`, `review-focus`, `review-bar` or `build-bar` part, `routes` or `hosts/` set, or a roled guideline under `guidelines/reviewing/`.",
+      "follows": [
+        "gf-roled-parts",
+        "conv-role-values",
+        "conv-roled-artifact-complete",
+        "conv-no-roles-under-reviewing"
+      ],
+      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section; restates conv-role-values, contradicted (its role list lacks slots) and merged into the replaced gf-roled-parts; restates conv-roled-artifact-complete, cookr tool behaviour the research left unsupported (conv-roled-artifact-complete-prior) and the routing returned; restates conv-no-roles-under-reviewing, cookr tool behaviour the research left unsupported (conv-no-roles-under-reviewing-prior) and the routing returned",
+      "routed": {
+        "conv-no-roles-under-reviewing": "returned",
+        "conv-role-values": "replaced",
+        "conv-roled-artifact-complete": "returned",
+        "gf-roled-parts": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "d67bf1ce327a2f2ddf632735ba017e33fc4597133f1add5a8e7602bb9bcb5d7c"
+      }
+    },
+    {
+      "sentence": "A `## Compliance` section that does not list evaluated checks and their status.",
+      "follows": "gf-compliance-section",
+      "reason": "restates gf-compliance-section, which the research left unsupported (gf-compliance-section-prior; no source found for a compliance section) and the routing returned",
+      "routed": {
+        "gf-compliance-section": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence says nothing beyond the followed rules' prior quotes.",
+        "pin": "92cb8f77cd06d7cb0d3adb821815f0783cf80bdc6de95375e1b91e80e2a9a579"
+      }
+    }
+  ],
+  "dropped": [
+    {
+      "sentence": "**Write the H1 and the summary next.** Copy the frontmatter `title` into the H1 word for word, then write the summary statement directly under it: the action a reader takes, first, in a paragraph that stands without the rest of the doc.",
+      "reason": "its copy-the-title-into-the-H1 half is refuted by mdl-md025-front-matter-title and google-single-h1 (a frontmatter title already counts as the top-level heading, so an H1 copied from it gives the page two), and it restated gf-title-heading, which the routing replaced by single-h1; its summary half is carried by the Give the title once, then the summary how-to bullet and gf-summary-statement (rfc7322-abstract-required, rfc7322-order-required)",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "9cc4dd8a11f5f0b6a7433b633872063faaf3974f786fb80bb8309451cbbb8148"
+      }
+    },
+    {
+      "sentence": "**Choose the keyword from the evidence.** A rule reads truest at the strength of the weakest claim it cites: a claim that says must supports a MUST, and a claim that says should, or that a second check found only partly supported, supports a SHOULD.",
+      "reason": "describes the cookbook's own process for setting a rule's strength, which this guideline now leaves to adc.guideline.cookbook.authoring.rule-ownership-and-strength and links to; no claim in research.json states it (the base's own rationale said no claim in its research does), and the second-check wording it quotes is this team's process, not a practice of the topic",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "de49380e17d13920893da608b4b94ed3f880334a3d86f491215c05be297b4749"
+      }
+    },
+    {
+      "sentence": "**Frontmatter is the document's metadata, and a schema can check it.** RFC 7322 lists the elements every RFC carries and marks the required ones, and xml2rfc v3 holds a document's metadata in a front element ahead of the abstract.",
+      "reason": "its xml2rfc v3 half rests on a source research.json does not list (RFC 7991; no xml2rfc or rfc7991 claim), so no rule of the topic should carry it; its RFC 7322 half is carried by the Meta fields are a team's setting rationale bullet (rfc7322-required-elements) and gf-frontmatter-complete",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "5da82f45ff07abffa56e20dcdf854e91472c52e3a9b643d50b0b761f4ab2cc6b"
+      }
+    },
+    {
+      "sentence": "JSON Schema's `required` names the fields an object must have, `additionalProperties: false` refuses one the format forbids, such as `domain`, and `enum` holds a field such as `type` to a fixed set; remark-lint-frontmatter-schema applies such a schema to Markdown frontmatter.",
+      "reason": "its `enum` half rests on a page research.json does not list (JSON Schema's enumerated-values page; no enum claim) and stated the closed `type` set of gf-type-field, which the research left unsupported (gf-type-field-prior); its remark-lint-frontmatter-schema half rests on a source research.json does not list (no remark-lint claim); its `required` and `additionalProperties` half is carried by the Meta fields are a team's setting rationale bullet and gf-frontmatter-complete (json-schema-required, json-schema-additional-properties)",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "5003a4fc1bd6cbe0ba3346cc0f3b25b26291a61aa795cf5423fdc82276f5c9a0"
+      }
+    },
+    {
+      "sentence": "WCAG gives each success criterion a number and a short name, xml2rfc gives blocks anchors, and Vale can scope a check to list items.",
+      "reason": "rests on sources research.json does not list (WCAG 2.2, RFC 7991 xml2rfc, Vale's scopes page); rule naming now rests on iso-list-item-unique-identifier, w3c-variability-identifier-per-item and mdl-rule-names-and-aliases, which the Names rationale carries",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "9143f201a922f98db73dcaecb4bcf729b6597b5b8c47fb487ea6b67809e612b2"
+      }
+    },
+    {
+      "sentence": "The W3C Manual of Style asks editors to be careful not to break links in revisions, and OWASP ASVS notes that its identifiers, which are positional, may change between versions, so a reference to one without its version becomes a problem as the standard grows and changes.",
+      "reason": "its OWASP ASVS half rests on a source research.json does not list (no asvs-* claim); its W3C half is carried by mos-keep-anchors-across-versions in the Names rationale, and positional ids now rest on iso-dated-references-renumbering",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "f2ff2150f792c17fb9a9d62fb56716e44fd30fc8f49d72e3a5d60a2ef3eed9c2"
+      }
+    },
+    {
+      "sentence": "Di\u00e1taxis keeps explanation closely bounded rather than mixed with instruction, and Martin Fowler reads normative text as the standard itself, which is why the rationale lives in its own part and the rules hold only requirements.",
+      "reason": "its Martin Fowler half rests on a source research.json does not list (no fowler-* claim); its Di\u00e1taxis half and the practice, reasons kept out of the rules, are carried by conv-rationale-to-references and the Each rule has its reasons rationale (diataxis-explanation-bounded)",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "bedacebfe875d6db583091b1fda9b3bb8e0d4246c309136ee01f933626d1cedb"
+      }
+    },
+    {
+      "sentence": "**Normative and informative are labelled.** The W3C QA Framework has a specification say how normative content is told from informative; the W3C Manual of Style asks that informative material be clearly distinguished, that each informative section say so at its start, and that no figure, example or note be made normative, as WCAG 2.2 treats its diagrams, examples and notes; editors are warned against informative text that sounds normative; and RFC 7322 has a reference list mark each reference normative or informative.",
+      "reason": "its WCAG 2.2 half rests on a source research.json does not list (no wcag-* claim); its W3C, Manual of Style and RFC 7322 halves are carried by the Normative and informative are labelled rationale and by informative-part-says-so, informative-text-not-normative-sounding, notes-and-figures-non-normative and references-marked-normative-or-informative (w3c-label-normative-informative, mos-distinguish-informative, mos-informative-say-so, mos-examples-informative, w3c-no-normative-language-in-informative, rfc7322-references-marked)",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "0c1c44f997210b63dc0c712c217773fbbd91abf9d73ec315ea8f9d63c7e1568e"
+      }
+    },
+    {
+      "sentence": "**One topic, one place.** GOV.UK's documentation style tells writers not to duplicate what existing documentation says, a Di\u00e1taxis how-to guide links to material that would get in its way, and Di\u00e1taxis reference links to how-to guides and explanation rather than containing them.",
+      "reason": "rests on sources research.json does not list (the GOV.UK documentation style guide and Di\u00e1taxis's how-to guides page; no govuk-* or diataxis-how-to claim); one source per topic and linking out now rest on iso-avoid-duplication, iso-by-reference, w3c-reuse-not-rewrite and diataxis-reference-links-out, carried in the rationale's One home per topic",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "f995a46eb37181f146978293ad3d0cc0d25b089b0d9331986b7f4b9eb8d80b96"
+      }
+    },
+    {
+      "sentence": "The W3C Process has a revised draft publicly document its substantive changes, and a report's status section explain or link to its significant changes.",
+      "reason": "its status-section half rests on no claim research.json holds (no W3C Process status-section claim); its substantive-changes half is carried by w3c-process-document-substantive-changes in the Versions rationale and change-history-explains-changes",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "840c2edb765b7d8dace6c6aa533b513e2a0dcdeb2472fc3b84ff89540da6c8b0"
+      }
+    },
+    {
+      "sentence": "**Structure is checked like code.** Write the Docs' docs-as-code practice writes documentation with the same tools as code; Astro content collections enforce frontmatter with a schema, markdownlint's MD043 checks headings against a required list, and Vale's existence check looks for listed tokens.",
+      "reason": "its Astro content collections and Vale existence-check halves rest on sources research.json does not list (no astro-* or vale existence claim); docs as code and MD043 are carried by check-guidelines-automatically and the A shared layout can be checked rationale (wtd-docs-as-code, mdl-md043-required-headings)",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "bf9eaf858f9a170b55a82022af5d154debb24e00336600e1aaa6196b8eb72a22"
+      }
+    },
+    {
+      "sentence": "**Questions left to the owner.** Whether gf-research-folder, gf-rule-cites-research, gf-rfc-keywords and gf-roled-parts stay MUST, since the outside sources put their substance at should or good-practice strength; whether gf-title-heading is kept, given markdownlint's default; whether gf-compliance-section is kept, since no source speaks to it; whether examples-are-non-normative is written as MUST NOT; whether normative-keywords-only-where-required belongs here or to requirement-keywords; whether keep-rule-lists-short applies to a rules part; whether the change history is ordered newest-first or oldest-first; whether the conv-* rules that state tool behaviour stay as design statements without outside research; and whether a rule is held to the strength of the weakest claim it cites, which no claim in this research states.",
+      "reason": "describes the guideline's own process: the questions the base left to the owner, each answered this run by the routing (gf-research-folder, gf-change-history as slots; gf-rfc-keywords, gf-roled-parts, gf-rule-cites-research, gf-title-heading replaced; gf-compliance-section and the conv-* tool rules returned unsupported) and by the strength rule",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "f15b2aacd1554117bed5126c129c6f949d1a9654f4304a62a0136f2393b27742"
+      }
+    },
+    {
+      "sentence": "[Clinical Practice Guidelines We Can Trust, Chapter 5: Current Best Practices and Standards for Development of Trustworthy CPGs: Part II, Traversing the Process](https://www.nationalacademies.org/read/13058/chapter/7) (The National Academies Press)",
+      "reason": "rests on a source research.json lists as unreadable: the National Academies Press copy of the IOM standards returned 403 (limitations); the IOM standards are now cited from the USPSTF-hosted standards sheet",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "a80c79c3d140695a97d7bd1e9a9d4d4fcadef5aa86666aa7453607180c7534a6"
+      }
+    },
+    {
+      "sentence": "[Clinical Practice Guidelines We Can Trust, Chapter 1: Introduction](https://www.nationalacademies.org/read/13058/chapter/3) (The National Academies Press)",
+      "reason": "rests on a source research.json lists as unreadable: the National Academies Press copy of the IOM standards returned 403 (limitations); the IOM standards are now cited from the USPSTF-hosted standards sheet",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "f2ece6b861159e4ef532e3ba4b904b6510605b53990ccac068e1723a59f2643f"
+      }
+    },
+    {
+      "sentence": "[Documentation style guide](https://docs.publishing.service.gov.uk/manual/docs-style-guide.html) (GOV.UK Developer Documentation)",
+      "reason": "a source research.json does not list and no claim cites (no govuk-* claim); avoiding duplication now rests on iso-avoid-duplication and w3c-reuse-not-rewrite",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "7b53d2922aca62a61fb4f4ba97300574f73e1e727c5b406c2750fcd19cb5b3fa"
+      }
+    },
+    {
+      "sentence": "[markdownlint Custom Rules (doc/CustomRules.md)](https://github.com/DavidAnson/markdownlint/blob/main/doc/CustomRules.md) (GitHub (DavidAnson/markdownlint))",
+      "reason": "a page research.json does not list; custom markdownlint rules now rest on mdl-custom-rules, taken from markdownlint's README, which the references list",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "5fdde8c31430180aaad75708eddd494b6bd925ba54252df907f9d511de358fd1"
+      }
+    },
+    {
+      "sentence": "[Existence](https://docs.vale.sh/checks/existence) (docs.vale.sh)",
+      "reason": "a page research.json does not list and no claim cites (no vale existence claim); Vale is now cited only for vale-rule-per-file, vale-params and vale-config-without-touching-rules, from its Styles page",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "102640c15a65402ed0016bac8e151cc704d11718eadff293fda0258b4102a6a5"
+      }
+    },
+    {
+      "sentence": "[Scopes](https://docs.vale.sh/topics/scopes) (docs.vale.sh)",
+      "reason": "a page research.json does not list and no claim cites (no vale scopes claim); Vale is now cited from its Styles page",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "e3f9091aadb218d015cff0c0161d1a4ecb9aa2822c506bed4bda613a2367c2a6"
+      }
+    },
+    {
+      "sentence": "[Content collections](https://docs.astro.build/en/guides/content-collections/) (docs.astro.build)",
+      "reason": "a source research.json does not list and no claim cites (no astro-* claim); checking guidelines automatically now rests on wtd-docs-as-code, mdl-md043-required-headings, mdl-custom-rules and vale-rule-per-file",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "843adb0b33a2e91fcf8ac4cbd5ae2566a7c8f9815586ee1233e38d070c92fd46"
+      }
+    },
+    {
+      "sentence": "[OWASP Application Security Verification Standard (README)](https://github.com/OWASP/ASVS/blob/master/README.md) (GitHub (OWASP/ASVS))",
+      "reason": "a source research.json does not list and no claim cites (no asvs-* claim); stable and non-positional rule names now rest on mos-keep-anchors-across-versions, mdl-rule-names-and-aliases and iso-dated-references-renumbering",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "61a3091bb764ec52f90f5e82b31ffcb920b5a87c4317fa3cc604892bb2fd7815"
+      }
+    },
+    {
+      "sentence": "[RFC 7991: The \"xml2rfc\" Version 3 Vocabulary](https://www.rfc-editor.org/rfc/rfc7991) (RFC Editor (IAB stream))",
+      "reason": "a source research.json does not list and no claim cites (no xml2rfc or rfc7991 claim)",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "3e68bb100b90437974eeb0c24ec6c657ba8d539d87b780b2e65cd3244194e723"
+      }
+    },
+    {
+      "sentence": "[Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/) (W3C)",
+      "reason": "a source research.json does not list and no claim cites (no wcag-* claim); keeping examples, notes and figures informative now rests on iso-examples-no-requirements and mos-examples-informative",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "04e7d5a0195f5eaccb918008f9e97e369227e5a2346ff4cf4d3cf9553a3eee55"
+      }
+    },
+    {
+      "sentence": "[How-to guides](https://diataxis.fr/how-to-guides/) (diataxis.fr)",
+      "reason": "a page research.json does not list and no claim cites (no diataxis-how-to claim); linking out now rests on diataxis-reference-links-out, iso-by-reference and w3c-reuse-not-rewrite",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "a11d7af3fc39f12920b41194e3d577996ec3589be5aeed7e54f629bf557af70d"
+      }
+    },
+    {
+      "sentence": "[Standards Speak](https://www.martinfowler.com/bliki/StandardsSpeak.html) (martinfowler.com)",
+      "reason": "a source research.json does not list and no claim cites (no fowler-* claim); keeping reasons out of the rules now rests on diataxis-explanation-bounded and nasa-one-thought",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "eaec98daeaf2d5bee2eeedb32f7832567807479b35d34b34a1025d459b900f34"
+      }
+    },
+    {
+      "sentence": "**conformance-and-scope-statement**: A guideline SHOULD include a statement describing what is required of those who follow it. (claim: w3c-qa-conformance-clause)",
+      "reason": "w3c-include-conformance-clause and w3c-conformance-clause-defines-requirements make the conformance statement a requirement, so its SHOULD level is refuted; the practice is carried at MUST by conformance-statement",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "368035527e8a3608d9bd18f714424ac3dbe53b27e8a2b95962af0c907a0e6823"
+      }
+    },
+    {
+      "sentence": "**guideline-defines-scope**: A guideline SHOULD define its scope. (claim: w3c-qa-define-scope)",
+      "reason": "w3c-define-scope and iso-scope-mandatory make the scope mandatory, so its SHOULD level is refuted; the practice is carried at MUST by guideline-defines-scope",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "1b4fd840bd7d1c0fdd9f21a0ff114269f8619c205b383fc94ce9478c7d9fc3af"
+      }
+    },
+    {
+      "sentence": "**scope-holds-no-requirements**: A guideline's scope statement SHOULD NOT include any requirements. (claim: w3c-qa-no-requirements-in-scope)",
+      "reason": "iso-scope-no-requirements bars requirements from the scope, so its SHOULD NOT level is refuted; the practice is carried at MUST NOT by scope-holds-no-requirements",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "76b9b5a19a209d5035ca6d4bce6e69375358bfbd77ca4fa3f080fe7682f1dc34"
+      }
+    },
+    {
+      "sentence": "**normative-keywords-only-where-required**: A rule SHOULD use the RFC 2119 keywords with care and sparingly, only where they are required for interoperation or to limit harmful behaviour. (claim: rfc2119-use-sparingly)",
+      "reason": "rfc2119-sparingly says the keywords are used only where required, so its SHOULD level is refuted; the practice is carried at MUST by normative-keywords-only-where-required",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "52d98bbd8c8fd741cc1b4aab86f32c861849a51f03241475ca19bfa8475a1f1c"
+      }
+    },
+    {
+      "sentence": "**references-marked-normative-or-informative**: A guideline's reference list SHOULD say whether each reference is normative or informative. (claim: rfc7322-references-normative-informative)",
+      "reason": "rfc7322-references-marked says the RFC Style Guide requires each reference to be marked, so its SHOULD level is refuted; the practice is carried at MUST by references-marked-normative-or-informative",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
+        "pin": "4b3e7a334d3d05f5d2fb2ff02a4ebaf0c35e6715df833a1d4ae764b35ceeb8a7"
+      }
+    }
+  ],
+  "counts": {
+    "verbatim": 0,
+    "reworded_judged": 96,
+    "reworded_unjudged": 0,
+    "judged_fail": 29,
+    "stale": 0,
+    "obsolete_judged": 0,
+    "obsolete_unjudged": 0,
+    "returned": 24,
+    "replaced": 16,
+    "retired": 0,
+    "follows_judged": 35,
+    "follows_unjudged": 0,
+    "dropped_judged": 29,
+    "dropped_unjudged": 0
+  }
+}
