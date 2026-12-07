@@ -28,6 +28,6 @@
 - `coordinate-directly-with-the-other-team`: where used, the team coordinated directly with the team it depends on, or through a scout.
 - `define-how-teams-interact-on-a-dependency`: the two teams on each dependency have named how they interact over it.
 - `plan-for-late-dependency-delivery`: the plan allows for a delivery arriving late, broken or incomplete, and relies on it only once it can be evaluated.
-- `reduce-dependencies-before-tracking`: the teams, work components and architecture are organised to minimise the dependencies between teams.
+- `minimise-dependencies-between-teams`: the teams, work components and architecture are organised to minimise the dependencies between teams.
 - `rescope-to-remove-difficult-dependency`: where used, the re-scoping and the dependency it removed are recorded.
 

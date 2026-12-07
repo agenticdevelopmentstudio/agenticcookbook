@@ -35,7 +35,7 @@
 
 ### At-risk dependencies
 
-- **at-risk-dependency-logged-as-risk**: A dependency under uncertainty SHOULD be acknowledged as a source of risk with a management plan, with the threats to it captured in the risk register and its documented risk driving its status and escalation (claims: apm-risk-with-management-plan, ntt-risk-drives-rag-escalation)
+- **at-risk-dependency-logged-as-risk**: A dependency under uncertainty SHOULD be acknowledged as a source of risk with a management plan, with the threats to it captured in the risk register that [adc.guideline.planning.project-management.risk-tracking](cookbook:a55182ef-3144-407c-b64a-6377f37f5c63) keeps, and its documented risk driving its status and escalation (claims: apm-risk-with-management-plan, ntt-risk-drives-rag-escalation)
 - **at-risk-dependency-reviewed-against-milestones**: A threat to a dependency, such as it being late or off-spec, SHOULD be reviewed for its schedule implications on the project's milestones (claim: apm-review-against-milestones)
 
 ### Escalating and coordinating
@@ -48,6 +48,6 @@
 
 ### Reducing dependencies
 
-- **reduce-dependencies-before-tracking**: Teams, their work components and their architecture SHOULD be organised to minimise the dependencies between them, so that each team can complete its work without fine-grained coordination outside the team (claims: govs002-minimise-dependencies, dora-loosely-coupled, less-feature-teams-minimise, magennis-each-dependency-halves)
+- **minimise-dependencies-between-teams**: Teams, their work components and their architecture SHOULD be organised to minimise the dependencies between them, so that each team can complete its work without fine-grained coordination outside the team (claims: govs002-minimise-dependencies, dora-loosely-coupled, less-feature-teams-minimise, magennis-each-dependency-halves)
 - **rescope-to-remove-difficult-dependency**: In extreme circumstances, a project MAY be re-scoped to remove a difficult dependency, for example by bringing its delivery within the project's control (claim: apm-rescope-extreme)
 
