@@ -201,3 +201,16 @@ Two or more rules of this guideline that require the same practice are written a
 ## Deduped questions
 
 none
+
+## Round 1 findings
+
+Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+- R1.1: `a-build-must-establish.md`, the line for `reduce-dependencies-before-tracking`: the build bar asks for more than the rule. The rule (`rules.md`, "Reducing dependencies") requires only that teams and their technical architecture be organised to minimise the dependencies between teams. The build line adds "and each dependency that could be removed was removed or the reason for keeping it is recorded". That is a per-dependency removal requirement that neither the rule nor its claims (reduce-dependencies-by-team-design, less-minimise-dependencies-feature-teams, each-dependency-halves-on-time-chance) contain. This is the only build line that outruns its rule; the other 27 match theirs. Fix: cut the line back to the rule, for example "the teams and their architecture are organised to minimise inter-team dependencies".
+- R1.2: `recording-and-tracking-a-dependency.md` and the references (`references.md` and `artifact.json` `meta.references`): content carried over from the prior text that the research does not hold. The brief says to write from the research alone. Every instance:
+    - (1) Step 5: "GitHub recommends automating updates so the project stays current". No claim or source in research.json says this.
+    - (2) The Jira bullet: "Jira Plans treats work-item links as Blocks dependencies", "calculating off-track from the schedule" and "can show only the off-track ones". jira-plans-off-track-dependencies holds only the red arrow or chain icon for an off-track dependency.
+    - (3) The RAID-log bullet: "but links nothing". No claim says this.
+    - (4) The last tool bullet: "No tracker gives a dependency its own owner, need-by date or status". No claim says this. The research says only that the health set applies to projects (the trust basis of tracker-health-on-track-at-risk-off-track).
+    - (5) Four reference URLs that are not research sources and that no claim cites: https://framework.scaledagile.com/pi-objectives/, https://kanbanguides.org/english/, https://prince2.wiki/Manage_by_exception and https://support.atlassian.com/jira-software-cloud/docs/configure-dependencies-in-jira-for-advanced-roadmaps/. They appear both in `meta.references` and in the matching `references.md` entries (Scaled Agile *PI Objectives*, the Kanban Guide's `english/` link, the first PRINCE2 Wiki link, and the Jira Plans configure page).
+    - Fix: remove (1), (3) and (4). Cut (2) down to what jira-plans-off-track-dependencies holds: "Jira Plans and its Program board turn a dependency's arrow or chain icon red when it is off track". Drop the four URLs from both `meta.references` and `references.md`, or replace each with the research source it stands for: the research's own spellings of the LeSS and InfoQ URLs (https://less.works/less/framework/coordination-and-integration and https://www.infoq.com/articles/blockers-defects-process-improvement/), which `meta.references` now spells differently.
