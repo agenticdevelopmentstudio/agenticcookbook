@@ -9,6 +9,6 @@ This part is informative: it shows one way to write a principle that keeps the r
 - Use one term for each concept, drop anything tied to a date or a soon-to-change version, and check that no bullet contradicts another or an instruction loaded with it.
 - When the principle loads on every task, count it with the others that do, not alone, and measure that total against the hosts' own limits.
 - Let tools decide what they can: run `cookr validate` for the frontmatter, the type, the roles and the citations, and a markdownlint or Vale rule for headings and counts. Keep the reviewer for whether the statement leads with the most important point and whether the bullets are actionable.
-- For a roled principle, give every part but the intro and the history one role with `cookr roles set`, then run `cookr roles check` to confirm that every rule has its build line.
+- For a roled principle, give every part but the intro and the history one role with `cookr roles set`, then run `cookr roles check` to confirm the census of roled parts and that every rule has its build line.
 - Record each new version with `cookr bump <folder> --summary "<what changed>"`, which adds a dated entry to the change history.
 

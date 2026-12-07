@@ -7,9 +7,9 @@
 - `pf-actionable-guidance`: unless the statement is self-evident in practice, bullets give its practical applications
 - `pf-bullet-right-altitude`: each bullet is specific enough to guide a decision yet flexible enough to work as a heuristic
 - `pf-bullet-sentence-form`: each bullet is in the form the team's `bullet-sentence-form` setting names
-- `pf-bullet-list-shape`: each list holds at least two items, no more than seven where it can, all of one structure
+- `pf-bullet-list-shape`: each list holds two to seven fairly short items, at least two and no more than seven where it can, all of one structure
 - `pf-state-why`: the principle says why it holds
-- `pf-only-what-the-agent-lacks`: the text holds only guidance the agent could not work out for itself and no tool or linter checks
+- `pf-only-what-the-agent-lacks`: the text holds only guidance the agent could not work out for itself and no tool or linter checks, and copies in no common style convention the agent already knows
 - `pf-bullet-for-an-observed-gap`: each bullet answers a failure or missing context the agent shows when it runs the task without it
 - `pf-brevity`: the body, without frontmatter and change history, is within the team's `principle-body-line-cap`
 - `pf-always-loaded-budget`: a principle that loads on every task was sized with everything else always loaded, against the hosts' limits
