@@ -1,8 +1,25 @@
 # Integrate: guideline-formatting
 
+Not integrated: the topic stopped at stage 5. Round 4, the round its lossless failure opened, failed review.
+
 ## Lossless
 
-The stop after round 4 is void. Round 4 was the round that the lossless failure after round 3 opened (L3.1 to L3.102, now `lossless-3.void.md`). That failure came from a defect in `cookr roles lossless`, not from the topic's content. The defect had two parts. First, the check did not strip a cited rule's citation before matching the rule against its prior quote in `research/research.json`, so rules the research routed away (returned or replaced) were reported missing. Second, it had no way to account for a reference line whose source the research dropped. adtoolkit 63b488e8 fixes both. Stage 5 is re-run with the fixed cookr. The moved entries that covered only a routed rule are removed from `lossless.json` (14 entries: 24 base sentences returned and 16 replaced are now accounted by the research). So are the 23 entries that cover no missing sentence.
+The lossless failure after round 3 (`lossless-3.md`, L3.1 to L3.102) opened round 4, and round 4's review failed. Under the skill, that stops the topic.
+
+Part of the failure came from a defect in `cookr roles lossless`, which adtoolkit 63b488e8 fixes. The check did not strip a cited rule's citation before matching it against its prior quote in `research/research.json`, so rules the research had routed away were reported missing. On 2026-12-06 stage 5 was re-run with the fixed cookr. The 14 entries that covered only a routed rule are removed from `lossless.json`, and the 24 returned and 16 replaced base sentences are now accounted for by the research. The 23 entries that cover no missing sentence are removed too.
+
+The stop stands, because the failure was not all the defect. Of the 102 L3 failures:
+- 12 were the routed-rule defect (8 returned, 4 replaced);
+- 4 were a second cookr defect: a rule name inside a code span lends a negation or a number;
+- 23 no longer fail;
+- 12 now need only a judge;
+- 51 still fail a tripwire under the fixed cookr. These are the failures that keep the stop:
+  - the build-bar and review-bar lines for `gf-change-history`, `conv-legacy-keeps-working`, `conv-skill-names` and `gf-roled-parts`, and the line "The build bar has exactly one line per named rule";
+  - the how-to's frontmatter, keyword-choice and indentation steps;
+  - 11 rationale sentences, most naming sources;
+  - 10 reference lines whose sources are still in the research but are no longer in `references`;
+  - the base rules `gf-summary-statement`, `conformance-and-scope-statement`, `gf-structured-guidance` and `no-positional-rule-identifiers`;
+  - the role table rows, the research-format sentences, and the review-focus findings.
 
 ## For the owner
 
