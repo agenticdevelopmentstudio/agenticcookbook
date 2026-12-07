@@ -5,8 +5,8 @@ The guideline: {{repo}}/{{artifact}}/ (artifact.json and one .md per part).
 Its accounting: {{repo}}/{{artifact}}/lossless.json. Each `moved` entry maps a
 sentence of the old text (at commit {{base}}) to the rules or parts that now
 carry it; each `obsolete` entry names a sentence dropped, with the reason;
-each `follows` entry names a sentence that left with a rule the research
-returned or replaced (`follows`), with the reason.
+each `follows` entry names a sentence that left with one or more rules the
+research returned or replaced (`follows`, a name or a list), with the reason.
 Run cookr exactly as `{{cookr}} <command>`.
 
 For each entry that the last run below reports "reworded, and no judged pass"
@@ -14,14 +14,14 @@ or obsolete or follows and unjudged:
 1. Read the old sentence (`sentence`, and its context at
    `git -C {{repo}} show {{base}}:{{artifact}}/<part>.md` when you need it) and
    every target the entry's `to` names. For a follows entry, read instead the
-   `prior` quotes of its rule that step 3's `--pin-for` prints.
+   `prior` quotes of its rules that step 3's `--pin-for` prints.
 2. Judge meaning, not words: `pass` when the targets together say at least
    what the old sentence said, at the same or a stronger requirement level
    (an unkeyed instruction kept at SHOULD keeps it), with every condition,
    scope and reason kept; `fail` when anything is lost or weakened. For an
    obsolete entry: `pass` only when its reason is true of the research. For
    a follows entry: `pass` only when the sentence says nothing beyond the
-   rule's prior quotes (no requirement, condition, value or scope they lack);
+   rules' prior quotes together (no requirement, condition, value or scope they lack);
    `fail` when it says anything more.
 3. Get the entry's pin: `{{cookr}} roles lossless --pin-for {{artifact}} --entry <n>`
    (n counts from 1, the moved entries in order, then the obsolete ones,
