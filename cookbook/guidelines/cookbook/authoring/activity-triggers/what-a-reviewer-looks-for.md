@@ -1,8 +1,8 @@
 
 - A `triggers` value that is not admitted to the trigger vocabulary, or a candidate value used before the editor approved it.
-- A new value proposed with no stated reason why no existing value covers the activity, admitted with no editor's review, or not marked as a candidate while it waited.
-- A classified guideline with more triggers than the team's `triggers-per-guideline` allows, or none.
-- A vocabulary value with no definition or no scope note; a value with two meanings or two canonical labels; two values with one meaning; overlapping values whose scope notes do not say which applies.
+- A new value nominated for an activity an existing value already covers, admitted with no editor's review of whether an existing value covers it, or not marked as a candidate while it waited.
+- A classified guideline whose trigger count falls outside the range the team's `triggers-per-guideline` sets: more than its most, or fewer than its fewest.
+- A vocabulary value with no scope note, or with no definition or an ambiguous or redundant one; a value with two meanings or two canonical labels; an activity with two canonical values; overlapping values whose scope notes do not say which applies.
 - A value's description that does not use the words of the tasks it serves, or a value with no aliases from observed usage.
 - A value with no history note giving its date of entry, or a change recorded with no date or no person responsible.
 - A rename with no date in the history note, or one that drops the old value instead of keeping it as an alternative label.

@@ -1,5 +1,5 @@
 
-- `load-by-activity-not-all`: the agent loads the guidelines its activity's triggers select, not every guideline.
+- `load-by-activity-not-all`: guidelines are the on-demand tier: the agent loads, when they are needed, the guidelines its activity's triggers select, not every guideline.
 - `filter-only-when-corpus-outgrows-context`: loading the whole corpus instead of filtering is done only when it fits in the prompt.
 - `guideline-declares-activities`: every guideline built declares the activities it serves.
 - `triggers-field-in-meta`: the triggers sit in the guideline's `triggers` frontmatter field.
@@ -7,23 +7,22 @@
 - `principles-always-loaded`: principles are loaded into every task's context.
 - `keep-always-loaded-core-small`: the always-loaded tier holds only what every task needs.
 - `split-large-instruction-files`: a large instruction file is split into smaller, composable files.
-- `trigger-filtered-on-demand`: guidelines load only when an activity's trigger selects them.
 - `fallback-when-tags-miss`: a description-based selection covers tasks whose triggers miss a guideline.
-- `log-loaded-guidelines`: where logging is built, it records which guidelines loaded, when and why.
-- `escalating-checkpoint-pattern`: a fast check runs at each commit and a broader one at a later checkpoint.
+- `log-loaded-guidelines`: the loader can log which guidelines it loaded, when and why.
+- `escalating-checkpoint-pattern`: each later checkpoint runs a broader, slower set of checks than the one before it.
 - `pre-commit-checklist`: the `pre-commit` set is checked before every commit, stays fast, and holds no more rules than `pre-commit-set-size` sets.
-- `pre-pr-audit`: the broader `pre-pr` set is checked before a change merges.
+- `pre-pr-audit`: the `pre-pr` set is checked before a change merges.
 - `check-cost-proportional-to-stakes`: where adopted, a checkpoint's checking grows with the stakes of the action it guards.
 - `canonical-values-only`: every `triggers` value is admitted to the vocabulary, and an uncovered activity was nominated as a candidate instead.
-- `triggers-from-canonical-taxonomy`: the field's values come from the one editor-kept vocabulary, each admitted after the editor's review.
-- `few-focused-triggers`: every classified guideline carries no more triggers than `triggers-per-guideline` allows.
-- `favour-existing-trigger-values`: every new value's nomination states why no existing value covers the activity.
+- `triggers-from-canonical-taxonomy`: one vocabulary is kept by its editor, who reviewed every new or nominated value, first for whether an existing value covers it.
+- `few-focused-triggers`: every classified guideline carries a count of triggers within the range `triggers-per-guideline` sets, no more than its most and no fewer than its fewest.
+- `favour-existing-trigger-values`: every activity an existing value covers is tagged with that value, and a new value was nominated only where none covers it.
 - `candidate-values-marked-until-approved`: every candidate value is marked as one and held apart until approved.
-- `canonical-trigger-vocabulary`: every value in the vocabulary has one preferred label, a non-redundant definition and a scope note.
-- `trigger-one-meaning-one-label`: no value has more than one meaning.
+- `canonical-trigger-vocabulary`: the trigger values are kept as a controlled vocabulary, developed and maintained as ISO 25964-1 recommends.
+- `trigger-one-meaning`: no value has more than one meaning.
 - `trigger-single-canonical-label`: no activity has more than one canonical value, and no value more than one canonical label.
-- `trigger-values-not-redundant`: no two values share a meaning.
-- `trigger-scope-note-per-value`: every value has a scope note saying how its use is limited, beside its definition.
+- `trigger-values-not-redundant`: every value has an unambiguous, non-redundant definition.
+- `trigger-scope-note-per-value`: every value has a scope note, apart from its definition, saying how its use is limited.
 - `overlapping-values-say-which-applies`: values whose scopes overlap each say which one applies.
 - `trigger-values-carry-key-terms`: every value's description names when it applies in the tasks' own words, key words first.
 - `aliases-from-observed-usage`: every value carries alternative labels drawn from the words observed in use.
