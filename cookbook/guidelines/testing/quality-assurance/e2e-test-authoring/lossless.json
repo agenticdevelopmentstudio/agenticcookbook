@@ -1292,6 +1292,12 @@
           "pin": "3e5b0fb27a7c8356c247f451209b02d7406498052ce8c82ca6c96f5cbc7870bb"
         },
         "seal": "4d9cf7350a7cfe2aff9f27607d6131e96e8949732cad4e9bd7722dc61185c057"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Credentials from environment variables or the CI secret store, env file and stored auth state out of git, and cy.session ids are kept in writing-a-spec step 7; keeping every secret out of the CI log and from the browser is kept at SHOULD by e2e-secrets-out-of-ci-logs and e2e-secrets-kept-from-browser.",
+        "pin": "f6f45c09843ce608ddaca19749bc53123d68396cc21582e45abcb31f58b5e960"
       }
     },
     {
