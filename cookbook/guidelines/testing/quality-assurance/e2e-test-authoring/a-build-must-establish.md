@@ -34,7 +34,7 @@
 - `e2e-gate-live-specs-needing-secrets`: where used, on GitHub Actions, live specs that need repository secrets do not run on fork-triggered workflows.
 - `e2e-no-secrets-in-source`: the change holds no secret: not in its source code, not in its fixtures, not in its comments, not in its mocked responses, not in its build artifacts.
 - `e2e-credentials-from-environment`: each secret a spec uses comes from outside the source code.
-- `e2e-sensitive-files-git-ignored`: each local file holding secrets is git-ignored, and stored authentication state lives in a git-ignored directory.
+- `e2e-sensitive-files-git-ignored`: each local file holding secrets or stored authentication state is git-ignored.
 - `e2e-secrets-kept-from-browser`: no secret is handed to the browser context; each sensitive value is read through an API that keeps it from the browser.
 - `e2e-secrets-out-of-ci-logs`: no secret appears in the CI log.
 - `e2e-no-secrets-in-session-id`: no `cy.session` id holds a password, token or other sensitive data.
@@ -46,6 +46,7 @@
 - `e2e-synthetic-data-not-real-user-data`: fixtures, comments and mocked responses hold synthetic data, not real user data.
 - `e2e-dedicated-test-accounts`: each spec that signs in signs in as a test account.
 - `e2e-account-per-worker`: tests that change server-side state use one test account per parallel worker.
+- `e2e-page-objects-keep-selectors-in-one-place`: where used, page objects give the specs a higher-level API and hold each element's selector in one place.
 - `e2e-page-objects-hold-no-assertions`: no page object makes a verification or assertion other than a check that its page loaded.
 - `e2e-focus-on-what-lower-levels-miss`: each E2E spec asserts only what lower-level tests cannot confirm, and no E2E spec re-tests the logic and edge cases lower-level tests cover.
 - `e2e-multiple-assertions-per-test`: where used, a test makes several assertions.

@@ -63,12 +63,13 @@
 
 ### Accounts and test data
 
-- **e2e-synthetic-data-not-real-user-data**: The fixtures, comments and mocked responses of a change to E2E specs SHOULD hold synthetic or fake data in place of production data about real people. (claims: ev-tw-production-data-hold, ev-tw-test-systems-less-protected)
+- **e2e-synthetic-data-not-real-user-data**: The fixtures, comments and mocked responses of a change to E2E specs SHOULD hold synthetic or fake data in place of production data about real people. (claims: pg-ico-synthetic-data, ev-tw-production-data-hold, ev-tw-test-systems-less-protected)
 - **e2e-dedicated-test-accounts**: A spec that signs in SHOULD sign in as a test account. (claims: ks-pw-account-per-worker, ks-pw-auth-state-sensitive)
 - **e2e-account-per-worker**: Tests that change server-side state SHOULD use one test account per parallel worker. (claims: ks-pw-account-per-worker, ks-pw-different-accounts-when-state-changes)
 
 ### What a spec asserts
 
+- **e2e-page-objects-keep-selectors-in-one-place**: A suite MAY use page objects to give its specs a higher-level API and keep each element's selector in one place. (claim: ks-pw-pom-higher-level-api)
 - **e2e-page-objects-hold-no-assertions**: Where a suite uses page objects, each page object SHOULD make no verification or assertion except a check that its page, and possibly the page's critical elements, loaded. (claims: ks-se-pom-no-assertions, ks-se-pom-page-loaded-check, ev-fowler-no-assertions-in-page-objects)
 - **e2e-focus-on-what-lower-levels-miss**: An E2E spec SHOULD assert only what lower-level tests cannot confirm, not repeating the edge cases and integrations that lower-level tests already cover. (claims: ev-vocke-no-repeat-lower-level, ev-vocke-push-tests-down, ev-google-larger-tests-cover-what-unit-tests-cannot)
 - **e2e-multiple-assertions-per-test**: An E2E test MAY make multiple assertions. (claim: bp-cy-multiple-assertions)
