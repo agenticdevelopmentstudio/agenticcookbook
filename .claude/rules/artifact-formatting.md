@@ -10,11 +10,11 @@ Each artifact type has a formatting guideline or compliance file that defines it
 
 | Type | Formatting source | Named rules |
 |------|----------------|--------|
-| Principle | `cookbook/guidelines/cookbook/authoring/principle-formatting/` | 39 |
-| Guideline | `cookbook/guidelines/cookbook/authoring/guideline-formatting/` | 59 |
-| Ingredient | `cookbook/guidelines/cookbook/authoring/ingredient-formatting/` | 72 |
+| Principle | `cookbook/guidelines/cookbook/authoring/principle-formatting/` | 33 |
+| Guideline | `cookbook/guidelines/cookbook/authoring/guideline-formatting/` | 53 |
+| Ingredient | `cookbook/guidelines/cookbook/authoring/ingredient-formatting/` | 66 |
 | Recipe | `tbd/compliance/artifact-formatting/recipe-formatting.md` (folds into `cookbook/guidelines/cookbook/recipe-quality/template-conformance/` when that area is planned) | 15 |
-| Cookbook | `cookbook/guidelines/cookbook/authoring/cookbook-formatting/` | 50 |
+| Cookbook | `cookbook/guidelines/cookbook/authoring/cookbook-formatting/` | 38 |
 
 Two guidelines apply to every type: `cookbook/guidelines/cookbook/authoring/requirement-keywords/` (RFC 2119 keyword use and case) and `cookbook/guidelines/cookbook/authoring/activity-triggers/` (a guideline's `triggers`).
 
