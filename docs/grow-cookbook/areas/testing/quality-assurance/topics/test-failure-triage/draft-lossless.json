@@ -1,0 +1,1152 @@
+{
+  "folder": "cookbook/guidelines/testing/quality-assurance/test-failure-triage",
+  "base": "f7736c6943a7d03f4426f4cf02638d12b705ddf8",
+  "draft": true,
+  "copies": [],
+  "checked": 189,
+  "missing": [],
+  "failures": [
+    {
+      "sentence": "`flake-cites-history-or-race`: each flake verdict cites outcome history on unchanged code or a race in the error.",
+      "to": [
+        "flake-cites-same-code-history",
+        "a-build-must-establish"
+      ],
+      "revised": "The race-in-the-error alternative is removed, the same-code history kept: every runner and CI definition the research read makes a flake only differing outcomes on unchanged code (pg-azure-flaky-definition, ks-playwright-flaky-status, ks-surefire-rerun-flaky, ks-develocity-flaky-single-build, ks-trunk-same-commit-detection, ks-buildkite-same-sha, ks-circleci-flaky-same-commit, ev-google-2016-flaky-rate), and bp-gitlab-e2e-sporadic-ambiguous says a race may be application instability rather than test flakiness (production-code causes: ev-google-2017-production-nondeterminism, ev-eck-not-just-tests); no claim makes a race visible in the error a basis for a flake verdict.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "flake-cites-same-code-history and its build line keep that each flake verdict cites outcome history on unchanged code, but lose a race in the error as an alternative basis; no rule or part carries it as a basis (the how-to's Flake line now says a visible race does not stand in for that history).",
+        "pin": "a9923e34adfe7334a20452ae219daa509f0561b0d82df275d5b1557cffc290ab"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "revised, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a revision passes only judged, draft or not)"
+    },
+    {
+      "sentence": "**flake-cites-history-or-race**: A flake verdict MUST cite the test's outcome history on unchanged code, such as a pass on retry or both a failure and a pass on the same revision, or a race visible in the error; that a failure seems intermittent is not a flake verdict. (claims: pg-ci-flaky-same-code-history, pg-playwright-flaky-status, pg-surefire-flaky-counted, bp-rerun-same-code-separates-flake, ks-luo-flaky-root-causes, ks-datadog-flaky-categories)",
+      "to": [
+        "flake-cites-same-code-history"
+      ],
+      "revised": "The race-in-the-error alternative is removed, the same-code history kept: every runner and CI definition the research read makes a flake only differing outcomes on unchanged code (pg-azure-flaky-definition, ks-playwright-flaky-status, ks-surefire-rerun-flaky, ks-develocity-flaky-single-build, ks-trunk-same-commit-detection, ks-buildkite-same-sha, ks-circleci-flaky-same-commit, ev-google-2016-flaky-rate), and bp-gitlab-e2e-sporadic-ambiguous says a race may be application instability rather than test flakiness (production-code causes: ev-google-2017-production-nondeterminism, ev-eck-not-just-tests); no claim makes a race visible in the error a basis for a flake verdict.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "flake-cites-same-code-history keeps the MUST, the same-code history and its examples and that seeming intermittent is not a flake verdict, but loses a race visible in the error as an alternative basis; no rule or part carries it (the how-to's Flake line says a race does not stand in for that history, and record-flake-cause-category's concurrency is a MAY label, not a basis).",
+        "pin": "721427bf46def7465a0d8813981746b7331d9be2059cc3bc1fc0adcc4343d674"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "revised, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a revision passes only judged, draft or not)"
+    },
+    {
+      "sentence": "**Flake**: the outcome differs on unchanged code; cite the history or the race.",
+      "to": [
+        "triaging-a-failed-test"
+      ],
+      "revised": "The race-in-the-error alternative is removed, the same-code history kept: every runner and CI definition the research read makes a flake only differing outcomes on unchanged code (pg-azure-flaky-definition, ks-playwright-flaky-status, ks-surefire-rerun-flaky, ks-develocity-flaky-single-build, ks-trunk-same-commit-detection, ks-buildkite-same-sha, ks-circleci-flaky-same-commit, ev-google-2016-flaky-rate), and bp-gitlab-e2e-sporadic-ambiguous says a race may be application instability rather than test flakiness (production-code causes: ev-google-2017-production-nondeterminism, ev-eck-not-just-tests); no claim makes a race visible in the error a basis for a flake verdict.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The how-to's Flake line keeps that the outcome differs on unchanged code and to cite that history, but loses citing the race as an alternative basis; no rule or part carries it (the line now says a visible race does not stand in for that history).",
+        "pin": "659656b56fd4da7b3ac73d3005cb1997843e8602cbe67f1fc4c3109feffec686"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "revised, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a revision passes only judged, draft or not)"
+    },
+    {
+      "sentence": "Checks that each verdict's evidence states what was observed and where, apart from inference, with the log lines copied in; that a product-bug verdict names the actual and expected result and where it was seen; that a flake verdict cites same-revision history or a visible race; that an environment verdict cites a signal across unrelated tests or an infrastructure observation; and that a stale-test verdict rests on an intended behavior change and names what the test should assert now.",
+      "to": [
+        "what-a-reviewer-looks-for",
+        "evidence-states-what-was-observed"
+      ],
+      "follows": "spec-rot-names-new-assertion",
+      "routed": {
+        "spec-rot-names-new-assertion": "returned"
+      },
+      "revised": "The race-in-the-error alternative is removed, the same-code history kept: every runner and CI definition the research read makes a flake only differing outcomes on unchanged code (pg-azure-flaky-definition, ks-playwright-flaky-status, ks-surefire-rerun-flaky, ks-develocity-flaky-single-build, ks-trunk-same-commit-detection, ks-buildkite-same-sha, ks-circleci-flaky-same-commit, ev-google-2016-flaky-rate), and bp-gitlab-e2e-sporadic-ambiguous says a race may be application instability rather than test flakiness (production-code causes: ev-google-2017-production-nondeterminism, ev-eck-not-just-tests); no claim makes a race visible in the error a basis for a flake verdict.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "what-a-reviewer-looks-for keeps the evidence, product-bug, environment (as a check outside the test) and stale-test checks, and the prior quote of spec-rot-names-new-assertion carries naming the new assertion, but the flake check loses a visible race as an alternative basis; no rule or part carries it (the reviewer part now says a flake must not rest on a race alone).",
+        "pin": "324ac3db5d067b00bade6c5d63918d6136bae1d0e6da295823ec5ad28729a2bb"
+      },
+      "stale": true,
+      "unjudged": true,
+      "reason": "revised, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a revision passes only judged, draft or not)"
+    }
+  ],
+  "obsolete": [],
+  "moved": [
+    {
+      "sentence": "`verdict-states-confidence-and-its-basis`: each verdict states its confidence, its basis and its gaps.",
+      "to": [
+        "verdict-states-confidence-and-its-basis",
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "verdict-states-confidence-and-its-basis and its build line still require each verdict to state its confidence, its basis and its gaps, at SHOULD, and add that an uncertain verdict names the missing evidence.",
+        "pin": "6e0b630d8fbb05aa3dd45160e6d6fef79151144b5a1eef4bfad5171ef0023dc4"
+      }
+    },
+    {
+      "sentence": "Each SHOULD rule is kept or its departure is stated: `never-force-a-verdict`, `gather-failure-artifacts-before-classifying`, `rerun-on-same-revision-before-calling-flake`, `pass-on-retry-does-not-clear-a-bug`, `find-the-change-that-introduced-the-failure`, `named-triage-rotation-owns-failures`, `separate-infrastructure-outcomes-from-test-failures`, `stale-test-distinguished-by-intended-behavior-change`, `distinguish-broken-from-flaky-by-failure-pattern`, `reproduce-in-the-failing-environment`, `verdict-states-confidence-and-its-basis`.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar's SHOULD line still lists all eleven rules named, each kept or its departure stated.",
+        "pin": "025bb1e026514d7864880cd82a46e6c2fe98a4a8cbb422af48717bbc16e7c11c"
+      }
+    },
+    {
+      "sentence": "Each MAY rule is noted where it was used: `record-flake-cause-category`, `known-failure-marked-expected-with-reason`.",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar's MAY line still names record-flake-cause-category and known-failure-marked-expected-with-reason, noted where used.",
+        "pin": "ebf47968151c017cc0639aea39df5ab5f2fdd0308d293a9bb0ba1e7bd867c3cf"
+      }
+    },
+    {
+      "sentence": "Before anyone fixes a failed automated test, gather its evidence and give the failure exactly one disposition from a fixed set: a product bug, a flake, an environment fault, a test made stale by an intended behavior change, or uncertain.",
+      "to": [
+        "intro"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The intro keeps gathering the evidence before any fix and exactly one disposition from a fixed set covering all five named classes (it adds a bug in the test).",
+        "pin": "59c1c4c3d101267a9832eb744304483695bdb539df33b0a2557bdd36ad3d0aac"
+      }
+    },
+    {
+      "sentence": "A **spec-rot** verdict is the stale-test disposition, and the *spec* is the failed test.",
+      "to": [
+        "triaging-a-failed-test"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The how-to's Stale test line keeps that a spec-rot verdict is the stale-test disposition and that the spec is the failed test.",
+        "pin": "faeb6e9c42e78b21c0c1d3bbabe863da4f1a77b48effd14ee66f3ee4b0267425"
+      }
+    },
+    {
+      "sentence": "A flake is defined by its history on unchanged code in every runner and CI system read: Playwright, Maven Surefire, Azure DevOps, CircleCI and Firebase Test Lab.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps that a flake is defined by its history on unchanged code in every runner and CI system read, and names Playwright, Maven Surefire, Azure DevOps, CircleCI and Firebase Test Lab among them.",
+        "pin": "51dcbaf7918a2a796414967928baf75783655b5d39d4c95abc12e240c1432488"
+      }
+    },
+    {
+      "sentence": "No source requires a stale-test verdict to carry the new assertion, and the name of that disposition is open.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps, word for word, that no source requires a stale-test verdict to carry the new assertion and that the name of that disposition is open.",
+        "pin": "8aab0c4f4f36186c862ad9546e94a4c69de1c9345f4ddab4dc3bc1513f82a14e"
+      }
+    },
+    {
+      "sentence": "In published triage the triager acts on the verdict, filing bugs, disabling tests and reverting culprits, so whether triage changes nothing is open.",
+      "to": [
+        "rationale",
+        "disposition-decides-the-action"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps that in published triage the triager acts on the verdict by filing bugs, disabling tests and reverting culprits, and settles the open question it raised (triage does change things), which disposition-decides-the-action states as a rule; nothing is weakened.",
+        "pin": "11cfd97bce1e6081e0f1ea85038c1f1cdc6d5c5477ba9f3ab2f4f3f6fa4c811b"
+      }
+    },
+    {
+      "sentence": "Playwright, *Retries*, *Trace viewer* and *Annotations*: https://playwright.dev/docs/test-retries, https://playwright.dev/docs/trace-viewer, https://playwright.dev/docs/test-annotations",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keep Playwright's Retries, Trace viewer (at its trace-viewer-intro page) and Annotations pages, adding Setting up CI.",
+        "pin": "57185528695c1079156ec470a14d278450ac6b59e00ed3735adfa461ecfd2a14"
+      }
+    },
+    {
+      "sentence": "Azure DevOps, *Manage flaky tests*: https://learn.microsoft.com/en-us/azure/devops/pipelines/test/flaky-test-management?view=azure-devops",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keep Azure DevOps' Manage flaky tests at the same page, without only the ?view query parameter.",
+        "pin": "afcfa7856a39bcc8c3de7416c5cffdcf9494c8ee4dbc6b0c9fbeea4562f1a164"
+      }
+    },
+    {
+      "sentence": "Mozilla sheriffing: https://firefox-source-docs.mozilla.org/testing/sheriffed-intermittents/index.html, https://wiki.mozilla.org/Sheriffing/How_To/Intermittent_bugs, https://wiki.mozilla.org/Sheriffing/How_To/Treeherder",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keep all three Mozilla sheriffing pages, the sheriffed-intermittents page and both wiki pages, and add the Treeherder try page.",
+        "pin": "76a48a3b3221f33377ae60fde31648082775d6dbe655d6cfb4cdb7b803d025a5"
+      }
+    },
+    {
+      "sentence": "ODNI, *ICD 203 Analytic Standards*: https://archive.dni.gov/files/documents/ICD/ICD-203.pdf",
+      "to": [
+        "references"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "References keep ODNI's ICD 203 Analytic Standards, the same document at dni.gov rather than archive.dni.gov.",
+        "pin": "8fbddf736f699655e9a4ac2679979e9d763d1bcc2e604e2fa2f92377187bac4b"
+      }
+    },
+    {
+      "sentence": "**never-force-a-verdict**: Where the evidence does not settle which disposition a failure has, the triager SHOULD give it the uncertain disposition rather than force it into another. (claims: bp-rerun-same-code-separates-flake, ks-treeherder-classification-set, ks-datadog-flaky-categories, ks-meta-pfs-posterior-uncertainty, bp-explain-uncertainty-and-gaps)",
+      "to": [
+        "never-force-a-verdict"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "never-force-a-verdict keeps the rule word for word at SHOULD; only its claims changed.",
+        "pin": "c85a2d0500b4f6b7422a5e88559b24e8dcff0b210a9dbf47a846562003c4caab"
+      }
+    },
+    {
+      "sentence": "**gather-failure-artifacts-before-classifying**: Before giving a failure a disposition, the triager SHOULD gather the evidence the runner and the CI system keep for it: the relevant log lines and stack trace, the screenshots, trace or video, the test's recent failure history, and the results of the rest of the run. (claims: pg-playwright-trace-on-first-retry, pg-firebase-artifacts, pg-gitlab-failure-history-and-screenshots, pg-xcode-test-report-insights, bp-failure-record-copies-log, ks-rootfinder-compares-pass-fail-logs, pg-android-orchestrator-isolates-crashes)",
+      "to": [
+        "gather-failure-artifacts-before-classifying"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "gather-failure-artifacts-before-classifying keeps the rule word for word at SHOULD.",
+        "pin": "cb17ecbf74793bb362a838b790da39c0a9d8560e016811df1233a5d088f84fd4"
+      }
+    },
+    {
+      "sentence": "**rerun-on-same-revision-before-calling-flake**: Before calling a failure a flake, the triager SHOULD rerun the failing test on the same revision and in the same configuration. (claims: bp-rerun-same-code-separates-flake, pg-github-rerun-same-sha-debug, pg-ci-flaky-same-code-history, pg-pytest-rerun-mitigates, pg-xcode-repeat-tests)",
+      "to": [
+        "rerun-on-same-revision-before-calling-flake"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rerun-on-same-revision-before-calling-flake keeps the rule word for word at SHOULD.",
+        "pin": "a7663e1615139c06d19177bb2eac585f9b1b4606be09d678a7974f9fc677ebe2"
+      }
+    },
+    {
+      "sentence": "**pass-on-retry-does-not-clear-a-bug**: A triager SHOULD NOT take a pass on retry as showing that the product code is free of the fault the failure exposed. (claims: ev-ignoring-flaky-hides-bugs, ev-flaky-fixes-fix-cut-bugs, ev-rerun-delays-root-cause, ev-flaky-erodes-trust, ev-reruns-may-not-manifest)",
+      "to": [
+        "pass-on-retry-does-not-clear-a-bug"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "pass-on-retry-does-not-clear-a-bug keeps the rule word for word at SHOULD NOT.",
+        "pin": "3b3772b9c394056f735070bea488e9995aebe053abc02bad00e4c789d6bfbc9e"
+      }
+    },
+    {
+      "sentence": "**find-the-change-that-introduced-the-failure**: When a test that passed on an earlier revision fails on a later one, the triager SHOULD identify the change that introduced the failure. (claims: ks-git-bisect-finds-culprit, bp-gardener-owns-new-failures, pg-gitlab-failure-history-and-screenshots)",
+      "to": [
+        "find-the-change-that-introduced-the-failure"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "find-the-change-that-introduced-the-failure keeps the rule word for word at SHOULD.",
+        "pin": "348e965f62013d63328522641031d15a63ef49cccbaac5a3a343b310d00acd2f"
+      }
+    },
+    {
+      "sentence": "**named-triage-rotation-owns-failures**: A team SHOULD name who triages the failures on the branches it watches: a person, a rotation or the team responsible for the test. (claims: bp-sheriffs-review-every-failure, bp-gardener-owns-new-failures, ks-buildkite-notify-responsible-team)",
+      "to": [
+        "named-triage-rotation-owns-failures"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "named-triage-rotation-owns-failures keeps the rule word for word at SHOULD.",
+        "pin": "2b6d4c97c0dbf272568340a45e1f98b6edc8c459c1f414fdef08f048e5dfa9cf"
+      }
+    },
+    {
+      "sentence": "**stale-test-distinguished-by-intended-behavior-change**: A failure SHOULD be given the stale-test disposition only when the change it failed on was meant to change the behavior the test checks. (claims: bp-failure-classes-flaky-bug-obsolete, bp-tests-change-only-on-behavior-change, pg-jest-snapshot-bug-or-update, ev-regenerating-instead-of-examining)",
+      "to": [
+        "stale-test-distinguished-by-intended-behavior-change"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "stale-test-distinguished-by-intended-behavior-change keeps the rule word for word at SHOULD.",
+        "pin": "38bbab818316dd699fdd7311d99063f3d329d7bf9e774b6441332214aa7afabb"
+      }
+    },
+    {
+      "sentence": "**distinguish-broken-from-flaky-by-failure-pattern**: A test that fails on every run of the same revision SHOULD be treated as failing deterministically, not as a flake, however many failures it has had. (claims: ks-trunk-broken-vs-flaky, ks-meta-pfs-broken-vs-flaky, pg-playwright-flaky-status)",
+      "to": [
+        "distinguish-broken-from-flaky-by-failure-pattern"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "distinguish-broken-from-flaky-by-failure-pattern keeps the rule word for word at SHOULD.",
+        "pin": "62515624048b0e08c1768af5793ba09501d0a8f9f2544b9c83cf374924e4a014"
+      }
+    },
+    {
+      "sentence": "**reproduce-in-the-failing-environment**: A triager SHOULD try to reproduce a failure in the environment where it failed, such as the CI pipeline, and not only on a local machine. (claims: ev-ci-only-flakiness, ev-reruns-may-not-manifest, pg-xcode-repeat-tests, ev-get-data-first)",
+      "to": [
+        "reproduce-in-the-failing-environment"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "reproduce-in-the-failing-environment keeps the rule word for word at SHOULD.",
+        "pin": "9521697f0137326aea5c930b792b24ec3b48bab6a011827f26ea439a2b6e6385"
+      }
+    },
+    {
+      "sentence": "**verdict-states-confidence-and-its-basis**: A verdict SHOULD state how confident it is, the evidence that confidence rests on, and the gaps that limit it. (claims: bp-explain-uncertainty-and-gaps, bp-separate-information-from-judgment, ks-meta-pfs-posterior-uncertainty, ev-every-test-flaky-to-some-degree)",
+      "to": [
+        "verdict-states-confidence-and-its-basis"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "verdict-states-confidence-and-its-basis keeps confidence, its evidence and its gaps at SHOULD and adds the uncertain verdict's missing evidence.",
+        "pin": "952254162315dc679fe1d93040a6c2c99daec1c66c5537eb2f8dc4566fd6df21"
+      }
+    },
+    {
+      "sentence": "**record-flake-cause-category**: A flake verdict MAY record the cause category the evidence points to, such as asynchronous wait, concurrency or test order dependency, or unknown where none is evident. (claims: ks-luo-flaky-root-causes, ks-datadog-flaky-categories)",
+      "to": [
+        "record-flake-cause-category"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "record-flake-cause-category keeps the rule word for word at MAY.",
+        "pin": "17158f074a57f7da86af736a2b01ef91ae8fef91a4669f2bde086d7895aec7ca"
+      }
+    },
+    {
+      "sentence": "**known-failure-marked-expected-with-reason**: A test whose failure is already known MAY be marked as expected to fail, with the reason recorded beside the mark. (claims: pg-pytest-xfail-strict-reason, pg-playwright-test-fail-annotation, ks-treeherder-classification-set)",
+      "to": [
+        "known-failure-marked-expected-with-reason"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "known-failure-marked-expected-with-reason keeps the rule word for word at MAY.",
+        "pin": "d1803a5ca0b1500738f1bdaab8157e087dff2d9ed854c745d5a87dbd3c8dd7c6"
+      }
+    },
+    {
+      "sentence": "Checks that an uncertain verdict names the missing evidence, that confidence stays within the stated scale and its top values, and that the verdict states the basis and gaps of its confidence.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps that an uncertain verdict names the missing evidence, that confidence stays within the team's scale at a level whose evidence requirement is met (the top values' requirement), and that the verdict states the basis and gaps of its confidence.",
+        "pin": "0d4c6b08ebdacfbc76e3a8d4e57a466d7cac8f7ec060ee6871ee8406478eeae1"
+      }
+    },
+    {
+      "sentence": "Checks that the evidence was gathered and the test rerun on the same revision, in the failing environment, before a flake was called; that a pass on retry was not taken to clear the product; that a new failure's introducing change was sought; that someone is named to triage; and that the triage changed nothing outside its disposition.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "follows": "triage-changes-nothing",
+      "routed": {
+        "triage-changes-nothing": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "what-a-reviewer-looks-for keeps the evidence, same-revision rerun in the failing environment, pass-on-retry, introducing-change and named-triager checks, and the prior quote of triage-changes-nothing carries that the triage changed nothing outside its disposition.",
+        "pin": "14577734b940798da672cb2eb45afe341ec9b893cd7a1041920d437f4b00587d"
+      }
+    }
+  ],
+  "unused": [],
+  "returned": [
+    {
+      "sentence": "**spec-rot-names-new-assertion**: This MUST hold: A **spec-rot** verdict carries a non-empty `suggested_fix` naming what the spec should assert now.",
+      "rule": "spec-rot-names-new-assertion"
+    },
+    {
+      "sentence": "A suggested_fix that restates the failure, or says the spec needs updating without saying to what, is a fail. (claim: spec-rot-names-new-assertion-prior)",
+      "rule": "spec-rot-names-new-assertion"
+    },
+    {
+      "sentence": "**high-confidence-needs-reproduction-and-mechanism**: This MUST hold: `confidence` is 1-10.",
+      "rule": "high-confidence-needs-reproduction-and-mechanism"
+    },
+    {
+      "sentence": "A 9 or 10 appears only where the evidence describes an actual reproduction *and* states the mechanism. (claim: high-confidence-needs-reproduction-and-mechanism-prior)",
+      "rule": "high-confidence-needs-reproduction-and-mechanism"
+    }
+  ],
+  "replaced": [
+    {
+      "sentence": "**every-failure-gets-one-disposition**: Every failure put to triage MUST receive exactly one disposition: no failure is left without one, and no disposition is given for a failure that was not in the input. (claims: ks-treeherder-classification-set, bp-failure-classes-flaky-bug-obsolete)",
+      "rule": "every-failure-gets-one-disposition",
+      "by": "every-failure-gets-one-disposition"
+    },
+    {
+      "sentence": "**disposition-from-fixed-set**: Each disposition MUST be one value from a fixed set that covers a product bug, a flake, an environment fault, a test made stale by an intended behavior change, and uncertain. (claims: ks-treeherder-classification-set, bp-failure-classes-flaky-bug-obsolete, pg-firebase-inconclusive-vs-failure, ks-trunk-broken-vs-flaky)",
+      "rule": "disposition-from-fixed-set",
+      "by": "disposition-from-fixed-set"
+    },
+    {
+      "sentence": "**evidence-states-what-was-observed**: A verdict's evidence MUST state what was observed and where, kept apart from what is inferred from it; an argument from what is likely is not evidence. (claims: bp-bug-report-observed-vs-expected, bp-failure-record-copies-log)",
+      "rule": "evidence-states-what-was-observed",
+      "by": "evidence-states-what-was-observed"
+    },
+    {
+      "sentence": "**bug-names-observed-misbehavior**: A product-bug verdict MUST name the misbehavior observed, the actual result against the expected one, and where in the system under test it was observed. (claim: bp-bug-report-observed-vs-expected)",
+      "rule": "bug-names-observed-misbehavior",
+      "by": "bug-names-observed-misbehavior"
+    },
+    {
+      "sentence": "**environment-cites-cross-test-signal**: This MUST hold: An **environment** verdict cites a signal spanning unrelated sites or tests, or a probe/status observation.",
+      "rule": "environment-cites-cross-test-signal",
+      "by": "environment-verdict-checks-outside-causes"
+    },
+    {
+      "sentence": "A single failing test never establishes it. (claim: environment-cites-cross-test-signal-prior)",
+      "rule": "environment-cites-cross-test-signal",
+      "by": "environment-verdict-checks-outside-causes"
+    },
+    {
+      "sentence": "**uncertain-names-missing-evidence**: This MUST hold: An **uncertain** verdict names what evidence is missing and what would settle it.",
+      "rule": "uncertain-names-missing-evidence",
+      "by": "verdict-states-confidence-and-its-basis"
+    },
+    {
+      "sentence": "Bare \"insufficient evidence\" is a fail. (claim: uncertain-names-missing-evidence-prior)",
+      "rule": "uncertain-names-missing-evidence",
+      "by": "verdict-states-confidence-and-its-basis"
+    },
+    {
+      "sentence": "**triage-changes-nothing**: This MUST hold: No finding files, closes, or comments on an issue, edits a spec, or claims to have changed anything \u2014 the disposition is the whole output. (claim: triage-changes-nothing-prior)",
+      "rule": "triage-changes-nothing",
+      "by": "disposition-decides-the-action"
+    }
+  ],
+  "retired": [],
+  "follows": [
+    {
+      "sentence": "`every-failure-gets-one-disposition`: each failure in the input has exactly one disposition, and no disposition names a failure outside it.",
+      "follows": "every-failure-gets-one-disposition",
+      "reason": "It restates the prior every-failure-gets-one-disposition, which the routing replaced; the replacing rule's own build line states what a build now establishes.",
+      "routed": {
+        "every-failure-gets-one-disposition": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote says the same: every failure gets exactly one disposition and none is given for a failure outside the input.",
+        "pin": "e1d9f7c8b398b3b3a7ca6c969d373d06fa8ffbfb2c2150a7cea92f77b6a7cbc1"
+      }
+    },
+    {
+      "sentence": "`disposition-from-fixed-set`: each disposition is one value of the fixed set.",
+      "follows": "disposition-from-fixed-set",
+      "reason": "It restates the prior disposition-from-fixed-set, which the routing replaced; the replacing rule's own build line states what a build now establishes.",
+      "routed": {
+        "disposition-from-fixed-set": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote says each disposition is one value of the fixed set.",
+        "pin": "d868f02824f9295b8e936ccf449d5280746ae22e59c1f1027febfcf1b17c1c1f"
+      }
+    },
+    {
+      "sentence": "`evidence-states-what-was-observed`: each verdict states what was observed and where, apart from inference.",
+      "follows": "evidence-states-what-was-observed",
+      "reason": "It restates the prior evidence-states-what-was-observed, which the routing replaced; the replacing rule's own build line states what a build now establishes.",
+      "routed": {
+        "evidence-states-what-was-observed": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote says evidence states what was observed and where, kept apart from inference.",
+        "pin": "ab80c0b0f478a91361e4af7e8ca61894f568c40b77f3cb47b32e2e8446a9e149"
+      }
+    },
+    {
+      "sentence": "`bug-names-observed-misbehavior`: each product-bug verdict names the actual and expected result and where it was seen.",
+      "follows": "bug-names-observed-misbehavior",
+      "reason": "It restates the prior bug-names-observed-misbehavior, which the routing replaced; the replacing rule's own build line states what a build now establishes.",
+      "routed": {
+        "bug-names-observed-misbehavior": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote says a product-bug verdict names actual against expected and where it was observed.",
+        "pin": "671651f02a0c722916f94ff8497cf826d2f07f04d19640a0ee6d1dfd472bddd6"
+      }
+    },
+    {
+      "sentence": "`environment-cites-cross-test-signal`: each environment verdict cites a signal across unrelated tests or a probe or status observation.",
+      "follows": "environment-cites-cross-test-signal",
+      "reason": "It restates the prior environment-cites-cross-test-signal, which the routing replaced; the replacing rule's own build line states what a build now establishes.",
+      "routed": {
+        "environment-cites-cross-test-signal": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote says an environment verdict cites a signal across unrelated sites or tests or a probe/status observation.",
+        "pin": "6973d0b5387960a8d8c0fa7e4a7033e2144075d1de78193ec12b1fc64910502c"
+      }
+    },
+    {
+      "sentence": "`spec-rot-names-new-assertion`: each spec-rot verdict's `suggested_fix` names what the spec should assert now.",
+      "follows": "spec-rot-names-new-assertion",
+      "reason": "It restates spec-rot-names-new-assertion, which the routing returned to the team as unsupported; no rule here states it, so its build line leaves with it.",
+      "routed": {
+        "spec-rot-names-new-assertion": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote says a spec-rot verdict's suggested_fix names what the spec should assert now.",
+        "pin": "573f9d8e9b7ec8b16744a847cc2a0ecf08335dbc80ffedea4ae2bdc6b9b3636b"
+      }
+    },
+    {
+      "sentence": "`uncertain-names-missing-evidence`: each uncertain verdict names the missing evidence and what would settle it.",
+      "follows": "uncertain-names-missing-evidence",
+      "reason": "It restates the prior uncertain-names-missing-evidence, which the routing replaced; the replacing rule's own build line states what a build now establishes.",
+      "routed": {
+        "uncertain-names-missing-evidence": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote says an uncertain verdict names the missing evidence and what would settle it.",
+        "pin": "8ef886a203a563782a18f8898c24092823d39a9bfa568ecd7ca55f4c88a0b2b6"
+      }
+    },
+    {
+      "sentence": "`high-confidence-needs-reproduction-and-mechanism`: each confidence is 1-10, and each 9 or 10 rests on a described reproduction and a stated mechanism.",
+      "follows": "high-confidence-needs-reproduction-and-mechanism",
+      "reason": "It restates high-confidence-needs-reproduction-and-mechanism, which became the confidence-scale slot; its 1-10 scale and top-value evidence are the team's setting, named in the slot.",
+      "routed": {
+        "high-confidence-needs-reproduction-and-mechanism": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote says confidence is 1-10 and a 9 or 10 needs a described reproduction and a stated mechanism.",
+        "pin": "cef54c2b8992e1a63dc1847ebca85dbffea324f5f1b85b813b032dfbeddbe2ad"
+      }
+    },
+    {
+      "sentence": "`triage-changes-nothing`: no finding files, closes or comments on an issue, edits a spec, or claims a change.",
+      "follows": "triage-changes-nothing",
+      "reason": "It restates the prior triage-changes-nothing, which the routing replaced; the replacing rule's own build line states what a build now establishes.",
+      "routed": {
+        "triage-changes-nothing": "replaced"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote says no finding files, closes or comments on an issue, edits a spec, or claims a change.",
+        "pin": "20cb3a7bbd5c7da4acf80bc92afb4a667e0efce5d67e8187067d9dfbe73bd86e"
+      }
+    },
+    {
+      "sentence": "Confidence: 6 (1-10).",
+      "follows": "high-confidence-needs-reproduction-and-mechanism",
+      "reason": "It states a confidence on the prior 1-10 scale of high-confidence-needs-reproduction-and-mechanism, which became the confidence-scale slot; the example now states it on the team's confidence-scale.",
+      "routed": {
+        "high-confidence-needs-reproduction-and-mechanism": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "An example reading on the 1-10 scale the prior quote sets; it adds no requirement, condition or scope.",
+        "pin": "5a273a4bac120329b2b57707b5aa1985d7b90406391521767808c796b29f5864"
+      }
+    },
+    {
+      "sentence": "Confidence: 3 (1-10).",
+      "follows": "high-confidence-needs-reproduction-and-mechanism",
+      "reason": "It states a confidence on the prior 1-10 scale of high-confidence-needs-reproduction-and-mechanism, which became the confidence-scale slot; the example now states it on the team's confidence-scale.",
+      "routed": {
+        "high-confidence-needs-reproduction-and-mechanism": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "An example reading on the 1-10 scale the prior quote sets; it adds no requirement, condition or scope.",
+        "pin": "d82c4282f9223fb22073a0f8895e4e4986e4dbb9769978d8d6a9dab3374692f2"
+      }
+    },
+    {
+      "sentence": "`suggested_fix` is the part of a stale-test verdict that says what the test should assert now.",
+      "follows": "spec-rot-names-new-assertion",
+      "reason": "It defines suggested_fix, a term only spec-rot-names-new-assertion used; the routing returned that rule to the team as unsupported.",
+      "routed": {
+        "spec-rot-names-new-assertion": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "It only glosses suggested_fix as what the test should assert now, which the prior quote already says.",
+        "pin": "a87f461f1a64eca1117395ca10afce5cdae470ed7e960642f165afa780a2990f"
+      }
+    },
+    {
+      "sentence": "`confidence` is the verdict's stated confidence, a whole number from 1, the least confident, to 10, the most.",
+      "follows": "high-confidence-needs-reproduction-and-mechanism",
+      "reason": "It defines the 1-10 confidence of high-confidence-needs-reproduction-and-mechanism, which became the confidence-scale slot; the scale is the team's setting, named in the slot.",
+      "routed": {
+        "high-confidence-needs-reproduction-and-mechanism": "returned"
+      },
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "It only glosses the prior quote's 1-10 confidence (whole number, 1 least, 10 most); no requirement beyond it.",
+        "pin": "98b7ec001ca44ff1ff5f332f1d84132260533feac11a3da4c2c9316d11108121"
+      }
+    }
+  ],
+  "dropped": [
+    {
+      "sentence": "Each MUST rule is kept, with no exception: `every-failure-gets-one-disposition`, `disposition-from-fixed-set`, `evidence-states-what-was-observed`, `bug-names-observed-misbehavior`, `flake-cites-history-or-race`, `environment-cites-cross-test-signal`, `spec-rot-names-new-assertion`, `uncertain-names-missing-evidence`, `high-confidence-needs-reproduction-and-mechanism`, `triage-changes-nothing`.",
+      "reason": "It lists the prior MUST rules, none of which keeps MUST: research claims bp-gitlab-issue-for-each-failure, bp-gitlab-failure-labels, bp-mozilla-separate-facts, bp-mozilla-observed-expected, bp-gitlab-infra-not-test-specific, bp-icd203-explain-uncertainty and bp-gitlab-results-decide-action support those rules at SHOULD or replace them, spec-rot-names-new-assertion was returned as unsupported and high-confidence-needs-reproduction-and-mechanism became a slot; the review bar's MUST line now names the one MUST rule, flake-cites-same-code-history.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the research verdicts mark those MUST rules contradicted (supported at SHOULD) or replaced, spec-rot-names-new-assertion unsupported and high-confidence a slot, and the review bar's MUST line names the one MUST rule left, flake-cites-same-code-history.",
+        "pin": "6078949a850454e45468f2f99251b7566c9b76785295f51ed3658afdb7b68a4a"
+      }
+    },
+    {
+      "sentence": "The five rules kept as the owner's text use their own terms.",
+      "reason": "It describes the guideline's own history and process (the prior rules kept as the owner's text, the questions left to the owner), not a practice.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: it describes the guideline's own process, the terms used by the rules kept as the owner's text, not a practice.",
+        "pin": "03e3bdb1eae88fa6020b6d45cab19ba541bc411695c68aea8c71aaede7f6c7fa"
+      }
+    },
+    {
+      "sentence": "A *finding* is one failure's triage verdict.",
+      "reason": "It describes the guideline's own history: it defined a term used only by the rules kept as the owner's text (triage-changes-nothing, which the routing replaced with disposition-decides-the-action); no rule or bar part of the topic uses the term, so no rule should carry it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the term served only the owner's-text rule triage-changes-nothing, now replaced, and no rule or bar part uses it; no practice is lost.",
+        "pin": "b664f0f2c89d21c8baf884b63de98f1a403a1c84c7bc716e3b4d93b0156b99a0"
+      }
+    },
+    {
+      "sentence": "In Labuschagne et al.'s study of 61 Java projects on Travis CI, 18% of test-suite executions failed, 13% of those failures were flaky, and of the rest 74% were bugs in the system under test and 26% incorrect or obsolete tests.",
+      "reason": "It rests on Labuschagne et al.'s study, which no research claim cites and research.json does not name, so the research leaves its figures unsupported; no rule rests on them.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Labuschagne et al. is in no claim and not among research.json's sources; the figures are statistics no rule rests on.",
+        "pin": "f1d7eb6d0e99e08fc8b378fa9c0b17f118f688fbc98e9a9adb6face24d5df3a2"
+      }
+    },
+    {
+      "sentence": "Treeherder, Firebase Test Lab and Trunk each ship a fixed set of outcomes, which is why every failure gets exactly one disposition from a fixed set.",
+      "reason": "No research claim says Treeherder, Firebase Test Lab or Trunk ship a fixed outcome set: the Treeherder claims (bp-firefox-regression-or-intermittent, bp-firefox-new-failures-all), the Firebase claim (pg-firebase-inconclusive-infra) and the Trunk claim (ks-trunk-broken-over-flaky) say other things, so the research leaves it unsupported; the practice itself is carried by every-failure-gets-one-disposition and disposition-from-fixed-set from bp-gitlab-failure-labels and ks-gitlab-scoped-labels-exclusive.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: none of the named Treeherder, Firebase or Trunk claims says they ship a fixed outcome set; the practice stays in every-failure-gets-one-disposition and disposition-from-fixed-set from the GitLab claims.",
+        "pin": "40be943ae9fd9b0478e755d6fdf051ef5cdd23449c08803d4fc06e51ed408d71"
+      }
+    },
+    {
+      "sentence": "Luo et al. report, from a personal communication, that 4.56% of Google TAP's daily test failures were caused by flaky tests; how they were classified is not disclosed, so the figure shows only that a flaky-versus-other split is used at scale.",
+      "reason": "No research claim reports the 4.56% figure from Google TAP (the Luo et al. claims, ev-luo-root-causes, ev-luo-hide-real-bugs and ev-luo-always-pass-or-fail, report other findings), so the research leaves it unsupported; the sentence itself says the figure shows nothing beyond a split no rule needs.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no Luo et al. claim reports the 4.56% TAP figure, and the sentence itself says it shows nothing a rule needs.",
+        "pin": "f8a5395677b828a0b1452bc1154df08c6640039ed9446b4912db7e830e8ae213"
+      }
+    },
+    {
+      "sentence": "The rules on evidence come from bug-writing and analytic practice: Mozilla's guidelines require the observed and expected result with facts kept apart from speculation, Chromium and Mozilla both have the triager copy the failure lines from the log, Software Engineering at Google wants a failure to state the desired and actual outcome, and ICD 203 separates information from judgment.",
+      "reason": "Its supported parts are carried in the rationale's evidence sentence from bp-mozilla-observed-expected, bp-mozilla-separate-facts and bp-icd203-distinguish-information-judgment; no research claim says Chromium and Mozilla have the triager copy the failure lines from the log, or cites Software Engineering at Google, so those parts are unsupported.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the rationale carries the Mozilla and ICD 203 parts from the named claims; no claim covers Chromium and Mozilla copying log lines or Software Engineering at Google, and copying log lines and actual-versus-expected stay in evidence-states-what-was-observed and bug-names-observed-misbehavior.",
+        "pin": "b5726e3c852b49159852d86683d439a7c5e7184f933091575208f53faf05e427"
+      }
+    },
+    {
+      "sentence": "Agans's rules, as Wheeler reviews them, are to make the failure happen and look rather than fix on a guess.",
+      "reason": "It rests on Wheeler's review of Agans, which no research claim cites and research.json does not name, so the research leaves it unsupported.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Wheeler's review of Agans is in no claim and not among research.json's sources; reproducing and gathering evidence before fixing stay in reproduce-in-the-failing-environment and gather-failure-artifacts-before-classifying.",
+        "pin": "b6255f94e3e95768930478f3347c986f1c2211b2ad2911a13456288bfead8a14"
+      }
+    },
+    {
+      "sentence": "The rerun separates the classes one way only, as Luo et al. note, which is why a failing rerun does not settle the class and why an unsettled failure stays uncertain: Treeherder keeps \"not classified\", Datadog keeps \"Unknown\", and Meta's model reports when it cannot confidently estimate a test's flakiness.",
+      "reason": "Its supported practice is carried in the rationale from ev-parry-rerun-may-not-expose (a failing rerun does not settle the class), bp-gitlab-investigating-default-label and ev-meta-all-tests-flaky (an unsettled failure stays uncertain), and Datadog's Unknown category (ks-datadog-flaky-categories) is in the how-to; no research claim attributes the one-way reading to Luo et al. or names Treeherder's \"not classified\" value, so those parts are unsupported.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the rationale carries the one-way rerun reading from ev-parry-rerun-may-not-expose and uncertainty from the GitLab and Meta claims, the how-to keeps Datadog's Unknown, and no claim attributes the reading to Luo et al. or names Treeherder's value.",
+        "pin": "62c7337643b227764f7a769c4ea4a40e1e7312289947a82ccec1feb8025002fe"
+      }
+    },
+    {
+      "sentence": "A pass on retry still does not clear the product: ignoring flaky failures is dangerous because they may be real faults, 24% of the flaky-test fixes in Luo et al.'s sample changed the code under test and 94% of those fixed a bug there, rerunning only delays the root cause, and once failures are ignored engineers stop reacting to tests.",
+      "reason": "Its practice is carried in the rationale from pg-apple-retry-hides-product-problems, ev-lam-rerun-hides-bug, ev-luo-hide-real-bugs, ev-google-2017-production-nondeterminism, ev-eck-not-just-tests and ev-parry-not-ignored; no research claim reports Luo et al.'s 24% and 94% figures or says rerunning only delays the root cause, so those parts are unsupported.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the rationale carries the practice from the named claims, and pass-on-retry-does-not-clear-a-bug rests on ev-luo-hide-real-bugs for ignored failures; no claim reports Luo's 24%/94% figures or that rerunning only delays the root cause.",
+        "pin": "339c21a9c67600ad4de73ce9ab919d0deecbd52b39525f023a557afc92d5715b"
+      }
+    },
+    {
+      "sentence": "Larger tests are flakier because they use more infrastructure; in Gruber et al.'s Python study, as Parry et al. report it, 28% of 7,571 flaky tests were infrastructure flakiness.",
+      "reason": "No research claim reports Gruber et al.'s 28% of 7,571 flaky tests or says larger tests are flakier because they use more infrastructure; that larger tests are flakier is carried in the rationale from ev-google-2017-size-rates.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim reports Gruber et al.'s figure or the infrastructure cause; larger tests being flakier stays in the rationale from ev-google-2017-size-rates.",
+        "pin": "5c2400a972ecf85e32528a33430bbac14817917ded7610bec613b98787db9628"
+      }
+    },
+    {
+      "sentence": "A stale test is told apart by intent: existing tests are expected to change only when the system's behavior is meant to change, and Jest warns against regenerating snapshots instead of examining the failure.",
+      "reason": "It rests on Jest's snapshot guide, which no research claim cites and research.json does not name; telling a stale test apart by intent is carried in the rationale from bp-gitlab-stale-test-definition.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Jest's guide is not among research.json's sources; telling a stale test by intent stays in the rationale and stale-test-distinguished-by-intended-behavior-change.",
+        "pin": "87a536d6efaa2db32e79711c1b3a2768e2d5df4c55b98a2228a9f14a444c047e"
+      }
+    },
+    {
+      "sentence": "Five prior rules are kept as the owner's text, which the research could not support at their stated strength or found against, and several questions are left to the owner.",
+      "reason": "It describes the guideline's own history and process (the prior rules kept as the owner's text, the questions left to the owner), not a practice.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: it describes the guideline's own process (prior rules kept as the owner's text, questions left to the owner), not a practice.",
+        "pin": "75fa440f26a1e90f40cca87c3beac94e03b4358d8e5d7fa3a68bc8f50a7a5732"
+      }
+    },
+    {
+      "sentence": "The research supports a SHOULD for an environment verdict citing a signal across tests, but no source says a single test never establishes one, and Gruber et al. classify infrastructure flakiness from one test's pattern across runs.",
+      "reason": "It describes the guideline's own process (the research's finding on the prior environment-cites-cross-test-signal and its MUST), not a practice; the routing replaced that rule, and Gruber et al. are in no research claim.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: it reports the research's finding on the prior environment rule, now replaced, and Gruber et al. are in no claim.",
+        "pin": "8f4f1e9c92e37c904f6b588cbc437ce381cba83f6df3e514a207262bcee4616c"
+      }
+    },
+    {
+      "sentence": "Whether a flake disposition also opens an investigation of the product code, or leaves that to the flaky-test lifecycle, is open too.",
+      "reason": "It describes the guideline's own history and process (the prior rules kept as the owner's text, the questions left to the owner), not a practice.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: it is a question left to the owner, the guideline's own process, not a practice.",
+        "pin": "cca05cf823c99a1219b745b356e12d6086d32530cfc42ac5687c36df41dd114d"
+      }
+    },
+    {
+      "sentence": "No source found treats an agent as the triager; every procedure read assigns triage to people or to tools that label flakiness, and the rules are stated for whoever triages.",
+      "reason": "It reports what the research did not find about who triages, not a practice; no research claim states it and no rule rests on it, and the rules apply to whoever triages without it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: it reports an absence in the research, no claim states it, and the rules still address whoever triages.",
+        "pin": "ee3dc90c07c75a43ac21a572e396ff2fbf8baebeaca70129ab5df281f6e8868c"
+      }
+    },
+    {
+      "sentence": "pytest-rerunfailures: https://github.com/pytest-dev/pytest-rerunfailures",
+      "reason": "No research claim cites this source and research.json names none of its URLs, so the research leaves it unsupported; no rule of the topic rests on it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: pytest-rerunfailures is not among research.json's sources and no claim cites it.",
+        "pin": "e397a311ee76aa15c44ca60ef188122cd0454deec57d8d5e71476e83752b9722"
+      }
+    },
+    {
+      "sentence": "Gradle test-retry plugin: https://github.com/gradle/test-retry-gradle-plugin",
+      "reason": "No research claim cites this source and research.json names none of its URLs, so the research leaves it unsupported; no rule of the topic rests on it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the Gradle test-retry plugin is not among research.json's sources and no claim cites it.",
+        "pin": "625bb186a18809b5449a7cfe1de47929e1ffeb070e6c90eb3d578e524899d420"
+      }
+    },
+    {
+      "sentence": "Apple, *Running tests and interpreting results*: https://developer.apple.com/tutorials/data/documentation/xcode/running-tests-and-interpreting-results.json",
+      "reason": "No research claim cites this source and research.json names none of its URLs, so the research leaves it unsupported; no rule of the topic rests on it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: that Apple page is not among research.json's sources (the research read WWDC21 instead) and no claim cites it.",
+        "pin": "d90540c8472c77c55d4d30b046ca296935916ba67b5d9f3ec29debfccd9ac4a7"
+      }
+    },
+    {
+      "sentence": "Firebase Test Lab, *OutcomeSummary*, *Troubleshooting* and *Analyzing results*: https://firebase.google.com/docs/test-lab/reference/toolresults/rest/v1beta3/OutcomeSummary, https://firebase.google.com/docs/test-lab/troubleshooting?hl=en, https://firebase.google.com/docs/test-lab/android/analyzing-results",
+      "reason": "Of its three pages only Troubleshooting is a research source (pg-firebase-inconclusive-infra, pg-firebase-retry-reproducible), and the references keep it; research.json names neither the OutcomeSummary nor the Analyzing results page, so no claim rests on them.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: only Troubleshooting is a research source and the references keep it; OutcomeSummary and Analyzing results are not in research.json.",
+        "pin": "5c0b728459e40feba8f14681b750241fd5dcf991cf53c7ac03e427fb834d227b"
+      }
+    },
+    {
+      "sentence": "GitLab, *Unit test reports*: https://docs.gitlab.com/ci/testing/unit_test_reports/",
+      "reason": "No research claim cites this source and research.json names none of its URLs, so the research leaves it unsupported; no rule of the topic rests on it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: GitLab's Unit test reports page is not among research.json's sources and no claim cites it.",
+        "pin": "d409a1077db48bc646ce411972d79d5b0d4dc15ae013e44fbad1a00c7cc1edd2"
+      }
+    },
+    {
+      "sentence": "Buildkite Test Engine, *Flaky test management*: https://buildkite.com/docs/test-engine/flaky-test-management",
+      "reason": "No research claim cites this source and research.json names none of its URLs, so the research leaves it unsupported; no rule of the topic rests on it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Buildkite's Test Engine page is not among research.json's sources (only the changelog is) and no claim cites it.",
+        "pin": "19be05b3aacbfca5401a188016ec4e8888ba5217f7492753ab3a96426d6a7e60"
+      }
+    },
+    {
+      "sentence": "Jest, *Snapshot testing*: https://jestjs.io/docs/snapshot-testing",
+      "reason": "No research claim cites this source and research.json names none of its URLs, so the research leaves it unsupported; no rule of the topic rests on it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Jest's Snapshot testing page is not among research.json's sources and no claim cites it.",
+        "pin": "380ebec401882df611bfdc6e4449e0febe33d11a580874d7f5d12ec91a19b4c3"
+      }
+    },
+    {
+      "sentence": "Mozilla Treeherder failure classifications: https://raw.githubusercontent.com/mozilla/treeherder/master/treeherder/model/fixtures/failure_classification.json",
+      "reason": "No research claim cites this source and research.json names none of its URLs, so the research leaves it unsupported; no rule of the topic rests on it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Treeherder's classification fixture is not among research.json's sources and no claim cites it.",
+        "pin": "bce435d52ae445b72ab14bb91dbbb0e8bc2082998a018052ac6b5704f1368e93"
+      }
+    },
+    {
+      "sentence": "Chromium, *Handling a failing test* and *Gardener*: https://www.chromium.org/developers/tree-sheriffs/handling-a-failing-test/, https://chromium.googlesource.com/chromium/src/+/HEAD/docs/gardener.md",
+      "reason": "No research claim cites this source and research.json names none of its URLs, so the research leaves it unsupported; no rule of the topic rests on it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: neither Chromium page is among research.json's sources and no claim cites them.",
+        "pin": "015f2a17b6f17fa058363d4ca340747a01378d241720413150b37aa256242560"
+      }
+    },
+    {
+      "sentence": "Luo et al., *An Empirical Analysis of Flaky Tests* (FSE 2014): https://mir.cs.illinois.edu/marinov/publications/LuoETAL14FlakyTestsAnalysis.pdf",
+      "reason": "research.json does not name this URL: the research read the paper at the huang.isis.vanderbilt.edu copy (ev-luo-root-causes, ev-luo-hide-real-bugs, ev-luo-always-pass-or-fail), which the references now give.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: research.json reads Luo et al. at the huang.isis.vanderbilt.edu copy, which the references now give.",
+        "pin": "18e5df1c4f3f8bd9655641ea6dbd7f89071af568670ad6ab5b229e61dc572922"
+      }
+    },
+    {
+      "sentence": "Labuschagne et al., *Measuring the cost of regression testing in practice* (ESEC/FSE 2017): https://www.cs.ubc.ca/~rtholmes/papers/fse_2017_labuschange.pdf",
+      "reason": "No research claim cites this source and research.json names none of its URLs, so the research leaves it unsupported; no rule of the topic rests on it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Labuschagne et al. is not among research.json's sources and no claim cites it.",
+        "pin": "8181d0cf7f8208e1bb3ee89598687df5f19c65ffe91592dda9d15d20bb4c53b6"
+      }
+    },
+    {
+      "sentence": "Parry et al., *A Survey of Flaky Tests* (TOSEM 2022): https://eprints.whiterose.ac.uk/id/eprint/230095/1/parry2021.pdf",
+      "reason": "research.json does not name this URL: the research read the survey at o-parry.github.io (ev-parry-not-ignored, ev-parry-rerun-may-not-expose), which the references now give.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: research.json reads Parry et al. at o-parry.github.io, which the references now give.",
+        "pin": "fd4a06a54cf20fe6bab537d5cd7fb65c54756491b9bc3ff136ce924d53644806"
+      }
+    },
+    {
+      "sentence": "*Software Engineering at Google*, chapters 11, 12 and 14: https://abseil.io/resources/swe-book/html/ch11.html, https://abseil.io/resources/swe-book/html/ch12.html, https://abseil.io/resources/swe-book/html/ch14.html",
+      "reason": "No research claim cites this source and research.json names none of its URLs, so the research leaves it unsupported; no rule of the topic rests on it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Software Engineering at Google is not among research.json's sources and no claim cites it.",
+        "pin": "8a432e8c0eab6e74220feab747572170a6691d960de214c862dde2a0fa133b35"
+      }
+    },
+    {
+      "sentence": "David A.",
+      "reason": "No research claim cites this source and research.json names none of its URLs, so the research leaves it unsupported; no rule of the topic rests on it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the fragment belongs to the Wheeler reference, which is not among research.json's sources.",
+        "pin": "6a58f32abb180a8871e789f9ffdd4282bf823df3378e07e981082785b05310c3"
+      }
+    },
+    {
+      "sentence": "Wheeler, review of Agans's *Debugging*: https://dwheeler.com/essays/debugging-agans.html",
+      "reason": "No research claim cites this source and research.json names none of its URLs, so the research leaves it unsupported; no rule of the topic rests on it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: Wheeler's review is not among research.json's sources and no claim cites it.",
+        "pin": "9e77198d8ec931941c4945798d6b657af435e48154035ea3ef6cac32cec65b13"
+      }
+    },
+    {
+      "sentence": "**separate-infrastructure-outcomes-from-test-failures**: A failure the test infrastructure caused, such as a canceled run, an infrastructure error or many unrelated tests failing at once, SHOULD be given the environment disposition, kept apart from product bugs and from flakes in the test itself. (claims: pg-firebase-inconclusive-vs-failure, ks-treeherder-infra-classify-many, pg-gradle-maxfailures-stops-retry, ev-infrastructure-flakiness-share, ev-larger-tests-flakier)",
+      "reason": "Its signal of many unrelated tests failing at once rests on no claim of research.json (the run-1 claims it cited, ks-treeherder-infra-classify-many and pg-gradle-maxfailures-stops-retry, are not in this research), so it leaves; its other content, a canceled run or an infrastructure error given the environment disposition apart from product bugs and flakes, is restated in separate-infrastructure-outcomes-from-test-failures from pg-firebase-inconclusive-infra and bp-gitlab-infra-not-test-specific, with a job that failed before its tests ran (bp-firefox-new-failures-all) in place of the unsupported signal.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the many-unrelated-tests signal's claims are not in this research.json, and the rest is restated in separate-infrastructure-outcomes-from-test-failures from pg-firebase-inconclusive-infra and bp-gitlab-infra-not-test-specific.",
+        "pin": "d78418497d935b69a350ed5a69118e086157062694a6fa8890b910e34b09bbf5"
+      }
+    },
+    {
+      "sentence": "Mozilla's sheriffs review the failures their trees show and decide whether each is a regression or intermittent; Chromium's gardener keeps new failures out, repairs existing ones and identifies the culprit change; Buildkite Test Engine can notify the team responsible for a flaky test.",
+      "reason": "Its Mozilla part is carried in the how-to from bp-firefox-sheriffs-triage-owner; no research claim covers Chromium's gardener or Buildkite Test Engine notifying a responsible team (the Chromium claims bp-chromium-sheriff-role and bp-chromium-sheriff-revert are about sheriffs, ks-buildkite-same-sha about flaky detection), so those parts are unsupported.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the Mozilla part stays in the how-to from bp-firefox-sheriffs-triage-owner; no claim covers Chromium's gardener or Buildkite notifying a team, and culprit-finding stays in find-the-change-that-introduced-the-failure.",
+        "pin": "1f051478a3cbcc6f8fbd6375ef66eefe1523879f04bba1f98556bfebb08661a4"
+      }
+    },
+    {
+      "sentence": "Copy the relevant failure lines from the log into the record rather than only linking the log, since logs are eventually deleted.",
+      "reason": "No research claim says to copy log lines into the record rather than link the log, or that logs are eventually deleted; gathering the relevant log lines is carried by gather-failure-artifacts-before-classifying (bp-istqb-defect-report-contents).",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim says to copy rather than link logs or that logs are deleted; copying the relevant log lines in stays in evidence-states-what-was-observed and gathering them in gather-failure-artifacts-before-classifying.",
+        "pin": "919cfa8f3376e756b2ec07b1df3eec93871cdbef94afb292898a0e12c7d6c07a"
+      }
+    },
+    {
+      "sentence": "Playwright records a trace on the first retry in CI, with the actions and locators used, a DOM snapshot per action, the network requests, the browser and test console logs, and a screencast.",
+      "reason": "ks-playwright-trace-first-retry supports a trace on the first retry holding the log, source, network, errors and console, carried in the how-to; no research claim names locators, a DOM snapshot per action or a screencast, so those parts are unsupported.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: ks-playwright-trace-first-retry names log, source, network, errors and console, carried in the how-to; no claim names locators, DOM snapshots or a screencast.",
+        "pin": "599f9b505d0d47a431ee92c71315074e89ca71cee0dc4a765daef85e59361bc1"
+      }
+    },
+    {
+      "sentence": "Xcode's test report brings forward the failure information and screenshots, and its Insights show failure patterns across configurations and run destinations.",
+      "reason": "No research claim covers Xcode's test report or its Insights (the Apple claims, pg-apple-retry-on-failure, pg-apple-retry-hides-product-problems and pg-apple-ci-temporary-retry, cover test repetition), so the research leaves it unsupported.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim covers Xcode's test report or Insights; the Apple claims cover repetition only.",
+        "pin": "c385913a04682607b1e12f751c7c72a466ab97a1c6e977e22f9123c819356d9b"
+      }
+    },
+    {
+      "sentence": "Firebase Test Lab gives each instrumentation test a report page with stack traces, logs and video.",
+      "reason": "No research claim covers Firebase Test Lab's per-test report page (the Firebase claims, pg-firebase-inconclusive-infra and pg-firebase-retry-reproducible, cover outcomes and retries), so the research leaves it unsupported.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim covers Firebase's per-test report page; its claims cover outcomes and retries.",
+        "pin": "847a125f97cf7cbfba0cdc138f6be40c516f4ee8bcd1cf432289a335cef40f49"
+      }
+    },
+    {
+      "sentence": "GitLab shows how often a failing test failed on the default branch in the last 14 days, which tests newly failed against the target branch, and screenshot attachments.",
+      "reason": "bp-gitlab-e2e-frequency and bp-gitlab-e2e-screenshot-exception support reading the failure's recent frequency and its screenshot, carried in the how-to; no research claim names a 14-day window on the default branch or the tests newly failed against the target branch, so those parts are unsupported.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the frequency and screenshot reading stays in the how-to from the named GitLab claims; no claim names the 14-day default-branch window or newly-failed-against-target tests.",
+        "pin": "c89130dee7b85fee3eb44d458760442576e8765cbc7c2f04394226ac7cd853b2"
+      }
+    },
+    {
+      "sentence": "Xcode repeats a test until its first failure, until its first pass, or a fixed number of times. pytest-rerunfailures, Maven Surefire's `rerunFailingTestsCount` and Gradle's test-retry plugin rerun failures and report a test that passes on a rerun separately as flaky.",
+      "reason": "Its supported parts are carried in the how-to's step 3: Xcode's three repetition modes, until the first failure, until the first pass or a fixed number of times (pg-apple-retry-on-failure), and Surefire's rerunFailingTestsCount counting a test that passes on a rerun as flaky (ks-surefire-rerun-flaky); no research claim covers pytest-rerunfailures or Gradle's test-retry plugin and research.json names neither among its sources, so those parts are unsupported and no rule rests on them.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the how-to's step 3 now keeps Xcode's three repetition modes and Surefire's rerun counting a passing rerun as flaky; pytest-rerunfailures and Gradle's plugin are in no claim and not among research.json's sources.",
+        "pin": "f8831db9476a7417a03faacd3f2167ca32925d5ac3078303341d0ed38f58935b"
+      }
+    },
+    {
+      "sentence": "Continued failure leaves it either a deterministic failure or a flake that did not show; a few reruns can miss a flake whose chance of changing outcome is low.",
+      "reason": "Its second clause, that a few reruns can miss a flake whose chance of changing outcome is low, rests on no claim of research.json, so it leaves; ev-parry-rerun-may-not-expose supports a different reason a rerun proves nothing, that it can fail for the same reason each time and never expose the flaky outcome, which the how-to's step 4 now states after the first clause, kept word for word.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim supports the low-probability clause; the first clause stays word for word in the how-to's step 4 with ev-parry-rerun-may-not-expose's reason.",
+        "pin": "773261423a00f4c6b2216ed8fc3bc2190eff924da1683ee87d5895a467c54b96"
+      }
+    },
+    {
+      "sentence": "**Environment fault**: the infrastructure failed, not the test; many jobs failing at once, a canceled run or an infrastructure error point here.",
+      "reason": "Its signal of many jobs failing at once rests on no claim of research.json, so it leaves; the rest, the infrastructure and not the test failing, a canceled run and an infrastructure error, stays in the how-to's Environment fault line, which names a job that failed before its tests ran (bp-firefox-new-failures-all) in place of the unsupported signal.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the many-jobs signal rests on no claim; the rest stays in the how-to's Environment fault line.",
+        "pin": "9ac7fcc69146f53ceee43dcd0ca8dd1d9d41f7c37f1709ec9e84b7b03026dab3"
+      }
+    },
+    {
+      "sentence": "Gradle's test-retry plugin stops retrying once too many tests fail, and Firebase Test Lab reports an inconclusive outcome, separate from failure, for a likely Test Lab problem.",
+      "reason": "Its Firebase part is carried in the how-to from pg-firebase-inconclusive-infra; no research claim covers Gradle's test-retry plugin, so that part is unsupported.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the Firebase part stays in the how-to from pg-firebase-inconclusive-infra; no claim covers Gradle's test-retry plugin.",
+        "pin": "2d79c3045eafe5b8c34b467d2cd89b62975a73d5ed572fe4e8953fd3dfe076c1"
+      }
+    },
+    {
+      "sentence": "For a snapshot test, fix any bug before regenerating the snapshot, so the buggy behavior is not recorded; see [adc.guideline.testing.snapshot-testing](cookbook:3d9f5176-afaa-47a2-8a89-fc0402f3dff2).",
+      "reason": "It rests on Jest's snapshot guide, which no research claim cites and research.json does not name, so the research leaves it unsupported.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: it rests on Jest's guide, which is not among research.json's sources, and no claim supports it.",
+        "pin": "e6b79ff8a5b9af24fce680297a7999b435be51cf9a230b60dc589515d9cef30a"
+      }
+    },
+    {
+      "sentence": "Where the failure is known and accepted, mark it expected. pytest's `xfail` takes a `reason`, and its `raises` parameter reports any other exception as a regular failure.",
+      "reason": "pg-pytest-xfail-reason supports xfail with a reason, carried in the how-to and known-failure-marked-expected-with-reason; no research claim covers xfail's raises parameter, so that part is unsupported.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: marking a known failure expected with a reason stays in the how-to and known-failure-marked-expected-with-reason; no claim covers xfail's raises parameter.",
+        "pin": "d0792f383913c7c33e9f8936af55dd464c60b21d28e868e23ec9e9d5e4323b8b"
+      }
+    },
+    {
+      "sentence": "Playwright's `test.fail` runs the test and complains if it passes.",
+      "reason": "No research claim covers Playwright's test.fail annotation (the Playwright claims cover retries, traces, CI artifacts and the flaky status), so the research leaves it unsupported.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no Playwright claim covers test.fail; they cover retries, traces, CI artifacts and the flaky status.",
+        "pin": "7b35090d1ae19d6a3dde7ecedba6071e4decaf51ae58320ae3141d64c841a3d3"
+      }
+    },
+    {
+      "sentence": "Tools that classify failures: Mozilla's Treeherder gives each failure one value from a fixed list (not classified, fixed by commit, expected fail, intermittent, infra and variants) and lets sheriffs pin many failed jobs and classify them together.",
+      "reason": "No research claim names Treeherder's classification values or its pinning of failed jobs (the Treeherder claim bp-firefox-new-failures-all says only that every new failure is classified, carried in the rationale), so those parts are unsupported.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim names Treeherder's classification values or job pinning; bp-firefox-new-failures-all says only that every new failure is classified, carried in the rationale.",
+        "pin": "cdad4ba71d77be5f0bbdf52d93fa1c43c5000e224018419d5b50ebf10d598b7a"
+      }
+    },
+    {
+      "sentence": "Meta's probabilistic flakiness score measures how likely a test is to fail when it could have passed on the same code, and reports when it cannot confidently estimate a test's flakiness.",
+      "reason": "ev-meta-all-tests-flaky supports Meta treating every test as flaky to some degree and its model's inability to say where a given failure came from, carried in the how-to; no research claim describes the score's measure or its reporting when it cannot estimate, so those parts are unsupported.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: ev-meta-all-tests-flaky is carried in the how-to, and no claim describes the score's measure or its reporting when it cannot estimate.",
+        "pin": "47e0ce40fbcd7472d2007317d40a3ba82a8425022191e7813ac4dcef1fcb3ff4"
+      }
+    },
+    {
+      "sentence": "Microsoft's RootFinder diffs the logs of passing and failing runs to locate a flake's cause.",
+      "reason": "No research claim reports RootFinder diffing logs (the Lam et al. claims, ev-lam-ci-only-flaky, ev-lam-rerun-hides-bug and ev-lam-build-rate, report other findings), so the research leaves it unsupported.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no Lam et al. claim reports RootFinder diffing logs; they report CI-only flakiness, hidden bugs and build rates.",
+        "pin": "4b6e2ae8fd5fa3ce112cfd78eac2e8478425349e973cf80a694d46e314fd711a"
+      }
+    }
+  ],
+  "counts": {
+    "verbatim": 0,
+    "reworded_judged": 26,
+    "reworded_unjudged": 0,
+    "judged_fail": 0,
+    "stale": 4,
+    "obsolete_judged": 0,
+    "obsolete_unjudged": 0,
+    "returned": 4,
+    "replaced": 9,
+    "retired": 0,
+    "follows_judged": 13,
+    "follows_unjudged": 0,
+    "dropped_judged": 48,
+    "dropped_unjudged": 0,
+    "revised_judged": 0,
+    "revised_unjudged": 4
+  }
+}
