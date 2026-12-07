@@ -225,3 +225,14 @@ Each lossless.json entry below fails before any review. Fix the draft so its tar
 When carrying a lost sentence into a rule, every word added to the rule must be covered by a claim the rule cites (add the claim to its citations, at the strength the claims allow); a lost sentence no cited claim can cover is never added uncovered: it is a `revised` entry naming the claims that support the new wording, or a `dropped` entry whose reason names the claims that refute it or leave it unsupported.
 
 - "From then on a date moves only through the team's change control." (moved to ['building-a-milestone-schedule']): the matched clause drops the word(s) 'only' (in "From then on a date moves through the team's change control")
+
+## Round 2 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed. A disputed lossless finding (an `L` id) is recorded in lossless.json in the same turn, never left for a review to accept: a `moved` entry with `follows` when the sentence left with a rule the routing returned or replaced, a `moved` entry with `revised` (its reason naming the claim ids that support the new wording) for a research-backed partial change, or a `dropped` entry whose reason names the claim ids for a removal.
+
+none
+
+Disputes so far (disputes.md):
+
+- L-status-date ("Pick the status date: the date the update is as of, never simply today or the last save."): R1.1 removed "never simply" on purpose, because the rule this step restates, status-date-is-not-view-or-save-date, is SHOULD NOT, and its claim status-date-not-view-date supports only "should not". Step 1 of taking-a-status-update keeps the sentence as "rather than today or the last save", and lossless.json records it as `moved` with `revised` naming status-date-not-view-date.
+- L-change-control ("From then on a date moves only through the team's change control."): R1.1 removed "only" on purpose, because the rules this step restates, keep-a-baseline-and-report-variance and contingency-under-change-control, are SHOULD, and their claims baseline-and-variance and contingency-under-change-control support only "should". Step 7 of building-a-milestone-schedule keeps the rest of the sentence, and its lossless.json entry now has `revised` naming those claims.
