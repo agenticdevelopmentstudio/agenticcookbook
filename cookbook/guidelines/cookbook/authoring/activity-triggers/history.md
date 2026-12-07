@@ -1,5 +1,6 @@
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 2.0.0 | 2026-12-07 | Mike Fullerton | Redone under grow-cookbook 1.6.0, where the rules decide: rules re-cited to the topic's research, three review rounds and one lossless round, lossless accounted and judged. |
 | 1.0.1 | 2026-11-21 | Mike Fullerton | Written from research on the four questions; every rule cites its research |
 | 1.0.0 | 2026-11-21 | Mike Fullerton | Initial creation, written from research |

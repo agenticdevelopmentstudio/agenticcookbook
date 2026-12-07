@@ -221,8 +221,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "measure-trigger-selection-with-labelled-tasks, hold-out-part-of-task-set and report-recall-and-precision together keep the labelled set, the held-out part and both measures.",
-        "pin": "d2f5b6bbba0185e1723ad9047ee3286b502b7f02c67757013dd6b76e818b3c03"
+        "note": "measure-trigger-selection-with-labelled-tasks, hold-out-part-of-task-set and report-recall-and-precision keep the labelled task set, the held-out part and both measures at SHOULD.",
+        "pin": "a92504b4ed6ccdafd4b402f2491f391c9a70207b5dc15f04ecc1a7cbb1aee3e5"
       }
     },
     {
@@ -277,9 +277,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The targets carry loading by activity on a small core and the fallback, but none says to tag each guideline with the activities it serves using only values of the closed vocabulary; intro carries the whole sentence, and guideline-declares-activities, canonical-values-only and keep-always-loaded-core-small carry its parts.",
-        "pin": "dab8d5af389745d894fcf48d53533d8de7c4957e106ea24bc11c62cee7e5282a"
+        "verdict": "pass",
+        "note": "load-by-activity-not-all now says it whole: each guideline tagged with the activities it serves using only closed-vocabulary values, and an agent loading what its current activity's triggers select on top of a small always-loaded core.",
+        "pin": "f72f36bd6c103188f2b5a8d423ef5e7028e59bd63c9f015b28b9bde0ebc9cd15"
       }
     },
     {
@@ -345,8 +345,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "load-by-activity-not-all says Claude Code loads path-scoped rules only for matching files and that Claude Code, ChatGPT and Codex read a skill's body only when used; the rationale repeats it.",
-        "pin": "1c75a30faf93f90720d59639b9d28caace29b38720a369e77ac84b0748c94238"
+        "note": "load-by-activity-not-all and the rationale keep that Claude Code loads path-scoped rules only for matching files and that Claude Code, ChatGPT and Codex read a skill's body only when it is used.",
+        "pin": "27a0b500cbedbb047251f72abbfd630feda0b71444189efaca0a43714d525642"
       }
     },
     {
@@ -370,8 +370,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "rationale keeps the evidence for selective loading and states that no study measures tag-filtered guideline loading for coding agents.",
-        "pin": "9a442300a742fd5005721ab2f3e34c433d8ef6c36f695551d39f3a88d12e617a"
+        "note": "The rationale keeps the evidence for selective loading and says no study measures tag-filtered guideline loading for coding agents.",
+        "pin": "047d7f51068c3607f37ded5706a5bbd01ce23d1bd92c5925eec00c85cf0c0600"
       }
     },
     {
@@ -428,9 +428,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "fallback-when-tags-miss keeps the 27.5-39.5% agreement and description under-triggering as the reason for a fallback, but no target ties them to the need for a measurement; measure-trigger-selection-with-labelled-tasks gives only the lack of published vocabulary tests, and no rule or part carries that reason for measuring.",
-        "pin": "f5b0db85c879786aaf5b36e04de289b25f1c43ff697d05da2c69c40ec1498235"
+        "verdict": "pass",
+        "note": "measure-trigger-selection-with-labelled-tasks now gives the 27.5-39.5% agreement and description under-triggering as why loading needs a measurement as well as a fallback; fallback-when-tags-miss keeps them as the reason for the fallback.",
+        "pin": "4a00ff06ba1cd567059b686d392f36c6ebe1cf9ebfacd4298f550c4cd6c77bf3"
       }
     },
     {
@@ -443,8 +443,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "rationale and measuring-selection keep IIR's three-part test collection scored by recall and precision and their trade-off.",
-        "pin": "4efd7db80004cf47035a7519b31c375ff37f7633f9bfd811e76d245bcd667f02"
+        "note": "The rationale and measuring-selection keep IIR's test collection (documents, needs, relevance judgments), recall and precision, and their trade-off.",
+        "pin": "3370513a57816a433e381795f0f5c9cb5a66876bf04073f3f1129f17db668e76"
       }
     },
     {
@@ -456,8 +456,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The rationale's last bullet says the index location, regeneration, hand-edit ban, specific-to-general ordering, guideline-only scope and empty list have no outside source and are the team's own policy.",
-        "pin": "0e4cfc4c675161ba0bf350e5176a428a3d37d8dd257fcc9190ebd698e2a07d70"
+        "note": "The rationale's last bullet keeps the index location, regeneration, hand-edit ban, specific-to-general ordering, guideline-only scope and empty list as having no outside source, the team's own policy.",
+        "pin": "30e164518ca9410eaf05ffb932b592138b0298d939e2fb4a6aee2878de88fb2f"
       }
     },
     {
@@ -466,8 +466,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "rationale keeps RFC 2119 keyword case and lint severity as belonging to adc.guideline.cookbook.authoring.requirement-keywords.",
-        "pin": "f20e7dac29cf578f99e33df860b667c6f85b08e84f701bdc5ac77226215ed401"
+        "note": "The rationale keeps RFC 2119 keyword case and lint severity as belonging to adc.guideline.cookbook.authoring.requirement-keywords.",
+        "pin": "4ddfd84d0ecfc4007fd65c6b790783f363c13cf6b6ff7d0ddddbef6c27f09807"
       }
     },
     {
@@ -519,8 +519,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "research.json records that cursor.com/docs/context/rules redirects to docs.grok.com/build/agents-window/rules, which references lists; the rationale names Cursor/Grok Build.",
-        "pin": "4732982c1398636cb0d40e903d3b36f683a44d517606c573fd5f8bdbf276039a"
+        "note": "references lists the Rules page at docs.grok.com, where research.json records cursor.com/docs/context/rules now redirects; the rationale names Cursor/Grok Build.",
+        "pin": "5e9c43cd3c22ae8563de92500d272c3c127e400bf41081c99352deb6ac572d6f"
       }
     },
     {
@@ -533,7 +533,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "references lists both GitHub documents.",
-        "pin": "094c9eb8f6f0481864da1ac94a93165879bc54e74a4673f576d457ec6e9d9a3d"
+        "pin": "3f16217c697912a994751dc11e695995f844015144be5d1ed25ddf3751cd6543"
       }
     },
     {
@@ -546,7 +546,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "references lists pre-commit and git's githooks documentation.",
-        "pin": "9baeb36a6c5d632d2310283f9dc2a0384bd1f4a382e70c163ed5bc68308813f9"
+        "pin": "d4791c137208ca82957e841f0d6af3600c2b599c290399e4f23688fc118668f1"
       }
     },
     {
@@ -558,7 +558,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "load-by-activity-not-all says loading all guidelines wastes context and dilutes signal.",
-        "pin": "e6b35a177f990d7594dfb99fb3cd98d42b6e1bdb457aeaecbe28bfd77f1007ef"
+        "pin": "fc0886b1a9f224a965b0395c2eb1eff75dd2a03f229fce62067b11a9ec644837"
       }
     },
     {
@@ -583,8 +583,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "guideline-declares-activities keeps that each guideline declares the activities it serves.",
-        "pin": "ec7cee276942d6b49bdf6f90274cd1e3e1c18239b2f5b4b1cf60daeda8912aaf"
+        "note": "guideline-declares-activities keeps at SHOULD that each guideline declares the activities it serves.",
+        "pin": "8599f9a97fd5bd32f43c21eef19638960e59c78ec631bb8de12e56504bc191c0"
       }
     },
     {
@@ -596,8 +596,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "query-union-of-triggers keeps the MAY union query, the metadata `$in` filter and Copilot using every matching instruction file.",
-        "pin": "be8bc15dc7b1305a37315261f097d0306ad7817f949668e91394593037e9bd39"
+        "note": "query-union-of-triggers keeps the MAY union query, the metadata `$in` filter over a list, and Copilot using every matching instruction file (rule and rationale).",
+        "pin": "67d011c293ba2867a3446775183268ad21e7a48a31f00abf338323a978eb31dd"
       }
     },
     {
@@ -643,8 +643,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Via its alias, load-by-activity-not-all keeps guidelines as the on-demand tier loaded by current activity at SHOULD.",
-        "pin": "b60f0c3055c79643351359d17b5183faa0250f86268560a5f203f5197002b8be"
+        "note": "Through its alias, load-by-activity-not-all keeps at SHOULD that guidelines are the on-demand tier loaded by current activity; the build bar repeats it.",
+        "pin": "564c4c3e4aa6d8dc9f2b84a4b8a20e5acc543685e9106ec070ec6bffcc12ec3d"
       }
     },
     {
@@ -669,8 +669,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "fallback-when-tags-miss keeps the SHOULD fallback by description over all guidelines, Cursor's description-decided rules, the 27.5-39.5% agreement and under-triggering, with neither replacing the other.",
-        "pin": "9fa6ccbb86ded0e23ccc510886b687a9072019c747d098836242640bc2caf343"
+        "note": "fallback-when-tags-miss keeps the SHOULD fallback by description over all guidelines, Cursor's description-decided rules, the 27.5-39.5% agreement, under-triggering and neither replacing the other; the rationale keeps skill descriptions deciding and the fallback complementing tags.",
+        "pin": "5e9dd3810c74de1637f99683078e0253ff620ba5c65111d8b55fcc01bdde1c8c"
       }
     },
     {
@@ -689,8 +689,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "A heading with no claim; the rationale covers the trigger index's location, regeneration and hand-edit ban.",
-        "pin": "afb98ec42e57d59c9221732f4d197590b6a5d9c360b71f317e475fbf3990690d"
+        "note": "A heading; the rationale still names the trigger index (location, regeneration, hand-edit ban) as returned to the team.",
+        "pin": "a7bb206938dc3141f51200d4cc2b9ea038ddc43d8a21ed369f4672aef15b7365"
       }
     },
     {
@@ -727,8 +727,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "Via its alias, trigger-one-meaning keeps one and only one meaning per value at MUST.",
-        "pin": "fc4245ab5f96543b3d0d9314bb0a791cc24317daa18d56538ea82c8584b38fc3"
+        "note": "Through its alias, trigger-one-meaning keeps one and only one meaning per value at MUST.",
+        "pin": "15703b8ed8dae65d5df05ac8243f31e3c9dc8fe7acd817134de47b5b1b3b9eec"
       }
     },
     {
@@ -766,8 +766,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "trigger-values-carry-key-terms keeps the task words, the warrant and the reason at SHOULD.",
-        "pin": "dc0a75cdf90d50b996223127b74ba30ca42e1e865a409a248b563255ff335d8e"
+        "note": "trigger-values-carry-key-terms keeps the task words, the three warrants and the reason that only that text stands for a guideline before it loads, at SHOULD.",
+        "pin": "d2eeb898cd06f757cff7fcec7bc054bd7f2877da5005387be6a34eedc5d88193"
       }
     },
     {
@@ -968,8 +968,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "validate-trigger-values-mechanically keeps the rejection and both reasons at SHOULD.",
-        "pin": "ad0b07db6fd7321dffc7203aab49f372a2300c2a286bc468149cdc1194293a41"
+        "note": "validate-trigger-values-mechanically keeps the SHOULD rejection of values outside the admitted vocabulary (the canonical table) and both reasons.",
+        "pin": "a5670f596d393fdbb012b100261c3e5064fb6b0f9968ddbce4320649bc36baea"
       }
     },
     {
@@ -982,8 +982,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "reject-unparseable-frontmatter keeps the rejection and the unscoped-load reason at SHOULD.",
-        "pin": "6ee1c3fd577d31d9a33e4ed2e9645cba07a90c5384593feca634551b376bc715"
+        "note": "reject-unparseable-frontmatter keeps the SHOULD rejection and the reason that Claude Code loads such a rule as unscoped.",
+        "pin": "299e70945271c53a7d9573ba6451ed55e6d4fcf2412a580e2f06988b15929914"
       }
     },
     {
@@ -995,8 +995,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "measure-trigger-selection-with-labelled-tasks keeps the rule word for word.",
-        "pin": "7d180b39a3a70953628ae0171f45d8badba6485b647292b453bb9e0bbbf6022c"
+        "note": "measure-trigger-selection-with-labelled-tasks keeps the three-part collection, the should/should-not mix, judging against the task, and the cookbook building its own set.",
+        "pin": "ba46c87c0f1b564e862e33b1f0912dcc2a24d86e0a1021430a0abf078a4dd20a"
       }
     },
     {
@@ -1055,7 +1055,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "report-recall-and-precision keeps both measures and the 1 minus recall@k alternative at SHOULD.",
-        "pin": "fbcfade4ebc0d95c6c2c2e60e2cc8e1e9722eb092a492ac8514e7e25e83addbd"
+        "pin": "6aaea4adeceabe4f3139fafe314197dd5aee078e2d5d4b6106f40c76d8507c78"
       }
     },
     {
@@ -1127,7 +1127,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "load-by-activity-not-all keeps that an agent loads the guidelines its activity's triggers select, not every guideline.",
-        "pin": "9f42314e771dcf7a804cae0597dc4bcc5f9fe9bf8c352bb9fdcb6ed21f20f154"
+        "pin": "475dcaab83e9bdfed076798e3d3fbb255d6b5753342bffc44dc0fa4d933f7fb9"
       }
     },
     {
@@ -1139,8 +1139,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The build bar keeps that guidelines load only when an activity's trigger selects them, with the fallback and small-corpus exceptions the old text already had as rules.",
-        "pin": "8fe825a2648ad6d6547899c2f046ae82039d88138ac67655f6b15db96353d9b4"
+        "note": "The build bar keeps that guidelines load only when an activity's trigger selects them; the fallback and whole-corpus exceptions it names were already rules of the old text.",
+        "pin": "dc2dfbf3a99ec3bea4b0ae8360f903a057168cf603b5505f2d0080093943e236"
       }
     },
     {
@@ -1153,8 +1153,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "log-loaded-guidelines keeps at SHOULD that the loader can log which guidelines loaded, when and why.",
-        "pin": "1f06cfb85f8d7e16793496b318b6d635ee6aaa41579738ae24652e5b6bf6d7e8"
+        "note": "log-loaded-guidelines and the build bar keep, at SHOULD, a loader able to log which guidelines loaded, when and why.",
+        "pin": "1fdacd750de20e154a7f1ca7e0142c1b1701343377564c28428b7c1efba2a227"
       }
     },
     {
@@ -1420,9 +1420,9 @@
       "reason": "restates the hand-edit ban of trigger-index-not-hand-edited for the index at the path `cookbook/index/triggers.yaml` that trigger-index-location's prior gives; the research returned both rules (unsupported)",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The prior quote of trigger-index-not-hand-edited bans hand edits to \"the trigger index\" but names no file; the path `cookbook/index/triggers.yaml` is in trigger-index-location's prior, which this entry does not follow.",
-        "pin": "5da2236121c3c4046509b93e75dacd219d341ed9622e70d01dc6a5293a521f25"
+        "verdict": "pass",
+        "note": "The two prior quotes together say it: trigger-index-location gives the path `cookbook/index/triggers.yaml` and trigger-index-not-hand-edited the ban on hand edits; nothing more.",
+        "pin": "bf84fab61a053e3ee87c2177b49c07b2a66e8d51c987f9c51f8d10afa9d583c6"
       }
     },
     {
@@ -1446,9 +1446,9 @@
       "reason": "restates the hand-edit ban of trigger-index-not-hand-edited and the regeneration of regenerate-index-after-change, for the index at the path `cookbook/index/triggers.yaml` that trigger-index-location's prior gives; the research returned all three rules (unsupported)",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The two prior quotes give regeneration and the hand-edit ban for \"the trigger index\" but no path; `cookbook/index/triggers.yaml` is in trigger-index-location's prior, which this entry does not follow.",
-        "pin": "fcfc91523863a0e1ab5bbf95e4425c01c0f114c6dcc88285b25288b277ca8b83"
+        "verdict": "pass",
+        "note": "The three prior quotes together give the path, the hand-edit ban and regeneration after any trigger change; the sentence adds nothing beyond them.",
+        "pin": "71dd990db6f994c3cb1ae3115e600a83d86522b3e97e915477e70cc93e4e33bd"
       }
     },
     {
@@ -1514,8 +1514,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: cc-rules-paths-frontmatter and copilot-applyto give only a frontmatter field, no placement after `approved-date`; the field stays in guideline-declares-activities and adding-triggers-to-a-guideline still states the placement as convention.",
-        "pin": "9d40469a21423a8863427de340c3199e56b76d2bc65cd70fdd9be16cd355ebe8"
+        "note": "True: cc-rules-paths-frontmatter and copilot-applyto give only a frontmatter field, no placement; the field stays in guideline-declares-activities (alias of triggers-field-in-meta).",
+        "pin": "02ece8f5f2f22f39f96061744a9e40d4b864479e792528cf419500e97b09c835"
       }
     },
     {
@@ -1524,8 +1524,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no research claim covers light checks during work (escalating-checkpoint-pattern-prior is not evidence and is not even a claim id in research.json); git-pre-commit-aborts and git-pre-push-prevents give only checkpoints.",
-        "pin": "b372adb990c8d2cd35fdc99f4aa34abe9ca515636111f0d77f9e5aef15c4fe70"
+        "note": "True: no claim covers light checks during work (escalating-checkpoint-pattern-prior is not a claim in research.json); escalating-checkpoint-pattern keeps the broader checks at later checkpoints.",
+        "pin": "b38cb68c14c7b91fffe066ed82c72dc11486e4ad18fe2a1e82784a672a010ca7"
       }
     },
     {
@@ -1534,8 +1534,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: github-required-status-checks gives \"before changes merge\" (kept by pre-pr-audit), no claim gives \"once\" or \"before the PR is opened\", and fowler-two-stage-pipeline's second check is recorded as refuted (trust 46).",
-        "pin": "cb02d4dbda3a29ef54f342229ec716ef8f94d4ca488b9d3ebfcb38ec365f06a0"
+        "note": "True: github-required-status-checks gives before merge (kept by pre-pr-audit), no claim gives once or before the PR is opened, and fowler-two-stage-pipeline's second check is recorded refuted (trust 46); broader stays in escalating-checkpoint-pattern.",
+        "pin": "650a8c5c73df4420e95944067437d1796ab4bca0bb6603e7adb485f1af356e1c"
       }
     },
     {
@@ -1544,8 +1544,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: z3919-nominate-candidate-term and z3919-editor-reviews-candidates require no stated reason in a nomination and give the coverage decision to the editor (triggers-from-canonical-taxonomy); R1.4 is the guideline's own review history.",
-        "pin": "be0a04e536c3af0c262135aacaf901a4e5438295c4aa281d62d859b7de938c27"
+        "note": "True: z3919-nominate-candidate-term and z3919-editor-reviews-candidates ask no stated reason in a nomination and give the coverage decision to the editor (triggers-from-canonical-taxonomy); R1.4 is review history.",
+        "pin": "17908efd9cae23755ee0226073a98700e5a4e0423f6911209da4ca7cbe88db5e"
       }
     },
     {
@@ -1554,8 +1554,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: research.json holds no claim asking for examples per value (only a definition and scope note, kept by trigger-values-not-redundant and trigger-scope-note-per-value).",
-        "pin": "d7524d6dbee9d8b4d16cbe7c135a617143570f00b63d9fa8353b82f9cc81fe4d"
+        "note": "True: no claim in research.json asks for example guidelines per value; definition and scope note stay in trigger-values-not-redundant and trigger-scope-note-per-value.",
+        "pin": "f141723546817cc31e8b44e65284013710e2065954bdedb9e255a91693cc5436"
       }
     },
     {
@@ -1564,8 +1564,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: \"no two values share a meaning\" is carried by trigger-single-canonical-label's MUST that each activity has a single canonical value (z3919-single-preferred-term); R1.1(4) is review history.",
-        "pin": "1d3a8d7011967e01dd45e7ffae151378e6187396dcfa04a0c43e1bc2ff663258"
+        "note": "True: trigger-single-canonical-label's MUST of one canonical value per activity carries that no two values share a meaning; R1.1(4) is review history.",
+        "pin": "e3d16fb190c65e14b1c7f9f10a3724a1eb0583d8d7004aaa9e8a48d67c85b334"
       }
     },
     {
@@ -1574,8 +1574,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim gives the nomination's reason; the editor's review and the hold until approval are kept by triggers-from-canonical-taxonomy and candidate-values-marked-until-approved.",
-        "pin": "9d8433e7b81917af6d196c86c3ef6aff100fb1a0a79b13ccf419f7fd9553fdd2"
+        "note": "True: no claim gives the nomination's reason; the editor's review and the hold until approval stay in triggers-from-canonical-taxonomy and candidate-values-marked-until-approved.",
+        "pin": "575ca4c20f4c9f3cb14382cf234d770177a2bdebdd3232ded7b0ae536a42676b"
       }
     },
     {
@@ -1584,8 +1584,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: only the per-value example lacks a claim; one meaning, one label, the definition, scope note, task words, history note and overlap rule each stay in their own rules.",
-        "pin": "efa8f68929bf32d192c8faa86b43ed0ac088202ed38db9cf619a80bc8d7b588d"
+        "note": "True: only the per-value example lacks a claim; one meaning, one label, definition, scope note, task words, dated history note and the overlap rule each stay in their own rules.",
+        "pin": "99532ed2afefc2974345dbcecb256d51bc1789a6d2169fe025cc49e320420541"
       }
     },
     {
@@ -1594,8 +1594,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim covers examples or a stated reason in a nomination; the candidate, definition, scope note, task words and editor review stay in step 2 of adding-triggers-to-a-guideline.",
-        "pin": "f3f4f1045b304b6268821908619197a50476a3c7d6c9bc41045df11b490371f1"
+        "note": "True: no claim covers examples or a stated reason in a nomination; candidate, definition, scope note, task words and the editor's review stay in step 2 of adding-triggers-to-a-guideline.",
+        "pin": "ad519ff5a06fa51339994c712bf57cd23d2dc120ab41a55cfe6f768de1879de8"
       }
     },
     {
@@ -1604,8 +1604,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim places the field after `approved-date` (cc-rules-paths-frontmatter, copilot-applyto), and research.json's limitations find no source for ordering triggers, the returned order-specific-to-general; the field and placement stay in step 3.",
-        "pin": "bd8a2864943fc9c91aa24f7cd88f4251742a8a54ccdbe718b003ebf46cf78308"
+        "note": "True: no claim places the field after `approved-date`, and research.json's limitations find no source for ordering triggers (order-specific-to-general unsupported); the field stays in guideline-declares-activities and step 3.",
+        "pin": "0a2540aae1991628064e932feb34df07d807063754d8cfd26aaac7812690217e"
       }
     },
     {
@@ -1614,8 +1614,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: specific-to-general ordering has no source (research.json limitations; order-specific-to-general returned); the example list stays in examples.",
-        "pin": "4dd3209e31374feb91ee1208986916685f6668f8b1e930ba80d8e4dfe8cc9a2c"
+        "note": "True: research.json finds no source for ordering triggers (order-specific-to-general unsupported); the example list stays in examples.",
+        "pin": "82f59df188cd638ac0190e02f018eb175eea6f67eb13705894b9c6aa5709935d"
       }
     },
     {
@@ -1625,7 +1625,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: OpenAI file search is not among research.json's sources; Copilot's `applyTo` and Pinecone's filter stay in the rationale.",
-        "pin": "5ef1f2c0be3f64929d281bb7cd60c5b9dec8793a1af3332fc8ebd85a8d48bde0"
+        "pin": "a02590ad62621ee8c5a933a6523b2edb56865655654c3983355c0e55347f96d8"
       }
     },
     {
@@ -1634,8 +1634,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: IFScale and RAG-MCP are not among research.json's sources and no claim gives the simultaneous-instructions finding; Lost in the Middle and Chroma stay in the rationale.",
-        "pin": "8d66d824575a1c2446bfd48c07cf96d69db15598b3245527ff6d4fbd53b7c38d"
+        "note": "True: IFScale and RAG-MCP are not research.json sources; Lost in the Middle and Chroma stay in the rationale, and keep-always-loaded-core-small keeps that longer always-loaded files reduce adherence.",
+        "pin": "6f946440a05cddf3c98d07d1e6219cafc011b7ba4568ae271593b0359eea2ecc"
       }
     },
     {
@@ -1645,7 +1645,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim asks for examples per value; the rest stays in the rationale's Z39.19/SKOS sentence.",
-        "pin": "7f976d01f60108316083f76755b46dede552c3f6974efce80d95a1b2d687ec78"
+        "pin": "a1a0c632466a95412795e3e36302f379200292990b1564278b88da7dd70d90e5"
       }
     },
     {
@@ -1654,8 +1654,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "History of the guideline: it reports the prior text's counts and stale totals; no source supports the counts and the rationale states none.",
-        "pin": "0aae7cfbfffc16be600531f1f58cecde696015d850c4a73aedc85ed82314d8cc"
+        "note": "History of the guideline: it reports the prior text's counts and stale totals; no claim supports the counts and the rationale states none.",
+        "pin": "1854c5a3b353644d68e1a550a2b18684b50fd2c7f4cf4123674440dfbf885f9c"
       }
     },
     {
@@ -1663,9 +1663,9 @@
       "reason": "The sentence reports what an earlier research run found about the prior text, not a practice: \"most effective\" was a word of escalating-checkpoint-pattern's prior wording (\"The most effective usage is graduated\"), which the rule no longer uses, and no claim of research.json backs it, the escalating-checkpoint-pattern verdict naming only fowler-two-stage-pipeline (refuted, trust 46), git-pre-commit-aborts and git-pre-push-prevents. Its second half is refuted by asvs-levels-increasing-depth and asvs-risk-reduction-vs-effort, which now state checking in step with what is at stake, and check-cost-proportional-to-stakes carries that practice at MAY citing them; no rule of the topic should carry either half.",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The reason's evidence is not true: the rationale does not say no source states a proportional-cost rule, and asvs-levels-increasing-depth and asvs-risk-reduction-vs-effort now support check-cost-proportional-to-stakes; the \"most effective\" half is rightly unsupported, but the reason names no true evidence for dropping the second half.",
-        "pin": "e8f1f2dc128161841a59c5df6767079cf9e4685a69631178105382a567e8e752"
+        "verdict": "pass",
+        "note": "True: the sentence reports an earlier research run's finding about the prior text, not a practice; no claim backs most effective, and asvs-levels-increasing-depth and asvs-risk-reduction-vs-effort refute the second half, carried as practice by check-cost-proportional-to-stakes at MAY.",
+        "pin": "bf81eaf9ca098b6e151979c0da2b5dd2fb1b78f7d02998392b8aa5a08037e3f3"
       }
     },
     {
@@ -1674,8 +1674,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "History and process of the guideline: it describes prior text kept for the owner and open questions the routing has since settled.",
-        "pin": "af803097c969f580a1be46ff207b937802b89f0313b554545c1fb59eae48a065"
+        "note": "History and process of the guideline: prior text kept for the owner and open questions since settled by the routing.",
+        "pin": "e82a0ca6969f30f40e09d9141f582e34cdafbf9a23f811ea117470dab1ee1a7a"
       }
     },
     {
@@ -1685,7 +1685,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: research.json holds Z39.19 at download/12591, which references uses; download/6484 is not a source.",
-        "pin": "a09889aa301e1d18dfd56403dab74da32269265448917f7f5c335db8a4b20658"
+        "pin": "8bd0704f93c57e6733ee208a4a209d16ee4a1a2037f5e5a23b1c17e0e8b503d3"
       }
     },
     {
@@ -1694,8 +1694,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: skill-creator is held at its github.com URL, which references uses, and advanced tool use is not a source; Contextual Retrieval stays.",
-        "pin": "05d67bafe32f1e071aa60d1d371a0983f26b62ef82718eea612c77ef384f4482"
+        "note": "True: skill-creator is held at its github.com blob URL, which references uses, and advanced tool use is not a source; Contextual Retrieval stays.",
+        "pin": "f245cdccc5568d335aa1c8afaf82a21291195bd56483b49d0e8f13f0befb38ca"
       }
     },
     {
@@ -1705,7 +1705,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: OpenAI File search is not a source; the Pinecone reference stays.",
-        "pin": "4a6f168051ba35f0376cc0b8faeadf63d234c6120e4e27cedd5623349ec15449"
+        "pin": "cb0fdf1fc0cb661e3f4768195de614743bda38a2d52df31cf44660464bf6ce93"
       }
     },
     {
@@ -1714,8 +1714,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: neither the create-tags nor the suggest-tag-synonyms privilege page is a source; the tagging help page stays and the SO blog on tag synonyms stands for synonyms.",
-        "pin": "604a62285f5834288b6598e662953135532ce22ceb1780eba6ceca03406f543d"
+        "note": "True: the create-tags privilege page is not a source; the tagging help page and the SO blog on tag synonyms stay in references.",
+        "pin": "9c6109426a90addf94cb397a0adfcccc52043cc2a5d6e857501711914f75115f"
       }
     },
     {
@@ -1725,7 +1725,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: IFScale and RAG-MCP are not sources; Lost in the Middle and Context Rot stay in references.",
-        "pin": "48b529114e7eab56ec0b3c8db808c0e5a1fa77743c8979edc76c64b0d293e915"
+        "pin": "e263bdb832618fcd452ef7d7fd9b844b9d485bf5e6aa2198821a2215cd24ac3e"
       }
     },
     {
@@ -1735,7 +1735,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the yorku PDF is not a source; the IIR chapter 8 pages research.json holds are referenced.",
-        "pin": "20d0f324c9b86c923bdd20db7d5e663ca38865d95269d03d1f7d76e284ce12f2"
+        "pin": "593dd1040bac86510bf194fa52dc1fa6a946f10f821fca0f78b5d0b0cc68115b"
       }
     },
     {
@@ -1744,8 +1744,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: tool-search documentation is not a source, and the frontmatter references list every host document research.json holds.",
-        "pin": "1391b60974e803d39a60fa9fcd6496bc4971cca2e1df3b1c48be5d21b306ee96"
+        "note": "True: tool-search documentation is not a source, and references list every host document research.json holds.",
+        "pin": "32dfb19d57971003f711794a5f324c7da6e6a6b41ee1d6534d759d99eab30a29"
       }
     },
     {
@@ -1754,8 +1754,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no source supports a 10-20 count (the rationale says no source fixes a count per query); load-by-activity-not-all keeps loading by activity.",
-        "pin": "18bb124146a2253af875f691221575239285479fb4f8a285cf30ef53d100fe0b"
+        "note": "True: no claim supports a 10-20 count (the rationale says no source fixes a count per query); load-by-activity-not-all keeps loading by activity.",
+        "pin": "e8d2a4f6d536285b6d655d8bf821c2af8bef79f2980765a1927383cae90b1f2d"
       }
     },
     {
@@ -1764,8 +1764,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: it rests only on a -prior claim; no claim says guidelines are numerous or mostly irrelevant, and the supported task-specific point stays in load-by-activity-not-all and the rationale.",
-        "pin": "21aaa0130c800a531b6fec7800950dd560f284f4b1ffccb944127bb6381d6d27"
+        "note": "True: it rests only on a -prior claim and no claim says guidelines are numerous or mostly irrelevant; the task-specific point stays in load-by-activity-not-all and the rationale.",
+        "pin": "b22ebdb738230e0d9f0e89df8f0aaad18543b07c347512d60f99d6a39c674edb"
       }
     },
     {
@@ -1774,8 +1774,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: lost-middle-more-documents-marginal quotes \"more than 20\" and names no 50; the rule keeps the 200,000-token line at MAY.",
-        "pin": "d484fdb41c96acae2b9665c10c9eb0bc9374b6b9a620d4baf0245d72155977dd"
+        "note": "True: lost-middle-more-documents-marginal quotes more than 20 documents and names no 50; the rule keeps the 200,000-token line at MAY.",
+        "pin": "c0a168f345bb0a716876d5ab30adb43d5eb442563cf0a9b376cf1bac0787b114"
       }
     },
     {
@@ -1784,8 +1784,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no source supports ~12 and it cited only a -prior claim; the `writing-tests` query stays in examples.",
-        "pin": "5bf149197d1d5e0e7aec8aef79fdfc339d9a4e73394b9c45645a3eb64c38fa54"
+        "note": "True: no claim supports ~12 and it cited only a -prior claim; the `writing-tests` query stays in examples.",
+        "pin": "afeb8c1a54986e583cb1e83872b68aaa77367bb298dce8e2a534c786ecaeee85"
       }
     },
     {
@@ -1795,7 +1795,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim places the field after `approved-date`; the frontmatter field and its paths/applyTo analogues stay in guideline-declares-activities.",
-        "pin": "2d6d3348cbc0fe3802ba5c8b283bccd9197031e811facd0b55c45635a5449c30"
+        "pin": "87e178dae760012797f08fd19979ac12e69d1b4ec98a0afcd9bfc9bd264a1021"
       }
     },
     {
@@ -1805,7 +1805,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: it rested on a -prior claim alone and no claim says principles are few or load-bearing; applying to every task stays in principles-always-loaded.",
-        "pin": "0d0ed106dc5702ff4f5ce8067c42475ac8959d7a30df163e32d4a8a3572ce535"
+        "pin": "02b8c777caedf5d7fa400533c489bf1f72f809b630895dfbc68e956cfa6521fa"
       }
     },
     {
@@ -1814,8 +1814,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no source supports ~12; the rest stays in examples.",
-        "pin": "c142ec6e4dab421921c80b36b9c5ab0b53007938c3320219575ffa41c2e4b034"
+        "note": "True: no claim supports ~12; the rest stays in examples.",
+        "pin": "c55da24be293c8570a04f3ccef2da39986707639140c24d7b57cbdd314ca6c1a"
       }
     },
     {
@@ -1824,8 +1824,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "A changed rule: review round 1 raised log-loaded-guidelines from MAY to SHOULD on cc-instructionsloaded-log, so the practice is kept at a stronger level.",
-        "pin": "5c8e33f76fe5b540279658b637909ece1cf2c4bb3fa5898b8c8a367797ba958e"
+        "note": "A changed rule: review round 1 raised log-loaded-guidelines from MAY to SHOULD on cc-instructionsloaded-log, so the practice is kept stronger.",
+        "pin": "6e7c186d7254773f3e999d7922ae0f9593d5a35c5ffc0f376925bb252c9b5918"
       }
     },
     {
@@ -1834,8 +1834,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: \"most effective\" and guardrails during work come only from a -prior claim, which is not a claim in research.json; the staging and both sets stay in escalating-checkpoint-pattern, pre-commit-checklist and pre-pr-audit.",
-        "pin": "f48ed11a98af9fef9ca102a309cb141bd2e42860eded77f551167c6072cb6398"
+        "note": "True: most effective and guardrails during work come only from a -prior claim; the staging and both sets stay in escalating-checkpoint-pattern, pre-commit-checklist and pre-pr-audit.",
+        "pin": "dae4a4be09433728a251973acbe4648d53533cf56569358af392f767eb385ff1"
       }
     },
     {
@@ -1844,8 +1844,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim gives \"once\", \"before a pull request is opened\" or the listed contents (which examples still mentions), and fowler-two-stage-pipeline is recorded as refuted; pre-push, required status checks and the protected-branch merge stay in pre-pr-audit.",
-        "pin": "9671b7e810ccad9a80e559fe554f86942bb63abc5f5b85eb5b66168455f7043a"
+        "note": "True: no claim gives once, before a PR is opened or the listed contents (examples still names them), fowler-two-stage-pipeline is recorded refuted, and pre-push, required status checks and the protected-branch merge stay in pre-pr-audit.",
+        "pin": "5326ef050b43eaced475b15f8da96ca545d0e1d7de1e858c351105abb1edea9b"
       }
     },
     {
@@ -1855,7 +1855,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim has an author state why no existing value covers the activity; reuse and the editor's review stay in favour-existing-trigger-values and triggers-from-canonical-taxonomy.",
-        "pin": "b69c32f54a84838f522c643c84b92a22f952aa30c4cb1dfab8b6c00b88ea687c"
+        "pin": "6922ee844ac78977105a0c06cbcc01fc1d694e710dd37bbf510d7332cd080217"
       }
     },
     {
@@ -1864,8 +1864,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: research.json holds no claim asking for examples per value (no SKOS example claim exists); the ISO 25964/SKOS vocabulary, definition, scope note and preferred value stay in their rules.",
-        "pin": "63da980b3686927ba3e4b97a0e539d6b2ef1ff0441829835b4cda42cd0d08471"
+        "note": "True: no claim in research.json asks for examples per value; the ISO 25964-1/SKOS vocabulary, definition, scope note, one preferred value and the precision/recall reason stay in their rules.",
+        "pin": "c65dccf2a0a7a743613860ad2912b2f3013eb9324a58dc813b6be07f64680c5d"
       }
     },
     {
@@ -1875,7 +1875,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "A changed rule: review round 1 found the MUST NOT duplicates trigger-single-canonical-label (z3919-single-preferred-term, skos-s14-one-preflabel), which keeps it at MUST.",
-        "pin": "efc375a0d3f080f8dd41cf599d9ae5705a3e524f4095d4dda795bb6d35af79a6"
+        "pin": "75d926433d56e23500f025533cdd9b13526eaef795c7114be0b19385e63d34be"
       }
     },
     {
@@ -1885,7 +1885,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: ev-human-cant-pick-tool is not a claim in research.json; the practice stays in overlapping-values-say-which-applies on z3919-scope-note-uses.",
-        "pin": "31cb74fc35f2b390a3544c7893fb4ae8f5ec51815afd0b378b79ace0f01c961d"
+        "pin": "1a417ec73c72786688ec118b4ee9f0ff70f8f983b514951f1a5918160b6594dd"
       }
     },
     {
@@ -1894,8 +1894,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "A changed rule: review round 1 raised repeat-runs-for-a-rate from MAY to SHOULD on skill-creator-split-and-repeat, a stronger level.",
-        "pin": "cc083d7a175db3db344ca4d2df8e2666cafdd2c66566748bee92747f543b6964"
+        "note": "A changed rule: review round 1 raised repeat-runs-for-a-rate from MAY to SHOULD on skill-creator-split-and-repeat.",
+        "pin": "8d4868e6bee6317c5ede0b9fb9c49714680ac14b86d5d39ac332cdfbfa7aa4cd"
       }
     },
     {
@@ -1905,7 +1905,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim gives the nomination's reason; a value admitted without the editor's review is still flagged in the review focus.",
-        "pin": "bfb6d152325eceb18670eb2d08ba02176c89e630ffd089f7489a951cba832029"
+        "pin": "d1339aba87cab73d93f8ed4dc7057c7522137b783125d64fae8c15e9dfd0aca8"
       }
     },
     {
@@ -1915,12 +1915,18 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim asks for examples per value, and two values with one meaning is flagged as an activity with two canonical values; the rest stays in the review focus.",
-        "pin": "e7e88d280b35c27676db75cdce95d4cb1259483bd57e5116aa0bec6021a58ade"
+        "pin": "3dff1755660ebe0d329132367d28201e75362270e2db1abff62026b420b19431"
       }
     },
     {
       "sentence": "Every agent host now loads context selectively.",
-      "reason": "The unqualified universal is unsupported: no claim speaks of every agent host. The claims cover four hosts' own loading: Claude Code (cc-rules-path-scoped-save-context, cc-rules-no-paths-at-launch, cc-skills-body-on-use), Codex (codex-skills-progressive-disclosure), Cursor/Grok Build (cursor-rule-types) and Copilot (copilot-applyto, copilot-both-files-used). The rationale keeps it at that scope: \"Every agent host the research covers (Claude Code, Codex, Cursor/Grok Build and Copilot) now loads context selectively\". Dispute L2.3, accepted in review round 3."
+      "reason": "The unqualified universal is unsupported: no claim speaks of every agent host. The claims cover four hosts' own loading: Claude Code (cc-rules-path-scoped-save-context, cc-rules-no-paths-at-launch, cc-skills-body-on-use), Codex (codex-skills-progressive-disclosure), Cursor/Grok Build (cursor-rule-types) and Copilot (copilot-applyto, copilot-both-files-used). The rationale keeps it at that scope: \"Every agent host the research covers (Claude Code, Codex, Cursor/Grok Build and Copilot) now loads context selectively\". Dispute L2.3, accepted in review round 3.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: no claim speaks of every agent host; the named claims cover Claude Code, Codex, Cursor/Grok Build and Copilot, and the rationale keeps the statement at that scope.",
+        "pin": "4b82bb8004e582e09a189e5c0d4bb06232a18550729b6c89015d0921e7517853"
+      }
     }
   ]
 }
