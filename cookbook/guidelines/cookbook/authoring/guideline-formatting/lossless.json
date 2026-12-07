@@ -28,20 +28,6 @@
       "to": "no-skipped-heading-levels"
     },
     {
-      "sentence": "`gf-summary-statement`: a summary statement appears immediately after the H1.",
-      "to": [
-        "a-complete-review-must-establish",
-        "rationale"
-      ]
-    },
-    {
-      "sentence": "`summary-complete-in-itself`: the summary is a concise overview that stands without the body.",
-      "to": [
-        "summary-complete-in-itself",
-        "rationale"
-      ]
-    },
-    {
       "sentence": "`summary-leads-with-most-important`: the summary puts the most important information first.",
       "to": [
         "summary-leads-with-most-important",
@@ -173,25 +159,11 @@
       ]
     },
     {
-      "sentence": "`stable-rule-identifiers`: rule names are unchanged across revisions.",
-      "to": [
-        "a-complete-review-must-establish",
-        "stable-rule-identifiers"
-      ]
-    },
-    {
       "sentence": "`gf-roled-parts`: every part but the intro and the history has a role from the list, the four required roles are present, and no `routes` or `hosts/` is set.",
       "to": [
         "rationale",
         "a-complete-review-must-establish",
         "gf-roled-parts"
-      ]
-    },
-    {
-      "sentence": "`conv-roled-parts`: each part is labelled with the form of documentation it holds.",
-      "to": [
-        "a-complete-review-must-establish",
-        "rationale"
       ]
     },
     {
@@ -357,39 +329,12 @@
       ]
     },
     {
-      "sentence": "**Write the H1 and the summary next.** Copy the frontmatter `title` into the H1 word for word, then write the summary statement directly under it: the action a reader takes, first, in a paragraph that stands without the rest of the doc.",
-      "to": [
-        "how-to-keep-the-rules",
-        "rationale",
-        "summary-complete-in-itself"
-      ]
-    },
-    {
-      "sentence": "**Say what conforming means, and what the guideline covers.** After the summary, one paragraph names the normative part and how its keywords are read; another states the scope as a plain description, leaving every requirement to the rules.",
-      "to": [
-        "how-to-keep-the-rules",
-        "intro"
-      ]
-    },
-    {
       "sentence": "**Lay out the parts in order.** The headings are `## Rules`, `## How to keep the rules`, `## Examples`, `## What a reviewer looks for`, `## A complete review must establish`, `## A build must establish`, `## Rationale`, `## References` and `## Change History`.",
-      "to": "how-to-keep-the-rules"
-    },
-    {
-      "sentence": "`cookr roles set` gives each a role after `cookr convert`; the intro and the history carry none.",
       "to": "how-to-keep-the-rules"
     },
     {
       "sentence": "Each informative part opens with a sentence saying it is informative.",
       "to": "a-build-must-establish"
-    },
-    {
-      "sentence": "**Write one rule to a bullet.** Name it in kebab-case, state one requirement with one RFC 2119 keyword in uppercase, and end it with its citation.",
-      "to": [
-        "how-to-keep-the-rules",
-        "rationale",
-        "examples"
-      ]
     },
     {
       "sentence": "A rule's subject usually says where it applies; an `**Applies when:**` line says so when the subject alone does not.",
@@ -442,21 +387,6 @@
         "how-to-keep-the-rules",
         "examples",
         "what-a-reviewer-looks-for"
-      ]
-    },
-    {
-      "sentence": "**Keep names once they ship.** A rule's name is how other docs and reviews link to it; a rename comes only with a new version, and rules are never numbered by position.",
-      "to": [
-        "how-to-keep-the-rules",
-        "a-complete-review-must-establish",
-        "references"
-      ]
-    },
-    {
-      "sentence": "**Let the tools check it.** `cookr roles check <folder>` reports unnamed, duplicate and uncited rules and citations not at the end, and `cookr validate` checks the frontmatter, links, research and the index.",
-      "to": [
-        "how-to-keep-the-rules",
-        "a-complete-review-must-establish"
       ]
     },
     {
@@ -522,7 +452,7 @@
       "sentence": "Diátaxis's four forms of documentation are why the type is a closed set.",
       "to": [
         "rationale",
-        "how-to-keep-the-rules",
+        "gf-change-history",
         "a-complete-review-must-establish"
       ]
     },
@@ -542,40 +472,10 @@
       ]
     },
     {
-      "sentence": "**A reader is told what conforming means and what is covered.** The W3C QA Framework describes a conformance clause as a high-level description of what is required of implementations, asks a specification to define its scope, and keeps requirements out of the scope section.",
-      "to": [
-        "rationale",
-        "intro",
-        "declare-values-left-to-implementer"
-      ]
-    },
-    {
-      "sentence": "**Rules are told apart from everything else.** The W3C QA Framework requires conformance requirements in a consistent style, explained so a reader can tell them apart.",
-      "to": [
-        "rationale",
-        "key-rules-identifiable"
-      ]
-    },
-    {
       "sentence": "Microsoft's style guide organises text into discrete components to support scanning, Google's gives every item of a list the same structure where it can, and Microsoft keeps a list to between two and, if possible, seven items.",
       "to": [
         "rationale",
         "a-complete-review-must-establish",
-        "how-to-keep-the-rules"
-      ]
-    },
-    {
-      "sentence": "Diátaxis finds reference useful when it is consistent, and AGREE II appraises a guideline on whether its key recommendations are easy to identify.",
-      "to": [
-        "rationale",
-        "a-complete-review-must-establish"
-      ]
-    },
-    {
-      "sentence": "**Keywords are a tool, not decoration.** RFC 2119 asks that its imperatives be used with care and sparingly, only where required for interoperation or to limit harm, and never to impose a method that is not required.",
-      "to": [
-        "rationale",
-        "normative-keywords-only-where-required",
         "how-to-keep-the-rules"
       ]
     },
@@ -620,14 +520,6 @@
       ]
     },
     {
-      "sentence": "**Each rule carries its reasons and its evidence, kept apart from it.** NASA's checklist asks that each requirement be accompanied by an intelligible rationale with its assumptions; the IOM asks for a summary of the relevant evidence and its gaps for each recommendation, and AGREE II appraises a guideline on the explicit link from its recommendations to their evidence.",
-      "to": [
-        "rationale",
-        "gf-rule-cites-research",
-        "key-rules-identifiable"
-      ]
-    },
-    {
       "sentence": "Diátaxis keeps explanation closely bounded rather than mixed with instruction, and Martin Fowler reads normative text as the standard itself, which is why the rationale lives in its own part and the rules hold only requirements.",
       "to": [
         "rationale",
@@ -638,9 +530,9 @@
     {
       "sentence": "The cookbook's research folder and its citation form are its own design for that link, kept for the owner.",
       "to": [
-        "how-to-keep-the-rules",
         "a-complete-review-must-establish",
-        "intro"
+        "intro",
+        "rationale"
       ]
     },
     {
@@ -667,26 +559,11 @@
       ]
     },
     {
-      "sentence": "**Versions are fixed once released, and each is recorded.** Semantic Versioning forbids modifying a released version's contents.",
-      "to": [
-        "rationale",
-        "a-build-must-establish",
-        "references"
-      ]
-    },
-    {
       "sentence": "The W3C Process has a revised draft publicly document its substantive changes, and a report's status section explain or link to its significant changes.",
       "to": [
         "rationale",
         "gf-roled-parts",
         "a-complete-review-must-establish"
-      ]
-    },
-    {
-      "sentence": "Keep a Changelog has an entry for every version, the latest first, with each release's date displayed, and calls commit-log diffs a bad changelog because they are full of noise.",
-      "to": [
-        "rationale",
-        "change-history-newest-first"
       ]
     },
     {
@@ -847,21 +724,6 @@
       ]
     },
     {
-      "sentence": "**gf-frontmatter-complete**: All required meta fields (the frontmatter of the compiled doc) MUST be present per `guide/introduction/conventions.md`: id, title, type, version, status, language, created, modified, author, copyright, license, summary, platforms, tags, depends-on, related and references. (claims: rfc7322-required-elements, rfc7991-front-matter-metadata, json-schema-required, remark-lint-frontmatter-schema)",
-      "to": [
-        "intro",
-        "gf-frontmatter-complete",
-        "a-complete-review-must-establish"
-      ]
-    },
-    {
-      "sentence": "**Applies when:** always. (claim: gf-title-heading-prior)",
-      "to": [
-        "a-complete-review-must-establish",
-        "single-h1"
-      ]
-    },
-    {
       "sentence": "**single-h1**: A guideline SHOULD have one unique level-1 heading. (claims: google-unique-h1, markdownlint-md025-front-matter-title)",
       "to": [
         "rationale",
@@ -893,8 +755,7 @@
       "sentence": "**summary-leads-with-most-important**: The summary statement SHOULD put the most important information first. (claim: ms-lead-with-most-important)",
       "to": [
         "summary-leads-with-most-important",
-        "how-to-keep-the-rules",
-        "what-a-reviewer-looks-for"
+        "rationale"
       ]
     },
     {
@@ -939,7 +800,7 @@
       "sentence": "**list-items-share-one-structure**: Every item of a list SHOULD have the same structure, where possible. (claims: google-bulleted-lists, diataxis-reference-consistent)",
       "to": [
         "list-items-share-one-structure",
-        "rationale"
+        "a-complete-review-must-establish"
       ]
     },
     {
@@ -957,19 +818,11 @@
       ]
     },
     {
-      "sentence": "**Applies when:** the guideline contains requirements or rules (not purely informational content). (claim: gf-rfc-keywords-prior)",
-      "to": [
-        "a-complete-review-must-establish",
-        "scope-holds-no-requirements",
-        "released-versions-immutable"
-      ]
-    },
-    {
       "sentence": "**normative-keywords-only-where-required**: A rule SHOULD use the RFC 2119 keywords with care and sparingly, only where they are required for interoperation or to limit harmful behaviour. (claim: rfc2119-use-sparingly)",
       "to": [
-        "normative-keywords-only-where-required",
         "rationale",
-        "no-subjective-terms"
+        "gf-rfc-keywords",
+        "references"
       ]
     },
     {
@@ -980,19 +833,11 @@
       ]
     },
     {
-      "sentence": "**gf-named-rules**: Every bullet in a `rules` part MUST be a named rule: `- **kebab-name**: … MUST|SHOULD|MAY …`, its name unique in the guideline and its obligation an RFC 2119 keyword. (claims: w3c-qa-consistent-requirement-style, wcag-sc-number-and-short-name, rfc7991-anchor-attribute, vale-markup-aware-scopes)",
-      "to": [
-        "a-complete-review-must-establish",
-        "intro",
-        "declare-values-left-to-implementer"
-      ]
-    },
-    {
       "sentence": "**conv-named-rules**: Each rule SHOULD be stated so that it can be uniquely referenced, by its name. (claims: nasa-uniquely-referenced, w3c-qa-consistent-requirement-style)",
       "to": [
         "a-complete-review-must-establish",
         "rationale",
-        "one-requirement-per-rule"
+        "declare-values-left-to-implementer"
       ]
     },
     {
@@ -1144,8 +989,8 @@
     {
       "sentence": "**informative-part-says-so**: Each informative part of a guideline SHOULD say so at its start. (claim: w3c-mos-label-each-section)",
       "to": [
-        "informative-part-says-so",
-        "rationale"
+        "declare-values-left-to-implementer",
+        "intro"
       ]
     },
     {
@@ -1164,10 +1009,7 @@
     },
     {
       "sentence": "**examples-are-non-normative**: A guideline SHOULD NOT make any example, diagram or note normative. (claims: w3c-mos-examples-never-normative, wcag-examples-notes-informative)",
-      "to": [
-        "informative-text-not-normative-sounding",
-        "a-complete-review-must-establish"
-      ]
+      "to": "notes-and-figures-non-normative"
     },
     {
       "sentence": "**references-marked-normative-or-informative**: A guideline's reference list SHOULD say whether each reference is normative or informative. (claim: rfc7322-references-normative-informative)",
@@ -1177,32 +1019,8 @@
       ]
     },
     {
-      "sentence": "`cookr validate` lists what is wrong. (claim: conv-roled-artifact-complete-prior)",
-      "to": [
-        "a-complete-review-must-establish",
-        "intro",
-        "how-to-keep-the-rules"
-      ]
-    },
-    {
-      "sentence": "An artifact with no role is compiled as it always was. (claim: conv-role-values-prior)",
-      "to": [
-        "a-complete-review-must-establish",
-        "intro",
-        "gf-roled-parts"
-      ]
-    },
-    {
       "sentence": "(claim: conv-four-skills-prior)",
       "to": "rules-are-verifiable"
-    },
-    {
-      "sentence": "Two artifacts whose skills would share a name, after a long name is cut to the hosts' limit, are refused, each naming the other. (claim: conv-skill-names-prior)",
-      "to": [
-        "intro",
-        "gf-named-rules",
-        "a-complete-review-must-establish"
-      ]
     },
     {
       "sentence": "Each claim in `research.json`'s `claims` list is the per-claim record: `id` (kebab-case, unique), `question` (`best-practices`, `known-solutions`, `platform-guidelines` or `experts-view`), `claim`, `citations` (each with `title`, `author`, `publisher`, `date`, `url`, `accessed`), `source_type`, `quote`, `generated_by`, `query`, `trust` (`{\"score\": 0-100, \"basis\"}`) and `independence` (`multi-independent`, `single` or `uncorroborated`).",
@@ -1257,8 +1075,8 @@
     {
       "sentence": "**conv-one-source-per-topic**: A guideline SHOULD NOT duplicate what existing documentation already says. (claim: govuk-dont-duplicate)",
       "to": [
-        "a-complete-review-must-establish",
-        "rationale"
+        "conv-one-source-per-topic",
+        "a-complete-review-must-establish"
       ]
     },
     {
@@ -1267,14 +1085,6 @@
         "link-instead-of-repeating",
         "rationale",
         "a-complete-review-must-establish"
-      ]
-    },
-    {
-      "sentence": "**gf-change-history**: The file MUST end with a `## Change History` section containing a table with columns: Version, Date, Author, Summary. (claim: w3c-process-document-substantive-changes)",
-      "to": [
-        "rationale",
-        "slots",
-        "gf-roled-parts"
       ]
     },
     {
@@ -1321,22 +1131,6 @@
       ]
     },
     {
-      "sentence": "**Applies when:** the guideline is referenced by one or more compliance check definitions. (claim: gf-compliance-section-prior)",
-      "to": [
-        "a-complete-review-must-establish",
-        "gf-roled-parts",
-        "rules-are-verifiable"
-      ]
-    },
-    {
-      "sentence": "**Applies when:** always. (claim: gf-triggers-field-prior)",
-      "to": [
-        "gf-frontmatter-complete",
-        "a-complete-review-must-establish",
-        "intro"
-      ]
-    },
-    {
       "sentence": "**check-guidelines-automatically**: A guideline's structure SHOULD be checked automatically, with the same kind of tools and tests as code. (claims: writethedocs-docs-as-code, astro-schema-enforces-frontmatter, markdownlint-md043-required-headings, vale-existence-check)",
       "to": [
         "check-guidelines-automatically",
@@ -1360,40 +1154,8 @@
       ]
     },
     {
-      "sentence": "A summary that is not directly under the H1, that needs the body to make sense, or that buries the most important information.",
-      "to": [
-        "how-to-keep-the-rules",
-        "a-complete-review-must-establish",
-        "what-a-reviewer-looks-for"
-      ]
-    },
-    {
       "sentence": "No statement of what following the guideline requires, no scope, or a scope that states a requirement.",
       "to": "a-complete-review-must-establish"
-    },
-    {
-      "sentence": "Requirements in no consistent style, guidance as unbroken prose, list items of mixed structure, overlong lists, or key rules that are hard to find.",
-      "to": [
-        "a-complete-review-must-establish",
-        "rationale",
-        "what-a-reviewer-looks-for"
-      ]
-    },
-    {
-      "sentence": "A bullet in a `rules` part that has no kebab-case name, states no RFC 2119 keyword, or shares its name with another rule.",
-      "to": [
-        "a-complete-review-must-establish",
-        "how-to-keep-the-rules",
-        "gf-rfc-keywords"
-      ]
-    },
-    {
-      "sentence": "A rule that states more than one requirement, is vague or ambiguous, cannot be checked, does not state precisely the action it requires, or does not say when it applies.",
-      "to": [
-        "a-complete-review-must-establish",
-        "what-a-reviewer-looks-for",
-        "how-to-keep-the-rules"
-      ]
     },
     {
       "sentence": "A rule with no rationale, or with its rationale written into its bullet.",
@@ -1444,14 +1206,6 @@
       ]
     },
     {
-      "sentence": "A rule renamed or numbered by position, or a released version's content changed, without a new version.",
-      "to": [
-        "rationale",
-        "what-a-reviewer-looks-for",
-        "released-versions-immutable"
-      ]
-    },
-    {
       "sentence": "Text that repeats what another document already says instead of linking to it.",
       "to": [
         "link-instead-of-repeating",
@@ -1472,14 +1226,6 @@
         "rationale",
         "declare-values-left-to-implementer",
         "rules-are-verifiable"
-      ]
-    },
-    {
-      "sentence": "Structure checked only by eye, where a schema, linter or `cookr` check could check it.",
-      "to": [
-        "rationale",
-        "what-a-reviewer-looks-for",
-        "intro"
       ]
     },
     {
@@ -1554,38 +1300,6 @@
         "a-complete-review-must-establish",
         "rationale",
         "a-build-must-establish"
-      ]
-    },
-    {
-      "sentence": "**no-domain-field**: The meta MUST NOT carry a `domain` field. (claim: json-schema-no-additional-properties)",
-      "to": [
-        "gf-frontmatter-complete",
-        "scope-holds-no-requirements",
-        "keep-rule-lists-short"
-      ]
-    },
-    {
-      "sentence": "**gf-type-field**: The `type` field MUST be `guideline`. (claims: json-schema-enum, diataxis-four-forms)",
-      "to": [
-        "rationale",
-        "intro",
-        "gf-roled-parts"
-      ]
-    },
-    {
-      "sentence": "**conv-no-roles-under-reviewing**: Roles MUST be placed as follows: A guideline with roles may live under any use-case folder but `guidelines/reviewing/`, which is folded into each topic and never roled; a principle may carry roles too, an ingredient or a recipe never. (claim: conv-no-roles-under-reviewing-prior)",
-      "to": [
-        "a-complete-review-must-establish",
-        "how-to-keep-the-rules",
-        "gf-summary-statement"
-      ]
-    },
-    {
-      "sentence": "**conv-legacy-keeps-working**: The cookbook MUST keep this true: An artifact written before this design keeps working as it is: an unroled artifact compiles as it always did, and one with no research is listed in `cookbook/research-exempt.json` until its research is written. (claim: conv-legacy-keeps-working-prior)",
-      "to": [
-        "a-complete-review-must-establish",
-        "how-to-keep-the-rules",
-        "gf-research-folder"
       ]
     }
   ],

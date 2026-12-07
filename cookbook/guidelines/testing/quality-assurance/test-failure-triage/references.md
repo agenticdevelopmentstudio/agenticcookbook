@@ -1,34 +1,35 @@
 
 This section is informative; every reference below is informative, and none is normative.
 
-- Playwright, *Retries*, *Trace viewer* and *Annotations*: https://playwright.dev/docs/test-retries, https://playwright.dev/docs/trace-viewer, https://playwright.dev/docs/test-annotations
-- pytest, *How to use skip and xfail* and *Flaky tests*: https://docs.pytest.org/en/stable/how-to/skipping.html, https://docs.pytest.org/en/stable/explanation/flaky.html
-- pytest-rerunfailures: https://github.com/pytest-dev/pytest-rerunfailures
+- Playwright, *Retries*, *Trace viewer* and *Setting up CI*: https://playwright.dev/docs/test-retries, https://playwright.dev/docs/trace-viewer-intro, https://playwright.dev/docs/ci-intro
+- pytest, *Flaky tests* and *How to use skip and xfail*: https://docs.pytest.org/en/stable/explanation/flaky.html, https://docs.pytest.org/en/stable/how-to/skipping.html
 - Maven Surefire, *Rerun failing tests*: https://maven.apache.org/surefire/maven-surefire-plugin/examples/rerun-failing-tests.html
-- Gradle test-retry plugin: https://github.com/gradle/test-retry-gradle-plugin
-- Apple, *Running tests and interpreting results*: https://developer.apple.com/tutorials/data/documentation/xcode/running-tests-and-interpreting-results.json
+- Gradle Develocity, *Flaky test detection*: https://docs.develocity.ai/flaky-test-detection/
+- Bazel, *Common definitions* and *Test encyclopedia*: https://bazel.build/reference/be/common-definitions, https://bazel.build/reference/test-encyclopedia
+- Apple, WWDC21 *Diagnose unreliable code with test repetitions*: https://developer.apple.com/videos/play/wwdc2021/10296/
 - Android, *AndroidJUnitRunner*: https://developer.android.com/training/testing/instrumented-tests/androidx-test-libraries/runner
-- Firebase Test Lab, *OutcomeSummary*, *Troubleshooting* and *Analyzing results*: https://firebase.google.com/docs/test-lab/reference/toolresults/rest/v1beta3/OutcomeSummary, https://firebase.google.com/docs/test-lab/troubleshooting?hl=en, https://firebase.google.com/docs/test-lab/android/analyzing-results
+- Firebase Test Lab, *Troubleshooting*: https://firebase.google.com/docs/test-lab/troubleshooting?hl=en
 - GitHub Actions, *Re-running workflows and jobs*: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs
-- GitLab, *Unit test reports*: https://docs.gitlab.com/ci/testing/unit_test_reports/
-- Azure DevOps, *Manage flaky tests*: https://learn.microsoft.com/en-us/azure/devops/pipelines/test/flaky-test-management?view=azure-devops
+- Azure DevOps, *Manage flaky tests*: https://learn.microsoft.com/en-us/azure/devops/pipelines/test/flaky-test-management
+- GitLab Handbook, *Pipeline triage* and *Guide to E2E test failure issues*: https://handbook.gitlab.com/handbook/engineering/testing/pipeline-triage, https://handbook.gitlab.com/handbook/engineering/testing/guide-to-e2e-test-failure-issues
+- GitLab Docs, *Unhealthy tests* and *Labels*: https://docs.gitlab.com/development/testing_guide/unhealthy_tests/, https://docs.gitlab.com/user/project/labels/
+- Buildkite, *Test Analytics now automatically detects flaky tests*: https://buildkite.com/resources/changelog/189-test-analytics-now-automatically-detects-flaky-tests
 - CircleCI, *Test insights*: https://circleci.com/docs/guides/insights/insights-tests/
-- Buildkite Test Engine, *Flaky test management*: https://buildkite.com/docs/test-engine/flaky-test-management
 - Datadog, *Flaky Test Management*: https://docs.datadoghq.com/tests/flaky_management/
 - Trunk, *Flaky test detection*: https://docs.trunk.io/flaky-tests/detection
-- Jest, *Snapshot testing*: https://jestjs.io/docs/snapshot-testing
 - Git, *git-bisect*: https://git-scm.com/docs/git-bisect
-- Mozilla Treeherder failure classifications: https://raw.githubusercontent.com/mozilla/treeherder/master/treeherder/model/fixtures/failure_classification.json
-- Mozilla sheriffing: https://firefox-source-docs.mozilla.org/testing/sheriffed-intermittents/index.html, https://wiki.mozilla.org/Sheriffing/How_To/Intermittent_bugs, https://wiki.mozilla.org/Sheriffing/How_To/Treeherder
+- Hackthology, *Flake Aware Culprit Finding*: https://hackthology.com/flake-aware-culprit-finding.html
 - Mozilla, *Bug writing guidelines*: https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html
-- Chromium, *Handling a failing test* and *Gardener*: https://www.chromium.org/developers/tree-sheriffs/handling-a-failing-test/, https://chromium.googlesource.com/chromium/src/+/HEAD/docs/gardener.md
+- Mozilla, *Treeherder and try* and *Sheriffed intermittents*: https://firefox-source-docs.mozilla.org/testing/treeherder-try/index.html, https://firefox-source-docs.mozilla.org/testing/sheriffed-intermittents/index.html
+- MozillaWiki, *Sheriffing: Intermittent bugs*: https://wiki.mozilla.org/Sheriffing/How_To/Intermittent_bugs
+- Chromium, *Sheriffing*, *Breakages and flakes* (ChromiumOS) and *gtest flake tips*: https://chromium.googlesource.com/chromium/src/+/refs/tags/112.0.5598.1/docs/sheriff.md, https://chromium.org/chromium-os/developer-library/guides/testing/breakages-and-flakes, https://chromium.googlesource.com/chromium/src.git/+/HEAD/docs/testing/gtest_flake_tips.md
+- ISTQB, *Certified Tester Foundation Level Syllabus v4.0.1*: https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf
+- ODNI, *ICD 203 Analytic Standards*: https://www.dni.gov/files/documents/ICD/ICD-203.pdf
+- Google Testing Blog, *Flaky Tests at Google and How We Mitigate Them* (2016) and *Where do our flaky tests come from?* (2017): https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html, https://testing.googleblog.com/2017/04/where-do-our-flaky-tests-come-from.html
 - Meta Engineering, *Probabilistic flakiness*: https://engineering.fb.com/2020/12/10/developer-tools/probabilistic-flakiness/
-- Luo et al., *An Empirical Analysis of Flaky Tests* (FSE 2014): https://mir.cs.illinois.edu/marinov/publications/LuoETAL14FlakyTestsAnalysis.pdf
-- Labuschagne et al., *Measuring the cost of regression testing in practice* (ESEC/FSE 2017): https://www.cs.ubc.ca/~rtholmes/papers/fse_2017_labuschange.pdf
+- Luo et al., *An Empirical Analysis of Flaky Tests* (FSE 2014): https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf
 - Lam et al., *Root causing flaky tests in a large-scale industrial setting* (ISSTA 2019): https://www.microsoft.com/en-us/research/wp-content/uploads/2019/11/LamETAL19RootFinder.pdf
-- Parry et al., *A Survey of Flaky Tests* (TOSEM 2022): https://eprints.whiterose.ac.uk/id/eprint/230095/1/parry2021.pdf
-- ODNI, *ICD 203 Analytic Standards*: https://archive.dni.gov/files/documents/ICD/ICD-203.pdf
-- *Software Engineering at Google*, chapters 11, 12 and 14: https://abseil.io/resources/swe-book/html/ch11.html, https://abseil.io/resources/swe-book/html/ch12.html, https://abseil.io/resources/swe-book/html/ch14.html
+- Eck et al., *Understanding Flaky Tests: The Developer's Perspective* (ESEC/FSE 2019): https://ar5iv.labs.arxiv.org/html/1907.01466
+- Parry et al., *A Survey of Flaky Tests* (TOSEM 2021): https://o-parry.github.io/papers/2021a.pdf
 - Martin Fowler, *Eradicating Non-Determinism in Tests*: https://martinfowler.com/articles/nonDeterminism.html
-- David A. Wheeler, review of Agans's *Debugging*: https://dwheeler.com/essays/debugging-agans.html
 
