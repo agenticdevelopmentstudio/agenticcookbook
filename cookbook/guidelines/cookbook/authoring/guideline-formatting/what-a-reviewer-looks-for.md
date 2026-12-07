@@ -19,10 +19,12 @@
 - A value left to the team declared outside `## Slots`, or a slot with no identifier, no description, no permitted range where one could be given, or no rule naming it.
 - An informative part that does not say so at its start, in its first sentence, or that reads as a requirement; a reference not marked normative or informative.
 - An example that states a requirement, or a note or figure made normative.
+- A build bar that misses the line for a rule, has two lines for one rule, or has a line naming something that is not a rule.
 
 ### Rule style
 
 - Requirements in no consistent style, guidance as unbroken prose, list items of mixed structure, overlong lists, or key rules that are hard to find.
+- Requirements whose style is not explained, so a reader cannot tell them apart from the rest of the text.
 - A rule whose level is not stated with an RFC 2119 keyword.
 - A requirement keyword where nothing is actually required, or one that imposes a method.
 - A rule that states more than one requirement, is vague or ambiguous, cannot be checked, does not state precisely the action it requires, or does not say when it applies.
@@ -33,7 +35,7 @@
 - A rule with no test assertion, or with no rationale giving its reasoning, assumptions, evidence and gaps.
 - A rule with no name, a name used twice, a name changed between versions, or a reference to a rule by its position.
 - A retired rule removed without a deprecation note.
-- A rule with no citation, or a cited id not in the research record.
+- A rule with no citation, a citation before its end, a cited id that is no claim in the research record, or a cited claim that no verdict names.
 - A rule's reasons written into the rule instead of the rationale part.
 
 ### Sources and history

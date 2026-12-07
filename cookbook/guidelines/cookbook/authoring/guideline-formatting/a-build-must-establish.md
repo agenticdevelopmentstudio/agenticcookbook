@@ -30,7 +30,8 @@
 
 ### Requirement style
 
-- `gf-structured-guidance`: every requirement is written in one style that sets it apart, so each rule is easy to pick out.
+- `consistent-requirement-style`: every requirement is written in one consistent style that sets it apart, and the guideline says how a reader tells requirements from the rest of its text.
+- `gf-structured-guidance`: the requirement style stays the same throughout, so each key rule is easy to pick out.
 - `gf-rfc-keywords`: each rule states its level with an RFC 2119 keyword.
 - `normative-keywords-only-where-required`: each keyword is used only where an obligation is required.
 - `keywords-impose-no-method`: no keyword imposes a method that is not required.

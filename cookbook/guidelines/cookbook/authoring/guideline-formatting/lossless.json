@@ -68,7 +68,7 @@
     {
       "sentence": "`gf-structured-guidance`: the requirements are written in one consistent style that sets them apart.",
       "to": [
-        "gf-structured-guidance",
+        "consistent-requirement-style",
         "a-build-must-establish",
         "what-a-reviewer-looks-for"
       ],
@@ -367,7 +367,10 @@
         "verdict": "fail",
         "note": "The base SHOULD list includes gf-triggers-field, which the current review bar's SHOULD line drops; no rule or part carries a triggers requirement (the intro only says cookr checks the `triggers` field per guide/introduction/conventions.md, at no requirement level).",
         "pin": "2a930864002031e6712da8f512e63724e97d1fc9a66b3d1d1e6208209204cfd8"
-      }
+      },
+      "follows": [
+        "gf-triggers-field"
+      ]
     },
     {
       "sentence": "These examples are informative.",
@@ -504,7 +507,8 @@
         "verdict": "fail",
         "note": "The reason 'since the first screen is what is most likely to be read' is lost: the rationale and summary-leads-with-most-important keep only that Microsoft leads with what matters most, and no part carries it.",
         "pin": "5ec47ccf831d03cc4c17e148b6f2ef9baa3bc81893d0a053d0b072c3a577f571"
-      }
+      },
+      "revised": "ms-lead-with-most-important gives Microsoft's reason for leading with what matters most as placing important keywords near the beginning 'so they're easy to spot', not that the first screen is what is most likely to be read; the rationale now gives the reason that claim quotes"
     },
     {
       "sentence": "Microsoft's style guide organises text into discrete components to support scanning, Google's gives every item of a list the same structure where it can, and Microsoft keeps a list to between two and, if possible, seven items.",
@@ -516,20 +520,6 @@
         "verdict": "pass",
         "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
         "pin": "5751c7e68ddb8cf7f474ceea7fac5b6e17b5d9c73b601d177b1245a6a23bdeea"
-      }
-    },
-    {
-      "sentence": "**A rule is worded so compliance can be judged, and says what it asks and when.** NASA's checklist asks whether the system can be tested, demonstrated, inspected or analysed against each requirement; the IOM's standard for trustworthy guidelines asks that strong recommendations be worded so compliance can be evaluated, in a standardized form that states precisely the action and the circumstances in which it applies; the W3C QA Framework describes test assertions as measurable or testable statements; and WCAG provides testable success criteria for each guideline.",
-      "to": [
-        "rationale",
-        "test-assertion-per-rule",
-        "rules-are-verifiable"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The WCAG clause (WCAG provides testable success criteria for each guideline) is not carried by rationale, test-assertion-per-rule, rules-are-verifiable or any other part; the NASA, IOM and W3C test-assertion halves are carried by the Writing each rule rationale.",
-        "pin": "1fb709c90fd163dec432c7da1f93d8d981c3e0c210139e562f3739d6257d7f2c"
       }
     },
     {
@@ -1243,6 +1233,315 @@
         "note": "The to targets carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
         "pin": "9beb34eae7f86b31856bbfe22115eb938acb6ba5435af663c0ae59bb76274aea"
       }
+    },
+    {
+      "sentence": "`gf-research-folder`: `research/research.json` and `research/research.md` are present in the documented shape, and every cited claim is named by a verdict.",
+      "to": [
+        "how-to-keep-the-rules"
+      ],
+      "follows": [
+        "gf-research-folder"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "'Every cited claim is named by a verdict' is beyond the gf-research-folder prior, which names only the research files and their shape; no part carries the verdict requirement.",
+        "pin": "74027cdc63fe71d0e469747b0a0af4bdf4ae18b2b8c08e85bce358712c90b6a2"
+      }
+    },
+    {
+      "sentence": "Every MUST rule is kept, with no exception: `gf-frontmatter-complete`, `no-domain-field`, `gf-type-field`, `gf-title-heading`, `gf-summary-statement`, `gf-structured-guidance`, `gf-rfc-keywords`, `keywords-impose-no-method`, `gf-named-rules`, `gf-roled-parts`, `conv-roled-artifact-complete`, `conv-role-values`, `conv-no-roles-under-reviewing`, `conv-four-skills`, `conv-skill-names`, `conv-legacy-keeps-working`, `gf-research-folder`, `gf-rule-cites-research`, `gf-change-history`, `released-versions-immutable`",
+      "to": [
+        "a-complete-review-must-establish",
+        "consistent-requirement-style"
+      ],
+      "follows": [
+        "gf-frontmatter-complete",
+        "no-domain-field",
+        "gf-type-field",
+        "gf-title-heading",
+        "gf-rfc-keywords",
+        "gf-named-rules",
+        "gf-roled-parts",
+        "conv-roled-artifact-complete",
+        "conv-role-values",
+        "conv-no-roles-under-reviewing",
+        "conv-four-skills",
+        "conv-skill-names",
+        "conv-legacy-keeps-working",
+        "gf-research-folder",
+        "gf-rule-cites-research",
+        "gf-change-history"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Names gf-summary-statement, gf-structured-guidance, keywords-impose-no-method and released-versions-immutable as MUST rules, none of them followed; the review bar's MUST line carries three, while gf-structured-guidance is carried only at SHOULD (gf-structured-guidance rule and the review bar's SHOULD line).",
+        "pin": "03395c68c845844c0c766de6a2ed01dfd420fbb6ba3861fc9d81f5ffa58fd311"
+      }
+    },
+    {
+      "sentence": "The build bar has exactly one line per named rule and no other line naming anything.",
+      "to": [
+        "how-to-keep-the-rules"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "'Exactly one line per named rule and no other line naming anything' is beyond the gf-roled-parts prior, which holds only the role list; how-to-keep-the-rules carries 'one line per rule' informatively and no part carries 'no other line'.",
+        "pin": "ceb3b2a7657b499f0ef9f163b1a286668374dde6511a88a65293b4cf61d692f5"
+      }
+    },
+    {
+      "sentence": "Every id is a claim in `research/research.json` that some verdict names.",
+      "to": [
+        "how-to-keep-the-rules"
+      ],
+      "follows": [
+        "gf-rule-cites-research"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "'That some verdict names' is beyond the gf-rule-cites-research and gf-research-folder priors; no part carries a verdict requirement.",
+        "pin": "00445ab347aa65288203ee8fd40980159324762a51fbf2aa5f01669397783794"
+      }
+    },
+    {
+      "sentence": "**Write the build bar from the rules.** It has exactly one line per named rule, `` - `rule-name`: … ``, and no line naming anything else.",
+      "to": [
+        "how-to-keep-the-rules"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "'Exactly one line per named rule and no line naming anything else' is beyond the gf-roled-parts prior; how-to-keep-the-rules carries 'one line per rule' and no part carries 'no line naming anything else'.",
+        "pin": "747e744364a336aaab9f76e540d921a5fa39381ee9cdab3230af0c0c3a43affe"
+      }
+    },
+    {
+      "sentence": "**Record each version.** `cookr bump <folder> --summary \"...\"` writes the version, the `modified` date and a row of the change history table, with the date and a summary a reader can follow.",
+      "to": [
+        "how-to-keep-the-rules"
+      ],
+      "follows": [
+        "gf-change-history"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "cookr bump writing the version and the modified date, and 'a summary a reader can follow', are beyond the gf-change-history prior; how-to-keep-the-rules 'Record each version' and change-history-explains-changes carry them.",
+        "pin": "92edcfc5c20b1334a81bfb5bfac1f32662107571891da7798b5c7c0ace07fa76"
+      }
+    },
+    {
+      "sentence": "A cookbook guideline carries complete frontmatter with `type: guideline`, opens with a summary statement under an H1 that matches its title, states each requirement as a named rule with an RFC 2119 keyword that ends by citing the research claims it stands on, and ends with a change history.",
+      "to": [
+        "intro",
+        "gf-summary-statement"
+      ],
+      "follows": [
+        "gf-frontmatter-complete",
+        "gf-type-field",
+        "gf-title-heading",
+        "gf-named-rules",
+        "gf-rfc-keywords",
+        "gf-rule-cites-research",
+        "gf-change-history"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The summary statement under the H1 is gf-summary-statement, which this entry does not follow; the intro and gf-summary-statement carry it.",
+        "pin": "0f5e3b0560d4e776978acc2cfd925012b2254c5b02765e6350c97865e442d7c9"
+      }
+    },
+    {
+      "sentence": "A roled guideline gives every part but the intro and the history a role, and a guideline not listed in `cookbook/research-exempt.json` keeps the research it was written from in its folder.",
+      "to": [
+        "how-to-keep-the-rules"
+      ],
+      "follows": [
+        "gf-roled-parts",
+        "gf-research-folder",
+        "conv-legacy-keeps-working"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The cookbook/research-exempt.json exception is beyond the gf-roled-parts and gf-research-folder priors (their first paragraphs only); no rule or part carries it.",
+        "pin": "e23455943ffca5dec312b1dd53eea65744cc7c74200cf94e1d95041cb4007f8e"
+      }
+    },
+    {
+      "sentence": "| none (`intro`) | the summary statement | every skill |",
+      "to": [
+        "how-to-keep-the-rules"
+      ],
+      "follows": [
+        "gf-roled-parts",
+        "conv-role-values",
+        "conv-four-skills"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list. Its 'the summary statement' is carried by the intro and gf-summary-statement.",
+        "pin": "ba84adf260518669d8abde7daa3d144463962bb350029289dd7447369b2a65a9"
+      }
+    },
+    {
+      "sentence": "| `how-to`, `examples` | how to keep the rules | builder |",
+      "to": [
+        "how-to-keep-the-rules"
+      ],
+      "follows": [
+        "gf-roled-parts",
+        "conv-four-skills"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list.",
+        "pin": "52560524cfb10e3ed564210f00a45723cb190e5bc8c712261630c1b8a8f99600"
+      }
+    },
+    {
+      "sentence": "| `review-focus` | what a reviewer looks for | reviewer |",
+      "to": [
+        "how-to-keep-the-rules"
+      ],
+      "follows": [
+        "gf-roled-parts",
+        "conv-four-skills"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list.",
+        "pin": "4576860101cb7729f81af1eacf51d782e9682b09af9515a7a338c849ecf9202c"
+      }
+    },
+    {
+      "sentence": "| `review-bar` | what a complete review must establish | review-verifier |",
+      "to": [
+        "how-to-keep-the-rules"
+      ],
+      "follows": [
+        "gf-roled-parts",
+        "conv-four-skills"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list.",
+        "pin": "64ef0d6b39e0544bdff7cdc0e7e3bf795671e90dca3bdb40060921b1fc56f920"
+      }
+    },
+    {
+      "sentence": "| `build-bar` | what a complete build must establish: exactly one line per named rule, `` - `rule-name`: … ``, and no line naming anything else | build-verifier |",
+      "to": [
+        "how-to-keep-the-rules"
+      ],
+      "follows": [
+        "gf-roled-parts",
+        "conv-four-skills"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list. Its 'exactly one line per named rule and no line naming anything else' is beyond every prior; how-to-keep-the-rules carries only 'one line per rule'.",
+        "pin": "7243d03054066c89412f85216fd2583dfe7ac82fd836227337dc320d3d4b8158"
+      }
+    },
+    {
+      "sentence": "| `rationale`, `references` | why, and the sources | each skill's references |",
+      "to": [
+        "how-to-keep-the-rules"
+      ],
+      "follows": [
+        "gf-roled-parts",
+        "conv-four-skills"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list. 'Each skill's references' adds content no prior carries.",
+        "pin": "89490ebd14e2638a4a9508ac53f66d1bcb404bdacc19ef3c30fbea17b5b334e7"
+      }
+    },
+    {
+      "sentence": "| none (`history`) | the change history | none |",
+      "to": [
+        "how-to-keep-the-rules"
+      ],
+      "follows": [
+        "gf-roled-parts",
+        "conv-role-values",
+        "conv-four-skills",
+        "gf-change-history"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list.",
+        "pin": "f0c7e10720408afdd895ebd18703a1f46a9077fad40519201ec21a277fcdf214"
+      }
+    },
+    {
+      "sentence": "**Applies when:** always, unless the guideline is listed in `cookbook/research-exempt.json` as a topic written before research-first whose research is still to come. (claim: gf-research-folder-prior)",
+      "to": [
+        "how-to-keep-the-rules"
+      ],
+      "follows": [
+        "gf-research-folder",
+        "conv-legacy-keeps-working"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The research-exempt.json exception is beyond the gf-research-folder prior (its first paragraph only); no rule or part carries it.",
+        "pin": "f5dfcbd4c4d8b77539d0707e35e0cf2699381df84fe556129f5b17942c3af012"
+      }
+    },
+    {
+      "sentence": "A rule with no citation, a citation before its end, an id that is no claim in `research/research.json`, or a claim no verdict names.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "follows": [
+        "gf-rule-cites-research"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "'A claim no verdict names' is beyond the gf-rule-cites-research and gf-research-folder priors; no part carries a verdict requirement.",
+        "pin": "5c63e36f022033e58770390dd48c6662ae4b5bc6d63cfc5cc5bfb27bc3720d25"
+      }
+    },
+    {
+      "sentence": "A build bar with a missing line for a rule, two lines for one rule, or a line naming something that is not a rule.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "'A line naming something that is not a rule' and 'two lines for one rule' (one line per rule, no other line) are beyond the gf-roled-parts prior; how-to-keep-the-rules carries only 'one line per rule'.",
+        "pin": "885c5daacc808938e1af9f74b3d0d71038726fc1a411f2e754658dda8d6f9655"
+      }
+    },
+    {
+      "sentence": "**gf-structured-guidance**: The guideline MUST write its requirements in one consistent style that tells them apart from the rest of its text. (claim: w3c-qa-consistent-requirement-style)",
+      "to": [
+        "consistent-requirement-style"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The evidence does not refute MUST: w3c-consistent-requirement-style says the W3C QA Framework requires a consistent requirement style, and the reason rests on a merge decision, not a claim against it; gf-structured-guidance and the review bar carry the practice only at SHOULD.",
+        "pin": "9dfdf6ee2da26b17ccff7076caa866a87bcedac39741b4e078c9b43b0909855a"
+      }
     }
   ],
   "follows": [
@@ -1401,17 +1700,6 @@
       }
     },
     {
-      "sentence": "`gf-research-folder`: `research/research.json` and `research/research.md` are present in the documented shape, and every cited claim is named by a verdict.",
-      "follows": "gf-research-folder",
-      "reason": "restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "'Every cited claim is named by a verdict' is beyond the gf-research-folder prior, which names only the research files and their shape; no part carries the verdict requirement.",
-        "pin": "74027cdc63fe71d0e469747b0a0af4bdf4ae18b2b8c08e85bce358712c90b6a2"
-      }
-    },
-    {
       "sentence": "`gf-rule-cites-research`: each named rule ends with one citation of claims in `research/research.json`.",
       "follows": "gf-rule-cites-research",
       "reason": "restates gf-rule-cites-research, contradicted at MUST and replaced from agree-explicit-evidence-link and iom-evidence-and-gaps at SHOULD",
@@ -1456,34 +1744,6 @@
       }
     },
     {
-      "sentence": "Every MUST rule is kept, with no exception: `gf-frontmatter-complete`, `no-domain-field`, `gf-type-field`, `gf-title-heading`, `gf-summary-statement`, `gf-structured-guidance`, `gf-rfc-keywords`, `keywords-impose-no-method`, `gf-named-rules`, `gf-roled-parts`, `conv-roled-artifact-complete`, `conv-role-values`, `conv-no-roles-under-reviewing`, `conv-four-skills`, `conv-skill-names`, `conv-legacy-keeps-working`, `gf-research-folder`, `gf-rule-cites-research`, `gf-change-history`, `released-versions-immutable`",
-      "follows": [
-        "gf-frontmatter-complete",
-        "no-domain-field",
-        "gf-type-field",
-        "gf-title-heading",
-        "gf-rfc-keywords",
-        "gf-named-rules",
-        "gf-roled-parts",
-        "conv-roled-artifact-complete",
-        "conv-role-values",
-        "conv-no-roles-under-reviewing",
-        "conv-four-skills",
-        "conv-skill-names",
-        "conv-legacy-keeps-working",
-        "gf-research-folder",
-        "gf-rule-cites-research",
-        "gf-change-history"
-      ],
-      "reason": "restates the review bar's list of MUST rules; of the twenty it names, these sixteen were routed this run (returned unsupported or as slots, or replaced from their claims at SHOULD), and gf-structured-guidance was merged at SHOULD; the survivors still at MUST (gf-summary-statement, keywords-impose-no-method, released-versions-immutable) are named in the new review bar's MUST line",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Names gf-summary-statement, gf-structured-guidance, keywords-impose-no-method and released-versions-immutable as MUST rules, none of them followed; the review bar's MUST line carries three, while gf-structured-guidance is carried only at SHOULD (gf-structured-guidance rule and the review bar's SHOULD line).",
-        "pin": "03395c68c845844c0c766de6a2ed01dfd420fbb6ba3861fc9d81f5ffa58fd311"
-      }
-    },
-    {
       "sentence": "Every MAY rule that is taken is kept as written: `gf-compliance-section`",
       "follows": "gf-compliance-section",
       "reason": "the only MAY rule it names, gf-compliance-section, was left unsupported by the research (gf-compliance-section-prior; no source found for a compliance section) and the routing returned it; the draft has no MAY rule",
@@ -1495,17 +1755,6 @@
       }
     },
     {
-      "sentence": "The build bar has exactly one line per named rule and no other line naming anything.",
-      "follows": "gf-roled-parts",
-      "reason": "restates the build-bar row of gf-roled-parts' role table (one line per named rule, no other line), which the routing replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section; no claim covers the build bar's line count",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "'Exactly one line per named rule and no other line naming anything' is beyond the gf-roled-parts prior, which holds only the role list; how-to-keep-the-rules carries 'one line per rule' informatively and no part carries 'no other line'.",
-        "pin": "ceb3b2a7657b499f0ef9f163b1a286668374dde6511a88a65293b4cf61d692f5"
-      }
-    },
-    {
       "sentence": "A change history row:",
       "follows": "gf-change-history",
       "reason": "labels the example of the prior gf-change-history table, which the routing returned as the change-history-format slot; the example now shows one team's setting",
@@ -1514,86 +1763,6 @@
         "verdict": "pass",
         "note": "The sentence says nothing beyond the followed rules' prior quotes.",
         "pin": "376c8e687a264e07189ebdb72a13bdc89ff6ddfe7e973bd5b474819231db9b33"
-      }
-    },
-    {
-      "sentence": "Set `triggers` to names from `guide/introduction/trigger-guide.md`, or `[]` when none fits.",
-      "follows": "gf-triggers-field",
-      "reason": "restates gf-triggers-field, which the research left unsupported (gf-triggers-field-prior) and the routing returned",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "'Or [] when none fits' changes the prior's condition (an empty list only when not yet classified); no rule or part carries it.",
-        "pin": "411143fc130a73bd400c41c2baf9c93127c8d04d1a271d94db9b8ecd0fcc0ebc"
-      }
-    },
-    {
-      "sentence": "Every id is a claim in `research/research.json` that some verdict names.",
-      "follows": [
-        "gf-rule-cites-research",
-        "gf-research-folder"
-      ],
-      "reason": "restates gf-rule-cites-research, contradicted at MUST and replaced from agree-explicit-evidence-link and iom-evidence-and-gaps at SHOULD; restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "'That some verdict names' is beyond the gf-rule-cites-research and gf-research-folder priors; no part carries a verdict requirement.",
-        "pin": "00445ab347aa65288203ee8fd40980159324762a51fbf2aa5f01669397783794"
-      }
-    },
-    {
-      "sentence": "**Write the build bar from the rules.** It has exactly one line per named rule, `` - `rule-name`: … ``, and no line naming anything else.",
-      "follows": "gf-roled-parts",
-      "reason": "restates the build-bar row of gf-roled-parts' role table (exactly one line per named rule, no other line naming anything), which the routing replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section; no claim covers the build bar's line count",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "'Exactly one line per named rule and no line naming anything else' is beyond the gf-roled-parts prior; how-to-keep-the-rules carries 'one line per rule' and no part carries 'no line naming anything else'.",
-        "pin": "747e744364a336aaab9f76e540d921a5fa39381ee9cdab3230af0c0c3a43affe"
-      }
-    },
-    {
-      "sentence": "**Record each version.** `cookr bump <folder> --summary \"...\"` writes the version, the `modified` date and a row of the change history table, with the date and a summary a reader can follow.",
-      "follows": "gf-change-history",
-      "reason": "restates the prior fixed table of gf-change-history, which the routing returned as the change-history-format slot; the rule now names that slot",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "cookr bump writing the version and the modified date, and 'a summary a reader can follow', are beyond the gf-change-history prior; how-to-keep-the-rules 'Record each version' and change-history-explains-changes carry them.",
-        "pin": "92edcfc5c20b1334a81bfb5bfac1f32662107571891da7798b5c7c0ace07fa76"
-      }
-    },
-    {
-      "sentence": "A cookbook guideline carries complete frontmatter with `type: guideline`, opens with a summary statement under an H1 that matches its title, states each requirement as a named rule with an RFC 2119 keyword that ends by citing the research claims it stands on, and ends with a change history.",
-      "follows": [
-        "gf-frontmatter-complete",
-        "gf-type-field",
-        "gf-title-heading",
-        "gf-named-rules",
-        "gf-rfc-keywords",
-        "gf-rule-cites-research",
-        "gf-change-history"
-      ],
-      "reason": "the intro's summary of the prior rules gf-frontmatter-complete, gf-type-field, gf-title-heading, gf-named-rules, gf-rfc-keywords, gf-rule-cites-research and gf-change-history, each routed this run (returned or replaced); the new intro summarises the replacements",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The summary statement under the H1 is gf-summary-statement, which this entry does not follow; the intro and gf-summary-statement carry it.",
-        "pin": "0f5e3b0560d4e776978acc2cfd925012b2254c5b02765e6350c97865e442d7c9"
-      }
-    },
-    {
-      "sentence": "A roled guideline gives every part but the intro and the history a role, and a guideline not listed in `cookbook/research-exempt.json` keeps the research it was written from in its folder.",
-      "follows": [
-        "gf-roled-parts",
-        "gf-research-folder"
-      ],
-      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section; restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The cookbook/research-exempt.json exception is beyond the gf-roled-parts and gf-research-folder priors (their first paragraphs only); no rule or part carries it.",
-        "pin": "e23455943ffca5dec312b1dd53eea65744cc7c74200cf94e1d95041cb4007f8e"
       }
     },
     {
@@ -1688,91 +1857,18 @@
       }
     },
     {
-      "sentence": "| none (`intro`) | the summary statement | every skill |",
-      "follows": "gf-roled-parts",
-      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list. Its 'the summary statement' is carried by the intro and gf-summary-statement.",
-        "pin": "ba84adf260518669d8abde7daa3d144463962bb350029289dd7447369b2a65a9"
-      }
-    },
-    {
       "sentence": "| `rules` | the named rules | builder, reviewer |",
-      "follows": "gf-roled-parts",
-      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section",
+      "follows": [
+        "gf-roled-parts",
+        "gf-named-rules",
+        "conv-four-skills"
+      ],
+      "reason": "the role table's rules row: the role is in gf-roled-parts' role list, that a rules part holds the named rules is gf-named-rules ('every bullet in a rules part MUST be a named rule'), and that it goes to the builder and the reviewer is conv-four-skills' skill table; all three were routed this run (gf-roled-parts and gf-named-rules replaced from their claims, conv-four-skills returned as cookr's own behaviour)",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
         "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list.",
         "pin": "7db5692cf8fff9e564632a02f3218d80dea7c741009ae19d673199de22e62e67"
-      }
-    },
-    {
-      "sentence": "| `how-to`, `examples` | how to keep the rules | builder |",
-      "follows": "gf-roled-parts",
-      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list.",
-        "pin": "52560524cfb10e3ed564210f00a45723cb190e5bc8c712261630c1b8a8f99600"
-      }
-    },
-    {
-      "sentence": "| `review-focus` | what a reviewer looks for | reviewer |",
-      "follows": "gf-roled-parts",
-      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list.",
-        "pin": "4576860101cb7729f81af1eacf51d782e9682b09af9515a7a338c849ecf9202c"
-      }
-    },
-    {
-      "sentence": "| `review-bar` | what a complete review must establish | review-verifier |",
-      "follows": "gf-roled-parts",
-      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list.",
-        "pin": "64ef0d6b39e0544bdff7cdc0e7e3bf795671e90dca3bdb40060921b1fc56f920"
-      }
-    },
-    {
-      "sentence": "| `build-bar` | what a complete build must establish: exactly one line per named rule, `` - `rule-name`: … ``, and no line naming anything else | build-verifier |",
-      "follows": "gf-roled-parts",
-      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list. Its 'exactly one line per named rule and no line naming anything else' is beyond every prior; how-to-keep-the-rules carries only 'one line per rule'.",
-        "pin": "7243d03054066c89412f85216fd2583dfe7ac82fd836227337dc320d3d4b8158"
-      }
-    },
-    {
-      "sentence": "| `rationale`, `references` | why, and the sources | each skill's references |",
-      "follows": "gf-roled-parts",
-      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list. 'Each skill's references' adds content no prior carries.",
-        "pin": "89490ebd14e2638a4a9508ac53f66d1bcb404bdacc19ef3c30fbea17b5b334e7"
-      }
-    },
-    {
-      "sentence": "| none (`history`) | the change history | none |",
-      "follows": "gf-roled-parts",
-      "reason": "restates gf-roled-parts (and conv-role-values, merged into it), contradicted because its role list lacks the slots role and replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The 'goes to' column (which skill a role compiles to) is conv-four-skills content, which this entry does not follow and no part carries; the gf-roled-parts prior holds only the role list.",
-        "pin": "f0c7e10720408afdd895ebd18703a1f46a9077fad40519201ec21a277fcdf214"
       }
     },
     {
@@ -1795,72 +1891,6 @@
         "verdict": "pass",
         "note": "The sentence says nothing beyond the followed rules' prior quotes.",
         "pin": "5c64b147b8b04d49b9201a330eaabdbf7089c225a66eb27152d5979a8e4abb3f"
-      }
-    },
-    {
-      "sentence": "Each claim in `research.json`'s `claims` list is the per-claim record: `id` (kebab-case, unique), `question` (`best-practices`, `known-solutions`, `platform-guidelines` or `experts-view`), `claim`, `citations` (each with `title`, `author`, `publisher`, `date`, `url`, `accessed`), `source_type`, `quote`, `generated_by`, `query`, `trust` (`{\"score\": 0-100, \"basis\"}`) and `independence` (`multi-independent`, `single` or `uncorroborated`).",
-      "follows": "gf-research-folder",
-      "reason": "restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The per-claim record's field names and values are beyond the gf-research-folder prior (its first paragraph only); neither the research-record-layout slot nor research-results-document lists them, so no part carries them.",
-        "pin": "b10d0e2ecbe401fd5c4290bfbff90e6176caeab75c78e8d133625d188d7ef0dc"
-      }
-    },
-    {
-      "sentence": "The `verdicts` list gives each rule checked a verdict, `supported`, `contradicted`, `unsupported` or `new`, and the claims it rests on, at least one; every claim a rule cites MUST be named by a verdict.",
-      "follows": "gf-research-folder",
-      "reason": "restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The verdicts list, its values and 'every claim a rule cites MUST be named by a verdict' are beyond the gf-research-folder prior; no rule or part carries them.",
-        "pin": "6fa215a5196246d51c3d07e8450718d3fc60fad9a752ed35b8990f07c5f26cd6"
-      }
-    },
-    {
-      "sentence": "A rule the research cannot support is recorded as a claim itself, its source the cookbook's own text at the topic's base commit, with an `unsupported` verdict (`contradicted` when the research finds against it) naming that claim; a rule kept for the owner cites it, and `cookr validate` passes it with an `owner-decides` warning naming the rule and the claim.",
-      "follows": "gf-research-folder",
-      "reason": "restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Recording an unsupported rule as its own claim with an unsupported or contradicted verdict, kept for the owner, is beyond the gf-research-folder prior; no rule or part carries it.",
-        "pin": "8b80c2bd5f325aae6d410fecc29bc8c587694d279588b9b6cbcea78821d6650b"
-      }
-    },
-    {
-      "sentence": "**Applies when:** always, unless the guideline is listed in `cookbook/research-exempt.json` as a topic written before research-first whose research is still to come. (claim: gf-research-folder-prior)",
-      "follows": "gf-research-folder",
-      "reason": "restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The research-exempt.json exception is beyond the gf-research-folder prior (its first paragraph only); no rule or part carries it.",
-        "pin": "f5dfcbd4c4d8b77539d0707e35e0cf2699381df84fe556129f5b17942c3af012"
-      }
-    },
-    {
-      "sentence": "**Applies when:** the guideline has a `research/` folder.",
-      "follows": "gf-rule-cites-research",
-      "reason": "restates gf-rule-cites-research, contradicted at MUST and replaced from agree-explicit-evidence-link and iom-evidence-and-gaps at SHOULD",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The Applies-when condition (the guideline has a research/ folder) is beyond the gf-rule-cites-research prior's first paragraph; no part carries it.",
-        "pin": "3ea8c0364038bb5701d5921d6aec632a74ea51d52799db2a9af61012f96ea24c"
-      }
-    },
-    {
-      "sentence": "In a roled guideline the named rules are its `rules` parts' bullets; in an unroled one, every named bullet that states MUST, SHOULD or MAY outside the intro and the history. (claim: gf-rule-cites-research-prior)",
-      "follows": "gf-rule-cites-research",
-      "reason": "restates gf-rule-cites-research, contradicted at MUST and replaced from agree-explicit-evidence-link and iom-evidence-and-gaps at SHOULD",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The roled/unroled scope of which bullets are named rules is beyond the gf-rule-cites-research prior's first paragraph; no part carries it.",
-        "pin": "7b9de305ddf251e8ba8f3a5db83cc4985a86d18aa33ac8d65930a3b9710d19a3"
       }
     },
     {
@@ -1894,20 +1924,6 @@
       }
     },
     {
-      "sentence": "A rule with no citation, a citation before its end, an id that is no claim in `research/research.json`, or a claim no verdict names.",
-      "follows": [
-        "gf-rule-cites-research",
-        "gf-research-folder"
-      ],
-      "reason": "restates gf-rule-cites-research, contradicted at MUST and replaced from agree-explicit-evidence-link and iom-evidence-and-gaps at SHOULD; restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "'A claim no verdict names' is beyond the gf-rule-cites-research and gf-research-folder priors; no part carries a verdict requirement.",
-        "pin": "5c63e36f022033e58770390dd48c6662ae4b5bc6d63cfc5cc5bfb27bc3720d25"
-      }
-    },
-    {
       "sentence": "A missing `research/research.json` or `research/research.md`, or one not in the documented shape.",
       "follows": "gf-research-folder",
       "reason": "restates the prior fixed research layout of gf-research-folder, which the routing returned as the research-record-layout slot; the rule now names that slot",
@@ -1932,17 +1948,6 @@
         "verdict": "pass",
         "note": "The sentence says nothing beyond the followed rules' prior quotes.",
         "pin": "d67bf1ce327a2f2ddf632735ba017e33fc4597133f1add5a8e7602bb9bcb5d7c"
-      }
-    },
-    {
-      "sentence": "A build bar with a missing line for a rule, two lines for one rule, or a line naming something that is not a rule.",
-      "follows": "gf-roled-parts",
-      "reason": "restates the build-bar row of gf-roled-parts' role table (one line per named rule, no other line), which the routing replaced from diataxis-four-forms, w3c-label-in-heading and w3c-optional-features-own-section; no claim covers the build bar's line count",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "'A line naming something that is not a rule' and 'two lines for one rule' (one line per rule, no other line) are beyond the gf-roled-parts prior; how-to-keep-the-rules carries only 'one line per rule'.",
-        "pin": "885c5daacc808938e1af9f74b3d0d71038726fc1a411f2e754658dda8d6f9655"
       }
     },
     {
@@ -2199,16 +2204,6 @@
       }
     },
     {
-      "sentence": "**gf-structured-guidance**: The guideline MUST write its requirements in one consistent style that tells them apart from the rest of its text. (claim: w3c-qa-consistent-requirement-style)",
-      "reason": "its MUST level is refuted by the merge with key-rules-identifiable: agree-key-recommendations-identifiable (a rating) and w3c-stick-to-style (advice) cover the same practice at SHOULD, the lowest strength among them; the practice is carried at SHOULD by gf-structured-guidance",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The evidence does not refute MUST: w3c-consistent-requirement-style says the W3C QA Framework requires a consistent requirement style, and the reason rests on a merge decision, not a claim against it; gf-structured-guidance and the review bar carry the practice only at SHOULD.",
-        "pin": "9dfdf6ee2da26b17ccff7076caa866a87bcedac39741b4e078c9b43b0909855a"
-      }
-    },
-    {
       "sentence": "**normative-keywords-only-where-required**: A rule SHOULD use the RFC 2119 keywords with care and sparingly, only where they are required for interoperation or to limit harmful behaviour. (claim: rfc2119-use-sparingly)",
       "reason": "rfc2119-sparingly says the keywords are used only where required, so its SHOULD level is refuted; the practice is carried at MUST by normative-keywords-only-where-required",
       "judged": {
@@ -2256,6 +2251,76 @@
         "verdict": "pass",
         "note": "The reason's evidence is true: the dropped content rests on process or a source the research does not hold, and any supported half is carried by the named rule or rationale.",
         "pin": "9cc4dd8a11f5f0b6a7433b633872063faaf3974f786fb80bb8309451cbbb8148"
+      }
+    },
+    {
+      "sentence": "Set `triggers` to names from `guide/introduction/trigger-guide.md`, or `[]` when none fits.",
+      "reason": "unsupported: it restates gf-triggers-field, whose only claim is its own prior text (verdict unsupported on gf-triggers-field-prior) and which the routing returned to the team, and its 'or [] when none fits' goes beyond even that prior, which allows an empty list only for a guideline not yet classified; no claim in research.json speaks to the triggers field (research.json's limitations record that no outside source speaks to cookr's own mechanics (which skills a role compiles to, the research folder's file names, legacy compiling)), so no rule here should carry it, and the trigger vocabulary belongs to adc.guideline.cookbook.authoring.activity-triggers, which the scope links",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "'Or [] when none fits' changes the prior's condition (an empty list only when not yet classified); no rule or part carries it.",
+        "pin": "411143fc130a73bd400c41c2baf9c93127c8d04d1a271d94db9b8ecd0fcc0ebc"
+      }
+    },
+    {
+      "sentence": "Each claim in `research.json`'s `claims` list is the per-claim record: `id` (kebab-case, unique), `question` (`best-practices`, `known-solutions`, `platform-guidelines` or `experts-view`), `claim`, `citations` (each with `title`, `author`, `publisher`, `date`, `url`, `accessed`), `source_type`, `quote`, `generated_by`, `query`, `trust` (`{\"score\": 0-100, \"basis\"}`) and `independence` (`multi-independent`, `single` or `uncorroborated`).",
+      "reason": "unsupported: the field-by-field shape of a research.json claim record is cookr's research mechanics; its layout is the team's research-record-layout setting, not a rule: the slot verdict on gf-research-folder (agree-explicit-evidence-link, iom-evidence-and-gaps, gf-research-folder-prior) left only the explicit link from each rule to its evidence sourced, and research.json's limitations record that no outside source speaks to cookr's own mechanics (which skills a role compiles to, the research folder's file names, legacy compiling); this cookbook's setting is set out in guide/introduction/conventions.md (Research) and adc.guideline.researching.evidence.research-results-document, which the how-to's Keep the research in the folder bullet and the scope link, and link-instead-of-repeating (iso-by-reference, diataxis-reference-links-out) keeps it from being repeated here",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The per-claim record's field names and values are beyond the gf-research-folder prior (its first paragraph only); neither the research-record-layout slot nor research-results-document lists them, so no part carries them.",
+        "pin": "b10d0e2ecbe401fd5c4290bfbff90e6176caeab75c78e8d133625d188d7ef0dc"
+      }
+    },
+    {
+      "sentence": "The `verdicts` list gives each rule checked a verdict, `supported`, `contradicted`, `unsupported` or `new`, and the claims it rests on, at least one; every claim a rule cites MUST be named by a verdict.",
+      "reason": "unsupported: the verdicts list and its values are cookr's research mechanics; its layout is the team's research-record-layout setting, not a rule: the slot verdict on gf-research-folder (agree-explicit-evidence-link, iom-evidence-and-gaps, gf-research-folder-prior) left only the explicit link from each rule to its evidence sourced, and research.json's limitations record that no outside source speaks to cookr's own mechanics (which skills a role compiles to, the research folder's file names, legacy compiling); this cookbook's setting is set out in guide/introduction/conventions.md (Research) and adc.guideline.researching.evidence.research-results-document, which the how-to's Keep the research in the folder bullet and the scope link, and link-instead-of-repeating (iso-by-reference, diataxis-reference-links-out) keeps it from being repeated here; its last clause, that every claim a rule cites is named by a verdict, is carried informatively by the how-to's Cite at the end and Keep the research in the folder bullets and the reviewer's citation item, and no claim supports it as a MUST",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The verdicts list, its values and 'every claim a rule cites MUST be named by a verdict' are beyond the gf-research-folder prior; no rule or part carries them.",
+        "pin": "6fa215a5196246d51c3d07e8450718d3fc60fad9a752ed35b8990f07c5f26cd6"
+      }
+    },
+    {
+      "sentence": "A rule the research cannot support is recorded as a claim itself, its source the cookbook's own text at the topic's base commit, with an `unsupported` verdict (`contradicted` when the research finds against it) naming that claim; a rule kept for the owner cites it, and `cookr validate` passes it with an `owner-decides` warning naming the rule and the claim.",
+      "reason": "process: it describes how /grow-cookbook records a rule under research (its own text recorded as a claim, the verdict naming it, the owner-decides warning of cookr validate), which guide/introduction/conventions.md (Research) and adc.guideline.cookbook.authoring.rule-ownership-and-strength hold and the scope links; research.json's limitations record that no outside source speaks to cookr's own mechanics (which skills a role compiles to, the research folder's file names, legacy compiling), and no claim supports a rule here carrying it",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Recording an unsupported rule as its own claim with an unsupported or contradicted verdict, kept for the owner, is beyond the gf-research-folder prior; no rule or part carries it.",
+        "pin": "8b80c2bd5f325aae6d410fecc29bc8c587694d279588b9b6cbcea78821d6650b"
+      }
+    },
+    {
+      "sentence": "**Applies when:** the guideline has a `research/` folder.",
+      "reason": "unsupported: the condition limited the prior gf-rule-cites-research, which the research contradicted (gf-rule-cites-research-prior) and replaced from agree-explicit-evidence-link and iom-evidence-and-gaps; those claims ask every recommendation to link to its evidence with no exception for a guideline without a research folder, so the condition has no support; the exemption for topics written before research-first is carried by the how-to's Keep the research in the folder bullet",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The Applies-when condition (the guideline has a research/ folder) is beyond the gf-rule-cites-research prior's first paragraph; no part carries it.",
+        "pin": "3ea8c0364038bb5701d5921d6aec632a74ea51d52799db2a9af61012f96ea24c"
+      }
+    },
+    {
+      "sentence": "In a roled guideline the named rules are its `rules` parts' bullets; in an unroled one, every named bullet that states MUST, SHOULD or MAY outside the intro and the history. (claim: gf-rule-cites-research-prior)",
+      "reason": "unsupported: which bullets cookr reads as named rules in a roled and an unroled guideline is cookr's own mechanics, and research.json's limitations record that no outside source speaks to cookr's own mechanics (which skills a role compiles to, the research folder's file names, legacy compiling), so no claim supports a rule carrying it; the roled half, that a rules part's bullets are its named rules, is carried by gf-named-rules and the how-to's Group a long rules part bullet ('every rule stays a bullet of that one part')",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The roled/unroled scope of which bullets are named rules is beyond the gf-rule-cites-research prior's first paragraph; no part carries it.",
+        "pin": "7b9de305ddf251e8ba8f3a5db83cc4985a86d18aa33ac8d65930a3b9710d19a3"
+      }
+    },
+    {
+      "sentence": "**A rule is worded so compliance can be judged, and says what it asks and when.** NASA's checklist asks whether the system can be tested, demonstrated, inspected or analysed against each requirement; the IOM's standard for trustworthy guidelines asks that strong recommendations be worded so compliance can be evaluated, in a standardized form that states precisely the action and the circumstances in which it applies; the W3C QA Framework describes test assertions as measurable or testable statements; and WCAG provides testable success criteria for each guideline.",
+      "reason": "rests on an unverified source: no WCAG document is among research.json's sources and no claim quotes WCAG's testable success criteria, nor the W3C's description of test assertions as measurable or testable statements; the rest is carried: NASA's test, demonstrate, inspect or analyse question (nasa-verifiable-by-four-methods) and the IOM's evaluable wording and standardized form (iom-compliance-evaluable, iom-standardized-form) by rules-are-verifiable, rule-in-standardized-form, rule-states-when-it-applies and the Writing each rule rationale bullet, and the W3C's test assertions (w3c-write-test-assertions, w3c-test-assertions-find-gaps) by test-assertion-per-rule and the same bullet",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The WCAG clause (WCAG provides testable success criteria for each guideline) is not carried by rationale, test-assertion-per-rule, rules-are-verifiable or any other part; the NASA, IOM and W3C test-assertion halves are carried by the Writing each rule rationale.",
+        "pin": "1fb709c90fd163dec432c7da1f93d8d981c3e0c210139e562f3739d6257d7f2c"
       }
     }
   ]

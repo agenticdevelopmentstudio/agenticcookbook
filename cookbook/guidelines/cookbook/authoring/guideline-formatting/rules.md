@@ -30,7 +30,8 @@
 
 ### Requirement style
 
-- **gf-structured-guidance**: A guideline SHOULD make its key rules and every other requirement easy to identify by writing them in one consistent style kept throughout that tells them apart from the rest of its text (claims: w3c-consistent-requirement-style, w3c-differentiate-requirements, w3c-stick-to-style, agree-key-recommendations-identifiable, w3c-rfc-keywords-easy-to-spot)
+- **consistent-requirement-style**: A guideline MUST write its requirements in one consistent style and explain how a reader tells them apart from the rest of its text (claim: w3c-consistent-requirement-style)
+- **gf-structured-guidance**: A guideline SHOULD make its key rules easy to identify by keeping the style of its requirements the same throughout (claims: w3c-stick-to-style, w3c-differentiate-requirements, agree-key-recommendations-identifiable, w3c-rfc-keywords-easy-to-spot)
 - **gf-rfc-keywords**: A rule SHOULD state its requirement level with an RFC 2119 keyword (claims: rfc8174-keywords-not-required, w3c-requirement-styles-vary, w3c-rfc-keywords-easy-to-spot, rfc8174-keywords-bring-clarity)
 - **normative-keywords-only-where-required**: A requirement keyword MUST be used only where the guideline actually requires what it states (claim: rfc2119-sparingly)
 - **keywords-impose-no-method**: A rule MUST NOT use a normative keyword to impose a particular method where that method is not required (claim: rfc2119-no-method)
