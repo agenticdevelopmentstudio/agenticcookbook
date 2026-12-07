@@ -334,6 +334,27 @@ def test_a_draft_with_nothing_missing_passes_and_writes_nothing(tmp_path, capsys
     assert wb.main(["draft-lossless", str(tdir), "--report", str(tmp_path / "bad.json")]) == 5
 
 
+def test_a_resolved_draft_lossless_section_leaves_the_brief(tmp_path):
+    # f1: a later report with nothing for a section removes that round's
+    # earlier copy, so the author is never told a resolved item is still open.
+    repo, tdir = _topic(tmp_path)
+    wb.write(tdir, str(repo), PY, ARTIFACT, kind="existing", today="2026-11-16")
+    before = (tdir / "write-brief.md").read_text(encoding="utf-8")
+    bad = {"sentence": "Old.", "to": ["rules"], "reason": "not carried"}
+    with pytest.raises(wb.LostInDraft):
+        wb.draft_lossless(tdir, {"failures": [bad], "missing": ["Lost A."]})
+    brief = (tdir / "write-brief.md").read_text(encoding="utf-8")
+    assert "## Lost sentences in the draft before round 1" in brief
+    assert "## Lossless entries failed before round 1" in brief
+    with pytest.raises(wb.LostInDraft):                # Lost A. accounted for; the entry still fails
+        wb.draft_lossless(tdir, {"failures": [bad], "missing": []})
+    brief = (tdir / "write-brief.md").read_text(encoding="utf-8")
+    assert "## Lost sentences in the draft before round 1" not in brief and "Lost A." not in brief
+    assert "## Lossless entries failed before round 1" in brief and "\"Old.\"" in brief
+    assert wb.draft_lossless(tdir, {"failures": [], "missing": []}) == {"round": 1, "missing": 0}
+    assert (tdir / "write-brief.md").read_text(encoding="utf-8") == before
+
+
 def _lint_round(tdir, lint: str, verdict: str = "fail") -> dict:
     _round(tdir, f"## Findings\n\n- one wrong\n\n## Lint\n\n{lint}\n\nverdict: {verdict}\n", "draft\n")
     return wb.append(tdir)

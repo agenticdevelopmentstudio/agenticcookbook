@@ -450,15 +450,19 @@ def _failed_line(f: dict) -> str:
     return f"- \"{f.get('sentence', '')}\"{where}: {f.get('reason', 'failed')}"
 
 
-def _replace_section(brief: str, head: str, section: str) -> str:
+def _replace_section(brief: str, head: str, section: str | None) -> str:
     """`brief` with its `head` section (to the next `## ` heading or the end)
-    replaced by `section`, or with `section` appended when it has none."""
+    replaced by `section`, or with `section` appended when it has none; a
+    `section` of None removes the `head` section (nothing when it has none)."""
     lines = brief.splitlines(keepends=True)
     start = next((i for i, ln in enumerate(lines) if ln.rstrip("\n") == head), None)
     if start is None:
-        return brief.rstrip("\n") + "\n\n" + section
+        return brief if section is None else brief.rstrip("\n") + "\n\n" + section
     end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
     rest = "".join(lines[end:])
+    if section is None:
+        kept = "".join(lines[:start]) + rest
+        return kept.rstrip("\n") + "\n" if kept.strip() else ""
     return "".join(lines[:start]) + section + ("\n" + rest if rest else "")
 
 
@@ -468,7 +472,9 @@ def draft_lossless(tdir: Path, report: dict) -> dict:
     - its `missing` sentences go into the brief under `## Lost sentences in
       the draft before round <N>`, and its failed entries (not those only
       awaiting a judge) under `## Lossless entries failed before round <N>`,
-      each in place of that section's earlier copy: raises LostInDraft;
+      each in place of that section's earlier copy: raises LostInDraft; a
+      section the report has nothing for is removed from the brief, since
+      what it listed is resolved;
     - else the entries awaiting a judged pass (`_awaits_judge`, and failures
       marked `unjudged`): raises JudgeFirst, nothing written;
     - else returns {"round", "missing": 0}."""
@@ -480,20 +486,20 @@ def draft_lossless(tdir: Path, report: dict) -> dict:
     failed = [f for f in failures if not f.get("unjudged")]
     brief_path = tdir / "write-brief.md"
     brief = brief_path.read_text(encoding="utf-8") if brief_path.exists() else ""
-    updated, heads = brief, []
-    if missing:
-        head = f"## Lost sentences in the draft before round {n}"
-        heads.append(head)
-        updated = _replace_section(updated, head, "\n".join([head, "", DRAFT_LOST, "", DRAFT_CITES, ""]
-                                                             + [f"- \"{s}\"" for s in missing]) + "\n")
-    if failed:
-        head = f"## Lossless entries failed before round {n}"
-        heads.append(head)
-        updated = _replace_section(updated, head, "\n".join([head, "", DRAFT_FAILED, "", DRAFT_CITES, ""]
-                                                             + [_failed_line(f) for f in failed]) + "\n")
+    updated = brief
+    lost_head = f"## Lost sentences in the draft before round {n}"
+    failed_head = f"## Lossless entries failed before round {n}"
+    # A section this report has nothing for is resolved: an earlier copy goes.
+    updated = _replace_section(updated, lost_head, "\n".join(
+        [lost_head, "", DRAFT_LOST, "", DRAFT_CITES, ""] + [f"- \"{s}\"" for s in missing]) + "\n"
+        if missing else None)
+    updated = _replace_section(updated, failed_head, "\n".join(
+        [failed_head, "", DRAFT_FAILED, "", DRAFT_CITES, ""] + [_failed_line(f) for f in failed]) + "\n"
+        if failed else None)
+    heads = [h for h, items in ((lost_head, missing), (failed_head, failed)) if items]
+    if updated != brief:
+        brief_path.write_text(updated, encoding="utf-8")
     if heads:
-        if updated != brief:
-            brief_path.write_text(updated, encoding="utf-8")
         raise LostInDraft(f"{len(missing)} base sentence(s) lost in the draft, none accounted for, and "
                           f"{len(failed)} lossless entr(y/ies) failed: listed in {brief_path} under "
                           + " and ".join(f"`{h[3:]}`" for h in heads)
