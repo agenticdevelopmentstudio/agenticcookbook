@@ -14,17 +14,23 @@
         "if-states"
       ],
       "follows": "if-section-order",
-      "reason": "the matched clause drops the word(s) 'only' (in 'The ingredient for an interactive component SHOULD carry a States section that documents its interaction states')"
+      "routed": {
+        "if-section-order": "returned"
+      },
+      "revised": "Appearance and States are no longer reserved to UI ingredients 'only': if-appearance now asks an Appearance section of the ingredient for a visual component (curtis-anatomy, curtis-specs-beyond-design-files), and if-states a States section of an interactive component (hig-visionos-states, hig-press-state); the required/optional labelling stands on rfc7322-required-sections-marked, qa-identify-optional-features, act-required-items and act-optional-items",
+      "unjudged": true,
+      "reason": "revised, and no judged pass (a revision passes only judged, draft or not)"
     },
     {
       "sentence": "`section-structure-machine-checked`: any tool check of the structure (heading list, required headings, frontmatter schema, ordered sections) passes",
       "to": [
+        "section-structure-machine-checked",
         "if-frontmatter-complete",
-        "if-section-order",
-        "present-section-uses-specified-heading"
+        "if-section-order"
       ],
-      "revised": "the structure each check tests (frontmatter schema, ordered sections, heading list and required headings) is now required at the strength of the rules that state it, SHOULD: json-schema-required and json-schema-properties-not-required back if-frontmatter-complete; rfc7322-order-strongly-recommended and md043-heading-list back if-section-order, whose ingredient-section-order setting lists the headings, each marked required or optional; md043-heading-list, md043-mismatch-triggers and respec-section-heading-lint back present-section-uses-specified-heading; running a tool check stays the MAY of section-structure-machine-checked, and no claim of section-structure-machine-checked (md043-heading-list, md043-wildcards, markdownlint-custom-rules, vale-occurrence, vale-script, respec-section-heading-lint, json-schema-required, json-schema-prefixitems) says a check that is run must pass",
-      "reason": "['if-frontmatter-complete', 'if-section-order', 'present-section-uses-specified-heading'] holds 46% of its content words; at least 80% needed"
+      "revised": "a structure check passing is now required only at the strength of the rules it checks, SHOULD: json-schema-required and json-schema-properties-not-required back if-frontmatter-complete, and rfc7322-order-strongly-recommended and md043-heading-list back if-section-order, whose ingredient-section-order setting lists the headings, each marked required or optional; no claim of section-structure-machine-checked (md043-heading-list, md043-wildcards, markdownlint-custom-rules, vale-occurrence, vale-script, respec-section-heading-lint, json-schema-required, json-schema-prefixitems) says a check that is run must pass",
+      "unjudged": true,
+      "reason": "revised, and no judged pass (a revision passes only judged, draft or not)"
     },
     {
       "sentence": "`accessibility-not-applicable-stated`: an infrastructure ingredient's `## Accessibility` says accessibility is out of scope for it, and why",
@@ -105,15 +111,6 @@
       "reason": "revised, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a revision passes only judged, draft or not)"
     },
     {
-      "sentence": "**Approved**: yes | pending",
-      "to": [
-        "how-to-keep-the-rules",
-        "tmpl-design-decisions-approved",
-        "examples"
-      ],
-      "reason": "'tmpl-design-decisions-approved' hold(s) none of its content words"
-    },
-    {
       "sentence": "Every MUST rule was checked against the ingredient, with no exception: `if-applicability`, `if-frontmatter-complete`, `if-type-field`, `if-title-heading`, `if-section-order`, `component-recipe-sections-in-order`, `if-overview`, `if-behavioral-requirements`, `behavioral-requirements-keyword-levels`, `behavioral-requirements-one-style`, `if-appearance`, `if-states`, `if-accessibility`, `accessibility-role`, `accessibility-label`, `accessibility-state-announcements`, `if-test-vectors`, `if-edge-cases`, `if-configuration`, `accessibility-options-include-text-size`, `tmpl-feature-flags-table`, `analytics-event-names-fit-platform-limits`, `if-logging`, `if-platform-notes`, `if-reference-implementations`, `if-design-decisions`, `if-compliance`, `if-change-history`, `released-version-immutable`",
       "dropped": "History: it lists the base's MUST rules, a set this run changed (if-applicability, if-type-field, if-logging and if-reference-implementations went back to the team as unsupported; if-frontmatter-complete, if-section-order and component-recipe-sections-in-order became slots; if-title-heading, if-appearance, if-states, if-test-vectors, if-edge-cases, if-configuration, accessibility-options-include-text-size, if-platform-notes, if-design-decisions and if-compliance were rewritten from their contradicting claims). The practice, every MUST rule kept with no exception, is carried by the first line of 'A complete review must establish' with the current list.",
       "judged": {
@@ -190,7 +187,12 @@
         "intro"
       ],
       "follows": "if-section-order",
-      "reason": "the matched clause drops the number(s) 1 (in 'An ingredient is a component spec laid out in the order of named sections the team sets')"
+      "routed": {
+        "if-section-order": "returned"
+      },
+      "revised": "the 'one' fixed order becomes the order the team sets in its ingredient-section-order setting: rfc7322-order-strongly-recommended and md043-heading-list support an order of named sections, and no source fixes which order, so routing made it a slot",
+      "unjudged": true,
+      "reason": "revised, and no judged pass (a revision passes only judged, draft or not)"
     },
     {
       "sentence": "`if-section-order`, `short-required-core-labelled-optional-rest`: specification style guides and design-system templates fix an order of named sections so readers and tools can navigate them, but RFC 7322 only strongly recommends its order inside the body, the RFC series and the ACT Rules Format require only some of their sections and label the rest optional, and an experienced design-doc author warns that a template serves clarity, not the other way round.",
@@ -853,16 +855,6 @@
       "reason": "revised, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a revision passes only judged, draft or not)"
     },
     {
-      "sentence": "Frontmatter first, complete, `type: ingredient`, and the H1 equal to the `title`.",
-      "to": [
-        "if-frontmatter-complete",
-        "if-title-heading",
-        "if-section-order"
-      ],
-      "follows": "if-type-field",
-      "reason": "['if-frontmatter-complete', 'if-title-heading', 'if-section-order'] holds 62% of its content words; at least 80% needed"
-    },
-    {
       "sentence": "Accessibility that gives role, label, how state changes are announced, keyboard interaction and a target size per platform, not one value; and, for an infrastructure ingredient, why accessibility is out of scope.",
       "to": "what-a-reviewer-looks-for",
       "revised": "qa-define-scope supports stating what is out of scope, not why; the base's reason requirement rested on RFC 3552, for which research.json holds no claim, and rfc8126-no-actions-statement and hig-accessibility-no-additional ask only for the one-line statement",
@@ -875,15 +867,6 @@
       "stale": true,
       "unjudged": true,
       "reason": "revised, and its judged verdict is stale (the text it judged has changed since it was pinned): re-judge it (a revision passes only judged, draft or not)"
-    },
-    {
-      "sentence": "States that include every state the component takes, hover and selected among them where they apply, with contrast holding in each.",
-      "to": [
-        "tmpl-states-table",
-        "appearance-contrast-in-all-states",
-        "slots"
-      ],
-      "reason": "['tmpl-states-table', 'appearance-contrast-in-all-states', 'slots'] holds 64% of its content words; at least 80% needed"
     },
     {
       "sentence": "Edge cases that list assumptions, limitations and exceptions, and what is out of scope and why.",
@@ -1308,6 +1291,13 @@
       }
     },
     {
+      "sentence": "**Approved**: yes | pending",
+      "to": [
+        "how-to-keep-the-rules",
+        "examples"
+      ]
+    },
+    {
       "sentence": "`tmpl-design-decisions-approved`: each decision carries its status: pending until its stakeholders agree, then yes",
       "to": [
         "rationale",
@@ -1369,7 +1359,8 @@
         "verdict": "pass",
         "note": "The `to` targets together carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
         "pin": "86d61370065e1641ff6e2c4af29ff221c582d03a792ccc6b580dfb7a26efd3ee"
-      }
+      },
+      "stale": true
     },
     {
       "sentence": "Every MAY rule the ingredient uses is used as written: `informative-sections-labelled`, `section-structure-machine-checked`, `requirement-keywords-without-section-flagged`, `tmpl-appearance-properties`",
@@ -1397,7 +1388,8 @@
         "verdict": "pass",
         "note": "The `to` targets together carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
         "pin": "9fbb4b687995e6efbba78fa777f10d1997af70f9da60f6dac88a4827d0f9d549"
-      }
+      },
+      "stale": true
     },
     {
       "sentence": "| toggle-002 | must-announce-state | The toggle announces nothing when focused | failed |",
@@ -1914,7 +1906,8 @@
         "verdict": "pass",
         "note": "The `to` targets together carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
         "pin": "f8a3bebfcda36c377f69d69fa95d0d964118d51b1e47f268f9b79f0a70004a57"
-      }
+      },
+      "stale": true
     },
     {
       "sentence": "**appearance-contrast-in-all-states**: The colors an `## Appearance` section gives SHOULD keep text at 4.5:1 and icons at 3:1 contrast against their background in every interactive state. (claim: fluent-contrast-in-all-states)",
@@ -1927,7 +1920,8 @@
         "verdict": "pass",
         "note": "The `to` targets together carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
         "pin": "852de6c66e4bf9cbe2fa3a2d286c9b77ca9798dbb7b9cfeb20750e3156e9bab4"
-      }
+      },
+      "stale": true
     },
     {
       "sentence": "**states-include-hover-and-selected**: A component that can be hovered or selected SHOULD have Hover and Selected rows in its `## States` table. (claims: flutter-interactive-states, flutter-hover-state, flutter-selected-state, material-states-list, fluent-rest-selected-states)",
@@ -1939,7 +1933,8 @@
         "verdict": "pass",
         "note": "The `to` targets together carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
         "pin": "f2ea1dcbe924e00fe6e11102f47334f615e87a91fb49f3c020bdae356b1070d9"
-      }
+      },
+      "stale": true
     },
     {
       "sentence": "**if-accessibility**: The ingredient MUST have a `## Accessibility` section.",
@@ -2321,6 +2316,23 @@
         "verdict": "pass",
         "note": "The `to` targets together carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
         "pin": "77327852870958505d2333149b3db6e16e8bf8fabfa3b12f6b941c14fd679adc"
+      },
+      "stale": true
+    },
+    {
+      "sentence": "Frontmatter first, complete, `type: ingredient`, and the H1 equal to the `title`.",
+      "to": [
+        "if-frontmatter-complete",
+        "if-title-heading",
+        "if-section-order"
+      ],
+      "follows": [
+        "if-title-heading",
+        "if-type-field"
+      ],
+      "routed": {
+        "if-title-heading": "replaced",
+        "if-type-field": "returned"
       }
     },
     {
@@ -2362,6 +2374,14 @@
         "note": "The `to` targets together carry the sentence's content at the same or a stronger level, with its conditions, scope and reasons.",
         "pin": "8f130e7ac193216720c6bd3d0b68fa12fb2b530e79a4afdd9557aee485c755b9"
       }
+    },
+    {
+      "sentence": "States that include every state the component takes, hover and selected among them where they apply, with contrast holding in each.",
+      "to": [
+        "tmpl-states-table",
+        "appearance-contrast-in-all-states",
+        "slots"
+      ]
     },
     {
       "sentence": "An ingredient that shows text carrying `## Accessibility Options` with its 200 percent text resizing.",
@@ -3207,10 +3227,10 @@
   "dropped": [],
   "counts": {
     "verbatim": 0,
-    "reworded_judged": 105,
-    "reworded_unjudged": 23,
+    "reworded_judged": 99,
+    "reworded_unjudged": 32,
     "judged_fail": 0,
-    "stale": 73,
+    "stale": 79,
     "obsolete_judged": 0,
     "obsolete_unjudged": 0,
     "returned": 61,
@@ -3221,6 +3241,6 @@
     "dropped_judged": 0,
     "dropped_unjudged": 60,
     "revised_judged": 0,
-    "revised_unjudged": 8
+    "revised_unjudged": 11
   }
 }

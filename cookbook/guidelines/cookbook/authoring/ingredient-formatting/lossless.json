@@ -454,7 +454,6 @@
       "sentence": "**Approved**: yes | pending",
       "to": [
         "how-to-keep-the-rules",
-        "tmpl-design-decisions-approved",
         "examples"
       ]
     },
@@ -1632,14 +1631,16 @@
         "if-appearance",
         "if-states"
       ],
-      "follows": "if-section-order"
+      "follows": "if-section-order",
+      "revised": "Appearance and States are no longer reserved to UI ingredients 'only': if-appearance now asks an Appearance section of the ingredient for a visual component (curtis-anatomy, curtis-specs-beyond-design-files), and if-states a States section of an interactive component (hig-visionos-states, hig-press-state); the required/optional labelling stands on rfc7322-required-sections-marked, qa-identify-optional-features, act-required-items and act-optional-items"
     },
     {
       "sentence": "An ingredient is a component spec laid out in one fixed order of named sections, from its frontmatter and title through Overview, Behavioral Requirements, Accessibility and Conformance Test Vectors to Compliance and Change History.",
       "to": [
         "intro"
       ],
-      "follows": "if-section-order"
+      "follows": "if-section-order",
+      "revised": "the 'one' fixed order becomes the order the team sets in its ingredient-section-order setting: rfc7322-order-strongly-recommended and md043-heading-list support an order of named sections, and no source fixes which order, so routing made it a slot"
     },
     {
       "sentence": "Frontmatter first, complete, `type: ingredient`, and the H1 equal to the `title`.",
@@ -1648,7 +1649,10 @@
         "if-title-heading",
         "if-section-order"
       ],
-      "follows": "if-type-field"
+      "follows": [
+        "if-title-heading",
+        "if-type-field"
+      ]
     },
     {
       "sentence": "States that include every state the component takes, hover and selected among them where they apply, with contrast holding in each.",

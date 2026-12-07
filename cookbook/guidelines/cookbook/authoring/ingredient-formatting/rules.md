@@ -1,7 +1,7 @@
 
 ### The file, its frontmatter and its title
 
-- **if-frontmatter-complete**: An ingredient's frontmatter SHOULD hold every field the team lists in its `ingredient-required-fields` setting. (claims: json-schema-required, json-schema-properties-not-required, act-required-items)
+- **if-frontmatter-complete**: An ingredient's frontmatter SHOULD be complete, holding every field the team lists in its `ingredient-required-fields` setting. (claims: json-schema-required, json-schema-properties-not-required, act-required-items)
 - **if-title-heading**: An ingredient's H1 heading and its frontmatter `title` SHOULD stay the same text. (claim: respec-title-h1-sync)
 
 ### The section list
@@ -36,10 +36,10 @@
 
 - **if-appearance**: The ingredient for a visual component SHOULD carry an Appearance section that names the component's parts and their visual properties in writing, beside any design files. (claims: curtis-anatomy, curtis-specs-beyond-design-files)
 - **tmpl-appearance-properties**: The Appearance section MAY give a value for each property the team lists in its `appearance-properties` setting. (claim: curtis-anatomy)
-- **appearance-contrast-in-all-states**: The colours an Appearance section gives SHOULD keep text at 4.5:1 and icons and component boundaries at 3:1 contrast or more against their background in every interactive state. (claims: fluent-contrast-all-states, wcag-contrast-text, wcag-contrast-non-text, carbon-text-contrast-except-disabled)
+- **appearance-contrast-in-all-states**: The colours an Appearance section gives SHOULD keep text at 4.5:1 and icons and component boundaries at 3:1 contrast or more against their background, the contrast holding in every interactive state. (claims: fluent-contrast-all-states, wcag-contrast-text, wcag-contrast-non-text, carbon-text-contrast-except-disabled)
 - **disabled-state-exempt-from-contrast**: A disabled state MAY fall below the contrast ratios `appearance-contrast-in-all-states` names. (claims: fluent-disabled-exempt, carbon-text-contrast-except-disabled)
 - **if-states**: The ingredient for an interactive component SHOULD carry a States section that documents its interaction states, a press state among them. (claims: hig-visionos-states, hig-press-state)
-- **tmpl-states-table**: The States section SHOULD cover each state in the team's `component-state-rows` setting that the component takes. (claims: hig-visionos-states, hig-press-state)
+- **tmpl-states-table**: The States section SHOULD include each state in the team's `component-state-rows` setting that applies to the component, which is each state the component takes. (claims: hig-visionos-states, hig-press-state)
 
 ### Accessibility
 
