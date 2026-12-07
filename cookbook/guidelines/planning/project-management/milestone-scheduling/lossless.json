@@ -5,457 +5,943 @@
       "sentence": "`explain-every-milestone-date-change`: each status update gives the status of the key milestone dates, the finish date included, and explains each change to them.",
       "to": [
         "explain-every-milestone-date-change"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "explain-every-milestone-date-change keeps each update giving the status of each key milestone and its target date, the finish date included, and explaining each change, at SHOULD.",
+        "pin": "ae505f77e2e3d90bfa8da7c3547cb3a755e3444d8a0256a83b82a7d913d6c689"
+      }
     },
     {
       "sentence": "Each target ship date is tracked in one place.",
       "to": [
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar keeps each target ship date tracked in one place and adds that reporting comes from one schedule.",
+        "pin": "85c33150c180ab15796e59f60660ca38641aa2df9f730237105852ca24a48e03"
+      }
     },
     {
       "sentence": "The dependency chains hold no cycle, as shown by a topological sort of the exported links, and any cycle found was reported.",
       "to": [
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The review bar now accepts any team cycle-check-method, with a topological sort of the exported links only as an example, so the fixed requirement that a topological sort shows the chains acyclic is weakened; check-chains-for-cycles and slots.md cycle-check-method carry topological sort only as the default the team may change, and no rule or part carries it as fixed (it follows the returned rule check-chains-by-topological-sort).",
+        "pin": "808c1d88f96c2271b8ac155a2c4e245bbb204956714b22695c0207efe613d6e2"
+      }
     },
     {
       "sentence": "Contingency is explicit, held as separate activities, and durations carry no padding.",
       "to": [
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar keeps explicit contingency held as separate activities and durations without padding, and adds float and change control.",
+        "pin": "1d7465c2f565343fcf4f576dbd7017169eac88c6aa51746f529c2816af7f58b2"
+      }
     },
     {
       "sentence": "Every update is taken against a valid status date, on a regular cadence, and progress is tracked more often than it is reported.",
       "to": [
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Kept: valid status date and regular cadence; lost: the unconditional requirement that progress is tracked more often than it is reported, which the review bar now asks only 'where the team chose to'; consider-tracking-more-often-than-reported carries it at MAY only, and no rule or part carries it unconditionally (it follows the replaced rule track-more-often-than-reported).",
+        "pin": "87f4f6b604d9fa51c7a4b330af277e57d1643640340fc7bb637ea834f3aafb85"
+      }
     },
     {
       "sentence": "A baseline is kept under change control, each forecast is compared with it, and every change to a key milestone date, and every salient schedule change, is explained.",
       "to": [
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar keeps the baseline under change control, forecasts compared with it, every key milestone date change explained, and every salient change justified with its effect.",
+        "pin": "b840f79296f60d7cdded1157580022efe4ed319747dfc8f2afba01d72aedbc10"
+      }
     },
     {
       "sentence": "Every at-risk or blocked milestone is identified; every blocked one has a corresponding issue or concern and is raised and acted on; every at-risk one names its risk.",
       "to": [
         "a-complete-review-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar keeps identification of at-risk and blocked milestones, the blocked one's issue or concern (now linked or flagged), raising and acting on it, and the at-risk one's named risk.",
+        "pin": "957b8fe82b8c613c0f180947dfead8c2c41eeea0c81d5ae0806782710ac02548"
+      }
     },
     {
       "sentence": "Each one is a point in time, not a stretch of work.",
       "to": [
         "building-a-milestone-schedule"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Step 1 keeps each milestone a point in time, not a stretch of work, and adds completion conditions.",
+        "pin": "70b5240bc7a35fb3a8fc37377855642250157fac7f3e67583936c50e390104c8"
+      }
     },
     {
       "sentence": "Export the links and run the cycle check below.",
       "to": [
         "building-a-milestone-schedule"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "The step now exports the links and runs the topological-sort check only 'with a topological sort', as one choice of the team's cycle-check-method, so the unconditional instruction is weakened; check-chains-for-cycles and slots.md carry topological sort only as the changeable default, and no rule or part carries it unconditionally (it follows the returned rule check-chains-by-topological-sort).",
+        "pin": "5ef1794c3c65b5be7615717c942eb995bfee82cc723585d655107600fdfc7b2e"
+      }
     },
     {
       "sentence": "Compute the critical path, add the contingency as its own activities, and record the target ship date in one field.",
       "to": [
         "building-a-milestone-schedule"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Step 6 keeps computing the critical path, contingency as its own activities and the target ship date in one field, and adds that float is not contingency.",
+        "pin": "8a5b1e804b24378ee8759c004dfcb46c386589d40493498e7d0c05b95ab10a0c"
+      }
     },
     {
       "sentence": "From then on a date moves only through the team's change control.",
       "to": [
         "building-a-milestone-schedule"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Step 7 keeps that a date moves only through change control and adds contingency allocation.",
+        "pin": "9ab0e6ff09147fad70e1c8f183f8d2ba9cc9919812af7e6a7ddb127e789ad22d"
+      }
     },
     {
       "sentence": "Delivery dependencies on other teams are covered by [adc.guideline.planning.project-management.dependency-tracking](cookbook:3f978ba7-c8c1-4b53-8fda-12e5a6966b75), tasks and their blockers by [adc.guideline.planning.project-management.task-breakdown](cookbook:f264cc0b-45d3-4593-a437-7371610c5a8a), and the general convention for linking project records by its own guideline.",
       "to": [
         "intro"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Intro keeps the three neighbouring topics and now names and links the project-record-linking guideline.",
+        "pin": "0c1fc65244bd59d6eda62d805d00ac44e233a9edfe1aa98a64edd25c622aa7a9"
+      }
     },
     {
       "sentence": "GAO is written for large government programmes; the rules carry most of its practice at SHOULD, and its schedule risk analysis is a MAY, since few software teams run one.",
       "to": [
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Kept: GAO is for large government programmes, most practice at SHOULD, schedule risk analysis at MAY; lost: the reason 'since few software teams run one', which rationale replaces with NASA counting it as one of several sizing methods; no rule or part carries the old reason.",
+        "pin": "fca821dd87b77a045698f89e79bdac0308a976e35b7de1fe4cb891c0ff8f3054"
+      }
     },
     {
       "sentence": "Linear and GitHub make a milestone's date optional and GAO asks for the status of key milestones; the trackers let a blocked item carry a reason but do not require one.",
       "to": [
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rationale keeps both facts: Linear and GitHub make a milestone date optional and GAO asks for key milestone status; trackers let a blocked item carry a reason without requiring one.",
+        "pin": "5db04e7cb6fc3e7494f17ec3cbca96e5fca737cdfe7d5b6cd9a476fc3050fef3"
+      }
     },
     {
       "sentence": "Delivery dependencies on other teams belong to [adc.guideline.planning.project-management.dependency-tracking](cookbook:3f978ba7-c8c1-4b53-8fda-12e5a6966b75), tasks and their blockers to [adc.guideline.planning.project-management.task-breakdown](cookbook:f264cc0b-45d3-4593-a437-7371610c5a8a), and the links between project records to the project-record-linking guideline, all in `planning/project-management`.",
       "to": [
         "rationale"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Rationale keeps the same three neighbouring guidelines in planning/project-management, now linking project-record-linking.",
+        "pin": "c533531f632b7984cdbe99d3be0fb1951df4a1bc7a62aa4e992f188a23f42b62"
+      }
     },
     {
       "sentence": "**define-and-sequence-milestones**: Planning SHOULD define the project's milestones, put them in sequence and record the dependency chains between them. (claims: sequence-with-logic, milestones-are-zero-duration-key-events, github-milestones-due-date-progress, github-projects-roadmap-dates, linear-milestones-optional-date, linear-project-dependencies, jira-plan-dependencies, safe-planning-board-milestones)",
       "to": [
         "define-and-sequence-milestones"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps defining, sequencing and recording the dependency chains of milestones at SHOULD, word for word.",
+        "pin": "d1e091d8e7d9801ba8d5066ba26b81db46872fcd059f657152d847c80969d90a"
+      }
     },
     {
       "sentence": "**track-milestone-progress**: Each milestone's progress SHOULD be tracked, for example as the completion of the work linked to it. (claims: github-milestones-due-date-progress, linear-milestones-optional-date)",
       "to": [
         "track-milestone-progress"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps tracking each milestone's progress at SHOULD, with the same example, word for word.",
+        "pin": "e653294dbf310814f77cdf3281706fff2b759f5d262d4de4d80c5e44ec8e8a18"
+      }
     },
     {
       "sentence": "**milestone-marks-a-key-event**: A milestone SHOULD mark a key event or stage of the project as a point in time with no duration. (claim: milestones-are-zero-duration-key-events)",
       "to": [
         "milestone-marks-a-key-event"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps a milestone as a zero-duration key event or stage at SHOULD, word for word.",
+        "pin": "75f44d3f0febccec70648d2670b85b26f202b38844cd8f16ac09fc4964d1c7ce"
+      }
     },
     {
       "sentence": "**schedule-has-start-and-finish-milestones**: The schedule SHOULD include a milestone for the project's start and one for its finish. (claim: milestones-are-zero-duration-key-events)",
       "to": [
         "schedule-has-start-and-finish-milestones"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps start and finish milestones at SHOULD and adds conditions on work before and scope after.",
+        "pin": "bedd9493429a5ea726a394ee30625af4af7b5835302c85252c39e5013c534543"
+      }
     },
     {
       "sentence": "**work-is-not-a-milestone**: Work SHOULD be scheduled as activities leading to a milestone, not represented as milestones. (claim: too-many-milestones-mask-work)",
       "to": [
         "work-is-not-a-milestone"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps work as activities, not milestones, at SHOULD and adds the forecasting reason.",
+        "pin": "9719326abcc9065b99776028296cbdb844620dc4ff05cc8c549f49083608abcd"
+      }
     },
     {
       "sentence": "**keep-milestones-few**: A schedule SHOULD NOT carry so many milestones that the activity sequences most likely to delay them become hard to identify. (claim: too-many-milestones-mask-work)",
       "to": [
         "keep-milestones-few"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps the SHOULD NOT on too many milestones, word for word.",
+        "pin": "07c9fe59bfbe0c7669a8c1f35da9eba133b998f9ce347ee2f3bf1b9768d69efd"
+      }
     },
     {
       "sentence": "**document-standard-milestones**: Where a team uses a standard set of milestones, it MAY document each with a description, completion criteria, a reference to its place in the work breakdown and the authority that decides it is reached. (claim: standard-milestones-documented-with-criteria)",
       "to": [
         "document-standard-milestones"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps the MAY on documenting standard milestones with all four elements, word for word.",
+        "pin": "7b8a88a389114c141712be443e9167a010bd77131d5b643ec28786a044fbde8a"
+      }
     },
     {
       "sentence": "**one-place-for-the-target-date**: A target ship date SHOULD be tracked in a single place, not spread across several fields. (claim: github-define-blocked-by-and-one-target-date)",
       "to": [
         "one-place-for-the-target-date"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps one place for the target ship date at SHOULD and adds a single schedule dataset.",
+        "pin": "7af9fae17941c7574cb6f9e918e07f01571a0ea654eb792332046dec1aef3964"
+      }
     },
     {
       "sentence": "**link-milestones-by-logic-not-fixed-dates**: Milestones and the activities between them SHOULD be sequenced by logic links, each activity having at least one predecessor and one successor, rather than placed by fixed dates. (claims: sequence-with-logic, missing-logic-justified, hard-constraints-defeat-cpm, github-define-blocked-by-and-one-target-date, linear-project-dependencies, jira-plan-dependencies)",
       "to": [
         "link-milestones-by-logic-not-fixed-dates"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps logic links with a predecessor and successor per activity instead of fixed dates at SHOULD, and adds calculated milestone dates.",
+        "pin": "25aa03fa1fd059d6be7e1523185bfb95023edbb4a922215eb31dc166537ed9e8"
+      }
     },
     {
       "sentence": "**justify-missing-logic**: An activity other than the start and finish milestones that has no predecessor or no successor MUST be justified in the schedule documentation. (claim: missing-logic-justified)",
       "to": [
         "justify-missing-logic"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps the MUST to justify missing logic, word for word.",
+        "pin": "81ed784446d3be28cfb9bf2cc9ad8a8e392c5c4b064474d3fa80ebd2d316b4eb"
+      }
     },
     {
       "sentence": "**no-hard-constraints-in-the-baseline**: The baseline schedule and the official status updates SHOULD NOT carry hard date constraints. (claims: avoid-hard-date-constraints, hard-constraints-defeat-cpm)",
       "to": [
         "no-hard-constraints-in-the-baseline"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps the SHOULD NOT on hard constraints in the baseline and official updates, word for word.",
+        "pin": "6731779fe09a7aba9062beaac955c61e458e77b5a219a90de56877849f2ce1c9"
+      }
     },
     {
       "sentence": "**justify-unavoidable-hard-constraints**: A hard date constraint that cannot be avoided MUST be justified in the schedule's basis document by the event outside the schedule that controls it. (claim: avoid-hard-date-constraints)",
       "to": [
         "justify-unavoidable-hard-constraints"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps the MUST to justify an unavoidable hard constraint by its outside event, word for word.",
+        "pin": "8c4839b0ce71b30966344dd1670f468dc8da3e53f3d428fe0305afe0d815a596"
+      }
     },
     {
       "sentence": "**milestone-chains-have-no-cycles**: The dependency chains between milestones MUST have no cycles. (claims: assess-network-for-circular-logic, topological-order-iff-acyclic)",
       "to": [
         "milestone-chains-have-no-cycles"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps the MUST that the chains have no cycles, word for word.",
+        "pin": "c6ebec5fa2b21b3059761106c3fd2ffe0f9df45a9d1f7eb2c15a86819c2dcf0a"
+      }
     },
     {
       "sentence": "**report-the-cycle-found**: A cycle check that fails SHOULD report the cycle it found, by the milestones or links in it. (claims: topological-order-iff-acyclic, jira-cyclic-links-detected-after)",
       "to": [
         "report-the-cycle-found"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps reporting the cycle found at SHOULD, word for word.",
+        "pin": "201f72aeb1e0725b82303cc0c0772027256f82e6e835a51766d8748aab1645e9"
+      }
     },
     {
       "sentence": "**identify-the-critical-path**: Once its chains are acyclic, the schedule SHOULD identify its critical path: the longest-duration path through the logic-linked activities, which sets the earliest finish date. (claims: critical-path-is-longest-path, critical-path-is-dag-longest-path)",
       "to": [
         "identify-the-critical-path"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps identifying the critical path as the longest-duration path that sets the earliest finish, at SHOULD, word for word.",
+        "pin": "f9087c2fb5ba414c60ee1798627b96b5119212305ce4d68d34a580071246a436"
+      }
     },
     {
       "sentence": "**critical-chain-is-an-option**: A team MAY schedule by critical chain, which centres on keeping resources at a constant utilisation, instead of by critical path, which centres on the activities. (claim: critical-path-vs-critical-chain)",
       "to": [
         "critical-chain-is-an-option"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Kept: critical chain is a MAY alternative to activity-centred critical path, and resource-based; lost: that it centres on keeping resources at a constant utilisation, which critical-chain-is-an-option now replaces with buffers; no rule or part carries constant utilisation (claim critical-path-vs-critical-chain's basis says no source states it).",
+        "pin": "33afb44b1de95d7247b2cf717a857552df1a3ca25760d8487c6082c4c2c288cd"
+      }
     },
     {
       "sentence": "**hold-explicit-schedule-contingency**: The schedule SHOULD hold explicit contingency, a reserve of time for known risks and uncertainty, as separate contingency activities that can be monitored. (claims: schedule-contingency-is-explicit, risk-margin-not-padding)",
       "to": [
         "hold-explicit-schedule-contingency"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps explicit, separately monitored contingency activities at SHOULD, word for word.",
+        "pin": "4a88c4fe3282e0eb5b5f7f08d2b03f062dcdf69bfa1e19b4063a90385f0c351b"
+      }
     },
     {
       "sentence": "**estimate-without-padding**: Activity durations SHOULD be estimated for most likely conditions, with no padding or margin for risk inside them. (claim: risk-margin-not-padding)",
       "to": [
         "estimate-without-padding"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps most-likely durations without padding at SHOULD, word for word.",
+        "pin": "fcb12a21aa5ef2291178cae5370306f44a9165c29811700bc7d7a844e19f82fc"
+      }
     },
     {
       "sentence": "**size-contingency-by-risk-analysis**: A team MAY size its contingency with a schedule risk analysis: a statistical simulation of the schedule's risks that gives the reserve of time needed for a chosen level of confidence and identifies the high-priority risks. (claim: schedule-risk-analysis-sizes-contingency)",
       "to": [
         "size-contingency-by-risk-analysis"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps the MAY on sizing contingency by schedule risk analysis with its full definition, and adds other sizing methods.",
+        "pin": "5cb570c85839ed5203df7ce5ec666a96c7157bf7f15319869766402969f5396b"
+      }
     },
     {
       "sentence": "**status-against-a-status-date**: Each schedule update SHOULD be taken against a stated status date, with every date before it an actual and every date after it a forecast. (claim: status-date-separates-actual-from-remaining)",
       "to": [
         "status-against-a-status-date"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps the stated status date splitting actuals from forecasts at SHOULD, word for word.",
+        "pin": "c0149ec19ab883156a62071cca2c9ab4991806e22219a2948c60e8c93d02c767"
+      }
     },
     {
       "sentence": "**status-date-is-not-view-or-save-date**: The date on which the schedule is viewed and its latest save date SHOULD NOT be used as its status date. (claim: status-date-not-view-date)",
       "to": [
         "status-date-is-not-view-or-save-date"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps the SHOULD NOT on view or save date as status date, word for word.",
+        "pin": "adeb03dcbe6b4a72b9bbf11b31bde2a2697148c92ce35a356c0508276e5de10f"
+      }
     },
     {
       "sentence": "**update-on-a-regular-cadence**: The schedule SHOULD be updated regularly, at a cadence set by the project's duration, complexity and risk. (claims: update-regularly-track-finer-than-report, linear-project-health-updates, schedules-are-halfhearted)",
       "to": [
         "update-on-a-regular-cadence"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps regular updates at a cadence set by duration, complexity and risk at SHOULD, word for word.",
+        "pin": "6620ec8961eab6f9e46f4e9b0dc37ec6f05e4a5a9e2b6c4803ed401afed4d11c"
+      }
     },
     {
       "sentence": "**keep-a-baseline-and-report-variance**: The team SHOULD keep a baseline schedule under change control and monitor each forecast against it, to reveal where a forecast milestone date differs from its baseline date and whether that variance affects downstream work. (claim: baseline-and-variance)",
       "to": [
         "keep-a-baseline-and-report-variance"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps the baseline under change control and forecast variance with downstream effect at SHOULD, word for word.",
+        "pin": "c956d39850f6cddd726572bd75035e46abbf0507a43446e2de97518676146cc4"
+      }
     },
     {
       "sentence": "**explain-every-milestone-date-change**: Each status update SHOULD give the status of the key milestone dates, the finish date included, and explain any change to them. (claim: schedule-narrative-explains-changes)",
       "to": [
         "explain-every-milestone-date-change"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps each update giving key milestone status and dates, the finish date included, and explaining changes, at SHOULD.",
+        "pin": "96a58a040def16c3d9f5ecba24dc603d0d465b61eae2d4e229ebf95ca777423b"
+      }
     },
     {
       "sentence": "**document-schedule-changes**: Every change made to the schedule during statusing SHOULD be documented, and each salient change justified along with its likely effect on later activities. (claim: schedule-narrative-explains-changes)",
       "to": [
         "document-schedule-changes"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps documenting every statusing change and justifying salient ones with their effect at SHOULD, word for word.",
+        "pin": "92d02be2b74243d11abc830ac0e9b90ead52a91f90b7b18d1ea0b460c3fdb7c4"
+      }
     },
     {
       "sentence": "**identify-at-risk-or-blocked-milestones**: Each status update SHOULD identify the milestones that are at risk or blocked, from the late and overdue work, off-track dependencies, blocking links and flags that statusing and the tracker show. (claims: status-reveals-late-work, jira-off-track-warnings, jira-flag-impediment, github-issue-dependencies, linear-project-health-updates, github-status-updates)",
       "to": [
         "identify-at-risk-or-blocked-milestones"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps identifying at-risk or blocked milestones from the same signals at SHOULD, word for word.",
+        "pin": "6bc63c7b60d28084c10572e0f96a33cf2b0a866a1e3d77a837596086b9ee77b5"
+      }
     },
     {
       "sentence": "**act-on-blocked-milestones**: The team SHOULD raise what blocks a milestone when it reviews its active work, and act to remove it. (claims: kanban-unblock-and-age, scrum-impediments)",
       "to": [
         "act-on-blocked-milestones"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps raising and removing blockers at review of active work at SHOULD, word for word.",
+        "pin": "8d54116df65aa9d2eaebe97304b5792836d9d894a01835dfb9f9708d1cf83ca8"
+      }
     },
     {
       "sentence": "**at-risk-milestone-names-its-risk**: A status update that reports a milestone at risk SHOULD name the risk or concern that puts it at risk. (claims: linear-project-health-updates, github-status-updates, prince2-issue-includes-concern, schedule-narrative-explains-changes)",
       "to": [
         "at-risk-milestone-names-its-risk"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps naming the risk or concern of an at-risk milestone at SHOULD, word for word.",
+        "pin": "06b2b19f72a444d9d2ad37eef364e80d3665acb5a8208091be77e09a836168dd"
+      }
     },
     {
       "sentence": "**forecast-dates-from-history-as-ranges**: A forecast milestone date SHOULD be drawn from the team's history, its cycle times or its past estimate accuracy, and given as an elapsed time or a date paired with a probability. (claims: kanban-sle-forecast, evidence-based-scheduling)",
       "to": [
         "forecast-dates-from-history-as-ranges"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps history-based forecasts given as elapsed time or date with a probability at SHOULD, word for word.",
+        "pin": "d6fa0ce9d4f96bab67cca25f2fd92a1668ba0f40be0822f3da9fbbb2eb99d346"
+      }
     },
     {
       "sentence": "**forecast-charts-do-not-replace-empiricism**: A team MAY forecast progress with burn-down, burn-up or cumulative flow charts, used alongside inspection of the work actually done and not in place of it. (claim: scrum-forecasting-practices)",
       "to": [
         "forecast-charts-do-not-replace-empiricism"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps the MAY on burn and flow charts alongside inspection of done work, word for word.",
+        "pin": "67785880b6c546800e8785132206439e5575f792b9754702397b884aceb00d28"
+      }
     },
     {
       "sentence": "**commit-after-uncertainty-narrows**: A team SHOULD NOT commit to a milestone date until the decisions that narrow the uncertainty in its estimate have been made. (claim: commit-after-cone-narrows)",
       "to": [
         "commit-after-uncertainty-narrows"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps the SHOULD NOT on committing before uncertainty narrows, word for word.",
+        "pin": "0443cceb91c3e54dbc64cd1569303fa3f3f0a8e36ebf32f3f58b3c0c6349e729"
+      }
     },
     {
       "sentence": "**commit-near-term-forecast-later**: A roadmap MAY commit the next increment and present the increments after it only as forecasts. (claim: safe-roadmap-commit-near-forecast-far)",
       "to": [
         "commit-near-term-forecast-later"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps the MAY on committing the next increment and forecasting later ones, word for word.",
+        "pin": "d8aefb67d23dc71a9b75be8b6ad8d78e267ac2b0b29f9829aa53619c76bc5486"
+      }
     },
     {
       "sentence": "**fix-the-date-flex-the-scope**: A team MAY fix the time a piece of work gets, as an appetite or a fixed-length Sprint or cycle, and vary its scope to fit, planning against a goal rather than deriving the date from a fixed scope. (claims: fixed-time-variable-scope, scrum-sprint-fixed-length, scrum-product-goal-target, linear-cycles-not-releases)",
       "to": [
         "fix-the-date-flex-the-scope"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule keeps the MAY on fixing time and flexing scope against a goal, word for word.",
+        "pin": "3d58eefed38cdd5f71e1187174f2218232496c3697671ff727469e536cca618f"
+      }
     },
     {
       "sentence": "For each blocked milestone, name the issue or concern that blocks it; for each at-risk one, name the risk.",
       "to": [
         "taking-a-status-update"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Step 5 keeps identifying the blocking issue or concern (by linking or flagging it) and naming the at-risk milestone's risk, and adds raising blocked ones.",
+        "pin": "5c14a2399529a00874de9040c5eea47b0441d4fe0c330b34f5b7247d1e95aff0"
+      }
     },
     {
       "sentence": "A milestone whose progress is not tracked.",
       "to": [
         "what-a-reviewer-looks-for"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reviewer still looks for a milestone whose progress is not tracked, and also for missing completion conditions.",
+        "pin": "c6253d1d18fb1063cad5f767cf266654ae7cacb2621f4a49b23ac424bf3dc9f6"
+      }
     },
     {
       "sentence": "A target ship date held in more than one field.",
       "to": [
         "what-a-reviewer-looks-for"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reviewer still looks for a target ship date in more than one field, and also for reports from more than one schedule.",
+        "pin": "a26d042aa5abd82337cb20c1a8d717823fa3015d8aa87118db8a0a485878d65d"
+      }
     },
     {
       "sentence": "A cycle in the dependency chains; no topological-sort check over the exported links; a failed check that does not name its cycle.",
       "to": [
         "what-a-reviewer-looks-for"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Kept: a cycle in the chains and a failed check that does not name its cycle; weakened: the missing topological-sort check over the exported links is now only a missing check by the team's cycle-check-method; check-chains-for-cycles and slots.md carry topological sort only as the changeable default, and no rule or part carries it as fixed (it follows the returned rule check-chains-by-topological-sort).",
+        "pin": "77f515c39aa94f83b8db71915ebf1469038b62d17c78863c1e777d15b1195c9a"
+      }
     },
     {
       "sentence": "No explicit contingency, risk margin padded into durations, or contingency that is not its own activity.",
       "to": [
         "what-a-reviewer-looks-for"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reviewer still looks for no explicit contingency, padded durations, and contingency not its own activity, plus float and change control.",
+        "pin": "ec425cea8be977dc3c321d3f5845127eae28e493975b4161d25e662ba1120dfb"
+      }
     },
     {
       "sentence": "A schedule left without regular updates, or progress tracked no more often than it is reported.",
       "to": [
         "what-a-reviewer-looks-for"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Kept: a schedule left without regular updates; weakened: progress tracked no more often than reported is now a finding only where the team chose to track more often; consider-tracking-more-often-than-reported carries it at MAY only, and no rule or part carries it unconditionally (it follows the replaced rule track-more-often-than-reported).",
+        "pin": "9cddfb19581a4d36e81b569ac1ecbd7acd486137b7912cf14dff58f596f93390"
+      }
     },
     {
       "sentence": "No baseline under change control, or forecasts not compared with it.",
       "to": [
         "what-a-reviewer-looks-for"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reviewer still looks for no baseline under change control or forecasts not compared with it, plus unexplained significant variance.",
+        "pin": "3c3282b1d9a361f458786b011a4425c0dee39350c69e65de21c87bdad0b474c5"
+      }
     },
     {
       "sentence": "An at-risk or blocked milestone not identified; a blocked milestone with no corresponding issue or concern, or not raised and acted on; an at-risk milestone whose risk is not named.",
       "to": [
         "what-a-reviewer-looks-for"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reviewer still looks for unidentified at-risk or blocked milestones, a blocked one without its issue or concern (linked or flagged) or not raised and acted on, and an at-risk one with no named risk.",
+        "pin": "27b607c2c68a902f23921f7c33933a8f8c74da515a8c3512ad1f506c0d188eaf"
+      }
     },
     {
       "sentence": "`schedule-has-start-and-finish-milestones`: the schedule has a start milestone and a finish milestone.",
       "to": [
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build line keeps start and finish milestones and adds no work before the start and all scope before the finish.",
+        "pin": "323c9bc7bb0c306970d3e4fac0e37586f8a8106b838990f9cb1b233f86983e77"
+      }
     },
     {
       "sentence": "`one-place-for-the-target-date`: each target ship date is tracked in one place.",
       "to": [
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build line keeps each target ship date in one place and adds one schedule for all reporting.",
+        "pin": "2d7ad3e746224ed6f360236e17cc57d98420dc66ac450bc25fa0461f29c00900"
+      }
     },
     {
       "sentence": "`link-milestones-by-logic-not-fixed-dates`: every activity and milestone is joined by logic links, each activity with a predecessor and a successor.",
       "to": [
         "a-build-must-establish"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The build line keeps every activity and milestone joined by logic with predecessor and successor, and adds dates calculated through that logic.",
+        "pin": "e9c29025e824197a9a4899f9eba5221286c8eef319dae460e43cd259dc36788c"
+      }
     },
     {
       "sentence": "A changed milestone date, or a salient schedule change, with no explanation or effect stated.",
       "to": [
         "what-a-reviewer-looks-for"
-      ]
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The reviewer still looks for a changed milestone date or salient change with no explanation or effect, plus undocumented statusing changes.",
+        "pin": "86989709d32b78656f71ad9af11595029a7e430ac8d6456d2694e363d51b7305"
+      }
     }
   ],
   "follows": [
     {
       "sentence": "`check-chains-by-topological-sort`: the exported dependency links pass a topological sort.",
       "follows": "check-chains-by-topological-sort",
-      "reason": "The build line of check-chains-by-topological-sort, which the routing returned to the team as the slot cycle-check-method; check-chains-for-cycles' build line now names the slot."
+      "reason": "The build line of check-chains-by-topological-sort, which the routing returned to the team as the slot cycle-check-method; check-chains-for-cycles' build line now names the slot.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: the exported dependency links checked for cycles by a topological sort.",
+        "pin": "c25e118a3c336924f9e97beb726857de2c3ef41afac4a371199bd7ec1dac34f7"
+      }
     },
     {
       "sentence": "`track-more-often-than-reported`: progress is tracked more often than it is reported.",
       "follows": "track-more-often-than-reported",
-      "reason": "The build line of track-more-often-than-reported, which the routing replaced at MAY by consider-tracking-more-often-than-reported (claim consider-tracking-finer-than-reporting); its build line is now conditional on the team's choice."
+      "reason": "The build line of track-more-often-than-reported, which the routing replaced at MAY by consider-tracking-more-often-than-reported (claim consider-tracking-finer-than-reporting); its build line is now conditional on the team's choice.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: progress tracked in the schedule more often than it is reported.",
+        "pin": "9f2a7bd9dc2e42a30fcd6250b1e91248cd259241f9086040904505824c6c023d"
+      }
     },
     {
       "sentence": "`milestone-has-status-and-target-date`: every milestone has a status and a target date.",
       "follows": "milestone-has-status-and-target-date",
-      "reason": "The build line of milestone-has-status-and-target-date, which the routing replaced at SHOULD and merged into explain-every-milestone-date-change; a milestone's date is optional (claim linear-milestones-optional-date)."
+      "reason": "The build line of milestone-has-status-and-target-date, which the routing replaced at SHOULD and merged into explain-every-milestone-date-change; a milestone's date is optional (claim linear-milestones-optional-date).",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: every milestone has a status and a target date.",
+        "pin": "252ef108ca2e3758452569e54620b2cb1e6294340a6466345c9162bd6da7919b"
+      }
     },
     {
       "sentence": "`blocked-milestone-has-issue-or-concern`: no milestone is blocked without a corresponding issue or concern.",
       "follows": "blocked-milestone-has-issue-or-concern",
-      "reason": "The build line of blocked-milestone-has-issue-or-concern at MUST, which the routing replaced at SHOULD; its new build line asks that each blocked milestone is linked to or flagged with its issue or concern."
+      "reason": "The build line of blocked-milestone-has-issue-or-concern at MUST, which the routing replaced at SHOULD; its new build line asks that each blocked milestone is linked to or flagged with its issue or concern.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: no milestone is blocked without a corresponding issue or concern.",
+        "pin": "16752e3f5b69b232cf923227e071d8cf96b013fa6edab4c0823796dd75da9156"
+      }
     },
     {
       "sentence": "Every milestone has a status and a target date.",
       "follows": "milestone-has-status-and-target-date",
-      "reason": "Restates milestone-has-status-and-target-date at MUST, which the routing replaced at SHOULD and merged into explain-every-milestone-date-change; the review bar now asks each status update for each key milestone's status and its target date where it has one."
+      "reason": "Restates milestone-has-status-and-target-date at MUST, which the routing replaced at SHOULD and merged into explain-every-milestone-date-change; the review bar now asks each status update for each key milestone's status and its target date where it has one.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: every milestone has a status and target date.",
+        "pin": "0a7b646538483bf684d8b8cab2bac03834563f3b349cc12b8288d3580aceeafb"
+      }
     },
     {
       "sentence": "Jira does not stop one being made and Atlassian's advice is to detect it afterwards, while Microsoft Project offers to cancel the action, so a topological sort the team runs itself is the dependable check.",
       "follows": "check-chains-by-topological-sort",
-      "reason": "Its conclusion, that a topological sort the team runs is the dependable check, restated check-chains-by-topological-sort, which the routing returned to the team as the slot cycle-check-method; the tracker facts before it are carried in rationale."
+      "reason": "Its conclusion, that a topological sort the team runs is the dependable check, restated check-chains-by-topological-sort, which the routing returned to the team as the slot cycle-check-method; the tracker facts before it are carried in rationale.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the prior quote of check-chains-by-topological-sort: the tracker facts that Jira does not stop a cyclic link, Atlassian advises detecting it afterwards and Microsoft Project offers to cancel the action; these are carried by rationale (Jira, Atlassian) and checking-the-chains-and-finding-the-critical-path (Microsoft Project offers to cancel), not by the prior quote.",
+        "pin": "a44a02743b197370b507d051db559f0ecef2130aa80ce917fd9af24b5e4215f4"
+      }
     },
     {
       "sentence": "No source makes either a must-hold check.",
       "follows": "milestone-has-status-and-target-date",
-      "reason": "It said only that no source made milestone-has-status-and-target-date or blocked-milestone-has-issue-or-concern a MUST; the routing replaced both at SHOULD, and rationale now gives the sources' reasons."
+      "reason": "It said only that no source made milestone-has-status-and-target-date or blocked-milestone-has-issue-or-concern a MUST; the routing replaced both at SHOULD, and rationale now gives the sources' reasons.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "fail",
+        "note": "Says more than the prior quote of milestone-has-status-and-target-date, which is itself a MUST: it states that no source makes either that rule or blocked-milestone-has-issue-or-concern a must-hold check; rationale carries this ('Three rules are SHOULD or MAY because their sources go no further' and the source reasons after it), the prior quote does not.",
+        "pin": "1c672ad781afd347671fe6df84e02608c85640696fba69c5b72086d907040824"
+      }
     },
     {
       "sentence": "A milestone with no status or no target date.",
       "follows": "milestone-has-status-and-target-date",
-      "reason": "Restates milestone-has-status-and-target-date, which the routing replaced at SHOULD and merged into explain-every-milestone-date-change; the reviewer now looks for a status update that gives no status for a key milestone or leaves out the target date it has."
+      "reason": "Restates milestone-has-status-and-target-date, which the routing replaced at SHOULD and merged into explain-every-milestone-date-change; the reviewer now looks for a status update that gives no status for a key milestone or leaves out the target date it has.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Says nothing beyond the prior quote: a milestone lacking a status or target date fails milestone-has-status-and-target-date.",
+        "pin": "79ee1f41b7bf4831147cc951fec529d6bfd439f864f8c708068313784f6ca616"
+      }
     }
   ],
   "dropped": [
     {
       "sentence": "`critical-chain-is-an-option`: where the team schedules by critical chain instead of critical path, the schedule is built around keeping resources at a constant utilisation.",
-      "reason": "Unsupported: critical-path-vs-critical-chain's basis says neither source states that critical chain keeps resources at a constant utilisation; critical-path-vs-critical-chain and critical-chain-uses-buffers support a resource-based alternative with buffers, which the new build line of critical-chain-is-an-option states."
+      "reason": "Unsupported: critical-path-vs-critical-chain's basis says neither source states that critical chain keeps resources at a constant utilisation; critical-path-vs-critical-chain and critical-chain-uses-buffers support a resource-based alternative with buffers, which the new build line of critical-chain-is-an-option states.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: claim critical-path-vs-critical-chain's basis says neither source states constant utilisation, and critical-path-vs-critical-chain and critical-chain-uses-buffers support the buffer-based build line that replaces it.",
+        "pin": "99f3f418be59d94a8acdd34265555a0a3f70e963d6c389b91492e62307c48aa4"
+      }
     },
     {
       "sentence": "NetworkX's `dag_longest_path` computes it from durations on the links.",
-      "reason": "Unsupported: research.json lists no NetworkX source and no claim rests on it; the critical-path example now finds the longest path from the topological order itself, which claims topological-sort-detects-cycles and cpm-needs-activities-durations-dependencies support."
+      "reason": "Unsupported: research.json lists no NetworkX source and no claim rests on it; the critical-path example now finds the longest path from the topological order itself, which claims topological-sort-detects-cycles and cpm-needs-activities-durations-dependencies support.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: research.json lists no NetworkX source and no claim rests on it; the longest-path practice itself is kept in checking-the-chains-and-finding-the-critical-path and the example, as claims topological-sort-detects-cycles and cpm-needs-activities-durations-dependencies support.",
+        "pin": "56244ac7c554c8cf3ca8e3c1c857c3c4c933514497dfe0cc4ff010fbebb9cd01"
+      }
     },
     {
       "sentence": "import networkx as nx",
-      "reason": "Unsupported: research.json lists no NetworkX source and no claim rests on it; the critical-path example now finds the longest path from the topological order itself, which claims topological-sort-detects-cycles and cpm-needs-activities-durations-dependencies support."
+      "reason": "Unsupported: research.json lists no NetworkX source and no claim rests on it; the critical-path example now finds the longest path from the topological order itself, which claims topological-sort-detects-cycles and cpm-needs-activities-durations-dependencies support.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: a line of the NetworkX example; research.json lists no NetworkX source, and the example now computes the longest path from the topological order (claims topological-sort-detects-cycles, cpm-needs-activities-durations-dependencies).",
+        "pin": "54f0d6a84b0b8c37875f28862709664740037a6aead80b703d5e51601a0fc680"
+      }
     },
     {
       "sentence": "g = nx.DiGraph()",
-      "reason": "Unsupported: research.json lists no NetworkX source and no claim rests on it; the critical-path example now finds the longest path from the topological order itself, which claims topological-sort-detects-cycles and cpm-needs-activities-durations-dependencies support."
+      "reason": "Unsupported: research.json lists no NetworkX source and no claim rests on it; the critical-path example now finds the longest path from the topological order itself, which claims topological-sort-detects-cycles and cpm-needs-activities-durations-dependencies support.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: a line of the NetworkX example; research.json lists no NetworkX source, and the example now computes the longest path from the topological order (claims topological-sort-detects-cycles, cpm-needs-activities-durations-dependencies).",
+        "pin": "47a7bbece144a23c829498e1d874143dbf717a90a85f2bc803ccd6a87992c422"
+      }
     },
     {
       "sentence": "for (a, b), d in days.items():",
-      "reason": "Unsupported: research.json lists no NetworkX source and no claim rests on it; the critical-path example now finds the longest path from the topological order itself, which claims topological-sort-detects-cycles and cpm-needs-activities-durations-dependencies support."
+      "reason": "Unsupported: research.json lists no NetworkX source and no claim rests on it; the critical-path example now finds the longest path from the topological order itself, which claims topological-sort-detects-cycles and cpm-needs-activities-durations-dependencies support.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: a line building the NetworkX graph; research.json lists no NetworkX source, and the new example uses the same days map directly in its longest-path loop.",
+        "pin": "7cfea9b8073e1ced30405a6e64c5e12bf7e0abf5893b6b32db0298f99807ebd9"
+      }
     },
     {
       "sentence": "g.add_edge(a, b, days=d)",
-      "reason": "Unsupported: research.json lists no NetworkX source and no claim rests on it; the critical-path example now finds the longest path from the topological order itself, which claims topological-sort-detects-cycles and cpm-needs-activities-durations-dependencies support."
+      "reason": "Unsupported: research.json lists no NetworkX source and no claim rests on it; the critical-path example now finds the longest path from the topological order itself, which claims topological-sort-detects-cycles and cpm-needs-activities-durations-dependencies support.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: a line of the NetworkX example; research.json lists no NetworkX source, and the example now computes the longest path from the topological order (claims topological-sort-detects-cycles, cpm-needs-activities-durations-dependencies).",
+        "pin": "656c2edb31bad1dc9013265017b575af461b6923226d2c770d3821c2e525dbc6"
+      }
     },
     {
       "sentence": "print(nx.dag_longest_path(g, weight=\"days\")) # ['start', 'api-freeze', 'beta', 'launch']",
-      "reason": "Unsupported: research.json lists no NetworkX source and no claim rests on it; the critical-path example now finds the longest path from the topological order itself, which claims topological-sort-detects-cycles and cpm-needs-activities-durations-dependencies support."
+      "reason": "Unsupported: research.json lists no NetworkX source and no claim rests on it; the critical-path example now finds the longest path from the topological order itself, which claims topological-sort-detects-cycles and cpm-needs-activities-durations-dependencies support.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the NetworkX call is unsupported by any research source; the new example prints the same path ['start', 'api-freeze', 'beta', 'launch'] from its own longest-path loop.",
+        "pin": "974e56de93710807809881b8f56ad328be3097b5bea4afe4619e4461e0a2300f"
+      }
     },
     {
       "sentence": "The second check found twelve claims supported only in part, and their trust was lowered: logic sequencing (no source says it lets progress be measured), hard constraints and the status date (GAO does not call either a \"common error\"), Microsoft Project's cancel option (not stated as the default), the critical-chain buffers, the risk-analysis inputs, GitHub's status values, Spolsky's evidence-based scheduling and his remark on halfhearted schedules, the Product Goal as a contrast to dated milestones, Linear cycles as \"not a milestone\", and the FAA example of standard milestones.",
-      "reason": "The guideline's own process history: it describes an earlier research round's second check, not a practice; this research's second check (second-check.md) lowered only jira-flag-impediment and rolling-wave-near-term-detail, and no rule citing either carries MUST."
+      "reason": "The guideline's own process history: it describes an earlier research round's second check, not a practice; this research's second check (second-check.md) lowered only jira-flag-impediment and rolling-wave-near-term-detail, and no rule citing either carries MUST.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the sentence reports an earlier research round's second check, the guideline's own process, not a practice; research.json's second-check notes touch only jira-flag-impediment and rolling-wave-near-term-detail, cited by no MUST rule (no second-check.md file is in the folder, but research.json records the same).",
+        "pin": "52e32b89e34c0b913cc956e732ff9d1e600aa20a449c53b82995127017b26894"
+      }
     },
     {
       "sentence": "No rule citing them carries MUST, and the rules are worded to what the quotes hold.",
-      "reason": "The guideline's own process history: it describes an earlier research round's second check, not a practice; this research's second check (second-check.md) lowered only jira-flag-impediment and rolling-wave-near-term-detail, and no rule citing either carries MUST."
+      "reason": "The guideline's own process history: it describes an earlier research round's second check, not a practice; this research's second check (second-check.md) lowered only jira-flag-impediment and rolling-wave-near-term-detail, and no rule citing either carries MUST.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the sentence closes the earlier round's second-check report, the guideline's own process, not a practice; the claims lowered this round are cited by no MUST rule.",
+        "pin": "1f84784eeaa3ae9feac5392345d21b50f7937aad2d13e3463310f8153e275bda"
+      }
     },
     {
       "sentence": "Two rules are kept word for word from projectteam's checks for the owner to decide: `milestone-has-status-and-target-date` and `blocked-milestone-has-issue-or-concern`.",
-      "reason": "The guideline's own process history: it recorded that two rules were held word for word for the owner; the routing replaced both at SHOULD (claims linear-milestones-optional-date, schedule-narrative-explains-changes, github-status-updates, linear-project-health-updates; github-define-blocked-by-and-one-target-date, jira-flag-impediment, github-issue-dependencies, prince2-issue-includes-concern), and the owner list holds no open question."
+      "reason": "The guideline's own process history: it recorded that two rules were held word for word for the owner; the routing replaced both at SHOULD (claims linear-milestones-optional-date, schedule-narrative-explains-changes, github-status-updates, linear-project-health-updates; github-define-blocked-by-and-one-target-date, jira-flag-impediment, github-issue-dependencies, prince2-issue-includes-concern), and the owner list holds no open question.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the sentence records that two rules were held for the owner, the guideline's own process; both are now SHOULD rules citing the named claims, all present in research.json.",
+        "pin": "ea892fad93182319f316d9793497ee608246d755d6db8541c95ab9fa5709acdf"
+      }
     },
     {
       "sentence": "The owner's open questions are whether these two stay as must-hold checks or become SHOULDs, whether a target date is a committed date or a forecast from the logic (GAO keeps hard constraints out of the baseline), whether the at-risk case joins the blocked case in one rule, which status vocabulary the cookbook names, whether it names an update cadence, and whether fixing the date and flexing the scope stays as an option beside critical-path scheduling.",
-      "reason": "The guideline's own process: the owner's open questions for the earlier text; the routing settled them, research.json's open_questions is empty and the owner list holds no split."
+      "reason": "The guideline's own process: the owner's open questions for the earlier text; the routing settled them, research.json's open_questions is empty and the owner list holds no split.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: the sentence lists the owner's open questions on the earlier text, the guideline's process; research.json's open_questions is empty, and the one practice it mentions (no hard constraints in the baseline) is carried by no-hard-constraints-in-the-baseline.",
+        "pin": "67878b68be9bc1e7831618e5ccff841e76886783782c7be07c8fbfe5bd62c05e"
+      }
     },
     {
       "sentence": "NetworkX, [dag_longest_path](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.dag.dag_longest_path.html)",
-      "reason": "Unsupported: research.json lists no NetworkX source and no claim rests on it; the critical-path example now finds the longest path from the topological order itself, which claims topological-sort-detects-cycles and cpm-needs-activities-durations-dependencies support."
+      "reason": "Unsupported: research.json lists no NetworkX source and no claim rests on it; the critical-path example now finds the longest path from the topological order itself, which claims topological-sort-detects-cycles and cpm-needs-activities-durations-dependencies support.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: research.json lists no NetworkX source and no claim rests on it; the reference went with the NetworkX example.",
+        "pin": "2e3b48194787d0b27b6c887685c06072ec7f76475ec73702ab11dd7bd932e380"
+      }
     },
     {
       "sentence": "Scaled Agile, [PI Planning](https://framework.scaledagile.com/PI-planning) and [Roadmap](https://framework.scaledagile.com/roadmap)",
-      "reason": "Unsupported in part: research.json's sources hold SAFe's Roadmap article only, and no claim rests on the PI Planning page; the Roadmap reference is kept (claim safe-roadmap-commit-near-forecast-far)."
+      "reason": "Unsupported in part: research.json's sources hold SAFe's Roadmap article only, and no claim rests on the PI Planning page; the Roadmap reference is kept (claim safe-roadmap-commit-near-forecast-far).",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True: research.json's sources hold SAFe's Roadmap article but not the PI Planning page, and no claim rests on PI Planning; the Roadmap reference is kept for claim safe-roadmap-commit-near-forecast-far.",
+        "pin": "74c4ef35a7a8b4673854430410029b05462283136c9726a06a4d29af422476c8"
+      }
     }
   ]
 }
