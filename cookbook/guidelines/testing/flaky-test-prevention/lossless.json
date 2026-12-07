@@ -1,5 +1,5 @@
 {
-  "base": "0005775",
+  "base": "d5563d9128a9b645232fb583634cc7cb4f6362b1",
   "moved": [
     {
       "sentence": "Quarantine them immediately — fix or delete, never ignore.",
@@ -31,7 +31,164 @@
         "note": "The lead-in introduced the seven rules; all seven are kept as rules with their original MUST NOT / SHOULD NOT / MUST levels, scopes (unit tests) and parenthetical remedies.",
         "pin": "a7cb5e7615fe7db406c2d7aa0f3a08f5458be75b698c6427e1e77e3375cdc4f8"
       }
+    },
+    {
+      "sentence": "`must-not-ignore-flaky-tests`: each known flaky test is quarantined, fixed or deleted",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "follows": "must-not-ignore-flaky-tests"
+    },
+    {
+      "sentence": "`must-not-share-mutable-state`: the suite passes with tests run in isolation and with shared mutable state absent",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "follows": "must-not-share-mutable-state"
+    },
+    {
+      "sentence": "`must-not-make-real-network-calls-in-unit-tests`: the unit tests pass with network access disabled",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "follows": "must-not-make-real-network-calls-in-unit-tests"
+    },
+    {
+      "sentence": "`must-not-use-sleep-or-timing-assertions`: No `sleep()` or timing/delay-based assertions in test bodies (deterministic waits, callbacks, or polling used instead);",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "follows": "must-not-use-sleep-or-timing-assertions"
+    },
+    {
+      "sentence": "`must-not-make-real-network-calls-in-unit-tests`: no real network/HTTP calls in unit tests (boundaries faked or stubbed);",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "follows": "must-not-make-real-network-calls-in-unit-tests"
+    },
+    {
+      "sentence": "`must-not-ignore-flaky-tests`: flaky tests left in place and rerun or skipped with nothing done about them",
+      "to": [
+        "look-for"
+      ],
+      "follows": "must-not-ignore-flaky-tests"
+    },
+    {
+      "sentence": "`must-not-share-mutable-state`: module-level, class-level or global state that one test sets and another reads",
+      "to": [
+        "look-for"
+      ],
+      "follows": "must-not-share-mutable-state"
+    },
+    {
+      "sentence": "`must-not-make-real-network-calls-in-unit-tests`: unit tests that open real sockets or call real hosts instead of fakes or stubs",
+      "to": [
+        "look-for"
+      ],
+      "follows": "must-not-make-real-network-calls-in-unit-tests"
+    },
+    {
+      "sentence": "`must-not-share-mutable-state`: Review the test changes for every source of nondeterminism: tests MUST NOT share mutable state (each test arranges its own fixtures — flag class-level, module-level, or global mutable fields reused across tests);",
+      "to": [
+        "look-for",
+        "guard-against-reported-flakiness-causes"
+      ],
+      "follows": "must-not-share-mutable-state"
+    },
+    {
+      "sentence": "`must-not-depend-on-execution-order`: MUST NOT depend on execution order (no test relies on another having run first, no ordering-sensitive shared setup);",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "follows": "must-not-depend-on-execution-order"
+    },
+    {
+      "sentence": "`must-not-make-real-network-calls-in-unit-tests`: unit tests MUST NOT make real network calls (require fakes/stubs/mocks at the boundary);",
+      "to": [
+        "look-for"
+      ],
+      "follows": "must-not-make-real-network-calls-in-unit-tests"
+    },
+    {
+      "sentence": "`must-not-use-sleep-or-timing-assertions`: MUST NOT use `sleep()` or timing-dependent assertions (require deterministic waits, callbacks, or condition polling instead of arbitrary delays);",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "follows": "must-not-use-sleep-or-timing-assertions"
     }
   ],
-  "obsolete": []
+  "obsolete": [],
+  "follows": [
+    {
+      "sentence": "`must-not-use-sleep-or-timing-assertions`: the tests contain no `sleep()` call and no timing-dependent assertion",
+      "follows": "must-not-use-sleep-or-timing-assertions",
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+    },
+    {
+      "sentence": "`must-not-produce-filesystem-side-effects-in-unit-tests`: running the unit tests leaves no file outside temp directories",
+      "follows": "must-not-produce-filesystem-side-effects-in-unit-tests",
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+    },
+    {
+      "sentence": "`must-treat-intermittent-failure-as-p1`: each intermittently failing test has an open P1 bug",
+      "follows": "must-treat-intermittent-failure-as-p1",
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+    },
+    {
+      "sentence": "`must-not-ignore-flaky-tests`: no flaky test is ignored",
+      "follows": "must-not-ignore-flaky-tests",
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+    },
+    {
+      "sentence": "`must-not-share-mutable-state`: no test shares mutable state with another; each arranges its own",
+      "follows": "must-not-share-mutable-state",
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+    },
+    {
+      "sentence": "`must-not-depend-on-execution-order`: no test depends on execution order",
+      "follows": "must-not-depend-on-execution-order",
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+    },
+    {
+      "sentence": "`must-not-make-real-network-calls-in-unit-tests`: no unit test makes a real network call",
+      "follows": "must-not-make-real-network-calls-in-unit-tests",
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+    },
+    {
+      "sentence": "`must-not-use-sleep-or-timing-assertions`: no test uses `sleep()` or a timing-dependent assertion",
+      "follows": "must-not-use-sleep-or-timing-assertions",
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+    },
+    {
+      "sentence": "`must-not-produce-filesystem-side-effects-in-unit-tests`: no unit test leaves a filesystem side effect",
+      "follows": "must-not-produce-filesystem-side-effects-in-unit-tests",
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+    },
+    {
+      "sentence": "`must-treat-intermittent-failure-as-p1`: every intermittently failing test is tracked as a P1 bug",
+      "follows": "must-treat-intermittent-failure-as-p1",
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+    },
+    {
+      "sentence": "`must-not-depend-on-execution-order`: tests that pass only when another test runs first",
+      "follows": "must-not-depend-on-execution-order",
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+    },
+    {
+      "sentence": "`must-not-use-sleep-or-timing-assertions`: `sleep()` calls or assertions on elapsed time in tests",
+      "follows": "must-not-use-sleep-or-timing-assertions",
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+    },
+    {
+      "sentence": "`must-not-produce-filesystem-side-effects-in-unit-tests`: unit tests that write outside a temp directory or leave files after teardown",
+      "follows": "must-not-produce-filesystem-side-effects-in-unit-tests",
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+    },
+    {
+      "sentence": "`must-treat-intermittent-failure-as-p1`: an intermittently failing test with no P1 bug filed for it",
+      "follows": "must-treat-intermittent-failure-as-p1",
+      "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+    }
+  ]
 }

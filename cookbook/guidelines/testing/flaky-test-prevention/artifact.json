@@ -12,20 +12,53 @@
     "author": "Mike Fullerton",
     "copyright": "2026 Mike Fullerton",
     "license": "MIT",
-    "summary": "Flaky tests destroy confidence. Quarantine them immediately — fix or delete, never ignore.",
-    "platforms": [
-      "typescript",
-      "web"
-    ],
+    "summary": "Prevent flaky tests: isolate them, control time, order and randomness, keep unit tests off network and disk, and repeat new tests before merge.",
+    "platforms": [],
     "tags": [
       "flaky-test-prevention",
-      "testing"
+      "testing",
+      "flaky",
+      "determinism",
+      "test-isolation",
+      "ci"
     ],
     "depends-on": [],
-    "related": [],
+    "related": [
+      "e5af9ba5-f484-40c3-9738-470090f5241c",
+      "4f5fe9ef-1bf8-4354-92c7-92d9e28673b8",
+      "4825088c-7d3a-4ef3-8c1b-c5b70b88da0d"
+    ],
     "references": [
       "https://martinfowler.com/articles/nonDeterminism.html",
-      "https://testing.googleblog.com/"
+      "https://testing.googleblog.com/",
+      "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html",
+      "https://testing.googleblog.com/2017/04/where-do-our-flaky-tests-come-from.html",
+      "https://abseil.io/resources/swe-book/html/ch11.html",
+      "https://huang.isis.vanderbilt.edu/cs8395/paper/flakytest.pdf",
+      "https://par.nsf.gov/servlets/purl/10101224",
+      "https://arxiv.org/abs/2101.09077",
+      "https://arxiv.org/abs/1907.01466",
+      "https://www.microsoft.com/en-us/research/publication/root-causing-flaky-tests-in-a-large-scale-industrial-setting/",
+      "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices",
+      "https://docs.pytest.org/en/stable/explanation/flaky.html",
+      "https://docs.pytest.org/en/stable/how-to/tmp_path.html",
+      "https://pypi.org/project/pytest-randomly/",
+      "https://docs.python.org/3/library/random.html",
+      "https://docs.junit.org/current/writing-tests/test-execution-order.html",
+      "https://docs.junit.org/current/writing-tests/parallel-execution.html",
+      "https://docs.junit.org/current/writing-tests/built-in-extensions.html",
+      "https://docs.junit.org/current/writing-tests/repeated-tests.html",
+      "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html",
+      "https://jestjs.io/docs/timer-mocks",
+      "https://vitest.dev/guide/mocking/timers",
+      "https://go.dev/blog/synctest",
+      "https://go.dev/doc/articles/race_detector",
+      "https://pkg.go.dev/cmd/go/internal/test",
+      "https://bazel.build/reference/be/common-definitions",
+      "https://bazel.build/docs/user-manual",
+      "https://developer.android.com/training/testing/instrumented-tests/stability",
+      "https://developer.android.com/training/testing/espresso/idling-resource",
+      "https://developer.apple.com/videos/play/wwdc2021/10296/"
     ],
     "approved-by": "approve-artifact v2.0.0",
     "approved-date": "2026-11-19",
@@ -34,13 +67,18 @@
       "pre-pr"
     ]
   },
-  "synced": "0aa7f8c129a47a63",
+  "rule_aliases": {"must-not-depend-on-execution-order": "order-independent-tests", "must-not-ignore-flaky-tests": "do-not-ignore-flaky-tests", "must-not-make-real-network-calls-in-unit-tests": "no-real-network-in-unit-tests", "must-not-produce-filesystem-side-effects-in-unit-tests": "no-filesystem-side-effects-in-unit-tests", "must-not-share-mutable-state": "no-shared-mutable-state", "must-not-use-sleep-or-timing-assertions": "no-sleep-or-timing-assertions", "must-treat-intermittent-failure-as-p1": "fix-flaky-tests-at-team-priority"},
+  "synced": "e2489ee83a668a56",
   "parts": [
     {"part": "intro"},
     {"part": "rules", "heading": "Rules", "role": "rules"},
+    {"part": "slots", "heading": "Slots", "role": "slots"},
+    {"part": "preventing-flaky-tests", "heading": "Preventing flaky tests", "role": "how-to"},
+    {"part": "examples", "heading": "Examples", "role": "examples"},
     {"part": "look-for", "heading": "What a reviewer looks for", "role": "review-focus"},
     {"part": "a-complete-review-must-establish", "heading": "A complete review must establish", "role": "review-bar"},
     {"part": "a-build-must-establish", "heading": "A build must establish", "role": "build-bar"},
+    {"part": "rationale", "heading": "Rationale", "role": "rationale"},
     {"part": "references", "heading": "References", "role": "references"},
     {"part": "history", "heading": "Change History"}
   ]
