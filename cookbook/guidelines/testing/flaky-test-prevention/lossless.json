@@ -189,6 +189,11 @@
       "sentence": "`must-treat-intermittent-failure-as-p1`: an intermittently failing test with no P1 bug filed for it",
       "follows": "must-treat-intermittent-failure-as-p1",
       "reason": "A restatement of the rule's own requirement as a bar line; it says nothing beyond the rule, which the routing replaced or returned as a slot."
+    },
+    {
+      "sentence": "`must-not-depend-on-execution-order`: the suite passes when run in a random or reversed order",
+      "follows": "must-not-depend-on-execution-order",
+      "reason": "A restatement of the rule's own requirement as a build-bar line; it says nothing beyond the rule, which the routing replaced (merged into guard-against-reported-flakiness-causes, its requirement linked to properties-of-good-tests)."
     }
   ]
 }

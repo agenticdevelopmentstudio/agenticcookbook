@@ -222,3 +222,12 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
 ## From properties-of-good-tests's review
 
 - R1.6: Sibling `adc.guideline.testing.flaky-test-prevention` (05d00147-5c49-42d8-bdbd-cf8fd7dc2379); criterion 7, for the orchestrator to route there. The area plan and that guideline's own intro home isolation and execution order here, in properties-of-good-tests. Even so, the sibling keeps full rules for the same practices. Its `no-shared-mutable-state` and `order-independent-tests` (SHOULD NOT) duplicate this topic's `should-be-isolated` (SHOULD). Its `run-tests-in-random-order` ("A suite SHOULD be run in a random order, with the seed reported or set") conflicts in strength with this topic's `check-order-independence-with-shuffled-runs` (MAY) and `reproduce-shuffled-runs-from-seed` (MAY). Following the sibling's SHOULD departs from this guideline's MAY on the same practice. Fix, in the sibling: link these rules to properties-of-good-tests instead of restating them. If the sibling's research is to keep a random-order rule, it merges with this topic's at the lower strength (MAY), per the merge rule.
+
+## Lost sentences in the draft before round 2
+
+Each sentence below was in the topic at the base and is in the draft nowhere, and lossless.json accounts for none of them. Account for every one before the draft goes to review: carry it into a rule or part, or record it in lossless.json (a `moved` or `follows` entry, or, for a deliberate drop, a `dropped` entry whose reason names its evidence).
+
+When carrying a lost sentence into a rule, every word added to the rule must be covered by a claim the rule cites (add the claim to its citations, at the strength the claims allow); a lost sentence no cited claim can cover is a `dropped` entry whose reason names the claims that refute it or leave it unsupported, never added uncovered.
+
+- "**must-not-share-mutable-state**: Tests MUST NOT share mutable state (each test arranges its own)"
+- "**must-not-depend-on-execution-order**: Tests MUST NOT depend on execution order"

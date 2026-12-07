@@ -1,9 +1,7 @@
 
-- `guard-against-reported-flakiness-causes`: the new and changed tests hold no unguarded asynchronous wait, race, shared state, order dependency, leaked resource, real network call, system-clock read or unseeded random value
+- `guard-against-reported-flakiness-causes`: the new and changed tests hold no unguarded asynchronous wait, race, shared state, order dependency, leaked resource, real network call, system-clock read or unseeded random value, and the suite passes with tests run in isolation and with shared mutable state absent
 - `flaky-tests-destroy-confidence`: the suite's flaky rate is measured and below the level the team acts on, or a note says why not
-- `no-shared-mutable-state`: the suite passes with each test run in isolation and with the tests run in parallel
-- `order-independent-tests`: the suite passes when run in a random or reversed order
-- `run-tests-in-random-order`: the suite's runner randomises test order and reports or takes the seed
+- `run-tests-in-random-order`: where the suite's runner randomises test order, it reports or takes the seed
 - `no-real-network-in-unit-tests`: the unit tests pass with external network access blocked
 - `no-filesystem-side-effects-in-unit-tests`: running the unit tests leaves no file outside the temporary directories the framework provides
 - `should-not-rely-on-system-clock`: time-dependent code under test takes time as an injected dependency, or a note says why not

@@ -10,8 +10,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "verdict-states-confidence-and-its-basis and its review-bar line still require each verdict to state its confidence, its basis and its gaps, at SHOULD.",
-        "pin": "3c7f333b5b35036fb0e9dc07d0b8b193ca238a64a3b6ea3cb2db7200da6c69dd"
+        "note": "verdict-states-confidence-and-its-basis and its build line still require each verdict to state its confidence, its basis and its gaps, at SHOULD, and add that an uncertain verdict names the missing evidence.",
+        "pin": "6e0b630d8fbb05aa3dd45160e6d6fef79151144b5a1eef4bfad5171ef0023dc4"
       }
     },
     {
@@ -46,8 +46,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The intro keeps gathering evidence before any fix and exactly one disposition from a fixed set covering all five classes named (it adds a bug in the test).",
-        "pin": "ac66f34f87fa5b9a2180c99fa3a93e2571393aa976fc8ad4af313804f8905f07"
+        "note": "The intro keeps gathering the evidence before any fix and exactly one disposition from a fixed set covering all five named classes (it adds a bug in the test).",
+        "pin": "59c1c4c3d101267a9832eb744304483695bdb539df33b0a2557bdd36ad3d0aac"
       }
     },
     {
@@ -57,9 +57,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The rationale keeps that a flake is defined by same-code history across runners, but drops Firebase Test Lab from the systems named; no rule or part of this artifact carries Firebase Test Lab as a source defining a flake by same-code history.",
-        "pin": "775992109865866445272eac6af32f2eed873a95d8f4a6cb6dbd20801d03e8a6"
+        "verdict": "pass",
+        "note": "The rationale keeps that a flake is defined by its history on unchanged code in every runner and CI system read, and names Playwright, Maven Surefire, Azure DevOps, CircleCI and Firebase Test Lab among them.",
+        "pin": "51dcbaf7918a2a796414967928baf75783655b5d39d4c95abc12e240c1432488"
       }
     },
     {
@@ -69,9 +69,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "References keep Playwright's Retries and Trace viewer, but the Annotations page (https://playwright.dev/docs/test-annotations) is gone; no part of this artifact carries it.",
-        "pin": "45b05a18fee23eb1901abe5a4b39d08b6c9c03b8187367d4cd294dc102607cfd"
+        "verdict": "pass",
+        "note": "References keep Playwright's Retries, Trace viewer (at its trace-viewer-intro page) and Annotations pages, adding Setting up CI.",
+        "pin": "57185528695c1079156ec470a14d278450ac6b59e00ed3735adfa461ecfd2a14"
       }
     },
     {
@@ -83,7 +83,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "References keep Azure DevOps' Manage flaky tests at the same page, without only the ?view query parameter.",
-        "pin": "0f67fd756636e276df0fe967d31f63ce3cd80149e410be01a087780276865080"
+        "pin": "afcfa7856a39bcc8c3de7416c5cffdcf9494c8ee4dbc6b0c9fbeea4562f1a164"
       }
     },
     {
@@ -93,9 +93,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "References keep the sheriffed-intermittents page and the Intermittent_bugs wiki page, but the wiki's Sheriffing/How_To/Treeherder page is gone; no part of this artifact carries it.",
-        "pin": "6944034301dc9ab25312df900a0dcc5fd88f317d37a1dd1eacf57ce58e817592"
+        "verdict": "pass",
+        "note": "References keep all three Mozilla sheriffing pages, the sheriffed-intermittents page and both wiki pages, and add the Treeherder try page.",
+        "pin": "76a48a3b3221f33377ae60fde31648082775d6dbe655d6cfb4cdb7b803d025a5"
       }
     },
     {
@@ -107,7 +107,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "References keep ODNI's ICD 203 Analytic Standards, the same document at dni.gov rather than archive.dni.gov.",
-        "pin": "3728908d9b18ce98ac82f27f0f541e93c45365b5f891006c76d7cfa0fe1f2838"
+        "pin": "8fbddf736f699655e9a4ac2679979e9d763d1bcc2e604e2fa2f92377187bac4b"
       }
     },
     {
@@ -130,7 +130,7 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
-        "note": "flake-cites-same-code-history keeps the MUST and the same-code history, but loses the alternative basis of a race visible in the error; no rule or part carries it (record-flake-cause-category's concurrency category is a MAY label, not a basis).",
+        "note": "flake-cites-same-code-history keeps the MUST, the same-code history and its examples and that seeming intermittent is not a flake verdict, but loses a race visible in the error as an alternative basis; no rule or part carries it (the how-to's Flake line says a race does not stand in for that history, and record-flake-cause-category's concurrency is a MAY label, not a basis).",
         "pin": "721427bf46def7465a0d8813981746b7331d9be2059cc3bc1fc0adcc4343d674"
       }
     },
@@ -276,8 +276,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
-        "note": "The review focus loses that evidence states where it was observed (only bug-names-observed-misbehavior keeps it, for product bugs), that log lines are copied in (no rule requires it; gather-failure-artifacts-before-classifying only gathers them and examples.md only shows it informatively), and that a visible race supports a flake (no rule or part carries it).",
-        "pin": "328d2e2d365f38e30d99d5c1ae66ffc58bfdc351408b49b46e00819836da5697"
+        "note": "what-a-reviewer-looks-for keeps the evidence, product-bug, environment (as a check outside the test) and stale-test checks, and the prior quote of spec-rot-names-new-assertion carries naming the new assertion, but the flake check loses a visible race as an alternative basis; no rule or part carries it (the reviewer part now says a flake must not rest on a race alone).",
+        "pin": "324ac3db5d067b00bade6c5d63918d6136bae1d0e6da295823ec5ad28729a2bb"
       }
     },
     {
@@ -289,8 +289,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The review focus keeps the gathering, same-revision rerun in the failing environment, retry, introducing-change and named-triager checks, and the prior quote carries that triage changed nothing outside its disposition.",
-        "pin": "62822d98990063610c5509999ba6488ba09b2d4a7f374b2bf06ebff9b5cc3031"
+        "note": "what-a-reviewer-looks-for keeps the evidence, same-revision rerun in the failing environment, pass-on-retry, introducing-change and named-triager checks, and the prior quote of triage-changes-nothing carries that the triage changed nothing outside its disposition.",
+        "pin": "14577734b940798da672cb2eb45afe341ec9b893cd7a1041920d437f4b00587d"
       }
     },
     {
@@ -302,8 +302,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
-        "note": "flake-cites-same-code-history and its review-bar line keep same-code history, but lose the race in the error as an alternative basis; no rule or part carries it.",
-        "pin": "ff258fe4bf896b0d719063f624f48c608eb0d0a2fab343aff12e9790aeec4ff9"
+        "note": "flake-cites-same-code-history and its build line keep that each flake verdict cites outcome history on unchanged code, but lose a race in the error as an alternative basis; no rule or part carries it as a basis (the how-to's Flake line now says a visible race does not stand in for that history).",
+        "pin": "a9923e34adfe7334a20452ae219daa509f0561b0d82df275d5b1557cffc290ab"
       }
     },
     {
@@ -314,8 +314,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "fail",
-        "note": "The how-to's Flake line keeps that the outcome differs on unchanged code and to cite that history, but loses citing the race; no rule or part carries it.",
-        "pin": "899f4caa50d869b11dc6f8dfeed301030b4a40a0b1cbe07f1e3fca87e20dfd60"
+        "note": "The how-to's Flake line keeps that the outcome differs on unchanged code and to cite that history, but loses citing the race as an alternative basis; no rule or part carries it (the line now says a visible race does not stand in for that history).",
+        "pin": "659656b56fd4da7b3ac73d3005cb1997843e8602cbe67f1fc4c3109feffec686"
       }
     },
     {
@@ -326,8 +326,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The review focus keeps the uncertain verdict naming missing evidence, the basis and gaps of confidence, and confidence within the scale at a level whose evidence requirement the verdict meets.",
-        "pin": "ddf59c4d911189e79fe1d34f60b23952a261069d2120543478fef3d82e17ba20"
+        "note": "what-a-reviewer-looks-for keeps that an uncertain verdict names the missing evidence, that confidence stays within the team's scale at a level whose evidence requirement is met (the top values' requirement), and that the verdict states the basis and gaps of its confidence.",
+        "pin": "0d4c6b08ebdacfbc76e3a8d4e57a466d7cac8f7ec060ee6871ee8406478eeae1"
       }
     },
     {
@@ -337,9 +337,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "It says more than the prior quote, which never defines spec-rot as the stale-test disposition or the spec as the failed test; stale-test-distinguished-by-intended-behavior-change and the how-to's Stale test line carry the stale-test disposition, and nothing carries spec as the failed test.",
-        "pin": "95376b00eb07a75426e818d87f660be2876e81696a8d5c5477c644eb30fd1f75"
+        "verdict": "pass",
+        "note": "The how-to's Stale test line keeps that a spec-rot verdict is the stale-test disposition and that the spec is the failed test.",
+        "pin": "faeb6e9c42e78b21c0c1d3bbabe863da4f1a77b48effd14ee66f3ee4b0267425"
       }
     },
     {
@@ -349,9 +349,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "It says more than the prior quote, which requires the new assertion, while this reports that no source requires it and that the disposition's name is open; the rationale's research notes and disposition-from-fixed-set carry the latter in part, and no part says the name is open.",
-        "pin": "8eff181d22ea0b8432ffdc2559a3f67caf6925793fb9d021d2aa60f9f3b6d05d"
+        "verdict": "pass",
+        "note": "The rationale keeps, word for word, that no source requires a stale-test verdict to carry the new assertion and that the name of that disposition is open.",
+        "pin": "8aab0c4f4f36186c862ad9546e94a4c69de1c9345f4ddab4dc3bc1513f82a14e"
       }
     },
     {
@@ -362,9 +362,9 @@
       ],
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "It says more than the prior quote: that published triage acts on the verdict by filing bugs, disabling tests and reverting culprits, the opposite of the prior; disposition-decides-the-action and revert-the-culprit-first carry filing bugs and reverting, while disabling tests is carried by no rule or part.",
-        "pin": "00a3c8a29bb19e0f6f0a29c48281b82f94fb59e2b37388b7f97a6135f85979b7"
+        "verdict": "pass",
+        "note": "The rationale keeps that in published triage the triager acts on the verdict by filing bugs, disabling tests and reverting culprits, and settles the open question it raised (triage does change things), which disposition-decides-the-action states as a rule; nothing is weakened.",
+        "pin": "11cfd97bce1e6081e0f1ea85038c1f1cdc6d5c5477ba9f3ab2f4f3f6fa4c811b"
       }
     }
   ],
@@ -520,8 +520,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: the verdicts mark those MUST rules contradicted at MUST (supported at SHOULD) or replaced, spec-rot-names-new-assertion unsupported and high-confidence a slot, and the review bar's MUST line names the one MUST rule left.",
-        "pin": "810c11388ec6e882fc2d3f535a2236a2ce6cef2c3d94af2c0eced9134345cf54"
+        "note": "True: the research verdicts mark those MUST rules contradicted (supported at SHOULD) or replaced, spec-rot-names-new-assertion unsupported and high-confidence a slot, and the review bar's MUST line names the one MUST rule left, flake-cites-same-code-history.",
+        "pin": "6078949a850454e45468f2f99251b7566c9b76785295f51ed3658afdb7b68a4a"
       }
     },
     {
@@ -530,8 +530,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: it describes the guideline's own process, the glossary for rules kept as the owner's text, not a practice.",
-        "pin": "afc08a6637bdd70e7c57580f1e0270c3ca9a01fd56aa358f0301ee98980da993"
+        "note": "True: it describes the guideline's own process, the terms used by the rules kept as the owner's text, not a practice.",
+        "pin": "03e3bdb1eae88fa6020b6d45cab19ba541bc411695c68aea8c71aaede7f6c7fa"
       }
     },
     {
@@ -541,7 +541,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: Labuschagne et al. is in no claim and not among research.json's sources; the figures are statistics no rule rests on.",
-        "pin": "a6721ffe9112dd1a19685e1c74080fd29c4448310d60b60bcec987c142faa129"
+        "pin": "f1d7eb6d0e99e08fc8b378fa9c0b17f118f688fbc98e9a9adb6face24d5df3a2"
       }
     },
     {
@@ -551,7 +551,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no Luo et al. claim reports the 4.56% TAP figure, and the sentence itself says it shows nothing a rule needs.",
-        "pin": "d2ae59c8aeb916c225c06a153328586bba3aac7c12bdd865988ddb57d697bf6b"
+        "pin": "f8a5395677b828a0b1452bc1154df08c6640039ed9446b4912db7e830e8ae213"
       }
     },
     {
@@ -560,8 +560,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: the rationale carries the Mozilla and ICD 203 parts from the named claims; no claim covers Chromium/Mozilla copying log lines or Software Engineering at Google.",
-        "pin": "507567801328b105b34a17a302c16a209ff4514db76e7907ee55eec4d793a27c"
+        "note": "True: the rationale carries the Mozilla and ICD 203 parts from the named claims; no claim covers Chromium and Mozilla copying log lines or Software Engineering at Google, and copying log lines and actual-versus-expected stay in evidence-states-what-was-observed and bug-names-observed-misbehavior.",
+        "pin": "b5726e3c852b49159852d86683d439a7c5e7184f933091575208f53faf05e427"
       }
     },
     {
@@ -570,8 +570,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: Wheeler's review of Agans is in no claim and not among research.json's sources.",
-        "pin": "ea0be5eafdbcad04ae3dc1062696de7e1701a6a158977a66bbe9214af7ce08b2"
+        "note": "True: Wheeler's review of Agans is in no claim and not among research.json's sources; reproducing and gathering evidence before fixing stay in reproduce-in-the-failing-environment and gather-failure-artifacts-before-classifying.",
+        "pin": "b6255f94e3e95768930478f3347c986f1c2211b2ad2911a13456288bfead8a14"
       }
     },
     {
@@ -580,8 +580,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: the rationale carries the one-way rerun reading from ev-parry-rerun-may-not-expose and uncertainty from the GitLab and Meta claims, and no claim attributes the reading to Luo et al. or names Treeherder's value.",
-        "pin": "f145e9d3c56dc1e410b5bd8b16136f646c8a13da117724a274a58553ef662130"
+        "note": "True: the rationale carries the one-way rerun reading from ev-parry-rerun-may-not-expose and uncertainty from the GitLab and Meta claims, the how-to keeps Datadog's Unknown, and no claim attributes the reading to Luo et al. or names Treeherder's value.",
+        "pin": "62c7337643b227764f7a769c4ea4a40e1e7312289947a82ccec1feb8025002fe"
       }
     },
     {
@@ -590,8 +590,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: the rationale carries the practice from the named claims, and no claim reports Luo's 24%/94% figures or that rerunning only delays the root cause.",
-        "pin": "c1a45e4e3b4597f09b38fd939f12886296f8d5e95bb3c2e9aa5432740e442777"
+        "note": "True: the rationale carries the practice from the named claims, and pass-on-retry-does-not-clear-a-bug rests on ev-luo-hide-real-bugs for ignored failures; no claim reports Luo's 24%/94% figures or that rerunning only delays the root cause.",
+        "pin": "339c21a9c67600ad4de73ce9ab919d0deecbd52b39525f023a557afc92d5715b"
       }
     },
     {
@@ -601,7 +601,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim reports Gruber et al.'s figure or the infrastructure cause; larger tests being flakier stays in the rationale from ev-google-2017-size-rates.",
-        "pin": "4031115867e66f52a735b7980b3213f0394f2b36c927e9fe007ff807f1fe8510"
+        "pin": "5c2400a972ecf85e32528a33430bbac14817917ded7610bec613b98787db9628"
       }
     },
     {
@@ -610,8 +610,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: Jest's guide is not in research.json; telling a stale test by intent stays in the rationale and stale-test-distinguished-by-intended-behavior-change.",
-        "pin": "d952c5b6ac72b86cd661d428a9177507f115a6e2dbca128c994f8197b73944a9"
+        "note": "True: Jest's guide is not among research.json's sources; telling a stale test by intent stays in the rationale and stale-test-distinguished-by-intended-behavior-change.",
+        "pin": "87a536d6efaa2db32e79711c1b3a2768e2d5df4c55b98a2228a9f14a444c047e"
       }
     },
     {
@@ -620,8 +620,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: it describes the guideline's own process (prior rules kept as the owner's text, open questions), not a practice.",
-        "pin": "b6e71360777bbf2495074f5d0f5d4a6d27aa24066b9689c98ed93a1bcf4c28e0"
+        "note": "True: it describes the guideline's own process (prior rules kept as the owner's text, questions left to the owner), not a practice.",
+        "pin": "75fa440f26a1e90f40cca87c3beac94e03b4358d8e5d7fa3a68bc8f50a7a5732"
       }
     },
     {
@@ -631,7 +631,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: it reports the research's finding on the prior environment rule, now replaced, and Gruber et al. are in no claim.",
-        "pin": "814df009f55461e6650e99214e154683818f54f541a066553ef8eaeebc6b489e"
+        "pin": "8f4f1e9c92e37c904f6b588cbc437ce381cba83f6df3e514a207262bcee4616c"
       }
     },
     {
@@ -641,7 +641,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: it is a question left to the owner, the guideline's own process, not a practice.",
-        "pin": "6f6036beea7ccf0b24f2cc024b21668b8520f2e2d20b7ae9f0c88d3b5cd54b75"
+        "pin": "cca05cf823c99a1219b745b356e12d6086d32530cfc42ac5687c36df41dd114d"
       }
     },
     {
@@ -651,7 +651,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: pytest-rerunfailures is not among research.json's sources and no claim cites it.",
-        "pin": "0c45b88e31d88860a3259d925a0bc9787f10e9938a1a4c71354d04a8bb05550e"
+        "pin": "e397a311ee76aa15c44ca60ef188122cd0454deec57d8d5e71476e83752b9722"
       }
     },
     {
@@ -661,7 +661,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the Gradle test-retry plugin is not among research.json's sources and no claim cites it.",
-        "pin": "a4d8ca677a00287d0a8304a29aed51e8dbff7b9d6a8b2be0dfebfbae1fb2edad"
+        "pin": "625bb186a18809b5449a7cfe1de47929e1ffeb070e6c90eb3d578e524899d420"
       }
     },
     {
@@ -671,7 +671,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: that Apple page is not among research.json's sources (the research read WWDC21 instead) and no claim cites it.",
-        "pin": "e7f9f1436073a588075d3622d9fffe2a4dfa9e016cf247677845e0ef99a40aaf"
+        "pin": "d90540c8472c77c55d4d30b046ca296935916ba67b5d9f3ec29debfccd9ac4a7"
       }
     },
     {
@@ -681,7 +681,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: only Troubleshooting is a research source and the references keep it; OutcomeSummary and Analyzing results are not in research.json.",
-        "pin": "5682c142c117d65fda2a863b06132d13edcdce2ccdc4f0df8f0ca75c670cc412"
+        "pin": "5c0b728459e40feba8f14681b750241fd5dcf991cf53c7ac03e427fb834d227b"
       }
     },
     {
@@ -691,7 +691,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: GitLab's Unit test reports page is not among research.json's sources and no claim cites it.",
-        "pin": "4124eaa2e17b127efa1d3766b52d7e2b708a42f8fe9c770468188a421fa77eaa"
+        "pin": "d409a1077db48bc646ce411972d79d5b0d4dc15ae013e44fbad1a00c7cc1edd2"
       }
     },
     {
@@ -701,7 +701,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: Buildkite's Test Engine page is not among research.json's sources (only the changelog is) and no claim cites it.",
-        "pin": "d6a89e2b88a630c67a394aec2c3cd06eb5a1c802d48eee95de55da52a2ddaedf"
+        "pin": "19be05b3aacbfca5401a188016ec4e8888ba5217f7492753ab3a96426d6a7e60"
       }
     },
     {
@@ -711,7 +711,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: Jest's Snapshot testing page is not among research.json's sources and no claim cites it.",
-        "pin": "238af9238339bb0c8479c35a795e12166c59cc2e55535f4ee14c4e175137fc33"
+        "pin": "380ebec401882df611bfdc6e4449e0febe33d11a580874d7f5d12ec91a19b4c3"
       }
     },
     {
@@ -721,7 +721,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: Treeherder's classification fixture is not among research.json's sources and no claim cites it.",
-        "pin": "538917c2ae0b0eedf3fdc68aefa43a4a09aabd67ddc88d324775565c562acaf2"
+        "pin": "bce435d52ae445b72ab14bb91dbbb0e8bc2082998a018052ac6b5704f1368e93"
       }
     },
     {
@@ -731,7 +731,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: neither Chromium page is among research.json's sources and no claim cites them.",
-        "pin": "d36821be3e564afd5683d893bfaf6a60a25cfbf01bf01cfe4bc8cf3452cedc4b"
+        "pin": "015f2a17b6f17fa058363d4ca340747a01378d241720413150b37aa256242560"
       }
     },
     {
@@ -741,7 +741,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: research.json reads Luo et al. at the huang.isis.vanderbilt.edu copy, which the references now give.",
-        "pin": "72de3ab1c12b4fc304485f4fa9efee423a2de7f379729bba55f9cabd18b098d1"
+        "pin": "18e5df1c4f3f8bd9655641ea6dbd7f89071af568670ad6ab5b229e61dc572922"
       }
     },
     {
@@ -751,7 +751,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: Labuschagne et al. is not among research.json's sources and no claim cites it.",
-        "pin": "ab053c42a3e5456d74fd781792f66d481d87a2daf46c44bca441caa675e81455"
+        "pin": "8181d0cf7f8208e1bb3ee89598687df5f19c65ffe91592dda9d15d20bb4c53b6"
       }
     },
     {
@@ -761,7 +761,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: research.json reads Parry et al. at o-parry.github.io, which the references now give.",
-        "pin": "8f32f0b894bd7a9a7230e88ebf1439e901350627a2d01f2e2c1b8f052f9f0798"
+        "pin": "fd4a06a54cf20fe6bab537d5cd7fb65c54756491b9bc3ff136ce924d53644806"
       }
     },
     {
@@ -771,7 +771,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: Software Engineering at Google is not among research.json's sources and no claim cites it.",
-        "pin": "f2a680e7b367005b24e9130d2b4c5b90df3d465f2e28613bfe81fa103a7133d4"
+        "pin": "8a432e8c0eab6e74220feab747572170a6691d960de214c862dde2a0fa133b35"
       }
     },
     {
@@ -781,7 +781,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the fragment belongs to the Wheeler reference, which is not among research.json's sources.",
-        "pin": "c80dfb5dad95abe80a4a641c7b7626d781bd8188a83d5157b21dba88b5fc043e"
+        "pin": "6a58f32abb180a8871e789f9ffdd4282bf823df3378e07e981082785b05310c3"
       }
     },
     {
@@ -791,7 +791,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: Wheeler's review is not among research.json's sources and no claim cites it.",
-        "pin": "179aebcea46690db285b715e49360bca850cc024bfaa0120581b2fa828e76366"
+        "pin": "9e77198d8ec931941c4945798d6b657af435e48154035ea3ef6cac32cec65b13"
       }
     },
     {
@@ -801,7 +801,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the Mozilla part stays in the how-to from bp-firefox-sheriffs-triage-owner; no claim covers Chromium's gardener or Buildkite notifying a team, and culprit-finding stays in find-the-change-that-introduced-the-failure.",
-        "pin": "e8d2d822810b39121ab48fa16eb047e44a95a0fdd1b405fec3af13f3c618b992"
+        "pin": "1f051478a3cbcc6f8fbd6375ef66eefe1523879f04bba1f98556bfebb08661a4"
       }
     },
     {
@@ -810,8 +810,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim says to copy rather than link logs or that logs are deleted; gathering log lines stays in gather-failure-artifacts-before-classifying.",
-        "pin": "f53d2872531229a721e07f721a551d6661541ea3f888d844937762dd7d35953f"
+        "note": "True: no claim says to copy rather than link logs or that logs are deleted; copying the relevant log lines in stays in evidence-states-what-was-observed and gathering them in gather-failure-artifacts-before-classifying.",
+        "pin": "919cfa8f3376e756b2ec07b1df3eec93871cdbef94afb292898a0e12c7d6c07a"
       }
     },
     {
@@ -821,7 +821,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: ks-playwright-trace-first-retry names log, source, network, errors and console, carried in the how-to; no claim names locators, DOM snapshots or a screencast.",
-        "pin": "f928cca557907433c2b787a246f7832e33367ce7c920c67ebfec09e96d9bf0fb"
+        "pin": "599f9b505d0d47a431ee92c71315074e89ca71cee0dc4a765daef85e59361bc1"
       }
     },
     {
@@ -831,7 +831,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim covers Xcode's test report or Insights; the Apple claims cover repetition only.",
-        "pin": "3b65a47871db3aeabd58f019a990c856e7db861a0673badce018af0d6bd3693b"
+        "pin": "c385913a04682607b1e12f751c7c72a466ab97a1c6e977e22f9123c819356d9b"
       }
     },
     {
@@ -841,7 +841,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: no claim covers Firebase's per-test report page; its claims cover outcomes and retries.",
-        "pin": "f7509d366eb5efdc7637168e5e5b0830a8e268f7f0ca05447c8ad5e3b8d3096f"
+        "pin": "847a125f97cf7cbfba0cdc138f6be40c516f4ee8bcd1cf432289a335cef40f49"
       }
     },
     {
@@ -851,7 +851,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the frequency and screenshot reading stays in the how-to from the named GitLab claims; no claim names the 14-day default-branch window or newly-failed-against-target tests.",
-        "pin": "768dbbe266f2f3a62128c6f8ed73b691147cfee8439d11a0c985a2d541364409"
+        "pin": "c89130dee7b85fee3eb44d458760442576e8765cbc7c2f04394226ac7cd853b2"
       }
     },
     {
@@ -859,9 +859,9 @@
       "reason": "Its supported parts are carried in the how-to's step 3: Xcode's three repetition modes, until the first failure, until the first pass or a fixed number of times (pg-apple-retry-on-failure), and Surefire's rerunFailingTestsCount counting a test that passes on a rerun as flaky (ks-surefire-rerun-flaky); no research claim covers pytest-rerunfailures or Gradle's test-retry plugin and research.json names neither among its sources, so those parts are unsupported and no rule rests on them.",
       "judged": {
         "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The reason accounts for Xcode's retry mode, Surefire, pytest-rerunfailures and Gradle, but names no evidence for dropping Xcode's repeat-until-first-failure and fixed-count modes, which pg-apple-retry-on-failure's three repetition modes touch; no rule or part carries them.",
-        "pin": "1c7ab7ff8ff689f927c627087ba106b06115433f4cce8d0cda999290de080362"
+        "verdict": "pass",
+        "note": "True: the how-to's step 3 now keeps Xcode's three repetition modes and Surefire's rerun counting a passing rerun as flaky; pytest-rerunfailures and Gradle's plugin are in no claim and not among research.json's sources.",
+        "pin": "f8831db9476a7417a03faacd3f2167ca32925d5ac3078303341d0ed38f58935b"
       }
     },
     {
@@ -871,7 +871,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the Firebase part stays in the how-to from pg-firebase-inconclusive-infra; no claim covers Gradle's test-retry plugin.",
-        "pin": "8d401094a4348987dbd88a13e30041fcea39d7943d4ec2411972b4f5166ff43b"
+        "pin": "2d79c3045eafe5b8c34b467d2cd89b62975a73d5ed572fe4e8953fd3dfe076c1"
       }
     },
     {
@@ -880,8 +880,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: it rests on Jest's guide, which is not in research.json, and no claim supports it.",
-        "pin": "e02ab7f44aae16f51327cb2f79f7b404ba23ce8407bee38d11fba2c33ba1ae2e"
+        "note": "True: it rests on Jest's guide, which is not among research.json's sources, and no claim supports it.",
+        "pin": "e6b79ff8a5b9af24fce680297a7999b435be51cf9a230b60dc589515d9cef30a"
       }
     },
     {
@@ -891,7 +891,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: marking a known failure expected with a reason stays in the how-to and known-failure-marked-expected-with-reason; no claim covers xfail's raises parameter.",
-        "pin": "aa76f8a3ef7ae0754c36891a3c24aef7d891312f1d0a1fe9f1eb3590ac8c115f"
+        "pin": "d0792f383913c7c33e9f8936af55dd464c60b21d28e868e23ec9e9d5e4323b8b"
       }
     },
     {
@@ -900,8 +900,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim covers Playwright's test.fail annotation.",
-        "pin": "b3ce0226772ca6ea9d1f67dd728299d5bf3eba4ab18242327e42bb4e59ba9b75"
+        "note": "True: no Playwright claim covers test.fail; they cover retries, traces, CI artifacts and the flaky status.",
+        "pin": "7b35090d1ae19d6a3dde7ecedba6071e4decaf51ae58320ae3141d64c841a3d3"
       }
     },
     {
@@ -910,8 +910,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim names Treeherder's values or job pinning; one value per failure stays in every-failure-gets-one-disposition.",
-        "pin": "759163e12e750ebb90fe90f1dcefd3ee0b48f17f9f66b00d4f3fed1ff5784a4e"
+        "note": "True: no claim names Treeherder's classification values or job pinning; bp-firefox-new-failures-all says only that every new failure is classified, carried in the rationale.",
+        "pin": "cdad4ba71d77be5f0bbdf52d93fa1c43c5000e224018419d5b50ebf10d598b7a"
       }
     },
     {
@@ -920,8 +920,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: ev-meta-all-tests-flaky stays in the how-to; no claim describes the score's measure or its reporting when it cannot estimate.",
-        "pin": "65b56bb95d0c73fd2c82dc78d58a67d66d5e0310f7ce7d4adb5d31e845e396fc"
+        "note": "True: ev-meta-all-tests-flaky is carried in the how-to, and no claim describes the score's measure or its reporting when it cannot estimate.",
+        "pin": "47e0ce40fbcd7472d2007317d40a3ba82a8425022191e7813ac4dcef1fcb3ff4"
       }
     },
     {
@@ -930,8 +930,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no Lam et al. claim reports RootFinder diffing logs.",
-        "pin": "cab48fae0a3bc25eb0ca10605e8b5214dbb3797a168dc0b121cb86d2bc3cc167"
+        "note": "True: no Lam et al. claim reports RootFinder diffing logs; they report CI-only flakiness, hidden bugs and build rates.",
+        "pin": "4b6e2ae8fd5fa3ce112cfd78eac2e8478425349e973cf80a694d46e314fd711a"
       }
     },
     {
@@ -941,7 +941,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: it reports an absence in the research, no claim states it, and the rules still address whoever triages.",
-        "pin": "2354e602efe4b253b6410207d36f9bd1f90614c93728d81d09f065c8c4409790"
+        "pin": "ee3dc90c07c75a43ac21a572e396ff2fbf8baebeaca70129ab5df281f6e8868c"
       }
     },
     {
@@ -951,7 +951,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the many-unrelated-tests signal's claims are not in this research.json, and the rest is restated in separate-infrastructure-outcomes-from-test-failures from pg-firebase-inconclusive-infra and bp-gitlab-infra-not-test-specific.",
-        "pin": "4cc05cafdb4a3a7ae415eff191fe015fb1ab12057c971b580e0e2008dd36c162"
+        "pin": "d78418497d935b69a350ed5a69118e086157062694a6fa8890b910e34b09bbf5"
       }
     },
     {
@@ -960,8 +960,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim supports the low-probability clause; the first clause stays in the how-to with ev-parry-rerun-may-not-expose's reason.",
-        "pin": "6b2e50244c5a0f502e3e407f22dc9d3d04b6748dd85cf61d24ce969d135b8b24"
+        "note": "True: no claim supports the low-probability clause; the first clause stays word for word in the how-to's step 4 with ev-parry-rerun-may-not-expose's reason.",
+        "pin": "773261423a00f4c6b2216ed8fc3bc2190eff924da1683ee87d5895a467c54b96"
       }
     },
     {
@@ -971,7 +971,7 @@
         "by": "independent judge (opus)",
         "verdict": "pass",
         "note": "True: the many-jobs signal rests on no claim; the rest stays in the how-to's Environment fault line.",
-        "pin": "983e88eba6120c9dc9fc5889dc7319ea9ab1f0944732c93b3f39e112a4c0b0bd"
+        "pin": "9ac7fcc69146f53ceee43dcd0ca8dd1d9d41f7c37f1709ec9e84b7b03026dab3"
       }
     },
     {
@@ -980,8 +980,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: the term served only the owner's text rule triage-changes-nothing, now replaced; no practice is lost.",
-        "pin": "5add1d299ea94721e03cb6ca5bfc01d8b5a548439f3b85834d009166346b494d"
+        "note": "True: the term served only the owner's-text rule triage-changes-nothing, now replaced, and no rule or bar part uses it; no practice is lost.",
+        "pin": "b664f0f2c89d21c8baf884b63de98f1a403a1c84c7bc716e3b4d93b0156b99a0"
       }
     },
     {
@@ -990,8 +990,8 @@
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "True: no claim says Treeherder, Firebase or Trunk ship a fixed outcome set; the practice stays in every-failure-gets-one-disposition and disposition-from-fixed-set from the named GitLab claims.",
-        "pin": "d2bb1fdc8702426c0eb01fe324b5fac791fd010bbd29df4044304f119f4e78f0"
+        "note": "True: none of the named Treeherder, Firebase or Trunk claims says they ship a fixed outcome set; the practice stays in every-failure-gets-one-disposition and disposition-from-fixed-set from the GitLab claims.",
+        "pin": "40be943ae9fd9b0478e755d6fdf051ef5cdd23449c08803d4fc06e51ed408d71"
       }
     }
   ]

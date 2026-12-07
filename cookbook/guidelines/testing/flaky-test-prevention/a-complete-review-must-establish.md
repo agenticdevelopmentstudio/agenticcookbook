@@ -1,9 +1,7 @@
 
-- `guard-against-reported-flakiness-causes`: each changed test was checked against the reported causes of flakiness
+- `guard-against-reported-flakiness-causes`: each changed test was checked against the reported causes of flakiness, including that it does not depend on execution order: no test relies on another having run first and no shared setup is ordering-sensitive
 - `flaky-tests-destroy-confidence`: the suite's flakiness is known and kept below the level at which its failures stop being acted on, or the review says why not
-- `no-shared-mutable-state`: no test shares mutable state with another, or the code says why
-- `order-independent-tests`: no test depends on execution order, no test relies on another having run first and no shared setup is ordering-sensitive, or the code says why
-- `run-tests-in-random-order`: the suite runs in a random order with a reported or set seed, or the review says why not
+- `run-tests-in-random-order`: where the suite runs in a random order, its seed is reported or set
 - `no-real-network-in-unit-tests`: no real network or HTTP call in unit tests, the boundaries faked or stubbed, or the code says why
 - `no-filesystem-side-effects-in-unit-tests`: no unit test leaves a file outside a framework-provided temporary directory, or the code says why
 - `should-not-rely-on-system-clock`: no test relies on the system clock rather than injected time, or the code says why

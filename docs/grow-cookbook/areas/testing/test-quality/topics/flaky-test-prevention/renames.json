@@ -1,9 +1,9 @@
 {
   "must-not-ignore-flaky-tests": "do-not-ignore-flaky-tests",
-  "must-not-share-mutable-state": "no-shared-mutable-state",
-  "must-not-depend-on-execution-order": "order-independent-tests",
   "must-not-make-real-network-calls-in-unit-tests": "no-real-network-in-unit-tests",
   "must-not-produce-filesystem-side-effects-in-unit-tests": "no-filesystem-side-effects-in-unit-tests",
   "must-not-use-sleep-or-timing-assertions": "no-sleep-or-timing-assertions",
-  "must-treat-intermittent-failure-as-p1": "fix-flaky-tests-at-team-priority"
+  "must-treat-intermittent-failure-as-p1": "fix-flaky-tests-at-team-priority",
+  "must-not-share-mutable-state": "guard-against-reported-flakiness-causes",
+  "must-not-depend-on-execution-order": "guard-against-reported-flakiness-causes"
 }

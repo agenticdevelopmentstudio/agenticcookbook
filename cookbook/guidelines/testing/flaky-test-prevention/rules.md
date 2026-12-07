@@ -1,14 +1,14 @@
 
 ### Causes
 
-- **guard-against-reported-flakiness-causes**: Tests SHOULD be written to guard against every source of nondeterminism among the reported causes of flakiness: asynchronous waits, concurrency, test order dependency and lack of isolation, resource leaks, network and remote services, time, I/O, randomness, non-deterministic or undefined behaviour, flaky third-party code and infrastructure problems (claims: luo-top-three-causes, luo-other-causes, order-dependency-share, google-flaky-rate-and-causes, fowler-common-causes)
+- **guard-against-reported-flakiness-causes**: Tests SHOULD be written to guard against every source of nondeterminism among the reported causes of flakiness: asynchronous waits, concurrency, test order dependency, shared mutable state and lack of isolation, resource leaks, network and remote services, time, I/O, randomness, non-deterministic or undefined behaviour, flaky third-party code and infrastructure problems (claims: luo-top-three-causes, luo-other-causes, order-dependency-share, google-flaky-rate-and-causes, fowler-common-causes, tests-isolated-from-each-other, clean-shared-state-fixes-order-dependence)
 - **flaky-tests-destroy-confidence**: A team SHOULD keep its suite's flakiness below the level at which engineers stop trusting and reacting to its failures, which Google puts near 1% (claims: flakiness-erodes-trust)
 
 ### Isolation and order
 
-- **no-shared-mutable-state**: Tests SHOULD NOT share mutable state: each test sets up the state it uses and leaves it clean, so that one test's run does not affect another's, in sequence or in parallel (claims: tests-isolated-from-each-other, clean-shared-state-fixes-order-dependence, parallel-runs-expose-shared-state)
-- **order-independent-tests**: A test SHOULD NOT depend on the order in which tests run (claims: tests-should-not-rely-on-order, tests-isolated-from-each-other, order-dependency-share)
-- **run-tests-in-random-order**: A suite SHOULD be run in a random order, with the seed reported or set so that an order-dependent failure can be reproduced (claims: random-order-exposes-dependencies, random-order-with-reported-seed, order-dependency-share)
+Keeping tests isolated from each other, sharing no mutable state, and independent of the order they run in is set out in [adc.guideline.testing.properties-of-good-tests](cookbook:e5af9ba5-f484-40c3-9738-470090f5241c), which also holds the checks that shuffle a suite's order and set the shuffle's seed. This guideline does not restate those rules: shared mutable state and order dependence appear here only as causes of flakiness that `guard-against-reported-flakiness-causes` names.
+
+- **run-tests-in-random-order**: A suite MAY be run in a random order, with the seed reported or set so that an order-dependent failure can be reproduced (claims: random-order-exposes-dependencies, random-order-with-reported-seed, order-dependency-share)
 
 ### Network and disk
 

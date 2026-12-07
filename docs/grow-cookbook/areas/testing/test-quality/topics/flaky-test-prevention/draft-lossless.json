@@ -170,12 +170,12 @@
     {
       "sentence": "**must-not-share-mutable-state**: Tests MUST NOT share mutable state (each test arranges its own)",
       "rule": "must-not-share-mutable-state",
-      "by": "no-shared-mutable-state"
+      "by": "guard-against-reported-flakiness-causes"
     },
     {
       "sentence": "**must-not-depend-on-execution-order**: Tests MUST NOT depend on execution order",
       "rule": "must-not-depend-on-execution-order",
-      "by": "order-independent-tests"
+      "by": "guard-against-reported-flakiness-causes"
     },
     {
       "sentence": "**must-not-make-real-network-calls-in-unit-tests**: Unit tests MUST NOT make real network calls (use fakes or stubs)",
@@ -195,6 +195,14 @@
   ],
   "retired": [],
   "follows": [
+    {
+      "sentence": "`must-not-depend-on-execution-order`: the suite passes when run in a random or reversed order",
+      "follows": "must-not-depend-on-execution-order",
+      "reason": "A restatement of the rule's own requirement as a build-bar line; it says nothing beyond the rule, which the routing replaced (merged into guard-against-reported-flakiness-causes, its requirement linked to properties-of-good-tests).",
+      "routed": {
+        "must-not-depend-on-execution-order": "replaced"
+      }
+    },
     {
       "sentence": "`must-not-use-sleep-or-timing-assertions`: the tests contain no `sleep()` call and no timing-dependent assertion",
       "follows": "must-not-use-sleep-or-timing-assertions",
@@ -321,8 +329,10 @@
     "replaced": 6,
     "retired": 0,
     "follows_judged": 0,
-    "follows_unjudged": 14,
+    "follows_unjudged": 15,
     "dropped_judged": 0,
-    "dropped_unjudged": 0
+    "dropped_unjudged": 0,
+    "revised_judged": 0,
+    "revised_unjudged": 0
   }
 }
