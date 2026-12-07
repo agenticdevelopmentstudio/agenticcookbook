@@ -26,6 +26,49 @@ edited by hand.
 - **tune-recall-first** (unsupported): "Tuning trigger selection SHOULD raise recall first and then improve precision, because the two usually move in opposite directions."
   - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/activity-triggers/rules.md`
 
+## cookbook-formatting — `guidelines/cookbook/authoring/cookbook-formatting`
+
+- **cf-code-root-coverage** (unsupported): "Every source file under a root MUST be covered by some artifact's implementations; `cookr coverage` reports the files that are not."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+- **cf-code-root-fields** (unsupported): "There, each root MUST name an existing directory (`path`, relative to the repository root) and a `platform` (`macos`, `ios`, `apple`, `web`, `android`, `windows`, `linux`, `python`), and MAY give a `kind` (`ui` or `logic`), a `group` (the cookbook folder its recipes belong in) and an `ignore` list of globs; top-level `ignore` globs apply to every root."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+- **cf-code-roots** (unsupported): "`cookbook.json` MUST NOT carry a `code` block: code roots are tool configuration and live in the repo's `.cookr.json` (`references/cookr-config.schema.json`)."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+- **cf-dependencies-in-cookr-config** (unsupported): "Dependencies MUST NOT be listed in `cookbook.json`. Cookbooks this one links into are not listed here: they are `dependencies` in the repo's `.cookr.json` (`references/cookr-config.schema.json`)."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+- **cf-library-elements-consistent** (unsupported): "`structural-elements` MAY be omitted; when present it MUST NOT contradict the directory tree."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+- **cf-library-tree-is-arrangement** (unsupported): "A `library` cookbook MUST be arranged by its directory tree. In a `library` cookbook the directory tree under the cookbook directory is the arrangement: each directory is a group of components and each ingredient or recipe file is one component, named by its file name."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+- **cf-library-tree-mirrors-code** (unsupported): "The tree SHOULD mirror the arrangement of the code its implementations (in `index.json`) point at."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+- **cf-rdid-format** (slot `rdid-pattern`, the team's setting): "The `rdid` MUST be one lowercase kebab-case segment (`adc`); it is the first segment of every rdid in the cookbook's index."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+- **cf-required-identity-fields** (slot `manifest-identity-fields`, the team's setting): "The identity fields MUST be present in every manifest: `format` (`2`), `id` and `rdid`."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+- **cf-required-project-fields** (slot `project-required-fields`, the team's setting): "A project cookbook MUST also have `type`, `name`, `version`, `description`, `author`, `license`, `created`, `modified` and `platforms`."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+- **cf-source-domains** (unsupported): "Every `source.id` field MUST be the UUID of an ingredient or recipe, written `<cookbook-uuid>/<artifact-uuid>` when it is another cookbook's, and MUST resolve in that cookbook's `index.json`. Source provenance ties forked specs back to their cookbook origin."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+- **cf-structure-kind** (slot `structure-kinds`, the team's setting): "When present, `structure.kind` MUST be one of `app`, `library`, `plugin`, `widget`. It names what the cookbook assembles. A `library` cookbook specifies a set of reusable components rather than one product."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+- **cf-structure-present** (unsupported): "The `structure` field MUST be present and contain at least a `description` field. The structure is the root of the element tree — without it, the cookbook defines nothing to build."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+- **cf-type-field** (slot `manifest-type-value`, the team's setting): "The `type` field MUST be `\"cookbook\"`. This distinguishes project cookbook manifests from other JSON files in the repository."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+- **schema-depends-on-dot-paths** (unsupported): "The schema MUST type `depends-on` as written here: "depends-on": { "type": "array", "items": { "type": "string" }, "description": "Dot-path structural element keys this element depends on" }"
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+- **schema-dialect-2020-12** (slot `schema-dialect`, the team's setting): "`references/cookbook.schema.json` SHOULD declare its dialect in its root with `"$schema": "https://json-schema.org/draft/2020-12/schema"`: its IETF successor is a draft not ready to replace it, though SchemaStore's catalogue still recommends draft-07."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+- **schema-format-const-2** (slot `manifest-format-version`, the team's setting): "The schema MUST pin `format` to the integer `2` with `"const": 2`."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+- **schema-rdid-pattern** (slot `rdid-pattern`, the team's setting): "The schema MUST give `rdid` a string pattern, anchored with `^` and `$`, that admits only a lowercase letter followed by lowercase letters, digits and hyphens."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+- **schema-required-identity** (slot `manifest-identity-fields`, the team's setting): "The schema MUST list `format`, `id` and `rdid` in its top-level `required`."
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+- **schema-structure-kind-enum** (slot `structure-kinds`, the team's setting): "The schema MUST type `structure.kind` as written here: "kind": { "type": "string", "enum": [ "app", "library", "plugin", "widget" ], "description": "What the element is. Set on the top-level structure; a library's directory tree is its arrangement and its elements MAY be omitted" }"
+  - from: `git:b4b0dac67452d9cbce20f757133c7d0043293b2a:cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md`
+
 ## guideline-formatting — `guidelines/cookbook/authoring/guideline-formatting`
 
 - **conv-four-skills** (unsupported): "A roled artifact MUST compile as follows: It compiles to four skills, each the intro plus the parts of its roles: | Skill | Roles | Name | |---|---|---| | builder | `rules`, `how-to`, `examples` | `<use-case>-<tail>` | | build-verifier | `build-bar` | `verifying-build-<tail>` | | reviewer | `rules`, `review-focus` | `reviewing-<tail>` | | review-verifier | `review-bar` | `verifying-review-<tail>` |"
