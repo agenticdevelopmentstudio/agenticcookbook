@@ -195,3 +195,18 @@ Two or more rules of this guideline that require the same practice are written a
 ## Deduped questions
 
 none
+
+## Round 1 findings
+
+Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed.
+
+- R1.1: Informative parts carry requirement language, against this guideline's own `no-keywords-in-non-normative-text` ("Informative content ... SHOULD NOT use the keywords in any case; requirements belong only in normative text") and `non-keyword-verbs-in-informative-text`, and against guideline-formatting's `informative-text-not-normative-sounding` (recipe-quality cookbook-compliance). Every instance:
+    1. `reading-a-keyword.md` (declared "This part is informative."), the sentence after the table: "Every deviation from a SHOULD or a SHOULD NOT is made only after its implications are weighed." This is a descriptive requirement in an informative part. It also flattens the two rules into one level: `weigh-before-deviating-from-should` is MUST and `weigh-before-doing-what-should-not-advises` is SHOULD, and the rationale explains why they differ.
+    2. `rationale.md` (declared informative), the `weigh-before-deviating-from-should` bullet: "the full implications of departing from a SHOULD must be understood and carefully weighed" and "its implications should be understood and weighed before it is implemented". These are lowercase keyword words used in informative text.
+    Fix: delete the sentence from `reading-a-keyword.md`, because the two named rules already state it at their own strengths and the table's Meaning column already describes it. In `rationale.md`, either quote RFC 2119's words as a quotation, marked with quotation marks, or reword with the non-keyword verbs (for example "RFC 2119 has the full implications of departing from a SHOULD understood and carefully weighed first, and asks only that a SHOULD NOT behavior's implications be understood and weighed before it is implemented").
+- R1.2: Sibling guideline, for routing (criteria 7): `cookbook/guidelines/cookbook/recipe-quality/behavioral-requirements` (related to this guideline by UUID 04fe1298-…) still states the practices this topic's research contradicted or made a slot, so the two guidelines conflict (recipe-quality cross-recipe-consistency / cookbook-compliance). Every instance:
+    1. `must-use-rfc-keywords-for-normative-statements` (MUST on keywords) conflicts with `gf-rfc-keywords` (SHOULD; normative text does not need the keywords).
+    2. `must-write-rfc-keywords-in-all-caps` (fixes UPPERCASE) conflicts with the `keyword-case-convention` slot and `keyword-case-follows-convention`.
+    3. In `must-use-keywords-with-defined-semantics`, the SHOULD and SHOULD NOT entries require that a deviation "MUST be documented". That conflicts with `follow-must-address-should-checks` (documenting a skip is SHOULD; the claim was refuted) and with RFC 2119's weighing as `should-is-recommendation` and the two weigh rules state it.
+    4. That same rule lists REQUIRED, SHALL, SHALL NOT, RECOMMENDED and OPTIONAL as usable keywords. That conflicts with `use-core-keyword-subset` (the five core keywords, MUST rather than SHALL).
+    Fix: route to the behavioral-requirements topic, to be aligned with this guideline. This topic has nothing to change for it.
