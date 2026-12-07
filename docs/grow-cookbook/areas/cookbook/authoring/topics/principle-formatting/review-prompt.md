@@ -8,14 +8,14 @@ The second check: /Users/mfullerton/Development/projects/myagenticteams/teamtest
 The owner list: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/cookbook/authoring/topics/principle-formatting/owner-list.md.
 What the rules settled: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/cookbook/authoring/topics/principle-formatting/routing.md; renames and merges:
 /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/cookbook/authoring/topics/principle-formatting/renames.json (absent when there are none).
-The earlier reviews: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/cookbook/authoring/topics/principle-formatting/review-1.md
+The earlier reviews: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/cookbook/authoring/topics/principle-formatting/review-1.md, /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/cookbook/authoring/topics/principle-formatting/review-2.md
 The author's disputes: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/cookbook/authoring/topics/principle-formatting/disputes.md (absent when there are none).
-What changed this round: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/cookbook/authoring/topics/principle-formatting/diff-2.md (the diff from the previous draft).
+What changed this round: /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook/docs/grow-cookbook/areas/cookbook/authoring/topics/principle-formatting/diff-3.md (the diff from the previous draft).
 
 Run cookr exactly as `/Users/mfullerton/.cache/grow-cookbook/cookr-venv/bin/python -P /Users/mfullerton/.local/bin/cookr -p /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook <command>`: for example
 `/Users/mfullerton/.cache/grow-cookbook/cookr-venv/bin/python -P /Users/mfullerton/.local/bin/cookr -p /Users/mfullerton/Development/projects/myagenticteams/teamtesting/.claude/worktrees/rules-decide-phase-3/external/teams/external/agenticcookbook roles check cookbook/guidelines/cookbook/authoring/principle-formatting`.
 
-This is round 2 of at most 3: a scoped re-review, not a
+This is round 3 of at most 3: a scoped re-review, not a
 fresh one.
 
 Review criteria. Stage 4 reviews against exactly these, and the author writes to them:
@@ -63,55 +63,12 @@ Review criteria. Stage 4 reviews against exactly these, and the author writes to
    fix.
 
 The findings still open, to rule on:
-- R1.1: `rules.md` and `a-build-must-establish.md`: rules that require the same practice are left as separate rules (criteria 5). Every instance:
-    - (a) `pf-no-copied-conventions` ("SHOULD NOT copy in common style conventions the agent already knows or a linter can check") is the union of `pf-only-what-the-agent-lacks` (hold only what the agent could not work out for itself) and `pf-text-holds-untooled-guidance` (hold only guidance no tool can check).
-    - (b) `pf-bullet-for-an-observed-gap` ("a bullet SHOULD be added when agents show a gap without it") and `test-against-agent-behaviour` ("tested against what the agent does without it, so each bullet answers an observed failure or missing context") require the same practice. Both cite `skills-identify-gaps`, and their build lines say the same thing.
-    - (c) `pf-statement-before-bullets` is entailed by `pf-statement`. A statement "immediately after the title, before any other heading" already comes before the bullets.
-    - (d) `pf-brevity`'s clause "detailed guidance belongs in guidelines" is a requirement: its build line checks "detailed guidance is in guidelines". It duplicates `standard-link-detail-not-copy`. It also makes `pf-brevity` a compound rule (conciseness, the line cap and where detail lives), against recipe-quality `must-not-bundle-behaviors-into-one-requirement`.
-    - Fix: write each group as one SHOULD rule citing the union of its claims. Drop the merged-away rules' build lines. Map each merged-away name to its survivor in `renames.json` and in `artifact.json` `rule_aliases`. For (d), strike the detail clause, and its `diataxis-explanation-absorbs` citation, from `pf-brevity`; `standard-link-detail-not-copy` already cites that claim.
-- R1.2: `rules.md`: rules state more than the claims they cite (criteria 2). Every instance:
-    - `standard-roled-parts` ends "so it compiles to a builder, a reviewer and their two verifiers". That is the content of `roles-four-skills`, which the routing left out as unsupported. None of the claims it cites (`skills-progressive-disclosure`, `skills-metadata-at-startup`, `claude-md-skills-load-on-demand`) says anything about four skills or verifiers. Fix: end the rule at "each skill loading only the parts its task needs".
-    - `pf-statement-before-bullets` and `pf-key-guidance-first` both give the reason "models use the start of their context best". `lost-in-the-middle` finds the start or the end best. research.md (The expert's view) and the research.json limitations say only `ifscale-earlier-bias` favours the start, and only among instructions. Fix: reword both to "models under many instructions favour the earlier ones", or similar.
-    - `pf-key-guidance-first` gives the reason "the first screen is the most read", which none of its cited claims says. Fix: drop that reason, or cite `nng-first-lines-more-gazes` and say "the first lines of a page get the most gazes".
-- R1.3: `rules.md` `pf-statement` and `how-to-keep-the-rules.md`: a contradicted rule is still in its prior words (criteria 5, criteria 4).
-    - The rule reads "A concise statement paragraph SHOULD appear immediately after the title…". The prior text was "A concise statement paragraph MUST appear immediately after the H1 heading. … typically 1-3 sentences". Only the keyword and the heading word changed.
-    - The how-to keeps the prior value word for word ("typically in one to three (1-3) sentences"). research.md says no source fixes that length (Main point first, Title and statement). The rationale says it outright: "the one to three sentences stay in the how-to".
-    - `pf-brevity`, a slot rule, likewise keeps its prior sentence "Principles are philosophical anchors, not exhaustive guides".
-    - Fix: write `pf-statement` afresh from `ms-lead-with-most-important`, `nng-most-important-first-two-paragraphs` and `google-heading-followed-by-content`, for example "The paragraph after the title SHOULD hold the principle's main point, most important first, before any other heading". Drop the 1-3 sentence figure from the how-to and the rationale. Reword `pf-brevity` without the prior phrasing.
-- R1.4: `rules.md` `standard-roled-parts` vs `roles-intro-history-unroled`: the guideline contradicts itself, against its own `no-conflicting-instructions`. `standard-roled-parts` says to "give each part a role", and its build line says "gives each part a role". `roles-intro-history-unroled` says the intro and the history SHOULD NOT carry a role. Fix: write `standard-roled-parts` and its build line as "each part but the intro and the history".
-- R1.5: `examples.md`: the example is introduced as "a principle written to the rules", but it breaks `pf-single-title`. It has a front-matter `title` and an H1, and the part's own closing sentence says `pf-single-title` counts that as two titles. The builder skill gets a rule and an example that contradict each other, and the how-to's "this cookbook does not keep the rule" adds a third voice. Fix: either show the example with one title, or introduce it as following every rule except `pf-single-title` and name that deviation as the cookbook's documented exception. Whether conventions.md should change is the owner's (research Q12), not this topic's.
-- R1.6: `rationale.md`, `references.md` and `artifact.json` `meta.references`: these cite evidence that is not in research.json, though the guideline is written from the research alone (criteria 2, criteria 4).
-    - Rationale statements with no research claim:
-      - `pf-frontmatter-complete`: PEPs' fixed preamble, JSON Schema `const`, Astro's collection schemas, and "so the rule stays MUST" reasoned from tool checkability. The research grounds the MUST in `skills-frontmatter-required`.
-      - `pf-single-title`: MD041 (both mentions) and the markdownlint custom rule.
-      - `pf-statement`: "Google's weight on the opening sentence", "PEP 1's ~200-word abstract" and "readers welcome paragraphs of three to five sentences".
-      - `pf-statement-before-bullets`/`pf-key-guidance-first`: "Microsoft finds the first screen the most read" and "Google treats the opening sentence as the most important".
-      - The bullets group: "Nygard allows bullets only for visual style, never for fragments".
-      - The tool-enforcement group: "OpenAI reserves formatting and lint checks for CI", "AGENTS.md shows that an agent reads the text whatever its headings", markdownlint custom rules and Vale `script`.
-      - `standard-roled-parts` group: "Anthropic's evaluator-optimizer pattern".
-      - `standard-named-rules`: "Cursor splits large rules into composable ones".
-    - URLs in `meta.references` and `references.md` that are not research sources and are not redirect aliases of one:
-      - PEP 1
-      - Astro content collections
-      - Building effective agents
-      - agents.md
-      - agentskills.io/specification
-      - Google tech-writing paragraphs
-      - Microsoft scannable-content
-      - JSON Schema `const`
-      - markdownlint MD041, MD013 and CustomRules
-      - vale.sh checks metric, occurrence and script
-      - GitHub Copilot repository instructions
-      - NN/g inverted-pyramid
-    - Fix: rewrite each rationale item from the claims its rules cite, and remove the listed references from both places. The redirect originals (cursor.com, developers.openai.com, raw md025/md043, research.trychroma.com) may stay beside their researched targets.
-- R1.7: `rules.md`: some rules use unanchored relative terms, against recipe-quality `should-not-use-unanchored-relative-terms`. Every instance:
-    - `pf-statement` "A concise statement paragraph", and its build line "a concise statement paragraph".
-    - `pf-bullet-list-shape` "two to seven short items", and its build line.
-    - Fix: drop "concise" from `pf-statement`, or anchor it (for example, the paragraph a reader who stops there still acts on). Anchor or drop "short" in `pf-bullet-list-shape`. `pf-brevity`'s "concise" is anchored by its slot and is fine.
-- R1.8: Whole guideline: it uses mixed terms for one concept, against its own `consistent-terminology` and recipe-quality `must-use-consistent-sibling-terminology`. Every instance:
-    - "frontmatter" (`pf-frontmatter-complete`, `pf-summary-what-and-when`, `pf-brevity`, intro) vs "front-matter" (`pf-single-title`, how-to, examples, review parts) vs "meta fields" (`pf-frontmatter-complete`).
-    - The statement is called "statement", "core idea" (intro, `pf-statement`) and "main point" (`roles-intro-history-unroled`, rationale).
-    - Fix: pick one term for each concept and use it throughout. Keep "front-matter" only inside a direct description of markdownlint's behaviour.
+- R2.1: `rationale.md`, the `pf-format-checks-tool-enforced`, `exceptionless-rules-enforced-outside-text` item: it says Claude Code "says emphasis will not fix a line the model keeps ignoring". That is a factual error against `claude-code-important-wont-fix`. The second check refuted that claim because "emphasis will not fix it" is stronger than the source, which says "adding IMPORTANT probably won't fix it". The previous draft said "probably won't fix"; this round dropped the hedge. The item's own closing sentence, "The second check refuted the emphasis claim in part", now contradicts the sentence before it. This is the only instance in the changed text. Fix: "says adding emphasis probably won't fix a line the model keeps ignoring".
+- R2.2: `intro.md`, first paragraph (changed this round): it states conditional or optional rules as if they held for every principle, against the guideline's own `no-conflicting-instructions`. Every instance:
+      - "follows with specific bullets that say why they hold". `pf-state-why` asks the principle to say why it holds, not each bullet. The how-to puts the reason "in it [the statement] or in the bullet it explains", and the example's bullets give no reasons.
+      - "it is sized against everything an agent always loads". `pf-always-loaded-budget` applies only to "principles that load on every task".
+      - "its parts carry roles". `roles-principle-may-be-roled` is a MAY, and `standard-roled-parts` covers only a principle the cookbook adds or rewrites.
+      - Fix: "follows with specific bullets, says why it holds", "when it loads on every task, it is sized against everything an agent always loads", and "a roled principle's parts carry roles so…" (or wording to the same effect).
 
 1. Rule on every open finding above, in `## Rulings`, one line each:
    `- <id>: fixed|disputed-accepted|routed|open — <reason>`.
