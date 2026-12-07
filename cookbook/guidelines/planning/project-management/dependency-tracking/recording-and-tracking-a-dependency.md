@@ -6,7 +6,7 @@ This section is informative: it shows one way to keep the rules, not a required 
 3. Record the dependency in the one place the team already reads, such as its tracker's blocked-by and blocking links or a dependency log, with its type from the team's `dependency-type-vocabulary`, its source, specification, owner and need-by date.
 4. Set its status from the team's `dependency-status-vocabulary`, and monitor each dependency from agreement to fulfilment, reviewing it at the points the team's `dependency-review-cadence` names. A team that chooses to can also mark a missed status update as overdue.
 5. When one is blocked, flag it where the team sees it, link it to the work it holds up, note why, and count the days it stays blocked, such as with a tick mark at each daily stand-up. Keep the note once the block clears.
-6. When a block cannot be cleared locally, take it to the forum the method names once it reaches the team's `blocked-dependency-escalation-threshold`; the team may also go straight to the other team at any point. When a plan shows a dependency forecast to miss its need-by date, escalate it then, without waiting for the date.
+6. When a block cannot be cleared locally, take it to the forum the method names once it passes the team's `blocked-dependency-escalation-threshold`; the team may also go straight to the other team at any point. When a plan shows a dependency forecast to miss its need-by date, escalate it then, without waiting for the date.
 7. Until a delivery is in a form the team can evaluate, plan the work as if it may arrive late, broken or incomplete.
 8. Close the dependency once its delivery has been received and accepted.
 
