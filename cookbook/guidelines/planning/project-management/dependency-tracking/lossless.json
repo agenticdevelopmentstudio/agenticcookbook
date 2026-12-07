@@ -4,28 +4,9 @@
     {
       "sentence": "`map-internal-and-external-dependencies`: each dependency is recorded and marked internal or external.",
       "to": [
-        "rationale"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Lost: the requirement that each dependency is marked internal or external; rationale only describes the mark informatively, and the map-internal-and-external-dependencies rule and the build bar now ask only that internal and external dependencies are defined. No rule or part carries the marking requirement.",
-        "pin": "4e0431852873b524a007407d082b7f4c8fb4027ca4cdc845c3cea3ed966e968f"
-      }
-    },
-    {
-      "sentence": "`test-assumed-dependency`: each assumed delivery has an owner verifying it, until it is stated as a dependency with its source and need-by date.",
-      "to": [
-        "test-assumed-dependency",
-        "a-build-must-establish",
-        "dependency-owner-agreed-on-both-sides"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: testing until stated as who delivers what by which date (test-assumed-dependency, build bar). Lost: the owner who verifies the assumed delivery; dependency-owner-agreed-on-both-sides gives an owner only to a dependency, and no rule or part gives an assumption an owner.",
-        "pin": "96abf69643aed278ec1a8a6930871036605dc58a379c12b2ea598e1d15786037"
-      }
+        "map-internal-and-external-dependencies",
+        "a-build-must-establish"
+      ]
     },
     {
       "sentence": "`dependency-owner-agreed-on-both-sides`: each dependency has an agreed owner of its management actions.",
@@ -52,29 +33,11 @@
       }
     },
     {
-      "sentence": "`dependency-status-values`: each status comes from the team's `dependency-status-vocabulary`, a short preset list that includes a blocked value.",
-      "to": [
-        "slots",
-        "rationale"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: status from the team's dependency-status-vocabulary, a preset list (slots). Lost: that the list is short, and the requirement of a blocked value is weakened to a list that can mark blocked or at risk. No rule or part says short; slots carries only the weakened blocked-or-at-risk form.",
-        "pin": "bedbbb7368e443616e93b4a7c708a2a74d0e893e8b8817886eb626879a372947"
-      }
-    },
-    {
       "sentence": "`track-dependency-availability-and-status`: each dependency's status is tracked for its whole life.",
       "to": [
-        "what-a-reviewer-looks-for"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "what-a-reviewer-looks-for checks each dependency is monitored from agreement to fulfilment with its status from the status vocabulary, which keeps tracking its status over its life.",
-        "pin": "e08a46cd4fc5ecc810ec10c94784b757717a013b18f312ebcdb546c5b24b2d79"
-      }
+        "review-dependencies-at-regular-points",
+        "a-build-must-establish"
+      ]
     },
     {
       "sentence": "`review-dependencies-at-regular-points`: the dependencies are reviewed at regular points, at the team's `dependency-review-cadence`.",
@@ -163,14 +126,9 @@
     {
       "sentence": "`at-risk-dependency-reviewed-against-milestones`: each dependency threatening the project is reviewed for its effect on milestones.",
       "to": [
-        "intro"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The intro does not mention reviewing a threatening dependency against milestones. The content is carried by the rule at-risk-dependency-reviewed-against-milestones, its a-build-must-establish item and what-a-reviewer-looks-for (reviewed against milestones).",
-        "pin": "d2d3f05220310fb563795849ffbeffa28affd78d2234990ced2a73b2a2093bfb"
-      }
+        "at-risk-dependency-reviewed-against-milestones",
+        "a-build-must-establish"
+      ]
     },
     {
       "sentence": "`escalate-unresolved-blocked-dependency`: each blocked dependency the team could not resolve was escalated through a named forum or by exception, once it reached the team's `blocked-dependency-escalation-threshold`.",
@@ -209,30 +167,6 @@
       }
     },
     {
-      "sentence": "`rescope-to-remove-difficult-dependency`: where used, the re-scoping and the dependency it removed are recorded.",
-      "to": [
-        "a-build-must-establish"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Lost: that the re-scoping and the dependency it removed are recorded; the build bar now checks only that the re-scope removed the dependency. No rule or part requires the record (the review bar only notes where a MAY rule was used).",
-        "pin": "1fe0f7e6722b386465f01c99c6df57d83c34d44346e9491ef1e8e029dbf93bf3"
-      }
-    },
-    {
-      "sentence": "Each SHOULD rule is kept or its departure is stated: `identify-dependencies-during-planning`, `map-internal-and-external-dependencies`, `test-assumed-dependency`, `dependency-has-type-and-status`, `dependency-owner-agreed-on-both-sides`, `dependency-confirmed-by-other-side`, `dependency-has-need-by-date`, `need-by-date-agreed-with-source`, `dependency-status-values`, `track-dependency-availability-and-status`, `review-dependencies-at-regular-points`, `stale-status-is-a-signal`, `include-dependencies-in-status-reports`, `report-dependency-changes`, `flag-at-risk-or-blocked-dependencies`, `blocked-dependency-linked-to-affected-work`, `record-blocker-reason`, `keep-resolved-dependency-blockers`, `at-risk-dependency-logged-as-risk`, `at-risk-dependency-reviewed-against-milestones`, `escalate-unresolved-blocked-dependency`, `escalate-when-forecast-to-miss-need-by-date`, `plan-for-late-dependency-delivery`, `reduce-dependencies-before-tracking`.",
-      "to": [
-        "a-complete-review-must-establish"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Every listed SHOULD rule is still kept or its departure stated under its current or aliased name, except stale-status-is-a-signal, which is now a MAY rule noted only where used. No rule or part carries it at SHOULD; a-complete-review-must-establish lists it among the MAY rules.",
-        "pin": "f7fbb40269e0a074eabdc5b09c7ff07d4c48b85a0c394d447a425312547d0645"
-      }
-    },
-    {
       "sentence": "For `reduce-dependencies-before-tracking`, the team structure was considered for dependencies it could remove; the check asks no more than the rule, so it does not require that any one dependency was removed.",
       "to": [
         "a-complete-review-must-establish"
@@ -257,31 +191,6 @@
       }
     },
     {
-      "sentence": "| Category | Description | Internal or external | Owner | Confirmed by | Need-by | Status | Blocked because | Days blocked |",
-      "to": [
-        "examples",
-        "what-a-reviewer-looks-for"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: Description, Owner, Need-by, Status, Blocked because, Days blocked, and Internal or external as a Type column; Confirmed by as Agreed by. Lost: the Category column (the RAID-log category); no rule or part carries it.",
-        "pin": "55fb8a9420646708b67a424df47a4e7e1f2efe54ecfdaeb5abf1de2dbd7912e4"
-      }
-    },
-    {
-      "sentence": "| Dependency | Identity team delivers the token-refresh endpoint | External | Priya (mobile) | Sam (identity), in the identity team's log | 2026-12-15 | Blocked | Waiting on security review | 4 days |",
-      "to": [
-        "examples"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: the description, External type, owner, need-by date, status, reason and days blocked. Lost: that the identity team holds the dependency in its own log, and the Dependency category; no rule or part carries either.",
-        "pin": "372defa78fd181a4d1d723db3c0b0b1c0fce3c06d15195fe32ba083d19694cdd"
-      }
-    },
-    {
       "sentence": "The blocked item it holds up, in a tracker: the offline sign-in issue is \"blocked by\" the token-refresh issue, carries the board's Blocked icon, and is linked to the release milestone it affects.",
       "to": [
         "examples"
@@ -291,20 +200,6 @@
         "verdict": "pass",
         "note": "examples keeps the blocked-by link, the Blocked icon and the link to the release milestone it threatens (affects).",
         "pin": "b8b2012a872d6621dee8f005ad6f2fa0e87cb768301d1ac2c4e758d6f133ea8b"
-      }
-    },
-    {
-      "sentence": "Find the delivery dependencies a team waits on during planning, with the teams that know of them, test each assumed delivery until it is a stated dependency, and record each one with an agreed owner, a need-by date, a type and a status, the type and the status taken from the team's own short preset lists.",
-      "to": [
-        "intro",
-        "slots",
-        "recording-and-tracking-a-dependency"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: identify in planning with the teams involved (recording step 1), test assumptions, record an agreed owner, need-by date, type and status from the team's vocabularies (intro, slots). Lost: that the preset lists are short; no rule or part says short.",
-        "pin": "c6f1a36554e0d6aa169b1ae825c7b7eacc2672930ee31baf2d41725c92ddacea"
       }
     },
     {
@@ -377,18 +272,6 @@
         "verdict": "pass",
         "note": "The rationale keeps the blocker reason as a recommendation resting on the practitioners and Jira's flag comment, the day count as an option matching blocker-records-dates, and keeping resolved blockers as a recommendation with the quote and the keep-resolved-blockers match.",
         "pin": "d53d3bb0ac25a95ac6f6d5d8881a415da178b763ac3b734d3d7a5876876b81b9"
-      }
-    },
-    {
-      "sentence": "A record nobody updates goes stale, which is why the rules ask for regular review, a preset status list and a stale status treated as a warning.",
-      "to": [
-        "rationale"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: regular review and a preset status list answer a stale record. Lost: a stale status treated as a warning is weakened to a permission to mark an overdue update (rationale, stale-status-is-a-signal at MAY); no rule or part carries it at the old strength.",
-        "pin": "bd756770a965bd18b2a2ee2c8e850544fbcc7a8763d1dbaeb410dd910ebb0c5c"
       }
     },
     {
@@ -513,29 +396,12 @@
       }
     },
     {
-      "sentence": "Record the dependency in one place the team already reads: a RAID log, which keeps risks, assumptions, issues and dependencies in one list, or the tracker's blocked-by and blocking links.",
-      "to": [
-        "recording-and-tracking-a-dependency",
-        "what-a-reviewer-looks-for"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: record it in the one place the team already reads, such as the tracker's blocked-by and blocking links. Lost: the RAID log as that place and its description as one list of risks, assumptions, issues and dependencies; no rule or part mentions a RAID log.",
-        "pin": "f291dd99f2422c76b3aa8456cb5cab4f90d2659db3327cda601b92cbe328466b"
-      }
-    },
-    {
       "sentence": "Give it a type from the team's `dependency-type-vocabulary`, and set its status from the team's preset list, its `dependency-status-vocabulary`.",
       "to": [
-        "rationale"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The rationale explains the type and status vocabularies as slots but does not carry the instruction to give each dependency a type and set its status from them. Carried by recording-and-tracking-a-dependency steps 3 and 4, dependency-has-type-and-status and dependency-status-values.",
-        "pin": "c3c8ca36a4ade5a7de4a9de14654c78010710ca197120fd2ade05b4132cd5bbb"
-      }
+        "recording-and-tracking-a-dependency",
+        "dependency-has-type-and-status",
+        "dependency-status-values"
+      ]
     },
     {
       "sentence": "The sources name no cadence, so the team's `dependency-review-cadence` names it.",
@@ -554,13 +420,7 @@
       "sentence": "When one is blocked, flag it where the team will see it, note why, and count the days it stays blocked.",
       "to": [
         "recording-and-tracking-a-dependency"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: flag it where the team sees it and note why. Weakened: counting the days blocked is now only 'if the team chooses' (an unkeyed instruction dropped to MAY); only count-days-dependency-blocked (MAY) carries it.",
-        "pin": "1ef98ec55ceb7d009c044c49bb0666fe47c928a09bccf869d2db2eaafc8b8b62"
-      }
+      ]
     },
     {
       "sentence": "When it cannot be cleared locally, take it to the forum the method names, or straight to the other team, once it reaches the team's `blocked-dependency-escalation-threshold`.",
@@ -614,13 +474,7 @@
       "sentence": "**Linear** shows blockers with an orange flag and blocked work with a red flag in the issue sidebar, and moves the relation to Related once the blocker is resolved.",
       "to": [
         "recording-and-tracking-a-dependency"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: orange flag for a blocker, red for blocked work, the relation kept under Related once resolved. Lost: that the flags show in the issue sidebar; no part carries it.",
-        "pin": "ecc23f5455fc53f4c814343dbaf5c81beab618866651e829024557eaefcf7e4e"
-      }
+      ]
     },
     {
       "sentence": "A project's health icon shows a missed update, and turns grey when the project stays overdue.",
@@ -632,18 +486,6 @@
         "verdict": "pass",
         "note": "recording-and-tracking-a-dependency keeps Linear marking a missed update on the project's icon and turning it grey when the project stays overdue.",
         "pin": "ef72c3f0785382bc925a124af24d1d465888a42f5abe39193e7c77c7b43cd59b"
-      }
-    },
-    {
-      "sentence": "**Jira** marks a blocked item with the Flagged field, whose one value is Impediment, visible to everyone in the space, with an optional comment.",
-      "to": [
-        "recording-and-tracking-a-dependency"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: the Flagged field with its one value Impediment and the optional comment. Lost: that the flag is visible to everyone in the space; no part says so of Jira (flag-at-risk-or-blocked-dependencies only asks for visibility to those on the affected work in general).",
-        "pin": "7ff91c8969d43183144193129b105c120f1b2ab8ad663b4acd30af6680ecdb7e"
       }
     },
     {
@@ -687,25 +529,13 @@
       "sentence": "Atlassian Support, Jira *Flag a work item* and Jira Plans dependencies: https://support.atlassian.com/jira-software-cloud/docs/flag-an-issue/, https://support.atlassian.com/jira-software-cloud/docs/configure-dependencies-in-jira-for-advanced-roadmaps/, https://support.atlassian.com/jira-software-cloud/docs/what-is-the-dependencies-report-in-advanced-roadmaps/, https://support.atlassian.com/jira-software-cloud/docs/view-and-manage-dependencies-on-the-program-board/",
       "to": [
         "references"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: the Flag a work item and dependencies-report URLs. Lost: the configure-dependencies and program-board URLs; no part carries them.",
-        "pin": "e476f543510379f00d49e0f2f6b6506b574455ad62e5880da900101ca40f5afe"
-      }
+      ]
     },
     {
       "sentence": "Scaled Agile, *PI Planning*, *PI Objectives* and *ART Sync*: https://framework.scaledagile.com/pi-planning/, https://framework.scaledagile.com/pi-objectives/, https://framework.scaledagile.com/art-sync/",
       "to": [
         "references"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: PI Planning and ART Sync. Lost: the PI Objectives page and URL; no part carries it.",
-        "pin": "1543def8d9bb28d2fbe3bf795a6d8368ee693f1099a264bb0ecdecb71bdc3109"
-      }
+      ]
     },
     {
       "sentence": "LeSS, *Coordination and integration* and *Feature teams*: https://less.works/less/framework/coordination-and-integration.html, https://less.works/less/structure/feature-teams",
@@ -723,25 +553,13 @@
       "sentence": "*The Kanban Guide*: https://kanbanguides.org/english/, and its May 2025 edition: https://kanbanguides.org/the-kanban-guide/2025.5/",
       "to": [
         "references"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: the May 2025 edition. Lost: the kanbanguides.org/english/ URL; no part carries it.",
-        "pin": "994117b56528d038625480775e951ce9396db253787d48c3860fa2e363149548"
-      }
+      ]
     },
     {
       "sentence": "PRINCE2 Wiki, *Manage by exception* and *Progress*: https://prince2.wiki/Manage_by_exception, https://prince2.wiki/principles/manage-by-exception/, https://prince2.wiki/practices/progress/",
       "to": [
         "references"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: the principles/manage-by-exception and practices/progress URLs. Lost: the https://prince2.wiki/Manage_by_exception URL; no part carries it.",
-        "pin": "a48c8a69d8db19ff4a14c02a611b33d4a9402ae7e9ebe5a50014218436eb36dd"
-      }
+      ]
     },
     {
       "sentence": "Leopold and Magennis, *Blockers and defects* (InfoQ): https://www.infoq.com/articles/blockers-defects-process-improvement",
@@ -782,40 +600,14 @@
     {
       "sentence": "**map-internal-and-external-dependencies**: A team SHOULD map each dependency it waits on, such as another team completing a component, an approval, a support function, a vendor or a decision from above, and mark whether it is internal, under the team's control, or external, beyond it (claims: internal-and-external-dependency-classes, dependency-examples-team-approval-vendor, support-functions-and-external-entities-main-delay)",
       "to": [
-        "map-internal-and-external-dependencies",
-        "rationale"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: every dependency the team waits on is defined, internal and external alike, with support functions and outside entities. Lost: marking each dependency internal or external; rationale only describes the mark informatively, and no rule or part requires it.",
-        "pin": "e174ff7e09fdf4ae3c4a0145c47eb2bd15a381f82f933e0480f019022170675c"
-      }
-    },
-    {
-      "sentence": "**test-assumed-dependency**: A delivery the team assumes another party will make SHOULD be given an owner who verifies the assumption and tests it until it is defined as a dependency, stated as what a named source delivers by the date the team needs it, rather than left assumed and taken as known to everyone (claims: test-assumed-dependency, dependency-statement-with-need-by-date, never-assume-everyone-knows)",
-      "to": [
-        "test-assumed-dependency",
-        "intro"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: the assumption is tested until stated as who delivers what by which date, rather than assumed. Lost: the owner who verifies the assumption, and that it is not to be taken as known to everyone; no rule or part carries either.",
-        "pin": "9fd8d1fb567180027ccd1fbab336970b92f6ef32c49cd07d23aee33e59686281"
-      }
+        "map-internal-and-external-dependencies"
+      ]
     },
     {
       "sentence": "**dependency-has-type-and-status**: Each dependency SHOULD be documented with its type, taken from the team's `dependency-type-vocabulary`, its source, its specification, its timeline and its status (claims: document-dependency-type-source-timeline, raid-entry-owner-due-date-status, internal-and-external-dependency-classes, dependency-type-taxonomies-vary)",
       "to": [
         "dependency-has-type-and-status"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: type from the vocabulary, source, specification and status. Lost from the target: the timeline; it is carried by dependency-has-need-by-date (and the intro's need-by date).",
-        "pin": "431025f97d4d4fe8ddda972e8a9b10dfe2096403fadfe3c593c7f77d65db18f3"
-      }
+      ]
     },
     {
       "sentence": "**dependency-owner-agreed-on-both-sides**: Each dependency SHOULD have agreed ownership of its management actions, with an owner who tracks its progress (claims: dependency-has-agreed-owner, raid-entry-owner-due-date-status, apm-common-difficulties)",
@@ -828,20 +620,6 @@
         "verdict": "pass",
         "note": "dependency-owner-agreed-on-both-sides keeps agreed ownership with an accountable owner who manages the dependency, which includes tracking its progress.",
         "pin": "15629244f648368be77f8c2f78c8d46ec4114ad88b8bef2cdf1a139c5c17e84b"
-      }
-    },
-    {
-      "sentence": "**dependency-confirmed-by-other-side**: Each dependency SHOULD be communicated to the owner of the other project or team, so that the other side confirms it and tracks it in its own dependency log (claim: other-side-confirms-dependency)",
-      "to": [
-        "dependency-confirmed-by-other-side",
-        "rationale",
-        "dependency-owner-agreed-on-both-sides"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: the other side is consulted and agrees to the dependency before the team relies on it. Lost: that the other side tracks it in its own dependency log; no rule or part carries it.",
-        "pin": "599407d70ed2b80e256288dbe9d40485905bd2eb3caf0438981a194c04c1cbb2"
       }
     },
     {
@@ -896,13 +674,7 @@
       "sentence": "**include-dependencies-in-status-reports**: Dependencies SHOULD be included in the team's standard status reports (claim: communicate-dependency-changes)",
       "to": [
         "include-dependencies-in-status-reports"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The rule now has progress reports cover only the risks, issues and decisions dependencies carry, not the dependencies themselves. what-a-reviewer-looks-for carries the full check that dependencies appear in progress reports.",
-        "pin": "f3c2e4b590b56b3feb1dded7a3f8ee7ff037b4af42eb9a182b3b8e81e7b5c94c"
-      }
+      ]
     },
     {
       "sentence": "**report-dependency-changes**: A change to a dependency SHOULD be pushed to the people it affects (claim: communicate-dependency-changes)",
@@ -993,15 +765,8 @@
     {
       "sentence": "**at-risk-dependency-reviewed-against-milestones**: A dependency assessed as a risk to the project, or threatened such as by lateness, SHOULD be reviewed for its effect on the project's milestones and on the deliverables that wait on it (claim: threats-reviewed-against-milestones)",
       "to": [
-        "intro",
         "at-risk-dependency-reviewed-against-milestones"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: review for schedule implications on milestones. Lost: review of its effect on the deliverables that wait on it; no rule or part carries it (blocked-dependency-linked-to-affected-work only links the work).",
-        "pin": "e875a77588eba2fad7debf4a4c07f2d9cca8254a79af7da1d6c969de0bd1616f"
-      }
+      ]
     },
     {
       "sentence": "**escalate-unresolved-blocked-dependency**: A blocked dependency the team cannot resolve locally SHOULD be escalated once it reaches the team's `blocked-dependency-escalation-threshold`, through a named forum or by exception, such as SAFe's ART Sync, the next management level as PRINCE2 escalates an exception, or the Scrum Master for an impediment (claims: safe-art-sync-escalation-point, prince2-manage-by-exception, scrum-guide-impediments, kanban-guide-unblock-and-review, prince2-tolerances-set-per-project)",
@@ -1019,13 +784,7 @@
       "sentence": "**escalate-when-forecast-to-miss-need-by-date**: A dependency SHOULD be escalated as soon as it is forecast to miss its need-by date, such as when a plan or timeline marks it off track, in conflict or violated, rather than only once the date has passed (claims: prince2-manage-by-exception, azure-delivery-plans-dependency-conflicts, jira-plans-off-track-dependencies, linear-project-dependency-violated)",
       "to": [
         "escalate-when-forecast-to-miss-need-by-date"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Weakened: the rule adds 'clearly' forecast, a condition the old rule lacked. a-build-must-establish, what-a-reviewer-looks-for and recording-and-tracking-a-dependency step 6 carry the unqualified forecast trigger.",
-        "pin": "015af5f70c578f277f8cd63d1e1481387c5c146e55a23af27b0c2f41e88b8dc9"
-      }
+      ]
     },
     {
       "sentence": "**coordinate-directly-with-the-other-team**: A team MAY coordinate a dependency directly with the team it depends on, by talking to that team or by sending a scout to monitor the interface and report back (claim: less-just-talk-and-scouts)",
@@ -1064,19 +823,6 @@
       }
     },
     {
-      "sentence": "`dependency-review-cadence`: the regular points at which the team reviews its dependencies, named by `review-dependencies-at-regular-points`; it takes a set of events, such as status meetings, steering reviews, sprint planning and reviews, or the Daily Scrum, a fixed interval, continuous review, or a combination of these.",
-      "to": [
-        "slots",
-        "intro"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: the review points as events, a fixed interval, continuous review or a combination. Lost: status meetings and steering reviews as example events; no rule or part names them.",
-        "pin": "5aaa20232998f143ea0aba03958a5f59c102561be8b69dfe6c9219db418f08c2"
-      }
-    },
-    {
       "sentence": "`blocked-dependency-escalation-threshold`: the point at which a blocked dependency the team cannot resolve locally is escalated, named by `escalate-unresolved-blocked-dependency`; it takes a tolerance, such as a number of days blocked or a deviation from the plan's dates, set per project or stage by those the team escalates to, a named forum's next meeting, such as an ART Sync, or a combination of these.",
       "to": [
         "slots"
@@ -1091,15 +837,8 @@
     {
       "sentence": "Checks that the plan's dependencies were found in planning with the teams that hold them, including those other projects raised, that each is marked internal or external, and that each assumed delivery was tested until it was stated as a dependency.",
       "to": [
-        "what-a-reviewer-looks-for",
-        "rationale"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: found in planning with the teams who know of them, internal and external, assumptions tested. Lost: inbound dependencies other projects raised, and the check that each is marked internal or external; no rule or part carries either.",
-        "pin": "e442d22336a18ef39b94ecaead16a57fcdc83bd888b162026cf8a7dc8e5d4476"
-      }
+        "what-a-reviewer-looks-for"
+      ]
     },
     {
       "sentence": "Checks that every dependency has a type and a status, taken from the team's `dependency-type-vocabulary` and `dependency-status-vocabulary`, an agreed owner, a confirmation from the other side, and a need-by date agreed with its source.",
@@ -1117,16 +856,8 @@
     {
       "sentence": "Checks that statuses come from a short preset list that can mark a dependency blocked, that each status is tracked for the dependency's whole life and reviewed at regular points, at the team's `dependency-review-cadence`, that dependencies appear in the normal status reports and their changes reach the people affected, and that no status is stale.",
       "to": [
-        "what-a-reviewer-looks-for",
-        "intro",
-        "stale-status-is-a-signal"
-      ],
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "Kept: status vocabulary, monitoring at the cadence over its life, status reports, changes reaching those affected. Lost: the short list, the blocked value (slots has only 'blocked or at risk'), and the check that no status is stale (stale-status-is-a-signal is a MAY mark only); no rule or part carries these.",
-        "pin": "38ea775723b2886641e6670ad3168defa0b5d3042a8e88dd5aa931de7c9b7ec5"
-      }
+        "what-a-reviewer-looks-for"
+      ]
     },
     {
       "sentence": "`dependency-has-type-and-status`: every dependency has a type, from the team's `dependency-type-vocabulary`, a source, a specification, a timeline and a status.",
@@ -1153,18 +884,83 @@
         "note": "The rationale gives each of the four as a slot because no source fixes it, and that PRINCE2's tolerances are set per project or stage with its one-month figure only an illustration.",
         "pin": "2dfe9f7a31da1e4884d5c4553685f08716e148fc1bee4b5cf62cd9ea4a83f290"
       }
+    },
+    {
+      "sentence": "Capture the dependencies other projects raise on the team as well.",
+      "to": [
+        "recording-and-tracking-a-dependency",
+        "identify-dependencies-during-planning"
+      ]
+    },
+    {
+      "sentence": "IEEE Computer Society, *How to Properly Map Out Project Dependencies For Better Management*: https://www.computer.org/publications/tech-news/trends/mapping-project-dependencies/",
+      "to": [
+        "references"
+      ]
+    },
+    {
+      "sentence": "Above all, checks that every blocked or at-risk dependency is flagged where the team can see it and linked to the issues, milestones and deliverables it holds up, that a blocked dependency's record says why it is blocked, that resolved blockers are kept, that a dependency threatening the project is handled as a risk with a plan and reviewed against milestones, that a blocked dependency the team cannot clear has been escalated through a named forum or by exception once it reached the team's `blocked-dependency-escalation-threshold`, that a dependency forecast to miss its need-by date was escalated then, not after the date, and that the plan does not rely on a delivery the team cannot yet evaluate.",
+      "to": [
+        "what-a-reviewer-looks-for"
+      ]
     }
   ],
   "dropped": [
     {
+      "sentence": "`test-assumed-dependency`: each assumed delivery has an owner verifying it, until it is stated as a dependency with its source and need-by date.",
+      "reason": "Research claims apm-test-assumption, apm-dependency-statement and projectone-never-assume-on-time support testing an assumed delivery until it is stated as who delivers what by which date, carried by test-assumed-dependency and its a-build-must-establish line; none gives an assumption an owner who verifies it, and no other claim does, so that part is unsupported."
+    },
+    {
+      "sentence": "`dependency-status-values`: each status comes from the team's `dependency-status-vocabulary`, a short preset list that includes a blocked value.",
+      "reason": "Research claims github-issue-dependencies, github-project-status-updates, linear-health-values, jira-flag and ntt-risk-drives-rag-escalation support a status taken from the team's preset list, carried by dependency-status-values and the dependency-status-vocabulary slot; none requires the list to be short or to include a blocked value (linear-health-values has On track, At risk and Off track and no blocked value), so that part is unsupported."
+    },
+    {
+      "sentence": "`rescope-to-remove-difficult-dependency`: where used, the re-scoping and the dependency it removed are recorded.",
+      "reason": "Research claim apm-rescope-extreme supports re-scoping to remove a difficult dependency, carried by rescope-to-remove-difficult-dependency; neither it nor any other claim says the re-scoping or the dependency it removed is recorded, so that part is unsupported."
+    },
+    {
+      "sentence": "Each SHOULD rule is kept or its departure is stated: `identify-dependencies-during-planning`, `map-internal-and-external-dependencies`, `test-assumed-dependency`, `dependency-has-type-and-status`, `dependency-owner-agreed-on-both-sides`, `dependency-confirmed-by-other-side`, `dependency-has-need-by-date`, `need-by-date-agreed-with-source`, `dependency-status-values`, `track-dependency-availability-and-status`, `review-dependencies-at-regular-points`, `stale-status-is-a-signal`, `include-dependencies-in-status-reports`, `report-dependency-changes`, `flag-at-risk-or-blocked-dependencies`, `blocked-dependency-linked-to-affected-work`, `record-blocker-reason`, `keep-resolved-dependency-blockers`, `at-risk-dependency-logged-as-risk`, `at-risk-dependency-reviewed-against-milestones`, `escalate-unresolved-blocked-dependency`, `escalate-when-forecast-to-miss-need-by-date`, `plan-for-late-dependency-delivery`, `reduce-dependencies-before-tracking`.",
+      "reason": "Every listed rule but stale-status-is-a-signal is carried at SHOULD by a-complete-review-must-establish under its current or aliased name; stale-status-is-a-signal is listed there among the MAY rules because its only claim, linear-update-staleness, was refuted in part by the second check and describes one tool's optional feature, Linear's update reminders, which supports a permission and leaves a SHOULD unsupported."
+    },
+    {
+      "sentence": "| Category | Description | Internal or external | Owner | Confirmed by | Need-by | Status | Blocked because | Days blocked |",
+      "reason": "The Category column holds a RAID-log category, and the RAID log rests on Atlassian's Agile Coach articles on RAID logs, which research.json lists as unreadable in its limitations, so no claim cites them; the other columns are carried by the examples table (Description, Type for internal or external, Owner, Agreed by for Confirmed by, Need-by, Status, Blocked because, Days blocked)."
+    },
+    {
+      "sentence": "| Dependency | Identity team delivers the token-refresh endpoint | External | Priya (mobile) | Sam (identity), in the identity team's log | 2026-12-15 | Blocked | Waiting on security review | 4 days |",
+      "reason": "That the identity team keeps the dependency in its own log rests on the University of Essex dependency-management page, which research.json lists as unreadable (a TLS certificate error) in its limitations, and the Dependency category on Atlassian's Agile Coach articles on RAID logs, which research.json lists as unreadable in its limitations, so no claim cites them; the rest of the row is carried by the examples table's row."
+    },
+    {
+      "sentence": "Find the delivery dependencies a team waits on during planning, with the teams that know of them, test each assumed delivery until it is a stated dependency, and record each one with an agreed owner, a need-by date, a type and a status, the type and the status taken from the team's own short preset lists.",
+      "reason": "Research claims safe-pi-planning-dependencies, apm-test-assumption, ntt-owner-and-date, apm-dependency-statement, apm-msp-three-dependency-types and linear-health-values support the practices it summarises, carried by the intro, the slots and recording-and-tracking-a-dependency; no claim requires the type or status lists to be short (apm-msp-three-dependency-types and linear-health-values give lists of differing size and call for no brevity), so that part is unsupported."
+    },
+    {
+      "sentence": "A record nobody updates goes stale, which is why the rules ask for regular review, a preset status list and a stale status treated as a warning.",
+      "reason": "Regular review and a preset status list are carried by the rationale; treating a stale status as a warning at the old strength is left unsupported by its only claim, linear-update-staleness, which the second check refuted in part and which describes one tool's optional feature, Linear's update reminders, so it supports only the permission stale-status-is-a-signal states and the rationale explains."
+    },
+    {
+      "sentence": "Record the dependency in one place the team already reads: a RAID log, which keeps risks, assumptions, issues and dependencies in one list, or the tracker's blocked-by and blocking links.",
+      "reason": "The RAID log rests on Atlassian's Agile Coach articles on RAID logs, which research.json lists as unreadable in its limitations, so no claim cites them; recording the dependency in one place the team already reads, such as the tracker's blocked-by and blocking links, is carried by recording-and-tracking-a-dependency step 3 and keep-one-source-of-truth-for-a-dependency."
+    },
+    {
+      "sentence": "**Jira** marks a blocked item with the Flagged field, whose one value is Impediment, visible to everyone in the space, with an optional comment.",
+      "reason": "Research claim jira-flag supports the Flagged field with its one value Impediment and the optional comment, carried by recording-and-tracking-a-dependency; neither it nor any other claim says the flag is visible to everyone in the space, so that part is unsupported."
+    },
+    {
+      "sentence": "**test-assumed-dependency**: A delivery the team assumes another party will make SHOULD be given an owner who verifies the assumption and tests it until it is defined as a dependency, stated as what a named source delivers by the date the team needs it, rather than left assumed and taken as known to everyone (claims: test-assumed-dependency, dependency-statement-with-need-by-date, never-assume-everyone-knows)",
+      "reason": "Prior rule wording. Research claims apm-test-assumption, apm-dependency-statement and projectone-never-assume-on-time support testing an assumption until it is stated as who delivers what by which date rather than assumed, carried by test-assumed-dependency; no claim gives the assumption an owner who verifies it or speaks of it being taken as known to everyone (projectone-never-assume-on-time is about on-time delivery), so those parts are unsupported."
+    },
+    {
+      "sentence": "**dependency-confirmed-by-other-side**: Each dependency SHOULD be communicated to the owner of the other project or team, so that the other side confirms it and tracks it in its own dependency log (claim: other-side-confirms-dependency)",
+      "reason": "Prior rule wording. Research claims projectone-supplier-agrees and apm-signoff-agreement support the other side being consulted and agreeing to the dependency, carried by dependency-confirmed-by-other-side; that the other side tracks it in its own dependency log rests on the University of Essex dependency-management page, which research.json lists as unreadable (a TLS certificate error) in its limitations, which says no claim quotes it."
+    },
+    {
+      "sentence": "`dependency-review-cadence`: the regular points at which the team reviews its dependencies, named by `review-dependencies-at-regular-points`; it takes a set of events, such as status meetings, steering reviews, sprint planning and reviews, or the Daily Scrum, a fixed interval, continuous review, or a combination of these.",
+      "reason": "Prior slot wording. Research claims azure-regular-review (sprint planning and reviews), scrum-guide-impediments (the Daily Scrum) and kanban-guide-unblock-and-review (continuous review, regular intervals or both) support the events, interval, continuous and combined forms, carried by the dependency-review-cadence slot; no claim names status meetings or steering reviews, so those examples are unsupported."
+    },
+    {
       "sentence": "`identify-dependencies-during-planning`: the dependencies were identified in planning with the other teams, stakeholders and partners, inbound ones included.",
-      "reason": "Research claims safe-pi-planning-dependencies, apm-joint-identification, govs002-plan-collated-with-interdependencies, projectone-identify-in-planning and ntt-identify-early support identifying dependencies in planning with the teams involved; none names stakeholders and partners or inbound dependencies, so those parts are unsupported.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The reason's evidence is true for stakeholders and partners, but research claim apm-document-type-source-spec-timeline documents interdependencies typed inward or outward, which supports recording the dependencies others place on the team; no rule or part carries capturing them (slots names inward and outward only as a type label).",
-        "pin": "d0b22905ed3191d682c4f2583bf6e0bd3922b637ec5972780d53351997126e5f"
-      }
+      "reason": "Research claims safe-pi-planning-dependencies, apm-joint-identification, govs002-plan-collated-with-interdependencies, projectone-identify-in-planning and ntt-identify-early support identifying dependencies in planning jointly with the people who plan and engineer the work and across the teams involved, and apm-document-type-source-spec-timeline (interdependencies typed inward or outward) supports including the outward ones other projects raise on the team; identify-dependencies-during-planning and its a-build-must-establish line carry both. No claim names stakeholders or partners, so that part is unsupported."
     },
     {
       "sentence": "`dependency-confirmed-by-other-side`: each dependency was communicated to the other side's owner, who confirmed it and tracks it in its own log.",
@@ -1297,16 +1093,6 @@
       }
     },
     {
-      "sentence": "Capture the dependencies other projects raise on the team as well.",
-      "reason": "No research claim says to capture the dependencies other projects raise on the team (inbound dependencies); govs002-plan-collated-with-interdependencies speaks only of interdependencies between components, so it is unsupported.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The reason is not true: research claim apm-document-type-source-spec-timeline has the project evaluate and document its interdependencies typed inward or outward, which supports capturing the dependencies others place on the team; no rule or part carries capturing them.",
-        "pin": "04e0870eedb948dd4c1d1e3098530da25de3e1601e8396e462d8ac4423dc8a07"
-      }
-    },
-    {
       "sentence": "A delivery the team only assumes, such as a vendor's feature by a certain date, gets an owner who verifies it until it can be written in this form.",
       "reason": "Research claim apm-test-assumption supports testing an assumption until it defines the dependency; no claim gives an assumed delivery an owner who verifies it, so that part is unsupported.",
       "judged": {
@@ -1407,24 +1193,8 @@
       }
     },
     {
-      "sentence": "IEEE Computer Society, *How to Properly Map Out Project Dependencies For Better Management*: https://www.computer.org/publications/tech-news/trends/mapping-project-dependencies/",
-      "reason": "The IEEE Computer Society article is not among research.json's sources, and no research claim rests on it.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "The reason names no accepted evidence: research.json does not list the IEEE Computer Society article as unreadable or unverified, no claim id is named, and absence from the sources is not one of the accepted grounds.",
-        "pin": "a5744b6efa6462a20a309f3c9618b119834e648635022b2f6d3cd4edbcc2e478"
-      }
-    },
-    {
       "sentence": "**identify-dependencies-during-planning**: A team SHOULD identify its dependencies during planning, together with the other teams, stakeholders and partners who know of hidden ones, and including the inbound dependencies other projects raise (claims: identify-dependencies-in-planning-with-others, safe-pi-planning-identifies-dependencies)",
-      "reason": "Prior rule wording. Research claims safe-pi-planning-dependencies, apm-joint-identification and projectone-identify-in-planning support identifying dependencies in planning; no claim names stakeholders and partners or the inbound dependencies other projects raise, and its cited ids are not research claims.",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "fail",
-        "note": "True for stakeholders, partners and the invalid claim ids, but research claim apm-document-type-source-spec-timeline (interdependencies typed inward or outward) supports recording the dependencies other projects place on the team, and no rule or part carries that.",
-        "pin": "465bdb7af27252f52680f25123cd1ffd698213398670aacd5401354d8128964a"
-      }
+      "reason": "Prior rule wording; its claim ids are prior names. Research claims safe-pi-planning-dependencies, apm-joint-identification, govs002-plan-collated-with-interdependencies, projectone-identify-in-planning and ntt-identify-early support identifying dependencies in planning jointly with the people who plan and engineer the work and across the teams involved, and apm-document-type-source-spec-timeline (interdependencies typed inward or outward) supports including the outward ones other projects raise on the team; identify-dependencies-during-planning and its a-build-must-establish line carry both. No claim names stakeholders or partners, so that part is unsupported."
     },
     {
       "sentence": "**dependency-status-values**: A dependency's status SHOULD be taken from the team's `dependency-status-vocabulary`, a short preset list of values, one of which marks the dependency as blocked (claims: tracker-health-on-track-at-risk-off-track, raid-entry-owner-due-date-status, jira-flag-impediment, linear-blocked-by-flags, github-issue-dependencies-blocked-icon, status-vocabularies-vary)",
