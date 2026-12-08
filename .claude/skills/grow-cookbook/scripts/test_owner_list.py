@@ -143,13 +143,13 @@ def test_an_empty_owner_list_says_none(tmp_path):
     assert "## Real splits\n\nnone\n" in text and "## Open questions\n\nnone\n" in text
 
 
-def test_the_routing_file_has_its_four_parts(tmp_path):
+def test_the_routing_file_has_its_five_parts(tmp_path):
     out = tmp_path / "routing.md"
     code = owner_list.main([str(artifact(tmp_path, "routing")), "--routing-out", str(out)])
     assert code == 0
     text = out.read_text(encoding="utf-8")
     heads = [line for line in text.splitlines() if line.startswith("## ")]
-    assert heads == ["## Replace", "## Leave out", "## Slots", "## Merge"]
+    assert heads == ["## Replace", "## Leave out", "## Slots", "## Merge", "## Deduped questions"]
     assert "**replace-ok** (contradicted)" in text and "claim `src-a`" in text
     assert "**return-ok** (unsupported)" in text
     assert "Decision records MUST live under `sites/<name>/decisions/`." in text
@@ -308,7 +308,8 @@ def test_a_supported_or_new_rule_citing_a_prior_claim_is_kept_prior(tmp_path):
                      "- **kept-supported**: A supported practice SHOULD hold. (claims: src-s, return-ok-prior)\n"
                      "- **brand-new**: A new practice SHOULD hold. (claim: replace-ok-prior)")
     result = owner_list.build(artifact(tmp_path, "routing"), draft, ROUTING / "renames.json")
-    got = {(p["rule"], p["verdict"], p["status"], p["written_as"]) for p in result["problems"]}
+    # a `dropped` problem has no written_as: its rule is not in the draft
+    got = {(p["rule"], p["verdict"], p["status"], p.get("written_as")) for p in result["problems"]}
     assert ("kept-supported", "supported", "kept-prior", "kept-supported") in got
     assert ("replace-ok", "contradicted", "kept-prior", "brand-new") in got     # the prior claim's own verdict
 
