@@ -114,6 +114,10 @@ author's workspace has no roles plan to add one.
 The plan puts each row under Missing subjects citing `requested: <slug>`,
 a `held` one under Overlaps; stage_status.py's `requested_unplaced` names
 any no plan takes.
+With `--gaps`, `gaps_from` (`{"gaps", "pool"}`, absolute paths, pool null
+without `--pool`) records them; a run or `--check` without `--gaps` reuses
+the saved `A/unmeasured.json`'s `gaps_from` (a given `--pool` wins), so the
+step-4 re-check and its rewrite keep `requested` (review f1).
 """
 
 from __future__ import annotations
@@ -661,9 +665,15 @@ def main(argv: list[str] | None = None) -> int:
         marks, unread = plan_marks(args.workspace, args.area, ignored)
         references = _load(args.reference)
         speciality_map = _load(args.workspace / "speciality-map.json")
-        result = place(args.area, _load(args.workspace / "worklist.json"), speciality_map, references, marks)
+        worklist = _load(args.workspace / "worklist.json")
+        result = place(args.area, worklist, speciality_map, references, marks)
+        if args.gaps is None:
+            args.gaps, args.pool = _gaps_from(saved_file, args.pool)
+        asked: set = set()
         if args.gaps is not None:
             result.update(requested(args.gaps, speciality_map, args.pool, repo))
+            result["gaps_from"] = {"gaps": os.path.abspath(args.gaps),
+                                   "pool": os.path.abspath(args.pool) if args.pool is not None else None}
             asked = {r["speciality"] for r in result["requested"] if r["speciality"]}
             result["unplaced"] = [u for u in result["unplaced"]
                                   if not (u["speciality"] in asked and u["why"] == NO_NEW_ROW)]
@@ -706,6 +716,20 @@ def main(argv: list[str] | None = None) -> int:
     json.dump(output_keys(result) if args.keys else result, sys.stdout, indent=2)
     print()
     return _unplaced(result)
+
+
+def _gaps_from(saved_file: Path, pool: Path | None) -> tuple[Path | None, Path | None]:
+    """review f1: the `--gaps`/`--pool` the saved unmeasured.json was made with (its `gaps_from`), so a later run
+    or `--check` without `--gaps` (step 4, stage_status.py --first-check) measures the same requests; (None,
+    pool) when the saved file is absent, unreadable or made without `--gaps`. A given `--pool` wins."""
+    try:
+        made = json.loads(saved_file.read_text(encoding="utf-8")).get("gaps_from")
+    except (OSError, ValueError, AttributeError):
+        return None, pool
+    if not isinstance(made, dict) or not isinstance(made.get("gaps"), str):
+        return None, pool
+    saved_pool = made.get("pool")
+    return Path(made["gaps"]), pool if pool is not None else (Path(saved_pool) if isinstance(saved_pool, str) else None)
 
 
 def _rows(result: dict, key: str, code: int) -> int:

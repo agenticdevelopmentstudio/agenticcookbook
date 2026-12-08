@@ -532,7 +532,11 @@ speciality of the team (its leaf name, or a whole word of its
 absent or empty; `held` is the folder (relative to `<repo>`, else
 absolute) of an artifact named `<slug>` the cookbook or one of its
 dependencies already holds, else null. A requested speciality is never
-`unplaced`: the entry places it.
+`unplaced`: the entry places it. The output's `gaps_from` records the
+`--gaps` and `--pool` it was made with; every later `unmeasured.py` run
+without `--gaps` (the step-4 `--check`, `--check --digest` and rewrite,
+and `stage_status.py --first-check`) reuses the saved `A/unmeasured.json`'s,
+so they measure the same requests and never lose `requested`.
 - A row with `held` null goes under **Missing subjects**, its line citing
   `requested: <slug>`, and is proposed as a topic in **Proposed topics**.
 - A `held` row goes under **Overlaps**, citing `requested: <slug>` and the

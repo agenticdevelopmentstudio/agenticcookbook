@@ -955,3 +955,38 @@ def test_requested_malformed(tmp_path):
                                           {"line": 4, "text": "- Rough Spots: capitals"},
                                           {"line": 5, "text": "- no-topic:"},
                                           {"line": 6, "text": "rough-spots: no dash"}]
+
+
+def _unmeasured(ws: Path, *extra: str):
+    r = subprocess.run([sys.executable, str(SCRIPT), AREA, "--workspace", str(ws),
+                        "--reference", str(ws / "reference.json"), *extra], capture_output=True, text=True)
+    return r.returncode, r.stdout, r.stderr
+
+
+def test_a_run_without_gaps_reuses_the_saved_gaps_from(tmp_path):
+    # review f1: step 1.2 runs with --gaps; the step-4 --check, --check --digest and rewrite (and
+    # stage_status.py --first-check) run without it, and still measure the same requests.
+    ws = workspace(tmp_path, cases={"arc/design-roughness": "none"}, references=[])
+    pool = tmp_path / "pool"
+    pool_speciality(pool, "arc/design-roughness", ungrounded="no cookbook topic covers rough-spots yet")
+    gaps = tmp_path / "cookbook-gaps.md"
+    gaps.write_text("- rough-spots: Where a design is rough\n", encoding="utf-8")
+    code, data, err = run_gaps(ws, gaps, pool)
+    assert code == 0, err
+    assert data["gaps_from"] == {"gaps": str(gaps), "pool": str(pool)}
+    saved = ws / "areas" / AREA / "unmeasured.json"
+    saved.write_text(json.dumps(data), encoding="utf-8")
+    code, out, err = _unmeasured(ws, "--check")
+    assert code == 0 and json.loads(out)["check"] == "unchanged", (out, err)
+    code, out, err = _unmeasured(ws, "--check", "--digest")
+    assert code == 0 and "check unchanged" in out, (out, err)
+    code, out, err = _unmeasured(ws)          # the documented rewrite keeps requested and gaps_from
+    assert code == 0, err
+    again = json.loads(out)
+    assert again["requested"] == data["requested"] and again["gaps_from"] == data["gaps_from"]
+    assert again["unplaced"] == []
+    # with no saved file there is nothing to reuse: no requests, and the speciality is unplaced again
+    saved.unlink()
+    code, out, _ = _unmeasured(ws)
+    assert code == 2 and "requested" not in json.loads(out) and "gaps_from" not in json.loads(out)
+
