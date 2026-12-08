@@ -990,3 +990,31 @@ def test_a_run_without_gaps_reuses_the_saved_gaps_from(tmp_path):
     code, out, _ = _unmeasured(ws)
     assert code == 2 and "requested" not in json.loads(out) and "gaps_from" not in json.loads(out)
 
+
+def test_an_author_workspace_holds_on_no_unrequested_speciality(tmp_path):
+    # review f3: an author's worklist has no batches, so no roles plan can add the row an ungrounded speciality
+    # lacks; one no request names is listed in `unrequested`, advisory, and the run exits 0.
+    import unmeasured
+    ws = workspace(tmp_path, cases={"arc/design-roughness": "none", "arc/naming": "none",
+                                    "arc/split": "building-split"}, references=[])
+    (ws / "worklist.json").write_text(json.dumps({"batches": []}), encoding="utf-8")
+    pool = tmp_path / "pool"
+    pool_speciality(pool, "arc/design-roughness", ungrounded="rough-spots")
+    pool_speciality(pool, "arc/naming")
+    pool_speciality(pool, "arc/split")
+    gaps = tmp_path / "cookbook-gaps.md"
+    gaps.write_text("- rough-spots: Rough design\n", encoding="utf-8")
+    code, data, err = run_gaps(ws, gaps, pool)
+    assert code == 0, err
+    assert data["unplaced"] == []
+    assert data["unrequested"] == [{"speciality": "arc/naming", "why": unmeasured.NO_NEW_ROW},
+                                   {"speciality": "arc/split", "why": unmeasured.NO_BUILDING}]
+    # a team with no cookbook-gaps.md (no --gaps, no saved gaps_from): every one is advisory
+    code, out, err = _unmeasured(ws)
+    assert code == 0, err
+    assert [u["speciality"] for u in json.loads(out)["unrequested"]] == [
+        "arc/design-roughness", "arc/naming", "arc/split"]
+    # a devteam worklist with batches still stops on them, and has no unrequested key
+    ws2 = workspace(tmp_path / "dev", cases={"arc/naming": "none"}, references=[])
+    code, out, _ = _unmeasured(ws2)
+    assert code == 2 and "unrequested" not in json.loads(out)

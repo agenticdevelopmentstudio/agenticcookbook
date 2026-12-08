@@ -522,6 +522,14 @@ skill's to place: stop the stage, and name each speciality and its
 `why` to the cookbook's owner. If it exits 2 naming a file, that input is missing
 or unreadable: run the roles plan step that writes it.
 
+An author's workspace (its worklist `{"batches": []}`) has no roles plan
+to add the row a speciality lacks, so there a speciality left without one
+that no `cookbook-gaps.md` entry requests is listed in `unrequested`
+(`{speciality, why}`, the key present only then), never in `unplaced`: it
+is advisory and never stops the stage. Name each under **Owner
+questions**: the team grounds it on no topic of this cookbook until a
+`cookbook-gaps.md` entry requests one.
+
 **Requested entries** (rules-decide 7.2.11 to 7.2.16). When
 `team_checkout.py` printed `gaps`, run `unmeasured.py` with
 `--gaps <gaps> --pool <pool>` as well. Each line of the team's

@@ -42,7 +42,7 @@ OWNER = {**{k: "run_gaps.py" for k in (
     "measured_total", "lacking_pieces", "skill_version")},
          **{k: "unmeasured.py" for k in (
     "new_topics", "marked_here", "mark_conflicts", "against_survivor", "survivor_elsewhere", "unread_marks",
-    "ignored_marks", "requested", "malformed_requests", "gaps_from")},
+    "ignored_marks", "requested", "malformed_requests", "gaps_from", "unrequested")},
          **{k: "stage_status.py" for k in (
     "plan", "approval", "approval_why", "reference_hash", "cookr", "topics", "incoming", "incoming_unplanned",
     "conflicts", "pending_target", "speciality_points_at_copy", "stale_reference", "r9_stale", "plan_sections",

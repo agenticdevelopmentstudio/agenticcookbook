@@ -118,6 +118,10 @@ With `--gaps`, `gaps_from` (`{"gaps", "pool"}`, absolute paths, pool null
 without `--pool`) records them; a run or `--check` without `--gaps` reuses
 the saved `A/unmeasured.json`'s `gaps_from` (a given `--pool` wins), so the
 step-4 re-check and its rewrite keep `requested` (review f1).
+With a worklist of no batches (an author's workspace), a speciality that is
+`unplaced` for want of a new row or a building entry and that no request
+names moves to `unrequested` (`[{"speciality", "why"}]`, present only then):
+advisory, never exit 2, since no roles plan can add its row (review f3).
 """
 
 from __future__ import annotations
@@ -677,6 +681,12 @@ def main(argv: list[str] | None = None) -> int:
             asked = {r["speciality"] for r in result["requested"] if r["speciality"]}
             result["unplaced"] = [u for u in result["unplaced"]
                                   if not (u["speciality"] in asked and u["why"] == NO_NEW_ROW)]
+        if isinstance(worklist, dict) and not worklist.get("batches"):
+            # review f3: with no batches (an author's workspace) no roles plan can add the row a speciality
+            # lacks, so one no request names is advisory, never a stop; a requested one is the request's.
+            lacking = [u for u in result["unplaced"] if u["why"] in (NO_NEW_ROW, NO_BUILDING)]
+            result["unplaced"] = [u for u in result["unplaced"] if u not in lacking]
+            result["unrequested"] = [u for u in lacking if u["speciality"] not in asked]
     except SystemExit as e:
         print(e, file=sys.stderr)
         return 2
