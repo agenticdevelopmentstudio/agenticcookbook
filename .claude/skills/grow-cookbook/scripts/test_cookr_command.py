@@ -10,6 +10,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import pytest
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
@@ -86,6 +88,23 @@ def test_a_copy_of_the_command_elsewhere_runs_the_engine_installed_at_home(tmp_p
     beside = tmp_path / "opt" / "lib" / "adtoolkit"
     _kit(beside)
     assert cookr_command.package_dir(command) == beside.joinpath(*GROUP, "shared").resolve()
+
+
+def test_two_cookr_tools_in_one_kit_are_refused_as_the_command_refuses(tmp_path, monkeypatch):
+    # tool_paths.find_in_tools raises AmbiguousToolPath for two matches, so
+    # the command fails there; the lookup names both instead of guessing
+    monkeypatch.setenv("HOME", str(tmp_path / "home"))
+    prefix = tmp_path / ".local"
+    kit = prefix / "lib" / "adtoolkit"
+    _kit(kit)
+    stale = kit / "tools" / "other" / "cookr"
+    stale.mkdir(parents=True)
+    (stale / "tool.json").write_text("{}")
+    (stale / "VERSION").write_text("0.1.0\n")
+    command = _command(prefix / "bin" / "cookr")
+    with pytest.raises(cookr_command.AmbiguousTool, match="more than one tool"):
+        cookr_command.package_dir(command)
+    assert cookr_command.main(["--cookr", str(command)]) == 2
 
 
 def test_no_engine_in_any_place_is_none(tmp_path, monkeypatch):

@@ -536,10 +536,14 @@ def cookr_pieces(file: str, cookr_py: str, cli: Path | None) -> list[list]:
     cookr's own (`cookbook_engine.gaps.pieces`, imported from the engine
     that command runs, which no cookr command prints: the folder
     cookr_command.package_dir finds, else whatever `cookr_py` itself
-    imports). Raises ValueError when cookr cannot cut it."""
+    imports). Raises ValueError when cookr cannot cut it, a kit holding two
+    cookr tools included."""
     if cli is None:
         raise ValueError(f"cookr could not cut {file}: {cookr_command.MISSING}")
-    lib = cookr_command.package_dir(cli)
+    try:
+        lib = cookr_command.package_dir(cli)
+    except cookr_command.AmbiguousTool as e:
+        raise ValueError(f"cookr could not cut {file}: {e}") from e
     env = {**os.environ, "PYTHONPATH": str(lib)} if lib else None      # None: cookr_py's own environment
     code = ("import json, sys; from cookbook_engine.gaps import MIN_WORDS, pieces; "
             "t = open(sys.argv[1], encoding='utf-8').read(); "

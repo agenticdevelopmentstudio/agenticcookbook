@@ -98,10 +98,18 @@ def _kit_root(command: Path) -> Path | None:
     return next((root for root in candidates if (root / KIT / "__init__.py").is_file()), None)
 
 
+class AmbiguousTool(LookupError):
+    """More than one cookr tool under a kit's tools/ holds a VERSION: the
+    command's own lookup (tool_paths.find_in_tools) raises AmbiguousToolPath
+    there, so this one refuses too, naming every match."""
+
+
 def _tool_under(root: Path) -> Path:
     """cookr's tool folder under the kit `root`: the one tool (a folder holding
     `tool.json`, below at most MAX_GROUPING grouping folders under `tools/`) named cookr that
-    holds a VERSION, else `<root>/tools/cookr` (tool_paths._under_root)."""
+    holds a VERSION, else `<root>/tools/cookr` when there is none
+    (tool_paths._under_root). More than one raises AmbiguousTool, as the
+    command's own lookup does."""
     tools = root / "tools"
     found, seen = [], set()
     for here, dirs, files in os.walk(tools, followlinks=True):
@@ -120,7 +128,11 @@ def _tool_under(root: Path) -> Path:
             dirs[:] = []
             continue
         dirs[:] = [d for d in dirs if d not in PRUNED and not d.startswith(".")]
-    return found[0] if len(found) == 1 else tools / TOOL
+    if len(found) > 1:
+        listed = "\n  ".join(str(f) for f in sorted(found))
+        raise AmbiguousTool(f"{TOOL}/VERSION is in more than one tool under {tools}; "
+                            f"keep one and remove the others:\n  {listed}")
+    return found[0] if found else tools / TOOL
 
 
 def package_dir(command: str | os.PathLike) -> Path | None:
@@ -136,7 +148,9 @@ def package_dir(command: str | os.PathLike) -> Path | None:
     `~/.local/lib/adtoolkit`). It is the lookup the command's own
     `tool_paths.add_lib` makes (`group_shared`), so the engine found is the
     one the command runs. None when that folder holds no engine: the
-    caller's python must then import it from its own environment."""
+    caller's python must then import it from its own environment. Raises
+    AmbiguousTool when the kit holds more than one cookr tool, where the
+    command itself fails."""
     here = Path(command).resolve()
     candidates = [above.parent / "shared" for above in here.parents
                   if above.name == TOOL and (above / "VERSION").is_file()][:1]
@@ -175,7 +189,11 @@ def main(argv: list[str] | None = None) -> int:
     if command is None:
         print(f"cookr_command.py: {MISSING}", file=sys.stderr)
         return 2
-    lib = package_dir(command)
+    try:
+        lib = package_dir(command)
+    except AmbiguousTool as e:
+        print(f"cookr_command.py: {e}", file=sys.stderr)
+        return 2
     print(json.dumps({"cookr": str(command), "version": version(command),
                       "package": str(lib) if lib else None}, indent=2))
     return 0
