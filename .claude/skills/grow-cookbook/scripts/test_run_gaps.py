@@ -28,7 +28,8 @@ from reference_format import REFERENCE_FORMAT as FORMAT  # noqa: E402
 import stage_status  # noqa: E402
 
 # The installed cookr command ($COOKR_CMD, else `cookr` on PATH): cookr lives in
-# adtoolkit (the command in tools/cookr/, the engine in lib/cookbook_engine/),
+# adtoolkit (the command in tools/development/cookbook/cookr/, the engine in that
+# group's shared/cookbook_engine/),
 # and adtoolkit's ./install puts it in ~/.local/bin.
 CLI = cookr_command.find()
 _LIB = cookr_command.package_dir(CLI) if CLI else None
@@ -669,7 +670,7 @@ def test_cookr_pieces_raises_when_cookr_cannot_cut(tmp_path, monkeypatch):
     (tmp_path / "empty" / "bin").mkdir(parents=True)
     with monkeypatch.context() as m:
         # a copy of the command anywhere else runs the engine installed at
-        # ~/.local/lib/adtoolkit/lib (cookr_command.package_dir): a home with
+        # ~/.local/lib/adtoolkit (cookr_command.package_dir): a home with
         # no kit, or the host's installed adtoolkit would answer for it
         m.setenv("HOME", str(tmp_path / "home"))
         with pytest.raises(ValueError):
@@ -686,12 +687,14 @@ def test_cookr_pieces_names_a_cookr_older_than_the_engine(tmp_path):
     # run cookr
     f = tmp_path / "x.txt"
     f.write_text("One sentence long enough to be measured by cookr here.\n")
-    kit = tmp_path / "adtoolkit"
-    (kit / "lib" / "cookbook_engine").mkdir(parents=True)
-    (kit / "lib" / "cookbook_engine" / "__init__.py").write_text("")
-    (kit / "tools" / "cookr" / "bin").mkdir(parents=True)
+    # adtoolkit's layout: the cookr tool and the engine in the cookbook group's shared/
+    group = tmp_path / "adtoolkit" / "tools" / "development" / "cookbook"
+    (group / "shared" / "cookbook_engine").mkdir(parents=True)
+    (group / "shared" / "cookbook_engine" / "__init__.py").write_text("")
+    (group / "cookr" / "bin").mkdir(parents=True)
+    (group / "cookr" / "VERSION").write_text("0.24.12\n")
     with pytest.raises(ValueError) as e:
-        run_gaps.cookr_pieces(str(f), sys.executable, kit / "tools" / "cookr" / "bin" / "cookr")
+        run_gaps.cookr_pieces(str(f), sys.executable, group / "cookr" / "bin" / "cookr")
     assert "older than this skill" in str(e.value) and "hint:" not in str(e.value)
 
 
