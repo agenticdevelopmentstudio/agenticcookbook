@@ -39,8 +39,9 @@ ENV = "COOKR_CMD"
 ENGINE = "cookbook_engine"      # the package of the cookbook group's shared/ that holds cookr's engine
 TOOL = "cookr"                  # the tool's directory name in adtoolkit's tools/
 KIT = "adscriptingkit"          # the package whose folder marks adtoolkit's kit root
-# adtoolkit's tool layout (adscriptingkit/services/paths/tool_paths.py): a tool
-# sits at most MAX_GROUPING folders below tools/, and the walk for one never
+# adtoolkit's tool layout (adscriptingkit/services/paths/tool_paths.py): at most
+# MAX_GROUPING grouping folders lie between tools/ and a tool (tools/<cat>/<group>/
+# <tool>, so cookr's own folder is one level deeper), and the walk for one never
 # enters these folders
 MAX_GROUPING = 2
 PRUNED = frozenset({
@@ -99,7 +100,7 @@ def _kit_root(command: Path) -> Path | None:
 
 def _tool_under(root: Path) -> Path:
     """cookr's tool folder under the kit `root`: the one tool (a folder holding
-    `tool.json`, at most MAX_GROUPING folders below `tools/`) named cookr that
+    `tool.json`, below at most MAX_GROUPING grouping folders under `tools/`) named cookr that
     holds a VERSION, else `<root>/tools/cookr` (tool_paths._under_root)."""
     tools = root / "tools"
     found, seen = [], set()
