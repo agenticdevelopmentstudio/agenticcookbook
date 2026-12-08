@@ -144,8 +144,8 @@ The devteam's text and the existing artifact are inputs to check against the res
 
 Measure what the area lacks against the devteam's specialities and propose its topics to the cookbook's owner. **Before running stage 1, read [references/stage-1.md](references/stage-1.md).**
 
-1. Measure the gaps. Every command that writes a file runs under `write_on_success.py`, never a `>` redirect, except a script that writes its own files: `run_gaps.py`, `mark.py`, `stage_status.py --first-check` and `--record-others --write` (G267).
-   1. The area's reference files, once per area. `team_checkout.py` prints the team's `reference` and `map` commands (an author's cookbook adds `--team <team dir> --pool <pool>`; stage-1.md *Step 1.1*); run its `map` command, then its `reference` command under `write_on_success.py` into A/reference.json. For the devteam that is:
+1. Measure the gaps. Every command that writes a file runs under `write_on_success.py`, never a `>` redirect, except a script that writes its own files: `run_gaps.py`, `mark.py`, `stage_status.py --first-check` and `--record-others --write` (G267), and a named team's `map` command (`--out`).
+   1. The area's reference files, once per area. `team_checkout.py` prints the team's `reference` and `map` commands (an author's cookbook adds `--team <team dir> --pool <pool>`; stage-1.md *Step 1.1*). For a named team (`kind: team`), run its `map` command, then its `reference` command under `write_on_success.py` into A/reference.json; the `map` command writes `<workspace>/speciality-map.json` itself, never wrapped. The devteam's `map` is never run here: the roles plan keeps the workspace's speciality-map.json, and its `map` only prints rows. For the devteam the step is:
       ```
       $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/team_checkout.py --repo <repo> --area <area> --workspace <workspace>
       mkdir -p A/reference A/gaps

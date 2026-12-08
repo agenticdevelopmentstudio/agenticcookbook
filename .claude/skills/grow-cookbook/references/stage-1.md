@@ -233,8 +233,9 @@ either governs (1.4.36, G141).
    a missing folder exits 2 naming it, writing nothing, 1.4.37, G174), and it puts the output in
    place only when the command exits 0, so a failed command never leaves an
    empty or partial file behind. A script that writes its own files is never
-   wrapped: `run_gaps.py` (`A/run_gaps.json`, `A/gaps/`), `mark.py` and
-   `stage_status.py --first-check` or `--record-others --write` (1.4.42, G267). On any other exit it shows what the command
+   wrapped: `run_gaps.py` (`A/run_gaps.json`, `A/gaps/`), `mark.py`,
+   `stage_status.py --first-check` or `--record-others --write` (1.4.42, G267), and a named
+   team's `map` command (`<workspace>/speciality-map.json`, its `--out`). On any other exit it shows what the command
    printed, its message included, and exits with the command's code. It exits 2 when the command edited `<file>`
    in place (an editor such as `sed -i` that prints nothing): nothing is written over it, the edit stands, and one
    line says so; run an in-place edit on its own, never under this wrapper (1.4.40, G231).
@@ -339,6 +340,8 @@ read (1.4.33, G109).
      under `write_on_success.py A/reference.json -- <the reference argv>`.
    - **Neither flag** is the devteam exactly as before (`kind: devteam`):
      `reference` is `<devteam>/speciality_reference.py` with the arguments below.
+     Its `map` is never run here: the roles plan keeps the workspace's
+     `speciality-map.json`, and `speciality_map.py --json` only prints rows.
    - **Neither flag and no devteam checkout** exits 2 saying an author's
      cookbook names its team with `--team <team dir> --pool <pool>`.
 

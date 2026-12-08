@@ -557,6 +557,12 @@ def test_stages_write_in_author_cookbook():
         ("SKILL.md", "`git -C ${CLAUDE_SKILL_DIR} rev-parse --show-toplevel`"),
         ("SKILL.md", "scripts/team_checkout.py --repo <repo> --area <area> --workspace <workspace>"),
         ("SKILL.md", "run its `map` command, then its `reference` command"),
+        # review f8: only a named team runs `map`, unwrapped; the devteam's would overwrite the roles plan's map
+        ("SKILL.md", "For a named team (`kind: team`), run its `map` command"),
+        ("SKILL.md", "The devteam's `map` is never run here"),
+        ("SKILL.md", "and a named team's `map` command (`--out`)"),
+        ("references/stage-1.md", "and a named team's `map` command"),
+        ("references/stage-1.md", "Its `map` is never run here"),
         ("SKILL.md", "`--team <team dir> --pool <pool>`"),
         ("SKILL.md", "every `cookr validate` passes `--require-dependencies` when `cookr dependencies --json` "
                      "lists any dependency"),
