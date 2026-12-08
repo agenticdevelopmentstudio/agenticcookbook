@@ -7,7 +7,7 @@ PR #72 (`dd2e4670`, `44c510bf`), PR #74 (`689ab01`, `e75c550`), PR #78
 skill-router `a7a9177` (0.6.0), `262439a` (0.7.0), `cb1207a`.
 
 **2026-12-03: cookr moved out of this repo.** cookr (0.23.9: the CLI, its skill
-and its hook) now lives in adtoolkit under `tools/cookr/`, and adtoolkit's
+and its hook) now lives in adtoolkit under `tools/development/cookbook/cookr/`, and adtoolkit's
 `./install` installs it. This repo holds content only: the top-level `skills/`
 tree and the root `install` and `uninstall` are gone, and every cookr source
 path and `./install` below describes the repo as it was on that entry's date. A
@@ -275,7 +275,7 @@ committed in adtoolkit, refreshed there with `materialize_references.py`).
 **Closed by PR #74:** cookr's `validate` and `update` read folders now (on
 2026-11-07 they still read docs).
 
-cookr (in adtoolkit, `tools/cookr/`, since 2026-12-03; cookr 0.10.0 and cookr skill 0.11.0 when this was written) is the compiler:
+cookr (in adtoolkit, `tools/development/cookbook/cookr/`, since 2026-12-03; cookr 0.10.0 and cookr skill 0.11.0 when this was written) is the compiler:
 
 - `convert` / `convert --update` — doc → folder, lossless; folds `.md` edits back.
 - `compile --target doc|skill [--for T]` — folder → doc, or → one routed skill
