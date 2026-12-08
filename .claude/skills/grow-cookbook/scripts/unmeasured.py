@@ -99,7 +99,7 @@ order, `[]` for an absent or empty file. `speciality` is the team's
 ungrounded speciality (a `speciality-map.json` row with no topic, and with
 `--pool`, a pool SKILL.md with no `metadata.cookbook`) whose
 `metadata.ungrounded` names the slug as a whole kebab word, or whose name
-(the key's last segment) is the slug; else null. Without `--pool` only the
+(the key's last segment) is the slug, a name match first (review f4); else null. Without `--pool` only the
 name is matched. `held` is a cookbook folder holding `artifact.json` whose
 last segment is the slug, in `<repo>/cookbook/` or a dependency's (each
 checkout `cookr dependencies --json` lists, for a repo with a
@@ -252,7 +252,9 @@ def requested(gaps: Path, speciality_map: list, pool: Path | None, repo: Path | 
     candidates = _ungrounded(speciality_map, pool) if entries else []
     rows = []
     for slug, topic in entries:
-        speciality = next((k for k, reason in candidates if _leaf(k) == slug or _names_slug(reason, slug)), None)
+        # A speciality named the slug wins over an earlier one whose ungrounded text only mentions it (review f4).
+        speciality = next((k for k, _ in candidates if _leaf(k) == slug),
+                          next((k for k, reason in candidates if _names_slug(reason, slug)), None))
         rows.append({"slug": slug, "topic": topic, "speciality": speciality, "held": _held(slug, repo)})
     return {"requested": rows, "malformed_requests": malformed}
 

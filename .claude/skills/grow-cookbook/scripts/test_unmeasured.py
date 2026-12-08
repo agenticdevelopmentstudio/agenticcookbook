@@ -863,6 +863,20 @@ def test_requested_whole_word_only(tmp_path):
     assert data["requested"] == [{"slug": "spots", "topic": "Spots", "speciality": None, "held": None}]
 
 
+def test_requested_name_beats_an_earlier_mention(tmp_path):
+    # review f4: `arc/a`'s ungrounded text mentions `naming` and comes first in the map; the speciality
+    # named `naming` is the one the entry places, and nothing is left unplaced.
+    ws = workspace(tmp_path, cases={"arc/a": "none", "arc/naming": "none"}, references=[])
+    pool = tmp_path / "pool"
+    pool_speciality(pool, "arc/a", ungrounded="see naming")
+    pool_speciality(pool, "arc/naming")
+    gaps = tmp_path / "cookbook-gaps.md"
+    gaps.write_text("- naming: How things are named\n- see: Seeing\n", encoding="utf-8")
+    code, data, err = run_gaps(ws, gaps, pool)
+    assert [(r["slug"], r["speciality"]) for r in data["requested"]] == [("naming", "arc/naming"), ("see", "arc/a")]
+    assert code == 0 and data["unplaced"] == [], err
+
+
 def test_requested_absent(tmp_path):
     # 7.2.13: no gaps file: requested is [] and stage 1 runs
     ws = workspace(tmp_path)
