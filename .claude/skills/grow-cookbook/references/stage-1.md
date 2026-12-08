@@ -64,7 +64,7 @@ take the area positionally too (G299):
    and `stage_status.py --keys --area <area> --workspace <workspace> --repo <repo>` prints `other_plans_changed` as its count
    and the plans it names (`--rows other_plans_changed` prints the rows,
    G219). Each key belongs to one script (1.4.39, G220), and `--rows KEY`
-   on another script exits 2 naming the cookbook's owner:
+   on another script exits 2 naming the script that owns it:
    - `stage_status.py`: `next`, `next_why`, `plan`, `approval`,
      `reference_hash`, `incoming`, `conflicts`, `pending_target`, the holds
      above and the advisory lists (`other_plans_changed` rows carry `plan`,
