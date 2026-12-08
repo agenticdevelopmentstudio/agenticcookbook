@@ -108,10 +108,10 @@ $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/stage_status.py --area <area> --workspace 
 (no `cookbook/` directory), so `<repo>` was derived
 wrongly. It prints JSON:
 - `cookr`: the installed cookr's version (what `<cookr> --version` answers;
-  null with no `cookr` command) and whether it is at least 0.24.0. **When `cookr.ok` is false, stop**: say
-  "the installed cookr is `<version>`; /grow-cookbook needs 0.24.0 or later"
-  and do nothing else. An older cookr lacks what the rules decide with: the `slot` and `split` verdicts,
-  `roles rename` and `roles rule`, and lossless's `returned` and `replaced` (`references/tools.md`, *The cookr command*).
+  null with no `cookr` command) and whether it is at least 0.24.12. **When `cookr.ok` is false, stop**: say
+  "the installed cookr is `<version>`; /grow-cookbook needs 0.24.12 or later"
+  and do nothing else. An older cookr lacks `cookr dependencies` and `validate --require-dependencies`, or the
+  rules' verdicts and `roles` commands (`references/tools.md`, *The cookr command*).
 - whether the plan exists, and whether its approval is `current` (it names
   the plan's `git hash-object` and `reference-hash`, A/reference.json's, 1.4.30).
 - per topic: its `artifact` (below), which stage files exist, the `next`
@@ -465,7 +465,7 @@ open findings are in `integrate.md`.
 
 ## Guards
 
-- **The installed cookr, 0.24.0 or later**, run under `$COOKR_PY` as the line above gives it.
+- **The installed cookr, 0.24.12 or later**, run under `$COOKR_PY` as the line above gives it.
 - **Research first.** No rule is written that cites no claim, and no claim is
   taken from the devteam's text, the existing artifact, or memory.
 - **The cookbook's owner approves the area plan** before any research, and decides each real split in `owner-list.md`.

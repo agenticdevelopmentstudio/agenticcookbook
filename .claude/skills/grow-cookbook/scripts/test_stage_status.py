@@ -109,7 +109,7 @@ def _no_installed_cookr(monkeypatch):
     _env = None      # a caller outside a test of this module fails, rather than leaving $COOKR_CMD set
 
 
-def cookr_skill(repo: Path, version="0.24.0") -> None:
+def cookr_skill(repo: Path, version="0.24.12") -> None:
     """Make the installed cookr one of `version` (`repo` is kept for the
     callers: the version is no longer read from the repo)."""
     f = _FAKES / version / "cookr"
@@ -178,16 +178,19 @@ def test_the_status_says_whether_the_installed_cookr_is_new_enough(tmp_path):
     # stage 5 relies on: 0.21.1 ignores a `retargeted` record; 0.21.4's
     # `--retarget` refuses targets that trip, so a bad pick spends nothing;
     # 0.24.0 is where the rules decide: the slot and split verdicts, roles
-    # rename and rule with rule_aliases, lossless's returned and replaced.
-    cookr_skill(tmp_path, "0.24.0")
-    assert run(tmp_path)["cookr"] == {"version": "0.24.0", "minimum": "0.24.0", "ok": True}
-    cookr_skill(tmp_path, "0.24.1")
-    assert run(tmp_path)["cookr"] == {"version": "0.24.1", "minimum": "0.24.0", "ok": True}
-    for old in ("0.23.24", "0.23.0", "0.21.4", "0.21.3", "0.21.0", "0.20.2", "0.19.5"):
+    # rename and rule with rule_aliases, lossless's returned and replaced;
+    # 0.24.12 adds `cookr dependencies` and `validate --require-dependencies`
+    # (rules-decide 7.2): 0.24.9 passed the old guard yet has neither (review f2).
+    cookr_skill(tmp_path, "0.24.12")
+    assert run(tmp_path)["cookr"] == {"version": "0.24.12", "minimum": "0.24.12", "ok": True}
+    cookr_skill(tmp_path, "0.25.0")
+    assert run(tmp_path)["cookr"] == {"version": "0.25.0", "minimum": "0.24.12", "ok": True}
+    for old in ("0.24.11", "0.24.9", "0.24.0", "0.23.24", "0.23.0", "0.21.4", "0.21.3", "0.21.0", "0.20.2",
+                "0.19.5"):
         cookr_skill(tmp_path, old)
-        assert run(tmp_path)["cookr"] == {"version": old, "minimum": "0.24.0", "ok": False}
+        assert run(tmp_path)["cookr"] == {"version": old, "minimum": "0.24.12", "ok": False}
     _env.setenv("COOKR_CMD", NO_COOKR)      # no cookr command at all
-    assert run(tmp_path)["cookr"] == {"version": None, "minimum": "0.24.0", "ok": False}
+    assert run(tmp_path)["cookr"] == {"version": None, "minimum": "0.24.12", "ok": False}
 
 
 def test_every_topic_waits_for_the_plan_and_its_approval(tmp_path):

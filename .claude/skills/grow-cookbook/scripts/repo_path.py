@@ -12,7 +12,9 @@ naming the script and asking for --repo: a script run from the workspace
 
 `dependency_checkouts(repo)` is each checkout `cookr dependencies --json`
 lists for a repo with a `.cookr.json` (cookr, the installed command
-cookr_command.py finds, is the one reader of dependency locations). `cookbook_owner(repo)` is
+cookr_command.py finds, is the one reader of dependency locations), and
+`dependencies(repo)` every entry it lists; a cookr that cannot list them
+exits naming why. `cookbook_owner(repo)` is
 the first author of `cookbook/cookbook.json`'s `attribution`, who approves
 the area plans of that cookbook.
 """
@@ -47,12 +49,13 @@ def cookbook_repo(given: str | os.PathLike | None, script: str) -> Path:
                      "pass --repo <the cookbook repo>" + one_word_hint())
 
 
-def dependency_checkouts(repo: str | os.PathLike, python: str | None = None,
-                         cookr: str | os.PathLike | None = None) -> list[Path]:
-    """Each reachable dependency's checkout, in `cookr dependencies --json` order, run by the installed cookr
-    (`cookr`, else $COOKR_CMD, else `cookr` on PATH: cookr_command.py). [] for a repo with no `.cookr.json`
-    (it declares no dependency, so cookr is not run), with no cookr command, or when cookr cannot list them: an
-    unreachable dependency is `cookr validate --require-dependencies`'s to refuse, not this lookup's."""
+def dependencies(repo: str | os.PathLike, python: str | None = None,
+                 cookr: str | os.PathLike | None = None) -> list[dict]:
+    """Every dependency `cookr dependencies --json` lists for the repo, reachable or not, run by the installed
+    cookr (`cookr`, else $COOKR_CMD, else `cookr` on PATH: cookr_command.py). [] for a repo with no
+    `.cookr.json` (it declares no dependency, so cookr is not run). For a repo with one, no cookr command, or a
+    cookr that cannot list them (an older one has no `dependencies`: stage_status.py's MINIMUM), is a
+    SystemExit naming why, never "no dependencies" (review f2)."""
     repo = Path(repo)
     if not (repo / ".cookr.json").is_file():
         return []
@@ -60,14 +63,27 @@ def dependency_checkouts(repo: str | os.PathLike, python: str | None = None,
     import cookr_command      # noqa: E402  (stdlib only, beside this file)
     command = cookr_command.find(cookr)
     if command is None:
-        return []
+        raise SystemExit(f"{repo / '.cookr.json'} declares the cookbook's dependencies, and {cookr_command.MISSING}")
+    why = "it did not run"
     try:
         r = subprocess.run([python or sys.executable, "-P", str(command), "-p", str(repo), "dependencies", "--json"],
                            capture_output=True, text=True)
-        listed = json.loads(r.stdout)["dependencies"] if r.returncode == 0 else []
+        why = (r.stderr.strip().splitlines() or [f"exit {r.returncode}, no dependency list"])[-1]
+        listed = json.loads(r.stdout)["dependencies"] if r.returncode == 0 else None
     except (OSError, ValueError, KeyError, TypeError):
-        return []
-    return [Path(d["checkout"]) for d in listed if isinstance(d, dict) and d.get("checkout")]
+        listed = None
+    if not isinstance(listed, list):
+        raise SystemExit(f"cookr cannot list the dependencies {repo / '.cookr.json'} declares ({why}): "
+                         "/grow-cookbook needs a cookr with `cookr dependencies` (stage_status.py's MINIMUM)")
+    return [d for d in listed if isinstance(d, dict)]
+
+
+def dependency_checkouts(repo: str | os.PathLike, python: str | None = None,
+                         cookr: str | os.PathLike | None = None) -> list[Path]:
+    """Each reachable dependency's checkout, in `cookr dependencies --json` order (`dependencies`, which exits
+    when cookr cannot list them); an unreachable dependency is `cookr validate --require-dependencies`'s to
+    refuse, not this lookup's."""
+    return [Path(d["checkout"]) for d in dependencies(repo, python, cookr) if d.get("checkout")]
 
 
 def cookbook_owner(repo: str | os.PathLike) -> str | None:

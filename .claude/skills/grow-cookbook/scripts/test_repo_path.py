@@ -77,10 +77,27 @@ def test_dependency_checkouts_run_the_installed_cookr(tmp_path, monkeypatch):
                     % (str(repo), str(dep)), encoding="utf-8")
     monkeypatch.setenv("COOKR_CMD", str(fake))
     assert repo_path.dependency_checkouts(repo) == [dep]
-    # no cookr command at all: no dependency listed, nothing raised
+    assert [d["name"] for d in repo_path.dependencies(repo)] == ["dep", "gone"]
+    # review f2: a cookr that cannot list them (0.24.9 has no `dependencies`) stops, never reads as "none"
+    old = tmp_path / "bin" / "old-cookr"
+    old.write_text("import sys\nprint(\"cookr: error: argument command: invalid choice: 'dependencies'\", "
+                   "file=sys.stderr)\nsys.exit(2)\n", encoding="utf-8")
+    monkeypatch.setenv("COOKR_CMD", str(old))
+    with pytest.raises(SystemExit) as e:
+        repo_path.dependency_checkouts(repo)
+    assert "cannot list the dependencies" in str(e.value) and "invalid choice" in str(e.value)
+    garbled = tmp_path / "bin" / "garbled-cookr"
+    garbled.write_text("print('not json')\n", encoding="utf-8")
+    monkeypatch.setenv("COOKR_CMD", str(garbled))
+    with pytest.raises(SystemExit) as e:
+        repo_path.dependencies(repo)
+    assert "cannot list the dependencies" in str(e.value)
+    # no cookr command at all, beside a .cookr.json: stops naming it
     monkeypatch.delenv("COOKR_CMD")
     monkeypatch.setenv("PATH", str(tmp_path / "empty"))
-    assert repo_path.dependency_checkouts(repo) == []
+    with pytest.raises(SystemExit) as e:
+        repo_path.dependency_checkouts(repo)
+    assert ".cookr.json" in str(e.value) and "no `cookr` command" in str(e.value)
 
 
 def test_cookbook_json_marker(tmp_path):

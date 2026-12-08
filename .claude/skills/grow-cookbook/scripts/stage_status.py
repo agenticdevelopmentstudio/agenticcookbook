@@ -10,7 +10,7 @@ relative to the current directory; --workspace defaults to
     {"area", "dir", "plan": bool, "approval": "missing"|"current"|"stale",
      "approval_why": None|"no_record"|"plan_changed"|"reference_hash"|"reference_format",
      "reference_hash": str|None,
-     "cookr": {"version": str|None, "minimum": "0.24.0", "ok": bool},
+     "cookr": {"version": str|None, "minimum": "0.24.12", "ok": bool},
      "topics": {name: {"artifact": path, "folder": bool, "research": bool,
                        "second_check": bool,
                        "written": bool, "owner_list": bool,
@@ -241,7 +241,7 @@ from reference_format import (NO_REPORT_WHY, NO_WRITER, REPORT_STALE_WHY, is_cur
 from repo_path import (add_area, area_arg, check_area, cookbook_owner, cookbook_repo,  # noqa: E402
                        skill_version)
 
-MINIMUM = "0.24.0"      # the rules decide: slot/split, roles rename/rule, returned/replaced
+MINIMUM = "0.24.12"     # cookr dependencies, validate --require-dependencies (rules-decide 7.2; review f2)
 ROLES = ("rules", "review-focus", "review-bar", "build-bar")
 _RULE = re.compile(r"^[-*+] \*\*[a-z0-9]+(?:-[a-z0-9]+)*\*\*:", re.M)
 _CITATION = re.compile(r"\(claims?:[ \t]*[^)\n]*\)")

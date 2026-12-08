@@ -53,8 +53,13 @@ runs that command under `$COOKR_PY`. `scripts/cookr_command.py` prints the
 one the scripts use: `--cookr` where a script is given it, else `$COOKR_CMD`,
 else `cookr` on PATH. With none, adtoolkit's `./install` installs it.
 
-The skill needs cookr 0.24.0 or later (`stage_status.py`'s `MINIMUM`,
-compared with what `<cookr> --version` answers). 0.24.0 is where the rules
+The skill needs cookr 0.24.12 or later (`stage_status.py`'s `MINIMUM`,
+compared with what `<cookr> --version` answers). 0.24.12 adds
+`cookr dependencies --json` and `cookr validate --require-dependencies`,
+which an author's cookbook with dependencies runs (rules-decide 7.2); a repo
+with a `.cookr.json` whose cookr cannot list its dependencies stops the
+script that asked (`repo_path.py`'s `dependency_checkouts`), never reading
+it as "no dependencies". 0.24.0 is where the rules
 decide: the `slot` and `split` verdicts and their checks (`bad-verdict`
 widened, `undeclared-slot`, and under `validate --research` only
 `open-question-not-split` and `split-not-asked`), `owner-decides` only for
