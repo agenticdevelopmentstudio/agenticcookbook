@@ -64,7 +64,7 @@ take the area positionally too (G299):
    and `stage_status.py --keys --area <area> --workspace <workspace> --repo <repo>` prints `other_plans_changed` as its count
    and the plans it names (`--rows other_plans_changed` prints the rows,
    G219). Each key belongs to one script (1.4.39, G220), and `--rows KEY`
-   on another script exits 2 naming the owner:
+   on another script exits 2 naming the cookbook's owner:
    - `stage_status.py`: `next`, `next_why`, `plan`, `approval`,
      `reference_hash`, `incoming`, `conflicts`, `pending_target`, the holds
      above and the advisory lists (`other_plans_changed` rows carry `plan`,
@@ -149,7 +149,7 @@ take the area positionally too (G299):
    `--check` after the final edit, the hand-off check, with
    `run_gaps.py --check-homes --area <area> --workspace <workspace> --repo <repo>` and
    `run_gaps.py --check-verdicts --area <area> --workspace <workspace> --repo <repo>` (step 4, 1.4.43). `next: approve` follows any rewrite of an approved plan (the
-   plan changed since its approval): the owner approves it again (G301).
+   plan changed since its approval): the cookbook's owner approves it again (G301).
 
 The commands, in full (1.4.36, G139; 1.4.39, G197); the two
 `quote_building.py` lines re-quote one building speciality (item 4):
@@ -173,7 +173,7 @@ workspace has them (the roles plan's worklist and speciality map).
 `A/gaps/new-<name>.json`, `A/gaps/home--<topic>.json`, `A/run_gaps.json`,
 `A/unmeasured.json`, `A/building-<name>.json`,
 `A/building-<name>-quoted.json`, `A/homes.json` (`mark.py --home N=AREA:TOPIC`),
-`A/held.json` (`mark.py --held`), and `A/approval.md` once the owner approves.
+`A/held.json` (`mark.py --held`), and `A/approval.md` once the cookbook's owner approves.
 It also reads every other area plan in `<workspace>/areas/` and their
 `building-<name>.json` marks files (step 1.2, step 3).
 Stage 1 writes nothing in the cookbook. To read a topic's text whole, run
@@ -317,7 +317,35 @@ read (1.4.33, G109).
 ### Step 1.1: the area's reference files
 
 1. Create the area's folders, then write the area's specialities'
-   reference files, once per area:
+   reference files, once per area. First ask `team_checkout.py` which team
+   measures the area and how:
+
+   ```
+   $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/team_checkout.py --repo <repo> --area <area> --workspace <workspace> [--team <team dir> --pool <pool> [--pipeline <pipeline checkout>]]
+   ```
+
+   It prints `{"team", "pool", "kind", "reference", "map", ...}`, each command an
+   argv list, or exits 2 with one plain message: show it and stop.
+   - **An author's cookbook** names its team: `--team <team dir> --pool <pool>`
+     (`kind: team`). Its commands are the engine's `teamtools demand map` and
+     `teamtools demand reference`, run from the pipeline checkout
+     (`--pipeline`, else `$MYAGENTICTEAMS_PIPELINE_CHECKOUT`; neither exits 2
+     naming both). When the team carries `<team>/cookbook-gaps.md`, `gaps`
+     names it and the `reference` command already passes `--gaps`: each
+     ungrounded speciality an entry requests is measured too. Run the `map`
+     command first (it writes `<workspace>/speciality-map.json` itself), write
+     `<workspace>/worklist.json` as `{"batches": []}` when the workspace has
+     none (an author's cookbook has no worklist), then the `reference` command
+     under `write_on_success.py A/reference.json -- <the reference argv>`.
+   - **Neither flag** is the devteam exactly as before (`kind: devteam`):
+     `reference` is `<devteam>/speciality_reference.py` with the arguments below.
+   - **Neither flag and no devteam checkout** exits 2 saying an author's
+     cookbook names its team with `--team <team dir> --pool <pool>`.
+
+   Every file either command writes is under `<repo>` or the workspace;
+   neither writes into the team, the pool or the shared cookbook.
+
+   For the devteam, the reference step is:
 
 `--area` writes only this area's specialities: those whose topic lies
 under the area, those a worklist topic of the area names in its
@@ -451,7 +479,7 @@ section, everything `unmeasured.py` lists:
 - each `mark_conflicts` sentence: two plans mark it for different areas
   (two lists conflict only when their areas differ, order aside).
   Quote it with every plan's mark and list it under the plan's **Owner
-  questions**; the owner settles it, and the plan that loses changes its
+  questions**; the cookbook's owner settles it, and the plan that loses changes its
   marks file. Every row stays listed, overlapping lists included
   (`["implementing/testing", "testing"]` against `"implementing/testing"`),
   with `agrees_for`, the areas every plan's mark names, and `differs_for`,
@@ -488,8 +516,32 @@ If it exits 2 with `unplaced` rows, the worklist places no area for
 those specialities (no `building` entry maps a `building-split` one;
 no new row, or more than one, claims any other). This is not this
 skill's to place: stop the stage, and name each speciality and its
-`why` to the owner. If it exits 2 naming a file, that input is missing
+`why` to the cookbook's owner. If it exits 2 naming a file, that input is missing
 or unreadable: run the roles plan step that writes it.
+
+**Requested entries** (rules-decide 7.2.11 to 7.2.16). When
+`team_checkout.py` printed `gaps`, run `unmeasured.py` with
+`--gaps <gaps> --pool <pool>` as well. Each line of the team's
+`cookbook-gaps.md` reads `- <slug>: <topic>`; the slug names an ungrounded
+speciality of the team (its leaf name, or a whole word of its
+`metadata.ungrounded`). `requested` lists one row
+`{slug, topic, speciality, held}` per entry, and is `[]` when the file is
+absent or empty; `held` is the folder (relative to `<repo>`, else
+absolute) of an artifact named `<slug>` the cookbook or one of its
+dependencies already holds, else null. A requested speciality is never
+`unplaced`: the entry places it.
+- A row with `held` null goes under **Missing subjects**, its line citing
+  `requested: <slug>`, and is proposed as a topic in **Proposed topics**.
+- A `held` row goes under **Overlaps**, citing `requested: <slug>` and the
+  held folder: the subject exists; the plan says whether the team should
+  ground on it.
+- `malformed_requests` lists each other non-blank line `{line, text}`,
+  headings included: never dropped. Name each to the cookbook's owner under
+  **Owner questions**.
+
+`stage_status.py`'s `requested_unplaced` (advisory, never a hold) lists each
+requested slug the plan does not cite as `requested: <slug>`, with the
+section it belongs in.
 
 ### Step 1.3: each existing topic
 
@@ -1012,7 +1064,7 @@ does not repeat its `r9_stale` stderr (1.4.36, G140).
   `A/reference.json` measures its speciality on the base topic takes the
   base topic's measure as its gap count, and the plan says so.
 - A variant that restates its base topic's text is a split-or-merge
-  question: the plan hands it to the owner and does not decide it, listing it under
+  question: the plan hands it to the cookbook's owner and does not decide it, listing it under
   **Owner questions**.
 
 ### Step 1.4: exits
@@ -1043,8 +1095,8 @@ does not repeat its `r9_stale` stderr (1.4.36, G140).
    *Scientific / empirical*. For a topic outside software, question 3
    (*Platform guidelines*) means the method owners, the published style
    guides and the standards bodies the topic touches. Whether a topic's
-   research bar escalates is the owner's question: name it under **Owner
-   questions**; plans do not escalate on "acted on" alone until the owner rules.
+   research bar escalates is the cookbook's owner's question: name it under **Owner
+   questions**; plans do not escalate on "acted on" alone until the cookbook's owner rules.
    Every plan names the question for each topic, even when the answer is "no
    escalation" (1.4.33, G116): a top-level item under **Owner questions**
    that says "research bar" and names the topic (as the **Topics** table
@@ -1077,7 +1129,7 @@ does not repeat its `r9_stale` stderr (1.4.36, G140).
      of its own (Action `kept`; a `dropped`, `split` or `new` row still folds).
      A copy one plan keeps and another merges is a conflict (`stage_status.py`
      reports it in both the merging and the target area, even when the
-     target plan names the copy), and is folded until the owner settles it. Say so for each copy, folded or not.
+     target plan names the copy), and is folded until the cookbook's owner settles it. Say so for each copy, folded or not.
      A worklist copy's `fold_check: false` is superseded by this rule (1.4.15):
      it does not keep the copy from folding. On a `merged` row of this plan
      whose Artifact lies in another area (`next` null, `merged into <folder>`),
@@ -1265,7 +1317,7 @@ does not repeat its `r9_stale` stderr (1.4.36, G140).
      (SKILL.md, *The four questions*) made specific to it (which platforms, which solutions to compare).
      Each incoming merge's research questions (below) are carried into the
      questions of the topic it merges into.
-   - **Owner questions:** every item this file sends to the owner, in one
+   - **Owner questions:** every item this file sends to the cookbook's owner, in one
      place: each `mark_conflicts` row, `conflicts`, `pending_target`,
      `incoming_unplanned` and `speciality_points_at_copy` row, `unplaced` topic,
      `unread_marks` file, double-keep, contradiction and research-bar
@@ -1331,7 +1383,7 @@ does not repeat its `r9_stale` stderr (1.4.36, G140).
    so "never in a merged copy" leaves a no-host subject no topic: it goes
    to the survivor's plan as a carry ask (a Research question naming the
    survivor, marked "carried, no host") and is listed under this plan's
-   **Owner questions** (1.4.37, G163). It still needs the owner's
+   **Owner questions** (1.4.37, G163). It still needs the cookbook's owner's
    approval, as a record. An area the fold empties lists the subjects it
    would miss under **Owner questions**; it never proposes `new` topics on its own
    (1.4.24, G60).
@@ -1339,7 +1391,7 @@ does not repeat its `r9_stale` stderr (1.4.36, G140).
    **Another plan's figures and questions.** Never quote another plan's
    figure: it may be stale; cite that plan by name and quote this plan's own
    files only. An owner question one plan raised is carried out by that plan
-   once the owner answers, and a later plan records the answer; an item
+   once the cookbook's owner answers, and a later plan records the answer; an item
    recorded as new since step 1.2 stays in **Step-4 re-check**, marked
    settled or open, never dropped (1.4.33, G118).
 
@@ -1384,7 +1436,7 @@ does not repeat its `r9_stale` stderr (1.4.36, G140).
    or `<plan>/<topic>/part` is another path); the worklist's `guidelines/<plan>/<topic>` names it too. A name in the prose or in the
    **Topics** table does not count. A plan that does not list one disagrees with
    the merging plan: `stage_status.py` reports it in `conflicts` (from
-   either plan) as an owner item, and the plan hands it to the owner
+   either plan) as an owner item, and the plan hands it to the cookbook's owner
    under its **Owner questions** rather than settling it.
 
    **Folds no plan stands behind.** `incoming_unplanned` lists each worklist
@@ -1395,7 +1447,7 @@ does not repeat its `r9_stale` stderr (1.4.36, G140).
    survivor's Why cell like an incoming merge, and under **Owner questions**
    until that plan exists. `speciality_points_at_copy` lists each
    speciality-map row whose topic is a copy a fold deletes: who repoints the
-   speciality is the owner's, so name each under **Owner questions**.
+   speciality is the cookbook's owner's, so name each under **Owner questions**.
    `next_why` says in one line why the area's `next` is what it is ("every
    row merged elsewhere: approval is a record"), led by the `pending_target`
    note when any row waits on a plan (1.4.25, G75).
@@ -1434,7 +1486,7 @@ does not repeat its `r9_stale` stderr (1.4.36, G140).
    A stale reference
    holds the area and each topic at `next: plan`, approved or not (1.4.28):
    the plan was measured on it. `next_why` leads with it: rewrite `A/reference` (step 1.1, then steps 1.2 and 1.3) and re-measure,
-   re-run step 4, and hand the plan back to the owner for a new approval.
+   re-run step 4, and hand the plan back to the cookbook's owner for a new approval.
    A plan approved under an older reference format is no longer approved:
    the approval names the `git hash-object` of `A/reference.json` (1.4.30),
    and rewriting the rows changes it. Once the reference is current again,
@@ -1443,7 +1495,7 @@ does not repeat its `r9_stale` stderr (1.4.36, G140).
    earlier approval is not deleted: the approval stays on record as history,
    and no stage runs on the old figures.
 
-## Step 4: The owner's approval
+## Step 4: The cookbook's owner's approval
 
 4. Other plans may change while this one is written: their marks feed
    `marked_here` and `mark_conflicts`, their merges feed `incoming` and
@@ -1574,7 +1626,7 @@ output names the file as `report` (1.4.27). `unmeasured.py --check`
    under **Owner questions** until its target area's plan exists (G47). The plan records every change since step
    1.2 or step 3 (a new or gone `marked_here`, `mark_conflicts`, `incoming` or
    `conflicts` row) in its **Step-4 re-check** section, and each one the
-   owner must settle under its **Owner questions**. A `marked_here` row that
+   cookbook's owner must settle under its **Owner questions**. A `marked_here` row that
    agrees with this plan's own marks (the same sentence marked this area's
    in its marks file) is listed once, naming both plans: it is no owner
    item; only a mark that disagrees is (1.4.18, G39). Then re-read each owner
@@ -1583,13 +1635,19 @@ output names the file as `report` (1.4.27). `unmeasured.py --check`
    that now exist as well: a question that rested on another plan not
    existing, or asked for an action that plan has since taken, is rewritten
    or dropped, and the change recorded in **Step-4 re-check** (1.4.33, G118). Then hand `A/area-plan.md` to
-   the owner and stop. Stage 2 starts only when the
-   owner approves. Record the approval, and any changes the owner asks for,
+   the cookbook's owner and stop. Stage 2 starts only when the
+   cookbook's owner approves. Record the approval, and any changes the cookbook's owner asks for,
    in `A/approval.md`: `approved-by`, `date`, and the plan's git hash
    (`git hash-object A/area-plan.md`) with the hash of the reference the
    plan was measured on (`git hash-object A/reference.json`), both on one
    line (1.4.30):
-   `- plan: area-plan.md, git hash-object <hash>, reference-hash <reference_hash>`.
+   `- plan: area-plan.md, git hash-object <hash>, reference-hash <reference_hash>, approver: <name>`.
+   **The cookbook's owner** is `stage_status.py`'s `cookbook_owner`: the first author in the
+   attribution of `<repo>/cookbook/cookbook.json`, asked by name ("<name>, do you approve this
+   plan?"); with no such author it is null, and the shared cookbook's owner approves. The line's
+   `, approver: <name>` records who did; `stage_status.py` prints it as `approver` (null when the
+   line has none, which still approves: the hashes decide `approval`, never the name). An author's
+   plan with no current approval holds at `approve` like any other (rules-decide 7.2.2, 7.2.3).
    Copy `reference_hash` from `stage_status.py`, never compute it by hand; it is withheld while any reference is stale (1.4.31).
    The script hashes the file's raw bytes, and a plain `git hash-object`
    can differ where git filters line endings. `stage_status.py` prints no `reference_hash` while `stale_reference` lists any row,

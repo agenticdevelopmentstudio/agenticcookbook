@@ -68,7 +68,7 @@ def test_rulings_are_in_the_procedure():
         ("references/stage-2.md", "in order: rule 2, then rule 4, then a real split"),  # 1.5.0: B3 retired
         ("references/stage-3.md", "`## Replace`"),                                  # 1.5.0: the routing
         ("references/stage-3.md", "cookr roles rename <artifact> --file"),          # 1.5.0: renames
-        ("references/stage-5.md", "only thing that goes to the owner"),             # 1.5.0: owner-decides
+        ("references/stage-5.md", "only thing that goes to the cookbook's owner"),             # 1.5.0: owner-decides
         ("SKILL.md", "write_brief.py draft-lossless A/topics/<topic>"),  # 1.6.0: lost sentences caught before review
         ("references/stage-3.md", "`## Lossless entries failed before round"),  # 1.7.0: failed entries before review
         ("references/stage-3.md", "Neither loop spends a review round"),       # 1.7.0: the round budget
@@ -102,7 +102,7 @@ def test_rulings_are_in_the_procedure():
         ("references/stage-1.md", "the python as the first word after `--`, no `env`"),  # G17
         ("references/stage-1.md", "that topic's folder (`<topic-folder>`, relative to `<repo>`), except a row `unmeasured.py` (step 1.2) lists in `survivor_elsewhere`, and of every speciality"),  # 1.4.14, M1; 1.4.15, N1'
         ("references/stage-1.md", "`unmeasured.py` runs before step 1.3, whose gaps commands need its"),  # M1; 1.4.15, N2'
-        ("SKILL.md", "name each `unread_marks` file to the owner"),  # 1.4.15, N3'
+        ("SKILL.md", "name each `unread_marks` file to the cookbook's owner"),  # 1.4.15, N3'
         ("references/stage-1.md", "reports it in both the merging and the target area, even when the target plan names the copy"),  # 1.4.15, M1'
         ("SKILL.md", "less `survivor_elsewhere` rows"),  # M1
         ("references/stage-1.md", "records a move, not a merge, and `incoming`, `fold` and `conflicts` all leave it out"),  # M4
@@ -114,7 +114,7 @@ def test_rulings_are_in_the_procedure():
         ("references/stage-2.md", "Quote each one **verbatim**"),                   # E28
         ("references/stage-2.md", "takes the artifact folder"),                     # E48
         ("SKILL.md", "$COOKR_PY -P <cookr> -p <repo>"),  # E9/E59
-        ("SKILL.md", "A lossless failure never goes to the owner"),    # fix round 1, ruling 1
+        ("SKILL.md", "A lossless failure never goes to the cookbook's owner"),    # fix round 1, ruling 1
         ("SKILL.md", "This is the one place `append` runs"),           # m9
         ("SKILL.md", "`next: stop`"),                                  # ruling 3
         ("SKILL.md", "A lossless failure gets one round"),     # fix round 2, n3
@@ -145,13 +145,13 @@ def test_rulings_are_in_the_procedure():
         ("SKILL.md", "copy it to the sibling's `integrate.md` under `## From <this topic>'s review`"),  # N1
         ("references/stage-5.md", "`--retarget` refuses targets that fail the 80% bar or a tripwire"),  # N2
         ("SKILL.md", "if the sibling is integrated, `stage_status.py` lists each finding in a `## From` section of an integrated topic's `integrate.md` in that topic's `owner`"),  # 1.4.10, N5
-        ("SKILL.md", "give the owner every `owner` item of an integrated sibling"),  # N5: the hand-off
+        ("SKILL.md", "give the cookbook's owner every `owner` item of an integrated sibling"),  # N5: the hand-off
         ("SKILL.md", "looks for an id it has already recorded only inside `## For the owner`"),  # N4
         ("SKILL.md", "then step 1 again"),                             # nit 8
-        ("SKILL.md", "none of this topic's own findings goes to the owner"),  # 1.4.11, N7
-        ("SKILL.md", "however it ends (`next: stop` included), give the owner every `owner` item of an integrated sibling"),  # N7
-        ("SKILL.md", "give the owner every topic's `owner` items, verbatim, whatever any topic's outcome"),  # N7: the area's end hand-off
-        ("SKILL.md", "see *What reaches the owner*"),                  # N7: the stop bullet points to the one statement
+        ("SKILL.md", "none of this topic's own findings goes to the cookbook's owner"),  # 1.4.11, N7
+        ("SKILL.md", "however it ends (`next: stop` included), give the cookbook's owner every `owner` item of an integrated sibling"),  # N7
+        ("SKILL.md", "give the cookbook's owner every topic's `owner` items, verbatim, whatever any topic's outcome"),  # N7: the area's end hand-off
+        ("SKILL.md", "see *What reaches the cookbook's owner*"),                  # N7: the stop bullet points to the one statement
         ("references/stage-1.md", "as `<plan>/<topic>` or as the full `cookbook/guidelines/<plan>/<topic>`, a whole path"),  # 1.4.16, G20
         ("references/stage-1.md", "A name in the prose or in the **Topics** table does not count"),  # G21
         ("SKILL.md", "--keep A/building-<name>.json"),  # G22
@@ -235,7 +235,7 @@ def test_rulings_are_in_the_procedure():
         ("references/tools.md", "## Output shapes"),  # G59
         ("references/stage-1.md", "An area of copies only"),  # G60
         ("references/stage-1.md", "run the survivor's area plan first"),  # G61
-        ("references/stage-1.md", "the plan hands it to the owner and does not decide it"),  # G62
+        ("references/stage-1.md", "the plan hands it to the cookbook's owner and does not decide it"),  # G62
         ("references/stage-1.md", "intent *Evaluate*"),  # G62
         ("references/stage-1.md", "the step-4 `--check` re-run settles"),  # G63
         ("references/stage-1.md", "`<name>` is the speciality's basename"),  # G63
@@ -256,7 +256,7 @@ def test_rulings_are_in_the_procedure():
         ("references/stage-1.md", "`incoming_unplanned`"),  # G75
         ("references/stage-1.md", "`speciality_points_at_copy`"),  # G75
         ("references/stage-1.md", "`next_why`"),  # G75
-        ("references/stage-1.md", "who repoints the speciality is the owner's"),  # G75
+        ("references/stage-1.md", "who repoints the speciality is the cookbook's owner's"),  # G75
         ("references/stage-1.md", "## The short path: two special cases"),  # G80
         ("references/tools.md", "`repo_path.py`"),  # G76
         ("references/stage-1.md", "`--marks` prints `topics`"),  # G77
@@ -266,7 +266,7 @@ def test_rulings_are_in_the_procedure():
         ("references/stage-1.md", "steps 1.1–1.3 produce empty output"),  # G80
         ("references/stage-1.md", "writing craft is *How-to / troubleshooting*"),  # G81
         ("references/stage-1.md", "the method owners, the published style guides and the standards bodies"),  # G81
-        ("references/stage-1.md", "plans do not escalate on \"acted on\" alone until the owner rules"),  # G81
+        ("references/stage-1.md", "plans do not escalate on \"acted on\" alone until the cookbook's owner rules"),  # G81
         ("references/stage-1.md", "**An advisory failure.**"),  # G82
         ("references/stage-1.md", "A kept twin is researched on its own and never borrows its twin's research"),  # G83
         ("references/stage-1.md", "records the survivor's plan as carrying them"),  # G84
@@ -295,7 +295,7 @@ def test_rulings_are_in_the_procedure():
         ("references/stage-1.md", "a `merged` copy of any area's plan"),  # M6
         ("references/stage-1.md", "or whose plan has no row for it"),  # M7
         ("references/tools.md", "a `--repo` with no `cookbook/guidelines/` exits 2"),  # M8
-        ("SKILL.md", "name each `unread_marks` file to the owner under **Owner questions**"),  # N4
+        ("SKILL.md", "name each `unread_marks` file to the cookbook's owner under **Owner questions**"),  # N4
         ("references/stage-1.md", "does not decide it, listing it under **Owner questions**"),  # N4
         ("references/stage-1.md", "`stale_reference` (1.4.27)"),  # R-I-1
         ("references/stage-1.md", "rewrite `A/reference` (step 1.1, then steps 1.2 and 1.3) and re-measure"),  # R-I-1, R2-M-3
@@ -321,7 +321,7 @@ def test_rulings_are_in_the_procedure():
         ("references/stage-1.md", "saved under an older reference format, or none"),  # N3-I-1
         ("references/tools.md", "`reference_format`"),  # N3-I-1
         ("references/stage-1.md", '`reason` (`"old_format"`, `"no_writer"`, `"old_report"`)'),  # N3-M-2
-        ("references/stage-1.md", "`- plan: area-plan.md, git hash-object <hash>, reference-hash <reference_hash>`"),  # N4-I-2 (1.4.30)
+        ("references/stage-1.md", "`- plan: area-plan.md, git hash-object <hash>, reference-hash <reference_hash>, approver: <name>`"),  # N4-I-2 (1.4.30)
         ("references/stage-1.md", "prints no `reference_hash` while `stale_reference` lists any row"),  # N4-I-2
         ("references/stage-1.md", "`git hash-object A/reference.json`"),  # N4-I-2
         ("references/stage-1.md", '`"reference_hash"`'),  # N4-I-2
@@ -331,7 +331,7 @@ def test_rulings_are_in_the_procedure():
         ("references/tools.md", '`"reference_hash"`'),  # N4-I-2
         ("references/tools.md", "saved while it listed a stale row"),  # N4-I-1
         ("SKILL.md", "`reference-hash`"),  # N4-I-2
-        ("SKILL.md", "`- plan: area-plan.md, git hash-object <hash>, reference-hash <reference_hash>`"),  # N5-M-2 (1.4.31)
+        ("SKILL.md", "`- plan: area-plan.md, git hash-object <hash>, reference-hash <reference_hash>, approver: <name>`"),  # N5-M-2 (1.4.31)
         ("SKILL.md", "copy `reference_hash` from `stage_status.py`, never compute it by hand"),  # N5-M-3
         ("SKILL.md", "it is withheld while any reference is stale"),  # N5-M-2
         ("references/stage-1.md", "copy `reference_hash` from `stage_status.py`, never compute it by hand"),  # N5-M-3
@@ -377,9 +377,9 @@ def test_rulings_are_in_the_procedure():
     everywhere = every_file()
     assert "myteams researchteam research --help" not in everywhere
     assert "then this step again. Then" not in everywhere     # nit 8: step 5 sends the round to step 1
-    assert "which goes to the owner with its" not in everywhere   # N5: no unconditional delivery claim
+    assert "which goes to the cookbook's owner with its" not in everywhere   # N5: no unconditional delivery claim
     assert "without changing `to`" not in everywhere          # N2: --retarget checks the targets first
-    assert "the topic stops; nothing goes to the owner" not in everywhere  # N7: no unconditional stop claim
+    assert "the topic stops; nothing goes to the cookbook's owner" not in everywhere  # N7: no unconditional stop claim
     assert "a copy with `fold_check` false is not folded" not in everywhere  # G16
     assert "platform/platform-windows" not in everywhere      # gapfix13 (G261): the map names building/
     assert "area-plan-before-<old" not in everywhere          # gapfix13 (G262): one backup name
@@ -519,3 +519,58 @@ def test_no_code_block_runs_roles_rename_unconditionally():
     blocks = re.findall(r"```\n(.*?)```", SKILL, re.S)
     assert not [b for b in blocks if "cookr roles rename" in b and "cookr convert" in b]
     assert "Only when the author wrote `A/topics/<topic>/renames.json`" in SKILL
+# --- rules-decide 7.2: /grow-cookbook in an author's cookbook -----------------------------------
+
+def _has(name: str, phrase: str) -> bool:
+    return " ".join(phrase.lower().split()) in " ".join(text(name).lower().split())
+
+
+def test_cookbooks_owner_approves():
+    # 7.2.2: the plan is approved by the cookbook's owner, the first author of the
+    # cookbook.json attribution, asked by name; else the shared cookbook's owner. The
+    # approval line may name who approved, and stage_status prints it.
+    for name, phrase in (
+        ("SKILL.md", "the cookbook's owner approves (`stage_status.py`'s `cookbook_owner`"),
+        ("SKILL.md", "the first `cookbook.json` attribution author, asked by name; else the shared cookbook's owner"),
+        ("SKILL.md", "reference-hash <reference_hash>, approver: <name>"),
+        ("references/stage-1.md", "`, approver: <name>` records who did"),
+        ("references/stage-1.md", "the hashes decide `approval`, never the name"),
+        ("references/stage-1.md", "An author's plan with no current approval holds at `approve`"),
+        ("references/tools.md", "`approver` str or null"),
+        ("references/tools.md", "`cookbook_owner` str or null"),
+    ):
+        assert _has(name, phrase), (name, phrase)
+    # "the owner" alone never names who approves: every hand-off says whose cookbook.
+    for p in [SKILL_DIR / "SKILL.md", *REFERENCES]:
+        flat = " ".join(p.read_text(encoding="utf-8").split())
+        assert "hand `A/area-plan.md` to the owner" not in flat, p.name
+        assert "Stage 2 starts only when the owner approves" not in flat, p.name
+
+
+def test_stages_write_in_author_cookbook():
+    # 7.2.1, 7.2.5: <repo> is the cookbook grown, an author's included (cookbook.json
+    # marks it); every write is under <repo> or the workspace; step 1.1 runs what
+    # team_checkout.py prints; validate requires dependencies when there are any.
+    for name, phrase in (
+        ("SKILL.md", "`cookbook/guidelines/` or `cookbook/cookbook.json` (`repo_path.py`), so an author's cookbook"),
+        ("SKILL.md", "**Every write is under `<repo>` or the workspace.**"),
+        ("SKILL.md", "`git -C ${CLAUDE_SKILL_DIR} rev-parse --show-toplevel`"),
+        ("SKILL.md", "scripts/team_checkout.py --repo <repo> --area <area> --workspace <workspace>"),
+        ("SKILL.md", "run its `map` command, then its `reference` command"),
+        ("SKILL.md", "`--team <team dir> --pool <pool>`"),
+        ("SKILL.md", "every `cookr validate` passes `--require-dependencies` when `cookr dependencies --json` "
+                     "lists any dependency"),
+        ("SKILL.md", "citing `requested: <slug>`"),
+        ("references/stage-1.md", "write `<workspace>/worklist.json` as `{\"batches\": []}` when the workspace has none"),
+        ("references/stage-1.md", "Every file either command writes is under `<repo>` or the workspace"),
+        ("references/stage-1.md", "`requested_unplaced` (advisory, never a hold)"),
+        ("references/stage-1.md", "A `held` row goes under **Overlaps**"),
+        ("references/stage-2.md", "`--require-dependencies` when `cookr dependencies --json` lists any dependency"),
+        ("references/stage-5.md", "passes `--require-dependencies`"),
+        ("references/tools.md", "| `team_checkout.py` |"),
+        ("references/tools.md", "| the engine's `teamtools demand` |"),
+        ("references/tools.md", "| `requested` (the team's `cookbook-gaps.md`) |"),
+    ):
+        assert _has(name, phrase), (name, phrase)
+    assert "devteam_checkout" not in every_file()
+    assert not (HERE / "devteam_checkout.py").exists()

@@ -1,35 +1,84 @@
 #!/usr/bin/env python3
 """How every grow-cookbook script that reads the cookbook finds its repo (G76, 1.4.25).
 
-`--repo R` when given, which must hold `cookbook/guidelines/`; without it,
-the nearest folder at or above the current directory that holds
-`cookbook/guidelines/`. None found exits 2, naming the script and asking for
---repo: a script run from the workspace (outside the repo) is never given a
-silent ".". Stdlib only.
+`--repo R` when given, which must hold `cookbook/guidelines/` or
+`cookbook/cookbook.json`; without it, the nearest folder at or above the
+current directory that holds either (rules-decide 7.2: an author's new
+cookbook may hold no guidelines yet; the nearest wins, so a session at an
+author's project root takes the author's cookbook, never the shared one
+checked out below it at `external/agenticcookbook`). None found exits 2,
+naming the script and asking for --repo: a script run from the workspace
+(outside the repo) is never given a silent ".". Stdlib only.
+
+`dependency_checkouts(repo)` is each checkout `cookr dependencies --json`
+lists for a repo with a `.cookr.json` (cookr, the installed command
+cookr_command.py finds, is the one reader of dependency locations). `cookbook_owner(repo)` is
+the first author of `cookbook/cookbook.json`'s `attribution`, who approves
+the area plans of that cookbook.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
+
+def is_cookbook(folder: Path) -> bool:
+    """Whether `folder` is a cookbook checkout's root: it holds `cookbook/guidelines/` or `cookbook/cookbook.json`."""
+    return (folder / "cookbook" / "guidelines").is_dir() or (folder / "cookbook" / "cookbook.json").is_file()
 
 
 def cookbook_repo(given: str | os.PathLike | None, script: str) -> Path:
     """The cookbook repo root, resolved; SystemExit (message) when there is none."""
     if given is not None:
         repo = Path(os.path.expanduser(given)).resolve()
-        if not (repo / "cookbook" / "guidelines").is_dir():
-            raise SystemExit(f"{script}: --repo {given} holds no cookbook/guidelines/")
+        if not is_cookbook(repo):
+            raise SystemExit(f"{script}: --repo {given} holds no cookbook/guidelines/ or cookbook/cookbook.json")
         return repo
     here = Path.cwd().resolve()
     for folder in (here, *here.parents):
-        if (folder / "cookbook" / "guidelines").is_dir():
+        if is_cookbook(folder):
             return folder
-    raise SystemExit(f"{script}: no cookbook/guidelines/ at or above {here}; pass --repo <the cookbook repo>"
-                     + one_word_hint())
+    raise SystemExit(f"{script}: no cookbook/guidelines/ or cookbook/cookbook.json at or above {here}; "
+                     "pass --repo <the cookbook repo>" + one_word_hint())
+
+
+def dependency_checkouts(repo: str | os.PathLike, python: str | None = None,
+                         cookr: str | os.PathLike | None = None) -> list[Path]:
+    """Each reachable dependency's checkout, in `cookr dependencies --json` order, run by the installed cookr
+    (`cookr`, else $COOKR_CMD, else `cookr` on PATH: cookr_command.py). [] for a repo with no `.cookr.json`
+    (it declares no dependency, so cookr is not run), with no cookr command, or when cookr cannot list them: an
+    unreachable dependency is `cookr validate --require-dependencies`'s to refuse, not this lookup's."""
+    repo = Path(repo)
+    if not (repo / ".cookr.json").is_file():
+        return []
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import cookr_command      # noqa: E402  (stdlib only, beside this file)
+    command = cookr_command.find(cookr)
+    if command is None:
+        return []
+    try:
+        r = subprocess.run([python or sys.executable, "-P", str(command), "-p", str(repo), "dependencies", "--json"],
+                           capture_output=True, text=True)
+        listed = json.loads(r.stdout)["dependencies"] if r.returncode == 0 else []
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+    return [Path(d["checkout"]) for d in listed if isinstance(d, dict) and d.get("checkout")]
+
+
+def cookbook_owner(repo: str | os.PathLike) -> str | None:
+    """The cookbook's owner, who approves its area plans: the first author named in `cookbook/cookbook.json`'s
+    `attribution`, or None (a cookbook with no attribution: the shared cookbook's owner approves)."""
+    try:
+        data = json.loads((Path(repo) / "cookbook" / "cookbook.json").read_text(encoding="utf-8"))
+        name = data["attribution"]["authors"][0]["name"]
+    except (OSError, ValueError, KeyError, IndexError, TypeError):
+        return None
+    return name.strip() if isinstance(name, str) and name.strip() else None
 
 
 def one_word_hint() -> str:

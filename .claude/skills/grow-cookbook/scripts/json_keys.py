@@ -27,7 +27,9 @@ ROW_KEYS = frozenset({"plan_sections", "stale_reference", "r9_stale", "stale_cop
                       "cite_moved", "hand_lacks", "home_lacking", "r9_lacking", "topic_totals", "non_home_lacking",
                       "counted_rows", "check_homes", "report_refresh",
                       # gapfix13b (1.4.42): platform-integration#5
-                      "short_not_owed"})
+                      "short_not_owed",
+                      # rules-decide 7.2: requested_unplaced (advisory)
+                      "requested_unplaced"})
 
 # G220 (1.4.39): which script prints each output key a re-run asks another
 # script for, and which row a field belongs to, so `--rows K` names the owner.
@@ -40,12 +42,13 @@ OWNER = {**{k: "run_gaps.py" for k in (
     "measured_total", "lacking_pieces", "skill_version")},
          **{k: "unmeasured.py" for k in (
     "new_topics", "marked_here", "mark_conflicts", "against_survivor", "survivor_elsewhere", "unread_marks",
-    "ignored_marks")},
+    "ignored_marks", "requested", "malformed_requests")},
          **{k: "stage_status.py" for k in (
     "plan", "approval", "approval_why", "reference_hash", "cookr", "topics", "incoming", "incoming_unplanned",
     "conflicts", "pending_target", "speciality_points_at_copy", "stale_reference", "r9_stale", "plan_sections",
     "stale_copy_check", "host_check", "other_plans_changed", "survivor_carries", "carries_asked", "shared_no_host",
-    "stale_pointer", "cite_moved", "stale_verdicts", "report_refresh", "next", "next_why")}}
+    "stale_pointer", "cite_moved", "stale_verdicts", "report_refresh", "approver", "cookbook_owner",
+    "requested_unplaced", "next", "next_why")}}
 FIELD_OF = {"home_recorded": ("run_gaps.py", "home_unguessed"), "verdict": ("run_gaps.py", "held_by_wording"),
             "topic_sentence": ("run_gaps.py", "held_by_wording"), "piece": ("run_gaps.py", "held_by_wording"),
             "modal_differs": ("run_gaps.py", "held_by_wording"), "home_topic": ("run_gaps.py", "held_by_wording"),

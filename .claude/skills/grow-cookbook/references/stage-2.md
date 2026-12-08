@@ -72,8 +72,9 @@ The research cites the topic's current rules at this commit, and stage
 The prompt holds everything the research needs: the method files, the
 four questions, the shape of every claim and verdict, the routing by the
 rules (step 3), the `<rule-name>-prior` claim, the splits' questions for
-the owner, and the `cookr validate --research` line it checks its files
-with. Save the reply to
+the cookbook's owner, and the `cookr validate --research` line it checks its
+files with (with `--require-dependencies` when `cookr dependencies --json`
+lists any dependency). Save the reply to
 `agent-run.md`. Steps 3 and 4 then check the two files the agent wrote
 against what they require and correct them, rather than writing them anew.
 

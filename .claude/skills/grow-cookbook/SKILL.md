@@ -37,14 +37,14 @@ Set it once, at startup (step 1 below):
 Shell variables do not carry from one command to the next, so write its value,
 the path itself, wherever a command below says `$COOKR_PY`. Every cookr command
 and every example below runs under it. The helper scripts in
-`${CLAUDE_SKILL_DIR}/scripts/` need only the standard library and run under it too. `speciality_reference.py` is
-not one of them: it is the devteam's, at `<devteam>/speciality_reference.py` (`<devteam>`: the agenticdevteam
-checkout two folders above `<repo>`, run_gaps.py's `--devteam` default; 1.4.43, G274). Stage 1 starts with
-`devteam_checkout.py --repo <repo>`, which prints `<devteam>`, or, with no such checkout, exits 2 with one
-plain message naming what stage 1 needs; a checkout whose script writes a reference format older than the
-one stage 1 measures (its `FORMAT` line) exits 2 too, saying to pull it, and run_gaps.py never runs such a
-script: a reference it would write is listed in `stale_reference` (1.4.46); pass `--devteam <checkout>` to it and to `run_gaps.py` for a
-checkout elsewhere (1.4.45). Stages 2 to 5 need no devteam checkout. One python, `$COOKR_PY`,
+`${CLAUDE_SKILL_DIR}/scripts/` need only the standard library and run under it too. The team's measure is
+not one of them. Stage 1 starts with `scripts/team_checkout.py`, which prints the team and its `reference`
+and `map` commands: an author's cookbook names its team (`--team <team dir> --pool <pool>`, run by the
+engine's `teamtools demand`); with neither flag, the devteam, `<devteam>/speciality_reference.py`
+(`<devteam>`: the agenticdevteam checkout two folders above `<repo>`, or `--devteam`; 1.4.43, G274), whose
+older reference format exits 2 saying to pull it (1.4.46), and run_gaps.py lists such a reference in
+`stale_reference`; with no team at all it exits 2 with one plain message (stage-1.md *Step 1.1*). Stages 2
+to 5 need no team checkout. One python, `$COOKR_PY`,
 runs every script, the devteam's included; a brief naming another venv for it changes nothing (G278); a plain `python3` without cookr fails `run_gaps.py` with "Unknown option: -P" or "No module named", and each script then names `$COOKR_PY` (1.4.42, G269).
 
 ## Startup
@@ -72,22 +72,21 @@ Parse `$ARGUMENTS`:
   `docs/grow-cookbook/` in this repo.
 - `--topic <name>`: run stages 2–5 on one topic of the area only.
 
-`<repo>` is this cookbook checkout's root, the checkout this skill lives in:
-`git -C ${CLAUDE_SKILL_DIR} rev-parse --show-toplevel`. That gives the
-cookbook from any current directory, even one inside another repo that
-holds the cookbook as a submodule; a bare `git rev-parse --show-toplevel`
-would give that outer repo. Pass `--repo <repo>` to every script (`repo_path.py`).
-Every stage reads and writes files under `A = <workspace>/areas/<area>/`, and a
-topic's files under `A/topics/<topic>/`. `A` is always an absolute path (a
-relative `<workspace>` is relative to the current directory, as any file
-argument is; with no `--workspace` it is `<repo>/docs/grow-cookbook`), so
-every `A/...` in a command below names the same file whatever the current
-directory. A stage reads only the files the
-stages before it wrote, so any stage can be re-run alone. A stage whose input
-file is missing stops and names the stage that writes it.
+`<repo>` is the cookbook being grown: the nearest folder at or above the current directory holding
+`cookbook/guidelines/` or `cookbook/cookbook.json` (`repo_path.py`), so an author's cookbook, never the
+shared one checked out below it; run from outside any cookbook, it is this skill's checkout,
+`git -C ${CLAUDE_SKILL_DIR} rev-parse --show-toplevel` (a bare `git rev-parse --show-toplevel` would give
+an outer repo). Pass `--repo <repo>` to every script. **Every write is under `<repo>` or the workspace.**
+Every stage reads and writes files under `A = <workspace>/areas/<area>/`, and a topic's files under
+`A/topics/<topic>/`. `A` is always an absolute path (a relative `<workspace>` is relative to the current
+directory, as any file argument is; with no `--workspace` it is `<repo>/docs/grow-cookbook`), so every
+`A/...` in a command below names the same file whatever the current directory. A stage reads only the files
+the stages before it wrote, so any stage can be re-run alone. A stage whose input file is missing stops and
+names the stage that writes it.
 
-**The cookr this skill runs** is the installed `cookr` command, run under
-`$COOKR_PY` (where it comes from: `references/tools.md`, *The cookr command*):
+**The cookr this skill runs** is the installed `cookr` command, run under `$COOKR_PY` (where it comes from:
+`references/tools.md`, *The cookr command*), an author's cookbook's too. Every `cookr validate` passes
+`--require-dependencies` when `cookr dependencies --json` lists any dependency (run it once per session):
 
 ```
 $COOKR_PY -P <cookr> -p <repo> <command>
@@ -143,35 +142,36 @@ The devteam's text and the existing artifact are inputs to check against the res
 
 ## Stage 1: Plan the area
 
-Measure what the area lacks against the devteam's specialities and propose its topics to the owner. **Before running stage 1, read [references/stage-1.md](references/stage-1.md).**
+Measure what the area lacks against the devteam's specialities and propose its topics to the cookbook's owner. **Before running stage 1, read [references/stage-1.md](references/stage-1.md).**
 
 1. Measure the gaps. Every command that writes a file runs under `write_on_success.py`, never a `>` redirect, except a script that writes its own files: `run_gaps.py`, `mark.py`, `stage_status.py --first-check` and `--record-others --write` (G267).
-   1. The area's reference files, once per area:
+   1. The area's reference files, once per area. `team_checkout.py` prints the team's `reference` and `map` commands (an author's cookbook adds `--team <team dir> --pool <pool>`; stage-1.md *Step 1.1*); run its `map` command, then its `reference` command under `write_on_success.py` into A/reference.json. For the devteam that is:
       ```
-      $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/devteam_checkout.py --repo <repo>
+      $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/team_checkout.py --repo <repo> --area <area> --workspace <workspace>
       mkdir -p A/reference A/gaps
       $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/write_on_success.py A/reference.json -- $COOKR_PY <devteam>/speciality_reference.py --area <area> --worklist <workspace>/worklist.json --workspace <workspace> --out A/reference
       ```
-   2. The specialities with no topic yet:
+   2. The specialities with no topic yet (add `--gaps <gaps> --pool <pool>` when `team_checkout.py` printed `gaps`):
       ```
       $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/write_on_success.py A/unmeasured.json -- $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/unmeasured.py --area <area> --workspace <workspace> --reference A/reference.json --repo <repo>
       ```
+      Each `requested` row goes into **Missing subjects** citing `requested: <slug>`, a `held` one under **Overlaps**; name each `malformed_requests` line to the cookbook's owner.
       and each building speciality, quoted once and marked by area, then run
       again with `--marks A/building-<name>.json` into `A/building-<name>-quoted.json` (an exit 0 whose one stderr line says "marks kept (sentences unchanged)" leaves the marked file as it was, 1.4.37, G168; `--quiet` on the `--marks` run leaves `markdown` out; an exit 2 from the template keeps the marked file, which it cannot read; stage-1.md *A re-run*):
       ```
       $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/write_on_success.py A/building-<name>.json -- $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/quote_building.py --area <area> --speciality <speciality> --file <file> --repo <repo> --keep A/building-<name>.json
       ```
-      Quote all it lists: `building`, `marked_here`, `mark_conflicts` (step 1.2 of stage-1.md; set a mark with `mark.py`); name each `unread_marks` file to the owner under **Owner questions**. On exit 2 with `unplaced` rows, stop the stage and name each speciality and its `why` to the owner.
+      Quote all it lists: `building`, `marked_here`, `mark_conflicts` (step 1.2 of stage-1.md; set a mark with `mark.py`); name each `unread_marks` file to the cookbook's owner under **Owner questions**. On exit 2 with `unplaced` rows, stop the stage and name each speciality and its `why` to the cookbook's owner.
    3. Each existing topic, against every speciality it stands on, less `survivor_elsewhere` rows: `run_gaps.py` builds and runs each `cookr roles gaps <topic-folder> --against ... --json` into `A/gaps/<topic>.json` (a re-run clears only the stale files it wrote itself, never R9's `new-<name>.json`, which stay hand-built):
       ```
       $COOKR_PY ${CLAUDE_SKILL_DIR}/scripts/run_gaps.py --area <area> --workspace <workspace> --repo <repo> --hints
       ```
       `home_guess` and `gap_candidates` are an advisory guess; the plan names each home: each building sentence is judged once, at its home topic, each of `unmeasured_sentences` by hand (stage-1.md step 1.3): its `measured_pieces` are never a verdict on the sentence. `--hints` adds `paraphrase_hints.py`'s advisory ranking, over every measured topic where no home is guessed. An R9 measure (`new-<name>.json`, stage-1.md step 1.3) is stamped with `scripts/r9_stamp.py <file> --repo <repo>` right after it is written; `r9_stale` lists one whose reference or survivor folder changed since, and holds the area at plan (G94).
-   4. On exit 2 from `speciality_reference.py`, `run_gaps.py` or `cookr roles gaps`, fix the name, the pool or the path, never the topic. A `stale_reference` row stops approval (`reference_format.py`, 1.4.27), approved or not (1.4.28): rewrite A/reference (step 1.1, then steps 1.2 and 1.3), re-run step 4 and hand the plan back to the owner.
+   4. On exit 2 from `speciality_reference.py`, `run_gaps.py` or `cookr roles gaps`, fix the name, the pool or the path, never the topic. A `stale_reference` row stops approval (`reference_format.py`, 1.4.27), approved or not (1.4.28): rewrite A/reference (step 1.1, then steps 1.2 and 1.3), re-run step 4 and hand the plan back to the cookbook's owner.
 2. Classify each topic by research type, and name each topic's research-bar question under **Owner questions**, even "no escalation"; `plan_sections` lists each topic none names (stage-1.md step 2, G116, G128).
 3. Write `A/area-plan.md` (`scripts/plan_skeleton.py --area <area> --workspace <workspace> --repo <repo>` prints its headings with each digest line in place, read-only, G181): **Topics**, **Gaps**, **Missing subjects**, **Overlaps** (with the area's `copy_check.py` output) and its `--digest` line (G133), **Proposed topics** (the `| Topic | Action | Artifact | Why |` table), **Research questions**, **Owner questions** and **Step-4 re-check**, listing every `stage_status.py` `incoming` merge and carrying its research questions; `run_gaps.py` figures are cited from `A/run_gaps.json`.
-4. Re-run `unmeasured.py` and `stage_status.py` (stage-1.md step 4), with `run_gaps.py`, read-only (`--check` on `unmeasured.py` and `run_gaps.py`), `run_gaps.py --check --hints --digest` recorded and run again as the hand-off check, a change re-run, `run_gaps.py --check-homes --area <area>` and `--check-verdicts --area <area>` run too (1.4.43, G273, G280), as stage-1.md step 4 and its re-run checklist say. `--keys` (or `--summary`) on each script prints the shapes; the library `json_keys.py` does it, it has no command line (G135). Then hand `A/area-plan.md` to the owner and stop. **Next:** stage 2, only once
-   the owner approves, recorded in `A/approval.md` as `- plan: area-plan.md, git hash-object <hash>, reference-hash <reference_hash>`: copy `reference_hash` from `stage_status.py`, never compute it by hand; it is withheld while any reference is stale (1.4.31).
+4. Re-run `unmeasured.py` and `stage_status.py` (stage-1.md step 4), with `run_gaps.py`, read-only (`--check` on `unmeasured.py` and `run_gaps.py`), `run_gaps.py --check --hints --digest` recorded and run again as the hand-off check, a change re-run, `run_gaps.py --check-homes --area <area>` and `--check-verdicts --area <area>` run too (1.4.43, G273, G280), as stage-1.md step 4 and its re-run checklist say. `--keys` (or `--summary`) on each script prints the shapes; the library `json_keys.py` does it, it has no command line (G135). Then hand `A/area-plan.md` to the cookbook's owner and stop. **Next:** stage 2, only once
+   the cookbook's owner approves (`stage_status.py`'s `cookbook_owner`: the first `cookbook.json` attribution author, asked by name; else the shared cookbook's owner), recorded in `A/approval.md` as `- plan: area-plan.md, git hash-object <hash>, reference-hash <reference_hash>, approver: <name>`: copy `reference_hash` from `stage_status.py`, never compute it by hand; it is withheld while any reference is stale (1.4.31).
    An edited plan, or one approved under an older reference format or other rows, needs a new approval.
 
 ## Prompts and helper scripts
@@ -262,23 +262,23 @@ review, named by the reviewer) never goes to this topic's author:
 - the sibling has passed stage 4: copy it to the sibling's `integrate.md`
   under `## From <this topic>'s review`, as `- R<n>.<m>: <finding>` (the id
   not bold; a `write --restart` keeps the section). If the sibling is not
-  yet integrated, its stage 5 step 2 gives the owner the section; if the
+  yet integrated, its stage 5 step 2 gives the cookbook's owner the section; if the
   sibling is integrated, `stage_status.py` lists each finding in a `## From`
   section of an integrated topic's `integrate.md` in that topic's `owner`,
   as `from <this topic>'s review: <finding>`, since no stage of that topic
-  runs again. *What reaches the owner*, below, says when they are handed
+  runs again. *What reaches the cookbook's owner*, below, says when they are handed
   over.
 The next scoped round rules such a finding `routed`, naming the sibling,
 which closes it in this topic.
 
-**What reaches the owner.** This is the one statement of it; stage 4's
+**What reaches the cookbook's owner.** This is the one statement of it; stage 4's
 `next: stop` points here. When a topic stops at `next: stop`, none of this
-topic's own findings goes to the owner, but a finding it routed to an
+topic's own findings goes to the cookbook's owner, but a finding it routed to an
 integrated sibling still does, through that sibling's `owner` items in
 `stage_status.py`. So when this topic's stage 4 ends, however it ends (`next: stop`
-included), give the owner every `owner` item of an integrated sibling,
+included), give the cookbook's owner every `owner` item of an integrated sibling,
 verbatim. And when the area's last topic in plan order has ended, run
-`stage_status.py` and give the owner every topic's `owner` items, verbatim,
+`stage_status.py` and give the cookbook's owner every topic's `owner` items, verbatim,
 whatever any topic's outcome: the area's end hand-off collects them all,
 including a routed finding whose routing topic was the last to run.
 
@@ -398,8 +398,8 @@ re-review of what changed.
      `cookr roles check` finding stands: that stops the topic. Say which,
      with its output verbatim.
    - `next: stop`: the topic stops; none of this topic's own findings goes
-     to the owner (a finding it routed to an integrated sibling still does:
-     see *What reaches the owner*). Say `why`
+     to the cookbook's owner (a finding it routed to an integrated sibling still does:
+     see *What reaches the cookbook's owner*). Say `why`
      (a lint error standing at round 3, the round a lossless failure opened
      or its extra round failing, or a second lossless failure) with the review's `## Lint` or
      the open findings verbatim.
@@ -443,10 +443,10 @@ open findings are in `integrate.md`.
       Then stage 3's next round, stage 4 as a scoped round, then step 1
       again; `review_findings.py status` decides: `next: integrate` runs
       step 1 again, `next: stop` stops the topic. A lossless failure never
-      goes to the owner.
+      goes to the cookbook's owner.
 2. `cookr validate` must pass, its Research section included. Copy every `owner-decides` warning (a rule on a
    real split, the one question the rules leave the owner) into `integrate.md` under `## For the owner`, and
-   give the owner that list, with every `## From <topic>'s review` section in `integrate.md`, when the stage ends;
+   give the cookbook's owner that list, with every `## From <topic>'s review` section in `integrate.md`, when the stage ends;
    a `prior-rule-kept` warning on this topic is a stage 3 error. On a failure on this topic,
    fix the cause in the stage that owns it; on one it did not touch, run
    `/repair-cookbook`; if it still fails, stop and report the output verbatim. Once it passes, write the
@@ -461,17 +461,17 @@ open findings are in `integrate.md`.
    with the paths of `$COOKR_PY` and `<cookr>` written out.
 5. Last, add the line `integrated: <today>` to `integrate.md`. Only that
    line marks the topic integrated for `stage_status.py`; an `integrate.md`
-   holding only findings for the owner does not.
+   holding only findings for the cookbook's owner does not.
 
 ## Guards
 
 - **The installed cookr, 0.24.0 or later**, run under `$COOKR_PY` as the line above gives it.
 - **Research first.** No rule is written that cites no claim, and no claim is
   taken from the devteam's text, the existing artifact, or memory.
-- **The owner approves the area plan** before any research, and decides each real split in `owner-list.md`.
+- **The cookbook's owner approves the area plan** before any research, and decides each real split in `owner-list.md`.
 - **The rules decide** (`cookbook/guidelines/cookbook/authoring/rule-ownership-and-strength`). Research settles strength (rule 2) and values (rule 4); a contradicted rule is
   replaced and an unsupported one returned to the team (rule 3); overlapping rules merge at the lower strength (rule 8).
-  Only a real split reaches the owner.
+  Only a real split reaches the cookbook's owner.
 - **One topic per research dispatch.** A topic's research never borrows another's run.
   Topics may be researched in parallel; stages 3 and 4 take one topic at a
   time, in the plan's order.
@@ -479,10 +479,10 @@ open findings are in `integrate.md`.
   and a rule's name changes only through `cookr roles rename`, which keeps the old name as an alias.
 - **At most 3 review rounds**, plus one per lossless failure; a lossless
   failure gets one round (and an extra one on its own new findings). Round 1 is
-  full, later rounds scoped; after round 3 the open findings go to the owner
+  full, later rounds scoped; after round 3 the open findings go to the cookbook's owner
   in `integrate.md`, unless a lint error (`review_findings.py` reads `## Lint`'s
   closing `lint: clean|fail <n>` line; a missing one is an error) or a `cookr validate`/`roles check` failure stands, which stops
-  the topic. A lossless failure is never handed to the owner: if the round
+  the topic. A lossless failure is never handed to the cookbook's owner: if the round
   it opened fails, the topic stops.
 - **Scripts do the bookkeeping.** Prompts are filled by `write_brief.py`;
   the second check is applied by `apply_second_check.py`; rounds are counted

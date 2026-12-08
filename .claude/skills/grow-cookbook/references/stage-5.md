@@ -121,24 +121,28 @@ new findings (on text changed that round) open: one more scoped round on
 just those, then the same choice; `next: stop` (that round failed
 otherwise, the extra round failed, or a second lossless failure) stops
 the topic. A lossless failure never
-goes to the owner.
+goes to the cookbook's owner.
 
 ## Step 2: cookr validate
+
+When `cookr dependencies --json` lists any dependency, every `cookr validate`
+here passes `--require-dependencies`, so a rule citing a dependency's artifact
+fails while that dependency is not checked out (rules-decide 7.2).
 
 2. `cookr validate` must pass, its Research section included. The topic left
    `research-exempt.json` in stage 2. Its three warnings never fail it:
    - `owner-decides`: a rule citing a claim of a `split` verdict, a real
      split the rules could not settle, the only thing that goes to the
-     owner. Copy every one it prints for this topic into `integrate.md`
+     cookbook's owner. Copy every one it prints for this topic into `integrate.md`
      under `## For the owner`, with the owner list's open questions, and
-     give the owner that list, with every `## From <topic>'s review`
+     give the cookbook's owner that list, with every `## From <topic>'s review`
      section in `integrate.md` (findings siblings routed there), when the
      stage ends: each split's rule stands at SHOULD, naming both sides,
-     until the owner answers. They match `owner-list.md`'s `## Real
+     until the cookbook's owner answers. They match `owner-list.md`'s `## Real
      splits`; a split in one and not the other is a stage 3 error.
    - `prior-rule-kept`: a rule still citing a prior-text claim. Stage 3's
      check refuses that (`kept-prior`), so on this topic it is a stage 3
-     error, fixed there; it never goes to the owner. On a topic researched
+     error, fixed there; it never goes to the cookbook's owner. On a topic researched
      before the rules decided, it marks the topic to re-run.
    - `unlabelled-owner-ruling`: a rule citing an owner ruling without its
      label; a stage 3 error on this topic.

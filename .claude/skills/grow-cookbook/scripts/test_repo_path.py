@@ -31,6 +31,69 @@ def test_without_one_the_nearest_cookbook_at_or_above_the_directory_is_used(tmp_
     assert "--repo" in str(e.value)
 
 
+def author_cookbook(folder: Path, owner: str | None = "Ada Author") -> Path:
+    """An author's new cookbook: cookbook/cookbook.json, no guidelines yet."""
+    import json
+    (folder / "cookbook").mkdir(parents=True)
+    data = {"format": 2, "id": "11111111-2222-3333-4444-555555555555", "rdid": "acme"}
+    if owner:
+        data["attribution"] = {"authors": [{"name": owner, "email": "ada@example.com"}]}
+    (folder / "cookbook" / "cookbook.json").write_text(json.dumps(data), encoding="utf-8")
+    return folder
+
+
+def test_author_repo_from_working_folder(tmp_path, monkeypatch):
+    # 7.2.1: a session at an author's project takes the author's cookbook, never the shared cookbook checked
+    # out below it: the nearest cookbook at or above the working folder wins.
+    repo = author_cookbook(tmp_path / "myproject")
+    (repo / "external" / "agenticcookbook" / "cookbook" / "guidelines").mkdir(parents=True)
+    (repo / "docs" / "notes").mkdir(parents=True)
+    monkeypatch.chdir(repo / "docs" / "notes")
+    assert repo_path.cookbook_repo(None, "x.py") == repo.resolve()
+    monkeypatch.chdir(repo)
+    assert repo_path.cookbook_repo(None, "x.py") == repo.resolve()
+    # inside the dependency's checkout, that one is nearest
+    monkeypatch.chdir(repo / "external" / "agenticcookbook")
+    assert repo_path.cookbook_repo(None, "x.py") == (repo / "external" / "agenticcookbook").resolve()
+    # its owner is the first author of its attribution; a cookbook with none has no named owner
+    assert repo_path.cookbook_owner(repo) == "Ada Author"
+    assert repo_path.cookbook_owner(repo / "external" / "agenticcookbook") is None
+    # no .cookr.json: no dependency, and cookr is not run
+    assert repo_path.dependency_checkouts(repo, cookr=str(tmp_path / "no-such-cookr")) == []
+
+
+def test_dependency_checkouts_run_the_installed_cookr(tmp_path, monkeypatch):
+    # 7.2: an author's cookbook holds no cookr; its dependencies are listed by the installed cookr command
+    # (cookr_command.find: --cookr, else $COOKR_CMD, else `cookr` on PATH), never a checkout's own.
+    import json
+    repo = author_cookbook(tmp_path / "myproject")
+    (repo / ".cookr.json").write_text("{}", encoding="utf-8")
+    dep = tmp_path / "dep"
+    fake = tmp_path / "bin" / "cookr"
+    fake.parent.mkdir()
+    fake.write_text("import json, sys\n"
+                    "assert sys.argv[1:] == ['-p', %r, 'dependencies', '--json'], sys.argv\n"
+                    "print(json.dumps({'dependencies': [{'name': 'dep', 'checkout': %r}, {'name': 'gone'}]}))\n"
+                    % (str(repo), str(dep)), encoding="utf-8")
+    monkeypatch.setenv("COOKR_CMD", str(fake))
+    assert repo_path.dependency_checkouts(repo) == [dep]
+    # no cookr command at all: no dependency listed, nothing raised
+    monkeypatch.delenv("COOKR_CMD")
+    monkeypatch.setenv("PATH", str(tmp_path / "empty"))
+    assert repo_path.dependency_checkouts(repo) == []
+
+
+def test_cookbook_json_marker(tmp_path):
+    # 7.2.1: --repo may name a cookbook that holds cookbook/cookbook.json and no guidelines yet
+    repo = author_cookbook(tmp_path / "r", owner=None)
+    assert repo_path.is_cookbook(repo) and repo_path.cookbook_repo(str(repo), "x.py") == repo.resolve()
+    (tmp_path / "bare" / "cookbook").mkdir(parents=True)          # a cookbook/ folder alone is no cookbook
+    assert not repo_path.is_cookbook(tmp_path / "bare")
+    with pytest.raises(SystemExit) as e:
+        repo_path.cookbook_repo(str(tmp_path / "bare"), "x.py")
+    assert "cookbook/guidelines" in str(e.value) and "cookbook/cookbook.json" in str(e.value)
+
+
 @pytest.mark.parametrize("script", ["stage_status", "unmeasured", "copy_check", "mark", "quote_building"])
 def test_each_area_script_takes_area_and_calls_the_positional_deprecated(script, capsys):
     # G169 (N20, 1.4.37): every script naming an area takes `--area AREA`, and
@@ -140,7 +203,7 @@ def test_a_refusal_that_is_no_argparse_error_prints_no_hint(capsys, monkeypatch)
     assert e.value.code == 2 and "one word" not in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("script", ["apply_second_check.py", "check_cookr_python.py", "copy_check.py", "devteam_checkout.py", "mark.py", "owner_list.py", "paraphrase_hints.py", "plan_skeleton.py", "quote_building.py", "r9_stamp.py", "review_findings.py", "rule_merges.py", "run_gaps.py", "stage_status.py", "team_probe.py", "unmeasured.py", "write_brief.py", "write_on_success.py"])
+@pytest.mark.parametrize("script", ["apply_second_check.py", "check_cookr_python.py", "copy_check.py", "mark.py", "owner_list.py", "paraphrase_hints.py", "plan_skeleton.py", "quote_building.py", "r9_stamp.py", "review_findings.py", "rule_merges.py", "run_gaps.py", "stage_status.py", "team_checkout.py", "team_probe.py", "unmeasured.py", "write_brief.py", "write_on_success.py"])
 def test_every_script_exits_cleanly_on_a_closed_pipe(script):
     import subprocess
     p = subprocess.Popen([sys.executable, str(Path(repo_path.__file__).parent / script), "--help"],

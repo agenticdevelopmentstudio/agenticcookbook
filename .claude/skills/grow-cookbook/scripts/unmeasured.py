@@ -91,6 +91,29 @@ included, exits 2, naming it. Another area's marks file that cannot be read
 result <hash>`, the hash over what the check found (G137); `--keys` /
 `--summary` print each output key with its shape, `changes`, `new_keys` and
 `stale_reference` whole (json_keys.py, G138). Each exits as the run does.
+
+rules-decide 7.2: `--gaps FILE` (the team's `cookbook-gaps.md`, which
+team_checkout.py prints as `gaps`) adds `requested`: one row per entry
+`- <slug>: <topic>`, `{"slug", "topic", "speciality", "held"}`, in file
+order, `[]` for an absent or empty file. `speciality` is the team's
+ungrounded speciality (a `speciality-map.json` row with no topic, and with
+`--pool`, a pool SKILL.md with no `metadata.cookbook`) whose
+`metadata.ungrounded` names the slug as a whole kebab word, or whose name
+(the key's last segment) is the slug; else null. Without `--pool` only the
+name is matched. `held` is a cookbook folder holding `artifact.json` whose
+last segment is the slug, in `<repo>/cookbook/` or a dependency's (each
+checkout `cookr dependencies --json` lists, for a repo with a
+`.cookr.json`): its path relative to `<repo>`, absolute when outside it;
+else null (null too with no `--repo`). `malformed_requests` lists
+`{"line", "text"}` (1-based line number) for each non-blank line that is
+not such an entry, a heading included: never dropped, since the measure
+would never read it. Both keys appear only with `--gaps`. A speciality a
+requested row names is placed by that request (the plan's Missing
+subjects), so it is no `unplaced` row for want of a new worklist row: an
+author's workspace has no roles plan to add one.
+The plan puts each row under Missing subjects citing `requested: <slug>`,
+a `held` one under Overlaps; stage_status.py's `requested_unplaced` names
+any no plan takes.
 """
 
 from __future__ import annotations
@@ -98,6 +121,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -107,7 +132,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from quote_building import areas_of  # noqa: E402  (G55: a mark may list areas)
 from reference_format import stale_reference  # noqa: E402  (R-I-1, 1.4.27)
 from json_keys import cap, keys as output_keys  # noqa: E402
-from repo_path import add_area, area_arg, cookbook_repo  # noqa: E402
+from repo_path import add_area, area_arg, cookbook_repo, dependency_checkouts  # noqa: E402
+
+#: A `cookbook-gaps.md` entry, as teamtools demand reads it: `- <slug>: <topic>`.
+_GAP_LINE = re.compile(r"^-\s+([a-z0-9][a-z0-9-]*):\s*(\S.*?)\s*$")
+_FRONTMATTER = re.compile(r"\A---[ \t]*\n(.*?)\n---[ \t]*(?:\n|\Z)", re.S)
 
 NO_BUILDING = "a building speciality no worklist building entry maps to a topic"
 NO_NEW_ROW = "no new row claims it"
@@ -122,6 +151,110 @@ def _load(path: Path):
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
         raise SystemExit(f"unmeasured.py: cannot read {path} ({e.__class__.__name__})") from e
+
+
+def gap_entries(gaps: Path) -> tuple[list[tuple[str, str]], list[dict]]:
+    """([(slug, topic)] in file order, malformed rows) of a `cookbook-gaps.md`; an absent file has neither."""
+    if not gaps.is_file():
+        return [], []
+    try:
+        lines = gaps.read_text(encoding="utf-8").splitlines()
+    except (OSError, ValueError) as e:
+        raise SystemExit(f"unmeasured.py: cannot read {gaps} ({e.__class__.__name__})") from e
+    entries, malformed = [], []
+    for n, line in enumerate(lines, 1):
+        m = _GAP_LINE.match(line)
+        if m:
+            entries.append((m.group(1), m.group(2)))
+        elif line.strip():
+            malformed.append({"line": n, "text": line})
+    return entries, malformed
+
+
+def _metadata(skill: Path) -> dict[str, str]:
+    """A SKILL.md frontmatter's `metadata:` keys, each value as one string (a folded or indented value
+    joined); {} with no frontmatter. Stdlib only, so a light reading of the YAML the pool writes."""
+    try:
+        m = _FRONTMATTER.match(skill.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not m:
+        return {}
+    out: dict[str, str] = {}
+    inside, key, indent = False, None, 0
+    for line in m.group(1).splitlines():
+        if not line.strip():
+            continue
+        depth = len(line) - len(line.lstrip())
+        if depth == 0:
+            inside, key = line.rstrip() == "metadata:", None
+            continue
+        if not inside:
+            continue
+        if key is not None and depth > indent:
+            out[key] = (out[key] + " " + line.strip()).strip()
+            continue
+        k, sep, v = line.strip().partition(":")
+        if sep:
+            key, indent = k.strip(), depth
+            v = v.strip()
+            out[key] = "" if v in (">", ">-", "|", "|-") else v.strip("\"'")
+    return out
+
+
+def _leaf(key: str) -> str:
+    return key.rsplit("/", 1)[-1]
+
+
+def _names_slug(text: str, slug: str) -> bool:
+    return re.search(rf"(?<![a-z0-9-]){re.escape(slug)}(?![a-z0-9-])", text) is not None
+
+
+def _ungrounded(speciality_map: list, pool: Path | None) -> list[tuple[str, str]]:
+    """(key, its `metadata.ungrounded` text) of each team speciality with no topic, in map order; with a pool,
+    one whose SKILL.md names a `metadata.cookbook` is grounded and left out."""
+    out = []
+    for row in speciality_map:
+        if not isinstance(row, dict) or row.get("topic") or not isinstance(row.get("speciality"), str):
+            continue
+        key, reason = row["speciality"], ""
+        if pool is not None:
+            skills = sorted((pool / "speciality").glob(f"*/{key}/SKILL.md"))
+            meta = _metadata(skills[0]) if skills else {}
+            if meta.get("cookbook"):
+                continue
+            reason = meta.get("ungrounded", "")
+        out.append((key, reason))
+    return out
+
+
+def _held(slug: str, repo: Path | None) -> str | None:
+    """The first cookbook folder holding artifact.json named `slug`, in the repo's cookbook, then each
+    dependency's: relative to `repo`, absolute outside it; None with no repo or no such folder."""
+    if repo is None:
+        return None
+    for checkout in (repo, *dependency_checkouts(repo)):
+        root = checkout / "cookbook"
+        found = sorted(f.parent for f in root.rglob("artifact.json") if f.parent.name == slug) if root.is_dir() \
+            else []
+        if found:
+            where = Path(os.path.abspath(found[0]))
+            try:
+                return where.relative_to(repo).as_posix()
+            except ValueError:
+                return str(where)
+    return None
+
+
+def requested(gaps: Path, speciality_map: list, pool: Path | None, repo: Path | None) -> dict:
+    """`requested` and `malformed_requests` for `--gaps` (rules-decide 7.2)."""
+    entries, malformed = gap_entries(gaps)
+    candidates = _ungrounded(speciality_map, pool) if entries else []
+    rows = []
+    for slug, topic in entries:
+        speciality = next((k for k, reason in candidates if _leaf(k) == slug or _names_slug(reason, slug)), None)
+        rows.append({"slug": slug, "topic": topic, "speciality": speciality, "held": _held(slug, repo)})
+    return {"requested": rows, "malformed_requests": malformed}
 
 
 def _same(a, b) -> bool:
@@ -491,6 +624,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--reference", type=Path, help="default: <workspace>/areas/<area>/reference.json (G139)")
     parser.add_argument("--repo", help="the cookbook repo, as every script takes it (G76); this script reads "
                         "only the workspace, so it is checked, not inferred")
+    parser.add_argument("--gaps", type=Path, help="the team's cookbook-gaps.md (team_checkout.py's `gaps`): adds "
+                        "`requested` and `malformed_requests` (rules-decide 7.2)")
+    parser.add_argument("--pool", type=Path, help="with --gaps: the participant pool whose SKILL.md "
+                        "`metadata.ungrounded` names a requested slug (without it, only a speciality's name does)")
     parser.add_argument("--check", action="store_true",
                         help="write nothing: compare with the saved A/unmeasured.json and print what changed")
     parser.add_argument("--digest", action="store_true", help="one line for Step-4 re-check, of a --check (G137); "
@@ -512,13 +649,17 @@ def main(argv: list[str] | None = None) -> int:
         args.reference = args.workspace / "areas" / args.area / "reference.json"
     saved_file = args.workspace / "areas" / args.area / "unmeasured.json"
     try:
-        if args.repo is not None:
-            cookbook_repo(args.repo, "unmeasured.py")
+        repo = cookbook_repo(args.repo, "unmeasured.py") if args.repo is not None else None
         ignored: list[dict] = []
         marks, unread = plan_marks(args.workspace, args.area, ignored)
         references = _load(args.reference)
-        result = place(args.area, _load(args.workspace / "worklist.json"),
-                       _load(args.workspace / "speciality-map.json"), references, marks)
+        speciality_map = _load(args.workspace / "speciality-map.json")
+        result = place(args.area, _load(args.workspace / "worklist.json"), speciality_map, references, marks)
+        if args.gaps is not None:
+            result.update(requested(args.gaps, speciality_map, args.pool, repo))
+            asked = {r["speciality"] for r in result["requested"] if r["speciality"]}
+            result["unplaced"] = [u for u in result["unplaced"]
+                                  if not (u["speciality"] in asked and u["why"] == NO_NEW_ROW)]
     except SystemExit as e:
         print(e, file=sys.stderr)
         return 2

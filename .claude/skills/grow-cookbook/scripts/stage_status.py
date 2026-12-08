@@ -30,7 +30,23 @@ relative to the current directory; --workspace defaults to
      "speciality_points_at_copy": [{"speciality", "topic", "survivor", "why"}],
      "stale_gaps": [gaps file names] | {"refused": why},
      "stale_reference": [{"speciality", "file", "format", "want", "why", "reason"}],
+     "approver": str|None, "cookbook_owner": str|None,
+     "requested_unplaced": [{"slug", "topic", "speciality", "held", "area", "why"}],
      "next": stage|None, "next_why": str}
+
+rules-decide 7.2: the plan is approved by the cookbook's owner,
+`cookbook_owner`: the first author of `cookbook/cookbook.json`'s
+`attribution` (null for a cookbook with none: the shared cookbook's owner
+approves). An approval line may end `, approver: <name>`; both forms are
+read, and `approver` is the name the current approval line records (null
+when it records none, or no approval is current). `requested_unplaced`
+(advisory, never a hold, not in the digest) lists each `requested` row of
+any area's saved `unmeasured.json` (`unmeasured.py --gaps`: the team's
+`cookbook-gaps.md` entries), once per slug, that no area plan of the
+workspace takes: a plan takes an entry when its text cites
+`requested: <slug>`. `area` is the area whose unmeasured.json listed it
+first. `cookr` is the installed cookr command whatever the cookbook (an
+author's cookbook holds no cookr, as no cookbook does).
 
 `stale_reference` (1.4.27, R-I-1) lists each A/reference.json row written
 before reference_format.REFERENCE_FORMAT (`reason` "old_format"), each
@@ -222,7 +238,8 @@ import review_findings  # noqa: E402
 from json_keys import keys as output_keys  # noqa: E402
 from reference_format import (NO_REPORT_WHY, NO_WRITER, REPORT_STALE_WHY, is_current, r9_stale, report_row,  # noqa: E402
                               stale_reference, unreadable_row)
-from repo_path import add_area, area_arg, check_area, cookbook_repo, skill_version  # noqa: E402
+from repo_path import (add_area, area_arg, check_area, cookbook_owner, cookbook_repo,  # noqa: E402
+                       skill_version)
 
 MINIMUM = "0.24.0"      # the rules decide: slot/split, roles rename/rule, returned/replaced
 ROLES = ("rules", "review-focus", "review-bar", "build-bar")
@@ -587,6 +604,9 @@ def git_blob_hash(path: Path) -> str:
 
 _REFERENCE_HASH = re.compile(r"(?<![a-z])reference[- ]hash:?[ \t]*`?([0-9a-f]{40})(?![0-9a-f])", re.I)
 _REFERENCE_FORMAT = re.compile(r"(?<![a-z])reference[- ]format", re.I)
+#: rules-decide 7.2: an approval line may end `, approver: <name>`.
+_APPROVER = re.compile(r",[ \t]*approver:[ \t]*(\S.*?)[ \t]*$", re.I)
+_REQUESTED = re.compile(r"(?<![a-z])requested:[ \t]*`?([a-z0-9][a-z0-9-]*)(?![a-z0-9-])")
 
 
 def reference_hash(dir_: Path) -> str | None:
@@ -621,6 +641,51 @@ def approval_state(dir_: Path) -> tuple[str, str | None]:
 
 def approval(dir_: Path) -> str:
     return approval_state(dir_)[0]
+
+
+def approver(dir_: Path) -> str | None:
+    """rules-decide 7.2: the name the current approval line records after `, approver:`; None when no
+    approval is current or its line names no approver (the older form, still read)."""
+    if approval_state(dir_)[0] != "current":
+        return None
+    h, ref = git_blob_hash(dir_ / "area-plan.md"), reference_hash(dir_)
+    for ln in (dir_ / "approval.md").read_text(encoding="utf-8").splitlines():
+        if h in ln and ref in {m.group(1).lower() for m in _REFERENCE_HASH.finditer(ln)}:
+            m = _APPROVER.search(ln)
+            if m:
+                return m.group(1).strip("`").strip()
+    return None
+
+
+def requested_unplaced(workspace: Path) -> list[dict]:
+    """rules-decide 7.2 (advisory): each `requested` row of any area's saved unmeasured.json, once per slug,
+    that no `<workspace>/areas/**/area-plan.md` takes by citing `requested: <slug>`. An unreadable file adds
+    nothing."""
+    root = workspace / "areas"
+    if not root.is_dir():
+        return []
+    taken: set[str] = set()
+    for plan in sorted(root.rglob("area-plan.md")):
+        try:
+            taken |= set(_REQUESTED.findall(plan.read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            continue
+    out, seen = [], set()
+    for saved in sorted(root.rglob("unmeasured.json")):
+        try:
+            rows = json.loads(saved.read_text(encoding="utf-8")).get("requested") or []
+        except (OSError, ValueError, AttributeError):
+            continue
+        for r in rows:
+            slug = r.get("slug") if isinstance(r, dict) else None
+            if not isinstance(slug, str) or slug in taken or slug in seen:
+                continue
+            seen.add(slug)
+            out.append({"slug": slug, "topic": r.get("topic"), "speciality": r.get("speciality"),
+                        "held": r.get("held"), "area": saved.parent.relative_to(root).as_posix(),
+                        "why": f"no area plan cites `requested: {slug}`: place it under Missing subjects"
+                               + (f" (held at {r['held']}: under Overlaps)" if r.get("held") else "")})
+    return out
 
 
 def review(tdir: Path) -> tuple[str, str | None]:
@@ -790,6 +855,9 @@ def status(area: str, workspace: Path, repo: Path) -> dict:
             "non_home_lacking": non_home_lacking(dir_) if plan else [],
             "short_not_owed": short_not_owed(dir_) if plan else [],      # gapfix13b (platform-integration#5)
             "report_refresh": report_refresh(dir_) if plan else [],
+            # rules-decide 7.2: the cookbook's owner approves; requested_unplaced is advisory.
+            "approver": approver(dir_) if plan else None, "cookbook_owner": cookbook_owner(repo),
+            "requested_unplaced": requested_unplaced(workspace),
             "next": nxt,
             "next_why": next_why(nxt, appr_why, topics, pending, plan, stale_ref, holds, carries)}
 
@@ -2150,7 +2218,7 @@ def stale_gaps(area: str, workspace: Path, repo: Path) -> list[str] | dict:
 DIGEST_KEYS = ("plan_sections", "stale_reference", "r9_stale", "stale_copy_check", "host_check", "cite_moved",
                "stale_verdicts")
 ADVISORY_KEYS = ("other_plans_changed", "survivor_carries", "carries_asked", "shared_no_host", "stale_pointer",
-                 "non_home_lacking", "report_refresh", "short_not_owed")
+                 "non_home_lacking", "report_refresh", "short_not_owed", "requested_unplaced")
 
 
 def digest(result: dict) -> str:
@@ -2255,6 +2323,7 @@ def main(argv: list[str] | None = None) -> int:
     # artifact missing): say so and stop instead.
     if not (repo / "cookbook").is_dir():
         print(f"stage_status.py: --repo {repo} holds no cookbook (no cookbook/ directory). Pass the cookbook "
+              "being grown (an author's: the nearest folder holding cookbook/cookbook.json), or this "
               "checkout's root: git -C ${CLAUDE_SKILL_DIR} rev-parse --show-toplevel", file=sys.stderr)
         return 2
     why = check_area("stage_status.py", ws, a.area, repo)         # G198 (1.4.39)

@@ -784,3 +784,131 @@ def test_check_and_keys_print_at_most_forty_rows_a_key(tmp_path):
     assert r.returncode == 1 and len(out["changes"]) <= 41, r.stderr
     rows = [c for c in out["changes"] if c["path"] == "marked_here"][0]
     assert len(rows["removed"]) <= 41 and rows["removed"][-1].endswith("more: --rows changes)"), rows
+
+
+# --- rules-decide 7.2: an author's team's cookbook-gaps.md (7.2.11 to 7.2.16) ---
+
+def pool_speciality(pool: Path, key: str, ungrounded: str | None = None, cookbook: str | None = None) -> None:
+    """A pool speciality's SKILL.md, as the pool lays it out: <pool>/speciality/<domain>/<key>/SKILL.md."""
+    folder = pool / "speciality" / "design" / key
+    folder.mkdir(parents=True)
+    meta = "".join(f"  {k}: {v}\n" for k, v in (("cookbook", cookbook), ("ungrounded", ungrounded)) if v)
+    (folder / "SKILL.md").write_text(f"---\nname: {key.rsplit('/', 1)[-1]}\nmetadata:\n{meta}---\n\nbody\n",
+                                     encoding="utf-8")
+
+
+def author_repo(tmp_path: Path) -> Path:
+    repo = tmp_path / "myproject"
+    (repo / "cookbook").mkdir(parents=True)
+    (repo / "cookbook" / "cookbook.json").write_text(json.dumps(
+        {"format": 2, "id": "11111111-2222-3333-4444-555555555555", "rdid": "acme",
+         "attribution": {"authors": [{"name": "Ada Author"}]}}), encoding="utf-8")
+    return repo
+
+
+def run_gaps(ws: Path, gaps: Path, pool: Path | None = None, repo: Path | None = None):
+    r = subprocess.run([sys.executable, str(SCRIPT), AREA, "--workspace", str(ws),
+                        "--reference", str(ws / "reference.json"), "--gaps", str(gaps),
+                        *(["--pool", str(pool)] if pool else []), *(["--repo", str(repo)] if repo else [])],
+                       capture_output=True, text=True)
+    return r.returncode, (json.loads(r.stdout) if r.stdout.strip() else None), r.stderr
+
+
+def test_requested_one(tmp_path):
+    # 7.2.11: one entry, tied to the ungrounded speciality whose metadata.ungrounded names its slug
+    ws = workspace(tmp_path, cases={"arc/design-roughness": "none"}, references=[])
+    pool = tmp_path / "pool"
+    pool_speciality(pool, "arc/design-roughness", ungrounded="no cookbook topic covers rough-spots yet")
+    gaps = tmp_path / "cookbook-gaps.md"
+    gaps.write_text("- rough-spots: Where a design is rough\n", encoding="utf-8")
+    code, data, err = run_gaps(ws, gaps, pool, author_repo(tmp_path))
+    assert code == 0, err
+    assert data["requested"] == [{"slug": "rough-spots", "topic": "Where a design is rough",
+                                  "speciality": "arc/design-roughness", "held": None}]
+    assert data["malformed_requests"] == []
+    # the request places its speciality: no worklist row needs to claim it
+    assert data["unplaced"] == []
+
+
+def test_requested_several(tmp_path):
+    # 7.2.12: one row per entry, in file order; a slug is matched as a whole kebab word, or by the name
+    ws = workspace(tmp_path, cases={"arc/design-roughness": "none", "arc/naming": "none",
+                                    "arc/rough-spots-extra": "none"}, references=[])
+    pool = tmp_path / "pool"
+    pool_speciality(pool, "arc/design-roughness", ungrounded="rough-spots")
+    pool_speciality(pool, "arc/naming")
+    pool_speciality(pool, "arc/rough-spots-extra", ungrounded="spots")
+    gaps = tmp_path / "cookbook-gaps.md"
+    gaps.write_text("- naming: How things are named\n- rough-spots: Rough design\n- spots: Spots\n"
+                    "- nobody: No speciality asks this\n", encoding="utf-8")
+    code, data, err = run_gaps(ws, gaps, pool, author_repo(tmp_path))
+    assert [(r["slug"], r["topic"], r["speciality"]) for r in data["requested"]] == [
+        ("naming", "How things are named", "arc/naming"),
+        ("rough-spots", "Rough design", "arc/design-roughness"),
+        ("spots", "Spots", "arc/rough-spots-extra"),
+        ("nobody", "No speciality asks this", None)]
+    assert code == 0 and data["unplaced"] == [], err
+
+
+def test_requested_whole_word_only(tmp_path):
+    # `spots` inside `rough-spots` is no whole kebab word; a grounded speciality is never a candidate
+    ws = workspace(tmp_path, cases={"arc/design-roughness": "none"},
+                   map_topics={"arc/grounded": "cookbook/guidelines/x/spots"}, references=[])
+    pool = tmp_path / "pool"
+    pool_speciality(pool, "arc/design-roughness", ungrounded="rough-spots")
+    pool_speciality(pool, "arc/grounded", cookbook="cookbook/guidelines/x/spots")
+    gaps = tmp_path / "cookbook-gaps.md"
+    gaps.write_text("- spots: Spots\n", encoding="utf-8")
+    _, data, _ = run_gaps(ws, gaps, pool)
+    assert data["requested"] == [{"slug": "spots", "topic": "Spots", "speciality": None, "held": None}]
+
+
+def test_requested_absent(tmp_path):
+    # 7.2.13: no gaps file: requested is [] and stage 1 runs
+    ws = workspace(tmp_path)
+    code, data, err = run_gaps(ws, tmp_path / "cookbook-gaps.md", repo=author_repo(tmp_path))
+    assert code == 0, err
+    assert data["requested"] == [] and data["malformed_requests"] == []
+    # without --gaps the output is as it was: no requested key
+    code, data, _ = run(ws)
+    assert code == 0 and "requested" not in data and "malformed_requests" not in data
+
+
+def test_requested_empty(tmp_path):
+    # 7.2.14: an empty gaps file: requested is []
+    ws = workspace(tmp_path)
+    gaps = tmp_path / "cookbook-gaps.md"
+    gaps.write_text("", encoding="utf-8")
+    code, data, err = run_gaps(ws, gaps, repo=author_repo(tmp_path))
+    assert code == 0 and data["requested"] == [] and data["malformed_requests"] == [], err
+
+
+def test_requested_held(tmp_path):
+    # 7.2.15: an entry whose slug a cookbook folder already holds: held names it, relative to the repo
+    ws = workspace(tmp_path)
+    repo = author_repo(tmp_path)
+    folder = repo / "cookbook" / "guidelines" / "design" / "rough-spots"
+    folder.mkdir(parents=True)
+    (folder / "artifact.json").write_text("{}", encoding="utf-8")
+    (repo / "cookbook" / "guidelines" / "design" / "naming").mkdir()     # no artifact.json: holds nothing
+    gaps = tmp_path / "cookbook-gaps.md"
+    gaps.write_text("- rough-spots: Rough design\n- naming: Naming\n", encoding="utf-8")
+    code, data, err = run_gaps(ws, gaps, repo=repo)
+    assert code == 0, err
+    assert [(r["slug"], r["held"]) for r in data["requested"]] == [
+        ("rough-spots", "cookbook/guidelines/design/rough-spots"), ("naming", None)]
+
+
+def test_requested_malformed(tmp_path):
+    # 7.2.16: a line that is not `- <slug>: <topic>` is listed with its line number, never dropped
+    ws = workspace(tmp_path)
+    gaps = tmp_path / "cookbook-gaps.md"
+    gaps.write_text("# Cookbook gaps\n\n- rough-spots: Rough design\n- Rough Spots: capitals\n"
+                    "- no-topic:\nrough-spots: no dash\n", encoding="utf-8")
+    code, data, err = run_gaps(ws, gaps, repo=author_repo(tmp_path))
+    assert code == 0, err
+    assert [r["slug"] for r in data["requested"]] == ["rough-spots"]
+    assert data["malformed_requests"] == [{"line": 1, "text": "# Cookbook gaps"},
+                                          {"line": 4, "text": "- Rough Spots: capitals"},
+                                          {"line": 5, "text": "- no-topic:"},
+                                          {"line": 6, "text": "rough-spots: no dash"}]

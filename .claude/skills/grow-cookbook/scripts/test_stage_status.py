@@ -2760,3 +2760,90 @@ def test_keys_view_gives_a_stale_verdict_rows_topic_files_as_a_count_and_rows_gi
     assert stage_status.main(args + ["--rows", "stale_verdicts"]) == 0
     [row] = json.loads(capsys.readouterr().out)["stale_verdicts"]
     assert len(row["topic_files"]) == 5 and all(p.endswith(".md") for p in row["topic_files"])
+
+
+# --- rules-decide 7.2: an author's cookbook (7.2.2, 7.2.3, 7.2.12) ---
+
+def author_cookbook(repo: Path, owner: str | None = "Ada Author") -> None:
+    """An author's cookbook.json, its attribution naming `owner` first (none when None)."""
+    (repo / "cookbook").mkdir(parents=True, exist_ok=True)
+    data = {"format": 2, "id": "11111111-2222-3333-4444-555555555555", "rdid": "acme"}
+    if owner:
+        data["attribution"] = {"authors": [{"name": owner}, {"name": "Second Author"}]}
+    (repo / "cookbook" / "cookbook.json").write_text(json.dumps(data), encoding="utf-8")
+
+
+def test_approver_line(tmp_path):
+    # 7.2.2: an approval line ending `, approver: <name>` is current and its approver is reported;
+    # the older form (no approver) is still read, its approver null.
+    author_cookbook(tmp_path)
+    d = area(tmp_path, {"rows": f"cookbook/guidelines/{AREA}/rows"})
+    s = run(tmp_path)
+    assert s["approval"] == "current" and s["approver"] is None and s["cookbook_owner"] == "Ada Author"
+    ref = stage_status.git_blob_hash(d / "reference.json")
+    approve(d, tail=f", reference-hash {ref}, approver: Ada Author")
+    s = run(tmp_path)
+    assert (s["approval"], s["approval_why"], s["approver"]) == ("current", None, "Ada Author")
+    assert s["topics"]["rows"]["next"] != "approve"
+    # an approver on an older approval line names nobody: only the current line's counts
+    (d / "area-plan.md").write_text((d / "area-plan.md").read_text(encoding="utf-8") + "\nchanged\n",
+                                    encoding="utf-8")
+    approve(d, mode="a")
+    s = run(tmp_path)
+    assert s["approval"] == "current" and s["approver"] is None
+    # the shared cookbook (no attribution): its owner approves, cookbook_owner null
+    author_cookbook(tmp_path, owner=None)
+    assert run(tmp_path)["cookbook_owner"] is None
+
+
+def test_unapproved_author_plan_holds(tmp_path):
+    # 7.2.3: in an author's cookbook, no approval, or one for an older plan, keeps the area at the plan's gate
+    author_cookbook(tmp_path)
+    d = area(tmp_path, {"rows": f"cookbook/guidelines/{AREA}/rows"})
+    (d / "approval.md").unlink()
+    s = run(tmp_path)
+    assert (s["approval"], s["approval_why"], s["approver"]) == ("missing", "no_record", None)
+    assert s["next"] == "approve" and s["topics"]["rows"]["next"] == "approve"
+    # an approval, with its approver, given on an older plan approves nothing
+    ref = stage_status.git_blob_hash(d / "reference.json")
+    approve(d, tail=f", reference-hash {ref}, approver: Ada Author")
+    (d / "area-plan.md").write_text((d / "area-plan.md").read_text(encoding="utf-8") + "\nchanged\n",
+                                    encoding="utf-8")
+    s = run(tmp_path)
+    assert (s["approval"], s["approval_why"], s["approver"]) == ("stale", "plan_changed", None)
+    assert s["next"] == "approve" and s["topics"]["rows"]["next"] == "approve"
+
+
+def test_requested_unplaced(tmp_path):
+    # 7.2.12: each requested entry (a saved unmeasured.json's `requested` rows, any area) that no area plan
+    # takes by citing `requested: <slug>` is listed, once; it is advisory and never holds the area.
+    author_cookbook(tmp_path)
+    d = area(tmp_path, {"rows": f"cookbook/guidelines/{AREA}/rows"})
+    rows = [{"slug": "rough-spots", "topic": "Rough design", "speciality": "arc/design-roughness", "held": None},
+            {"slug": "naming", "topic": "Naming", "speciality": None,
+             "held": "cookbook/guidelines/design/naming"},
+            {"slug": "taken", "topic": "Taken", "speciality": None, "held": None}]
+    (d / "unmeasured.json").write_text(json.dumps({"area": AREA, "requested": rows}), encoding="utf-8")
+    other = tmp_path / "docs" / "grow-cookbook" / "areas" / "designing" / "arc"
+    other.mkdir(parents=True)
+    (other / "unmeasured.json").write_text(json.dumps({"requested": rows[:1]}), encoding="utf-8")
+    (other / "area-plan.md").write_text("## Missing subjects\n\n- taken (requested: taken)\n", encoding="utf-8")
+    before = run(tmp_path)
+    got = before["requested_unplaced"]
+    # in path order of the saved files, each slug once (`area`: the first that lists it)
+    assert [(r["slug"], r["area"]) for r in got] == [("rough-spots", "designing/arc"), ("naming", AREA)]
+    assert got[1]["held"] == "cookbook/guidelines/design/naming" and "Overlaps" in got[1]["why"]
+    assert got[0]["speciality"] == "arc/design-roughness" and "Missing subjects" in got[0]["why"]
+    assert "requested_unplaced" in stage_status.ADVISORY_KEYS and "requested_unplaced" not in stage_status.DIGEST_KEYS
+    # advisory: the area is approved and goes on as it would with no request
+    assert before["approval"] == "current" and before["next"] != "plan"
+    # a plan that cites the slug takes it
+    plan = d / "area-plan.md"
+    plan.write_text(plan.read_text(encoding="utf-8").replace("## Missing subjects\n\nNone.",
+                                                              "## Missing subjects\n\n- rough-spots "
+                                                              "(requested: rough-spots)"), encoding="utf-8")
+    assert [r["slug"] for r in run(tmp_path)["requested_unplaced"]] == ["naming"]
+    # no saved unmeasured.json with requested rows: nothing is listed
+    (d / "unmeasured.json").unlink()
+    (other / "unmeasured.json").unlink()
+    assert run(tmp_path)["requested_unplaced"] == []

@@ -87,8 +87,8 @@ status: draft
 language: en
 created: <today ISO 8601>
 modified: <today ISO 8601>
-author: Mike Fullerton
-copyright: 2026 Mike Fullerton
+author: <author>
+copyright: <year> <author>
 license: MIT
 summary: "<summary>"
 platforms: <platforms list or []>
@@ -100,6 +100,11 @@ approved-by: ""
 approved-date: ""
 ---
 ```
+
+`<author>` is the first author in the attribution of the cookbook's `cookbook/cookbook.json`
+(`attribution.authors[0].name`, written by `cookr create --author`). When the file names no
+author, ask: "Who is the author of this artifact?" `copyright` is `<year> <author>`: the current
+year and that same author.
 
 There is no `domain` field. The `id` is the artifact's identity; its readable rdid
 (`adc.<type>.<path, dotted>`, e.g. `adc.guideline.testing.test-pyramid`) is derived from the
