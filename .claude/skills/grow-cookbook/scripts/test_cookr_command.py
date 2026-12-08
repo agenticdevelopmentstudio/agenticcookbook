@@ -130,3 +130,16 @@ def test_no_engine_in_any_place_is_none(tmp_path, monkeypatch):
     shared = kit.joinpath(*GROUP, "shared")
     (shared / "cookbook_engine").mkdir(parents=True)
     assert cookr_command.package_dir(front) is None
+
+
+def test_an_installed_kit_whose_engine_is_no_package_is_none(tmp_path, monkeypatch):
+    # the bin fallback (<prefix>/lib/adtoolkit, found by _kit_root and
+    # _tool_under) is held to the same rule as a checkout: a cookbook_engine
+    # folder with no __init__.py is no engine
+    monkeypatch.setenv("HOME", str(tmp_path / "home"))      # no kit installed at home
+    prefix = tmp_path / ".local"
+    kit = prefix / "lib" / "adtoolkit"
+    _kit(kit, engine=False)
+    (kit.joinpath(*GROUP, "shared") / "cookbook_engine").mkdir(parents=True)
+    command = _command(prefix / "bin" / "cookr")      # a copy out of its tool
+    assert cookr_command.package_dir(command) is None
