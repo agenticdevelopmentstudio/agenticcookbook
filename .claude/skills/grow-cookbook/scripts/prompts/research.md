@@ -129,7 +129,7 @@ files of your own:
   independence here: research.json holds them, once.
 
 Check your two files with cookr, exactly this line:
-  {{cookr}} validate --research {{artifact}}
+  {{cookr}} validate{{require_dependencies}} --research {{artifact}}
 (`--research` takes the artifact folder, not its `research/` folder.) It must
 print `Research passed.`; correct what it names until it does.
 

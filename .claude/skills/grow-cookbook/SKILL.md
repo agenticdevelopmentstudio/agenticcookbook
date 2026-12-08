@@ -241,7 +241,7 @@ writes only its own topic's files. Steps 0–7 run in order within a topic.
    On exit 2, stop and report its output.
 7. Check the research alone, before any rule cites it:
    ```
-   cookr validate --research <artifact>
+   cookr validate --research <artifact>    # with --require-dependencies when dependencies are listed
    ```
    It must print `Research passed.` On a finding, correct the file it names
    and run it again. **Next:** stage 3.

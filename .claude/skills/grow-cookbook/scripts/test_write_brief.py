@@ -60,6 +60,29 @@ def test_research_prompt_strength_and_validate_line():
     assert "takes the artifact folder" in text
 
 
+def test_research_validate_line_requires_dependencies_when_cookr_lists_any(tmp_path, monkeypatch):
+    # review f6: a cookbook with dependencies validates its research with --require-dependencies, as every
+    # `cookr validate` the skill runs does; one without (no .cookr.json, or none listed) does not.
+    repo = tmp_path / "myproject"
+    repo.mkdir()
+    (repo / ".cookr.json").write_text("{}", encoding="utf-8")
+    fake = tmp_path / "cookr"
+    listed = tmp_path / "listed.json"
+    fake.write_text(f"print(open({str(listed)!r}).read())\n", encoding="utf-8")
+    monkeypatch.setenv("COOKR_CMD", str(fake))
+    line = f"{sys.executable} -P {fake} -p {repo}"
+    listed.write_text(json.dumps({"dependencies": [{"name": "agenticcookbook", "checkout": "/x"}]}))
+    text = wb.fill("research", wb.common(str(repo), sys.executable, artifact=ARTIFACT, topic_dir="/t"))
+    assert f"{line} validate --require-dependencies --research {ARTIFACT}" in text
+    listed.write_text(json.dumps({"dependencies": []}))
+    text = wb.fill("research", wb.common(str(repo), sys.executable, artifact=ARTIFACT, topic_dir="/t"))
+    assert f"{line} validate --research {ARTIFACT}" in text
+    listed.write_text("not json")      # a cookr that cannot list them: no prompt, never a silent "none"
+    with pytest.raises(wb.Unfilled) as e:
+        wb.common(str(repo), sys.executable, artifact=ARTIFACT, topic_dir="/t")
+    assert "cannot list the dependencies" in str(e.value)
+
+
 def test_review_prompts_carry_the_rulings():
     criteria = (HERE / "prompts" / "criteria.md").read_text(encoding="utf-8")
     full = wb.fill("review-full", common(artifact=ARTIFACT, topic="ff", topic_dir="/t", max_rounds="3"))

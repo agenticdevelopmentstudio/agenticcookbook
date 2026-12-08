@@ -112,6 +112,7 @@ sys.path.insert(0, str(HERE))
 import apply_second_check  # noqa: E402
 import cookr_command  # noqa: E402
 import owner_list  # noqa: E402
+import repo_path  # noqa: E402
 import review_findings  # noqa: E402
 
 PROMPT_DIR = HERE / "prompts"
@@ -153,8 +154,18 @@ def cookr_line(repo: str, cookr_py: str) -> str:
     return cookr_command.line(repo, cookr_py, command)
 
 
+def require_dependencies(repo: str, cookr_py: str) -> str:
+    """` --require-dependencies` when `cookr dependencies --json` lists any dependency of the repo, else "": every
+    `cookr validate` a prompt runs passes it then (SKILL.md, *The cookr this skill runs*; review f6)."""
+    try:
+        return " --require-dependencies" if repo_path.dependencies(repo, cookr_py) else ""
+    except SystemExit as e:
+        raise Unfilled(str(e)) from None
+
+
 def common(repo: str, cookr_py: str, today: str | None = None, **extra) -> dict:
     return {"repo": repo, "cookr": cookr_line(repo, cookr_py), "privacy": PRIVACY,
+            "require_dependencies": require_dependencies(repo, cookr_py),
             "today": today or _dt.date.today().isoformat(),
             "max_rounds": str(review_findings.MAX_ROUNDS), **extra}
 
