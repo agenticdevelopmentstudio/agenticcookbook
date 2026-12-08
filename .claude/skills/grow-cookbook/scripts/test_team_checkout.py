@@ -119,7 +119,8 @@ def test_named_team_commands(tmp_path):
     team.mkdir()
     pool.mkdir()
     ws = repo / "docs" / "grow-cookbook"
-    teamtools = ["env", f"PYTHONPATH={pipe / 'teamtools' / 'src'}"]
+    # A NAME=VALUE word, then the python: no `env`, the form write_on_success.py documents (G17)
+    teamtools = [f"PYTHONPATH={pipe / 'teamtools' / 'src'}"]
     tail = ["-P", "-m", "teamtools", "demand"]
 
     r = run(["--repo", str(repo), "--team", str(team), "--pool", str(pool), "--pipeline", str(pipe), "--area", AREA])
@@ -127,12 +128,13 @@ def test_named_team_commands(tmp_path):
     out = json.loads(r.stdout)
     assert {k: out[k] for k in ("team", "pool", "kind", "pipeline", "gaps")} == {
         "team": str(team), "pool": str(pool), "kind": "team", "pipeline": str(pipe), "gaps": None}
-    assert out["reference"][:2] == teamtools and out["reference"][3:7] == tail
-    assert out["reference"][7:] == ["reference", "--team", str(team), "--pool", str(pool), "--area", AREA,
+    assert "env" not in out["reference"] and "env" not in out["map"]
+    assert out["reference"][:1] == teamtools and out["reference"][2:6] == tail
+    assert out["reference"][6:] == ["reference", "--team", str(team), "--pool", str(pool), "--area", AREA,
                                     "--worklist", str(ws / "worklist.json"), "--workspace", str(ws),
                                     "--out", str(ws / "areas" / AREA / "reference")]
-    assert out["map"][:2] == teamtools and out["map"][3:7] == tail
-    assert out["map"][7:] == ["map", "--team", str(team), "--pool", str(pool),
+    assert out["map"][:1] == teamtools and out["map"][2:6] == tail
+    assert out["map"][6:] == ["map", "--team", str(team), "--pool", str(pool),
                               "--out", str(ws / "speciality-map.json")]
 
     # 7.2.11: a team carrying cookbook-gaps.md passes it to the reference command
@@ -140,7 +142,7 @@ def test_named_team_commands(tmp_path):
     out = json.loads(run(["--repo", str(repo), "--team", str(team), "--pool", str(pool),
                           "--pipeline", str(pipe)]).stdout)
     assert out["gaps"] == str(team / "cookbook-gaps.md")
-    assert out["reference"][7:] == ["reference", "--team", str(team), "--pool", str(pool),
+    assert out["reference"][6:] == ["reference", "--team", str(team), "--pool", str(pool),
                                     "--gaps", str(team / "cookbook-gaps.md")]
 
     # the pipeline may come from $MYAGENTICTEAMS_PIPELINE_CHECKOUT

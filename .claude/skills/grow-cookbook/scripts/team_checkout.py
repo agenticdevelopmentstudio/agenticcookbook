@@ -109,7 +109,9 @@ def _area_args(area: str | None, workspace: Path) -> list[str]:
 def team_commands(team: Path, pool: Path, pipeline: Path, workspace: Path, area: str | None = None,
                   python: str = sys.executable) -> dict:
     """The named team's `teamtools demand` commands, as argv lists."""
-    teamtools = ["env", f"PYTHONPATH={pipeline / 'teamtools' / 'src'}", python, "-P", "-m", "teamtools", "demand"]
+    # A leading NAME=VALUE word, never `env`: write_on_success.py reads it as the command's environment, and the
+    # form documented under it is the python as the first command word (stage-1.md, G17).
+    teamtools = [f"PYTHONPATH={pipeline / 'teamtools' / 'src'}", python, "-P", "-m", "teamtools", "demand"]
     which = ["--team", str(team), "--pool", str(pool)]
     gaps = team / GAPS
     return {"team": str(team), "pool": str(pool), "kind": "team", "pipeline": str(pipeline),
