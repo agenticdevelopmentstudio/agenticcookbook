@@ -913,6 +913,35 @@ def test_requested_held(tmp_path):
         ("rough-spots", "cookbook/guidelines/design/rough-spots"), ("naming", None)]
 
 
+def test_requested_held_asks_cookr_once_for_every_entry(tmp_path, monkeypatch):
+    # review f9: the dependencies are listed once per run, not once per requested slug, and a dependency's
+    # folder is still found (absolute, outside the repo), the repo's own first.
+    ws = workspace(tmp_path)
+    repo = author_repo(tmp_path)
+    (repo / ".cookr.json").write_text("{}", encoding="utf-8")
+    dep = tmp_path / "dep"
+    for root, slug in ((repo, "rough-spots"), (dep, "rough-spots"), (dep, "naming")):
+        folder = root / "cookbook" / "guidelines" / "design" / slug
+        folder.mkdir(parents=True)
+        (folder / "artifact.json").write_text("{}", encoding="utf-8")
+    calls = tmp_path / "calls"
+    fake = tmp_path / "bin" / "cookr"
+    fake.parent.mkdir()
+    fake.write_text("import json\nopen(%r, 'a').write('x')\n"
+                    "print(json.dumps({'dependencies': [{'name': 'dep', 'checkout': %r}]}))\n"
+                    % (str(calls), str(dep)), encoding="utf-8")
+    monkeypatch.setenv("COOKR_CMD", str(fake))
+    gaps = tmp_path / "cookbook-gaps.md"
+    gaps.write_text("- rough-spots: Rough\n- naming: Naming\n- other: Other\n- more: More\n", encoding="utf-8")
+    code, data, err = run_gaps(ws, gaps, repo=repo)
+    assert code == 0, err
+    assert [(r["slug"], r["held"]) for r in data["requested"]] == [
+        ("rough-spots", "cookbook/guidelines/design/rough-spots"),
+        ("naming", str(dep.resolve() / "cookbook" / "guidelines" / "design" / "naming")),
+        ("other", None), ("more", None)]
+    assert calls.read_text() == "x"
+
+
 def test_requested_malformed(tmp_path):
     # 7.2.16: a line that is not `- <slug>: <topic>` is listed with its line number, never dropped
     ws = workspace(tmp_path)

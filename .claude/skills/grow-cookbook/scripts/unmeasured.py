@@ -228,34 +228,39 @@ def _ungrounded(speciality_map: list, pool: Path | None) -> list[tuple[str, str]
     return out
 
 
-def _held(slug: str, repo: Path | None) -> str | None:
-    """The first cookbook folder holding artifact.json named `slug`, in the repo's cookbook, then each
-    dependency's: relative to `repo`, absolute outside it; None with no repo or no such folder."""
+def _held_index(repo: Path | None) -> dict:
+    """Each slug to the first cookbook folder holding artifact.json named it, in the repo's cookbook, then each
+    dependency's: relative to `repo`, absolute outside it; {} with no repo. Built once per run, so cookr is
+    asked for the dependencies once and each cookbook walked once, however many slugs are requested (review f9)."""
+    index: dict = {}
     if repo is None:
-        return None
+        return index
     for checkout in (repo, *dependency_checkouts(repo)):
         root = checkout / "cookbook"
-        found = sorted(f.parent for f in root.rglob("artifact.json") if f.parent.name == slug) if root.is_dir() \
-            else []
-        if found:
-            where = Path(os.path.abspath(found[0]))
+        if not root.is_dir():
+            continue
+        for folder in sorted(f.parent for f in root.rglob("artifact.json")):
+            if folder.name in index:
+                continue
+            where = Path(os.path.abspath(folder))
             try:
-                return where.relative_to(repo).as_posix()
+                index[folder.name] = where.relative_to(repo).as_posix()
             except ValueError:
-                return str(where)
-    return None
+                index[folder.name] = str(where)
+    return index
 
 
 def requested(gaps: Path, speciality_map: list, pool: Path | None, repo: Path | None) -> dict:
     """`requested` and `malformed_requests` for `--gaps` (rules-decide 7.2)."""
     entries, malformed = gap_entries(gaps)
     candidates = _ungrounded(speciality_map, pool) if entries else []
+    held = _held_index(repo) if entries else {}
     rows = []
     for slug, topic in entries:
         # A speciality named the slug wins over an earlier one whose ungrounded text only mentions it (review f4).
         speciality = next((k for k, _ in candidates if _leaf(k) == slug),
                           next((k for k, reason in candidates if _names_slug(reason, slug)), None))
-        rows.append({"slug": slug, "topic": topic, "speciality": speciality, "held": _held(slug, repo)})
+        rows.append({"slug": slug, "topic": topic, "speciality": speciality, "held": held.get(slug)})
     return {"requested": rows, "malformed_requests": malformed}
 
 
