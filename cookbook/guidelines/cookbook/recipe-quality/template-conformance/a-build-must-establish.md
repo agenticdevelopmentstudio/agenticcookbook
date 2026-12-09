@@ -11,7 +11,7 @@
 - `must-use-iso-8601-dates`: `created` and `modified` are `YYYY-MM-DD` dates
 - `must-make-platforms-a-sequence`: `platforms` is a YAML sequence of one or more canonical identifiers
 - `must-make-tags-a-sequence`: `tags` is a YAML sequence, possibly empty
-- `must-keep-summary-single-line-and-short`: `summary` is one line of at most 160 characters
+- `must-keep-summary-single-line`: `summary` is one line
 - `must-make-link-fields-present-sequences`: `depends-on`, `related` and `references` are each present as YAML sequences
 - `must-open-body-with-h1`: the body opens with `# Title` right after the frontmatter
 - `must-contain-template-sections-in-order`: every template section is present in the prescribed order

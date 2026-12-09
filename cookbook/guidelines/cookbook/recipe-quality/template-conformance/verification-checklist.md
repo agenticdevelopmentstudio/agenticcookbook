@@ -10,7 +10,7 @@ A verifier MUST check each of the following items. The recipe PASSES template co
 - [ ] `status` is one of `draft`, `review`, `accepted`, `deprecated`.
 - [ ] `created` and `modified` are `YYYY-MM-DD` dates.
 - [ ] `platforms` is a YAML sequence with at least one entry.
-- [ ] `summary` is a single-line string of 160 characters or fewer.
+- [ ] `summary` is a single-line string.
 - [ ] `tags`, `depends-on`, `related`, and `references` are YAML sequences.
 - [ ] Document body opens with `# <title>` matching the frontmatter `title` exactly.
 - [ ] All required sections are present, in the correct order, as level-2 headings.

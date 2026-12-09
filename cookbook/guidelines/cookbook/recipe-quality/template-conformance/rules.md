@@ -13,7 +13,7 @@
 - **must-use-iso-8601-dates**: The `created` and `modified` fields MUST be ISO 8601 calendar dates in `YYYY-MM-DD` format.
 - **must-make-platforms-a-sequence**: The `platforms` field MUST be a YAML sequence (array) of one or more platform identifiers from the canonical platform list. It MUST NOT be a scalar string.
 - **must-make-tags-a-sequence**: The `tags` field MUST be a YAML sequence. An empty sequence (`[]`) is permitted.
-- **must-keep-summary-single-line-and-short**: The `summary` field MUST be a single-line string of no more than 160 characters. It MUST NOT be a multi-line block scalar.
+- **must-keep-summary-single-line**: The `summary` field MUST be a single-line string. It MUST NOT be a multi-line block scalar.
 - **must-make-link-fields-present-sequences**: The `depends-on`, `related`, and `references` fields MUST be YAML sequences. Each MUST be present even if empty.
 
 ### Document Structure

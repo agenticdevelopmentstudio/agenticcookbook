@@ -11,7 +11,7 @@
 - `must-use-iso-8601-dates`: whether `created` and `modified` are `YYYY-MM-DD` dates
 - `must-make-platforms-a-sequence`: whether `platforms` is a YAML sequence of one or more canonical platform identifiers, not a scalar
 - `must-make-tags-a-sequence`: whether `tags` is a YAML sequence
-- `must-keep-summary-single-line-and-short`: whether `summary` is a single-line string of no more than 160 characters, not a block scalar
+- `must-keep-summary-single-line`: whether `summary` is a single-line string, not a block scalar
 - `must-make-link-fields-present-sequences`: whether `depends-on`, `related` and `references` are each present as YAML sequences
 - `must-open-body-with-h1`: whether the body begins with `# Title` right after the closing frontmatter delimiter
 - `must-contain-template-sections-in-order`: whether every template section is present in the prescribed order
