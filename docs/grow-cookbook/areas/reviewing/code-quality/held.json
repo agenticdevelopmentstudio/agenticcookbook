@@ -1,0 +1,189 @@
+{
+  "code-quality/law-of-demeter:1@law-of-demeter": {
+    "verdict": "held",
+    "text": "Flag train-wreck chains that traverse returned objects to reach a target (a.getB().getC().doThing()), feature envy (a method pulling several fields off another object to compute what belongs there), and ask-then-act (querying state then branching/mutating) \u2014 prefer a delegating method or telling the object to act.",
+    "topic_sentence": "- **Feature envy**: a method that pulls several fields off another object to compute something.",
+    "rule_sentence": "- **Train wrecks**: a chain that walks through structure to reach a target, e.g. `a.getB().getC().doThing()`.",
+    "topic_hash": "67b60d79a960",
+    "why": "the topic lists train wrecks, feature envy and ask-then-act as its detection signals and gives the delegating method and Tell, Don't Ask as the fixes; the speciality's own next sentence makes the flagging SHOULD-level, as the topic's intro does"
+  },
+  "code-quality/law-of-demeter:2@law-of-demeter": {
+    "verdict": "held",
+    "text": "treat a chain as a refactor signal, not an automatic defect, and confirm it crosses object boundaries first.",
+    "topic_sentence": "A reviewer **MUST** treat a train wreck as a *refactor signal*, not an automatic defect \u2014 confirm it crosses object boundaries before flagging.",
+    "rule_sentence": "A reviewer **MUST** treat a train wreck as a *refactor signal*, not an automatic defect \u2014 confirm it crosses object boundaries before flagging.",
+    "topic_hash": "67b60d79a960",
+    "why": "the topic states it at MUST: 'A reviewer MUST treat a train wreck as a refactor signal, not an automatic defect'"
+  },
+  "code-quality/law-of-demeter:3@law-of-demeter": {
+    "verdict": "held",
+    "text": "Train wrecks crossing object boundaries flagged as refactor signals (delegating method or relocated behavior);",
+    "topic_sentence": "A reviewer **MUST** treat a train wreck as a *refactor signal*, not an automatic defect \u2014 confirm it crosses object boundaries before flagging.",
+    "rule_sentence": "A reviewer **MUST** treat a train wreck as a *refactor signal*, not an automatic defect \u2014 confirm it crosses object boundaries before flagging.",
+    "topic_hash": "67b60d79a960",
+    "why": "the topic states it at MUST, and names the delegating method and relocated behavior under Refactoring a violation"
+  },
+  "code-quality/law-of-demeter:3@law-of-demeter#2": {
+    "verdict": "held",
+    "text": "ask-then-act replaced with tell-don't-ask where it enforces a rule.",
+    "topic_sentence": "- **Move behavior (Tell, Don't Ask)**: replace `if (account.getBalance() < amt) ...` with `account.withdraw(amt)` that enforces the rule internally.",
+    "rule_sentence": "- **Move behavior (Tell, Don't Ask)**: replace `if (account.getBalance() < amt) ...` with `account.withdraw(amt)` that enforces the rule internally.",
+    "topic_hash": "67b60d79a960",
+    "why": "the topic's Move behavior (Tell, Don't Ask) item replaces the ask-then-act with a method that enforces the rule"
+  },
+  "code-quality/law-of-demeter:4@law-of-demeter": {
+    "verdict": "not",
+    "text": "Do NOT flag fluent builders/DSLs (self-returning), immutable map/filter/reduce pipelines, boundary DTOs/config/response models, or stdlib value types (dates/paths/URIs);",
+    "topic_sentence": "- **Immutable pipelines**: `items.map(...).filter(...).reduce(...)` and similar LINQ/stream/sequence chains operate on transformed values, not nested object internals.",
+    "rule_sentence": "- **Immutable pipelines**: `items.map(...).filter(...).reduce(...)` and similar LINQ/stream/sequence chains operate on transformed values, not nested object internals.",
+    "topic_hash": "67b60d79a960",
+    "why": "G160: the piece says Do NOT flag; the topic's rule is 'SHOULD NOT be flagged', a weaker modal"
+  },
+  "code-quality/law-of-demeter:4@law-of-demeter#2": {
+    "verdict": "held",
+    "text": "never demand a wrapper whose only job is to relay one call to a stable data object.",
+    "topic_sentence": "A reviewer **MUST NOT** demand a wrapper method whose only job is to relay one call to a stable data object \u2014 that trades real coupling for ceremony.",
+    "rule_sentence": "A reviewer **MUST NOT** demand a wrapper method whose only job is to relay one call to a stable data object \u2014 that trades real coupling for ceremony.",
+    "topic_hash": "67b60d79a960",
+    "why": "the topic states it at MUST NOT"
+  },
+  "hygiene/code-hygiene:1@code-hygiene": {
+    "verdict": "held",
+    "text": "When you replace or refactor code, delete what it supersedes in the same change;",
+    "topic_sentence": "- When you replace an implementation, you MUST delete the one it replaces in the same change \u2014 do not leave the old and new versions side by side, or behind a flag that is permanently off.",
+    "rule_sentence": "- When you replace an implementation, you MUST delete the one it replaces in the same change \u2014 do not leave the old and new versions side by side, or behind a flag that is permanently off.",
+    "topic_hash": "3bcd6bb4cafd",
+    "why": "stated at MUST"
+  },
+  "hygiene/code-hygiene:1@code-hygiene#2": {
+    "verdict": "held",
+    "text": "update or remove every reference on rename/move;",
+    "topic_sentence": "- When you rename or move something, you MUST update or remove every reference; no path, import, or export may point at the thing that no longer exists.",
+    "rule_sentence": "- When you rename or move something, you MUST update or remove every reference; no path, import, or export may point at the thing that no longer exists.",
+    "topic_hash": "3bcd6bb4cafd",
+    "why": "stated at MUST"
+  },
+  "hygiene/code-hygiene:1@code-hygiene#3": {
+    "verdict": "held",
+    "text": "delete commented-out code (version control is the history);",
+    "topic_sentence": "Version control is the history.",
+    "rule_sentence": "- Commented-out code MUST be deleted, not left as a tombstone.",
+    "topic_hash": "3bcd6bb4cafd",
+    "why": "stated at MUST: 'Commented-out code MUST be deleted'"
+  },
+  "hygiene/code-hygiene:1@code-hygiene#4": {
+    "verdict": "held",
+    "text": "remove orphaned files, functions, exports, types, assets, and config;",
+    "topic_sentence": "- Files, functions, exports, types, assets, and config that nothing references after your change MUST be removed.",
+    "rule_sentence": "- Files, functions, exports, types, assets, and config that nothing references after your change MUST be removed.",
+    "topic_hash": "3bcd6bb4cafd",
+    "why": "stated at MUST"
+  },
+  "hygiene/code-hygiene:2@code-hygiene": {
+    "verdict": "held",
+    "text": "No old-and-new implementations left side by side and no permanently-off flags;",
+    "topic_sentence": "- When you replace an implementation, you MUST delete the one it replaces in the same change \u2014 do not leave the old and new versions side by side, or behind a flag that is permanently off.",
+    "rule_sentence": "- When you replace an implementation, you MUST delete the one it replaces in the same change \u2014 do not leave the old and new versions side by side, or behind a flag that is permanently off.",
+    "topic_hash": "3bcd6bb4cafd",
+    "why": "stated at MUST, both halves in one rule"
+  },
+  "hygiene/code-hygiene:2@code-hygiene#2": {
+    "verdict": "held",
+    "text": "no orphaned files/functions/types/assets after the change;",
+    "topic_sentence": "- Files, functions, exports, types, assets, and config that nothing references after your change MUST be removed.",
+    "rule_sentence": "- Files, functions, exports, types, assets, and config that nothing references after your change MUST be removed.",
+    "topic_hash": "3bcd6bb4cafd",
+    "why": "stated at MUST"
+  },
+  "hygiene/code-hygiene:2@code-hygiene#3": {
+    "verdict": "not",
+    "text": "unused dependencies removed from the manifest;",
+    "topic_sentence": "- Dependencies that your change makes unused SHOULD be removed from the manifest.",
+    "rule_sentence": "- Dependencies that your change makes unused SHOULD be removed from the manifest.",
+    "topic_hash": "3bcd6bb4cafd",
+    "why": "G160: modal_differs; the piece has no modal (a MUST) and the topic's rule is 'SHOULD be removed from the manifest'"
+  },
+  "hygiene/code-hygiene:2@code-hygiene#4": {
+    "verdict": "held",
+    "text": "out-of-scope dead code noted to the user rather than deleted;",
+    "topic_sentence": "Pre-existing dead code unrelated to your task is out of scope: **note it** for the user (see scope-discipline) rather than deleting it.",
+    "rule_sentence": "Pre-existing dead code unrelated to your task is out of scope: **note it** for the user (see scope-discipline) rather than deleting it.",
+    "topic_hash": "3bcd6bb4cafd",
+    "why": "the topic's MUST rule on scope says to note pre-existing dead code for the user rather than delete it"
+  },
+  "lacking:code-quality/law-of-demeter:3@law-of-demeter": {
+    "verdict": "not",
+    "text": "feature-envy computations moved onto the owning object;",
+    "why": "the topic says the computation 'SHOULD likely live on that object', weaker than the piece, which has no modal (a MUST)"
+  },
+  "lacking:hygiene/code-hygiene:1@code-hygiene": {
+    "verdict": "held",
+    "text": "stay in scope \u2014 note (don't delete) pre-existing dead code, and never delete code you can't confirm is unused.",
+    "why": "held in other words: 'You MUST remove only what this change superseded or orphaned ... note it for the user rather than deleting it' and 'You MUST NOT delete code you do not understand or cannot confirm is unused'"
+  },
+  "lacking:hygiene/code-hygiene:2@code-hygiene": {
+    "verdict": "held",
+    "text": "every reference to renamed/moved symbols updated (no dangling imports/exports/paths);",
+    "why": "held in other words: 'you MUST update or remove every reference; no path, import, or export may point at the thing that no longer exists'"
+  },
+  "lacking:hygiene/code-hygiene:2@code-hygiene#2": {
+    "verdict": "held",
+    "text": "no code deleted without a confirming reference search.",
+    "why": "held in other words: 'You MUST NOT delete code you do not understand or cannot confirm is unused - confirm with a reference search first'"
+  },
+  "short:code-quality/law-of-demeter:2": {
+    "verdict": "held",
+    "text": "SHOULD-level:",
+    "why": "a label; the topic says 'this guideline is SHOULD-level'"
+  },
+  "short:hygiene/code-hygiene:1": {
+    "verdict": "not",
+    "text": "drop now-unused dependencies;",
+    "why": "the piece has no modal (a MUST); the topic's rule is 'Dependencies that your change makes unused SHOULD be removed from the manifest', weaker"
+  },
+  "short:hygiene/code-hygiene:2": {
+    "verdict": "held",
+    "text": "zero commented-out code blocks;",
+    "why": "the topic states 'Commented-out code MUST be deleted'"
+  },
+  "lacking:hygiene/stale-names:1@code-hygiene": {
+    "verdict": "not",
+    "text": "Check that every name the change touches, or leaves behind in code it made stale, still says what the thing is and does.",
+    "why": "code-hygiene holds no rule on stale names: its rules cover superseded code, orphans and scope only"
+  },
+  "lacking:hygiene/stale-names:2@code-hygiene": {
+    "verdict": "not",
+    "text": "A name goes stale when the type, meaning or behavior moved but the identifier did not:",
+    "why": "code-hygiene holds no rule on stale names: its rules cover superseded code, orphans and scope only"
+  },
+  "lacking:hygiene/stale-names:2@code-hygiene#2": {
+    "verdict": "not",
+    "text": "`isDisplayed` on a `Bool?` (a tri-state is not a yes/no question), `userList` that now holds a dictionary, `cache` that no longer caches, `legacyX` that is now the only path, a function whose name promises one effect and delivers another, a file or directory whose name describes the old contents.",
+    "why": "code-hygiene holds no rule on stale names: its rules cover superseded code, orphans and scope only"
+  },
+  "lacking:hygiene/stale-names:3@code-hygiene": {
+    "verdict": "not",
+    "text": "Report the stale name, what it now means, and the name that fits;",
+    "why": "code-hygiene holds no rule on stale names: its rules cover superseded code, orphans and scope only"
+  },
+  "lacking:hygiene/stale-names:3@code-hygiene#2": {
+    "verdict": "not",
+    "text": "do not report taste or style preferences about names that are still accurate (that is code-quality).",
+    "why": "code-hygiene holds no rule on stale names: its rules cover superseded code, orphans and scope only"
+  },
+  "lacking:hygiene/stale-names:4@code-hygiene": {
+    "verdict": "not",
+    "text": "Each finding names the identifier (file and line), says what it claims against what it now is, and proposes the accurate name;",
+    "why": "code-hygiene holds no rule on stale names: its rules cover superseded code, orphans and scope only"
+  },
+  "lacking:hygiene/stale-names:4@code-hygiene#2": {
+    "verdict": "not",
+    "text": "no finding rests on style preference alone;",
+    "why": "code-hygiene holds no rule on stale names: its rules cover superseded code, orphans and scope only"
+  },
+  "lacking:hygiene/stale-names:4@code-hygiene#3": {
+    "verdict": "not",
+    "text": "renames the change already made are not re-reported.",
+    "why": "code-hygiene holds no rule on stale names: its rules cover superseded code, orphans and scope only"
+  }
+}

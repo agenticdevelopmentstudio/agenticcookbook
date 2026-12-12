@@ -1,0 +1,48 @@
+{
+  "folder": "/Users/mfullerton/Development/projects/myagenticteams/agenticcookbook/.claude/worktrees/contract-vibe-code-review-phase-1-of-3/cookbook/guidelines/reviewing/code-quality/code-hygiene",
+  "references": [
+    {
+      "file": "/Users/mfullerton/Development/projects/myagenticteams/agenticcookbook/.claude/worktrees/contract-vibe-code-review-phase-1-of-3/docs/grow-cookbook/areas/reviewing/code-quality/reference/hygiene--code-hygiene.txt",
+      "sentences": 11,
+      "held": 8,
+      "lacking": 3,
+      "lacking_sentences": [
+        "stay in scope \u2014 note (don't delete) pre-existing dead code, and never delete code you can't confirm is unused.",
+        "every reference to renamed/moved symbols updated (no dangling imports/exports/paths);",
+        "no code deleted without a confirming reference search."
+      ],
+      "lacking_numbers": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "file": "/Users/mfullerton/Development/projects/myagenticteams/agenticcookbook/.claude/worktrees/contract-vibe-code-review-phase-1-of-3/docs/grow-cookbook/areas/reviewing/code-quality/reference/hygiene--stale-names.txt",
+      "sentences": 8,
+      "held": 0,
+      "lacking": 8,
+      "lacking_sentences": [
+        "Check that every name the change touches, or leaves behind in code it made stale, still says what the thing is and does.",
+        "A name goes stale when the type, meaning or behavior moved but the identifier did not:",
+        "`isDisplayed` on a `Bool?` (a tri-state is not a yes/no question), `userList` that now holds a dictionary, `cache` that no longer caches, `legacyX` that is now the only path, a function whose name promises one effect and delivers another, a file or directory whose name describes the old contents.",
+        "Report the stale name, what it now means, and the name that fits;",
+        "do not report taste or style preferences about names that are still accurate (that is code-quality).",
+        "Each finding names the identifier (file and line), says what it claims against what it now is, and proposes the accurate name;",
+        "no finding rests on style preference alone;",
+        "renames the change already made are not re-reported."
+      ],
+      "lacking_numbers": [
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        4
+      ]
+    }
+  ],
+  "written_by": "run_gaps.py"
+}
