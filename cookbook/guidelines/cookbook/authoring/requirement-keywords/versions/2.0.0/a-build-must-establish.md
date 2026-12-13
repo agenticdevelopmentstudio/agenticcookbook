@@ -1,0 +1,29 @@
+
+- `gf-rfc-keywords`: every behavioral requirement states its obligation level with one of MUST, MUST NOT, SHOULD, SHOULD NOT or MAY
+- `keyword-case-follows-convention`: every keyword used normatively is written in the case and emphasis the team's `keyword-case-convention` sets
+- `must-is-absolute-requirement`: every MUST is followed and every MUST NOT avoided, with no deviation
+- `should-is-recommendation`: every SHOULD is read as a recommendation and every SHOULD NOT as a negative recommendation, neither as obligatory
+- `weigh-before-deviating-from-should`: every deviation from a SHOULD was made only after its full implications were weighed
+- `weigh-before-doing-what-should-not-advises`: every deviation from a SHOULD NOT was made only after its implications were weighed
+- `may-is-optional-behavior`: no MAY item is treated as obligatory
+- `follow-must-address-should-checks`: every SHOULD check is addressed, or skipped with a documented reason, a skip leaving conformance at the MUST level
+- `approve-on-zero-fail`: approval metadata is stamped only after `/lint-artifact` reports zero FAIL findings
+- `failed-approval-reports-issues`: a failing run reports its issues without approving
+- `keywords-meaningful-only-in-uppercase`: every keyword is read by the document's declared convention; under RFC 8174 only the uppercase form carries its BCP 14 meaning and a lowercase one states no requirement, unless the document declares another convention
+- `lowercase-keyword-in-rule-text-flagged`: the linter flags a lowercase keyword word in a named rule's text for review
+- `state-the-keyword-interpretation`: the document states its keyword interpretation near its beginning
+- `missing-interpretation-warned`: the linter warns when keywords are present and the interpretation statement is missing
+- `state-how-keywordless-text-is-read`: the document says which requirement styles it uses and how to tell them apart
+- `keep-one-requirement-style`: the document states its requirements in one style and keeps to it
+- `no-keywords-in-non-normative-text`: no keyword appears in examples, notes or informative sections
+- `non-normative-keyword-flagged`: a linter that flags a keyword in a non-normative section suggests rewording it
+- `keyword-sets-finding-severity`: each lint check's default severity follows its rule's keyword: FAIL for MUST, WARN for SHOULD, at most a note for MAY
+- `warn-findings-do-not-block`: by default a run with only WARN findings neither fails nor blocks approval
+- `one-keyword-per-requirement`: each requirement has one keyword in the form subject, keyword, operation, written actively
+- `use-core-keyword-subset`: rules use MUST, MUST NOT, SHOULD, SHOULD NOT and MAY, and MUST rather than SHALL, with no other set's verbs mixed in and SHOULD NOT read as the negative form of SHOULD; the artifact uses one keyword set and never mixes 'must' and 'shall'
+- `no-mixed-case-negation`: no rule writes 'MUST not' or another uppercase keyword with a lowercase not
+- `no-may-not-for-prohibition`: no rule writes 'MAY NOT'; every prohibition is written MUST NOT
+- `keywords-only-where-required`: keywords appear only where a requirement needs one
+- `label-normative-and-informative-content`: each part is labelled normative or informative, with figures, examples and notes informative
+- `non-keyword-verbs-in-informative-text`: informative text uses encouraged, discouraged, can, could or might in place of a keyword
+

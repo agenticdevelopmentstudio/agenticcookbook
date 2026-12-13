@@ -7,7 +7,7 @@
 - `weigh-before-doing-what-should-not-advises`: every deviation from a SHOULD NOT was made only after its implications were weighed
 - `may-is-optional-behavior`: no MAY item is treated as obligatory
 - `follow-must-address-should-checks`: every SHOULD check is addressed, or skipped with a documented reason, a skip leaving conformance at the MUST level
-- `approve-on-zero-fail`: approval metadata is stamped only after `/lint-artifact` reports zero FAIL findings
+- `approve-on-zero-fail`: approval metadata is stamped only after `cookbook-project <kind> lint` reports zero FAIL findings
 - `failed-approval-reports-issues`: a failing run reports its issues without approving
 - `keywords-meaningful-only-in-uppercase`: every keyword is read by the document's declared convention; under RFC 8174 only the uppercase form carries its BCP 14 meaning and a lowercase one states no requirement, unless the document declares another convention
 - `lowercase-keyword-in-rule-text-flagged`: the linter flags a lowercase keyword word in a named rule's text for review
