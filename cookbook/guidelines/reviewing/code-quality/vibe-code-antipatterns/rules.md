@@ -8,7 +8,7 @@
 
 ### Secrets
 
-- **flag-secrets-in-client-code**: A reviewer MUST treat as blocking any secret key, API key or token that reaches code shipped to a browser or a shipped app, including any value behind a `NEXT_PUBLIC_` or `VITE_` prefix (claims: supabase-secret-key-never-browser, vite-prefix-exposed, nextjs-public-inlined)
+- **flag-secrets-in-client-code**: A reviewer MUST treat as blocking any secret or privileged key or token that reaches code shipped to a browser or a shipped app, including one behind a `NEXT_PUBLIC_` or `VITE_` prefix; a key its provider designs to be public, such as the Supabase publishable key, is not a secret (claims: supabase-secret-key-never-browser, supabase-publishable-key-rls, vite-prefix-exposed, nextjs-public-inlined)
 - **flag-committed-secrets**: A reviewer MUST treat as blocking any API key, password, token or other credential committed to the source repository (claims: openssf-no-secrets, android-never-commit-keys, cwe-798-hardcoded-credentials, owasp-secrets-hardcoded)
 - **scan-for-secrets-before-merge**: A repository holding AI-generated code SHOULD be scanned for secrets before a commit or pull request merges, with a pre-commit hook, a CI check, push protection or a build that fails on a found secret (claims: owasp-secrets-pre-commit, gitleaks-detects-secrets, gitleaks-pre-commit-ci, github-push-protection, netlify-secret-scanning-fails-build, trufflehog-verifies-live)
 - **revoke-exposed-secrets**: A secret found exposed in client code or a repository SHOULD be revoked immediately (claim: owasp-secrets-revoke)
@@ -45,5 +45,5 @@
 - **flag-unneeded-features-and-admin-endpoints**: A reviewer SHOULD flag pages, such as an admin page, and services, ports, accounts or privileges left enabled in a deployed app that its users do not need, other than a framework's debug mode or debugger, which `flag-debug-mode-and-verbose-errors` blocks (claim: owasp-a05-unnecessary-features)
 - **flag-permissive-cors**: A reviewer SHOULD flag a CORS policy that allows any origin with `*`, reflects the request's `Origin` header unchecked, or allows untrusted origins, rather than naming the specific domains allowed (claims: owasp-a01-cors, owasp-html5-cors-specific-domains, mdn-acao-wildcard)
 - **require-rate-limiting**: An API SHOULD limit how often a client can call it within a timeframe and set its other resource limits, such as execution timeouts and maximum upload size (claims: owasp-api4-rate-limiting, owasp-api4-limits-missing, tenzai-rate-limiting-1-of-15)
-- **flag-missing-security-headers-and-csrf**: A reviewer SHOULD flag a web app that sends no security headers, or sets them to insecure values, or that has no CSRF protection (claims: owasp-a05-security-headers, tenzai-no-security-headers, tenzai-no-csrf)
+- **flag-missing-security-headers-and-csrf**: A reviewer SHOULD flag a web app that sends no security headers, or sets them to insecure values, or that has no CSRF protection (claims: owasp-a05-security-headers, owasp-csrf-tokens-state-changing, tenzai-no-security-headers, tenzai-no-csrf)
 

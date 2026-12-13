@@ -3,7 +3,7 @@
 - `scale-review-depth-to-risk`: the review states the probability, impact and detectability it judged the change by, set how closely it read each file by them, and reviewed closely where they are high
 - `do-not-accept-working-code-as-secure`: no finding was dismissed because the code runs or its functional tests pass
 - `run-static-analysis-on-generated-code`: static analysis and a security scan ran on the change and their findings were triaged, or the review says why not
-- `flag-secrets-in-client-code`: no secret key, API key or token reaches code shipped to a browser or a shipped app, including behind a `NEXT_PUBLIC_` or `VITE_` prefix, or the review blocks the change
+- `flag-secrets-in-client-code`: no secret or privileged key or token reaches code shipped to a browser or a shipped app, including behind a `NEXT_PUBLIC_` or `VITE_` prefix, or the review blocks the change; a key designed to be public, such as the Supabase publishable key, may ship
 - `flag-committed-secrets`: no credential is committed to the repository, or the review blocks the change
 - `scan-for-secrets-before-merge`: a secret scan ran before merge and its findings were resolved, or the review says why not
 - `revoke-exposed-secrets`: every secret found exposed has been revoked, or the review says why not

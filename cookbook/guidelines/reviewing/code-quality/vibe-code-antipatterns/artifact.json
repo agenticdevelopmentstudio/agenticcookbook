@@ -4,7 +4,7 @@
     "id": "c878e6d2-3881-44f9-9adf-241e0e929d79",
     "title": "Vibe Code Antipatterns",
     "type": "guideline",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "status": "draft",
     "language": "en",
     "created": "2026-12-13",
@@ -67,6 +67,7 @@
       "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
       "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html",
       "https://cheatsheetseries.owasp.org/cheatsheets/NPM_Security_Cheat_Sheet.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
       "https://top10.owasp.org/2021/A01_2021-Broken_Access_Control/index.html",
       "https://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/index.html",
       "https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption",
@@ -106,7 +107,7 @@
       "https://www.martinfowler.com/articles/exploring-gen-ai/to-vibe-or-not-vibe.html",
       "https://www.thoughtworks.com/radar/techniques/complacency-with-ai-generated-code"
     ],
-    "approved-by": "approve-artifact v2.0.0",
+    "approved-by": "cookbook-project 0.24.40",
     "approved-date": "2026-12-13",
     "triggers": [
       "security-review",
@@ -115,7 +116,7 @@
       "dependency-management"
     ]
   },
-  "synced": "2464140cdce73cb5",
+  "synced": "8b5c43129d4efe2c",
   "parts": [
     {"part": "intro"},
     {"part": "rules", "heading": "Rules"},

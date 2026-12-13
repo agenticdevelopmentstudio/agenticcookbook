@@ -102,7 +102,9 @@ limits, headers, SSRF. That supports **do-not-accept-working-code-as-secure**,
 - **flag-ssrf-in-server-side-fetches** (new family, SHOULD; one secondary-source claim): every agent in the
   Tenzai study introduced SSRF (tenzai-ssrf-all-agents).
 - **flag-missing-security-headers-and-csrf** (new family, SHOULD): none of 15 apps set security headers or
-  CSRF protection (tenzai-no-security-headers, tenzai-no-csrf), weak evidence alone, carried by OWASP A05.
+  CSRF protection (tenzai-no-security-headers, tenzai-no-csrf), weak evidence alone, carried by OWASP A05 for
+  headers (owasp-a05-security-headers) and OWASP's CSRF Prevention Cheat Sheet for CSRF
+  (owasp-csrf-tokens-state-changing).
 
 Prevalence weighting for a reviewer: none of the figures sets a threshold; together they say the defect
 families are common enough that every AI-generated change is checked for them.
@@ -150,6 +152,10 @@ families are common enough that every AI-generated change is checked for them.
   (owasp-a05-security-headers). OWASP's error-handling cheat sheet says to return a generic response and log
   details server-side (owasp-error-handling-generic). Supports **flag-debug-mode-and-verbose-errors** and
   **flag-missing-security-headers-and-csrf**.
+- CSRF: OWASP's Cross-Site Request Forgery Prevention Cheat Sheet says to use a framework's built-in CSRF
+  protection and, where there is none, to add CSRF tokens to all state-changing requests and validate them on
+  the backend (owasp-csrf-tokens-state-changing). Supports the CSRF half of
+  **flag-missing-security-headers-and-csrf** (SHOULD).
 - Rate limiting: OWASP API4:2023 says to limit how often a client can call the API (owasp-api4-rate-limiting)
   and calls an API vulnerable when any resource limit is missing (owasp-api4-limits-missing). Supports
   **require-rate-limiting** (SHOULD). The value of any limit is the team's to set; no source fixes one.

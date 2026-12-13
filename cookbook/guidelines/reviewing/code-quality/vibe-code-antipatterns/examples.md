@@ -7,7 +7,7 @@ A secret behind a public prefix, inlined into the browser bundle (Next.js):
 // Flagged: NEXT_PUBLIC_ values are inlined into the JavaScript sent to the browser.
 const supabase = createClient(url, process.env.NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY!);
 
-// The browser gets only the publishable key; the secret key stays in server code.
+// Allowed: the publishable key is designed to be public and reaches only what RLS allows; the secret key stays in server code.
 const supabase = createClient(url, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!);
 ```
 

@@ -3,7 +3,7 @@
 - `scale-review-depth-to-risk`: the record of the change states the risk it was reviewed at
 - `do-not-accept-working-code-as-secure`: the change's security checks ran in addition to its functional tests
 - `run-static-analysis-on-generated-code`: static analysis and a security scan ran on the change in CI with no untriaged finding
-- `flag-secrets-in-client-code`: the built client bundle and app binary contain no secret key, API key or token, and no secret sits behind a `NEXT_PUBLIC_` or `VITE_` prefix
+- `flag-secrets-in-client-code`: the built client bundle and app binary contain no secret or privileged key or token, and no secret sits behind a `NEXT_PUBLIC_` or `VITE_` prefix; a key designed to be public, such as the Supabase publishable key, may ship
 - `flag-committed-secrets`: the repository and its history contain no committed credential
 - `scan-for-secrets-before-merge`: a secret scanner runs as a pre-commit hook, a CI check, push protection or a build check, and passes
 - `revoke-exposed-secrets`: each secret that was exposed has been revoked at its provider

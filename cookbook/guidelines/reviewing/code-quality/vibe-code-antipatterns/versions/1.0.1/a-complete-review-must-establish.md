@@ -1,0 +1,26 @@
+
+- `review-ai-code-before-merge`: every file of the AI-generated change was read and the change tested by a person who can explain it, and that person approved it before merge, or the review says why not
+- `scale-review-depth-to-risk`: the review states the probability, impact and detectability it judged the change by, set how closely it read each file by them, and reviewed closely where they are high
+- `do-not-accept-working-code-as-secure`: no finding was dismissed because the code runs or its functional tests pass
+- `run-static-analysis-on-generated-code`: static analysis and a security scan ran on the change and their findings were triaged, or the review says why not
+- `flag-secrets-in-client-code`: no secret key, API key or token reaches code shipped to a browser or a shipped app, including behind a `NEXT_PUBLIC_` or `VITE_` prefix, or the review blocks the change
+- `flag-committed-secrets`: no credential is committed to the repository, or the review blocks the change
+- `scan-for-secrets-before-merge`: a secret scan ran before merge and its findings were resolved, or the review says why not
+- `revoke-exposed-secrets`: every secret found exposed has been revoked, or the review says why not
+- `enforce-authorization-server-side`: every access check on a non-public resource is made on the server and denies by default, or the review blocks the change
+- `flag-open-database-access-rules`: every table reachable with a public key has row-level security on, no production rules allow all, and no public bucket holds files not meant for anyone, or the review blocks the change
+- `flag-personal-data-in-logs`: no sensitive personal data, session identifier, access token or password is logged without being removed, masked, hashed or encrypted, or the review flags it
+- `require-parameterized-queries-and-validated-input`: no query concatenates an untrusted value and user input is checked for format and length, or the review flags it
+- `treat-llm-output-as-untrusted-input`: no model output reaches a shell, `exec` or `eval`, every database operation on it is parameterized, the model holds no privilege beyond what its operations need, and repository content an agent processes is treated as untrusted input, or the review says why not
+- `verify-every-dependency-exists`: every added package was confirmed on its registry and in its source repository, or the review says why not
+- `audit-and-pin-dependencies`: added dependencies are pinned and audited in CI that fails on a known vulnerability, or the review says why not
+- `flag-duplication-and-unrefactored-growth`: copied blocks and code smells the change adds are flagged where existing code could have been reused or refactored
+- `flag-swallowed-errors-and-missing-failure-paths`: no empty exception handler, incomplete or incorrect handling, try-catch in place of handling, or missing check on a used value is left unflagged
+- `flag-tests-that-assert-nothing`: no test without a real assertion, mock of the code under test, test of generated rather than correct behaviour, unexplained deleted test or assertion, or scenario of the change left without a test is left unflagged
+- `hand-write-security-critical-tests`: tests of authentication, authorization, input validation and cryptographic operations were written by hand, or the review says why not
+- `flag-debug-mode-and-verbose-errors`: the production configuration runs no debug mode or debugger and returns no stack trace or internal detail to users, or the review blocks the change
+- `flag-unneeded-features-and-admin-endpoints`: no page, such as an admin page, and no service, port, account or privilege the users do not need is left enabled, or the review flags it
+- `flag-permissive-cors`: the CORS policy names specific allowed domains, with no `*`, reflected `Origin` or untrusted origin, or the review flags it
+- `require-rate-limiting`: the API limits call rates and sets its other resource limits, or the review says why not
+- `flag-missing-security-headers-and-csrf`: the app sends security headers with secure values and has CSRF protection, or the review flags it
+

@@ -75,6 +75,7 @@
     "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
     "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
     "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
     "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
     "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html",
     "https://cheatsheetseries.owasp.org/cheatsheets/NPM_Security_Cheat_Sheet.html",
@@ -2048,6 +2049,30 @@
       "independence": "single"
     },
     {
+      "id": "owasp-csrf-tokens-state-changing",
+      "question": "platform-guidelines",
+      "claim": "OWASP's Cross-Site Request Forgery Prevention Cheat Sheet says to use a framework's built-in CSRF protection first and, where the framework has none, to add CSRF tokens to all state-changing requests and validate them on the backend.",
+      "quote": "If the framework does not have built-in CSRF protection, add CSRF tokens to all state-changing requests (requests that cause actions on the site) and validate them on the backend.",
+      "citations": [
+        {
+          "title": "Cross-Site Request Forgery Prevention Cheat Sheet",
+          "author": "OWASP Cheat Sheet Series Team",
+          "publisher": "OWASP Foundation",
+          "date": "n.d.",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+          "accessed": "2026-12-13"
+        }
+      ],
+      "source_type": "standards body guidance (OWASP cheat sheet)",
+      "generated_by": "phase 5 review fix (fetched page, quote found on it)",
+      "query": "OWASP CSRF Prevention Cheat Sheet state-changing requests",
+      "trust": {
+        "score": 80,
+        "basis": "OWASP cheat sheet; the standards citation for the CSRF half of flag-missing-security-headers-and-csrf, which tenzai-no-csrf alone could not carry."
+      },
+      "independence": "single"
+    },
+    {
       "id": "owasp-api4-rate-limiting",
       "question": "platform-guidelines",
       "claim": "OWASP API Security Top 10 2023 (API4 Unrestricted Resource Consumption) says to limit how often a client can call the API within a timeframe (rate limiting).",
@@ -3825,6 +3850,7 @@
       "verdict": "new",
       "claims": [
         "owasp-a05-security-headers",
+        "owasp-csrf-tokens-state-changing",
         "tenzai-no-security-headers",
         "tenzai-no-csrf"
       ]
