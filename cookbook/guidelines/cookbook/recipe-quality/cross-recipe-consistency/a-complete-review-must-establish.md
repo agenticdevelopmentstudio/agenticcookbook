@@ -12,5 +12,5 @@
 - `must-keep-starting-version-consistent`: whether a new recipe's starting version follows the family convention
 - `must-reference-siblings-by-uuid`: whether every sibling reference uses the UUID (in `related`) or an `[<rdid>](cookbook:<uuid>)` link, never a filename, title or description
 - `must-format-cross-references-consistently`: whether body cross-references use the same link format as the siblings'
-- `must-verify-cross-references-resolve`: whether every cross-reference was verified to resolve to an existing recipe (`cookr validate`)
+- `must-verify-cross-references-resolve`: whether every cross-reference was verified to resolve to an existing recipe (`cookbook-project check`)
 - `should-update-existing-related-fields`: whether relevant existing recipes' `related` fields were updated to include the new recipe

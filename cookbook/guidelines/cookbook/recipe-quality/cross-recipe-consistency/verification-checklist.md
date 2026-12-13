@@ -9,7 +9,7 @@ A verifier MUST check each of the following items. The recipe PASSES cross-recip
 - [ ] The `author` field format matches the convention established in the family.
 - [ ] All cross-references link the sibling's UUID (`[<rdid>](cookbook:<uuid>)` in text), not filenames or titles.
 - [ ] Cross-reference link formatting is consistent with siblings (formatted links vs. bare UUIDs).
-- [ ] All cross-reference links resolve to existing recipes in the cookbook (`cookr validate`).
+- [ ] All cross-reference links resolve to existing recipes in the cookbook (`cookbook-project check`).
 - [ ] Existing related recipes have been updated to include a reference back to this recipe where appropriate.
 - [ ] `must-use-canonical-glossary-terms`: Every term a cookbook-level glossary or guideline defines is used in its canonical form, or Design Decisions explains the deviation.
 - [ ] `must-name-differing-concepts-distinctly`: Concepts that differ between siblings carry distinct, consistent names, not context-dependent uses of one word.

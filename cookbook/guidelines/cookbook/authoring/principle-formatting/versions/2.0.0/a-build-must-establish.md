@@ -1,0 +1,35 @@
+
+- `pf-frontmatter-complete`: every frontmatter field the conventions require is present and meets its stated rules
+- `pf-summary-what-and-when`: the `summary` says what the principle covers and when it applies
+- `pf-single-title`: the principle has one title, used once, a front-matter `title` counted as one, and no second level-1 heading
+- `pf-statement`: the body opens under the title with the most important point, before any other heading and before the bullets
+- `pf-key-guidance-first`: the bullets that matter most come first
+- `pf-actionable-guidance`: unless the statement is self-evident in practice, bullets apply it as focused, actionable guidance
+- `pf-bullet-right-altitude`: each bullet is specific enough to guide behaviour yet flexible enough to serve as a heuristic
+- `pf-bullet-sentence-form`: every bullet shares one structure, in the team's `bullet-sentence-form`
+- `pf-bullet-list-shape`: the list holds two to seven fairly short items, and no list has one item
+- `pf-state-why`: the principle says why it holds
+- `pf-only-what-the-agent-lacks`: the principle holds only what the agent lacks, with no style convention the agent already knows copied in
+- `pf-bullet-for-an-observed-gap`: each bullet answers a gap seen when the agent runs without it
+- `pf-brevity`: the body is brief and within the team's `principle-body-line-cap`
+- `pf-always-loaded-budget`: a principle that loads on every task was sized with everything else always loaded, against the hosts' limits
+- `pf-change-history`: the principle keeps a change history under a heading the team requires
+- `pf-history-row-per-version`: the change history has an entry for every version
+- `pf-history-dated`: each change history entry shows its version's date
+- `pf-history-newest-first`: the change history lists the latest version first
+- `pf-format-checks-tool-enforced`: every format check a script can decide is run by a schema, a linter or CI, and the text holds only guidance no tool can check
+- `exceptionless-rules-enforced-outside-text`: each requirement with no exception is enforced by a hook, deny rule or setting, not by emphasis in the text
+- `no-conflicting-instructions`: no two instructions contradict each other or another loaded artifact
+- `consistent-terminology`: each concept has one term, used throughout
+- `no-time-sensitive-content`: the principle holds nothing that will go out of date
+- `standard-roled-parts`: each part but the intro and the change history of a principle the cookbook adds or rewrites has a role
+- `standard-named-rules`: each rule is its own `- **kebab-name**: … MUST|SHOULD|MAY …` bullet of a `rules` part
+- `standard-one-source-per-topic`: the topic is written once, in one folder
+- `standard-link-detail-not-copy`: detailed guidance is linked from the artifact that owns it, not copied in
+- `link-detail-one-level-deep`: linked detail is reached directly, one level deep
+- `standard-research-kept`: the principle's research is kept in its folder's `research/`
+- `roles-principle-may-be-roled`: a principle that carries roles is compiled to skills that load its parts on demand
+- `roles-intro-history-unroled`: the intro and the change history carry no role
+- `roles-principle-skill-names`: the principle's skills follow one consistent naming pattern
+- `roles-rationale-references-linked`: `rationale` and `references` are in linked reference files, not a SKILL.md
+

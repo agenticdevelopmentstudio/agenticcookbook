@@ -1,0 +1,31 @@
+
+This part is informative: the sources the research drew on. Each is an informative reference; none is normative.
+
+- [Claude Code: memory](https://code.claude.com/docs/en/memory)
+- [Claude Code: best practices](https://code.claude.com/docs/en/best-practices)
+- [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)
+- [Agent Skills best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+- [Claude prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [Codex: custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md), OpenAI
+- [Grok Build: rules (Cursor-style rules)](https://docs.grok.com/build/agents-window/rules)
+- [Diátaxis: explanation](https://diataxis.fr/explanation/)
+- [Google style guide: lists](https://developers.google.com/style/lists)
+- [Google style guide: headings](https://developers.google.com/style/headings)
+- [Microsoft style guide: lists](https://learn.microsoft.com/en-us/style-guide/scannable-content/lists)
+- [Microsoft style guide: top 10 tips](https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice)
+- [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)
+- [Nygard: Documenting architecture decisions](https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions)
+- [NN/g: F-shaped pattern of reading](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/)
+- [Write the Docs: docs as code](https://www.writethedocs.org/guide/docs-as-code/)
+- [Write the Docs: documentation principles](https://www.writethedocs.org/guide/writing/docs-principles/)
+- [markdownlint MD025](https://github.com/DavidAnson/markdownlint/blob/main/doc/md025.md)
+- [markdownlint MD043](https://github.com/DavidAnson/markdownlint/blob/main/doc/md043.md)
+- [Vale: styles](https://docs.vale.sh/topics/styles)
+- [JSON Schema: object](https://json-schema.org/understanding-json-schema/reference/object)
+- [JSON Schema: enum](https://json-schema.org/understanding-json-schema/reference/enum)
+- [Liu et al.: Lost in the Middle](https://arxiv.org/abs/2307.03172)
+- [IFScale: How Many Instructions Can LLMs Follow at Once](https://arxiv.org/abs/2507.11538)
+- [Chroma: context rot](https://www.trychroma.com/research/context-rot)
+- [HumanLayer: writing a good CLAUDE.md](https://www.humanlayer.dev/blog/writing-a-good-claude-md)
+

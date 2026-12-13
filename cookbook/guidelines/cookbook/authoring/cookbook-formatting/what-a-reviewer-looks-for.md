@@ -12,7 +12,7 @@ This part is informative: it lists what a review of a manifest, its schema and i
 - A released version whose contents changed without a new `version`
 - A `spec` path not resolved against the cookbook directory, or a path that climbs out of the cookbook directory once its `..` segments are resolved
 - A `depends-on` cycle, direct or indirect
-- A check the schema cannot make (path existence, paths climbing out with `..`, cycles, one field compared with another) made through a non-standard keyword rather than in cookr's code, a checker that reports the first failure rather than every failure, or a cycle reported without its nodes
+- A check the schema cannot make (path existence, paths climbing out with `..`, cycles, one field compared with another) made through a non-standard keyword rather than in the cookbook tools' code, a checker that reports the first failure rather than every failure, or a cycle reported without its nodes
 - A field that relies on `format` alone while the validator runs without format assertion, or a format whose checker package is silently missing
 - A schema with no `$schema`, a dialect other than the team's, an `$id` that is not an absolute URI, or a new format version's schema published over the old one
 - A `pattern` not anchored with `^` and `$`; a UUID pattern that does not match the 8-4-4-4-12 hex-and-dash form; an rdid pattern other than the team's `rdid-pattern`

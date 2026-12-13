@@ -24,6 +24,6 @@
 
 - **must-reference-siblings-by-uuid**: When a recipe references a sibling recipe in its `related` field or within its body, the reference MUST use the sibling's UUID (in `related`) or an in-text `[<rdid>](cookbook:<uuid>)` link, not its filename, title, or a freeform description.
 - **must-format-cross-references-consistently**: Cross-references in the body text MUST be formatted consistently: if one sibling uses `[adc.recipe.ui.button](cookbook:<uuid>)`, all siblings MUST use the same link format — not bare UUIDs in some and formatted links in others.
-- **must-verify-cross-references-resolve**: Cross-references MUST be verified at review time to ensure the target recipe exists and the link resolves (`cookr validate`). Broken cross-references are a consistency failure.
+- **must-verify-cross-references-resolve**: Cross-references MUST be verified at review time to ensure the target recipe exists and the link resolves (`cookbook-project check`). Broken cross-references are a consistency failure.
 - **should-update-existing-related-fields**: When a new recipe is added that is relevant to an existing recipe, the existing recipe's `related` field SHOULD be updated to include the new entry. Unidirectional cross-references are acceptable but bidirectional is preferred.
 

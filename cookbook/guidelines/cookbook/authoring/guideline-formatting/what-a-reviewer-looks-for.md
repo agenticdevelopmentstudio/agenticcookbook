@@ -4,7 +4,7 @@
 - Meta that leaves out a field the team's `required-meta-fields` setting lists, or holds one it refuses.
 - More than one top-level heading or more than one H1, a front-matter `title` counted as one, or a skipped heading level.
 - A part missing from the shared layout.
-- Structure checked only by eye, where a schema, linter or `cookr` check could check it.
+- Structure checked only by eye, where a schema, linter or `cookbook-project` check could check it.
 
 ### Opening
 

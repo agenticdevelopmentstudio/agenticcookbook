@@ -31,7 +31,7 @@ A slot, and the rule that names it rather than fixing a value:
 - `index-prefix`: the prefix every index name starts with; it takes a short lowercase word such as `idx` or `ix`.
 ```
 
-A rule that is not named, and one whose citation is not at its end, both of which `cookr roles check` reports:
+A rule that is not named, and one whose citation is not at its end, both of which `cookbook-project guidelines roles check` reports:
 
 ```markdown
 - Every foreign-key column MUST have an index. (claim: fk-index-postgres)
