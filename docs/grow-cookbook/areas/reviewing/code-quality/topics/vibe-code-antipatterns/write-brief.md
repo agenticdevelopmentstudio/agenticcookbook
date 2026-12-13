@@ -186,3 +186,13 @@ Verdict: fail. Fix each finding, or dispute it in disputes.md (`- <id>: <why, ci
 - R1.5: `intro.md`, first paragraph: it says to "Block" only secrets, client-only authorization and open database rules, and puts "debug modes and verbose errors" among the antipatterns to "flag". But `flag-debug-mode-and-verbose-errors` is a MUST that tells the reviewer to "treat as blocking", and the review bar says "or the review blocks the change". Fix: move debug modes and verbose error responses in production into the intro's list of what a reviewer blocks.
 - R1.6: `rationale.md`, "Depth by risk", against `review-ai-code-before-merge`: the rationale says "no review is fine for low-risk, easily detected work, which is why depth scales", but `review-ai-code-before-merge` says each AI-generated change SHOULD be reviewed file by file before it merges. The two passages give a reader opposite guidance for low-risk changes. Fix: say in `scale-review-depth-to-risk` or its rationale that risk sets how closely the file-by-file review required by `review-ai-code-before-merge` is done. Skipping review of low-risk work, as Böckeler permits, is then a departure from that SHOULD that the review states with its reason, not something the guideline calls "fine".
 - R1.7: `artifact.json`, `meta.tags`: both siblings in `reviewing/code-quality/` (`code-hygiene`, `law-of-demeter`) carry the family tag `code-quality`, and this guideline does not (cross-recipe-consistency, must-use-family-tag-vocabulary). Fix: add `code-quality` to `tags`.
+
+## Round 2 findings
+
+Verdict: pass. Fix each finding, or dispute it in disputes.md (`- <id>: <why, citing the claim or rule>`); a disputed finding is not obeyed. A disputed lossless finding (an `L` id) is recorded in lossless.json in the same turn, never left for a review to accept: a `moved` entry with `follows` when the sentence left with a rule the routing returned or replaced, a `moved` entry with `revised` (its reason naming the claim ids that support the new wording) for a research-backed partial change, or a `dropped` entry whose reason names the claim ids for a removal.
+
+none
+
+Disputes so far (disputes.md):
+
+- R1.1: `flag-ssrf-in-server-side-fetches` is not written because its only support, `tenzai-ssrf-all-agents`, is a claim the second check refuted (trust 45 -> 25, supports-claim partly), and this run's acceptance criteria require that no rule or part cites a refuted claim; a rule with no unrefuted claim cannot meet gf-rule-cites-research or source fidelity, so the review-bar and build-bar lines, the SSRF sign, the intro and summary mention and the SecurityWeek reference it asks for are left out with it. The rationale ("Input and injection") states why no SSRF rule is written.

@@ -2,39 +2,65 @@
 
 ## Findings
 
-- `rules.md` (and every part that follows the rules): the verdict `flag-ssrf-in-server-side-fetches` is `new` (claim: tenzai-ssrf-all-agents), and the guideline has no rule for it. Every instance of the gap: there is no rule in `## Rules`; no line in `a-complete-review-must-establish.md` or `a-build-must-establish.md`; no SSRF sign in `what-a-reviewer-looks-for.md` item 3; no word of it in `rationale.md`; the intro's family list and the `summary` leave it out; and the SecurityWeek source that is the claim's citation (https://www.securityweek.com/vibe-coding-tested-ai-agents-nail-sqli-but-fail-miserably-on-security-controls/) is missing from `meta.references` and `references.md`. Fix: add `flag-ssrf-in-server-side-fetches` under `### Input and injection` at SHOULD, never MUST, because `tenzai-ssrf-all-agents` was refuted by the second check. For example: "A reviewer SHOULD flag a server-side request whose URL or host comes from user input without being checked against the destinations the app allows (claim: tenzai-ssrf-all-agents)". Add one review-bar line and one build-bar line for it, an SSRF sign in item 3, and a rationale sentence saying the rule rests on one secondary, partly refuted vendor claim from a 15-app study. Add SSRF to the intro's family list and to the `summary`, and add the SecurityWeek URL to `meta.references` and `references.md`.
-- `rules.md`, `treat-llm-output-as-untrusted-input`: two supported practices named by this rule's own verdict are carried by no rule. Yet `rationale.md` ("Input and injection") gives both as evidence for the rules, and `what-a-reviewer-looks-for.md` item 3 lists the first as a sign. They are `owasp-llm01-least-privilege` (trust 84: restrict the model's privileges to the minimum its operations need) and `owasp-ai-cs-untrusted-repo-content` (trust 76: treat the repository content an AI coding agent processes as untrusted input). As written, the rationale claims support for requirements the rules do not state. Fix: extend the rule at SHOULD, the research's strength, to keep the model's privileges to the minimum its task needs and to treat the repository content an agent reads as untrusted input. Cite both claims in the rule's citation, and add both practices to the rule's review-bar and build-bar lines.
-- `rules.md`, `flag-debug-mode-and-verbose-errors` (MUST) and `flag-exposed-debug-and-admin-endpoints` (SHOULD): the two rules overlap. A framework debugger or debug page left on in production is both a "debug mode or debugger" that the MUST blocks and a "page [or] service ... its users do not need" that the SHOULD only flags. The SHOULD rule's name says "debug", and `what-a-reviewer-looks-for.md` item 8 lists "debug routes" with the admin panels. So one practice stands at two strengths and two outcomes, block and flag. Fix: scope the SHOULD rule to unneeded features other than a framework's debug mode or debugger (which `flag-debug-mode-and-verbose-errors` blocks), and rename it so it no longer promises debug coverage, for example `flag-unneeded-features-and-admin-endpoints`. Change its review-bar and build-bar lines to match. No `renames.json` entry is needed, because no verdict names the old rule.
-- `rules.md`, `flag-personal-data-in-logs-and-exposed-stores` (SHOULD): its second clause, "personal data held where the access rules let unauthorized users read it", requires the same practice as `flag-open-database-access-rules` (MUST) and `enforce-authorization-server-side` (MUST). Its own claims for that clause (`palmer-sensitive-user-data`, `escape-secrets-and-pii`) are measured exposures through open row-level security, and `what-a-reviewer-looks-for.md` item 9 describes it as "tables of user data reachable through open database rules". A table of personal data with RLS off is therefore blocked by one rule and only flagged by another. Fix: drop the store clause from this rule and from its review-bar and build-bar lines, leaving the logging requirement. Cite `palmer-sensitive-user-data` and `escape-secrets-and-pii` from `flag-open-database-access-rules` instead, where they are evidence for the defect that rule blocks.
-- `intro.md`, first paragraph: it says to "Block" only secrets, client-only authorization and open database rules, and puts "debug modes and verbose errors" among the antipatterns to "flag". But `flag-debug-mode-and-verbose-errors` is a MUST that tells the reviewer to "treat as blocking", and the review bar says "or the review blocks the change". Fix: move debug modes and verbose error responses in production into the intro's list of what a reviewer blocks.
-- `rationale.md`, "Depth by risk", against `review-ai-code-before-merge`: the rationale says "no review is fine for low-risk, easily detected work, which is why depth scales", but `review-ai-code-before-merge` says each AI-generated change SHOULD be reviewed file by file before it merges. The two passages give a reader opposite guidance for low-risk changes. Fix: say in `scale-review-depth-to-risk` or its rationale that risk sets how closely the file-by-file review required by `review-ai-code-before-merge` is done. Skipping review of low-risk work, as Böckeler permits, is then a departure from that SHOULD that the review states with its reason, not something the guideline calls "fine".
-- `artifact.json`, `meta.tags`: both siblings in `reviewing/code-quality/` (`code-hygiene`, `law-of-demeter`) carry the family tag `code-quality`, and this guideline does not (cross-recipe-consistency, must-use-family-tag-vocabulary). Fix: add `code-quality` to `tags`.
+none
 
 ## Checked
 
-- Every rule ends with exactly one citation and nothing after it; every cited id is a claim in research.json named by some verdict; no rule cites a `-prior` claim (`cookr validate --research` passes, and the repo-wide research check passes for this topic).
-- None of the eight refuted claims (fu-copilot-github-snippets-weaknesses, gitguardian-2025-public-repo-baseline, willison-private-data, stryker-mutation, tenzai-security-controls-failed, tenzai-improper-authorization, tenzai-no-sqli-xss, tenzai-ssrf-all-agents) is cited by any rule, so no MUST rests on one. `flag-tests-that-assert-nothing` cites `stryker-test-without-assertion`, not the refuted `stryker-mutation`.
-- The five MUST rules (flag-secrets-in-client-code, flag-committed-secrets, enforce-authorization-server-side, flag-open-database-access-rules, flag-debug-mode-and-verbose-errors) rest on platform owners' or standards' "never"/"must not"/"deny by default" wording that research.md records as MUST-level. Each also cites descriptive claims for the mechanism (Next.js inlining, Vite exposure, CWE-798) that the owners' wording backs.
-- Every other rule's SHOULD or SHOULD NOT matches the strength research.md gives it. The maintainability families are should-fix, as the research says no source treats them as release-blocking.
-- 22 of the 23 verdicts have a rule under their own name, so no rename is needed and renames.json is rightly absent. The two rules not named by a verdict (`hand-write-security-critical-tests`, `flag-exposed-debug-and-admin-endpoints`) cite claims that verdicts name (`owasp-ai-cs-manual-security-tests`, `owasp-a05-unnecessary-features`).
-- routing.md and owner-list.md settle nothing for this topic (no replace, leave-out, slot or real split). The text settles no split and fixes no rate-limit value: the rationale leaves limit values to the team, as the research says.
-- The review bar and the build bar each have exactly one line per named rule (24 each), and no line names anything that is not a rule.
-- The informative parts (what-a-reviewer-looks-for, checking-a-generated-app, examples, rationale, references) each say so in their first sentence, and the examples state no requirement.
-- The examples are correct for their stacks: the Next.js public/secret key split, an Express server-side role check, a parameterized psycopg query, Supabase `enable row level security` with a policy, an empty catch and an assertion-free test.
-- The 12 `related` UUIDs are exactly the 12 author-side homes the intro links, and every in-text cookbook link resolves (`cookr validate` frontmatter and links: all artifacts pass).
-- The summary is one line that says what the guideline covers and when it applies; triggers and empty `platforms` match the sibling guidelines.
-- Every URL in `meta.references` is a research source. The four sources left out belong to claims no rule cites, or to an alternate URL of a cited paper (Banik et al., arXiv HTML), apart from SecurityWeek, which the SSRF finding covers.
-- Not findings, as the orchestrator's note says: the missing part roles (`cookr roles check`: not-roled) and the guideline's place. Also not findings: the version, modified date and Change History, and the index drift (`guidelines/INDEX.md`, `index/triggers.yaml`) that a new, not yet integrated topic causes. The other `cookr validate` failures are `prior-rule-kept` in other topics under `guidelines/implementing/`, not this one.
+- Every rule's citations (24 rules) against research.json: every cited claim exists, is named by some verdict, and none is a `-prior` claim. No rule cites any of the eight claims the second check refuted (`fu-copilot-github-snippets-weaknesses`, `gitguardian-2025-public-repo-baseline`, `stryker-mutation`, `tenzai-improper-authorization`, `tenzai-no-sqli-xss`, `tenzai-security-controls-failed`, `tenzai-ssrf-all-agents`, `willison-private-data`). The author applies the contract's "no refuted claim cited by a rule" criterion to every rule, and not only to SSRF.
+- `treat-llm-output-as-untrusted-input` now cites `owasp-llm01-least-privilege` (trust 84) and `owasp-ai-cs-untrusted-repo-content` (trust 76) at SHOULD. Its review-bar and build-bar lines carry both practices. Item 3's new sign about a coding agent acting on instructions in issues, PRs, comments or READMEs matches the claim's quote. The rationale now names the cheat sheet as the source.
+- `flag-unneeded-features-and-admin-endpoints` carves out a framework's debug mode or debugger, which `flag-debug-mode-and-verbose-errors` (MUST) blocks. Item 8 no longer lists "debug routes" with the flagged features. Both bar lines are renamed to match. `owasp-a05-unnecessary-features` is named by the `flag-debug-mode-and-verbose-errors` verdict, so the rule may cite it. No old rule name is left in any part.
+- `flag-personal-data-in-logs` holds only the logging requirement, cited to `owasp-logging-pii` and `android-logs-pii`, which say "should"/"usually". So SHOULD is right. The store clause is gone from the rule, both bar lines and item 9. Item 9 now sends stored personal data to `flag-open-database-access-rules`. renames.json maps `flag-personal-data-in-logs-and-exposed-stores` to `flag-personal-data-in-logs`, as rule 8 requires for a name a verdict holds.
+- `flag-open-database-access-rules` now also cites `palmer-sensitive-user-data` and `escape-secrets-and-pii`. Both are named by a verdict and neither was refuted. The rationale's Palmer and Escape sentences match the claims ("sensitive user data", "175 instances of PII").
+- The intro's block list now includes debug modes and verbose error responses in production. This matches the MUST rule and its "or the review blocks the change" bar line, and the flag list now says "unneeded admin pages and services".
+- `scale-review-depth-to-risk` now governs how closely the file-by-file review of `review-ai-code-before-merge` is done, not whether it is done. The rationale's restatement of Böckeler matches `bockeler-low-risk-no-review`, and it treats skipping review of low-risk work as a stated departure from the SHOULD. So the two passages no longer conflict. The review-bar line was updated to match.
+- `flag-tests-that-assert-nothing` adds "generated tests that do not cover the change's scenarios" at SHOULD. This follows `copilot-generated-tests-reviewed` ("may not cover all scenarios", trust 82, supported by the second check), which the rule already cited. Item 7, both bar lines and the Tests rationale match.
+- Item 5's code-smell sign now attributes "implementation-level code smells" to Ghosh Paul et al., matching `ghosh-paul-smells` ("mostly implementation smells").
+- The rationale's new SSRF sentence describes `tenzai-ssrf-all-agents` accurately: one secondary source (SecurityWeek), which the second check found only partly supports the claim.
+- Frontmatter: `tags` adds the family tag `code-quality`, shared with siblings `code-hygiene` and `law-of-demeter`. `summary` now covers agent input, code smells, missing tests, verbose errors and unneeded admin pages and services, and it says when the guideline applies.
+- `cookr validate --research` on this folder passes. `cookr id` resolves the guideline's UUID to its folder. `cookr roles check` reports not-roled, which the orchestrator's note excludes.
+
+## Rulings
+
+- R1.1: disputed-accepted — the only claim for `flag-ssrf-in-server-side-fetches` is `tenzai-ssrf-all-agents`, which the second check refuted (supports-claim partly, trust 45 -> 25). This run's contract requires that no rule cite a refuted claim, and the guideline applies that to all eight refuted claims. A SHOULD rule citing it would break that criterion. The rationale ("Input and injection") states why no SSRF rule is written, so the gap is recorded rather than silent. The SecurityWeek reference falls away with the rule.
+- R1.2: fixed — the rule, its review-bar and build-bar lines, and its citation now carry least privilege and untrusted repository content at SHOULD (`owasp-llm01-least-privilege`, `owasp-ai-cs-untrusted-repo-content`).
+- R1.3: fixed — renamed to `flag-unneeded-features-and-admin-endpoints` and scoped to exclude a framework's debug mode or debugger. Bar lines and item 8 match, so one practice no longer stands at two strengths.
+- R1.4: fixed — the store clause is dropped from the rule, both bar lines and item 9. `palmer-sensitive-user-data` and `escape-secrets-and-pii` are now cited by `flag-open-database-access-rules`, and renames.json records the rename.
+- R1.5: fixed — the intro's block list now includes debug modes and verbose error responses in production.
+- R1.6: fixed — `scale-review-depth-to-risk` and its rationale now set how closely the file-by-file review is done. Skipping low-risk review becomes a stated departure from `review-ai-code-before-merge`'s SHOULD, not something the guideline calls "fine".
+- R1.7: fixed — `code-quality` was added to `meta.tags`.
 
 ## Lint
 
-The /lint-artifact v2.0.3 run (type guideline, against guideline-formatting/rules.md, cookr run as instructed) found 54 PASS, 3 WARN and 0 FAIL. Its result: "RESULT: CLEAN — artifact passes all checks."
+The /lint-artifact skill could not be invoked as a skill in this session ("Unknown skill: lint-artifact"). So I ran its procedure from `.claude/skills/lint-artifact/SKILL.md` directly on the doc from `cookr compile cookbook/guidelines/reviewing/code-quality/vibe-code-antipatterns --out <scratch>` (1 of 1 compiled), using cookr as instructed.
 
-- [WARN] FM-03, index entry matches folder: `cookbook/index.json` has no entry for c878e6d2-3881-44f9-9adf-241e0e929d79. This is expected for a new topic: stage 5's add-artifact step adds the entry and regenerates INDEX.md and triggers.yaml.
-- [WARN] keep-rule-lists-short: the reviewer-signs list has 9 items, and each bar list has 24, one per rule. The rules themselves sit in groups of at most 5.
-- [WARN] no-subjective-terms: some rules use judgment words, namely "closely", "weak", "permissive", "verbose" and "unnecessary". The bar lines tie most of them to observable checks.
-- Every other shared check (FM-01 to FM-13), every guideline check (GF-01 to GF-04) and every named rule of guideline-formatting passed. gf-roled-parts was not flagged, because of the orchestrator's note on roles under reviewing/.
+- [PASS] FM-01: YAML frontmatter block present
+- [PASS] FM-02: `id` is a valid UUID (c878e6d2-3881-44f9-9adf-241e0e929d79)
+- [PASS] FM-03: index entry matches folder (`cookr id` → adc.guideline.reviewing.code-quality.vibe-code-antipatterns, guidelines/reviewing/code-quality/vibe-code-antipatterns)
+- [PASS] FM-04: `type` is `guideline`
+- [PASS] FM-05: `version` is valid semver
+- [PASS] FM-06: all required fields present
+- [PASS] FM-07: `license` is MIT
+- [PASS] FM-08: `copyright` has year and name
+- [PASS] FM-09: `created` and `modified` are ISO dates
+- [PASS] FM-10: `summary` is non-empty
+- [PASS] FM-11: one title (front-matter `title`; the only `# ` lines are comments inside the Examples code block)
+- [PASS] FM-11a: links resolve (`cookr validate`: all 401 artifacts passed frontmatter and link checks)
+- [PASS] FM-12: Change History present with a row
+- [PASS] FM-13: no TODO/placeholder text
+- [PASS] GF-01: summary statement opens the body
+- [PASS] GF-02: structured guidance (rule subsections, lists)
+- [PASS] GF-03: RFC 2119 keywords in every rule
+- [PASS] GF-04: conformance statement present under Rules, and every informative part says so in its first sentence
+- [WARN] keep-rule-lists-short: several `### ` rule groups and the review-bar/build-bar lists exceed seven items
+       -> acceptable where the rules require it; not an error
+- Note: repo-wide `cookr validate` exits failed, but only on other artifacts (prior-rule-kept in implementing/feature-management/debug-mode and feature-flags) and on drift in guidelines/INDEX.md and index/triggers.yaml. Nothing in it concerns this guideline, and `cookr validate --research` on this folder passes.
+
+=== LINT SUMMARY ===
+Artifact: vibe-code-antipatterns
+Type: guideline
+Pass: 18 | Warn: 1 | Fail: 0
+RESULT: CLEAN — artifact passes all checks.
 
 lint: clean
 
-verdict: fail
+verdict: pass
