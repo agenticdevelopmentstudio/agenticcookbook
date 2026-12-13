@@ -22,3 +22,5 @@
   when roled, `not-roled` when not), so it is unroled; conventions.md says a topic held only under `reviewing/` moves
   to `implementing/`. Keeping it at the approved place, or moving it to
   `cookbook/guidelines/implementing/code-quality/vibe-code-antipatterns` with roles, is the owner's call.
+  Because it is unroled, `stage_status.py` reports the topic `written: false` and `next: write` (its `written()`
+  test needs every role), although the draft was written, reviewed to a pass in round 2 and indexed.
