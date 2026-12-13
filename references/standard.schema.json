@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "http://agenticdevelopercookbook.com/schemas/standard.schema.json",
   "title": "Standard",
-  "description": "Schema for cookbook/standards/<name>/standard.json (format 1): what names a design standard and says which standard it adopts. The topic entries are artifact folders beside it, one per topic of the catalogue (standard-catalogue.schema.json), each with its own artifact.json (artifact.schema.json). A standard has either an entry for every catalogue topic or none; one with none is adopt-only, and then `adopts` is required. cookr checks both of those, and that `name` is the folder's name, since a schema cannot.",
+  "description": "Schema for cookbook/standards/<name>/standard.json (format 1): what names a design standard and says which standard it adopts. The topic entries are artifact folders beside it, one per topic of the catalogue (standard-catalogue.schema.json), each with its own artifact.json (artifact.schema.json). A standard has either an entry for every catalogue topic or none; one with none is adopt-only, and then `adopts` is required. The cookbook tools check both of those, and that `name` is the folder's name, since a schema cannot.",
   "type": "object",
   "required": [
     "format",
@@ -38,7 +38,7 @@
                 "null"
               ],
               "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-              "description": "UUID of the cookbook holding the adopted standard, which MUST be a dependency declared in this repo's .cookr.json. Absent or null: the adopted standard is in this cookbook. cookr writes it absent."
+              "description": "UUID of the cookbook holding the adopted standard, which MUST be one of the `dependencies` of this project's cookbook/cookbook.json. Absent or null: the adopted standard is in this cookbook. The cookbook tools write it absent."
             },
             "standard": {
               "type": "string",

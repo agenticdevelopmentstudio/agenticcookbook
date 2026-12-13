@@ -17,7 +17,7 @@
     "topics": {
       "type": "array",
       "minItems": 1,
-      "description": "The topics, in catalogue order. Names are unique. A catalogue lists at least one topic: cookr refuses an empty list.",
+      "description": "The topics, in catalogue order. Names are unique. A catalogue lists at least one topic: the cookbook tools refuse an empty list.",
       "items": {
         "type": "object",
         "required": [
@@ -35,7 +35,7 @@
             "type": "string",
             "minLength": 1,
             "pattern": "\\S",
-            "description": "One line saying what an entry for this topic settles. Not blank: cookr refuses one that is only whitespace."
+            "description": "One line saying what an entry for this topic settles. Not blank: the cookbook tools refuse one that is only whitespace."
           }
         }
       }

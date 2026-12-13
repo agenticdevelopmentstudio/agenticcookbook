@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "http://agenticdevelopercookbook.com/schemas/index.schema.json",
   "title": "Cookbook Index",
-  "description": "Schema for index.json (format 2) — a cookbook's table of contents, beside cookbook.json. Each entry is keyed by UUID (the identity every link stores) and holds the readable rdid, the location and the code that implements it. Edited only through cookr, never by hand: `cookr update` writes `rdid` and `path` from the source folders, `cookr rename` changes an rdid, `cookr implements` and `cookr confirm` write `implementations`, `cookr relink` follows moved code. The `kind` enum is generated from adtoolkit's type registry (`tools/development/cookbook/shared/cookbook_engine/registry.py`) by `tools/development/cookbook/cookbook-upkeep/scripts/generate_schemas.py`.",
+  "description": "Schema for index.json (format 2) — a cookbook's table of contents, beside cookbook.json. Each entry is keyed by UUID (the identity every link stores) and holds the readable rdid, the location and the code that implements it. Edited only through `cookbook-project`, never by hand: `cookbook-project reindex` writes `rdid` and `path` from the source folders, `cookbook-project <kind> rename` changes an rdid, `implements` and `confirm` (under `cookbook-project ingredients` and `cookbook-project recipes`) write `implementations`, `cookbook-project code relink` follows moved code. The `kind` enum is generated from adtoolkit's type registry (`tools/development/cookbook/shared/cookbook_engine/registry.py`) by `tools/development/cookbook/cookbook-upkeep/scripts/generate_schemas.py`.",
   "type": "object",
   "required": [
     "format",
@@ -44,7 +44,7 @@
     },
     "foreign": {
       "type": "object",
-      "description": "The cached rdid of every foreign artifact this cookbook links to, keyed `<cookbook-uuid>/<artifact-uuid>`. cookr refreshes it.",
+      "description": "The cached rdid of every foreign artifact this cookbook links to, keyed `<cookbook-uuid>/<artifact-uuid>`. The cookbook tools refresh it.",
       "propertyNames": {
         "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
       },
@@ -120,7 +120,7 @@
                       "needs-validation",
                       "confirmed"
                     ],
-                    "description": "`cookr implements` writes `unverified` (`planned` with --planned); `cookr confirm` writes `confirmed`."
+                    "description": "`implements` (under `cookbook-project ingredients` and `cookbook-project recipes`) writes `unverified` (`planned` with --planned); `confirm` writes `confirmed`."
                   },
                   "version": {
                     "type": "string",
@@ -135,7 +135,7 @@
               },
               "topics": {
                 "type": "object",
-                "description": "The unit's record against its design standard, written by `cookr standard record`. Absent: the unit was never looked at, and always absent on a planned row, which has no code to judge. A key is a topic that applies. Null: not yet judged against it. An object: judged to conform, with the topic's digest in the resolved standard and the location's hash at the judging.",
+                "description": "The unit's record against its design standard, written by `cookbook-project designs record`. Absent: the unit was never looked at, and always absent on a planned row, which has no code to judge. A key is a topic that applies. Null: not yet judged against it. An object: judged to conform, with the topic's digest in the resolved standard and the location's hash at the judging.",
                 "propertyNames": {
                   "pattern": "^[a-z0-9][a-z0-9-]*$"
                 },

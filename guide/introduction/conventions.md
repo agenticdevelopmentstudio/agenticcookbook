@@ -2,7 +2,7 @@
 id: 7a3e1f2c-8b4d-4e6a-9c5f-1d2e3f4a5b6c
 title: "Conventions"
 type: reference
-version: 2.9.1
+version: 2.9.2
 status: accepted
 language: en
 created: 2026-03-27
@@ -253,7 +253,9 @@ Change History, every link to the copy is redirected to the topic, and the copy
 is deleted. The survivor is the topic under `implementing/`, then `planning/`,
 `testing/`, `shipping/`, the other use cases, and `reviewing/` last; a topic
 held only under `reviewing/<area>/` moves to `implementing/<area>/`.
-`cookbook-project guidelines roles worklist` lists every topic with its survivor and its copies. The
+`cookbook-project guidelines roles worklist --map <file> --batches <file> --new-rows <file>` lists every
+topic with its survivor and its copies; it needs all three files (the specialities, the batches and the
+topics still to be written) and exits 2 without them. The
 reviewer a topic needs comes from its own `review-focus` and `review-bar` parts,
 never from a second copy of the topic.
 
@@ -540,6 +542,7 @@ A decision is `pending` while it is proposed, and `yes` once its stakeholders ag
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 2.9.2 | 2026-12-12 | Mike Fullerton | `guidelines roles worklist` is shown with the three files it requires |
 | 2.9.1 | 2026-12-12 | Mike Fullerton | The commands are `cookbook-project`'s: every command named here is one of its commands, `approved-by` is stamped by `cookbook-project <kind> approve`, and a project's code dirs are the `dirs` of `cookbook/cookbook.json` |
 | 2.9.0 | 2026-12-07 | Mike Fullerton | Matched to the principle-formatting and guideline-formatting research (Q12): a principle's or guideline's doc carries its title once, as the front-matter `title`; the summary says what and when, with no ~120-character size |
 | 2.8.0 | 2026-12-06 | Mike Fullerton | Matched to the guideline-formatting research (Q12): RFC 2119 keywords make a requirement easy to spot, but normative text does not need them (RFC 8174) |
