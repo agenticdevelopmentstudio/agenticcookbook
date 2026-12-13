@@ -6,7 +6,7 @@ version: 2.8.0
 status: accepted
 language: en
 created: 2026-03-27
-modified: '2026-12-07'
+modified: '2026-12-13'
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
@@ -29,14 +29,14 @@ Guidelines are organized by **use case** — the phase of work where they apply.
 | [Planning](#planning-42-guidelines) | 42 | Architecture, data modeling, choosing patterns |
 | [Implementing](#implementing-182-guidelines) | 182 | Writing new code |
 | [Testing](#testing-19-guidelines) | 19 | Writing and structuring tests |
-| [Reviewing](#reviewing-10-guidelines) | 10 | Checking code quality, security, accessibility |
+| [Reviewing](#reviewing-11-guidelines) | 11 | Checking code quality, security, accessibility |
 | [Shipping](#shipping-10-guidelines) | 10 | Pre-commit, pre-PR, packaging |
 | [Cookbook](#cookbook-17-guidelines) | 17 | Writing cookbook content (recipes, skills, agents) |
 | [Researching](#researching-5-guidelines) | 5 | Gathering, verifying, and recording trustworthy research |
 | [Storytelling](#storytelling-6-guidelines) | 6 | Telling a project's story: positioning, explanation, narrative, grounded in the record |
 | [Brainstorming](#brainstorming-4-guidelines) | 4 | Framing a problem, generating ideas and converging, without anchoring |
 
-295 guidelines.
+296 guidelines.
 
 ---
 
@@ -348,7 +348,7 @@ Guidelines are organized by **use case** — the phase of work where they apply.
 
 ---
 
-### Reviewing (10 guidelines)
+### Reviewing (11 guidelines)
 
 - [Conformance: The Criterion Walk](reviewing/conformance-criterion-walk/)
 - [Writing the Review Report](reviewing/review-report-writing/)
@@ -356,6 +356,7 @@ Guidelines are organized by **use case** — the phase of work where they apply.
 **code-quality**
 - [Code hygiene: remove the old thing](reviewing/code-quality/code-hygiene/)
 - [Law of Demeter and Tell, Don't Ask](reviewing/code-quality/law-of-demeter/)
+- [Vibe Code Antipatterns](reviewing/code-quality/vibe-code-antipatterns/)
 
 **documentation**
 - [Docs match the code](reviewing/documentation/docs-match-code/)
