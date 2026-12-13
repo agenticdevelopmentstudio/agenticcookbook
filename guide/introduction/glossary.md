@@ -2,11 +2,11 @@
 id: a7c3e1f2-9b4d-4e6a-8c5f-2d3e4f5a6b7c
 title: "Glossary"
 type: reference
-version: 2.0.0
+version: 2.0.1
 status: accepted
 language: en
 created: 2026-03-28
-modified: 2026-11-09
+modified: 2026-12-12
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
@@ -35,7 +35,7 @@ Definitions of terms used throughout the Agentic Developer Cookbook.
 
 **Fragment** — A `#section/item` reference to a specific section or item within the same document. Example: `#requirements/ordered-list`. Links between documents name a whole artifact and carry no fragment.
 
-**Index** — `cookbook/index.json`: one entry per artifact and compliance check, keyed by UUID, holding its kind, rdid, path and implementations, plus a `foreign` cache of the rdids of other cookbooks' artifacts this one links to. An implementation may also carry `topics`, its record against its design standard. Edited only through cookr commands (`update`, `rename`, `relink`, `implements`, `confirm`, `standard record`).
+**Index** — `cookbook/index.json`: one entry per artifact and compliance check, keyed by UUID, holding its kind, rdid, path and implementations, plus a `foreign` cache of the rdids of other cookbooks' artifacts this one links to. An implementation may also carry `topics`, its record against its design standard. Edited only through `cookbook-project` commands (`reindex`, `<kind> rename`, `code relink`, `ingredients implements` and `recipes implements`, `ingredients confirm` and `recipes confirm`, `designs record`).
 
 **Guideline** — A topic-oriented rule that applies during planning and implementation. Covers testing, security, accessibility, internationalization, concurrency, logging, and more. Organized by topic in `cookbook/guidelines/`.
 
@@ -45,9 +45,9 @@ Definitions of terms used throughout the Agentic Developer Cookbook.
 
 **Recipe** — A composition of configured ingredients into a coherent feature. Defines how ingredients wire together: integration requirements, layout, shared state, and integration test vectors. Recipes reference ingredients by UUID and specify configuration values for each. Located in `cookbook/recipes/`.
 
-**Reference Implementation** — A source file or directory, in the cookbook's own repository, that implements an ingredient or recipe. Recorded in the cookbook's index by platform and repository-relative path with `cookr implements`; a directory claims every source file below it.
+**Reference Implementation** — A source file or directory, in the cookbook's own repository, that implements an ingredient or recipe. Recorded in the cookbook's index by platform and repository-relative path with `cookbook-project ingredients implements` or `cookbook-project recipes implements`; a directory claims every source file below it.
 
-**rdid** — A readable name for an artifact, check or cookbook, held in the index next to its UUID: `<cookbook-rdid>.<type>.<path, dotted>`, e.g. `adc.recipe.ui.windows.settings-window`. A label, never an identity: `cookr rename` changes it without changing any link.
+**rdid** — A readable name for an artifact, check or cookbook, held in the index next to its UUID: `<cookbook-rdid>.<type>.<path, dotted>`, e.g. `adc.recipe.ui.windows.settings-window`. A label, never an identity: `cookbook-project <kind> rename` changes it without changing any link.
 
 **Requirement** — A named, testable assertion within a recipe. Uses a descriptive kebab-case name and RFC 2119 keywords (MUST, SHOULD, MAY). Example: `**ordered-list**: The control MUST maintain an ordered list of messages.`
 
@@ -71,6 +71,7 @@ Definitions of terms used throughout the Agentic Developer Cookbook.
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 2.0.1 | 2026-12-12 | Mike Fullerton | The commands named are `cookbook-project`'s |
 | 2.0.0 | 2026-11-09 | Mike Fullerton | cookr format 2: UUID, rdid and Index replace Domain |
 | 1.4.0 | 2026-09-25 | Mike Fullerton | Library cookbooks: Reference Implementations section and cookbook.json code block |
 | 1.3.0 | 2026-04-06 | Mike Fullerton | Rename Concoction to Cookbook; define top-level and project cookbook distinction |
