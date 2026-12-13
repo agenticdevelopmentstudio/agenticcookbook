@@ -123,8 +123,8 @@ The index is a generated artifact — do not edit it manually.
 Add a `triggers` field to the guideline's YAML frontmatter, after `approved-date`:
 
 ```yaml
-approved-by: "approve-artifact v1.0.0"
-approved-date: "2026-04-04"
+approved-by: "cookbook-project 0.24.37"
+approved-date: "2026-12-12"
 triggers:
   - writing-tests
   - code-review
