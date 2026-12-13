@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "http://agenticdevelopercookbook.com/schemas/cookbook.schema.json",
   "title": "Cookbook",
-  "description": "Schema for cookbook.json (format 2) — a cookbook's manifest. Every cookbook carries its identity: `format`, `id` (a UUID, the cookbook's identity) and `rdid` (its readable name, the first segment of its artifacts' rdids). A project cookbook also describes the application, plugin, widget or library it assembles from recipes and ingredients. The artifacts themselves are listed in index.json (index.schema.json); where code lives and which other cookbooks this one depends on are tool configuration, in the repo's .cookr.json (cookr-config.schema.json).",
+  "description": "Schema for cookbook.json (format 3), a cookbook's manifest and its project file. Every cookbook carries its identity: `format`, `id` (a UUID, the cookbook's identity) and `rdid` (its readable name, the first segment of its artifacts' rdids). A project keeps its settings beside them: `version`, the code directories (`dirs`), what every walk leaves out (`skip`), the design standard each dir group follows (`designs`) and the cookbooks it depends on (`dependencies`); each of those four may be absent, which reads as empty. A project cookbook also describes the application, plugin, widget or library it assembles from recipes and ingredients. The artifacts themselves are listed in index.json (index.schema.json).",
   "type": "object",
   "required": [
     "format",
@@ -15,8 +15,8 @@
       "description": "Optional JSON Schema reference for editor support"
     },
     "format": {
-      "const": 2,
-      "description": "Manifest format version. cookr reads only format 2; `cookr upgrade` converts older manifests."
+      "const": 3,
+      "description": "Project file format version. `cookbook-project` reads only format 3; `cookbook-project config upgrade` converts an older manifest and folds its `.cookr.json` into this file."
     },
     "id": {
       "type": "string",
@@ -39,7 +39,101 @@
     "version": {
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+$",
-      "description": "Cookbook version (semver)"
+      "description": "The project's own version (semver). A dependent's `range` is matched against it."
+    },
+    "dirs": {
+      "type": "array",
+      "description": "The project's code directories.",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "platform",
+          "kind",
+          "group"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The directory, relative to the repo's root and inside it"
+          },
+          "platform": {
+            "enum": [
+              "macos",
+              "ios",
+              "apple",
+              "web",
+              "android",
+              "windows",
+              "linux",
+              "python"
+            ],
+            "description": "The platform the code is for"
+          },
+          "kind": {
+            "enum": [
+              "ui",
+              "logic"
+            ],
+            "description": "What the directory holds"
+          },
+          "group": {
+            "type": "string",
+            "description": "The directory inside the cookbook that holds this dir's specs, without a leading or trailing `/`; empty for none"
+          }
+        }
+      }
+    },
+    "skip": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Paths and globs left out of every walk, also under a dir of `dirs`"
+    },
+    "designs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "The design standard each dir group follows: a `dirs` group to the name of a design standard in this cookbook"
+    },
+    "dependencies": {
+      "type": "array",
+      "description": "The cookbooks this one depends on. Each is read from its managed clone, never from a copy in this repo.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "source",
+          "range"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+            "description": "The dependency's cookbook `id`"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "The dependency's `rdid`"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The git URL the dependency is cloned from"
+          },
+          "range": {
+            "type": "string",
+            "pattern": "^(\\*|\\d+\\.\\*|\\d+\\.\\d+\\.\\*|\\d+\\.\\d+\\.\\d+)$",
+            "description": "The versions of the dependency this project accepts: `*`, `N.*`, `N.M.*` or `N.M.R`. A version outside it is a warning."
+          }
+        }
+      }
     },
     "description": {
       "type": "string",
