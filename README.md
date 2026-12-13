@@ -171,14 +171,7 @@ README.md                # this file
 
 ## Working on the Cookbook
 
-This repo has no skills of its own. The skills for working on the cookbook itself are adtoolkit's, installed by its `./install`:
-
-| Skill | Purpose |
-|-------|---------|
-| `/grow-cookbook` | Grow the cookbook an area at a time: plan the area, research each topic, write it roled with each rule citing its research, review it, integrate it |
-| `/create-artifact` | Draft one artifact interactively, section by section (no research; use `/grow-cookbook` for anything researched) |
-| `/add-artifact` | Integrate a new or changed artifact: lint, approve, index, documentation counts |
-| `/repair-cookbook` | Find and repair broken cross-references, stale frontmatter and dead index links |
+This repo has no skills of its own. The skills for working on the cookbook itself are adtoolkit's, installed by its `./install`. `/grow-cookbook` grows the cookbook an area at a time: it plans the area, researches each topic, writes it roled with each rule citing its research, reviews it and integrates it. `/create-artifact` drafts one artifact interactively, section by section (no research; use `/grow-cookbook` for anything researched). `/add-artifact` integrates a new or changed artifact: lint, approve, index, documentation counts. `/repair-cookbook` finds and repairs broken cross-references, stale frontmatter and dead index links.
 
 Lint and approval are commands, not skills: `cookbook-project <kind> lint <artifact>` checks one artifact against its kind's formatting checks, and `cookbook-project <kind> approve <artifact>` lints it and, when nothing fails, stamps `approved-by` and `approved-date` (kinds: `principles`, `guidelines`, `ingredients`, `recipes`, `designs`).
 
