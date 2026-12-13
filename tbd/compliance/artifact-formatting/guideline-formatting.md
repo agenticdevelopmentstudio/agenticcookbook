@@ -2,11 +2,11 @@
 id: 39931D07-F23F-4980-A055-6916E722A01F
 title: "Guideline Formatting Compliance"
 type: compliance
-version: 2.2.0
+version: 2.2.1
 status: draft
 language: en
 created: 2026-04-04
-modified: 2026-12-06
+modified: 2026-12-12
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
@@ -38,7 +38,7 @@ This category applies to any file with `type: guideline` in its frontmatter. All
 
 All required meta fields (the frontmatter of the compiled doc) MUST be present per `guide/introduction/conventions.md`. There is no `domain` field.
 
-The artifact's `id` is its identity: every link to it stores that UUID. Its rdid and folder path are held in the cookbook's `index.json`, never in the artifact; `cookr validate` fails when the index and the folders disagree.
+The artifact's `id` is its identity: every link to it stores that UUID. Its rdid and folder path are held in the cookbook's `index.json`, never in the artifact; `cookbook-project check` fails when the index and the folders disagree.
 
 **Applies when:** always.
 
@@ -179,6 +179,7 @@ Each named rule MUST cite the claims of its research it stands on, once, at the 
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 2.2.1 | 2026-12-12 | Mike Fullerton | The commands named are `cookbook-project`'s |
 | 2.2.0 | 2026-12-06 | Mike Fullerton | gf-research-folder: the rules decide: `slot` and `split` verdicts; contradicted rules replaced, unsupported rules returned to the team; `owner-decides` only for a real split, with `prior-rule-kept` and `unlabelled-owner-ruling` |
 | 2.1.2 | 2026-11-16 | Mike Fullerton | gf-research-folder: every verdict names a claim; a rule the research cannot support cites itself as a claim, for the owner; gf-roled-parts: one build-bar line per named rule |
 | 2.1.1 | 2026-11-16 | Mike Fullerton | gf-research-folder: every cited claim has a verdict; gf-rule-cites-research: one citation, ending the rule |

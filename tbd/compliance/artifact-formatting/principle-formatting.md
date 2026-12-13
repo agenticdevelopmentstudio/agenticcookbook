@@ -2,11 +2,11 @@
 id: 4814B42B-B202-41C5-A3C8-FCEF6F99F39D
 title: "Principle Formatting Compliance"
 type: compliance
-version: 2.0.0
+version: 2.0.1
 status: draft
 language: en
 created: 2026-04-04
-modified: 2026-11-09
+modified: 2026-12-12
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
@@ -38,7 +38,7 @@ This category applies to any file with `type: principle` in its frontmatter. All
 
 All required meta fields (the frontmatter of the compiled doc) MUST be present per `guide/introduction/conventions.md`. There is no `domain` field.
 
-The artifact's `id` is its identity: every link to it stores that UUID. Its rdid and folder path are held in the cookbook's `index.json`, never in the artifact; `cookr validate` fails when the index and the folders disagree.
+The artifact's `id` is its identity: every link to it stores that UUID. Its rdid and folder path are held in the cookbook's `index.json`, never in the artifact; `cookbook-project check` fails when the index and the folders disagree.
 
 **Applies when:** always.
 
@@ -102,5 +102,6 @@ Principles SHOULD be concise. The body (excluding frontmatter and Change History
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 2.0.1 | 2026-12-12 | Mike Fullerton | The commands named are `cookbook-project`'s |
 | 2.0.0 | 2026-11-09 | Mike Fullerton | cookr format 2: UUID identity and rdids replace `domain`; implementations live in index.json |
 | 1.0.0 | 2026-04-04 | Mike Fullerton | Initial creation |

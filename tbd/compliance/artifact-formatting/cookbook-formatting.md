@@ -2,11 +2,11 @@
 id: 66376D65-F0FD-40CF-9614-6A94F2C022C7
 title: "Cookbook Formatting Compliance"
 type: compliance
-version: 2.0.0
+version: 3.0.0
 status: draft
 language: en
 created: 2026-04-05
-modified: 2026-11-09
+modified: 2026-12-12
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
@@ -60,7 +60,7 @@ The `type` field MUST be `"cookbook"`. This distinguishes project cookbook manif
 
 ### cf-required-fields
 
-The identity fields MUST be present in every manifest: `format` (`2`), `id` and `rdid`. A project cookbook MUST also have `type`, `name`, `version`, `description`, `author`, `license`, `created`, `modified` and `platforms`. Cookbooks this one links into are not listed here: they are `dependencies` in the repo's `.cookr.json` (`references/cookr-config.schema.json`).
+The identity fields MUST be present in every manifest: `format` (`3`), `id` and `rdid`. A project cookbook MUST also have `type`, `name`, `version`, `description`, `author`, `license`, `created`, `modified` and `platforms`. Cookbooks this one links into are listed here too, as `dependencies`: each entry MUST have the dependency's `id`, its `name` (the dependency's `rdid`), the `source` it is cloned from and the `range` of its versions this project accepts (`*`, `N.*`, `N.M.*` or `N.M.R`). `cookbook-project dependencies add` and `dependencies remove` write them.
 
 **Applies when:** always; the project fields when the manifest has a `structure`.
 
@@ -124,9 +124,9 @@ In a `library` cookbook the directory tree under the cookbook directory is the a
 
 ### cf-code-roots
 
-`cookbook.json` MUST NOT carry a `code` block: code roots are tool configuration and live in the repo's `.cookr.json` (`references/cookr-config.schema.json`). There, each root MUST name an existing directory (`path`, relative to the repository root) and a `platform` (`macos`, `ios`, `apple`, `web`, `android`, `windows`, `linux`, `python`), and MAY give a `kind` (`ui` or `logic`), a `group` (the cookbook folder its recipes belong in) and an `ignore` list of globs; top-level `ignore` globs apply to every root. Every source file under a root MUST be covered by some artifact's implementations; `cookr coverage` reports the files that are not.
+A project's code directories are the `dirs` of its `cookbook/cookbook.json`, and what every walk of the code leaves out is its `skip` (`references/cookbook.schema.json`); the manifest MUST NOT carry a `code` block, and no other file holds either list. Each entry of `dirs` MUST name an existing directory (`path`, relative to the repository root and inside it), a `platform` (`macos`, `ios`, `apple`, `web`, `android`, `windows`, `linux`, `python`), a `kind` (`ui` or `logic`) and a `group` (the cookbook folder its recipes belong in, empty for none). `skip` holds paths and globs, and applies under every dir. `cookbook-project dirs add`, `dirs skip` and `dirs remove` write the two lists. Every source file under a dir MUST be covered by some artifact's implementations; `cookbook-project code coverage` reports the files that are not.
 
-**Applies when:** the repo has a `.cookr.json` with `roots`.
+**Applies when:** the manifest lists `dirs`.
 
 **Guidelines:**
 - [adc.check.artifact-formatting.ingredient-formatting.if-reference-implementations](cookbook:13785c4f-b4c5-5017-bb90-069232beb6b7)
@@ -143,6 +143,7 @@ The `depends-on` dot-paths in the structure tree MUST NOT form circular dependen
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 3.0.0 | 2026-12-12 | Mike Fullerton | Format 3: the manifest is the project file; code dirs (`dirs`, `skip`) and `dependencies` live in `cookbook/cookbook.json`, and the commands named are `cookbook-project`'s |
 | 2.0.0 | 2026-11-09 | Mike Fullerton | cookr format 2: UUID identity and rdids replace `domain`; implementations live in index.json |
 | 1.1.0 | 2026-09-25 | Mike Fullerton | Library cookbooks: Reference Implementations section and cookbook.json code block |
 | 1.0.0 | 2026-04-05 | Mike Fullerton | Initial creation |

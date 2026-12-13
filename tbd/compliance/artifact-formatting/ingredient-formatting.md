@@ -2,11 +2,11 @@
 id: E10E9785-E7D9-47F9-BA8C-A85E745BF294
 title: "Ingredient Formatting Compliance"
 type: compliance
-version: 2.0.0
+version: 2.0.1
 status: draft
 language: en
 created: 2026-04-05
-modified: 2026-11-09
+modified: 2026-12-12
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
@@ -66,7 +66,7 @@ Ingredients MUST follow this section order. Optional sections (marked MAY) can b
 
 All required meta fields (the frontmatter of the compiled doc) MUST be present per `guide/introduction/conventions.md`. There is no `domain` field.
 
-The artifact's `id` is its identity: every link to it stores that UUID. Its rdid and folder path are held in the cookbook's `index.json`, never in the artifact; `cookr validate` fails when the index and the folders disagree.
+The artifact's `id` is its identity: every link to it stores that UUID. Its rdid and folder path are held in the cookbook's `index.json`, never in the artifact; `cookbook-project check` fails when the index and the folders disagree.
 
 **Applies when:** always.
 
@@ -181,9 +181,9 @@ The ingredient MUST have a `## Platform Notes` section with per-platform impleme
 
 ### if-reference-implementations
 
-The ingredient MUST NOT carry an authored `## Reference Implementations` section. The code that implements it is recorded in its cookbook's `index.json` with `cookr implements <uuid|rdid> <location> --platform <p>` (`--remove <location>` drops a row), and `cookr confirm <uuid|rdid>` records it as conforming to the current version. A compiled doc or skill shows those rows as a derived `## Reference Implementations` section after `## Platform Notes`. `platform` is one of `macos`, `ios`, `apple`, `web`, `android`, `windows`, `linux`, `python`; a location is a repo-relative file, a directory ending with `/` (which claims every source file below it), or a URL. Every recorded location MUST exist, unless the row is `planned`.
+The ingredient MUST NOT carry an authored `## Reference Implementations` section. The code that implements it is recorded in its cookbook's `index.json` with `cookbook-project ingredients implements <uuid|rdid> <location> --platform <p>` (`--remove <location>` drops a row), and `cookbook-project ingredients confirm <uuid|rdid>` records it as conforming to the current version. A compiled doc or skill shows those rows as a derived `## Reference Implementations` section after `## Platform Notes`. `platform` is one of `macos`, `ios`, `apple`, `web`, `android`, `windows`, `linux`, `python`; a location is a repo-relative file, a directory ending with `/` (which claims every source file below it), or a URL. Every recorded location MUST exist, unless the row is `planned`.
 
-**Applies when:** the repo's `.cookr.json` declares `roots` (a cookbook that lives beside its source). `cookr validate` checks that every recorded location exists.
+**Applies when:** the project's `cookbook/cookbook.json` lists `dirs` (a cookbook that lives beside its source). `cookbook-project check` checks that every recorded location exists.
 
 **Guidelines:**
 - [Cookbook Formatting](cookbook-formatting.md)
@@ -222,6 +222,7 @@ The file MUST end with a `## Change History` section containing a table with col
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 2.0.1 | 2026-12-12 | Mike Fullerton | The commands named are `cookbook-project`'s; reference implementations apply when `cookbook/cookbook.json` lists `dirs` |
 | 2.0.0 | 2026-11-09 | Mike Fullerton | cookr format 2: UUID identity and rdids replace `domain`; implementations live in index.json |
 | 1.1.0 | 2026-09-25 | Mike Fullerton | Library cookbooks: Reference Implementations section and cookbook.json code block |
 | 1.0.1 | 2026-06-09 | Mike Fullerton | Repair stale cross-reference link scheme |
