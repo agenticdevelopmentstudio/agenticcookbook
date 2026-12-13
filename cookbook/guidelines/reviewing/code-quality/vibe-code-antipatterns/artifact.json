@@ -12,14 +12,14 @@
     "author": "Mike Fullerton",
     "copyright": "2026 Mike Fullerton",
     "license": "MIT",
-    "summary": "Review a vibe-coded or AI-generated app for the antipatterns measured in such code: secrets in client bundles or the repository, authorization missing or enforced only in the client, open database rules and public buckets, unparameterized queries and unchecked input, model output trusted as code, hallucinated or unpinned dependencies, duplication, swallowed errors, tests that assert nothing, debug modes, permissive CORS, missing rate limits and headers, and personal data in logs; apply it whenever such code is reviewed before merge or release.",
+    "summary": "Review a vibe-coded or AI-generated app for the antipatterns measured in such code: secrets in client bundles or the repository, authorization missing or enforced only in the client, open database rules and public buckets, unparameterized queries and unchecked input, model output and agent input trusted, hallucinated or unpinned dependencies, duplication and code smells, swallowed errors, tests that assert nothing or are missing, debug modes and verbose errors, unneeded admin pages and services, permissive CORS, missing rate limits and headers, and personal data in logs; apply it whenever such code is reviewed before merge or release.",
     "platforms": [],
     "tags": [
       "vibe-coding",
       "ai-generated-code",
       "code-review",
       "security",
-      "antipatterns"
+      "code-quality"
     ],
     "depends-on": [],
     "related": [
@@ -115,7 +115,7 @@
       "dependency-management"
     ]
   },
-  "synced": "cd1e13eff7158e8a",
+  "synced": "b456b2810f380db2",
   "parts": [
     {"part": "intro"},
     {"part": "rules", "heading": "Rules"},

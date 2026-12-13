@@ -9,17 +9,17 @@
 - `revoke-exposed-secrets`: each secret that was exposed has been revoked at its provider
 - `enforce-authorization-server-side`: every non-public route and API handler checks the caller on the server and denies by default
 - `flag-open-database-access-rules`: every table reachable with a public key has row-level security on, no production rules allow all, and no bucket holding private files is public
-- `flag-personal-data-in-logs-and-exposed-stores`: no log statement writes personal data, a session identifier, a token or a password unprotected, and no store of personal data is readable by unauthorized users
+- `flag-personal-data-in-logs`: no log statement writes sensitive personal data, a session identifier, an access token or a password without removing, masking, hashing or encrypting it
 - `require-parameterized-queries-and-validated-input`: every database query passes untrusted values as parameters and every user input is checked for format and length
-- `treat-llm-output-as-untrusted-input`: no model output is passed to a shell, `exec` or `eval`, and every database operation on it is parameterized
+- `treat-llm-output-as-untrusted-input`: no model output is passed to a shell, `exec` or `eval`, every database operation on it is parameterized, the model's privileges are the minimum its operations need, and an agent treats the repository content it processes as untrusted input
 - `verify-every-dependency-exists`: every declared dependency resolves on its public registry and has a source repository
 - `audit-and-pin-dependencies`: every dependency is pinned to a specific version and CI fails on a known-vulnerable one
 - `flag-duplication-and-unrefactored-growth`: a copy/paste detector reports no block the change copied where existing code could be reused
 - `flag-swallowed-errors-and-missing-failure-paths`: no exception handler is empty, and each failure is handled or passed on rather than caught and ignored
-- `flag-tests-that-assert-nothing`: each new test asserts behaviour known independently of the code, mocks nothing it is meant to exercise, and no test was deleted or weakened without a stated reason
+- `flag-tests-that-assert-nothing`: each new test asserts behaviour known independently of the code, mocks nothing it is meant to exercise, no test was deleted or weakened without a stated reason, and the change's scenarios each have a test
 - `hand-write-security-critical-tests`: the tests of authentication, authorization, input validation and cryptographic operations were written by hand
 - `flag-debug-mode-and-verbose-errors`: the production configuration has debug mode and the debugger off, and error responses carry no stack trace or internal detail
-- `flag-exposed-debug-and-admin-endpoints`: the deployed app enables no page, service, port, account or privilege its users do not need
+- `flag-unneeded-features-and-admin-endpoints`: the deployed app enables no admin or other page, service, port, account or privilege its users do not need
 - `flag-permissive-cors`: the CORS configuration allows only named domains
 - `require-rate-limiting`: every API endpoint has a rate limit and its other resource limits set
 - `flag-missing-security-headers-and-csrf`: every response carries security headers with secure values, and every state-changing request is protected against CSRF
