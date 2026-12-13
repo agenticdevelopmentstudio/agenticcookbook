@@ -140,7 +140,8 @@ Subsystem: `{{bundle_id}}` | Category: `ComponentName`
 - **WinUI 3**:
 
 <!-- No `## Reference Implementations` section is authored. Record the code that implements this
-ingredient with `cookr implements <uuid|rdid> <location> --platform <p>` and `cookr confirm <uuid|rdid>`;
+ingredient with `cookbook-project ingredients implements <uuid|rdid> <location> --platform <p>` and
+`cookbook-project ingredients confirm <uuid|rdid>`;
 a compiled doc or skill shows those rows as a derived section here. -->
 
 ## Design Decisions
@@ -157,6 +158,6 @@ Record any decisions made during implementation that affect visual or behavioral
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
-| 2.0.0 | 2026-11-09 | Mike Fullerton | cookr format 2: UUID links and rdids; Reference Implementations derived from index.json, not authored |
+| 2.0.0 | 2026-11-09 | Mike Fullerton | Format 2: UUID links and rdids; Reference Implementations derived from index.json, not authored |
 | 1.1.0 | 2026-09-25 | Mike Fullerton | Library cookbooks: Reference Implementations section and cookbook.json code block |
 | 1.0.0 | 2026-04-05 | Mike Fullerton | Initial creation |

@@ -18,7 +18,7 @@ platforms:
   - web
 tags: []
 ingredients:
-  - <ingredient-uuid>   # or its rdid, adc.ingredient.<path>; `cookr update` stores the UUID
+  - <ingredient-uuid>   # or its rdid, adc.ingredient.<path>; `cookbook-project reindex` stores the UUID
 depends-on: []
 related: []
 references: []
@@ -72,7 +72,8 @@ Describe how ingredients are spatially or logically arranged. Use ASCII diagrams
 - **WinUI 3**:
 
 <!-- No `## Reference Implementations` section is authored. Record the code that implements this
-recipe with `cookr implements <uuid|rdid> <location> --platform <p>` and `cookr confirm <uuid|rdid>`;
+recipe with `cookbook-project recipes implements <uuid|rdid> <location> --platform <p>` and
+`cookbook-project recipes confirm <uuid|rdid>`;
 a compiled doc or skill shows those rows as a derived section here. -->
 
 ## Design Decisions
@@ -89,6 +90,6 @@ Record any decisions made during implementation that affect integration behavior
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
-| 2.0.0 | 2026-11-09 | Mike Fullerton | cookr format 2: UUID links and rdids; Reference Implementations derived from index.json, not authored |
+| 2.0.0 | 2026-11-09 | Mike Fullerton | Format 2: UUID links and rdids; Reference Implementations derived from index.json, not authored |
 | 1.1.0 | 2026-09-25 | Mike Fullerton | Library cookbooks: Reference Implementations section and cookbook.json code block |
 | 1.0.0 | 2026-04-05 | Mike Fullerton | Initial creation |

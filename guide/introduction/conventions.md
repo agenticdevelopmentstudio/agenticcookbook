@@ -2,11 +2,11 @@
 id: 7a3e1f2c-8b4d-4e6a-9c5f-1d2e3f4a5b6c
 title: "Conventions"
 type: reference
-version: 2.9.0
+version: 2.9.1
 status: accepted
 language: en
 created: 2026-03-27
-modified: 2026-12-07
+modified: 2026-12-12
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
@@ -81,15 +81,15 @@ triggers: []
 | `author` | Yes | Primary author name |
 | `copyright` | Yes | `YYYY Mike Fullerton` |
 | `license` | Yes | SPDX license identifier. Default: `MIT` |
-| `summary` | Yes | One line that says what the artifact covers and when it applies. It becomes the compiled skill's description, which cookr cuts at 1,024 characters, and is used in search results, tooltips, and index pages. |
+| `summary` | Yes | One line that says what the artifact covers and when it applies. It becomes the compiled skill's description, which the skill build cuts at 1,024 characters, and is used in search results, tooltips, and index pages. |
 | `platforms` | Yes | List of platforms this content applies to. Empty list `[]` if universal. Values: `swift`, `kotlin`, `typescript`, `csharp`, `python`, `windows`, `macos`, `ios`, `web` |
 | `tags` | Yes | 1-5 lowercase tags for discoverability. Empty list `[]` if none. |
 | `depends-on` | Yes | UUIDs of content that should be read first (see Identity below). Empty list `[]` if none. |
 | `related` | Yes | UUIDs of related content ("see also"). Empty list `[]` if none. |
 | `references` | Yes | External URLs referenced by this content. Empty list `[]` if none. |
 | `ingredients` | Recipe only | UUIDs of the ingredients this recipe composes. Required when `type` is `recipe`. |
-| `approved-by` | No | Approval stamp from `/approve-artifact`. Format: `"approve-artifact <version>"`. Empty string `""` if not yet approved. An ingredient SHOULD carry it. (Written by /approve-artifact only when lint passes with zero FAIL findings; not linted.) |
-| `approved-date` | No | ISO 8601 date when the artifact was last approved. Empty string `""` if not yet approved. An ingredient SHOULD carry it. (Written by /approve-artifact only when lint passes with zero FAIL findings; not linted.) |
+| `approved-by` | No | Approval stamp from `cookbook-project <kind> approve <artifact>` (kinds: `principles`, `guidelines`, `ingredients`, `recipes`, `designs`). Format: `"cookbook-project <version>"`; an artifact approved before that command existed carries `"approve-artifact <version>"`. Empty string `""` if not yet approved. An ingredient SHOULD carry it. (Stamped by `cookbook-project <kind> approve` only when the artifact's lint passes with no failure; not linted.) |
+| `approved-date` | No | ISO 8601 date when the artifact was last approved. Empty string `""` if not yet approved. An ingredient SHOULD carry it. (Stamped by `cookbook-project <kind> approve` only when the artifact's lint passes with no failure; not linted.) |
 | `triggers` | Guideline only | Activity or context tags that make this guideline relevant to an AI agent. A guideline SHOULD carry it, after `approved-date`. Empty list `[]` if not yet classified. Every value MUST come from the canonical trigger table in `guide/introduction/trigger-guide.md`. A classified guideline SHOULD carry one to five, from most specific to least specific. See [adc.guideline.cookbook.authoring.activity-triggers](cookbook:1b7b83f9-3b8a-46f7-81b7-9a55291a23a2). |
 
 ### Source Folders
@@ -106,9 +106,10 @@ Every principle, guideline, ingredient and recipe is stored as a source folder. 
 ```
 
 `artifact.json` carries `"format": 2`. The folder is the only committed form: edit its parts
-directly, or compile a doc with `cookr compile`, edit it, fold it back with
-`cookr convert --update <path>`, then delete the doc. `cookr validate` fails while a compiled doc
-present beside its folder disagrees with it, and a committed compiled doc fails cookr's tests.
+directly, or compile a doc with `cookbook-project docs`, edit it, fold it back with
+`cookbook-project <kind> convert --update <path>`, then delete the doc. `cookbook-project check` fails
+while a compiled doc present beside its folder disagrees with it, and a committed compiled doc
+fails the cookbook tools' tests.
 The full format is in `docs/superpowers/specs/2026-10-03-artifact-source-folder.md`.
 
 A doc has one title. A principle's or guideline's compiled doc carries it as the front-matter
@@ -134,7 +135,8 @@ artifacts written before it are being brought to it:
 An artifact written before this design keeps working as it is: an unroled
 artifact compiles as it always did, and one with no research is listed in
 `cookbook/research-exempt.json` until its research is written. `/grow-cookbook`
-writes new topics to the standard; `cookr roles set` and `cookr roles lossless`
+writes new topics to the standard; `cookbook-project guidelines roles set` and
+`cookbook-project guidelines roles lossless` (`principles roles` for a principle)
 convert an existing one without losing a word.
 
 ### Roles
@@ -147,7 +149,7 @@ it always was. A guideline with roles may live under any use-case folder but
 principle may carry roles too, an ingredient or a recipe never. A roled artifact
 gives every other part a role, names each rule in its `rules` parts
 (`- **kebab-name**: … MUST|SHOULD|MAY …`), and sets no `routes` and no `hosts/`.
-`cookr validate` lists what is wrong. A roled guideline also has at least one part of each of
+`cookbook-project check` lists what is wrong. A roled guideline also has at least one part of each of
 `rules`, `review-focus`, `review-bar` and `build-bar`; what each role holds is in the
 `gf-roled-parts` rule of
 [adc.guideline.cookbook.authoring.guideline-formatting](cookbook:99eb40d3-98a6-4213-9fee-f8a62694dba4).
@@ -202,7 +204,7 @@ in the artifact's folder, in `research/`:
   and returns to the team word for word, through the area's team-return
   file; a value no source fixes is a `slot`, and its prior value returns as
   the team's setting of it; sourced claims that disagree are a `split`, the
-  rule standing at SHOULD naming both sides. `cookr validate` warns, never
+  rule standing at SHOULD naming both sides. `cookbook-project check` warns, never
   failing: `owner-decides` only for a rule citing a split's claim, the one
   question that goes to the owner; `prior-rule-kept` for a rule still citing
   the prior text, whose topic is re-run under the rules; and
@@ -215,23 +217,25 @@ in the artifact's folder, in `research/`:
 Each named rule cites the claims it stands on, once, at the end of its bullet:
 `- **kebab-name**: … MUST … (claim: <id>)`, or `(claims: <id>, <id>)`. The
 citation is provenance, not content: the compiled skills leave it out, and
-`cookr roles lossless` reads a rule without it, so a rule that gains its
+`cookbook-project guidelines roles lossless` reads a rule without it, so a rule that gains its
 citation is still verbatim.
 
-A rule's name changes only through `cookr roles rename <folder> <old> <new>`,
+A rule's name changes only through
+`cookbook-project guidelines roles rename <folder> <old> <new>`,
 which records `old -> new` in the top-level `rule_aliases` of `artifact.json`
 (`{old: current}`; aliases never chain). A verdict or citation that names the
-old name still resolves through it: `cookr roles rule <folder> <name>` prints
+old name still resolves through it:
+`cookbook-project guidelines roles rule <folder> <name>` prints
 the current name, and exits 1 for a name that is neither a rule nor an alias.
 
-`cookr validate --research <folder>` checks one folder's research alone,
+`cookbook-project check --research <folder>` checks one folder's research alone,
 without its rules' citations: the check at the end of research, before any
 rule cites it.
 
 Nothing compiles, walks or reads `research/` as a spec, so it never reaches a
 doc or a skill. `/grow-cookbook` is the procedure that writes it.
 
-**What `cookr validate` checks.** This cookbook is research-first: every
+**What `cookbook-project check` checks.** This cookbook is research-first: every
 artifact needs its `research/` folder, unless it is named in
 `cookbook/research-exempt.json`. That file lists the topics written before
 research-first was ruled whose research is still to come. Each topic leaves the
@@ -243,13 +247,13 @@ is no artifact, or that is listed twice, is refused by name.
 
 A topic has one folder. The same guideline written again under another use case
 (`implementing/x/t` and `reviewing/x/t`) is a copy, and a copy is folded into
-its surviving topic with `cookr fold <copy> --into <topic>`: the copy's text the
+its surviving topic with `cookbook-project guidelines merge <copy> --into <topic>`: the copy's text the
 topic lacks becomes new parts of the topic, the fold is recorded in the topic's
 Change History, every link to the copy is redirected to the topic, and the copy
 is deleted. The survivor is the topic under `implementing/`, then `planning/`,
 `testing/`, `shipping/`, the other use cases, and `reviewing/` last; a topic
 held only under `reviewing/<area>/` moves to `implementing/<area>/`.
-`cookr roles worklist` lists every topic with its survivor and its copies. The
+`cookbook-project guidelines roles worklist` lists every topic with its survivor and its copies. The
 reviewer a topic needs comes from its own `review-focus` and `review-bar` parts,
 never from a second copy of the topic.
 
@@ -262,7 +266,7 @@ is the authority on who owns each kind of statement and what earns a rule its st
 
 ### Change History
 
-Every file ends with a Change History section. `cookr bump <path> --summary "<what changed>"`
+Every file ends with a Change History section. `cookbook-project <kind> bump <path> --summary "<what changed>"`
 raises the version, sets `modified` and adds the row deterministically:
 
 ```markdown
@@ -326,27 +330,28 @@ form `<cookbook-rdid>.<type>.<path, dotted>`:
 | `cookbook/recipes/ui/windows/settings-window/` | `adc.recipe.ui.windows.settings-window` |
 | `tbd/compliance/security.md`, `### secure-log-output` | `adc.check.security.secure-log-output` |
 
-This cookbook's rdid is `adc`. `cookr rename <uuid|rdid> <new-rdid>` renames an rdid: it rewrites
-one index entry and refreshes the labels that show it; no link changes. `cookr id <uuid|rdid>`
+This cookbook's rdid is `adc`. `cookbook-project <kind> rename <uuid|rdid> <new-rdid>` renames an rdid: it rewrites
+one index entry and refreshes the labels that show it; no link changes. `cookbook-project <kind> show <uuid|rdid>`
 looks an artifact up in either direction.
 
 Moving an artifact takes two steps. First move its folder; skill routes follow the folder path.
-Then `cookr update` records the new path, and `cookr rename` gives it the matching rdid. The rdid
+Then `cookbook-project reindex` records the new path, and `cookbook-project <kind> rename` gives it the matching rdid. The rdid
 never changes on its own, so a move without a rename keeps the old name.
 
 ### The Index
 
 Each cookbook has `cookbook/cookbook.json` (`format`, `id`, `rdid`) and `cookbook/index.json`.
-The index is edited only through cookr commands, never by hand. Each entry, keyed by UUID,
+The index is edited only through `cookbook-project` commands, never by hand. Each entry, keyed by UUID,
 holds the artifact's `kind`, `rdid` and `path`, and the code that implements it:
 
-- `cookr update` writes `rdid` and `path` from the source folders, stores authored rdids as
+- `cookbook-project reindex` writes `rdid` and `path` from the source folders, stores authored rdids as
   UUIDs, and regenerates the INDEX pages.
-- `cookr implements <uuid|rdid> <location> --platform <p>` records an implementation;
+- `cookbook-project ingredients implements <uuid|rdid> <location> --platform <p>` (`recipes implements`
+  for a recipe) records an implementation;
   `--remove <location>` drops one.
-- `cookr confirm <uuid|rdid>` records the implementations as conforming to the artifact's
+- `cookbook-project ingredients confirm <uuid|rdid>` (`recipes confirm` for a recipe) records the implementations as conforming to the artifact's
   current version.
-- `cookr validate` checks that every link resolves, the index matches the folders, and
+- `cookbook-project check` checks that every link resolves, the index matches the folders, and
   implementations exist.
 
 The index's `foreign` map caches the rdid of every foreign UUID this cookbook links to. The
@@ -354,14 +359,14 @@ schemas are `references/cookbook.schema.json` and `references/index.schema.json`
 
 ### Link Forms
 
-People and agents write rdids; cookr stores UUIDs.
+People and agents write rdids; the tools store UUIDs.
 
 | Where | Local | Foreign (another cookbook) |
 |-------|-------|----------------------------|
 | `depends-on`, `related`, `ingredients` | `"<artifact-uuid>"` | `"<cookbook-uuid>/<artifact-uuid>"` |
 | In text | `[<rdid>](cookbook:<artifact-uuid>)` | `[<rdid>](cookbook:<cookbook-uuid>/<artifact-uuid>)` |
 
-The in-text label is a cached rdid for the reader; cookr refreshes it on rename. An in-text link
+The in-text label is a cached rdid for the reader; `cookbook-project <kind> rename` refreshes it. An in-text link
 names a whole artifact or check and carries no fragment.
 
 ### Fragments — Addressing Sections Within a Document
@@ -432,13 +437,12 @@ Within the same document: `Validates: #requirements/ordered-list`
 
 Standalone cookbook directories MUST use the suffix `-cookbook`. For a source repository named `my-app`, the cookbook directory is `my-app-cookbook/`. This distinguishes cookbooks from other directories and makes the project type immediately recognizable.
 
-A cookbook that specifies code in its own repository (a library cookbook, `structure.kind: library`) is instead that repository's `cookbook/` directory. Its directory tree mirrors the arrangement of the code, and each spec is a source folder named by its file name alone. No spec carries a Reference Implementations table: the code that implements it is recorded in the cookbook's `index.json` with `cookr implements <uuid|rdid> <location> --platform <p>`, and `cookr confirm` marks it as conforming to the current version. A compiled doc or skill shows those rows as a derived `## Reference Implementations` section. Where the code lives is tool configuration, not part of the cookbook: the repo's `.cookr.json` lists its `roots` (`references/cookr-config.schema.json`), and `cookr coverage` reports source files under them that no spec's implementations claim. A cookbook with no code of its own (this one) has no `.cookr.json` roots.
+A cookbook that specifies code in its own repository (a library cookbook, `structure.kind: library`) is instead that repository's `cookbook/` directory. Its directory tree mirrors the arrangement of the code, and each spec is a source folder named by its file name alone. No spec carries a Reference Implementations table: the code that implements it is recorded in the cookbook's `index.json` with `cookbook-project ingredients implements <uuid|rdid> <location> --platform <p>` (`recipes implements` for a recipe), and `cookbook-project ingredients confirm` (or `recipes confirm`) marks it as conforming to the current version. A compiled doc or skill shows those rows as a derived `## Reference Implementations` section. Where the code lives is the project's settings: the project file, `cookbook/cookbook.json`, lists its `dirs` (`cookbook-project dirs add <path> --platform <p> --kind <k> --group <g>`), and `cookbook-project code coverage` reports source files under them that no spec's implementations claim. A cookbook with no code of its own (this one) has no `dirs`.
 
 ```
 my-repo/
-├── .cookr.json                # roots: where the code lives (path, platform, kind, group, ignore)
 ├── cookbook/
-│   ├── cookbook.json          # format, id, rdid; structure.kind: library
+│   ├── cookbook.json          # format, id, rdid; structure.kind: library; dirs: where the code lives (path, platform, kind, group)
 │   ├── index.json             # every artifact's UUID, rdid, path and implementations
 │   └── ai-plugin-kit/
 │       ├── ai-plugin/         # a source folder: artifact.json + one .md per section
@@ -463,7 +467,7 @@ Use an in-text link for cross-document references: `See [adc.guideline.testing.t
 Use short-form fragments for within-document references: `See #requirements/ordered-list`
 
 In the `depends-on`, `related` and `ingredients` meta fields, list UUIDs. An rdid may be written
-there; `cookr update` replaces it with the UUID:
+there; `cookbook-project reindex` replaces it with the UUID:
 
 ```json
 "depends-on": [
@@ -482,7 +486,7 @@ of those five platforms it targets; a single-platform ingredient lists only its
 target. A platform with nothing to add SHOULD say so in one line. See
 [adc.guideline.cookbook.authoring.ingredient-formatting](cookbook:2c5ee8e0-9da5-4b44-9f87-51962abe76ab).
 The **WinUI 3** bullet
-is required for any recipe counted by `cookr coverage`; a recipe with an empty
+is required for any recipe counted by `cookbook-project code coverage`; a recipe with an empty
 WinUI 3 bullet reports as `partial`.
 
 ## RFC 2119 Keywords
@@ -536,19 +540,20 @@ A decision is `pending` while it is proposed, and `yes` once its stakeholders ag
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 2.9.1 | 2026-12-12 | Mike Fullerton | The commands are `cookbook-project`'s: every command named here is one of its commands, `approved-by` is stamped by `cookbook-project <kind> approve`, and a project's code dirs are the `dirs` of `cookbook/cookbook.json` |
 | 2.9.0 | 2026-12-07 | Mike Fullerton | Matched to the principle-formatting and guideline-formatting research (Q12): a principle's or guideline's doc carries its title once, as the front-matter `title`; the summary says what and when, with no ~120-character size |
 | 2.8.0 | 2026-12-06 | Mike Fullerton | Matched to the guideline-formatting research (Q12): RFC 2119 keywords make a requirement easy to spot, but normative text does not need them (RFC 8174) |
-| 2.7.0 | 2026-12-06 | Mike Fullerton | The rules decide: the `slots` role and its two skills; the `slot` and `split` verdicts; contradicted rules replaced, unsupported rules returned to the team; `owner-decides` only for a real split, with `prior-rule-kept` and `unlabelled-owner-ruling`; a rule renamed only through `cookr roles rename`, its old name kept in `rule_aliases` |
+| 2.7.0 | 2026-12-06 | Mike Fullerton | The rules decide: the `slots` role and its two skills; the `slot` and `split` verdicts; contradicted rules replaced, unsupported rules returned to the team; `owner-decides` only for a real split, with `prior-rule-kept` and `unlabelled-owner-ruling`; a rule renamed only through `roles rename`, its old name kept in `rule_aliases` |
 | 2.6.0 | 2026-12-01 | Mike Fullerton | Who Decides What: a short pointer naming the three layers (engine: mechanism; cookbook: claims about practice, decided by evidence; team: its contracts and settings); it and RFC 2119 Keywords link the researched rule-ownership-and-strength guideline as the authority |
 | 2.5.0 | 2026-11-21 | Mike Fullerton | Matched to the researched authoring guidelines: approval fields are not required, triggers follow activity-triggers, ingredients carry Compliance and a guideline may, ingredient Platform Notes, keyword meanings and case, history newest first, `{{app_domain}}` |
-| 2.4.0 | 2026-11-19 | Mike Fullerton | The standard: roled parts, named rules, one source per topic and research; copies are folded with `cookr fold`; a cookbook with `research-exempt.json` is research-first, and that file lists every topic still owed research |
+| 2.4.0 | 2026-11-19 | Mike Fullerton | The standard: roled parts, named rules, one source per topic and research; copies are folded with `fold`; a cookbook with `research-exempt.json` is research-first, and that file lists every topic still owed research |
 | 2.3.3 | 2026-11-16 | Mike Fullerton | `approved-by` and `approved-date` are written by /approve-artifact after lint, so lint does not check them |
 | 2.3.2 | 2026-11-16 | Mike Fullerton | Research: every verdict names a claim; a rule the research cannot support cites itself as a claim and is warned for the owner; `validate --research` checks research alone |
 | 2.3.1 | 2026-11-16 | Mike Fullerton | Research: the citation ends its rule, is left out of skills and ignored by `roles lossless`; every cited claim has a verdict; the exemption list only shrinks |
-| 2.3.0 | 2026-11-16 | Mike Fullerton | Research: each artifact keeps its research in `research/`, each named rule cites a claim of it, and `cookr validate` checks every roled or researched artifact until Task 8b brings in the rest |
+| 2.3.0 | 2026-11-16 | Mike Fullerton | Research: each artifact keeps its research in `research/`, each named rule cites a claim of it, and `validate` checks every roled or researched artifact until Task 8b brings in the rest |
 | 2.2.0 | 2026-11-16 | Mike Fullerton | Roles: a roled guideline may live under any use case but reviewing, and a principle may be roled; the builder keeps its name and two topics whose skill names collide are refused |
 | 2.1.0 | 2026-11-15 | Mike Fullerton | Roles: a part may carry a role, and a roled guideline compiles to a builder, a reviewer and their two verifiers |
-| 2.0.0 | 2026-11-09 | Mike Fullerton | cookr format 2: UUID identity, rdids and index.json replace `domain`; implementations live in index.json and code roots in `.cookr.json`; compiled docs are not committed |
+| 2.0.0 | 2026-11-09 | Mike Fullerton | Format 2: UUID identity, rdids and index.json replace `domain`; implementations live in index.json and code roots in the repo's tool config file; compiled docs are not committed |
 | 1.7.0 | 2026-10-03 | Mike Fullerton | Source folders: artifacts are stored as folders and the .md is compiled from them |
 | 1.6.0 | 2026-09-25 | Mike Fullerton | Library cookbooks: Reference Implementations section and cookbook.json code block |
 | 1.5.0 | 2026-04-09 | Mike Fullerton | Add triggers field for guideline-type artifacts |

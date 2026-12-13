@@ -1,16 +1,16 @@
 - id: cookbook-validate
-  name: cookr validate
-  description: Read-only Phase A checks + index drift detection on a cookbook directory.
-  entry: cookr validate
+  name: cookbook-project check
+  description: Read-only checks of a cookbook project (frontmatter, links, index drift).
+  entry: cookbook-project check
   language: system
   pass_filenames: false
   always_run: true
   types: [markdown]
 
 - id: cookbook-lint
-  name: cookr lint --no-llm
-  description: Deterministic lint checks (no LLM pass). Same Phase A rules as validate.
-  entry: cookr lint --no-llm
+  name: cookbook-project lint --no-llm
+  description: Deterministic lint checks of a cookbook project (no LLM pass).
+  entry: cookbook-project lint --no-llm
   language: system
   pass_filenames: false
   always_run: true
