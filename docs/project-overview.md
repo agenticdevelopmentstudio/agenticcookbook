@@ -10,7 +10,7 @@ Structured knowledge base of principles, guidelines, ingredients, recipes, and w
 - **Deployment:** None (content consumed by agents; the website lives in the `adh` monorepo at `adh/websites/cookbook/`)
 
 ## GitHub URL
-`git@github.com:agenticdevelopercookbook/agenticcookbook.git`
+`git@github.com:agenticdevelopmentstudio/agenticcookbook.git`
 
 ## Directory Structure
 ```

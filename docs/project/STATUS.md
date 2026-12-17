@@ -13,7 +13,10 @@ tree and the root `install` and `uninstall` are gone, and every cookr source
 path and `./install` below describes the repo as it was on that entry's date. A
 machine's cookbook locations moved from `~/.cookr/locations.json` to
 `~/.adtoolkit/cookr.json`; the compiled sets and the install receipt stay
-under `~/.cookr`.
+under `~/.cookr`. On 2026-12-12 adtoolkit renamed the cookr CLI to
+`cookbook-project`, and the `cookr` commands below are its old names. The
+settings and the data (compiled sets, install receipt) now live in
+`~/.adtoolkit/cookbook/` (`config.json` and `data/`).
 
 **2026-12-03/04: design standards.** A design standard is a project's
 settled answers, topic by topic, to how its product is built, as a new
@@ -24,7 +27,7 @@ This repo holds the bottom layer and no standard of its own: the topic
 catalogue every standard answers, `cookbook/standards/catalogue.json` (fifteen
 topics), and the two hand-written schemas, `references/standard.schema.json`
 and `references/standard-catalogue.schema.json`. `references/index.schema.json`
-gained an implementation row's `topics` record, which `cookr standard record`
+gained an implementation row's `topics` record, which `cookbook-project designs record`
 writes; `README.md`, `.claude/CLAUDE.md` and
 `guide/introduction/glossary.md` describe all of it. In adtoolkit the
 `development-playbook` now builds from a repo's standard and the contract's

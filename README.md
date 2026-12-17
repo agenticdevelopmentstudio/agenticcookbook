@@ -8,7 +8,7 @@ A structured cookbook of principles, guidelines, ingredients, recipes, and workf
 
 ```bash
 cd ~/projects
-git clone git@github.com:agenticdevelopercookbook/cookbook.git
+git clone git@github.com:agenticdevelopmentstudio/agenticcookbook.git
 ```
 
 ### 2. Install in your project
