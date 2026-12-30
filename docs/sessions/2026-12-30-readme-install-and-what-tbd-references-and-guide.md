@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-30
 - **Session:** `b54e2a61-5911-47ed-affb-de406753323c`
-- **Branch:** `quickfix-readme-cookbook-install`, `quickfix-dev-team-link-tbd`
+- **Branch:** `quickfix-readme-cookbook-install`, `quickfix-dev-team-link-tbd`, `quickfix-github-org-rename`
 
 ## Orientation
 
@@ -19,12 +19,22 @@ was, in PR #108 (`70d474fa`). They also asked what `tbd`, `references` and `guid
 - **The dead dev-team links now read "tbd - coming soon".** `agenticdevelopercookbook/dev-team` does not resolve on
   GitHub, and the owner prefers a placeholder to a bad link. Changed in the README (two places) and
   `.claude/CLAUDE.md`.
+- **Live references use the renamed GitHub org.** The owner said `agenticdevelopercookbook` was renamed to
+  `agenticdevelopmentstudio`, and that the team repos have their own org, `myagenticteams`. Four live places changed:
+  the pre-commit guide, `cookbook/index.md`, the glossary and the `pr-review-pipeline` recipe (1.0.2).
+  `agenticdevelopercookbook://` links, `../agenticdevelopercookbook` paths and the `.com` schema ids were left: none
+  names the GitHub org.
+- **The dev-team links stay "tbd - coming soon".** The repo is `myagenticteams/agenticdevteam`, which is private, so a
+  link from this public repo would be dead for its readers.
 
 ## Findings
 
 - **`tbd/`** has held `compliance/` and `workflows/` since a "preliminary rearrangement of the dirs" (`7e7cab9d`,
   2026-10-05). `tbd/compliance/` is in use: adtoolkit's cookbook engine reads it by path
-  (`cookbook_engine/borrowed.py`, `COMPLIANCE`). No use of `tbd/workflows/` was found in adtoolkit's cookbook tools.
+  (`cookbook_engine/borrowed.py`, `COMPLIANCE`). `tbd/workflows/pipeline-concerns.json` is
+  meant to be used and is not found: the engine looks for `workflows/pipeline-concerns.json` under `cookbook/`
+  (`cookbook_engine/always_on.py`, `CONCERNS`), so the installed `adc-principles` skill lists no concerns. Its
+  `guideline_path` values also start with `../agenticdevelopercookbook/`, this repo's old folder name.
 - **`references/`** holds the JSON Schemas, best-practices links and an example cookbook. adtoolkit's
   `generate_schemas.py` writes parts of two of the schemas.
 - **`guide/`** holds the documentation for people and agents. The cookbook engine reads
@@ -34,8 +44,10 @@ was, in PR #108 (`70d474fa`). They also asked what `tbd`, `references` and `guid
 
 ## Open threads
 
-- The dev-team repo's real address is still to be filled in where the docs say "tbd - coming soon". The README also
-  still lists dev-team's skills, `/install-cookbook` among them.
+- The README and `.claude/CLAUDE.md` still list dev-team's skills, `/install-cookbook` among them. None of the six
+  `*-cookbook*` skills the README names is in `myagenticteams/agenticdevteam`.
+- The pipeline concerns do not reach the installed skill (see Findings). The fix is either the file's place here or the
+  path in adtoolkit.
 - `guide/introduction/getting-started.md` is still a TODO stub.
 
 ## Pointers

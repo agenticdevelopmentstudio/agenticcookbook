@@ -24,7 +24,7 @@ the check hook also compares every generated index (`INDEX.md`,
 
 ```yaml
 repos:
-  - repo: https://github.com/agenticdevelopercookbook/agenticcookbook
+  - repo: https://github.com/agenticdevelopmentstudio/agenticcookbook
     rev: <pin a tag or commit sha>
     hooks:
       - id: cookbook-validate

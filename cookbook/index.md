@@ -16,7 +16,7 @@ tags: []
 depends-on: []
 related: []
 references:
-  - https://github.com/agenticdevelopercookbook/cookbook
+  - https://github.com/agenticdevelopmentstudio/agenticcookbook
 ---
 
 # Agentic Developer Cookbook
