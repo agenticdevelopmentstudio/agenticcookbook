@@ -1,0 +1,41 @@
+# Session: how the cookbook is installed, and what tbd, references and guide are for
+
+- **Date:** 2026-12-30
+- **Session:** `b54e2a61-5911-47ed-affb-de406753323c`
+- **Branch:** `quickfix-readme-cookbook-install`
+
+## Orientation
+
+The owner asked how this repo is installed. The README's Quick Start still gave the old route: clone by hand, then
+`/install-cookbook` from the dev-team plugin. The owner ran the installer and asked for the README to be updated. It
+was, in PR #108 (`70d474fa`). They also asked what `tbd`, `references` and `guide` are for.
+
+## Decisions
+
+- **The Quick Start describes `cookbook install` only.** It is the command the owner ran, and it comes from adtoolkit's
+  `./install`; this repo has no installer. After the owner's run, `cookbook list` showed the skills installed globally
+  and `cookbook status` showed every item `OK`.
+- **The three directories were explained, not changed.** The owner asked only what they are for.
+
+## Findings
+
+- **`tbd/`** has held `compliance/` and `workflows/` since a "preliminary rearrangement of the dirs" (`7e7cab9d`,
+  2026-10-05). `tbd/compliance/` is in use: adtoolkit's cookbook engine reads it by path
+  (`cookbook_engine/borrowed.py`, `COMPLIANCE`). No use of `tbd/workflows/` was found in adtoolkit's cookbook tools.
+- **`references/`** holds the JSON Schemas, best-practices links and an example cookbook. adtoolkit's
+  `generate_schemas.py` writes parts of two of the schemas.
+- **`guide/`** holds the documentation for people and agents. The cookbook engine reads
+  `guide/introduction/conventions.md` and `glossary.md` by path.
+- `docs_audit.py --check` reports 1281 broken links here. 1275 are `cookbook:<uuid>` links, a scheme it does not know,
+  and 6 are citation shorthand, all under `docs/grow-cookbook/`. None needed a repair.
+
+## Open threads
+
+- The README still links the dev-team plugin at `agenticdevelopercookbook/dev-team`, which `gh repo view` could not
+  resolve, and lists its `/install-cookbook` skill. Whether dev-team is retired or only out of reach is not known.
+- `guide/introduction/getting-started.md` is still a TODO stub.
+
+## Pointers
+
+- [README](../../README.md), Quick Start
+- PR: <https://github.com/agenticdevelopmentstudio/agenticcookbook/pull/108>
