@@ -61,7 +61,7 @@ Supporting content (not artifacts): compliance checks, workflows, reference mate
 
 Multi-agent development system, distributed as a Claude Code plugin. Orchestrates teams of specialist agents (13 domain + 6 platform) for product discovery, code generation, and linting. All user-facing cookbook skills live here: `/install-cookbook`, `/configure-cookbook`, `/contribute-to-cookbook`, `/validate-cookbook`, `/cookbook-help`, `/dev-team lint`, and others.
 
-Repo: [agenticdevelopercookbook/dev-team](https://github.com/agenticdevelopercookbook/dev-team)
+Repo: tbd - coming soon
 
 ### agenticcookbookweb (moved to the adh monorepo)
 

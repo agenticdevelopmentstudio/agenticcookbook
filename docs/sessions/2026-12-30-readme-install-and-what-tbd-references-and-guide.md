@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-30
 - **Session:** `b54e2a61-5911-47ed-affb-de406753323c`
-- **Branch:** `quickfix-readme-cookbook-install`
+- **Branch:** `quickfix-readme-cookbook-install`, `quickfix-dev-team-link-tbd`
 
 ## Orientation
 
@@ -16,6 +16,9 @@ was, in PR #108 (`70d474fa`). They also asked what `tbd`, `references` and `guid
   `./install`; this repo has no installer. After the owner's run, `cookbook list` showed the skills installed globally
   and `cookbook status` showed every item `OK`.
 - **The three directories were explained, not changed.** The owner asked only what they are for.
+- **The dead dev-team links now read "tbd - coming soon".** `agenticdevelopercookbook/dev-team` does not resolve on
+  GitHub, and the owner prefers a placeholder to a bad link. Changed in the README (two places) and
+  `.claude/CLAUDE.md`.
 
 ## Findings
 
@@ -31,8 +34,8 @@ was, in PR #108 (`70d474fa`). They also asked what `tbd`, `references` and `guid
 
 ## Open threads
 
-- The README still links the dev-team plugin at `agenticdevelopercookbook/dev-team`, which `gh repo view` could not
-  resolve, and lists its `/install-cookbook` skill. Whether dev-team is retired or only out of reach is not known.
+- The dev-team repo's real address is still to be filled in where the docs say "tbd - coming soon". The README also
+  still lists dev-team's skills, `/install-cookbook` among them.
 - `guide/introduction/getting-started.md` is still a TODO stub.
 
 ## Pointers

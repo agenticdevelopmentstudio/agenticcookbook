@@ -158,7 +158,7 @@ All user-facing cookbook skills are provided by dev-team:
 | `/cookbook-help` | Interactive guide — setup status, content overview, troubleshooting |
 | `/dev-team lint` | Lint artifacts against cookbook standards |
 
-Repo: [agenticdevelopercookbook/dev-team](https://github.com/agenticdevelopercookbook/dev-team)
+Repo: tbd - coming soon
 
 ### agenticcookbookweb (moved to the adh monorepo)
 
@@ -196,7 +196,7 @@ Lint and approval are commands, not skills: `cookbook-project <kind> lint <artif
 
 ## Contributing
 
-To contribute recipes, use `/contribute-to-cookbook` (via the [dev-team plugin](https://github.com/agenticdevelopercookbook/dev-team)) — it handles both admin (push access) and external (fork-based) workflows automatically.
+To contribute recipes, use `/contribute-to-cookbook` (via the dev-team plugin: tbd - coming soon) — it handles both admin (push access) and external (fork-based) workflows automatically.
 
 ## License
 
