@@ -10,7 +10,7 @@ modified: 2026-12-13
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
-summary: "A library of principles, guidelines, ingredients, recipes, and workflows for building software with AI-assisted development."
+summary: "A library of principles, guidelines, ingredients, and recipes for building software with AI-assisted development."
 platforms: []
 tags: []
 depends-on: []
@@ -21,7 +21,7 @@ references:
 
 # Agentic Developer Cookbook
 
-A library of principles, guidelines, ingredients, recipes, and workflows for building software with AI-assisted development.
+A library of principles, guidelines, ingredients, and recipes for building software with AI-assisted development.
 
 ## Introduction
 
@@ -138,10 +138,6 @@ A library of principles, guidelines, ingredients, recipes, and workflows for bui
 | Workflow | Description |
 |----------|-------------|
 | [Branching Strategy](../tbd/workflows/branching-strategy.md) | Worktree + draft PR lifecycle |
-| [Code Planning](../tbd/workflows/code-planning.md) | Pre-implementation decision-making |
-| [Code Implementation](../tbd/workflows/code-implementation.md) | Disciplined phased execution |
-| [Code Verification](../tbd/workflows/code-verification.md) | Post-implementation validation |
-| [Code Review](../tbd/workflows/code-review.md) | Structured review process |
 
 ## Compliance
 

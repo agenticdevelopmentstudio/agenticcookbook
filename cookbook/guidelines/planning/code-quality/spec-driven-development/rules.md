@@ -13,6 +13,9 @@
   - Verification — an end-to-end check that proves the feature works (test command, build, script, or screenshot diff).
 - **should-reference-existing-patterns**: The spec **SHOULD** reference existing patterns to follow ("model X on the existing Y") rather than inviting a from-scratch design.
 - **must-not-discard-spec**: The spec **MUST NOT** be discarded once coding starts; it is the artifact the implementation is reviewed against.
+- **must-return-to-spec-on-major-deviation**: When implementation shows the spec is wrong or incomplete in a way that changes what will be delivered (a different architecture, a new dependency, a change of scope, a dropped feature), the agent **MUST** stop, update the spec and get the change approved before continuing.
+- **may-proceed-on-minor-deviation**: A deviation that does not change what will be delivered (a different name, an extra parameter, a small structural adjustment) **MAY** go ahead without approval.
+- **must-record-deviations**: Every deviation from the spec, minor or major, **MUST** be recorded where a reviewer will see it, such as the commit message or the pull request.
 - **should-adopt-the-methodology**: You **SHOULD** adopt the *methodology* of the staged flow.
 - **should-not-hard-code-tool**: You **SHOULD NOT** hard-code a specific tool, command set, or vendor flow into your process.
 - **may-interview-human-first**: For larger features, the agent **MAY** interview the human first to surface edge cases and tradeoffs, then write the spec, then start a fresh session to implement against it with clean context.

@@ -8,6 +8,9 @@
 - `must-include-required-sections`: whether the spec has a goal, files and interfaces, an out-of-scope list and a verification check
 - `should-reference-existing-patterns`: whether the spec names existing patterns to follow
 - `must-not-discard-spec`: whether the spec was kept as the artifact the implementation is reviewed against
+- `must-return-to-spec-on-major-deviation`: whether every change to what is delivered went back to the spec and was approved
+- `may-proceed-on-minor-deviation`: whether each deviation made without approval was minor
+- `must-record-deviations`: whether every deviation from the spec is recorded where a reviewer sees it
 - `should-adopt-the-methodology`: whether the staged flow's methodology was followed
 - `should-not-hard-code-tool`: whether any specific tool, command set or vendor flow is hard-coded into the process
 - `may-interview-human-first`: whether any interview-first flow for a larger feature led to a spec and a clean-context implementation session

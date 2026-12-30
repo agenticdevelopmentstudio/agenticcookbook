@@ -18,8 +18,7 @@ tags:
   - ci
   - review
 depends-on: []
-related:
-  - tbd/workflows/code-review.md
+related: []
 references: []
 ---
 

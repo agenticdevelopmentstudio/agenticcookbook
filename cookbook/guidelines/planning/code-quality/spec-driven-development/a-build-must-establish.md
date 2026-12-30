@@ -8,6 +8,9 @@
 - `must-include-required-sections`: the spec has a goal, files and interfaces, an out-of-scope list and a verification check
 - `should-reference-existing-patterns`: the spec names the existing patterns it follows, or says why there are none
 - `must-not-discard-spec`: the spec remains in place after coding starts
+- `must-return-to-spec-on-major-deviation`: every change to what is delivered is in an updated spec that was approved before the work went on
+- `may-proceed-on-minor-deviation`: each deviation made without approval leaves what is delivered unchanged
+- `must-record-deviations`: each deviation is recorded in a commit message or the pull request
 - `should-adopt-the-methodology`: the work shows the spec, plan, tasks, implement and verify stages, or says why not
 - `should-not-hard-code-tool`: no specific tool, command set or vendor flow is hard-coded as the process
 - `may-interview-human-first`: any interview held before the spec is followed by the spec and a fresh implementation session

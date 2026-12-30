@@ -1,6 +1,6 @@
 # Agentic Developer Cookbook
 
-A structured cookbook of principles, guidelines, recipes, and workflows for AI-assisted multi-platform development. All content is markdown consumed directly by AI agents.
+A structured cookbook of principles, guidelines, and recipes for AI-assisted multi-platform development. All content is markdown consumed directly by AI agents.
 
 This repo is content only: it holds the cookbook's content, its repo configuration and one rule. It holds no tool source and no skill of its own.
 
@@ -20,7 +20,7 @@ guide/
 references/              # external best-practices links, schemas, examples
 tbd/
   compliance/            # compliance categories
-  workflows/             # workflow specs (plan, implement, verify, review)
+  workflows/             # the branching workflow spec
 docs/                    # project status, designs, plans, session records
 README.md                # human-facing documentation
 .claude/
@@ -53,7 +53,7 @@ A **cookbook artifact** is any content item in the cookbook: a principle, guidel
 
 A **cookbook** (`cookbook.json`) assembles recipes and ingredients into a complete application, plugin, or widget. See `references/cookbook.schema.json` for the JSON Schema.
 
-Supporting content (not artifacts): compliance checks, workflows, reference material.
+Supporting content (not artifacts): compliance checks, reference material.
 
 ## Sibling Projects
 

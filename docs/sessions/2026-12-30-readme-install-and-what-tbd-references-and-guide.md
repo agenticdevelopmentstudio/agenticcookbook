@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-30
 - **Session:** `b54e2a61-5911-47ed-affb-de406753323c`
-- **Branch:** `quickfix-readme-cookbook-install`, `quickfix-dev-team-link-tbd`, `quickfix-github-org-rename`
+- **Branch:** `quickfix-readme-cookbook-install`, `quickfix-dev-team-link-tbd`, `quickfix-github-org-rename`, `quickfix-remove-tbd-workflows`
 
 ## Orientation
 
@@ -26,6 +26,16 @@ was, in PR #108 (`70d474fa`). They also asked what `tbd`, `references` and `guid
   names the GitHub org.
 - **The dev-team links stay "tbd - coming soon".** The repo is `myagenticteams/agenticdevteam`, which is private, so a
   link from this public repo would be dead for its readers.
+- **`tbd/workflows/` is being retired.** The owner: its files are loose things that belong in their right place, and
+  workflows should go. All 38 pipeline concerns already had a principle or guideline, and the process specs mostly
+  repeated guidelines. Eight of the nine files are deleted. What to do when a spec turns out to be wrong moved into
+  `spec-driven-development` (1.2.0).
+- **The "always apply" and "ask first" labels are dropped.** No guideline records them; the owner approved losing them.
+- **`branching-strategy.md` stays until its guideline exists.** How an agent session uses git had no guideline. It is
+  planned as `implementing/source-control/agent-git-sessions`, in
+  `docs/grow-cookbook/areas/implementing/source-control/area-plan.md`.
+- **Considered and rejected: moving `tbd/workflows/` back to `cookbook/workflows/`.** That is where the engine looked for
+  the concerns file, but the content repeated guidelines. adtoolkit dropped that lookup the same day (`56fcf622`).
 
 ## Findings
 
@@ -46,8 +56,9 @@ was, in PR #108 (`70d474fa`). They also asked what `tbd`, `references` and `guid
 
 - The README and `.claude/CLAUDE.md` still list dev-team's skills, `/install-cookbook` among them. None of the six
   `*-cookbook*` skills the README names is in `myagenticteams/agenticdevteam`.
-- The pipeline concerns do not reach the installed skill (see Findings). The fix is either the file's place here or the
-  path in adtoolkit.
+- `agent-git-sessions` waits for the owner's approval of the area plan; then it is researched, written and reviewed, and
+  `branching-strategy.md` is deleted.
+- `tbd/compliance/` is all that will be left in `tbd/`. Moving it needs the same change in adtoolkit, which reads it by path.
 - `guide/introduction/getting-started.md` is still a TODO stub.
 
 ## Pointers

@@ -1,6 +1,6 @@
 # Agentic Developer Cookbook
 
-A structured cookbook of principles, guidelines, ingredients, recipes, and workflows for AI-assisted multi-platform development. All content is markdown consumed directly by AI agents (Claude Code).
+A structured cookbook of principles, guidelines, ingredients, and recipes for AI-assisted multi-platform development. All content is markdown consumed directly by AI agents (Claude Code).
 
 ## Quick Start
 
@@ -99,10 +99,6 @@ Each guideline has one source, under the use case it belongs to; a guideline tha
 
 *What to verify.* Curated indexes of guideline-derived checks grouped by concern: Security, User Safety, Performance, Best Practices, Access Patterns, Accessibility, Privacy & Data, Platform Compliance, Reliability, Internationalization.
 
-### Workflows (6 files)
-
-*How to work.* Branching, planning, implementation, verification, review.
-
 ## Cookbooks
 
 A **cookbook** (`cookbook.json`) is a self-contained, platform-agnostic project definition. It defines *what* an app is — its structure, resources, and context — as a hierarchical manifest. Generation tools produce native, best-of-class code for any target platform (Swift/SwiftUI, Kotlin, C#/WinUI, etc.).
@@ -180,7 +176,7 @@ guide/
 references/              # external best-practices links, schemas (standard and standard-catalogue among them), examples
 tbd/
   compliance/            # 10 compliance categories (81 checks)
-  workflows/             # 6 workflow specs (plan, implement, verify, review)
+  workflows/             # the branching workflow spec
 README.md                # this file
 .claude/                 # how the repo is worked on
   CLAUDE.md              # project instructions

@@ -8,6 +8,9 @@
 - `must-include-required-sections`: a spec missing its goal, files and interfaces, out-of-scope list or verification check
 - `should-reference-existing-patterns`: a spec inviting a from-scratch design where an existing pattern could be named
 - `must-not-discard-spec`: a spec dropped, or left stale, once coding started
+- `must-return-to-spec-on-major-deviation`: a new dependency, architecture change, scope change or dropped feature that the spec does not have and nobody approved
+- `may-proceed-on-minor-deviation`: a deviation treated as minor that changes what is delivered
+- `must-record-deviations`: code that departs from the spec with no note of it in a commit message or the pull request
 - `should-adopt-the-methodology`: work that skips the spec, plan, tasks, implement, verify stages
 - `should-not-hard-code-tool`: process text naming a specific tool, command set or vendor flow as the method
 - `may-interview-human-first`: for larger features, whether an interview preceded the spec and implementation ran in a fresh session

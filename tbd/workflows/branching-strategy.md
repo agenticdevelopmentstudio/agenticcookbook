@@ -137,7 +137,7 @@ This workflow wraps all other workflow phases — planning (WF-2), implementatio
 
 ## Guideline Cross-Reference
 
-This workflow references the shared [guideline-checklist.md](guideline-checklist.md).
+The guidelines each phase applies:
 
 | Phase | Checklist Items | Notes |
 |-------|----------------|-------|

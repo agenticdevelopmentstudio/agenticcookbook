@@ -18,8 +18,7 @@ tags:
   - pipeline
   - architecture
 depends-on: []
-related:
-  - tbd/workflows/guideline-checklist.md
+related: []
 references: []
 ---
 

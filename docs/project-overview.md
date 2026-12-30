@@ -1,7 +1,7 @@
 # Agentic Developer Cookbook
 
 ## Project Summary
-Structured knowledge base of principles, guidelines, ingredients, recipes, and workflows for AI-assisted multi-platform development. All content is markdown with YAML frontmatter, consumed directly by Claude Code agents.
+Structured knowledge base of principles, guidelines, ingredients, and recipes for AI-assisted multi-platform development. All content is markdown with YAML frontmatter, consumed directly by Claude Code agents.
 
 ## Type & Tech Stack
 - **Type:** Content repository (no runtime, no tool source, no skill and no test of its own)
@@ -34,7 +34,7 @@ Structured knowledge base of principles, guidelines, ingredients, recipes, and w
 ├── references/              # best-practices/, examples/, the JSON schemas
 ├── tbd/
 │   ├── compliance/          # 10 categories (security, accessibility, etc.), artifact-formatting/
-│   └── workflows/           # workflow specs
+│   └── workflows/           # the branching workflow spec
 ├── docs/                    # feedback/, grow-cookbook/, guides/, project/, research/, sessions/, superpowers/
 ├── .pre-commit-hooks.yaml   # two hooks: cookbook-project check, cookbook-project lint --no-llm
 └── README.md
