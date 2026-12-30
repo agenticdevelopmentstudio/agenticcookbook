@@ -4,22 +4,41 @@ A structured cookbook of principles, guidelines, ingredients, recipes, and workf
 
 ## Quick Start
 
-### 1. Clone the cookbook
+The cookbook is installed by the `cookbook` command, which comes from [adtoolkit](https://github.com/agenticdevelopmentstudio/adtoolkit). This repo has no installer of its own.
+
+### 1. Install the tools
 
 ```bash
-cd ~/projects
-git clone git@github.com:agenticdevelopmentstudio/agenticcookbook.git
+git clone git@github.com:agenticdevelopmentstudio/adtoolkit.git
+cd adtoolkit
+./install
 ```
 
-### 2. Install in your project
+This installs the `cookbook` and `cookbook-project` commands and the authoring skills. If adtoolkit is already installed, skip this step.
 
-From your project directory, run the onboarding wizard (requires the [dev-team plugin](https://github.com/agenticdevelopercookbook/dev-team)):
+### 2. Install the cookbook
 
+```bash
+cookbook install
 ```
-/install-cookbook
+
+With no argument, this clones this repo into the store at `~/.adtoolkit/cookbook/data/adc` and installs its skills globally, so they are available in every project. You don't need to clone this repo yourself unless you want to work on it.
+
+### 3. Check it
+
+```bash
+cookbook list      # the version, and whether its skills are installed
+cookbook status    # exit 0 when every installed item is OK
 ```
 
-This installs `cookbook.md` into your project's `.claude/rules/`, updates your CLAUDE.md, and offers recommended plugins. Everyone gets the full cookbook — no tiers, no partial installs.
+`cookbook list` should not say `skills not installed`. If it does, the repo has been cloned but its skills have not been installed: run `cookbook install`.
+
+### Update or uninstall
+
+```bash
+cookbook update adc       # pull the latest main and rebuild the skills if it moved
+cookbook uninstall adc    # remove the skills, and the clone if nothing depends on it
+```
 
 ## What "Trusted" Means
 
