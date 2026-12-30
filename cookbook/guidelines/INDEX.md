@@ -6,7 +6,7 @@ version: 2.8.0
 status: accepted
 language: en
 created: 2026-03-27
-modified: '2026-12-13'
+modified: '2026-12-30'
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
@@ -27,7 +27,7 @@ Guidelines are organized by **use case** — the phase of work where they apply.
 | Use Case | Guidelines | When to use |
 |----------|-----------|-------------|
 | [Planning](#planning-42-guidelines) | 42 | Architecture, data modeling, choosing patterns |
-| [Implementing](#implementing-182-guidelines) | 182 | Writing new code |
+| [Implementing](#implementing-183-guidelines) | 183 | Writing new code |
 | [Testing](#testing-19-guidelines) | 19 | Writing and structuring tests |
 | [Reviewing](#reviewing-11-guidelines) | 11 | Checking code quality, security, accessibility |
 | [Shipping](#shipping-10-guidelines) | 10 | Pre-commit, pre-PR, packaging |
@@ -36,7 +36,7 @@ Guidelines are organized by **use case** — the phase of work where they apply.
 | [Storytelling](#storytelling-6-guidelines) | 6 | Telling a project's story: positioning, explanation, narrative, grounded in the record |
 | [Brainstorming](#brainstorming-4-guidelines) | 4 | Framing a problem, generating ideas and converging, without anchoring |
 
-296 guidelines.
+297 guidelines.
 
 ---
 
@@ -103,7 +103,7 @@ Guidelines are organized by **use case** — the phase of work where they apply.
 
 ---
 
-### Implementing (182 guidelines)
+### Implementing (183 guidelines)
 
 
 **accessibility**
@@ -273,6 +273,9 @@ Guidelines are organized by **use case** — the phase of work where they apply.
 - [Performance: Speed and Token Efficiency](implementing/skills-and-agents/performance/)
 - [Rule Structure Reference](implementing/skills-and-agents/rule-structure-reference/)
 - [Skill Structure Reference](implementing/skills-and-agents/skill-structure-reference/)
+
+**source-control**
+- [Agent Git Sessions](implementing/source-control/agent-git-sessions/)
 
 **testing**
 - [Property-Based Testing](implementing/testing/property-based-testing/)

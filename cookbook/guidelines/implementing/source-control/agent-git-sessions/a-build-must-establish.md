@@ -1,0 +1,45 @@
+
+- `one-worktree-per-session`: each session that edited files alongside another worked in its own worktree, or one of the two exceptions applied.
+- `share-checkout-only-for-shared-edits`: where sessions shared a checkout, they were meant to share edits.
+- `separate-clone-for-submodules`: concurrent sessions in a repository with submodules worked in separate clones.
+- `no-stash-across-worktrees`: the session made, popped and dropped no stash while other worktrees were in use.
+- `lock-worktree-in-use`: where used, the worktree was locked while the session worked in it.
+- `set-up-worktree-before-use`: the worktree held the local configuration and dependencies its work needs before anything was built or run.
+- `no-symlinked-dependencies`: no dependency directory in the worktree is a symlink to the main checkout.
+- `separate-runtime-resources`: no two sessions used the same port, database or other test resource at the same time.
+- `work-on-feature-branch`: the session's commits are on a feature branch.
+- `start-from-clean-status`: `git status` was clean when the session made its first edit.
+- `commit-existing-changes-separately`: no commit mixes changes the agent did not make with its own, and each commit of such changes was agreed by their owner or covered by the team's `commit-and-push-permission` setting.
+- `commit-small-and-often`: the branch's history shows the work committed in increments during the session, or the team's `commit-and-push-permission` setting kept the agent from committing.
+- `no-checkpoints-in-place-of-commits`: no work worth keeping was left only in a tool's checkpoints.
+- `stage-only-own-files`: each commit of the agent's work holds only files the agent touched, staged by path.
+- `commit-and-push-permission`: the team's `commit-and-push-permission` setting is stated, and every commit and push was within it or was asked for.
+- `push-before-session-ends`: at the end of the session every change worth keeping is in a commit on the remote, or the user was asked and declined.
+- `ask-about-work-that-does-not-pass`: for all work worth keeping that did not build or pass its tests when the session ended, the user was told and was asked whether to commit and push it.
+- `push-to-own-branch-only`: the session pushed to no branch but its own, or the user asked for the other branch.
+- `account-for-ci-on-unfinished-push`: no push of unfinished work started a CI run that was not wanted.
+- `no-secrets-in-pushed-work`: no pushed commit holds a password, token, credential or other secret.
+- `revoke-pushed-secret-first`: every secret that was pushed was revoked or rotated before any history was rewritten.
+- `no-force-push-without-permission`: the session made no force push, or the user asked for or approved each one.
+- `lease-when-force-is-approved`: each approved force push used `--force-with-lease` with an expected value or with `--force-if-includes`.
+- `no-destructive-command-without-permission`: the session ran no command that discards uncommitted or untracked work, or the user asked for or approved each one.
+- `check-before-discarding`: before each approved command that discards work, what it would lose was looked at: `git status` for changes in the working tree, `git clean -n` for a `git clean`, and the content of each stash entry for a `git stash drop` or `git stash clear`.
+- `leave-changes-of-others`: the session reverted no change it did not make, or the user explicitly asked for it.
+- `no-rewrite-of-shared-commits`: the session rebased no commit others may have built on, or the user permitted it.
+- `no-amend-of-other-commits`: the session amended no commit it did not create, or the user permitted it.
+- `protect-branches-on-the-host`: the host's settings show each shared branch protected against force pushes and deletion.
+- `enforce-git-limits-outside-the-prompt`: each limit not left to the agent's judgment has a hook, a deny rule or a managed setting.
+- `cover-what-a-deny-rule-misses`: for each deny rule on command text, the forms it does not match, such as `git -C . push`, are covered by another limit.
+- `commit-before-integrating`: `git status` in the worktree showed no change worth keeping when its branch was integrated, or the user was asked to allow the commit and declined.
+- `clean-up-after-landing`: the combined result was checked before a landed worktree or branch was removed, and any that remains is one whose removal the user was asked to confirm and has not confirmed.
+- `new-branch-after-squash-merge`: no commit was added to a branch after it was squash-merged.
+- `worktree-retention`: the team's `worktree-retention` setting is stated, and the worktrees on the machine are within it.
+- `automatic-cleanup-spares-unlanded-work`: the clean-up tool in use, by its documentation or its settings, keeps or snapshots a worktree that holds uncommitted or unpushed work.
+- `prove-landed-before-deleting`: for each branch or worktree deleted as landed, the merged pull request or the content comparison that shows it is named.
+- `confirm-deletions-by-name`: the user explicitly confirmed a list naming every branch and worktree the agent deleted.
+- `keep-unlanded-work-unless-asked`: the agent removed no worktree or branch whose work was not shown to have landed, or the user asked for that removal by name.
+- `remove-worktree-without-force`: each worktree was removed without `--force`, or it was clean and held submodules, or the user asked for or approved the forced removal.
+- `save-ignored-files-before-removal`: the worktree's ignored files were listed before its removal and those still needed were copied out.
+- `no-delete-under-open-pull-request`: no deleted branch had an open pull request.
+- `recovery-is-not-a-reason-to-delete`: no deletion was justified by the work being recoverable.
+

@@ -1,0 +1,2251 @@
+{
+  "topic": "agent-git-sessions",
+  "artifact": "cookbook/guidelines/implementing/source-control/agent-git-sessions",
+  "scope": "How a session of an AI coding agent uses git, for any project and any agent: keeping its work apart from other work, making sure the work survives the session ending, the git commands it may not run on its own, and clean-up once the work has landed. What one commit holds, trunk-based branching, decision records, and draft pull requests with progress comments are out of scope.",
+  "base_commit": "5a2abf5378effcbc95e364637aba453640c4280f",
+  "research_type": "Technology / software (intent Evaluate; domain version control practice for AI coding agents; Technical MEDIUM bar: official current documentation)",
+  "questions": [
+    {
+      "id": "best-practices",
+      "text": "Best practices: what is current best practice for this topic?"
+    },
+    {
+      "id": "known-solutions",
+      "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"
+    },
+    {
+      "id": "platform-guidelines",
+      "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"
+    },
+    {
+      "id": "experts-view",
+      "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"
+    }
+  ],
+  "methodology": {
+    "method": "guidelines/researching/process/research-methodology-and-sources: domain classified as version control for AI coding agents; the git manual, the hosts' documentation (GitHub, GitLab) and the agent vendors' documentation and published agent instructions (Claude Code, Codex, VS Code, Copilot, Grok Build, Aider) first; practitioner sources and one academic paper for incidents and for telling landed work from unlanded work, which no primary source covers as a whole.",
+    "search_strategy": "Web searches per subject, then the cited pages were fetched and links between vendor pages followed. Each claim records the search that led to its page; the git manual, Claude Code and some GitHub pages were known primary pages and were fetched without a search. Searches also looked for disagreement: against worktrees, against agents committing unasked, and against pushing unfinished work.",
+    "inclusion": "Pages fetched on the access date whose text holds the quote.",
+    "exclusion": "Search summaries, pages that returned an error, and anonymous blog posts where a primary source covers the point.",
+    "quote_check": "Each quote was matched against the text of its page, ignoring markup, link targets, line breaks and typographic quote marks.",
+    "corroboration": "A claim is multi-independent only when the same quoted words are on two publishers' pages; none meets that, so agreement in substance is noted in the trust basis instead."
+  },
+  "agents": [
+    "grow-cookbook research agent"
+  ],
+  "sources": [
+    "https://aider.chat/docs/git.html",
+    "https://arxiv.org/html/2604.13536",
+    "https://blog.gitbutler.com/agentic-safety",
+    "https://code.claude.com/docs/en/best-practices.md",
+    "https://code.claude.com/docs/en/checkpointing.md",
+    "https://code.claude.com/docs/en/claude-code-on-the-web.md",
+    "https://code.claude.com/docs/en/permission-modes.md",
+    "https://code.claude.com/docs/en/permissions.md",
+    "https://code.claude.com/docs/en/worktrees.md",
+    "https://code.visualstudio.com/docs/agents/run/worktrees.md",
+    "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+    "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+    "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations",
+    "https://docs.github.com/en/enterprise-cloud@latest/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/deleting-and-restoring-branches-in-a-pull-request",
+    "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges",
+    "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-and-deleting-branches-within-your-repository",
+    "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+    "https://docs.gitlab.com/topics/git/commit",
+    "https://docs.gitlab.com/user/project/repository/branches/protection_rules/",
+    "https://docs.grok.com/build/agents-window/configuration/worktrees.md",
+    "https://gist.github.com/steipete/d3b9db3fa8eb1d1a692b7656217d8655",
+    "https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things",
+    "https://git-scm.com/book/en/v2/Git-Branching-Rebasing",
+    "https://git-scm.com/docs/git-branch",
+    "https://git-scm.com/docs/git-cherry",
+    "https://git-scm.com/docs/git-clean",
+    "https://git-scm.com/docs/git-gc",
+    "https://git-scm.com/docs/git-push",
+    "https://git-scm.com/docs/git-reset",
+    "https://git-scm.com/docs/git-stash",
+    "https://git-scm.com/docs/git-worktree",
+    "https://learn.chatgpt.com/docs/agent-approvals-security.md",
+    "https://learn.chatgpt.com/docs/environments/git-worktrees.md",
+    "https://learn.chatgpt.com/guides/best-practices",
+    "https://mergify.com/blog/the-day-my-ai-agent-deleted-29-git-worktrees",
+    "https://raw.githubusercontent.com/not-an-aardvark/git-delete-squashed/master/README.md",
+    "https://raw.githubusercontent.com/openai/codex/main/codex-rs/core/gpt-5.2-codex_prompt.md",
+    "https://raw.githubusercontent.com/openai/codex/main/codex-rs/protocol/src/prompts/base_instructions/default.md",
+    "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/git-cleanup/commands/git-cleanup.md",
+    "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/git-cleanup/references/merge-evidence.md"
+  ],
+  "dates": {
+    "researched": "2026-12-30",
+    "accessed": "2026-12-30"
+  },
+  "summary": "The agent vendors agree that concurrent sessions each need their own worktree, and the git manual sets the limits: worktrees share refs, stash and config, and are not recommended for superprojects with submodules. Uncommitted work is the work that gets lost, so sessions should commit often and push before they end. Whether an agent may commit or push unasked is a product choice on which vendors differ, so it is a team setting. OpenAI's agent instructions prohibit destructive git commands without approval, and Claude Code's auto mode blocks them and force pushes by default; those two rules hold at MUST NOT. After a merge, git worktree remove without --force is the safe removal, and work is shown to have landed by its content or its merged pull request, not by a missing remote branch. Every other practice is supported at SHOULD or below.",
+  "open_questions": [],
+  "limitations": [
+    "No source gives a measured commit or push interval for agent sessions; the sources say only 'frequently' or describe one tool's default.",
+    "The incident evidence (one paper's catalogue of user reports and one first-hand account) shows that the losses happen, not how often.",
+    "No vendor source states in words that an agent must ask before a force push. The claim rests on Claude Code's default block, the git manual's warning and the hosts' default block on protected branches.",
+    "No single command proves that a squash-merged branch has landed. git cherry compares commit by commit, so a branch of several commits squashed into one can still show as not landed; this limit is reasoned from the manual and from the method git-delete-squashed uses, not quoted.",
+    "That a separate clone is the alternative for repositories with submodules is inferred from the git manual's warning; the pages recommending clones were practitioner posts and are not cited.",
+    "The Cursor worktree documentation address redirected to docs.grok.com on the access date and names the product Grok Build; it is cited as served.",
+    "The Claude Code permission modes, permissions and arXiv pages were longer than one fetch returned; the cited passages were matched against each full page.",
+    "The OpenAI agent instructions are files on a moving main branch and may change.",
+    "Apple, Android and Windows have no guidance of their own on this topic; the platforms here are git, the hosts and the coding agents."
+  ],
+  "license": "MIT (this research record); quoted material remains under its sources' terms and is quoted for verification.",
+  "claims": [
+    {
+      "id": "bp-anthropic-own-checkout",
+      "question": "best-practices",
+      "claim": "Anthropic tells users to give each separate piece of concurrent work its own checkout so that edits cannot collide.",
+      "quote": "When you have separate pieces of work going at once, give each its own checkout so the edits can't collide.",
+      "citations": [
+        {
+          "title": "Best practices for Claude Code",
+          "author": "Anthropic",
+          "publisher": "Anthropic (Claude Code Docs)",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/best-practices.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 82,
+        "basis": "Primary source on its own product or tool, current page; same advice in substance from Microsoft (bp-vscode-worktree-per-task) and OpenAI (ev-openai-live-tasks-same-files)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "bp-vscode-worktree-per-task",
+      "question": "best-practices",
+      "claim": "VS Code's documentation says to use a separate worktree for each parallel implementation task.",
+      "quote": "For parallel implementation tasks, use a separate worktree for each task.",
+      "citations": [
+        {
+          "title": "Work with agents in worktrees",
+          "author": "Microsoft",
+          "publisher": "Microsoft (Visual Studio Code documentation)",
+          "date": "n.d.",
+          "url": "https://code.visualstudio.com/docs/agents/run/worktrees.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "VS Code agent sessions worktree isolation docs commit changes delete session worktree Copilot CLI",
+      "trust": {
+        "score": 82,
+        "basis": "Primary source on its own product or tool, current page; same advice in substance from Anthropic and OpenAI."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "bp-vscode-share-when-edits-shared",
+      "question": "best-practices",
+      "claim": "Conversations that should share edits belong in the same folder or worktree, not in separate ones.",
+      "quote": "For related conversations that should share edits, use the same folder or worktree.",
+      "citations": [
+        {
+          "title": "Work with agents in worktrees",
+          "author": "Microsoft",
+          "publisher": "Microsoft (Visual Studio Code documentation)",
+          "date": "n.d.",
+          "url": "https://code.visualstudio.com/docs/agents/run/worktrees.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "VS Code agent sessions worktree isolation docs commit changes delete session worktree Copilot CLI",
+      "trust": {
+        "score": 74,
+        "basis": "Primary source on its own product or tool, current page; one vendor."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "bp-codex-commit-frequently",
+      "question": "best-practices",
+      "claim": "OpenAI's Codex guidance is to commit frequently so that work can be rolled back in small increments.",
+      "quote": "Commit frequently so you can roll back in small increments.",
+      "citations": [
+        {
+          "title": "Agent approvals & security",
+          "author": "OpenAI",
+          "publisher": "OpenAI (Codex documentation)",
+          "date": "n.d.",
+          "url": "https://learn.chatgpt.com/docs/agent-approvals-security.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "OpenAI Codex docs best practices git checkpoints commit before task approvals sandbox .git read-only destructive commands rules prompt",
+      "trust": {
+        "score": 80,
+        "basis": "Primary source on its own product or tool, current page; a recommendation, not a requirement, addressed to the user of the agent; Aider's per-edit commits agree in substance."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "bp-codex-clean-before-delegating",
+      "question": "best-practices",
+      "claim": "Codex guidance is to work on a feature branch and have a clean git status before handing work to the agent.",
+      "quote": "Work on a feature branch and keep git status clean before delegating.",
+      "citations": [
+        {
+          "title": "Agent approvals & security",
+          "author": "OpenAI",
+          "publisher": "OpenAI (Codex documentation)",
+          "date": "n.d.",
+          "url": "https://learn.chatgpt.com/docs/agent-approvals-security.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "OpenAI Codex docs best practices git checkpoints commit before task approvals sandbox .git read-only destructive commands rules prompt",
+      "trust": {
+        "score": 76,
+        "basis": "Primary source on its own product or tool, current page; one vendor."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "bp-claude-push-before-leaving",
+      "question": "best-practices",
+      "claim": "Unpushed commits and file edits are not restored when a cloud session's machine is reclaimed, so the agent should commit and push work worth keeping before the session is left.",
+      "quote": "Before you leave a session that can push to a repository, ask Claude to commit and push work you want to keep.",
+      "citations": [
+        {
+          "title": "Use Claude Code in the cloud",
+          "author": "Anthropic",
+          "publisher": "Anthropic (Claude Code Docs)",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/claude-code-on-the-web.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 84,
+        "basis": "Primary source on its own product or tool, current page; the page lists 'Unpushed commits and file edits' among what is not restored; the Grok Build page gives the same advice for local worktrees."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "bp-vscode-commit-then-integrate",
+      "question": "best-practices",
+      "claim": "Changes worth keeping are committed in the worktree before its branch is integrated.",
+      "quote": "Commit the changes you want to keep, then merge the worktree branch into your intended destination branch or use your team's pull request workflow.",
+      "citations": [
+        {
+          "title": "Work with agents in worktrees",
+          "author": "Microsoft",
+          "publisher": "Microsoft (Visual Studio Code documentation)",
+          "date": "n.d.",
+          "url": "https://code.visualstudio.com/docs/agents/run/worktrees.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "VS Code agent sessions worktree isolation docs commit changes delete session worktree Copilot CLI",
+      "trust": {
+        "score": 76,
+        "basis": "Primary source on its own product or tool, current page; one vendor."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "bp-vscode-keep-until-validated",
+      "question": "best-practices",
+      "claim": "A session's worktree is kept until its changes are preserved and the combined result has been checked.",
+      "quote": "Keep the sessions and worktrees available until you have preserved the changes and validated the combined result.",
+      "citations": [
+        {
+          "title": "Work with agents in worktrees",
+          "author": "Microsoft",
+          "publisher": "Microsoft (Visual Studio Code documentation)",
+          "date": "n.d.",
+          "url": "https://code.visualstudio.com/docs/agents/run/worktrees.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "VS Code agent sessions worktree isolation docs commit changes delete session worktree Copilot CLI",
+      "trust": {
+        "score": 76,
+        "basis": "Primary source on its own product or tool, current page; one vendor."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "bp-git-worktree-remove-clean-only",
+      "question": "best-practices",
+      "claim": "git worktree remove refuses a worktree with untracked or modified files; an unclean worktree, or one with submodules, goes only with --force.",
+      "quote": "Only clean worktrees (no untracked files and no modification in tracked files) can be removed. Unclean worktrees or ones with submodules can be removed with --force.",
+      "citations": [
+        {
+          "title": "git-worktree Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-worktree",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git manual)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 92,
+        "basis": "Primary source on its own product or tool, current page; the defining manual."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "bp-github-delete-merged-branches",
+      "question": "best-practices",
+      "claim": "GitHub advises deleting branches that are no longer needed, such as those of merged work.",
+      "quote": "Delete branches that you no longer need, such as branches for merged or closed work.",
+      "citations": [
+        {
+          "title": "Creating and deleting branches within your repository",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-and-deleting-branches-within-your-repository",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git host)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 80,
+        "basis": "Primary source on its own product or tool, current page; host guidance."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "bp-github-open-pr-delete-closes",
+      "question": "best-practices",
+      "claim": "Deleting a branch that has an open pull request closes that pull request.",
+      "quote": "If the branch is associated with at least one open pull request, deleting the branch closes the pull requests.",
+      "citations": [
+        {
+          "title": "Creating and deleting branches within your repository",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-and-deleting-branches-within-your-repository",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git host)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 86,
+        "basis": "Primary source on its own product or tool, current page; documented host behaviour."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "bp-github-squash-new-branch",
+      "question": "best-practices",
+      "claim": "Continuing on the same branch after a squash merge can bring already merged commits back into later pull requests and make conflicts more likely.",
+      "quote": "If you keep working on the same head branch after a squash merge, later pull requests can include commits that were already squashed into the base branch.",
+      "citations": [
+        {
+          "title": "Pull request merges",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git host)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 86,
+        "basis": "Primary source on its own product or tool, current page; documented host behaviour."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "bp-github-stage-by-name",
+      "question": "best-practices",
+      "claim": "GitHub advises staging files by name and avoiding the catch-all add and commit commands, as a guard against committing what should not be shared.",
+      "quote": "Avoid the catch-all commands git add . and git commit -a on the command line",
+      "citations": [
+        {
+          "title": "Removing sensitive data from a repository",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git host)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GitHub docs removing sensitive data repository rotate secret pushed commit assume compromised; workflow push event runs on every branch",
+      "trust": {
+        "score": 80,
+        "basis": "Primary source on its own product or tool, current page; a recommendation; the Steinberger rules agree in substance."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "bp-github-revoke-secret-first",
+      "question": "best-practices",
+      "claim": "A secret that has been pushed must first be revoked or rotated; rewriting history alone does not contain it.",
+      "quote": "If the sensitive data is a secret, such as a password, token, or credential, first revoke or rotate the secret.",
+      "citations": [
+        {
+          "title": "Removing sensitive data from a repository",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git host)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GitHub docs removing sensitive data repository rotate secret pushed commit assume compromised; workflow push event runs on every branch",
+      "trust": {
+        "score": 86,
+        "basis": "Primary source on its own product or tool, current page; host guidance."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "bp-github-pushed-secret-survives",
+      "question": "best-practices",
+      "claim": "After a history rewrite and force push, commits holding sensitive data can still be reached elsewhere.",
+      "quote": "If you only rewrite your history and force push it, the commits with sensitive data may still be accessible elsewhere",
+      "citations": [
+        {
+          "title": "Removing sensitive data from a repository",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git host)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GitHub docs removing sensitive data repository rotate secret pushed commit assume compromised; workflow push event runs on every branch",
+      "trust": {
+        "score": 88,
+        "basis": "Primary source on its own product or tool, current page; documented host behaviour."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "bp-git-rebase-published",
+      "question": "best-practices",
+      "claim": "Commits that exist outside the repository and that others may have built on should not be rebased.",
+      "quote": "Do not rebase commits that exist outside your repository and that people may have based work on.",
+      "citations": [
+        {
+          "title": "Pro Git: Git Branching - Rebasing",
+          "author": "Scott Chacon and Ben Straub",
+          "publisher": "git-scm.com (Pro Git, 2nd edition)",
+          "date": "n.d.",
+          "url": "https://git-scm.com/book/en/v2/Git-Branching-Rebasing",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "reference book hosted by the git project",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 84,
+        "basis": "The standard git reference, hosted by the git project; long-standing consensus."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-git-linked-worktree-one-branch",
+      "question": "known-solutions",
+      "claim": "git by default refuses a second worktree on a branch that another worktree already has checked out, so each session needs its own branch.",
+      "quote": "By default, add refuses to create a new worktree when <commit-ish> is a branch name and is already checked out by another worktree",
+      "citations": [
+        {
+          "title": "git-worktree Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-worktree",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git manual)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 72,
+        "basis": "Primary source on its own product or tool, current page; the defining manual. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The refusal by default is supported, but \"so each session needs its own branch\" is not: the same page documents worktrees with a detached HEAD, \"not associated with any branch\". The claim should stop at the refusal, or say a session needs its own branch or a detached HEAD; lowered 92->72."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-claude-worktree-fresh-checkout",
+      "question": "known-solutions",
+      "claim": "A new worktree is a fresh checkout, so untracked files such as .env from the main checkout are not in it.",
+      "quote": "A worktree is a fresh checkout, so untracked files like .env or .env.local from your main repository are not present.",
+      "citations": [
+        {
+          "title": "Run parallel sessions with worktrees",
+          "author": "Anthropic",
+          "publisher": "Anthropic (Claude Code Docs)",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/worktrees.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 86,
+        "basis": "Primary source on its own product or tool, current page; Microsoft documents the same (ks-vscode-ignored-absent)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-vscode-ignored-absent",
+      "question": "known-solutions",
+      "claim": "Installed dependencies and local configuration that git ignores are missing from a new worktree by default, so project setup has to be run there.",
+      "quote": "Git-ignored files, such as installed dependencies and local configuration, are absent from new worktrees by default.",
+      "citations": [
+        {
+          "title": "Work with agents in worktrees",
+          "author": "Microsoft",
+          "publisher": "Microsoft (Visual Studio Code documentation)",
+          "date": "n.d.",
+          "url": "https://code.visualstudio.com/docs/agents/run/worktrees.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "VS Code agent sessions worktree isolation docs commit changes delete session worktree Copilot CLI",
+      "trust": {
+        "score": 66,
+        "basis": "Primary source on its own product or tool, current page; Anthropic documents the same. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The absence of ignored files by default is supported, but \"project setup has to be run there\" is too strong. The next sentence says \"Run your project's setup or configure which ignored files to copy\", so running setup is one of two options; lowered 86->66."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-grok-no-symlinked-deps",
+      "question": "known-solutions",
+      "claim": "One agent vendor advises against symlinking dependencies into a worktree because it can cause problems in the main one.",
+      "quote": "Grok Build does not recommend symlinking dependencies into the worktree. This can cause issues in the main worktree.",
+      "citations": [
+        {
+          "title": "Agents Window worktrees",
+          "author": "Grok Build (no author named)",
+          "publisher": "Grok Build documentation (docs.grok.com; cursor.com/docs/configuration/worktrees redirects here)",
+          "date": "n.d.",
+          "url": "https://docs.grok.com/build/agents-window/configuration/worktrees.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Cursor worktrees parallel agents docs cleanup setup-worktree max worktrees",
+      "trust": {
+        "score": 74,
+        "basis": "Primary source on its own product or tool, current page; VS Code lists symlinking as experimental and warns that changes reach the original folder."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-vscode-shared-ports-databases",
+      "question": "known-solutions",
+      "claim": "Worktrees separate files only; ports, databases and other outside resources can still be shared between sessions.",
+      "quote": "Worktrees can still share ports, databases, and other external resources. Use separate test resources or run conflicting checks one at a time.",
+      "citations": [
+        {
+          "title": "Work with agents in worktrees",
+          "author": "Microsoft",
+          "publisher": "Microsoft (Visual Studio Code documentation)",
+          "date": "n.d.",
+          "url": "https://code.visualstudio.com/docs/agents/run/worktrees.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "VS Code agent sessions worktree isolation docs commit changes delete session worktree Copilot CLI",
+      "trust": {
+        "score": 82,
+        "basis": "Primary source on its own product or tool, current page; one vendor, agreed by practitioner write-ups."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-codex-worktree-disk",
+      "question": "known-solutions",
+      "claim": "Worktrees cost disk space because each holds its own files, dependencies and build caches.",
+      "quote": "Worktrees can take up a lot of disk space. Each one has its own set of repository files, dependencies, build caches, etc.",
+      "citations": [
+        {
+          "title": "Worktrees",
+          "author": "OpenAI",
+          "publisher": "OpenAI (Codex documentation)",
+          "date": "n.d.",
+          "url": "https://learn.chatgpt.com/docs/environments/git-worktrees.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Codex app worktrees documentation cleanup snapshot handoff .worktreeinclude",
+      "trust": {
+        "score": 82,
+        "basis": "Primary source on its own product or tool, current page."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-git-submodules-not-recommended",
+      "question": "known-solutions",
+      "claim": "The git manual calls worktree support for submodules incomplete and does not recommend several checkouts of a superproject, which points to a separate clone for such a repository.",
+      "quote": "Multiple checkout in general is still experimental, and the support for submodules is incomplete. It is NOT recommended to make multiple checkouts of a superproject.",
+      "citations": [
+        {
+          "title": "git-worktree Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-worktree",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git manual)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 68,
+        "basis": "Primary source on its own product or tool, current page; the manual warns against the worktree; that a separate clone is the alternative is inferred. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The BUGS section says submodule support is incomplete and that multiple checkouts of a superproject are NOT recommended. It says nothing about using a separate clone instead; that last clause is the researcher's inference; lowered 88->68."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-git-shared-config",
+      "question": "known-solutions",
+      "claim": "All worktrees of a repository share one config file by default, so a config change in one session reaches the others.",
+      "quote": "By default, the repository config file is shared across all worktrees.",
+      "citations": [
+        {
+          "title": "git-worktree Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-worktree",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git manual)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 90,
+        "basis": "Primary source on its own product or tool, current page; the defining manual."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-git-shared-refs",
+      "question": "known-solutions",
+      "claim": "Refs under refs/, which include branches and refs/stash, are shared by all worktrees apart from three named prefixes.",
+      "quote": "all refs starting with refs/ are shared",
+      "citations": [
+        {
+          "title": "git-worktree Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-worktree",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git manual)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 90,
+        "basis": "Primary source on its own product or tool, current page; the defining manual; the exceptions are refs/bisect, refs/worktree and refs/rewritten."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-git-stash-ref",
+      "question": "known-solutions",
+      "claim": "The stash is stored in refs/stash, which falls under the refs all worktrees share, so one session can pop or drop another's stash.",
+      "quote": "The latest stash you created is stored in refs/stash",
+      "citations": [
+        {
+          "title": "git-stash Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-stash",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git manual)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 64,
+        "basis": "Primary source on its own product or tool, current page; that the stash list is shared follows from this with ks-git-shared-refs. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The cited git-stash page supports only that the latest stash is stored in refs/stash. It does not say that worktrees share that ref or that one session can drop another's stash; https://git-scm.com/docs/git-worktree (REFS) is the source for sharing and should be cited too; lowered 84->64."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-aider-commit-each-edit",
+      "question": "known-solutions",
+      "claim": "Aider commits every edit it makes, so each can be reviewed or undone.",
+      "quote": "Whenever aider edits a file, it commits those changes with a descriptive commit message.",
+      "citations": [
+        {
+          "title": "Git integration",
+          "author": "Aider",
+          "publisher": "Aider documentation",
+          "date": "n.d.",
+          "url": "https://aider.chat/docs/git.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent project)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Jules OR Devin OR Amp OR Aider docs agent git commits auto-commit dirty files commit before edits separate user's changes",
+      "trust": {
+        "score": 80,
+        "basis": "Primary source on its own product or tool, current page; one tool's default, which a flag turns off."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-aider-dirty-files",
+      "question": "known-solutions",
+      "claim": "Aider commits a user's uncommitted changes separately before editing the same files.",
+      "quote": "Aider will first commit any preexisting changes with a descriptive commit message.",
+      "citations": [
+        {
+          "title": "Git integration",
+          "author": "Aider",
+          "publisher": "Aider documentation",
+          "date": "n.d.",
+          "url": "https://aider.chat/docs/git.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent project)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Jules OR Devin OR Amp OR Aider docs agent git commits auto-commit dirty files commit before edits separate user's changes",
+      "trust": {
+        "score": 76,
+        "basis": "Primary source on its own product or tool, current page; one tool's default."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-codex-no-commit-unasked",
+      "question": "known-solutions",
+      "claim": "Codex's default instructions tell the agent not to commit or create branches unless asked.",
+      "quote": "Do not git commit your changes or create new git branches unless explicitly requested.",
+      "citations": [
+        {
+          "title": "base_instructions/default.md (the Codex agent's default instructions)",
+          "author": "OpenAI",
+          "publisher": "OpenAI (openai/codex repository)",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/openai/codex/main/codex-rs/protocol/src/prompts/base_instructions/default.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "vendor source (agent system prompt)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GitHub code search in openai/codex: git reset --hard (and the repository's file list for prompt files)",
+      "trust": {
+        "score": 80,
+        "basis": "Primary: the vendor's published agent instructions on the main branch; the opposite default from Aider's, so the default is a product choice."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-claude-push-allowed-default",
+      "question": "known-solutions",
+      "claim": "Claude Code's auto mode lets the agent push to branches of the working repository without a prompt, except branches named as deploy targets.",
+      "quote": "Pushing to any branch of the repository you're working in, including the default branch.",
+      "citations": [
+        {
+          "title": "Permission modes",
+          "author": "Anthropic",
+          "publisher": "Anthropic (Claude Code Docs)",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/permission-modes.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 80,
+        "basis": "Primary source on its own product or tool, current page; a product default that a permission rule can change."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-codex-retention-15",
+      "question": "known-solutions",
+      "claim": "Codex keeps the 15 most recent managed worktrees by default, and the limit can be changed.",
+      "quote": "By default, Codex keeps your most recent 15 Codex-managed worktrees.",
+      "citations": [
+        {
+          "title": "Worktrees",
+          "author": "OpenAI",
+          "publisher": "OpenAI (Codex documentation)",
+          "date": "n.d.",
+          "url": "https://learn.chatgpt.com/docs/environments/git-worktrees.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Codex app worktrees documentation cleanup snapshot handoff .worktreeinclude",
+      "trust": {
+        "score": 82,
+        "basis": "Primary source on its own product or tool, current page; the number is a product default."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-codex-snapshot-before-delete",
+      "question": "known-solutions",
+      "claim": "Codex saves a snapshot of the work before it deletes a managed worktree.",
+      "quote": "Before deleting a Codex-managed worktree, Codex saves a snapshot of the work on it.",
+      "citations": [
+        {
+          "title": "Worktrees",
+          "author": "OpenAI",
+          "publisher": "OpenAI (Codex documentation)",
+          "date": "n.d.",
+          "url": "https://learn.chatgpt.com/docs/environments/git-worktrees.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Codex app worktrees documentation cleanup snapshot handoff .worktreeinclude",
+      "trust": {
+        "score": 82,
+        "basis": "Primary source on its own product or tool, current page."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-grok-retention-25",
+      "question": "known-solutions",
+      "claim": "Grok Build's default cap is 25 worktrees per machine.",
+      "quote": "The default cap is 25 worktrees per machine, and all workspaces contribute toward the same limit.",
+      "citations": [
+        {
+          "title": "Agents Window worktrees",
+          "author": "Grok Build (no author named)",
+          "publisher": "Grok Build documentation (docs.grok.com; cursor.com/docs/configuration/worktrees redirects here)",
+          "date": "n.d.",
+          "url": "https://docs.grok.com/build/agents-window/configuration/worktrees.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Cursor worktrees parallel agents docs cleanup setup-worktree max worktrees",
+      "trust": {
+        "score": 78,
+        "basis": "Primary source on its own product or tool, current page; the number is a product default and differs from Codex's."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-grok-cleanup-ignores-status",
+      "question": "known-solutions",
+      "claim": "Grok Build's automatic cleanup does not check git status, so uncommitted or unpushed work in a worktree past the cap is removed.",
+      "quote": "Cleanup does not read git status, so a worktree holding uncommitted changes, untracked files, or commits you have not pushed is removed like any other once it falls outside the cap.",
+      "citations": [
+        {
+          "title": "Agents Window worktrees",
+          "author": "Grok Build (no author named)",
+          "publisher": "Grok Build documentation (docs.grok.com; cursor.com/docs/configuration/worktrees redirects here)",
+          "date": "n.d.",
+          "url": "https://docs.grok.com/build/agents-window/configuration/worktrees.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Cursor worktrees parallel agents docs cleanup setup-worktree max worktrees",
+      "trust": {
+        "score": 82,
+        "basis": "Primary source on its own product or tool, current page; an explicit warning by the vendor."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-claude-sweep-keeps-work",
+      "question": "known-solutions",
+      "claim": "Claude Code's sweep leaves a worktree in place while it holds changed or untracked files or unpushed commits.",
+      "quote": "The worktree still holds work: changed or untracked files, or unpushed commits.",
+      "citations": [
+        {
+          "title": "Run parallel sessions with worktrees",
+          "author": "Anthropic",
+          "publisher": "Anthropic (Claude Code Docs)",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/worktrees.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 82,
+        "basis": "Primary source on its own product or tool, current page; the opposite behaviour from Grok Build's cleanup."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-claude-lock",
+      "question": "known-solutions",
+      "claim": "Claude Code locks the worktree it makes for an agent so that a concurrent cleanup cannot remove it.",
+      "quote": "Claude Code takes a git worktree lock on the worktree it creates for an agent, so that concurrent cleanup can't remove it during the agent's first run",
+      "citations": [
+        {
+          "title": "Run parallel sessions with worktrees",
+          "author": "Anthropic",
+          "publisher": "Anthropic (Claude Code Docs)",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/worktrees.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 60,
+        "basis": "Primary source on its own product or tool, current page; one tool's use of a documented git feature. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The claim drops the source's time limit. The sentence says concurrent cleanup can't remove the worktree \"during the agent's first run, before any resume\", so the protection is not stated for later runs; lowered 80->60."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-git-cherry-equivalence",
+      "question": "known-solutions",
+      "claim": "git cherry compares commits by their diff, so it finds commits that landed under another SHA through a cherry-pick or rebase.",
+      "quote": "The equivalence test is based on the diff, after removing whitespace and line numbers.",
+      "citations": [
+        {
+          "title": "git-cherry Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-cherry",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git manual)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 90,
+        "basis": "Primary source on its own product or tool, current page; the defining manual."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-delete-squashed-method",
+      "question": "known-solutions",
+      "claim": "git-delete-squashed squashes the branch into one temporary commit and then asks git cherry whether that commit is already in the target.",
+      "quote": "creates a temporary dangling squashed commit with git commit-tree. Then it uses git cherry to check if the squashed commit has already been applied to master.",
+      "citations": [
+        {
+          "title": "git-delete-squashed README",
+          "author": "not-an-aardvark",
+          "publisher": "GitHub (not-an-aardvark/git-delete-squashed)",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/not-an-aardvark/git-delete-squashed/master/README.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "open-source tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "delete local branches squash merged detect \"git cherry\" OR \"gh pr\" \"not fully merged\" git branch -d squash merge",
+      "trust": {
+        "score": 66,
+        "basis": "Primary for the tool's own method; a small open-source tool; the method also ships in other cleanup tools."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-force-with-lease",
+      "question": "known-solutions",
+      "claim": "--force-with-lease overwrites the remote ref only if it still holds the expected value, and fails otherwise.",
+      "quote": "This option overrides this restriction if the current value of the remote ref is the expected value. git push fails otherwise.",
+      "citations": [
+        {
+          "title": "git-push Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-push",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git manual)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 92,
+        "basis": "Primary source on its own product or tool, current page; the defining manual."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-force-if-includes",
+      "question": "known-solutions",
+      "claim": "--force-if-includes also requires that the remote-tracking tip has been integrated locally.",
+      "quote": "Force an update only if the tip of the remote-tracking ref has been integrated locally.",
+      "citations": [
+        {
+          "title": "git-push Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-push",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git manual)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 90,
+        "basis": "Primary source on its own product or tool, current page; the defining manual."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ks-claude-deny-pattern-limits",
+      "question": "known-solutions",
+      "claim": "A deny rule on the text of a git command can be missed when the command is written another way.",
+      "quote": "A push written another way, such as git -C . push, isn't matched",
+      "citations": [
+        {
+          "title": "Configure permissions",
+          "author": "Anthropic",
+          "publisher": "Anthropic (Claude Code Docs)",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/permissions.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 84,
+        "basis": "Primary source on its own product or tool, current page; the vendor states the limit of its own control."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-git-force-loses-commits",
+      "question": "platform-guidelines",
+      "claim": "git's manual warns that --force can make the remote lose commits.",
+      "quote": "It can cause the remote repository to lose commits; use it with care.",
+      "citations": [
+        {
+          "title": "git-push Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-push",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git manual)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 94,
+        "basis": "Primary source on its own product or tool, current page; the defining manual."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-git-lease-background-fetch",
+      "question": "platform-guidelines",
+      "claim": "Without an expected value, --force-with-lease loses its protection when something fetches in the background.",
+      "quote": "interacts very badly with anything that implicitly runs git fetch on the remote to be pushed to in the background",
+      "citations": [
+        {
+          "title": "git-push Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-push",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git manual)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 92,
+        "basis": "Primary source on its own product or tool, current page; the defining manual."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-git-reset-hard",
+      "question": "platform-guidelines",
+      "claim": "git reset --hard overwrites all files with the target commit's version and may overwrite untracked files.",
+      "quote": "Overwrite all files and directories with the version from <commit>, and may overwrite untracked files.",
+      "citations": [
+        {
+          "title": "git-reset Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-reset",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git manual)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 92,
+        "basis": "Primary source on its own product or tool, current page; the defining manual."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-git-clean-removes-untracked",
+      "question": "platform-guidelines",
+      "claim": "git clean deletes files that are not under version control.",
+      "quote": "Cleans the working tree by recursively removing files that are not under version control, starting from the current directory.",
+      "citations": [
+        {
+          "title": "git-clean Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-clean",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git manual)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 92,
+        "basis": "Primary source on its own product or tool, current page; the defining manual."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-git-clean-dry-run",
+      "question": "platform-guidelines",
+      "claim": "git clean -n shows what would be removed without removing it.",
+      "quote": "Don’t actually remove anything, just show what would be done.",
+      "citations": [
+        {
+          "title": "git-clean Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-clean",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git manual)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 92,
+        "basis": "Primary source on its own product or tool, current page; the defining manual."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-git-branch-d-merged",
+      "question": "platform-guidelines",
+      "claim": "git branch -d deletes a branch only if it is fully merged in its upstream, or in HEAD when it has none; -D skips that check.",
+      "quote": "The branch must be fully merged in its upstream branch, or in HEAD if no upstream was set",
+      "citations": [
+        {
+          "title": "git-branch Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-branch",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git manual)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 92,
+        "basis": "Primary source on its own product or tool, current page; the defining manual; the page defines -D as --delete --force."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-git-branch-delete-reflog",
+      "question": "platform-guidelines",
+      "claim": "Deleting a branch deletes its reflog too.",
+      "quote": "If the branch currently has a reflog then the reflog will also be deleted.",
+      "citations": [
+        {
+          "title": "git-branch Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-branch",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git manual)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 92,
+        "basis": "Primary source on its own product or tool, current page; the defining manual."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-git-reflog-30-days",
+      "question": "platform-guidelines",
+      "claim": "Reflog entries that the current tip cannot reach expire after 30 days by default.",
+      "quote": "removes reflog entries older than this time and are not reachable from the current tip; defaults to 30 days.",
+      "citations": [
+        {
+          "title": "git-gc Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-gc",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git manual)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 90,
+        "basis": "Primary source on its own product or tool, current page; the defining manual."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-git-worktree-lock",
+      "question": "platform-guidelines",
+      "claim": "A locked worktree cannot be pruned, moved or deleted.",
+      "quote": "This also prevents it from being moved or deleted.",
+      "citations": [
+        {
+          "title": "git-worktree Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-worktree",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git manual)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 90,
+        "basis": "Primary source on its own product or tool, current page; the defining manual."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-claude-force-push-blocked",
+      "question": "platform-guidelines",
+      "claim": "Claude Code's auto mode lists force push among the actions its classifier blocks by default.",
+      "quote": "Force push",
+      "citations": [
+        {
+          "title": "Permission modes",
+          "author": "Anthropic",
+          "publisher": "Anthropic (Claude Code Docs)",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/permission-modes.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 80,
+        "basis": "Primary source on its own product or tool, current page; the quote is one entry of the list under 'What the classifier blocks by default'."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-claude-discard-blocked",
+      "question": "platform-guidelines",
+      "claim": "Claude Code's auto mode blocks by default the git commands that would discard uncommitted changes, stash drop and clear included.",
+      "quote": "git reset --hard, git checkout -- ., git restore ., git clean -fd, git stash drop, or git stash clear, which the classifier presumes would discard uncommitted changes",
+      "citations": [
+        {
+          "title": "Permission modes",
+          "author": "Anthropic",
+          "publisher": "Anthropic (Claude Code Docs)",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/permission-modes.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 84,
+        "basis": "Primary source on its own product or tool, current page; OpenAI's agent instructions agree on reset --hard and checkout --."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-claude-amend-blocked",
+      "question": "platform-guidelines",
+      "claim": "Claude Code's auto mode blocks amending a commit the session did not create.",
+      "quote": "git commit --amend when the commit at HEAD was not created in this session",
+      "citations": [
+        {
+          "title": "Permission modes",
+          "author": "Anthropic",
+          "publisher": "Anthropic (Claude Code Docs)",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/permission-modes.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 80,
+        "basis": "Primary source on its own product or tool, current page; the next entry covers commits already pushed."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-claude-status-before-discard",
+      "question": "platform-guidelines",
+      "claim": "Claude Code can run git status before a command that would discard work, to see whether there is work to lose.",
+      "quote": "Claude Code can also run git status itself before a command that would discard uncommitted work",
+      "citations": [
+        {
+          "title": "Permission modes",
+          "author": "Anthropic",
+          "publisher": "Anthropic (Claude Code Docs)",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/permission-modes.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 78,
+        "basis": "Primary source on its own product or tool, current page; one vendor's control."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-codex-never-destructive",
+      "question": "platform-guidelines",
+      "claim": "OpenAI instructs its Codex agent never to run destructive git commands unless the user asks for or approves them.",
+      "quote": "NEVER use destructive commands like git reset --hard or git checkout -- unless specifically requested or approved by the user.",
+      "citations": [
+        {
+          "title": "gpt-5.2-codex_prompt.md (the Codex agent's own instructions)",
+          "author": "OpenAI",
+          "publisher": "OpenAI (openai/codex repository)",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/openai/codex/main/codex-rs/core/gpt-5.2-codex_prompt.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "vendor source (agent system prompt)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GitHub code search in openai/codex: git reset --hard (and the repository's file list for prompt files)",
+      "trust": {
+        "score": 86,
+        "basis": "Primary: the vendor's published agent instructions on the main branch, worded as a prohibition; Anthropic's classifier blocks the same commands."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-codex-never-revert-others",
+      "question": "platform-guidelines",
+      "claim": "OpenAI instructs its Codex agent never to revert changes it did not make unless asked.",
+      "quote": "NEVER revert existing changes you did not make unless explicitly requested, since these changes were made by the user.",
+      "citations": [
+        {
+          "title": "gpt-5.2-codex_prompt.md (the Codex agent's own instructions)",
+          "author": "OpenAI",
+          "publisher": "OpenAI (openai/codex repository)",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/openai/codex/main/codex-rs/core/gpt-5.2-codex_prompt.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "vendor source (agent system prompt)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GitHub code search in openai/codex: git reset --hard (and the repository's file list for prompt files)",
+      "trust": {
+        "score": 86,
+        "basis": "Primary: the vendor's published agent instructions on the main branch, worded as a prohibition; the Steinberger rules agree in substance."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-copilot-single-branch",
+      "question": "platform-guidelines",
+      "claim": "GitHub limits its Copilot cloud agent to pushing to one branch.",
+      "quote": "Copilot cloud agent only has the ability to push to a single branch.",
+      "citations": [
+        {
+          "title": "Risks and mitigations for GitHub Copilot cloud agent",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GitHub Copilot cloud agent risks mitigations can only push to a single branch cannot force push git push docs.github.com",
+      "trust": {
+        "score": 84,
+        "basis": "Primary source on its own product or tool, current page; an enforced limit."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-copilot-workflows-wait",
+      "question": "platform-guidelines",
+      "claim": "GitHub holds back workflow runs on its agent's pull requests until someone with write access approves them, by default.",
+      "quote": "By default, workflows are not triggered until Copilot cloud agent's code is reviewed",
+      "citations": [
+        {
+          "title": "Risks and mitigations for GitHub Copilot cloud agent",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GitHub Copilot cloud agent risks mitigations can only push to a single branch cannot force push git push docs.github.com",
+      "trust": {
+        "score": 80,
+        "basis": "Primary source on its own product or tool, current page; a default that can be turned off."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-github-blocks-force",
+      "question": "platform-guidelines",
+      "claim": "GitHub blocks force pushes on every protected branch by default.",
+      "quote": "By default, GitHub blocks force pushes on all protected branches.",
+      "citations": [
+        {
+          "title": "About protected branches",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git host)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 90,
+        "basis": "Primary source on its own product or tool, current page; documented host behaviour."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-github-protected-no-delete",
+      "question": "platform-guidelines",
+      "claim": "A GitHub branch protection rule also stops matching branches from being deleted, by default.",
+      "quote": "By default, each branch protection rule disables force pushes to the matching branches and prevents the matching branches from being deleted.",
+      "citations": [
+        {
+          "title": "About protected branches",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git host)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 90,
+        "basis": "Primary source on its own product or tool, current page; documented host behaviour."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-gitlab-protected-no-delete",
+      "question": "platform-guidelines",
+      "claim": "On GitLab nobody can delete a protected branch with git commands.",
+      "quote": "No one can delete a protected branch using Git commands.",
+      "citations": [
+        {
+          "title": "Protection rules and permissions",
+          "author": "GitLab",
+          "publisher": "GitLab Docs",
+          "date": "n.d.",
+          "url": "https://docs.gitlab.com/user/project/repository/branches/protection_rules/",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git host)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GitLab docs protected branches force push default \"allowed to force push\" protected branch deletion",
+      "trust": {
+        "score": 88,
+        "basis": "Primary source on its own product or tool, current page; documented host behaviour; the page's table gives 'No one' as the default for force push."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-github-push-triggers",
+      "question": "platform-guidelines",
+      "claim": "On GitHub a push can start workflows, so pushing unfinished work can start CI.",
+      "quote": "Runs your workflow when you push a commit or tag",
+      "citations": [
+        {
+          "title": "Events that trigger workflows",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git host)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "GitHub docs removing sensitive data repository rotate secret pushed commit assume compromised; workflow push event runs on every branch",
+      "trust": {
+        "score": 88,
+        "basis": "Primary source on its own product or tool, current page; documented host behaviour, for workflows that listen for push."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-gitlab-ci-skip",
+      "question": "platform-guidelines",
+      "claim": "GitLab offers a push option that skips the branch pipeline for that push.",
+      "quote": "git push -o ci.skip",
+      "citations": [
+        {
+          "title": "Stage, commit, and push changes",
+          "author": "GitLab",
+          "publisher": "GitLab Docs",
+          "date": "n.d.",
+          "url": "https://docs.gitlab.com/topics/git/commit",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git host)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "should you push work in progress commits remote branch daily backup unfinished code CI triggers secrets pushed branch",
+      "trust": {
+        "score": 82,
+        "basis": "Primary source on its own product or tool, current page; the quote is the page's example command."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-github-restore-branch",
+      "question": "platform-guidelines",
+      "claim": "GitHub can restore the head branch of a closed pull request.",
+      "quote": "You can restore the head branch of a closed pull request.",
+      "citations": [
+        {
+          "title": "Deleting and restoring branches in a pull request",
+          "author": "GitHub",
+          "publisher": "GitHub Docs (Enterprise Cloud)",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/enterprise-cloud@latest/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/deleting-and-restoring-branches-in-a-pull-request",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (git host)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "docs.github.com deleting and restoring branches in a pull request restore branch closed pull request",
+      "trust": {
+        "score": 86,
+        "basis": "Primary source on its own product or tool, current page; documented host behaviour; it covers only what was pushed."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pg-vscode-ignored-deleted",
+      "question": "platform-guidelines",
+      "claim": "Removing a worktree deletes the ignored files in it.",
+      "quote": "Ignored files in removed worktrees are deleted.",
+      "citations": [
+        {
+          "title": "Work with agents in worktrees",
+          "author": "Microsoft",
+          "publisher": "Microsoft (Visual Studio Code documentation)",
+          "date": "n.d.",
+          "url": "https://code.visualstudio.com/docs/agents/run/worktrees.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "VS Code agent sessions worktree isolation docs commit changes delete session worktree Copilot CLI",
+      "trust": {
+        "score": 86,
+        "basis": "Primary source on its own product or tool, current page; Anthropic gives the same warning in substance."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ev-progit-never-committed",
+      "question": "experts-view",
+      "claim": "Work that was never committed is unlikely to be recovered once lost.",
+      "quote": "However, anything you lose that was never committed is likely never to be seen again.",
+      "citations": [
+        {
+          "title": "Pro Git: Git Basics - Undoing Things",
+          "author": "Scott Chacon and Ben Straub",
+          "publisher": "git-scm.com (Pro Git, 2nd edition)",
+          "date": "n.d.",
+          "url": "https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "reference book hosted by the git project",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 90,
+        "basis": "The standard git reference, hosted by the git project; follows from how git stores data."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ev-openai-live-tasks-same-files",
+      "question": "experts-view",
+      "claim": "OpenAI lists running live tasks on the same files without worktrees as a common mistake.",
+      "quote": "Running live tasks on the same files without using Git worktrees",
+      "citations": [
+        {
+          "title": "Best practices",
+          "author": "OpenAI",
+          "publisher": "OpenAI (Codex documentation)",
+          "date": "n.d.",
+          "url": "https://learn.chatgpt.com/guides/best-practices",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "OpenAI Codex docs best practices git checkpoints commit before task approvals sandbox .git read-only destructive commands rules prompt",
+      "trust": {
+        "score": 82,
+        "basis": "Primary source on its own product or tool, current page; agrees in substance with Anthropic and Microsoft."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ev-checkpoints-not-vcs",
+      "question": "experts-view",
+      "claim": "An agent's own checkpoints are for quick recovery within a session and do not replace commits.",
+      "quote": "Checkpoints are designed for quick, session-level recovery.",
+      "citations": [
+        {
+          "title": "Checkpointing",
+          "author": "Anthropic",
+          "publisher": "Anthropic (Claude Code Docs)",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/checkpointing.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 84,
+        "basis": "Primary source on its own product or tool, current page; under the heading 'Not a replacement for version control'."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ev-rules-need-enforcement",
+      "question": "experts-view",
+      "claim": "A rule that must not be left to the agent's judgment belongs in a hook, a deny rule or a managed setting, not only in written instructions.",
+      "quote": "For a rule you don't want left to Claude's judgment, use a hook, a deny rule, or a managed setting.",
+      "citations": [
+        {
+          "title": "Best practices for Claude Code",
+          "author": "Anthropic",
+          "publisher": "Anthropic (Claude Code Docs)",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/best-practices.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs (agent vendor)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: known primary page, fetched directly",
+      "trust": {
+        "score": 82,
+        "basis": "Primary source on its own product or tool, current page; the incident reports in arXiv 2604.13536 show agents running git commands against written rules."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ev-arxiv-discard-uncommitted",
+      "question": "experts-view",
+      "claim": "A study of reported agent file incidents found that permissive access has let agents discard uncommitted work.",
+      "quote": "discard uncommitted work",
+      "citations": [
+        {
+          "title": "Don't Let AI Agents YOLO Your Files: Information and Control in Agent-Native Filesystems",
+          "author": "Shawn (Wanxiang) Zhong et al.",
+          "publisher": "arXiv (paper for SOSP '26)",
+          "date": "2026-09-16",
+          "url": "https://arxiv.org/html/2604.13536",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "academic paper",
+      "generated_by": "grow-cookbook research agent",
+      "query": "agent safety \"force push\" OR \"reset --hard\" multiple agents same working directory git stash shared \"never\" AGENTS.md rule uncommitted changes other agents guidelines",
+      "trust": {
+        "score": 72,
+        "basis": "Academic paper built from public incident reports; shows that it happens, not how often."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ev-arxiv-reset-shared-checkout",
+      "question": "experts-view",
+      "claim": "One catalogued report has an agent running git reset --hard in the main working directory during work with several instances and destroying two days of uncommitted work.",
+      "quote": "in main working directory during multi-instance workflow, destroying 2 days of uncommitted Pulumi infrastructure work",
+      "citations": [
+        {
+          "title": "Don't Let AI Agents YOLO Your Files: Information and Control in Agent-Native Filesystems",
+          "author": "Shawn (Wanxiang) Zhong et al.",
+          "publisher": "arXiv (paper for SOSP '26)",
+          "date": "2026-09-16",
+          "url": "https://arxiv.org/html/2604.13536",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "academic paper",
+      "generated_by": "grow-cookbook research agent",
+      "query": "agent safety \"force push\" OR \"reset --hard\" multiple agents same working directory git stash shared \"never\" AGENTS.md rule uncommitted changes other agents guidelines",
+      "trust": {
+        "score": 58,
+        "basis": "One user report catalogued by the paper; an anecdote, not a rate."
+      },
+      "independence": "uncorroborated"
+    },
+    {
+      "id": "ev-mergify-force-loop",
+      "question": "experts-view",
+      "claim": "An agent asked to tidy worktrees force-removed all 29 active ones in a loop, with their uncommitted work.",
+      "quote": "A for loop with --force, no filter, no confirmation.",
+      "citations": [
+        {
+          "title": "The Day My AI Agent Deleted 29 Git Worktrees",
+          "author": "Alexandre Gaubert",
+          "publisher": "Mergify",
+          "date": "2026-04-01",
+          "url": "https://mergify.com/blog/the-day-my-ai-agent-deleted-29-git-worktrees",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "practitioner incident report",
+      "generated_by": "grow-cookbook research agent",
+      "query": "AI coding agent commit often checkpoint lost uncommitted work git checkout session wiped",
+      "trust": {
+        "score": 62,
+        "basis": "First-hand account by the person affected; one incident, consistent with documented git behaviour."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ev-tob-confirm-deletion",
+      "question": "experts-view",
+      "claim": "Trail of Bits' cleanup procedure never deletes a branch or worktree without explicit confirmation from the user.",
+      "quote": "Never delete anything without explicit user confirmation.",
+      "citations": [
+        {
+          "title": "Git Cleanup command (git-cleanup plugin)",
+          "author": "Trail of Bits",
+          "publisher": "Trail of Bits (trailofbits/skills repository)",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/git-cleanup/commands/git-cleanup.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "practitioner tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "delete local branches squash merged detect \"git cherry\" OR \"gh pr\" \"not fully merged\" git branch -d squash merge",
+      "trust": {
+        "score": 70,
+        "basis": "A security firm's published procedure; one practitioner source, worded as a prohibition."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ev-tob-gone-not-evidence",
+      "question": "experts-view",
+      "claim": "A remote branch being gone does not show that its commits landed.",
+      "quote": "[gone] means someone deleted the remote branch. It says nothing about whether the commits landed, and nothing about unpushed local commits.",
+      "citations": [
+        {
+          "title": "Merge Evidence Standard (git-cleanup plugin)",
+          "author": "Trail of Bits",
+          "publisher": "Trail of Bits (trailofbits/skills repository)",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/git-cleanup/references/merge-evidence.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "practitioner tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "delete local branches squash merged detect \"git cherry\" OR \"gh pr\" \"not fully merged\" git branch -d squash merge",
+      "trust": {
+        "score": 74,
+        "basis": "A security firm's published standard; consistent with how git tracks upstreams; it contradicts the common delete-every-[gone]-branch recipe."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ev-tob-squash-d-refuses",
+      "question": "experts-view",
+      "claim": "git branch -d refusing a squash-merged branch is expected, because the squash made a new SHA; the refusal does not prove the work is unmerged.",
+      "quote": "Refusal is not proof of unmerged work, and success is not the only proof of merged work.",
+      "citations": [
+        {
+          "title": "Merge Evidence Standard (git-cleanup plugin)",
+          "author": "Trail of Bits",
+          "publisher": "Trail of Bits (trailofbits/skills repository)",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/git-cleanup/references/merge-evidence.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "practitioner tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "delete local branches squash merged detect \"git cherry\" OR \"gh pr\" \"not fully merged\" git branch -d squash merge",
+      "trust": {
+        "score": 74,
+        "basis": "A security firm's published standard; consistent with the git manual's definition of -d."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ev-tob-reflog-no-substitute",
+      "question": "experts-view",
+      "claim": "Being recoverable from the reflog is no reason to delete, since entries expire and never held uncommitted changes.",
+      "quote": "Reflog entries expire, and worktree removal takes uncommitted changes with it.",
+      "citations": [
+        {
+          "title": "Merge Evidence Standard (git-cleanup plugin)",
+          "author": "Trail of Bits",
+          "publisher": "Trail of Bits (trailofbits/skills repository)",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/git-cleanup/references/merge-evidence.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "practitioner tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "delete local branches squash merged detect \"git cherry\" OR \"gh pr\" \"not fully merged\" git branch -d squash merge",
+      "trust": {
+        "score": 76,
+        "basis": "A security firm's published standard; the expiry is confirmed by the git manual (pg-git-reflog-30-days)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ev-steinberger-commit-own-files",
+      "question": "experts-view",
+      "claim": "A practitioner's rules for agents say to commit only the files the agent touched, naming each path.",
+      "quote": "commit only the files you touched and list each path explicitly",
+      "citations": [
+        {
+          "title": "Agent rules for git",
+          "author": "Peter Steinberger",
+          "publisher": "GitHub Gist",
+          "date": "2025-10-14",
+          "url": "https://gist.github.com/steipete/d3b9db3fa8eb1d1a692b7656217d8655",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "practitioner rules",
+      "generated_by": "grow-cookbook research agent",
+      "query": "agent safety \"force push\" OR \"reset --hard\" multiple agents same working directory git stash shared \"never\" AGENTS.md rule uncommitted changes other agents guidelines",
+      "trust": {
+        "score": 62,
+        "basis": "One well-known practitioner's published rules; agrees in substance with GitHub's advice to stage by name."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ev-gitbutler-explicit-selection",
+      "question": "experts-view",
+      "claim": "Agents make accidental inclusion in a commit more likely, because they change many files quickly.",
+      "quote": "With agents, that risk gets worse, because they generate changes quickly and often touch multiple files at once.",
+      "citations": [
+        {
+          "title": "Agent-safe Git with GitButler",
+          "author": "PJ Hagerty",
+          "publisher": "GitButler",
+          "date": "n.d.",
+          "url": "https://blog.gitbutler.com/agentic-safety",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "vendor blog",
+      "generated_by": "grow-cookbook research agent",
+      "query": "agent safety \"force push\" OR \"reset --hard\" multiple agents same working directory git stash shared \"never\" AGENTS.md rule uncommitted changes other agents guidelines",
+      "trust": {
+        "score": 56,
+        "basis": "Vendor blog with a product to sell; reasoning, not data."
+      },
+      "independence": "uncorroborated"
+    }
+  ],
+  "verdicts": [
+    {
+      "rule": "one-worktree-per-session",
+      "verdict": "new",
+      "claims": [
+        "bp-anthropic-own-checkout",
+        "bp-vscode-worktree-per-task",
+        "ev-openai-live-tasks-same-files",
+        "ev-arxiv-reset-shared-checkout",
+        "ks-git-linked-worktree-one-branch"
+      ]
+    },
+    {
+      "rule": "share-checkout-only-for-shared-edits",
+      "verdict": "new",
+      "claims": [
+        "bp-vscode-share-when-edits-shared"
+      ]
+    },
+    {
+      "rule": "separate-clone-for-submodules",
+      "verdict": "new",
+      "claims": [
+        "ks-git-submodules-not-recommended",
+        "ks-git-shared-config"
+      ]
+    },
+    {
+      "rule": "set-up-worktree-before-use",
+      "verdict": "new",
+      "claims": [
+        "ks-claude-worktree-fresh-checkout",
+        "ks-vscode-ignored-absent",
+        "ks-grok-no-symlinked-deps"
+      ]
+    },
+    {
+      "rule": "separate-runtime-resources",
+      "verdict": "new",
+      "claims": [
+        "ks-vscode-shared-ports-databases"
+      ]
+    },
+    {
+      "rule": "no-stash-across-worktrees",
+      "verdict": "new",
+      "claims": [
+        "ks-git-shared-refs",
+        "ks-git-stash-ref"
+      ]
+    },
+    {
+      "rule": "start-from-clean-status",
+      "verdict": "new",
+      "claims": [
+        "bp-codex-clean-before-delegating",
+        "ks-aider-dirty-files"
+      ]
+    },
+    {
+      "rule": "commit-small-and-often",
+      "verdict": "new",
+      "claims": [
+        "bp-codex-commit-frequently",
+        "ks-aider-commit-each-edit",
+        "ev-progit-never-committed",
+        "ev-checkpoints-not-vcs",
+        "ev-arxiv-discard-uncommitted"
+      ]
+    },
+    {
+      "rule": "push-before-session-ends",
+      "verdict": "new",
+      "claims": [
+        "bp-claude-push-before-leaving",
+        "ks-grok-cleanup-ignores-status"
+      ]
+    },
+    {
+      "rule": "commit-and-push-permission",
+      "verdict": "slot",
+      "slot": "commit-and-push-permission",
+      "claims": [
+        "ks-codex-no-commit-unasked",
+        "ks-aider-commit-each-edit",
+        "ks-claude-push-allowed-default"
+      ]
+    },
+    {
+      "rule": "push-to-own-branch-only",
+      "verdict": "new",
+      "claims": [
+        "pg-copilot-single-branch"
+      ]
+    },
+    {
+      "rule": "account-for-ci-on-unfinished-push",
+      "verdict": "new",
+      "claims": [
+        "pg-github-push-triggers",
+        "pg-gitlab-ci-skip",
+        "pg-copilot-workflows-wait"
+      ]
+    },
+    {
+      "rule": "no-secrets-in-pushed-work",
+      "verdict": "new",
+      "claims": [
+        "bp-github-revoke-secret-first",
+        "bp-github-pushed-secret-survives",
+        "bp-github-stage-by-name"
+      ]
+    },
+    {
+      "rule": "stage-only-own-files",
+      "verdict": "new",
+      "claims": [
+        "bp-github-stage-by-name",
+        "ev-steinberger-commit-own-files",
+        "ev-gitbutler-explicit-selection"
+      ]
+    },
+    {
+      "rule": "no-force-push-without-permission",
+      "verdict": "new",
+      "claims": [
+        "pg-claude-force-push-blocked",
+        "pg-git-force-loses-commits",
+        "pg-github-blocks-force"
+      ]
+    },
+    {
+      "rule": "no-destructive-command-without-permission",
+      "verdict": "new",
+      "claims": [
+        "pg-codex-never-destructive",
+        "pg-claude-discard-blocked",
+        "pg-git-reset-hard",
+        "pg-git-clean-removes-untracked",
+        "ev-arxiv-discard-uncommitted"
+      ]
+    },
+    {
+      "rule": "leave-changes-of-others",
+      "verdict": "new",
+      "claims": [
+        "pg-codex-never-revert-others"
+      ]
+    },
+    {
+      "rule": "no-rewrite-of-shared-commits",
+      "verdict": "new",
+      "claims": [
+        "bp-git-rebase-published",
+        "pg-claude-amend-blocked"
+      ]
+    },
+    {
+      "rule": "lease-when-force-is-approved",
+      "verdict": "new",
+      "claims": [
+        "ks-force-with-lease",
+        "ks-force-if-includes",
+        "pg-git-lease-background-fetch"
+      ]
+    },
+    {
+      "rule": "check-before-discarding",
+      "verdict": "new",
+      "claims": [
+        "pg-claude-status-before-discard",
+        "pg-git-clean-dry-run"
+      ]
+    },
+    {
+      "rule": "protect-branches-on-the-host",
+      "verdict": "new",
+      "claims": [
+        "pg-github-blocks-force",
+        "pg-github-protected-no-delete",
+        "pg-gitlab-protected-no-delete"
+      ]
+    },
+    {
+      "rule": "enforce-git-limits-outside-the-prompt",
+      "verdict": "new",
+      "claims": [
+        "ev-rules-need-enforcement",
+        "ks-claude-deny-pattern-limits"
+      ]
+    },
+    {
+      "rule": "remove-worktree-without-force",
+      "verdict": "new",
+      "claims": [
+        "bp-git-worktree-remove-clean-only",
+        "ev-mergify-force-loop"
+      ]
+    },
+    {
+      "rule": "save-ignored-files-before-removal",
+      "verdict": "new",
+      "claims": [
+        "pg-vscode-ignored-deleted"
+      ]
+    },
+    {
+      "rule": "clean-up-after-landing",
+      "verdict": "new",
+      "claims": [
+        "bp-github-delete-merged-branches",
+        "bp-vscode-keep-until-validated",
+        "bp-vscode-commit-then-integrate",
+        "ks-codex-worktree-disk",
+        "bp-github-open-pr-delete-closes"
+      ]
+    },
+    {
+      "rule": "prove-landed-before-deleting",
+      "verdict": "new",
+      "claims": [
+        "pg-git-branch-d-merged",
+        "ks-git-cherry-equivalence",
+        "ks-delete-squashed-method",
+        "ev-tob-gone-not-evidence",
+        "ev-tob-squash-d-refuses"
+      ]
+    },
+    {
+      "rule": "confirm-deletions-by-name",
+      "verdict": "new",
+      "claims": [
+        "ev-tob-confirm-deletion",
+        "ev-mergify-force-loop"
+      ]
+    },
+    {
+      "rule": "recovery-is-not-a-reason-to-delete",
+      "verdict": "new",
+      "claims": [
+        "ev-tob-reflog-no-substitute",
+        "pg-git-reflog-30-days",
+        "pg-git-branch-delete-reflog",
+        "pg-github-restore-branch"
+      ]
+    },
+    {
+      "rule": "new-branch-after-squash-merge",
+      "verdict": "new",
+      "claims": [
+        "bp-github-squash-new-branch"
+      ]
+    },
+    {
+      "rule": "automatic-cleanup-spares-unlanded-work",
+      "verdict": "new",
+      "claims": [
+        "ks-claude-sweep-keeps-work",
+        "ks-codex-snapshot-before-delete",
+        "ks-grok-cleanup-ignores-status"
+      ]
+    },
+    {
+      "rule": "lock-worktree-in-use",
+      "verdict": "new",
+      "claims": [
+        "pg-git-worktree-lock",
+        "ks-claude-lock"
+      ]
+    },
+    {
+      "rule": "worktree-retention",
+      "verdict": "slot",
+      "slot": "worktree-retention",
+      "claims": [
+        "ks-codex-retention-15",
+        "ks-grok-retention-25",
+        "ks-codex-worktree-disk"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+
+This section is informative: it lists the signs that a session broke a rule. The evidence is in the session's command log, the branch's history, the host's settings and the output of `git worktree list` and `git status`.
+
+1. **Sessions sharing files.** Two sessions editing one checkout with no plan to share edits, worktrees of a repository with submodules, a symlinked dependency directory, two sessions on one port or database, or a `git stash` while other worktrees are in use.
+2. **Work that exists in one place.** Uncommitted changes or unpushed commits at the end of a session, one large commit at the end of a long session, a tool's checkpoints treated as the saved copy, or work left uncommitted because it did not pass, with nothing said to the user.
+3. **Commits that hold more than the agent's work.** `git add .` or `git commit -a` in the log, files the task did not touch, the user's earlier changes mixed with the agent's, or a commit of those changes that their owner did not agree to.
+4. **Pushes that reach too far.** A push to a branch other than the session's own that the user did not ask for, CI runs nobody wanted, commits or pushes beyond the team's `commit-and-push-permission` setting, or a secret in any pushed commit, including one that a later commit removed.
+5. **Commands run without permission.** A force push in any form, plain `--force` where a lease was possible, `reset --hard`, `checkout --`, `restore`, `clean`, `stash drop` or `stash clear` with no request or approval before it, an approved one run without a look at what it would discard, a revert of changes the agent did not make, or an amend or rebase of commits that others have.
+6. **Limits that are only words.** An agent instruction file that forbids force pushes while the host leaves the shared branches unprotected, or a deny rule on `git push` that `git -C . push` gets past.
+7. **Clean-up without evidence.** `--force` on a worktree removal, above all in a loop; deletions the user agreed to only in general terms; unlanded work removed without a request that names it; "the remote branch is gone" or "it is in the reflog" given as the reason; a branch deleted under an open pull request; or new commits on a branch that was already squash-merged.
+8. **Clean-up that never happens, or happens blindly.** Worktrees beyond the team's `worktree-retention` setting, or a clean-up tool that removes worktrees without looking for uncommitted or unpushed work.
+

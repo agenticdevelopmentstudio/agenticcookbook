@@ -20,7 +20,6 @@ guide/
 references/              # external best-practices links, schemas, examples
 tbd/
   compliance/            # compliance categories
-  workflows/             # the branching workflow spec
 docs/                    # project status, designs, plans, session records
 README.md                # human-facing documentation
 .claude/
@@ -47,7 +46,7 @@ A **cookbook artifact** is any content item in the cookbook: a principle, guidel
 | Type | Count | Path | Description |
 |------|-------|------|-------------|
 | Principle | 44 | `cookbook/principles/` | Foundational engineering ideas that guide design decisions |
-| Guideline | 296 | `cookbook/guidelines/` | Use-case-organized rules: planning, implementing, testing, reviewing, shipping, cookbook, researching, storytelling, brainstorming |
+| Guideline | 297 | `cookbook/guidelines/` | Use-case-organized rules: planning, implementing, testing, reviewing, shipping, cookbook, researching, storytelling, brainstorming |
 | Ingredient | 48 | `cookbook/ingredients/` | Atomic component specs — the building blocks of recipes |
 | Recipe | 13 | `cookbook/recipes/` | Compositions of configured ingredients into coherent features |
 

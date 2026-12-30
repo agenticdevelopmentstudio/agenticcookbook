@@ -1,14 +1,16 @@
-# Session: how the cookbook is installed, and what tbd, references and guide are for
+# Session: the README's install steps, and tbd/workflows retired into guidelines
 
 - **Date:** 2026-12-30
 - **Session:** `b54e2a61-5911-47ed-affb-de406753323c`
-- **Branch:** `quickfix-readme-cookbook-install`, `quickfix-dev-team-link-tbd`, `quickfix-github-org-rename`, `quickfix-remove-tbd-workflows`
+- **Branch:** `quickfix-readme-cookbook-install`, `quickfix-dev-team-link-tbd`, `quickfix-github-org-rename`, `quickfix-remove-tbd-workflows`, `quickfix-agent-git-sessions`
 
 ## Orientation
 
 The owner asked how this repo is installed. The README's Quick Start still gave the old route: clone by hand, then
 `/install-cookbook` from the dev-team plugin. The owner ran the installer and asked for the README to be updated. It
-was, in PR #108 (`70d474fa`). They also asked what `tbd`, `references` and `guide` are for.
+was, in PR #108 (`70d474fa`). They also asked what `tbd`, `references` and `guide` are for, and then had
+`tbd/workflows/` retired: PR #113 removed eight of its nine files, and the new guideline
+`implementing/source-control/agent-git-sessions` replaced the last.
 
 ## Decisions
 
@@ -26,25 +28,27 @@ was, in PR #108 (`70d474fa`). They also asked what `tbd`, `references` and `guid
   names the GitHub org.
 - **The dev-team links stay "tbd - coming soon".** The repo is `myagenticteams/agenticdevteam`, which is private, so a
   link from this public repo would be dead for its readers.
-- **`tbd/workflows/` is being retired.** The owner: its files are loose things that belong in their right place, and
+- **`tbd/workflows/` is retired.** The owner: its files are loose things that belong in their right place, and
   workflows should go. All 38 pipeline concerns already had a principle or guideline, and the process specs mostly
-  repeated guidelines. Eight of the nine files are deleted. What to do when a spec turns out to be wrong moved into
+  repeated guidelines. All nine files are deleted. What to do when a spec turns out to be wrong moved into
   `spec-driven-development` (1.2.0).
 - **The "always apply" and "ask first" labels are dropped.** No guideline records them; the owner approved losing them.
-- **`branching-strategy.md` stays until its guideline exists.** How an agent session uses git had no guideline. It is
-  planned as `implementing/source-control/agent-git-sessions`, in
-  `docs/grow-cookbook/areas/implementing/source-control/area-plan.md`.
+- **`branching-strategy.md` became `implementing/source-control/agent-git-sessions`.** How an agent session uses git had
+  no guideline. The new one has 43 rules from 78 checked claims and passed its second review round. Its draft pull request
+  and progress-comment steps were left out, as the approved area plan says, and it names none of the owner's own tools.
+- **Force-pushing without permission is SHOULD NOT there, not MUST NOT.** No source forbids it in words. The other choice
+  was to keep MUST NOT with a visible safety-duty label.
+- **The author agent read its role from the `teams` repo.** `/grow-cookbook` names
+  `~/.myagenticteams/cookbookteam/install/team-leads/guideline-author.md`, which is not installed here. The owner approved
+  `participants/lead/cookbook/guideline-author/` in its place for this guideline only.
 - **Considered and rejected: moving `tbd/workflows/` back to `cookbook/workflows/`.** That is where the engine looked for
   the concerns file, but the content repeated guidelines. adtoolkit dropped that lookup the same day (`56fcf622`).
 
 ## Findings
 
-- **`tbd/`** has held `compliance/` and `workflows/` since a "preliminary rearrangement of the dirs" (`7e7cab9d`,
-  2026-10-05). `tbd/compliance/` is in use: adtoolkit's cookbook engine reads it by path
-  (`cookbook_engine/borrowed.py`, `COMPLIANCE`). `tbd/workflows/pipeline-concerns.json` is
-  meant to be used and is not found: the engine looks for `workflows/pipeline-concerns.json` under `cookbook/`
-  (`cookbook_engine/always_on.py`, `CONCERNS`), so the installed `adc-principles` skill lists no concerns. Its
-  `guideline_path` values also start with `../agenticdevelopercookbook/`, this repo's old folder name.
+- **`tbd/`** held `compliance/` and `workflows/` from a "preliminary rearrangement of the dirs" (`7e7cab9d`,
+  2026-10-05) and now holds `compliance/` alone. That is in use: adtoolkit's cookbook engine reads it by path
+  (`cookbook_engine/borrowed.py`, `COMPLIANCE`).
 - **`references/`** holds the JSON Schemas, best-practices links and an example cookbook. adtoolkit's
   `generate_schemas.py` writes parts of two of the schemas.
 - **`guide/`** holds the documentation for people and agents. The cookbook engine reads
@@ -56,12 +60,17 @@ was, in PR #108 (`70d474fa`). They also asked what `tbd`, `references` and `guid
 
 - The README and `.claude/CLAUDE.md` still list dev-team's skills, `/install-cookbook` among them. None of the six
   `*-cookbook*` skills the README names is in `myagenticteams/agenticdevteam`.
-- `agent-git-sessions` waits for the owner's approval of the area plan; then it is researched, written and reviewed, and
-  `branching-strategy.md` is deleted.
-- `tbd/compliance/` is all that will be left in `tbd/`. Moving it needs the same change in adtoolkit, which reads it by path.
+- `atomic-commits` says the build and tests must pass before any commit, which conflicts with saving unfinished work at
+  the end of a session. The finding waits in that topic's `write-brief.md` under `docs/grow-cookbook/`, and a smaller one
+  on confirming deletions waits in `agent-guardrails`'s. Neither guideline has been researched yet.
+- `/grow-cookbook` stops at the missing author role file for every new guideline until the cookbook team is installed or
+  the skill names another path.
+- `tbd/compliance/` is all that is left in `tbd/`. Moving it needs the same change in adtoolkit, which reads it by path.
 - `guide/introduction/getting-started.md` is still a TODO stub.
 
 ## Pointers
 
 - [README](../../README.md), Quick Start
 - PR: <https://github.com/agenticdevelopmentstudio/agenticcookbook/pull/108>
+- [Area plan](../grow-cookbook/areas/implementing/source-control/area-plan.md) and
+  [the guideline](../../cookbook/guidelines/implementing/source-control/agent-git-sessions/rules.md)
