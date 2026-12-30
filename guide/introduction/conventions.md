@@ -2,11 +2,11 @@
 id: 7a3e1f2c-8b4d-4e6a-9c5f-1d2e3f4a5b6c
 title: "Conventions"
 type: reference
-version: 2.9.2
+version: 2.10.0
 status: accepted
 language: en
 created: 2026-03-27
-modified: 2026-12-12
+modified: 2026-12-30
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
@@ -38,8 +38,8 @@ All conventions for file format, naming, cross-referencing, and authoring in thi
 ## File Format
 
 Every markdown file starts with a YAML frontmatter block. The fields from `id` to `references`
-are required. `approved-by`, `approved-date` and `triggers` follow them when the artifact carries
-them:
+are required. `approved-by`, `approved-date`, `triggers` and `activities` follow them when the
+artifact carries them:
 
 ```yaml
 ---
@@ -91,6 +91,7 @@ triggers: []
 | `approved-by` | No | Approval stamp from `cookbook-project <kind> approve <artifact>` (kinds: `principles`, `guidelines`, `ingredients`, `recipes`, `designs`). Format: `"cookbook-project <version>"`; an artifact approved before that command existed carries `"approve-artifact <version>"`. Empty string `""` if not yet approved. An ingredient SHOULD carry it. (Stamped by `cookbook-project <kind> approve` only when the artifact's lint passes with no failure; not linted.) |
 | `approved-date` | No | ISO 8601 date when the artifact was last approved. Empty string `""` if not yet approved. An ingredient SHOULD carry it. (Stamped by `cookbook-project <kind> approve` only when the artifact's lint passes with no failure; not linted.) |
 | `triggers` | Guideline only | Activity or context tags that make this guideline relevant to an AI agent. A guideline SHOULD carry it, after `approved-date`. Empty list `[]` if not yet classified. Every value MUST come from the canonical trigger table in `guide/introduction/trigger-guide.md`. A classified guideline SHOULD carry one to five, from most specific to least specific. See [adc.guideline.cookbook.authoring.activity-triggers](cookbook:1b7b83f9-3b8a-46f7-81b7-9a55291a23a2). |
+| `activities` | Principle only | The few moments when this principle changes what an agent does. Each entry adds the route `coding/<entry>` to its skill, so the agent meets it as that work starts. An entry is `implementing`, `planning`, `brainstorming`, `researching`, `testing` or `shipping`, optionally with a step below it (`researching/evidence`), or `when/<trigger>` for a trigger a guideline uses (`when/refactor`). A principle SHOULD carry it, after `approved-date`, and SHOULD list only where it bears directly. |
 
 ### Source Folders
 
@@ -542,6 +543,7 @@ A decision is `pending` while it is proposed, and `yes` once its stakeholders ag
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 2.10.0 | 2026-12-30 | Mike Fullerton | `activities`: a principle names the activities it is routed at |
 | 2.9.2 | 2026-12-12 | Mike Fullerton | `guidelines roles worklist` is shown with the three files it requires |
 | 2.9.1 | 2026-12-12 | Mike Fullerton | The commands are `cookbook-project`'s: every command named here is one of its commands, `approved-by` is stamped by `cookbook-project <kind> approve`, and a project's code dirs are the `dirs` of `cookbook/cookbook.json` |
 | 2.9.0 | 2026-12-07 | Mike Fullerton | Matched to the principle-formatting and guideline-formatting research (Q12): a principle's or guideline's doc carries its title once, as the front-matter `title`; the summary says what and when, with no ~120-character size |

@@ -4,11 +4,11 @@
     "id": "2a22b563-afb5-4615-96ae-338eafd5eb81",
     "title": "Make illegal states unrepresentable",
     "type": "principle",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "accepted",
     "language": "en",
     "created": "2026-06-09",
-    "modified": "2026-11-19",
+    "modified": "2026-12-30",
     "author": "Mike Fullerton",
     "copyright": "2026 Mike Fullerton",
     "license": "MIT",
@@ -32,9 +32,13 @@
       "https://deviq.com/practices/parse-dont-validate/"
     ],
     "approved-by": "approve-artifact v2.0.0",
-    "approved-date": "2026-11-19"
+    "approved-date": "2026-11-19",
+    "activities": [
+      "when/input-handling",
+      "when/data-modeling"
+    ]
   },
-  "synced": "be1c1221ce625de3",
+  "synced": "04f80ec987422f8a",
   "parts": [
     {"part": "intro"},
     {"part": "rules", "heading": "Rules", "role": "rules"},
