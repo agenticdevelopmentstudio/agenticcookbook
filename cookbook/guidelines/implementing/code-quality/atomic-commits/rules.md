@@ -4,7 +4,7 @@
 - **should-commit-as-work-progresses**: Commits SHOULD happen as work progresses.
 - **should-not-batch-unrelated-changes**: Unrelated changes SHOULD NOT be batched up.
 - **should-build-every-logical-change**: For every logical change, SHOULD run the platform build command (`xcodebuild`, `./gradlew build`, `npm run build`, `dotnet build`, `cargo build`).
-- **must-pass-build-and-tests-before-commit**: The build MUST pass and existing tests MUST still pass before committing.
+- **must-pass-build-and-tests-before-commit**: The build MUST pass and existing tests MUST still pass before committing, except for a commit that saves a session's unfinished work on the session's own branch as the session is about to end, which follows `ask-about-work-that-does-not-pass` in [adc.guideline.implementing.source-control.agent-git-sessions](cookbook:abe13e04-1bcb-4377-97f7-2d9f1d6e2803).
 - **should-commit-each-passing-change**: SHOULD commit each passing change with a descriptive message before moving to the next logical change.
 - **must-not-stack-uncommitted-changes**: Multiple uncommitted changes MUST NOT be stacked.
 - **should-fix-broken-build-before-moving-on**: If a change breaks the build, SHOULD fix it before moving on — SHOULD NOT add more changes on top of a broken state.

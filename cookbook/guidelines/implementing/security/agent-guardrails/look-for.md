@@ -11,7 +11,7 @@
 - `should-constrain-agency-to-minimum`: tools, permissions or autonomy granted beyond what the agent's task needs
 - `allow-list-tools`: an explicit tool allow-list checked in code at the call boundary; an agent able to call any registered tool breaks it
 - `least-privilege`: each tool's credentials, scopes and data access; a shared admin token or broad credential breaks it
-- `human-in-the-loop`: payments, deletes, external sends and infra changes gated on explicit human confirmation before they run
+- `human-in-the-loop`: payments, deletes, external sends and infra changes, except a coding agent's deletion of git branches and worktrees, gated on explicit human confirmation before they run
 - `caps`: spending, rate and iteration limits on tool use; an unbounded agent loop breaks it
 - `kill-switch`: an operator-reachable control that halts the agent and revokes its tool access
 - `circuit-breakers`: repeated failures, guardrail trips or anomalous cost/rate pausing the agent and alerting

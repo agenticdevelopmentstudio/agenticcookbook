@@ -3,8 +3,8 @@
 - `may-touch-multiple-files-for-one-concept`: files in one commit that share no concept (an interface with an unrelated module), as opposed to an interface and its implementation or a component and its test
 - `should-commit-as-work-progresses`: a branch whose work lands in one large commit at the end instead of commits made as it progressed
 - `should-not-batch-unrelated-changes`: unrelated changes bundled into one commit
-- `should-build-every-logical-change`: a commit that does not build when checked out on its own
-- `must-pass-build-and-tests-before-commit`: a commit at which the build fails or an existing test fails
+- `should-build-every-logical-change`: a commit that does not build when checked out on its own, other than a commit whose message says it saves a session's unfinished work on the session's own branch as the session is about to end
+- `must-pass-build-and-tests-before-commit`: a commit at which the build fails or an existing test fails, other than a commit whose message says it saves a session's unfinished work on the session's own branch as the session is about to end
 - `should-commit-each-passing-change`: a passing change left uncommitted while the next one starts, or a commit with a message that does not describe it
 - `must-not-stack-uncommitted-changes`: several logical changes landing together in one commit because they were stacked uncommitted
 - `should-fix-broken-build-before-moving-on`: a broken commit followed by more feature commits before the fix

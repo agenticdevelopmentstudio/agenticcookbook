@@ -4,7 +4,7 @@
 - `should-commit-as-work-progresses`: the commits were made as work progressed, or the branch says why not
 - `should-not-batch-unrelated-changes`: no commit batches unrelated changes, or the commit says why
 - `should-build-every-logical-change`: each logical change was built with the platform build command, or the branch says why not
-- `must-pass-build-and-tests-before-commit`: at every commit the build passes and existing tests still pass
+- `must-pass-build-and-tests-before-commit`: at every commit, other than a commit whose message says it saves a session's unfinished work on the session's own branch as the session is about to end, the build passes and existing tests still pass
 - `should-commit-each-passing-change`: each passing change was committed with a descriptive message before the next began, or the branch says why not
 - `must-not-stack-uncommitted-changes`: no commit is the product of multiple stacked uncommitted changes
 - `should-fix-broken-build-before-moving-on`: no change was added on top of a broken build state, or the branch says why

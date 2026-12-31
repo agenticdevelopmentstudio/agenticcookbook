@@ -11,7 +11,7 @@
 - `should-constrain-agency-to-minimum`: whether the agent's agency is constrained to the minimum required
 - `allow-list-tools`: whether the agent is limited to an explicit tool allow-list enforced deterministically at the call boundary
 - `least-privilege`: whether each tool runs with the narrowest scopes, credentials and data access needed, with no shared admin tokens
-- `human-in-the-loop`: whether every high-impact or irreversible action requires explicit human confirmation before execution
+- `human-in-the-loop`: whether every high-impact or irreversible action, except a coding agent's deletion of git branches and worktrees, requires explicit human confirmation before execution
 - `caps`: whether spending, rate and iteration caps bound tool use
 - `kill-switch`: whether a kill switch that halts the agent and revokes its tool access exists and is reachable by operators
 - `circuit-breakers`: whether repeated failures, guardrail trips or anomalous cost/rate trip a circuit breaker that pauses the agent and alerts

@@ -11,7 +11,7 @@
 - **should-constrain-agency-to-minimum**: Agency **SHOULD** be constrained to the minimum required (OWASP LLM06:2025 Excessive Agency).
 - **allow-list-tools**: The agent **MUST** be limited to an explicit allow-list of tools; tool guardrails **MUST** be enforced deterministically at the call boundary.
 - **least-privilege**: Each tool **MUST** run with the narrowest scopes, credentials, and data access needed — no shared admin tokens.
-- **human-in-the-loop**: High-impact or irreversible actions (payments, deletes, external sends, infra changes) **MUST** require explicit human confirmation before execution.
+- **human-in-the-loop**: High-impact or irreversible actions (payments, deletes, external sends, infra changes) **MUST** require explicit human confirmation before execution, except a coding agent's deletion of git branches and worktrees, which follows `confirm-deletions-by-name` in [adc.guideline.implementing.source-control.agent-git-sessions](cookbook:abe13e04-1bcb-4377-97f7-2d9f1d6e2803).
 - **caps**: Spending, rate, and iteration caps **MUST** bound tool use to prevent runaway loops and unbounded consumption (OWASP LLM10:2025).
 - **kill-switch**: A kill switch that halts the agent and revokes its tool access **MUST** exist and be reachable by operators.
 - **circuit-breakers**: Repeated failures, guardrail trips, or anomalous cost/rate **SHOULD** trip a circuit breaker that pauses the agent and alerts.

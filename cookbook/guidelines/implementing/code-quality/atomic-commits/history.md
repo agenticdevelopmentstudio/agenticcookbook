@@ -1,6 +1,7 @@
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 2.0.0 | 2026-12-31 | Mike Fullerton | Except a commit that saves a session's unfinished work, which agent-git-sessions covers, from the passing-build rule |
 | 1.4.0 | 2026-11-19 | Mike Fullerton | Devteam's review text moved in (R7) |
 | 1.3.0 | 2026-11-19 | Mike Fullerton | Roles on parts; named rules; reviewer and build bars written from its own rules |
 | 1.2.3 | 2026-11-19 | Mike Fullerton | Fold guidelines/shipping/atomic-commits into this topic; its text this lacked added unroled as small-diffs-for-agent-generated-changes-2 |
