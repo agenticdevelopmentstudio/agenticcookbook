@@ -2,7 +2,8 @@
 
 - **Date:** 2026-12-30
 - **Session:** `b54e2a61-5911-47ed-affb-de406753323c`
-- **Branch:** `quickfix-readme-cookbook-install`, `quickfix-dev-team-link-tbd`, `quickfix-github-org-rename`, `quickfix-remove-tbd-workflows`, `quickfix-agent-git-sessions`
+- **Branch:** `quickfix-readme-cookbook-install`, `quickfix-dev-team-link-tbd`, `quickfix-github-org-rename`, `quickfix-remove-tbd-workflows`, `quickfix-agent-git-sessions`,
+  `agentic-fix-resolve-loose-ends`
 
 ## Orientation
 
@@ -10,7 +11,9 @@ The owner asked how this repo is installed. The README's Quick Start still gave 
 `/install-cookbook` from the dev-team plugin. The owner ran the installer and asked for the README to be updated. It
 was, in PR #108 (`70d474fa`). They also asked what `tbd`, `references` and `guide` are for, and then had
 `tbd/workflows/` retired: PR #113 removed eight of its nine files, and the new guideline
-`implementing/source-control/agent-git-sessions` replaced the last.
+`implementing/source-control/agent-git-sessions` replaced the last. The owner then asked for all loose ends to be
+resolved: PR #116 here and adtoolkit PR #441 closed the two reported ones, and the docs commit after them the stale
+skill names and the empty getting-started guide.
 
 ## Decisions
 
@@ -41,6 +44,17 @@ was, in PR #108 (`70d474fa`). They also asked what `tbd`, `references` and `guid
 - **The author agent read its role from the `teams` repo.** `/grow-cookbook` names
   `~/.myagenticteams/cookbookteam/install/team-leads/guideline-author.md`, which is not installed here. The owner approved
   `participants/lead/cookbook/guideline-author/` in its place for this guideline only.
+- **`atomic-commits` excepts a commit that saves unfinished work as a session is about to end** (2.0.0). The researched
+  guideline has the agent ask first, so the exception points there. It was made by hand, ahead of that topic's
+  research; both routed findings are marked settled in their `write-brief.md`.
+- **`agent-guardrails` leaves branch and worktree deletion to `confirm-deletions-by-name`** (2.0.0), by the owner's
+  ruling of 2026-12-01 that overlapping rules take the lower strength.
+- **`/grow-cookbook`'s fallback author takes its role file as `author_role`**: the installed team's, else a `teams`
+  checkout's `teams/cookbookteam/team-leads/guideline-author.md` (grow-cookbook 1.7.23). Rejected: installing the teams
+  on this machine, which the owner had not asked for, and copying the role into adtoolkit, which would make two.
+- **The README and `.claude/CLAUDE.md` no longer list dev-team's cookbook skills.** None of them exists in
+  `myagenticteams/agenticdevteam`. The recipes and ingredients of the PR review bots still name
+  `/contribute-to-cookbook` and `/validate-cookbook`: there they are part of the design being specified.
 - **Considered and rejected: moving `tbd/workflows/` back to `cookbook/workflows/`.** That is where the engine looked for
   the concerns file, but the content repeated guidelines. adtoolkit dropped that lookup the same day (`56fcf622`).
 
@@ -58,15 +72,11 @@ was, in PR #108 (`70d474fa`). They also asked what `tbd`, `references` and `guid
 
 ## Open threads
 
-- The README and `.claude/CLAUDE.md` still list dev-team's skills, `/install-cookbook` among them. None of the six
-  `*-cookbook*` skills the README names is in `myagenticteams/agenticdevteam`.
-- `atomic-commits` says the build and tests must pass before any commit, which conflicts with saving unfinished work at
-  the end of a session. The finding waits in that topic's `write-brief.md` under `docs/grow-cookbook/`, and a smaller one
-  on confirming deletions waits in `agent-guardrails`'s. Neither guideline has been researched yet.
-- `/grow-cookbook` stops at the missing author role file for every new guideline until the cookbook team is installed or
-  the skill names another path.
-- `tbd/compliance/` is all that is left in `tbd/`. Moving it needs the same change in adtoolkit, which reads it by path.
-- `guide/introduction/getting-started.md` is still a TODO stub.
+- grow-cookbook 1.7.23 is merged but not installed on this machine: the skill in use changes when adtoolkit's
+  `./install` runs.
+- `tbd/compliance/` is all that is left in `tbd/`. Moving it needs the same change in adtoolkit, which reads it by path,
+  and the owner has not said where it belongs.
+- `guide/appendix/contributing/AUTHORING.md` still describes the "Litterbox" repo's layout.
 
 ## Pointers
 

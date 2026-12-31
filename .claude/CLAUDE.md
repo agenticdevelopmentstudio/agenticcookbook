@@ -58,7 +58,7 @@ Supporting content (not artifacts): compliance checks, reference material.
 
 ### dev-team
 
-Multi-agent development system, distributed as a Claude Code plugin. Orchestrates teams of specialist agents (13 domain + 6 platform) for product discovery, code generation, and linting. All user-facing cookbook skills live here: `/install-cookbook`, `/configure-cookbook`, `/contribute-to-cookbook`, `/validate-cookbook`, `/cookbook-help`, `/dev-team lint`, and others.
+Multi-agent development system, distributed as a Claude Code plugin. Orchestrates teams of specialist agents (13 domain + 6 platform) for product discovery, code generation, and linting. It holds no cookbook skill: those are adtoolkit's.
 
 Repo: tbd - coming soon
 
@@ -99,7 +99,7 @@ Key rules:
 6. Clean up: `ExitWorktree action:remove` (Claude Code) or `git worktree remove <path>`
 7. Pull main: `git pull`
 
-**Fork-based contributions**: External contributors who don't have push access use a fork. The workflow is the same (worktree, branch, commit, push, PR), but `origin` points to the fork and the PR targets `agenticdevelopmentstudio/agenticcookbook` via `--head <user>:<branch>`. The `/contribute-to-cookbook` skill (in dev-team) detects this automatically.
+**Fork-based contributions**: External contributors who don't have push access use a fork. The workflow is the same (worktree, branch, commit, push, PR), but `origin` points to the fork and the PR targets `agenticdevelopmentstudio/agenticcookbook` via `--head <user>:<branch>`.
 
 ## Writing New Content
 

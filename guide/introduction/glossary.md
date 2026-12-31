@@ -2,11 +2,11 @@
 id: a7c3e1f2-9b4d-4e6a-8c5f-2d3e4f5a6b7c
 title: "Glossary"
 type: reference
-version: 2.0.1
+version: 2.0.2
 status: accepted
 language: en
 created: 2026-03-28
-modified: 2026-12-12
+modified: 2026-12-31
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
@@ -55,7 +55,7 @@ Definitions of terms used throughout the Agentic Developer Cookbook.
 
 **Structural Element** — A named node in a cookbook's structure tree. Each structural element has a spec (referencing an ingredient or recipe), a description, optional platform overrides, dependencies on sibling elements, and child structural elements. The recursive nesting of structural elements defines the architecture of a cookbook.
 
-**Skill** — A Claude Code extension that performs a specific task when invoked by name (e.g., `/validate-cookbook`, `/lint-recipe`). Defined by a `SKILL.md` file in a directory under `skills/`.
+**Skill** — A Claude Code extension that performs a specific task when invoked by name (e.g., `/create-artifact`, `/grow-cookbook`). Defined by a `SKILL.md` file in a directory under `skills/`.
 
 **Tier** — A participation level determining how much of the cookbook a project adopts. Three tiers, each additive: (1) guidelines and verification, (2) recipe conformance, (3) community contribution.
 
@@ -71,6 +71,7 @@ Definitions of terms used throughout the Agentic Developer Cookbook.
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 2.0.2 | 2026-12-31 | Mike Fullerton | The example skills named are ones that exist |
 | 2.0.1 | 2026-12-12 | Mike Fullerton | The commands named are `cookbook-project`'s |
 | 2.0.0 | 2026-11-09 | Mike Fullerton | cookr format 2: UUID, rdid and Index replace Domain |
 | 1.4.0 | 2026-09-25 | Mike Fullerton | Library cookbooks: Reference Implementations section and cookbook.json code block |

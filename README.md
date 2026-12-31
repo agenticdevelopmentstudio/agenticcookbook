@@ -142,17 +142,7 @@ The cookbook tools read some of this repo's content as they run: `cookbook/princ
 
 Multi-agent development system, distributed as a Claude Code plugin. Orchestrates teams of specialist agents (13 domain experts + 6 platform experts) for product discovery, code generation, and linting.
 
-All user-facing cookbook skills are provided by dev-team:
-
-| Skill | Purpose |
-|-------|---------|
-| `/install-cookbook` | Onboarding — set up CLAUDE.md and install rules |
-| `/configure-cookbook` | Manage preferences (recipe prompts, contribution prompts, optional rules) |
-| `/plan-cookbook-recipe` | Interactive recipe design |
-| `/contribute-to-cookbook` | Create a PR to the cookbook |
-| `/validate-cookbook` | Validate cookbook integrity — frontmatter, references, indexes, placement |
-| `/cookbook-help` | Interactive guide — setup status, content overview, troubleshooting |
-| `/dev-team lint` | Lint artifacts against cookbook standards |
+It holds no cookbook skill. Installing and using a cookbook is the `cookbook` command's job (see *Quick Start*), and working on one is the authoring skills' (see *Working on the Cookbook*).
 
 Repo: tbd - coming soon
 
@@ -191,7 +181,7 @@ Lint and approval are commands, not skills: `cookbook-project <kind> lint <artif
 
 ## Contributing
 
-To contribute recipes, use `/contribute-to-cookbook` (via the dev-team plugin: tbd - coming soon) — it handles both admin (push access) and external (fork-based) workflows automatically.
+To contribute, make the change on a branch (in a fork, if you don't have push access), run `cookbook-project check`, and open a pull request against `agenticdevelopmentstudio/agenticcookbook`.
 
 ## License
 
