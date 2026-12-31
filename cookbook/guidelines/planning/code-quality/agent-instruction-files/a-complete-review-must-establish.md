@@ -1,15 +1,26 @@
 
-- `must-ship-root-instruction-file`: whether the repository root holds at least one machine-targeted instruction file covering build, test, run, conventions and boundaries
-- `should-symlink-one-canonical-file`: whether a repo serving both Claude Code and other agents keeps one canonical file with the other a symlink
-- `must-state-build-test-run-commands`: whether the file states the exact build, test and run commands, including required setup and environment variables
-- `should-state-conventions`: whether the file states code style, naming and project-specific patterns
-- `should-describe-project-layout`: whether the file says where source, tests and config live
-- `should-state-out-of-scope`: whether the file states what is off-limits and which actions need asking first
-- `may-include-commit-security-deploy-notes`: whether any commit/PR, security or deployment notes the file carries are correct
-- `should-nest-per-package-files`: whether each package of a multi-package repo has its own scoped instruction file
-- `should-keep-repo-wide-guidance-at-root`: whether repo-wide guidance lives in the root file
-- `should-keep-only-differences-in-nested-files`: whether nested files hold only what differs for their package
-- `must-stay-concise`: whether the file is concise and high-signal, holding only durable, load-bearing instructions
-- `should-delete-obsolete-instructions`: whether the file still holds instructions that are obsolete, obvious, or contradicted by the code
+- `should-ship-root-instruction-file`: whether the repository root holds an instruction file, either `AGENTS.md` or one under a name that every agent used there reads
+- `should-share-one-canonical-file`: whether the guidance shared by agents that read different file names is in one canonical file, which each other agent reaches by a means it supports, and not in copies edited by hand
+- `should-import-instead-of-symlink-for-windows-clones`: whether, in a repository someone clones on Windows, an import is used instead of a symbolic link to give the canonical file to every agent that follows imports
+- `should-put-the-wrapper-beside-every-agents-md`: whether, in a repository that has a `CLAUDE.md`, every `AGENTS.md` has a `CLAUDE.md` beside it, or in `.claude/` for the one at the root, that brings it in by an import or a symbolic link
+- `should-verify-each-host-loads-the-file`: whether each agent the repository relies on was checked to load every instruction file that the change sets up, nests or shares
+- `should-state-build-test-run-commands`: whether the file gives the exact commands, with their flags, that the project has for building, testing, typechecking and linting it and for its common workflows, such as running it, and any setup those commands need, such as an environment variable
+- `should-state-conventions`: whether the file states the code style, naming and project-specific patterns that the agent is to follow and no formatter or linter enforces
+- `should-describe-only-non-obvious-layout`: whether everything the file says about the layout is a meaning that file and directory names do not reveal, with no copied directory listing
+- `should-state-out-of-scope`: whether the file states what is off-limits: files or directories not to edit, by path and with what to change instead where there is something, commands not to run, and any "ask first" actions
+- `may-include-commit-security-deploy-notes`: whether any commit/PR conventions, security gotchas and deployment steps or notes the file carries are ones a new teammate would be told and are correct for the project
+- `should-leave-tool-enforced-style-to-the-tool`: whether any instruction repeats a rule that a formatter or linter enforces for the project
+- `should-not-hold-credentials`: whether any instruction file contains credentials, secrets or private operational details
+- `should-keep-personal-preferences-out`: whether a shared instruction file holds one person's preferences that the team does not also want
+- `should-enforce-hard-limits-outside-the-file`: whether every limit that has to hold whatever the agent decides is enforced by a control outside the instruction file
+- `should-nest-per-package-files`: whether each package of a multi-package repo that has instructions of its own has a scoped instruction file inside it
+- `should-keep-only-differences-in-nested-files`: whether the root file holds the repo-wide guidance, and nested files hold only what differs for their own package or directory, repeating none of the root file's guidance
+- `should-not-contradict-across-instruction-files`: whether any two instruction files that an agent can load together contradict each other
 - `should-be-specific-and-verifiable`: whether every instruction is specific and verifiable
-- `should-review-on-structure-change`: whether the file was updated with the change to build/test commands or project structure
+- `should-stay-concise`: whether the file is concise, written as short, self-contained statements
+- `should-set-instruction-file-size-limit`: whether the team has set `instruction-file-size-limit` and the instruction files stay within it
+- `should-delete-obsolete-instructions`: whether the file still holds instructions that are obsolete, obvious from the repository, contradicted by the code, or that would not change what the agent does
+- `should-review-on-structure-change`: whether the instruction file was reviewed along with each change to the build or test commands, the project's structure or its dependencies, and updated where it no longer matched
+- `should-review-instruction-files-as-code`: whether a code owner reviews each change to an instruction file, the change is scanned for hidden Unicode characters, and a file from an untrusted source is reviewed before an agent runs with it
+- `should-not-ship-a-generated-file-unedited`: whether every instruction file that a model drafted was edited down to what the repository does not already say
+

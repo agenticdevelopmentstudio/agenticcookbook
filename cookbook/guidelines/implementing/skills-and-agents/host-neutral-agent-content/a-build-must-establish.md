@@ -1,0 +1,22 @@
+
+- `should-write-for-any-agent`: all content for agents is written for any agent or says in its own text which product it is meant for, or the reason is recorded
+- `should-name-the-supported-hosts`: the shared content, or its collection, names the hosts it supports, and they are those in `supported-hosts`, or the reason is recorded
+- `should-name-the-action-not-the-host-tool`: every instruction in shared content describes its action without naming a host's built-in tool or using one host's syntax for invoking a skill, or the reason is recorded
+- `should-name-exact-external-tools`: every particular external tool that the work needs and the target environment has is named exactly, an MCP tool with its server and the command for a fragile operation given exactly, or the reason is recorded
+- `should-not-hardcode-model-names`: no instruction in shared content hardcodes a model's name, or the reason is recorded
+- `should-state-a-condition-and-fallback-for-host-only-capabilities`: every use of a capability that not every supported host has is conditional, and says the fallback or, where there is no equivalent, the constraint, or the reason is recorded
+- `should-keep-one-shared-body`: the content has one shared body and no copy of it is edited by hand to fit a host, or the reason is recorded
+- `should-put-host-differences-in-additions`: everything that differs from host to host, other than a condition, fallback or constraint, is in an addition for the host it concerns, outside the shared body, and every tool name there was taken from the host, with none invented, or the reason is recorded
+- `may-generate-host-copies-from-one-source`: every copy or file generated for a host comes from the one shared source
+- `should-choose-a-host-sharing-mechanism`: `host-sharing-mechanism` has a value set by the team that covers each supported host, or the reason is recorded
+- `should-not-depend-on-symlinks-in-windows-clones`: in a repository that anyone clones on Windows, no shared content depends on a symbolic link kept in Git, or the reason is recorded
+- `must-include-name-and-description`: every shared skill has a `description` and a `name` that matches its parent directory's name
+- `should-prefer-specification-fields`: the frontmatter of every shared skill has only fields the specification defines, with any other property under `metadata`, or the reason is recorded
+- `should-not-rely-on-a-field-a-host-may-ignore`: no shared skill relies on a frontmatter field that a supported host may ignore, or the reason is recorded
+- `should-give-skills-names-that-describe-the-task`: the name of every shared skill describes its task, or its users always mention the skill explicitly, or the reason is recorded
+- `should-use-relative-paths-for-bundled-files`: every reference to a bundled file is a path relative to the skill's root, with no variable that one host substitutes, or the reason is recorded
+- `should-use-forward-slashes-in-paths`: every path in shared content uses `/` separators, or the reason is recorded
+- `should-validate-against-the-specification`: every shared skill passes validation against the specification, or the reason is recorded
+- `should-scan-shared-content-for-host-assumptions`: the shared content has been scanned for assumptions about one host or platform, or the reason is recorded
+- `should-run-content-in-each-supported-host`: the content has been run in every host it claims to support, with each model it is planned for, or the reason is recorded; a validator's pass is not such a run
+

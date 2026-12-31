@@ -1,0 +1,2324 @@
+{
+  "topic": "host-neutral-agent-content",
+  "artifact": "cookbook/guidelines/implementing/skills-and-agents/host-neutral-agent-content",
+  "scope": "How to write skills, instructions and other agent-facing content that more than one agent command-line tool (a host) can load: neutral wording, naming an action or an exact tool, one shared body with host additions, host-only capabilities, portable fields, and how an author checks it. Out of scope: the root instruction file (agent-instruction-files), each host's own configuration, general authoring craft (authoring-skills-and-rules), and installing into a host's directory (never-clobber-user-files).",
+  "base_commit": "aa795f10ce224ad149e5a5a057d40af76d33ffaa",
+  "research_type": "Technology / software (intent Do; domain agent-facing content loaded by several hosts; method open standards, host owners' documentation, published studies of instruction and skill files, practitioner sources). Technical bar MEDIUM, no escalation; each figure on an effect takes the Scientific / empirical and Statistical bars.",
+  "questions": [
+    {
+      "id": "best-practices",
+      "text": "Best practices: what is current best practice for this topic?"
+    },
+    {
+      "id": "known-solutions",
+      "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"
+    },
+    {
+      "id": "platform-guidelines",
+      "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"
+    },
+    {
+      "id": "experts-view",
+      "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"
+    }
+  ],
+  "methodology": {
+    "method": "guidelines/researching/process/research-methodology-and-sources: classify (technology / software); read the open standards and each host owner's documentation first; then studies that ran the same skill or instruction file in several agents; then maintainers of multi-host skill sets, for what no primary source covers (naming actions, per-host additions, fallbacks).",
+    "search_strategy": "Topic-only web searches for portable skill wording, cross-harness benchmarks, context-file studies, field handling and symlinks on Windows, then direct fetches of each owner's page. Each claim records its search, or says that the page was fetched directly.",
+    "inclusion": "Pages fetched and read on 2026-12-31 that state a rule, a behaviour, a practice or a measurement in their own words. For a study with several versions, the latest version.",
+    "exclusion": "Pages not fetched; search-result summaries; an article on skill portability that declares itself fully AI-generated; third-party compatibility tables that disagree with one another; the cookbook's own rules."
+  },
+  "agents": [
+    "grow-cookbook research agent"
+  ],
+  "sources": [
+    "https://arxiv.org/html/2607.00911",
+    "https://agentskills.io/skill-creation/using-scripts.md",
+    "https://agentskills.io/skill-creation/best-practices.md",
+    "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
+    "https://arxiv.org/html/2602.12670v4",
+    "https://arxiv.org/html/2608.08453",
+    "https://arxiv.org/html/2603.22744v2",
+    "https://arxiv.org/html/2602.11988",
+    "https://arxiv.org/html/2605.03353",
+    "https://raw.githubusercontent.com/intellectronica/ruler/main/README.md",
+    "https://raw.githubusercontent.com/dyoshikawa/rulesync/main/README.md",
+    "https://raw.githubusercontent.com/wshobson/agents/main/docs/authoring.md",
+    "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/create-skills",
+    "https://agentskills.io/specification.md",
+    "https://raw.githubusercontent.com/agentskills/agentskills/main/skills-ref/README.md",
+    "https://raw.githubusercontent.com/agentskills/agentskills/main/skills-ref/src/skills_ref/validator.py",
+    "https://learn.chatgpt.com/docs/build-skills",
+    "https://code.claude.com/docs/en/skills.md",
+    "https://docs.github.com/en/copilot/reference/custom-agents-configuration",
+    "https://code.visualstudio.com/docs/copilot/customization/agent-skills",
+    "https://code.claude.com/docs/en/memory.md",
+    "https://raw.githubusercontent.com/openai/codex/main/codex-rs/skills/src/assets/samples/skill-creator/SKILL.md",
+    "https://agents.md/",
+    "https://modelcontextprotocol.io/specification/latest/server/tools",
+    "https://code.visualstudio.com/docs/agents/reference/agent-skills-reference.md",
+    "https://moonshotai.github.io/kimi-cli/en/customization/skills.html",
+    "https://agentskills.io/client-implementation/adding-skills-support.md",
+    "https://geminicli.com/docs/cli/skills/",
+    "https://docs.grok.com/build/agents-window/skills",
+    "https://git-scm.com/docs/git-config",
+    "https://gitforwindows.org/symbolic-links",
+    "https://raw.githubusercontent.com/obra/superpowers/main/docs/porting-to-a-new-harness.md",
+    "https://raw.githubusercontent.com/obra/superpowers/main/skills/using-git-worktrees/SKILL.md",
+    "https://raw.githubusercontent.com/obra/superpowers/main/AGENTS.md",
+    "https://raw.githubusercontent.com/obra/superpowers/main/skills/using-superpowers/references/codex-tools.md"
+  ],
+  "dates": {
+    "researched": "2026-12-31",
+    "accessed": "2026-12-31"
+  },
+  "summary": "The open standard fixes the file: a skill needs name and description, and six frontmatter fields are defined. Hosts differ on the rest: Claude Code silently ignores an unknown field, while Anthropic's packaging and the reference validator refuse one. No standard or host owner found says to name actions instead of a host's tools; that advice comes from maintainers of multi-host skill sets, and is SHOULD. Exact names are right for commands, libraries and MCP tools. Copies drift: many reused skills never receive upstream changes, so one body with host additions, or copies generated from one source, is the supported pattern. For a capability one host has, the sources state a condition and a fallback, or document the limit; none supports an absolute \"never\". Benchmarks show that the host changes how much a skill helps, so content is run in each host it claims to support. Nothing found measures neutral wording against host-specific wording.",
+  "open_questions": [],
+  "limitations": [
+    "No study was found that compares host-neutral wording with host-specific wording of the same skill. SkillsBench, LH-Bench and the AGENTS.md study measure whether a skill or file helps in each agent, not how it is worded.",
+    "Naming actions instead of tools, per-host additions and fallbacks rest on two multi-host projects (obra/superpowers and wshobson/agents). No open standard or host owner found states them as rules, so none can be a MUST.",
+    "The SkCC results come from the tool's own authors, and its compiled condition adds safety constraints as well as host formatting, so they do not show that formatting alone helps.",
+    "The studies of copied skills measure copies of registry skills in repositories, not forks kept per host. That a per-host fork drifts in the same way is an inference.",
+    "What Codex, Copilot, Gemini CLI, Grok Build and Kimi Code CLI do with an unknown SKILL.md field was not found in their documentation. Only Claude Code, Anthropic's packaging and the reference validator state it.",
+    "That other hosts do not substitute ${CLAUDE_SKILL_DIR} or $ARGUMENTS is inferred from the specification and the pages read, which do not mention them; no host was run to confirm it.",
+    "That Claude Code does not read .agents/skills is inferred from its documentation listing only its own directories; it is not stated.",
+    "The Cursor skills address redirected to a Grok Build page on docs.grok.com. The claim is made of the product that page names.",
+    "Directories, fields and version numbers are as documented on 2026-12-31, and change often. They are dated reference material, not rules.",
+    "No source gives a rule for how content about one agent marks itself beyond the compatibility field and a headed section; at least one host reads that field without acting on it.",
+    "The portability detectors of the 138K-file study are regular expressions, and the paper reports no precision for them.",
+    "Citations were chained only from the pages read, not to saturation, and academic search did not start from OpenAlex."
+  ],
+  "license": "MIT (this research record); quoted material remains under its sources' terms and is quoted for verification.",
+  "claims": [
+    {
+      "id": "registries-should-promote-agent-neutral-skills",
+      "question": "best-practices",
+      "claim": "A 2026 study of reused skills recommends that platforms promote agent-neutral skill designs, having often seen skills tailored to one agent whose later maintenance is largely porting instructions to other models.",
+      "quote": "First, platforms should promote agent-neutral skill designs. We frequently observe skills tailored to a single agent, such as Claude, whose subsequent maintenance largely involves porting instructions to other models like Codex.",
+      "citations": [
+        {
+          "title": "From Registry to Repository: How AI Agent Skills Are Written, Adapted, and Maintained (v2)",
+          "author": "Gao et al.",
+          "publisher": "arXiv",
+          "date": "2026-07-06",
+          "url": "https://arxiv.org/html/2607.00911",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "preprint",
+      "generated_by": "grow-cookbook research agent",
+      "query": "arXiv 2026 empirical study portability of agent skills across coding agents harness-specific assumptions SKILL.md compatibility analysis",
+      "trust": {
+        "score": 66,
+        "basis": "Preprint with a disclosed method; a recommendation the authors draw from qualitative coding, not a measured effect of neutral wording."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "spec-state-prerequisites",
+      "question": "best-practices",
+      "claim": "The Agent Skills guide tells authors to state prerequisites in SKILL.md instead of assuming the agent's environment has them.",
+      "quote": "**State prerequisites** in your `SKILL.md` (e.g., \"Requires Node.js 18+\") rather than assuming the agent's environment has them.",
+      "citations": [
+        {
+          "title": "Using scripts in skills",
+          "author": "Agent Skills",
+          "publisher": "agentskills.io",
+          "date": "n.d.",
+          "url": "https://agentskills.io/skill-creation/using-scripts.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on scripts in skills",
+      "trust": {
+        "score": 86,
+        "basis": "The standard's own authoring guide, in direct words. It speaks of environment prerequisites; applying it to a host capability is an extension."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "spec-guide-name-particular-tools",
+      "question": "best-practices",
+      "claim": "The Agent Skills guide says a skill should focus on what the agent would not know, and lists the particular tools or APIs to use among those things.",
+      "quote": "Focus on what the agent *wouldn't* know without your skill: project-specific conventions, domain-specific procedures, non-obvious edge cases, and the particular tools or APIs to use.",
+      "citations": [
+        {
+          "title": "Best practices for skill creators",
+          "author": "Agent Skills",
+          "publisher": "agentskills.io",
+          "date": "n.d.",
+          "url": "https://agentskills.io/skill-creation/best-practices.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on skill authoring best practices",
+      "trust": {
+        "score": 86,
+        "basis": "The standard's own authoring guide. Its examples are libraries and commands, not a host's built-in tools."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "spec-guide-exact-command-when-fragile",
+      "question": "best-practices",
+      "claim": "The Agent Skills guide says to be prescriptive when operations are fragile, consistency matters, or a specific sequence must be followed.",
+      "quote": "**Be prescriptive** when operations are fragile, consistency matters, or a specific sequence must be followed:",
+      "citations": [
+        {
+          "title": "Best practices for skill creators",
+          "author": "Agent Skills",
+          "publisher": "agentskills.io",
+          "date": "n.d.",
+          "url": "https://agentskills.io/skill-creation/best-practices.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on skill authoring best practices",
+      "trust": {
+        "score": 86,
+        "basis": "The standard's own authoring guide; the example that follows is an exact shell command."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "anthropic-test-with-every-model-planned",
+      "question": "best-practices",
+      "claim": "Anthropic tells authors to test a skill with every model they plan to use it with, because its effectiveness depends on the underlying model.",
+      "quote": "Skills act as additions to models, so effectiveness depends on the underlying model. Test your Skill with all the models you plan to use it with.",
+      "citations": [
+        {
+          "title": "Skill authoring best practices",
+          "author": "Anthropic",
+          "publisher": "Claude Platform Docs",
+          "date": "n.d.",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on skill authoring best practices",
+      "trust": {
+        "score": 84,
+        "basis": "Vendor's own authoring guide, in the imperative. It speaks of models, not of hosts."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "skills-need-evaluation-under-several-harnesses",
+      "question": "best-practices",
+      "claim": "The SkillsBench authors conclude that skills should be evaluated under multiple harnesses, because some harnesses reliably retrieve and use skills while others acknowledge the content without invoking it.",
+      "quote": "Some harnesses reliably retrieve and use Skills, while others acknowledge Skills content but proceed without invoking it. Structured interfaces can also introduce long-trajectory failure modes (e.g., format drift), reducing the influence of early-injected Skills. This motivates evaluating Skills under multiple harnesses rather than treating “with Skills” as a single condition.",
+      "citations": [
+        {
+          "title": "SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks (v4)",
+          "author": "Li et al.",
+          "publisher": "arXiv",
+          "date": "2026-06-14",
+          "url": "https://arxiv.org/html/2602.12670v4",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "preprint",
+      "generated_by": "grow-cookbook research agent",
+      "query": "benchmark same skill across different agent harnesses Claude Code Codex Gemini CLI SkillsBench arXiv",
+      "trust": {
+        "score": 74,
+        "basis": "Preprint (listed as a NeurIPS 2026 poster) with a disclosed method and public trajectories; a recommendation drawn from its own runs."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "defect-guideline-no-platform-assumptions",
+      "question": "best-practices",
+      "claim": "A study of 138,133 public SKILL.md files gives as an authoring guideline: no hardcoded models, platform paths, or OS commands.",
+      "quote": "G11. No hardcoded models, platform paths, or OS commands.",
+      "citations": [
+        {
+          "title": "What Keeps Agent Skills from Being Reusable? Evidence from 138K SKILL.md Files",
+          "author": "Zhang et al.",
+          "publisher": "arXiv",
+          "date": "2026-08-09",
+          "url": "https://arxiv.org/html/2608.08453",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "preprint",
+      "generated_by": "grow-cookbook research agent",
+      "query": "arXiv 2026 empirical study portability of agent skills across coding agents harness-specific assumptions SKILL.md compatibility analysis",
+      "trust": {
+        "score": 64,
+        "basis": "Preprint with a disclosed method. The guideline is derived from regex detectors whose precision for portability was not audited."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "one-body-behaviour-contract-rarely-changes",
+      "question": "best-practices",
+      "claim": "In sampled skill updates, how a skill interacts with users, monitors runtime state and recovers from failures stays almost untouched, while customisation mainly adapts skills to local environments.",
+      "quote": "Customisation primarily adapts skills to local environments, whereas evolution accretes new inline domain knowledge. Across both, a stable behavioural contract—how a skill interacts with users, monitors runtime state, and recovers from failures—remains almost untouched.",
+      "citations": [
+        {
+          "title": "From Registry to Repository: How AI Agent Skills Are Written, Adapted, and Maintained (v2)",
+          "author": "Gao et al.",
+          "publisher": "arXiv",
+          "date": "2026-07-06",
+          "url": "https://arxiv.org/html/2607.00911",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "preprint",
+      "generated_by": "grow-cookbook research agent",
+      "query": "arXiv 2026 empirical study portability of agent skills across coding agents harness-specific assumptions SKILL.md compatibility analysis",
+      "trust": {
+        "score": 68,
+        "basis": "Preprint; qualitative coding of 444 modifications with a disclosed procedure. It describes local environments in general, not only hosts."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "harness-choice-changes-skill-benefit",
+      "question": "known-solutions",
+      "claim": "In SkillsBench, the same model with skills reached different pass rates under different harnesses: 60.8% against 52.8% for Gemini 3.1 Pro and 61.2% against 53.1% for Claude Opus 4.7, but 67.3% against 66.5% for GPT-5.5.",
+      "quote": "GPT-5.5 reaches 67.3% with Skills in OpenHands and 66.5% in Codex; Gemini 3.1 Pro reaches 60.8% in Gemini CLI but 52.8% in OpenHands; Claude Opus 4.7 reaches 61.2% in Claude Code and 53.1% in OpenHands.",
+      "citations": [
+        {
+          "title": "SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks (v4)",
+          "author": "Li et al.",
+          "publisher": "arXiv",
+          "date": "2026-06-14",
+          "url": "https://arxiv.org/html/2602.12670v4",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "preprint",
+      "generated_by": "grow-cookbook research agent",
+      "query": "benchmark same skill across different agent harnesses Claude Code Codex Gemini CLI SkillsBench arXiv",
+      "trust": {
+        "score": 72,
+        "basis": "Preprint, version 4 of 2026-06-14: 87 tasks, 18 model-harness configurations, three trials per task and condition. Three model families only; it measures the harness, not the wording of a skill."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "every-configuration-gained-from-skills",
+      "question": "known-solutions",
+      "claim": "In SkillsBench every one of 18 model-harness configurations improved with curated skills, by 4.1 to 25.7 percentage points and 16.6 on average.",
+      "quote": "Every one of the 18 model–harness configurations improves with curated Skills (Figure 1). The average gain is +16.6 pp, but the spread is large (+4.1 to +25.7 pp)",
+      "citations": [
+        {
+          "title": "SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks (v4)",
+          "author": "Li et al.",
+          "publisher": "arXiv",
+          "date": "2026-06-14",
+          "url": "https://arxiv.org/html/2602.12670v4",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "preprint",
+      "generated_by": "grow-cookbook research agent",
+      "query": "benchmark same skill across different agent harnesses Claude Code Codex Gemini CLI SkillsBench arXiv",
+      "trust": {
+        "score": 74,
+        "basis": "Preprint, version 4: 87 tasks and 9,396 result files, disclosed method. Tasks are terminal-based, and hosts and models are a limited set."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "small-ablation-gain-differs-by-harness",
+      "question": "known-solutions",
+      "claim": "A small LH-Bench ablation (7 paired runs) found that a SKILL.md helped Codex by 0.87 points and Gemini CLI by 0.05 on its skill score, which suggests the benefit is not uniform across harnesses.",
+      "quote": "Preliminary evidence from this small-scale ablation (n=7 paired runs) suggests that expert skills matter, but not uniformly across harnesses. Codex gains the most (+0.87 overall), with build verification improving from 1.00 to 2.67; without SKILL.md, it effectively fails to preview and iterate. Claude Code gains modestly (+0.15), with improvements concentrated in early-stage inspection and token extraction. Gemini CLI changes little (+0.05)",
+      "citations": [
+        {
+          "title": "LH-Bench: Skill-Grounded Evaluation of Long-Horizon Agents on Subjective Enterprise Tasks (v2)",
+          "author": "Chandwani and Gupta",
+          "publisher": "arXiv",
+          "date": "2026-05-29",
+          "url": "https://arxiv.org/html/2603.22744v2",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "preprint",
+      "generated_by": "grow-cookbook research agent",
+      "query": "benchmark same skill across different agent harnesses Claude Code Codex Gemini CLI SkillsBench arXiv",
+      "trust": {
+        "score": 42,
+        "basis": "Preprint; the authors call the ablation underpowered (2 to 3 runs per harness) and directional only."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "same-context-file-given-to-several-agents",
+      "question": "known-solutions",
+      "claim": "A 2026 study gave repository context files to several agents by writing them to AGENTS.md for Codex and Qwen Code and to CLAUDE.md for Claude Code.",
+      "quote": "For all agents, the context file is fed into their context, either by writing it to AGENTS.md for Codex and Qwen Code, or to CLAUDE.md for Claude Code.",
+      "citations": [
+        {
+          "title": "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents? (v3)",
+          "author": "Gloaguen et al.",
+          "publisher": "arXiv",
+          "date": "2026-09-29",
+          "url": "https://arxiv.org/html/2602.11988",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "preprint",
+      "generated_by": "grow-cookbook research agent",
+      "query": "empirical study AGENTS.md context files effect coding agents multiple agents evaluation arXiv",
+      "trust": {
+        "score": 74,
+        "basis": "Preprint (also listed at ICLR 2026) describing its own set-up."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "context-files-no-general-gain-across-agents",
+      "question": "known-solutions",
+      "claim": "A 2026 study found that repository context files do not generally improve task success, while raising inference cost by over 20% on average, across the models and coding agents tested.",
+      "quote": "Surprisingly, we find that providing context files does not generally improve task success rates, while increasing inference cost by over 20% on average. This observation holds across different LLMs, coding agents, and for both LLM-generated and developer-committed context files.",
+      "citations": [
+        {
+          "title": "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents? (v3)",
+          "author": "Gloaguen et al.",
+          "publisher": "arXiv",
+          "date": "2026-09-29",
+          "url": "https://arxiv.org/html/2602.11988",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "preprint",
+      "generated_by": "grow-cookbook research agent",
+      "query": "empirical study AGENTS.md context files effect coding agents multiple agents evaluation arXiv",
+      "trust": {
+        "score": 72,
+        "basis": "Preprint, version 3 of 2026-09-29: SWE-bench tasks plus 138 instances from 12 Python repositories, one run each. It measures presence of a file, not host-neutral wording."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "named-tool-in-context-file-raises-use",
+      "question": "known-solutions",
+      "claim": "A 2026 study of context files found that naming a tool in one increases coding agents' use of that tool.",
+      "quote": "We find that, if a tool name is mentioned in the context files, this increases its usage by the coding agents.",
+      "citations": [
+        {
+          "title": "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents? (v3)",
+          "author": "Gloaguen et al.",
+          "publisher": "arXiv",
+          "date": "2026-09-29",
+          "url": "https://arxiv.org/html/2602.11988",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "preprint",
+      "generated_by": "grow-cookbook research agent",
+      "query": "empirical study AGENTS.md context files effect coding agents multiple agents evaluation arXiv",
+      "trust": {
+        "score": 70,
+        "basis": "Preprint; its examples are command-line tools such as uv and repository-specific tools, not a host's built-in tools."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "per-framework-compilation-raised-pass-rates",
+      "question": "known-solutions",
+      "claim": "The SkCC authors report that skills compiled by their tool had higher pass rates than the uncompiled baseline on all four frameworks tested, by 7.0 percentage points on average.",
+      "quote": "Across all four frameworks, the SkCC condition achieves higher pass rates and mean rewards than the Baseline condition. The average pass rate improvement across frameworks is +7.0 percentage points",
+      "citations": [
+        {
+          "title": "SkCC: Portable and Secure Skill Compilation for Cross-Framework LLM Agents (v4)",
+          "author": "Ouyang et al.",
+          "publisher": "arXiv",
+          "date": "2026-06-03",
+          "url": "https://arxiv.org/html/2605.03353",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "preprint",
+      "generated_by": "grow-cookbook research agent",
+      "query": "arXiv 2026 empirical study portability of agent skills across coding agents harness-specific assumptions SKILL.md compatibility analysis",
+      "trust": {
+        "score": 50,
+        "basis": "Preprint evaluating the authors' own tool. The baseline is one SKILL.md deployed identically; the compiled condition adds safety constraints as well as per-framework formatting, so the effect of formatting alone is not isolated."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "compiled-format-does-not-transfer",
+      "question": "known-solutions",
+      "claim": "SkCC found that one compiled output had different effects across models: a significant gain on Kimi, no clear effect on GLM-5, and a slight, not significant loss on DeepSeek-v4-flash.",
+      "quote": "The same compiled output produces dramatically different results across models. On Kimi, the Kimi-compiled format yields a significant positive effect (d=+0.33, p=0.0063). On GLM-5, the effect is essentially neutral (d=−0.03, p=0.857). On DeepSeek-v4-flash, the effect is slightly negative (d=−0.14, p=0.2561), though not statistically significant.",
+      "citations": [
+        {
+          "title": "SkCC: Portable and Secure Skill Compilation for Cross-Framework LLM Agents (v4)",
+          "author": "Ouyang et al.",
+          "publisher": "arXiv",
+          "date": "2026-06-03",
+          "url": "https://arxiv.org/html/2605.03353",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "preprint",
+      "generated_by": "grow-cookbook research agent",
+      "query": "arXiv 2026 empirical study portability of agent skills across coding agents harness-specific assumptions SKILL.md compatibility analysis",
+      "trust": {
+        "score": 56,
+        "basis": "Preprint evaluating the authors' own tool, with reported statistics on 32 to 74 paired tasks per model; not replicated."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "local-copies-miss-upstream-changes",
+      "question": "known-solutions",
+      "claim": "Of 1,295 reused skills never updated locally, 40.2% had a later upstream change that the local copy never received.",
+      "quote": "Among the 1,295 reused skills never locally updated, 40.2% had their centralised counterpart updated one or more times after the adoption date, changes the local copy never received.",
+      "citations": [
+        {
+          "title": "From Registry to Repository: How AI Agent Skills Are Written, Adapted, and Maintained (v2)",
+          "author": "Gao et al.",
+          "publisher": "arXiv",
+          "date": "2026-07-06",
+          "url": "https://arxiv.org/html/2607.00911",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "preprint",
+      "generated_by": "grow-cookbook research agent",
+      "query": "arXiv 2026 empirical study portability of agent skills across coding agents harness-specific assumptions SKILL.md compatibility analysis",
+      "trust": {
+        "score": 72,
+        "basis": "Preprint with a disclosed mining method over public repositories. It measures copies of registry skills, not per-host forks."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "updated-copies-diverge-from-upstream",
+      "question": "known-solutions",
+      "claim": "Among reused skills that were updated locally and whose upstream had also changed, 62.3% (429 of 689) diverged independently instead of taking in the upstream change.",
+      "quote": "Among reused skills that were locally updated and whose upstream also changed, 62.3% (429 of 689) diverged independently rather than re-incorporating the upstream change",
+      "citations": [
+        {
+          "title": "From Registry to Repository: How AI Agent Skills Are Written, Adapted, and Maintained (v2)",
+          "author": "Gao et al.",
+          "publisher": "arXiv",
+          "date": "2026-07-06",
+          "url": "https://arxiv.org/html/2607.00911",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "preprint",
+      "generated_by": "grow-cookbook research agent",
+      "query": "arXiv 2026 empirical study portability of agent skills across coding agents harness-specific assumptions SKILL.md compatibility analysis",
+      "trust": {
+        "score": 72,
+        "basis": "Preprint with a disclosed mining method. It measures copies of registry skills, not per-host forks."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "adopters-rewrite-skills-for-their-host",
+      "question": "known-solutions",
+      "claim": "Repackaging and porting to the host platform appeared in 12.2% of sampled skill customisations, typically by rewriting frontmatter or substituting local tools.",
+      "quote": "Repackaging and porting to the host platform occurs exclusively during customisation, the sharpest divergence in our data (h=0.72; 12.2% vs. 0.0%): Adopters convert imported skills to match their platform, typically by rewriting frontmatter or substituting local tools.",
+      "citations": [
+        {
+          "title": "From Registry to Repository: How AI Agent Skills Are Written, Adapted, and Maintained (v2)",
+          "author": "Gao et al.",
+          "publisher": "arXiv",
+          "date": "2026-07-06",
+          "url": "https://arxiv.org/html/2607.00911",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "preprint",
+      "generated_by": "grow-cookbook research agent",
+      "query": "arXiv 2026 empirical study portability of agent skills across coding agents harness-specific assumptions SKILL.md compatibility analysis",
+      "trust": {
+        "score": 70,
+        "basis": "Preprint; two authors coded a sample of modified skills."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "portability-defects-in-public-skills",
+      "question": "known-solutions",
+      "claim": "A study of public SKILL.md files checks portability by looking for hardcoded model names, platform-specific paths, platform-specific tool calls and OS-specific commands.",
+      "quote": "Portability (4 checks): hardcoded model names (e.g., gpt-4o), platform-specific paths, platform-specific tool calls, OS-specific commands (e.g., pbcopy)",
+      "citations": [
+        {
+          "title": "What Keeps Agent Skills from Being Reusable? Evidence from 138K SKILL.md Files",
+          "author": "Zhang et al.",
+          "publisher": "arXiv",
+          "date": "2026-08-09",
+          "url": "https://arxiv.org/html/2608.08453",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "preprint",
+      "generated_by": "grow-cookbook research agent",
+      "query": "arXiv 2026 empirical study portability of agent skills across coding agents harness-specific assumptions SKILL.md compatibility analysis",
+      "trust": {
+        "score": 70,
+        "basis": "Preprint stating its own taxonomy, which it grounds in the specification and an ISO/IEC quality standard."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ruler-one-source-many-hosts",
+      "question": "known-solutions",
+      "claim": "Ruler keeps one source of truth for agent instructions and distributes it to each tool's configuration files.",
+      "quote": "Ruler solves this by providing a **single source of truth** for all your AI agent instructions, automatically distributing them to the right configuration files.",
+      "citations": [
+        {
+          "title": "Ruler README",
+          "author": "Ruler maintainers",
+          "publisher": "intellectronica/ruler repository on GitHub",
+          "date": "2026-12-26",
+          "url": "https://raw.githubusercontent.com/intellectronica/ruler/main/README.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the Ruler README",
+      "trust": {
+        "score": 74,
+        "basis": "The tool's own README describing its design; its claim to solve the problem is the project's, not a measurement."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "rulesync-generates-per-tool-files",
+      "question": "known-solutions",
+      "claim": "Rulesync generates configuration files for various AI development tools from unified rule files.",
+      "quote": "A Node.js CLI tool that automatically generates configuration files for various AI development tools from unified AI rule files.",
+      "citations": [
+        {
+          "title": "Rulesync README",
+          "author": "Rulesync maintainers",
+          "publisher": "dyoshikawa/rulesync repository on GitHub",
+          "date": "2026-12-27",
+          "url": "https://raw.githubusercontent.com/dyoshikawa/rulesync/main/README.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the Rulesync README",
+      "trust": {
+        "score": 76,
+        "basis": "The tool's own README describing its function."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "wshobson-one-source-with-adapters",
+      "question": "known-solutions",
+      "claim": "One multi-host collection authors a single set of shared Markdown files and has adapters rewrite frontmatter, transform formats and generate tool-specific artifacts.",
+      "quote": "Author one set of shared Markdown files in the canonical Claude Code source format. Adapters rewrite frontmatter, transform formats, and generate tool-specific artifacts.",
+      "citations": [
+        {
+          "title": "Authoring portable plugin content",
+          "author": "wshobson/agents maintainers",
+          "publisher": "wshobson/agents repository on GitHub",
+          "date": "2026-12-24",
+          "url": "https://raw.githubusercontent.com/wshobson/agents/main/docs/authoring.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "practitioner documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "writing agent skills portable across Claude Code Codex Gemini CLI Cursor tool names host-specific guidance",
+      "trust": {
+        "score": 64,
+        "basis": "Maintainers of a public multi-host repository describing their own practice; one project."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "gh-skill-validates-against-specification",
+      "question": "known-solutions",
+      "claim": "GitHub CLI can validate skills against the Agent Skills specification without publishing them, using --dry-run.",
+      "quote": "To validate your skills against the Agent Skills specification and check remote settings like tag protection, secret scanning, and code scanning, without publishing, use --dry-run:",
+      "citations": [
+        {
+          "title": "Adding agent skills for GitHub Copilot",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/create-skills",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Agent Skills unknown frontmatter fields ignored VS Code Copilot Codex Cursor Kimi CLI skills documentation .agents/skills directory",
+      "trust": {
+        "score": 87,
+        "basis": "Tool owner's current documentation; the command is in public preview."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "skills-ref-checks-frontmatter",
+      "question": "known-solutions",
+      "claim": "The specification's Validation section says its validate command checks that a skill's SKILL.md frontmatter is valid and follows all naming conventions.",
+      "quote": "This checks that your `SKILL.md` frontmatter is valid and follows all naming conventions.",
+      "citations": [
+        {
+          "title": "Specification",
+          "author": "Agent Skills",
+          "publisher": "agentskills.io",
+          "date": "n.d.",
+          "url": "https://agentskills.io/specification.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official specification",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Agent Skills unknown frontmatter fields ignored VS Code Copilot Codex Cursor Kimi CLI skills documentation .agents/skills directory",
+      "trust": {
+        "score": 88,
+        "basis": "The specification itself; the command is skills-ref validate."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "skills-ref-is-for-demonstration",
+      "question": "known-solutions",
+      "claim": "The skills-ref README says the library is for demonstration only and not meant for production.",
+      "quote": "This library is intended for demonstration purposes only. It is not meant to be used in production.",
+      "citations": [
+        {
+          "title": "skills-ref README",
+          "author": "Agent Skills",
+          "publisher": "agentskills/agentskills repository on GitHub",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/agentskills/agentskills/main/skills-ref/README.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the skills-ref README",
+      "trust": {
+        "score": 88,
+        "basis": "The library owner's own README."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "spec-name-and-description-required",
+      "question": "platform-guidelines",
+      "claim": "The Agent Skills reference validator reports an error when a skill's frontmatter lacks name, and another when it lacks description.",
+      "quote": "if \"name\" not in metadata: errors.append(\"Missing required field in frontmatter: name\") else: errors.extend(_validate_name(metadata[\"name\"], skill_dir)) if \"description\" not in metadata: errors.append(\"Missing required field in frontmatter: description\")",
+      "citations": [
+        {
+          "title": "skills-ref validator.py",
+          "author": "Agent Skills",
+          "publisher": "agentskills/agentskills repository on GitHub",
+          "date": "2025-12-18",
+          "url": "https://raw.githubusercontent.com/agentskills/agentskills/main/skills-ref/src/skills_ref/validator.py",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "reference implementation source code",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Agent Skills unknown frontmatter fields ignored VS Code Copilot Codex Cursor Kimi CLI skills documentation .agents/skills directory",
+      "trust": {
+        "score": 86,
+        "basis": "The standard's own reference implementation; the specification's table marks both fields required."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "codex-requires-name-and-description",
+      "question": "platform-guidelines",
+      "claim": "OpenAI's documentation says a SKILL.md file must include name and description.",
+      "quote": "The SKILL.md file must include name and description.",
+      "citations": [
+        {
+          "title": "Build skills",
+          "author": "OpenAI",
+          "publisher": "OpenAI documentation (learn.chatgpt.com)",
+          "date": "n.d.",
+          "url": "https://learn.chatgpt.com/docs/build-skills",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Codex skills",
+      "trust": {
+        "score": 89,
+        "basis": "Host owner's current documentation, stated as a requirement."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "claude-frontmatter-fields-all-optional",
+      "question": "platform-guidelines",
+      "claim": "Claude Code makes every frontmatter field optional and recommends only description.",
+      "quote": "All fields are optional. Only `description` is recommended so Claude knows when to use the skill.",
+      "citations": [
+        {
+          "title": "Extend Claude with skills",
+          "author": "Anthropic",
+          "publisher": "Claude Code Docs",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/skills.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Claude Code skills",
+      "trust": {
+        "score": 89,
+        "basis": "Host owner's current documentation. With the standard's requirement, it shows that a skill can load here and still be invalid elsewhere."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "spec-name-matches-directory",
+      "question": "platform-guidelines",
+      "claim": "The Agent Skills specification says the name field must match the parent directory name.",
+      "quote": "Must match the parent directory name",
+      "citations": [
+        {
+          "title": "Specification",
+          "author": "Agent Skills",
+          "publisher": "agentskills.io",
+          "date": "n.d.",
+          "url": "https://agentskills.io/specification.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official specification",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Agent Skills unknown frontmatter fields ignored VS Code Copilot Codex Cursor Kimi CLI skills documentation .agents/skills directory",
+      "trust": {
+        "score": 89,
+        "basis": "The open specification, stated with 'must' in its list for the name field."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "claude-outside-only-spec-fields",
+      "question": "platform-guidelines",
+      "claim": "Anthropic says that outside Claude Code only the fields in the Agent Skills specification can be used.",
+      "quote": "Outside Claude Code, you can use only the fields in the [Agent Skills](https://agentskills.io) spec:",
+      "citations": [
+        {
+          "title": "Extend Claude with skills",
+          "author": "Anthropic",
+          "publisher": "Claude Code Docs",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/skills.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Claude Code skills",
+      "trust": {
+        "score": 88,
+        "basis": "Host owner's current documentation. The table that follows covers Anthropic's own other surfaces, not other vendors' hosts."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "claude-packaging-rejects-extra-fields",
+      "question": "platform-guidelines",
+      "claim": "Anthropic's skill packaging and upload fail with a hard error when the frontmatter has a field the specification does not allow.",
+      "quote": "If you include any field the spec doesn't allow, packaging or upload fails with a hard error instead of ignoring the field:",
+      "citations": [
+        {
+          "title": "Extend Claude with skills",
+          "author": "Anthropic",
+          "publisher": "Claude Code Docs",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/skills.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Claude Code skills",
+      "trust": {
+        "score": 89,
+        "basis": "Host owner's current documentation, with the error message shown."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "claude-ignores-unknown-fields-silently",
+      "question": "platform-guidelines",
+      "claim": "Claude Code ignores a frontmatter field it does not recognize, without reporting an error.",
+      "quote": "Claude Code ignores a field it doesn't recognize without reporting an error.",
+      "citations": [
+        {
+          "title": "Extend Claude with skills",
+          "author": "Anthropic",
+          "publisher": "Claude Code Docs",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/skills.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Claude Code skills",
+      "trust": {
+        "score": 89,
+        "basis": "Host owner's current documentation on its own behaviour."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "reference-validator-rejects-extra-fields",
+      "question": "platform-guidelines",
+      "claim": "The Agent Skills reference validator returns an error for any frontmatter field outside its allowed set.",
+      "quote": "extra_fields = set(metadata.keys()) - ALLOWED_FIELDS if extra_fields: errors.append( f\"Unexpected fields in frontmatter: {', '.join(sorted(extra_fields))}. \"",
+      "citations": [
+        {
+          "title": "skills-ref validator.py",
+          "author": "Agent Skills",
+          "publisher": "agentskills/agentskills repository on GitHub",
+          "date": "2025-12-18",
+          "url": "https://raw.githubusercontent.com/agentskills/agentskills/main/skills-ref/src/skills_ref/validator.py",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "reference implementation source code",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Agent Skills unknown frontmatter fields ignored VS Code Copilot Codex Cursor Kimi CLI skills documentation .agents/skills directory",
+      "trust": {
+        "score": 86,
+        "basis": "The standard's own reference implementation, read as source code. The specification text itself does not say that extra fields are forbidden."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "spec-metadata-holds-extra-properties",
+      "question": "platform-guidelines",
+      "claim": "The specification gives the metadata field as the place where clients can store properties it does not define.",
+      "quote": "Clients can use this to store additional properties not defined by the Agent Skills spec",
+      "citations": [
+        {
+          "title": "Specification",
+          "author": "Agent Skills",
+          "publisher": "agentskills.io",
+          "date": "n.d.",
+          "url": "https://agentskills.io/specification.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official specification",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Agent Skills unknown frontmatter fields ignored VS Code Copilot Codex Cursor Kimi CLI skills documentation .agents/skills directory",
+      "trust": {
+        "score": 89,
+        "basis": "The open specification."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "spec-allowed-tools-support-varies",
+      "question": "platform-guidelines",
+      "claim": "The specification marks allowed-tools as experimental and says support may vary between agent implementations.",
+      "quote": "Experimental. Support for this field may vary between agent implementations",
+      "citations": [
+        {
+          "title": "Specification",
+          "author": "Agent Skills",
+          "publisher": "agentskills.io",
+          "date": "n.d.",
+          "url": "https://agentskills.io/specification.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official specification",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Agent Skills unknown frontmatter fields ignored VS Code Copilot Codex Cursor Kimi CLI skills documentation .agents/skills directory",
+      "trust": {
+        "score": 89,
+        "basis": "The open specification."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "copilot-ignores-unrecognized-tools",
+      "question": "platform-guidelines",
+      "claim": "In a Copilot custom agent profile, unrecognized tool names are ignored, so product-specific tools can be listed without causing problems.",
+      "quote": "All unrecognized tool names are ignored, which allows product-specific tools to be specified in an agent profile without causing problems.",
+      "citations": [
+        {
+          "title": "Custom agents configuration",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/copilot/reference/custom-agents-configuration",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Copilot custom agents",
+      "trust": {
+        "score": 89,
+        "basis": "Host owner's current reference. It covers the tools field of custom agent profiles, not tool names in instruction prose."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "vscode-portable-but-features-vary",
+      "question": "platform-guidelines",
+      "claim": "VS Code's documentation says skills are portable across skills-compatible agents, but supported locations and optional features vary by agent.",
+      "quote": "Skills you create are portable across skills-compatible agents, but supported locations and optional features vary by agent.",
+      "citations": [
+        {
+          "title": "Use Agent Skills in VS Code",
+          "author": "Microsoft",
+          "publisher": "Visual Studio Code documentation",
+          "date": "n.d.",
+          "url": "https://code.visualstudio.com/docs/copilot/customization/agent-skills",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Agent Skills unknown frontmatter fields ignored VS Code Copilot Codex Cursor Kimi CLI skills documentation .agents/skills directory",
+      "trust": {
+        "score": 88,
+        "basis": "Host owner's current documentation."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "spec-compatibility-names-intended-product",
+      "question": "platform-guidelines",
+      "claim": "The specification's compatibility field can indicate the intended product, required system packages and network access needs.",
+      "quote": "Can indicate intended product, required system packages, network access needs, etc.",
+      "citations": [
+        {
+          "title": "Specification",
+          "author": "Agent Skills",
+          "publisher": "agentskills.io",
+          "date": "n.d.",
+          "url": "https://agentskills.io/specification.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official specification",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Agent Skills unknown frontmatter fields ignored VS Code Copilot Codex Cursor Kimi CLI skills documentation .agents/skills directory",
+      "trust": {
+        "score": 89,
+        "basis": "The open specification; one of its examples is \"Designed for Claude Code (or similar products)\"."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "spec-most-skills-need-no-compatibility",
+      "question": "platform-guidelines",
+      "claim": "The specification notes that most skills do not need the compatibility field.",
+      "quote": "Most skills do not need the `compatibility` field.",
+      "citations": [
+        {
+          "title": "Specification",
+          "author": "Agent Skills",
+          "publisher": "agentskills.io",
+          "date": "n.d.",
+          "url": "https://agentskills.io/specification.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official specification",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Agent Skills unknown frontmatter fields ignored VS Code Copilot Codex Cursor Kimi CLI skills documentation .agents/skills directory",
+      "trust": {
+        "score": 89,
+        "basis": "The open specification."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "claude-accepts-compatibility-without-acting",
+      "question": "platform-guidelines",
+      "claim": "Claude Code accepts the compatibility field but does not act on it.",
+      "quote": "| `compatibility` | No | Environment requirements for the skill, such as intended products or system prerequisites, as defined by the [Agent Skills](https://agentskills.io) spec; see [Using skill frontmatter outside Claude Code](#using-skill-frontmatter-outside-claude-code). Accepts a string of up to 500 characters. Claude Code accepts the field but doesn't act on it. |",
+      "citations": [
+        {
+          "title": "Extend Claude with skills",
+          "author": "Anthropic",
+          "publisher": "Claude Code Docs",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/skills.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Claude Code skills",
+      "trust": {
+        "score": 88,
+        "basis": "Host owner's current documentation, in the row for compatibility."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "claude-specific-text-below-shared-import",
+      "question": "platform-guidelines",
+      "claim": "For a shared instruction file, Anthropic tells authors to add Claude-specific instructions below the @AGENTS.md import in CLAUDE.md, and its example puts them under a \"Claude Code\" heading.",
+      "quote": "Add any Claude-specific instructions below the import: ```markdown CLAUDE.md theme={null} @AGENTS.md ## Claude Code",
+      "citations": [
+        {
+          "title": "How Claude remembers your project",
+          "author": "Anthropic",
+          "publisher": "Claude Code Docs",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/memory.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Claude Code project memory",
+      "trust": {
+        "score": 88,
+        "basis": "Host owner's current documentation, sentence and example. It covers the root instruction file; carrying it to skills is an extension."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "codex-host-settings-in-own-file",
+      "question": "platform-guidelines",
+      "claim": "Codex keeps its UI metadata, invocation policy and tool dependencies for a skill in a separate file, agents/openai.yaml.",
+      "quote": "Add agents/openai.yaml to configure UI metadata in the ChatGPT desktop app, to set invocation policy, and to declare tool dependencies for a more seamless experience with using the skill.",
+      "citations": [
+        {
+          "title": "Build skills",
+          "author": "OpenAI",
+          "publisher": "OpenAI documentation (learn.chatgpt.com)",
+          "date": "n.d.",
+          "url": "https://learn.chatgpt.com/docs/build-skills",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Codex skills",
+      "trust": {
+        "score": 68,
+        "basis": "Host owner's current documentation. Second check 2026-12-31: refuted (quote-found yes, supports-claim partly): The source says agents/openai.yaml configures \"UI metadata in the ChatGPT desktop app\", plus invocation policy and tool dependencies; the claim attributes the UI metadata to Codex. The separate file, invocation policy and tool dependencies are supported, so naming the ChatGPT desktop app for the UI metadata would fix it; lowered 88->68."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "openai-refer-to-tools-only-when-available",
+      "question": "platform-guidelines",
+      "claim": "OpenAI's skill-creator tells authors to refer to another skill or tool only when the workflow genuinely requires it and it is available in the target environment.",
+      "quote": "Keep skills self-contained; refer to another skill or tool only when the requested workflow genuinely requires it and it is available in the target environment.",
+      "citations": [
+        {
+          "title": "skill-creator SKILL.md",
+          "author": "OpenAI",
+          "publisher": "openai/codex repository on GitHub",
+          "date": "2026-08-13",
+          "url": "https://raw.githubusercontent.com/openai/codex/main/codex-rs/skills/src/assets/samples/skill-creator/SKILL.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Codex's skill-creator",
+      "trust": {
+        "score": 82,
+        "basis": "Host owner's own authoring skill, shipped with Codex."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "openai-shared-guidance-plus-variant-references",
+      "question": "platform-guidelines",
+      "claim": "OpenAI's skill-creator says a skill with several substantial modes should keep the shared guidance and mode selection in SKILL.md and link each supporting reference where it becomes relevant.",
+      "quote": "For a skill with multiple substantial modes, keep the shared guidance and mode-selection criteria in `SKILL.md`. Link each supporting reference where its use becomes relevant.",
+      "citations": [
+        {
+          "title": "skill-creator SKILL.md",
+          "author": "OpenAI",
+          "publisher": "openai/codex repository on GitHub",
+          "date": "2026-08-13",
+          "url": "https://raw.githubusercontent.com/openai/codex/main/codex-rs/skills/src/assets/samples/skill-creator/SKILL.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Codex's skill-creator",
+      "trust": {
+        "score": 80,
+        "basis": "Host owner's own authoring skill. Its example is cloud providers; applying the pattern to hosts is an extension."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "agents-md-made-for-any-tool",
+      "question": "platform-guidelines",
+      "claim": "The AGENTS.md project chose a name and format that could work for anyone, instead of another proprietary file.",
+      "quote": "Rather than introducing another proprietary file, we chose a name and format that could work for anyone.",
+      "citations": [
+        {
+          "title": "AGENTS.md",
+          "author": "Agentic AI Foundation",
+          "publisher": "agents.md",
+          "date": "n.d.",
+          "url": "https://agents.md/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on AGENTS.md",
+      "trust": {
+        "score": 86,
+        "basis": "The format owner's own page, stating its purpose. It gives no rule on how the text inside is worded."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "anthropic-fully-qualified-mcp-names",
+      "question": "platform-guidelines",
+      "claim": "Anthropic says a skill that uses MCP tools should always use fully qualified tool names, to avoid \"tool not found\" errors.",
+      "quote": "If your Skill uses MCP (Model Context Protocol) tools, always use fully qualified tool names to avoid “tool not found” errors.",
+      "citations": [
+        {
+          "title": "Skill authoring best practices",
+          "author": "Anthropic",
+          "publisher": "Claude Platform Docs",
+          "date": "n.d.",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on skill authoring best practices",
+      "trust": {
+        "score": 84,
+        "basis": "Vendor's own authoring guide, in the imperative. The ServerName:tool_name form it gives is for Claude."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "mcp-tool-names-unique-only-per-server",
+      "question": "platform-guidelines",
+      "claim": "MCP scopes tool-name uniqueness to one server, and says clients that aggregate servers should use a disambiguation strategy such as prefixing names with a server identifier.",
+      "quote": "Tool name uniqueness is scoped to a single server. Clients or proxies that aggregate tools from multiple servers MAY encounter naming collisions (for example, two servers each exposing a search tool) and SHOULD implement a disambiguation strategy such as prefixing tool names with a server identifier.",
+      "citations": [
+        {
+          "title": "Tools (Model Context Protocol specification)",
+          "author": "Model Context Protocol",
+          "publisher": "modelcontextprotocol.io",
+          "date": "2026-07-28",
+          "url": "https://modelcontextprotocol.io/specification/latest/server/tools",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official specification",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on MCP tools",
+      "trust": {
+        "score": 90,
+        "basis": "The open specification. Because the strategy is each client's choice, the name a model sees can differ by host (an inference)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "spec-relative-paths-from-skill-root",
+      "question": "platform-guidelines",
+      "claim": "The specification tells authors to reference other files in a skill with relative paths from the skill root.",
+      "quote": "When referencing other files in your skill, use relative paths from the skill root:",
+      "citations": [
+        {
+          "title": "Specification",
+          "author": "Agent Skills",
+          "publisher": "agentskills.io",
+          "date": "n.d.",
+          "url": "https://agentskills.io/specification.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official specification",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Agent Skills unknown frontmatter fields ignored VS Code Copilot Codex Cursor Kimi CLI skills documentation .agents/skills directory",
+      "trust": {
+        "score": 90,
+        "basis": "The open specification, in the imperative."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "vscode-relative-paths",
+      "question": "platform-guidelines",
+      "claim": "VS Code tells authors to use paths relative to SKILL.md for files within the skill directory.",
+      "quote": "For files within the skill directory, use paths relative to the `SKILL.md` file",
+      "citations": [
+        {
+          "title": "Agent Skills reference",
+          "author": "Microsoft",
+          "publisher": "Visual Studio Code documentation",
+          "date": "n.d.",
+          "url": "https://code.visualstudio.com/docs/agents/reference/agent-skills-reference.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Agent Skills reference harness directories SKILL.md frontmatter fields cross-agent portability",
+      "trust": {
+        "score": 88,
+        "basis": "Host owner's current reference."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "kimi-relative-paths",
+      "question": "platform-guidelines",
+      "claim": "Kimi Code CLI's documentation tells authors to use relative paths in SKILL.md to reference other files.",
+      "quote": "Use relative paths in SKILL.md to reference other files",
+      "citations": [
+        {
+          "title": "Agent Skills",
+          "author": "Moonshot AI",
+          "publisher": "Kimi Code CLI documentation",
+          "date": "n.d.",
+          "url": "https://moonshotai.github.io/kimi-cli/en/customization/skills.html",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Agent Skills unknown frontmatter fields ignored VS Code Copilot Codex Cursor Kimi CLI skills documentation .agents/skills directory",
+      "trust": {
+        "score": 87,
+        "basis": "Host owner's current documentation."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "claude-substitutes-its-own-variables",
+      "question": "platform-guidelines",
+      "claim": "Claude Code substitutes ${CLAUDE_SKILL_DIR} and ${CLAUDE_PROJECT_DIR} in a skill's markdown content and in the Bash rules of its allowed-tools field.",
+      "quote": "Claude Code substitutes `${CLAUDE_SKILL_DIR}` and `${CLAUDE_PROJECT_DIR}` in two places: the skill's markdown content, and Bash rules in the [`allowed-tools`](#frontmatter-reference) frontmatter.",
+      "citations": [
+        {
+          "title": "Extend Claude with skills",
+          "author": "Anthropic",
+          "publisher": "Claude Code Docs",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/skills.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Claude Code skills",
+      "trust": {
+        "score": 88,
+        "basis": "Host owner's current documentation. The Agent Skills specification defines no substitution variable."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "anthropic-forward-slashes",
+      "question": "platform-guidelines",
+      "claim": "Anthropic says Unix-style paths work across all platforms, while Windows-style paths cause errors on Unix systems.",
+      "quote": "Unix-style paths work across all platforms, whereas Windows-style paths cause errors on Unix systems.",
+      "citations": [
+        {
+          "title": "Skill authoring best practices",
+          "author": "Anthropic",
+          "publisher": "Claude Platform Docs",
+          "date": "n.d.",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on skill authoring best practices",
+      "trust": {
+        "score": 86,
+        "basis": "Vendor's own authoring guide; the page also says always to use forward slashes."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "vscode-forward-slashes",
+      "question": "platform-guidelines",
+      "claim": "VS Code says to use Unix-style / separators to keep skills portable across operating systems.",
+      "quote": "Use Unix-style `/` path separators to keep skills portable across operating systems.",
+      "citations": [
+        {
+          "title": "Agent Skills reference",
+          "author": "Microsoft",
+          "publisher": "Visual Studio Code documentation",
+          "date": "n.d.",
+          "url": "https://code.visualstudio.com/docs/agents/reference/agent-skills-reference.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Agent Skills reference harness directories SKILL.md frontmatter fields cross-agent portability",
+      "trust": {
+        "score": 88,
+        "basis": "Host owner's current reference."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "agents-skills-directory-is-a-convention",
+      "question": "platform-guidelines",
+      "claim": "The Agent Skills client guide calls .agents/skills/ a widely adopted convention for sharing skills across clients, which the specification does not mandate.",
+      "quote": "The `.agents/skills/` paths have emerged as a widely-adopted convention for cross-client skill sharing. While the Agent Skills specification does not mandate where skill directories live (it only defines what goes inside them)",
+      "citations": [
+        {
+          "title": "How to add skills support to your agent",
+          "author": "Agent Skills",
+          "publisher": "agentskills.io",
+          "date": "n.d.",
+          "url": "https://agentskills.io/client-implementation/adding-skills-support.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on client implementation",
+      "trust": {
+        "score": 88,
+        "basis": "The standard's own guide for client implementers."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "codex-scans-agents-skills",
+      "question": "platform-guidelines",
+      "claim": "Codex scans .agents/skills in every directory from the working directory up to the repository root.",
+      "quote": "For repositories, Codex scans .agents/skills in every directory from your current working directory up to the repository root.",
+      "citations": [
+        {
+          "title": "Build skills",
+          "author": "OpenAI",
+          "publisher": "OpenAI documentation (learn.chatgpt.com)",
+          "date": "n.d.",
+          "url": "https://learn.chatgpt.com/docs/build-skills",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Codex skills",
+      "trust": {
+        "score": 89,
+        "basis": "Host owner's current documentation."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "copilot-skill-directories",
+      "question": "platform-guidelines",
+      "claim": "GitHub documents .github/skills, .claude/skills or .agents/skills as the project skill directories for Copilot.",
+      "quote": "For project skills, specific to a single repository, create a .github/skills, .claude/skills, or .agents/skills directory in your repository.",
+      "citations": [
+        {
+          "title": "Adding agent skills for GitHub Copilot",
+          "author": "GitHub",
+          "publisher": "GitHub Docs",
+          "date": "n.d.",
+          "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/create-skills",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Agent Skills unknown frontmatter fields ignored VS Code Copilot Codex Cursor Kimi CLI skills documentation .agents/skills directory",
+      "trust": {
+        "score": 89,
+        "basis": "Host owner's current documentation."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "gemini-agents-skills-alias",
+      "question": "platform-guidelines",
+      "claim": "Gemini CLI documents .agents/skills/ as an alias that stays compatible across different AI tools.",
+      "quote": "The .agents/skills/ alias provides an interoperable path for managing agent-specific expertise that remains compatible across different AI tools.",
+      "citations": [
+        {
+          "title": "Agent Skills",
+          "author": "Google",
+          "publisher": "Gemini CLI documentation",
+          "date": "n.d.",
+          "url": "https://geminicli.com/docs/cli/skills/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Agent Skills unknown frontmatter fields ignored VS Code Copilot Codex Cursor Kimi CLI skills documentation .agents/skills directory",
+      "trust": {
+        "score": 88,
+        "basis": "Host owner's current documentation."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "grok-build-loads-claude-and-codex-directories",
+      "question": "platform-guidelines",
+      "claim": "Grok Build also loads skills from the .claude/skills and .codex/skills directories, in the project and in the home folder.",
+      "quote": "For compatibility, Grok Build also loads skills from Claude and Codex directories: .claude/skills/, .codex/skills/, ~/.claude/skills/, and ~/.codex/skills/.",
+      "citations": [
+        {
+          "title": "Agent Skills (Agents Window)",
+          "author": "Grok Build documentation",
+          "publisher": "docs.grok.com",
+          "date": "n.d.",
+          "url": "https://docs.grok.com/build/agents-window/skills",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Cursor skills, which redirected",
+      "trust": {
+        "score": 80,
+        "basis": "Host owner's current documentation. The cursor.com skills address redirected to this page on the day it was read."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "claude-follows-symlinked-skill-folders",
+      "question": "platform-guidelines",
+      "claim": "Claude Code accepts a symlink to a directory elsewhere on disk as a skill folder in its enterprise, personal and project locations.",
+      "quote": "a `<skill-name>` entry in the enterprise, personal, or project location can be a symlink to a directory elsewhere on disk.",
+      "citations": [
+        {
+          "title": "Extend Claude with skills",
+          "author": "Anthropic",
+          "publisher": "Claude Code Docs",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/skills.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Claude Code skills",
+      "trust": {
+        "score": 88,
+        "basis": "Host owner's current documentation. Its location table lists .claude/skills and plugin paths; .agents/skills does not appear on the page."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "codex-follows-symlinked-skill-folders",
+      "question": "platform-guidelines",
+      "claim": "Codex supports symlinked skill folders and follows the link target.",
+      "quote": "Codex supports symlinked skill folders and follows the symlink target when scanning these locations.",
+      "citations": [
+        {
+          "title": "Build skills",
+          "author": "OpenAI",
+          "publisher": "OpenAI documentation (learn.chatgpt.com)",
+          "date": "n.d.",
+          "url": "https://learn.chatgpt.com/docs/build-skills",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Codex skills",
+      "trust": {
+        "score": 89,
+        "basis": "Host owner's current documentation."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "git-checks-out-links-as-text-files",
+      "question": "platform-guidelines",
+      "claim": "When core.symlinks is false, Git checks symbolic links out as small plain files that contain the link text.",
+      "quote": "If false, symbolic links are checked out as small plain files that contain the link text.",
+      "citations": [
+        {
+          "title": "git-config Documentation",
+          "author": "Git project",
+          "publisher": "git-scm.com",
+          "date": "n.d.",
+          "url": "https://git-scm.com/docs/git-config",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "sharing skills symlink Windows fresh clone broken",
+      "trust": {
+        "score": 90,
+        "basis": "The tool owner's reference documentation."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "git-for-windows-disables-links-by-default",
+      "question": "platform-guidelines",
+      "claim": "Git for Windows disables support for symbolic links by default.",
+      "quote": "For those reasons, Git for Windows disables support for symbolic links by default (it will still read them when it encounters them).",
+      "citations": [
+        {
+          "title": "Git for Windows vs symbolic links",
+          "author": "Git for Windows",
+          "publisher": "gitforwindows.org",
+          "date": "n.d.",
+          "url": "https://gitforwindows.org/symbolic-links",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "sharing skills symlink Windows fresh clone broken",
+      "trust": {
+        "score": 84,
+        "basis": "The tool owner's own page. Its opening summary qualifies this: support is on by default where it detects Developer Mode on a recent Windows 10."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "anthropic-import-instead-of-link-on-windows",
+      "question": "platform-guidelines",
+      "claim": "For a shared CLAUDE.md, Anthropic says to use the @AGENTS.md import instead of a symlink if anyone who clones the repository works on Windows.",
+      "quote": "if you or anyone who clones the repository works on Windows, use the `@AGENTS.md` import instead.",
+      "citations": [
+        {
+          "title": "How Claude remembers your project",
+          "author": "Anthropic",
+          "publisher": "Claude Code Docs",
+          "date": "n.d.",
+          "url": "https://code.claude.com/docs/en/memory.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Claude Code project memory",
+      "trust": {
+        "score": 88,
+        "basis": "Host owner's current documentation; it covers the root instruction file."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "codex-cli-omits-descriptions-by-default",
+      "question": "platform-guidelines",
+      "claim": "Since version 0.176.0, Codex CLI's default initial skill list holds only names and locations, not descriptions.",
+      "quote": "Codex CLI 0.175.0 included each skill’s name, location, and description in the model’s initial list by default. Starting in 0.176.0, the default list includes only names and locations.",
+      "citations": [
+        {
+          "title": "Build skills",
+          "author": "OpenAI",
+          "publisher": "OpenAI documentation (learn.chatgpt.com)",
+          "date": "n.d.",
+          "url": "https://learn.chatgpt.com/docs/build-skills",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Codex skills",
+      "trust": {
+        "score": 88,
+        "basis": "Host owner's current documentation of a versioned change."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "codex-name-should-describe-the-task",
+      "question": "platform-guidelines",
+      "claim": "If the task appears only in a skill's description, OpenAI says to mention the skill explicitly or give it a name that describes the task.",
+      "quote": "If the task appears only in a skill’s description, mention the skill explicitly or give it a name that describes the task.",
+      "citations": [
+        {
+          "title": "Build skills",
+          "author": "OpenAI",
+          "publisher": "OpenAI documentation (learn.chatgpt.com)",
+          "date": "n.d.",
+          "url": "https://learn.chatgpt.com/docs/build-skills",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Codex skills",
+      "trust": {
+        "score": 88,
+        "basis": "Host owner's current documentation."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "client-guide-invocation-syntax-is-each-hosts",
+      "question": "platform-guidelines",
+      "claim": "The Agent Skills client guide leaves the syntax for invoking a skill to each client, naming /skill-name and $skill-name as common forms.",
+      "quote": "The most common pattern is a **slash command or mention syntax** (`/skill-name` or `$skill-name`) that the harness intercepts. The specific syntax is up to you",
+      "citations": [
+        {
+          "title": "How to add skills support to your agent",
+          "author": "Agent Skills",
+          "publisher": "agentskills.io",
+          "date": "n.d.",
+          "url": "https://agentskills.io/client-implementation/adding-skills-support.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on client implementation",
+      "trust": {
+        "score": 88,
+        "basis": "The standard's own guide for client implementers."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "openai-validator-does-not-prove-quality",
+      "question": "platform-guidelines",
+      "claim": "OpenAI's skill-creator says its validator checks frontmatter, naming and unfinished placeholders, and does not prove that the skill makes good decisions.",
+      "quote": "The validator checks frontmatter, naming, and unfinished scaffold placeholders; it does not prove that the skill makes good decisions.",
+      "citations": [
+        {
+          "title": "skill-creator SKILL.md",
+          "author": "OpenAI",
+          "publisher": "openai/codex repository on GitHub",
+          "date": "2026-08-13",
+          "url": "https://raw.githubusercontent.com/openai/codex/main/codex-rs/skills/src/assets/samples/skill-creator/SKILL.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Codex's skill-creator",
+      "trust": {
+        "score": 84,
+        "basis": "Host owner's own authoring skill, about its own validator."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "superpowers-actions-not-tools",
+      "question": "experts-view",
+      "claim": "The Superpowers maintainers write skills to describe actions, never naming a specific tool, and say this lets one skill body run on several hosts without edits.",
+      "quote": "Skills are written to describe *actions* — \"invoke a skill\", \"read a file\", \"dispatch a subagent\", \"create a todo\" — and never name a specific tool. This is what lets one skill body run on Claude Code, Codex, Gemini, pi, and the rest without edits.",
+      "citations": [
+        {
+          "title": "Porting Superpowers to a New Harness",
+          "author": "Superpowers maintainers",
+          "publisher": "obra/superpowers repository on GitHub",
+          "date": "2026-12-12",
+          "url": "https://raw.githubusercontent.com/obra/superpowers/main/docs/porting-to-a-new-harness.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "practitioner documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "superpowers porting new harness skills speak in actions not tool names tool mapping reference per platform",
+      "trust": {
+        "score": 68,
+        "basis": "Maintainers of a widely used multi-host skill set describing their own practice; opinion from experience, with no measurement."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "superpowers-mapping-per-host",
+      "question": "experts-view",
+      "claim": "Superpowers keeps the translation from actions to real tool names in a per-host reference file, in the host's bootstrap injector, or in both.",
+      "quote": "Each harness needs the action vocabulary translated into its real tool names. That translation lives in `skills/using-superpowers/references/<harness>-tools.md` and/or inline in the harness's bootstrap injector (see Part 5).",
+      "citations": [
+        {
+          "title": "Porting Superpowers to a New Harness",
+          "author": "Superpowers maintainers",
+          "publisher": "obra/superpowers repository on GitHub",
+          "date": "2026-12-12",
+          "url": "https://raw.githubusercontent.com/obra/superpowers/main/docs/porting-to-a-new-harness.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "practitioner documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "superpowers porting new harness skills speak in actions not tool names tool mapping reference per platform",
+      "trust": {
+        "score": 68,
+        "basis": "Maintainers describing their own design."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "superpowers-do-not-edit-body-per-host",
+      "question": "experts-view",
+      "claim": "Superpowers tells porters not to edit skill bodies to fit their host, and to add a tool-mapping reference and a bootstrap injector instead.",
+      "quote": "Do **not** edit skill bodies to fit your harness. Porting adds a tool-mapping reference and a bootstrap injector; it never reaches into `skills/*/SKILL.md` to swap tool names.",
+      "citations": [
+        {
+          "title": "Porting Superpowers to a New Harness",
+          "author": "Superpowers maintainers",
+          "publisher": "obra/superpowers repository on GitHub",
+          "date": "2026-12-12",
+          "url": "https://raw.githubusercontent.com/obra/superpowers/main/docs/porting-to-a-new-harness.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "practitioner documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "superpowers porting new harness skills speak in actions not tool names tool mapping reference per platform",
+      "trust": {
+        "score": 66,
+        "basis": "Maintainers' rule for their own project; one project."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "superpowers-missing-subagent-fallback",
+      "question": "experts-view",
+      "claim": "Where a host has no subagents, Superpowers routes the work to an inline skill and tells the model to do it inline or report the missing capability, never to invent a call.",
+      "quote": "Degradable: if unavailable, `subagent-driven-development` routes to `executing-plans` and the tool mapping (e.g. `references/pi-tools.md`) tells the model to do the work inline or report the missing capability — *never* to invent a `Task` call",
+      "citations": [
+        {
+          "title": "Porting Superpowers to a New Harness",
+          "author": "Superpowers maintainers",
+          "publisher": "obra/superpowers repository on GitHub",
+          "date": "2026-12-12",
+          "url": "https://raw.githubusercontent.com/obra/superpowers/main/docs/porting-to-a-new-harness.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "practitioner documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "superpowers porting new harness skills speak in actions not tool names tool mapping reference per platform",
+      "trust": {
+        "score": 66,
+        "basis": "Maintainers describing their own design; one project."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "superpowers-native-tool-then-fallback",
+      "question": "experts-view",
+      "claim": "A shared Superpowers skill states a capability as a condition with a fallback: prefer the platform's native worktree tools, and use manual git worktrees only when none is available.",
+      "quote": "Prefer your platform's native worktree tools. Fall back to manual git worktrees only when no native tool is available.",
+      "citations": [
+        {
+          "title": "using-git-worktrees SKILL.md",
+          "author": "Superpowers maintainers",
+          "publisher": "obra/superpowers repository on GitHub",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/obra/superpowers/main/skills/using-git-worktrees/SKILL.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "practitioner documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "superpowers porting new harness skills speak in actions not tool names tool mapping reference per platform",
+      "trust": {
+        "score": 68,
+        "basis": "A shipped skill used on several hosts; an example of the pattern, not a rule about it."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "superpowers-some-capabilities-are-essential",
+      "question": "experts-view",
+      "claim": "The Superpowers porting guide treats automatic text injection at the start of every session as the one capability a host must have.",
+      "quote": "The harness must let you inject text into the model's context **at the start of every session, with no per-session opt-in by your human partner.** This is the one non-negotiable capability.",
+      "citations": [
+        {
+          "title": "Porting Superpowers to a New Harness",
+          "author": "Superpowers maintainers",
+          "publisher": "obra/superpowers repository on GitHub",
+          "date": "2026-12-12",
+          "url": "https://raw.githubusercontent.com/obra/superpowers/main/docs/porting-to-a-new-harness.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "practitioner documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "superpowers porting new harness skills speak in actions not tool names tool mapping reference per platform",
+      "trust": {
+        "score": 44,
+        "basis": "Maintainers' rule for their own project; it shows that some capabilities have no fallback. Second check 2026-12-31: refuted (quote-found yes, supports-claim partly): The guide does call session-start injection \"the one non-negotiable capability\", but it is not the only one a host must have. Its checklist also marks file read/write/edit \"Essential. No workaround.\" and shell commands \"Essential.\", and says a harness with neither a skill tool nor file-read cannot work; lowered 64->44."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "superpowers-get-real-tool-names",
+      "question": "experts-view",
+      "claim": "When a host's tool names are needed, Superpowers says to get them from the host and never invent them.",
+      "quote": "**Get the real tool names from the harness; never invent them.**",
+      "citations": [
+        {
+          "title": "Porting Superpowers to a New Harness",
+          "author": "Superpowers maintainers",
+          "publisher": "obra/superpowers repository on GitHub",
+          "date": "2026-12-12",
+          "url": "https://raw.githubusercontent.com/obra/superpowers/main/docs/porting-to-a-new-harness.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "practitioner documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "superpowers porting new harness skills speak in actions not tool names tool mapping reference per platform",
+      "trust": {
+        "score": 66,
+        "basis": "Maintainers' rule for their own per-host mapping files."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "superpowers-transcript-proves-support",
+      "question": "experts-view",
+      "claim": "Superpowers requires a session transcript that proves an integration works end to end before it accepts support for a new host.",
+      "quote": "If your PR adds support for a new harness (IDE, CLI tool, agent runner), you MUST include a session transcript proving the integration works end-to-end.",
+      "citations": [
+        {
+          "title": "Superpowers contributor guidelines (AGENTS.md)",
+          "author": "Superpowers maintainers",
+          "publisher": "obra/superpowers repository on GitHub",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/obra/superpowers/main/AGENTS.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "practitioner documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "superpowers porting new harness skills speak in actions not tool names tool mapping reference per platform",
+      "trust": {
+        "score": 66,
+        "basis": "Maintainers' contribution rule. It binds that project only, so it does not support a general MUST."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "superpowers-do-not-copy-model-names",
+      "question": "experts-view",
+      "claim": "Superpowers' Codex reference says never to copy a model name from a skill into a subagent call without checking it against what the session allows.",
+      "quote": "never copy a model name from a skill, table, or old session into `spawn_agent` without checking it against your current spawn allowlist",
+      "citations": [
+        {
+          "title": "Codex tool reference (codex-tools.md)",
+          "author": "Superpowers maintainers",
+          "publisher": "obra/superpowers repository on GitHub",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/obra/superpowers/main/skills/using-superpowers/references/codex-tools.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "practitioner documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "superpowers porting new harness skills speak in actions not tool names tool mapping reference per platform",
+      "trust": {
+        "score": 62,
+        "basis": "Maintainers' instruction for one host; one project."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "wshobson-actions-not-tools",
+      "question": "experts-view",
+      "claim": "The wshobson/agents guide tells authors to write \"Search for pattern X.\" instead of calling the Grep tool.",
+      "quote": "\"Call the `Grep` tool with pattern X.\" | \"Search for pattern X.\"",
+      "citations": [
+        {
+          "title": "Authoring portable plugin content",
+          "author": "wshobson/agents maintainers",
+          "publisher": "wshobson/agents repository on GitHub",
+          "date": "2026-12-24",
+          "url": "https://raw.githubusercontent.com/wshobson/agents/main/docs/authoring.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "practitioner documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "writing agent skills portable across Claude Code Codex Gemini CLI Cursor tool names host-specific guidance",
+      "trust": {
+        "score": 64,
+        "basis": "Maintainers of a public repository that serves seven tools; one row of a do/don't table under the heading \"Talk about actions, not tools\". No measurement."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "wshobson-hosts-differ-in-tool-vocabulary",
+      "question": "experts-view",
+      "claim": "The wshobson/agents guide says the models under Codex have no Read/Edit/Bash vocabulary and pick the native tool from the action described.",
+      "quote": "Codex's underlying GPT-5.x models don't have a `Read`/`Edit`/`Bash` vocabulary — the model picks the native tool from the action you describe.",
+      "citations": [
+        {
+          "title": "Authoring portable plugin content",
+          "author": "wshobson/agents maintainers",
+          "publisher": "wshobson/agents repository on GitHub",
+          "date": "2026-12-24",
+          "url": "https://raw.githubusercontent.com/wshobson/agents/main/docs/authoring.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "practitioner documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "writing agent skills portable across Claude Code Codex Gemini CLI Cursor tool names host-specific guidance",
+      "trust": {
+        "score": 56,
+        "basis": "Maintainers' statement about another vendor's models; not confirmed in that vendor's documentation."
+      },
+      "independence": "uncorroborated"
+    },
+    {
+      "id": "wshobson-document-capability-gap",
+      "question": "experts-view",
+      "claim": "The wshobson/agents guide says that when a feature with no equivalent must be used, the author documents the constraint in the skill body, so that users on a host without it know.",
+      "quote": "When you must use a feature with no equivalent, the `harness_portability` lint won't fire (it's not a portability problem — it's a capability gap). Just document the constraint in the skill body so users running on a non-supporting harness know.",
+      "citations": [
+        {
+          "title": "Authoring portable plugin content",
+          "author": "wshobson/agents maintainers",
+          "publisher": "wshobson/agents repository on GitHub",
+          "date": "2026-12-24",
+          "url": "https://raw.githubusercontent.com/wshobson/agents/main/docs/authoring.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "practitioner documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "writing agent skills portable across Claude Code Codex Gemini CLI Cursor tool names host-specific guidance",
+      "trust": {
+        "score": 64,
+        "basis": "Maintainers describing their own practice; one project."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "wshobson-lints-for-host-tool-names",
+      "question": "experts-view",
+      "claim": "The wshobson/agents project has a harness_portability lint that reports CLAUDE_TOOL_REFS and CLAUDE_TOOL_PROSE findings with fix suggestions.",
+      "quote": "The `harness_portability` lint surfaces `CLAUDE_TOOL_REFS` and `CLAUDE_TOOL_PROSE` findings with concrete fix suggestions.",
+      "citations": [
+        {
+          "title": "Authoring portable plugin content",
+          "author": "wshobson/agents maintainers",
+          "publisher": "wshobson/agents repository on GitHub",
+          "date": "2026-12-24",
+          "url": "https://raw.githubusercontent.com/wshobson/agents/main/docs/authoring.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "practitioner documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "writing agent skills portable across Claude Code Codex Gemini CLI Cursor tool names host-specific guidance",
+      "trust": {
+        "score": 66,
+        "basis": "Maintainers describing their own checker; one project."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "wshobson-names-supported-hosts",
+      "question": "experts-view",
+      "claim": "The wshobson/agents guide names the seven coding tools that its content supports.",
+      "quote": "Plugin content supports seven coding tools: Claude Code, OpenAI Codex CLI, Cursor, OpenCode, Google Antigravity CLI (`agy`), GitHub Copilot, and Pi.",
+      "citations": [
+        {
+          "title": "Authoring portable plugin content",
+          "author": "wshobson/agents maintainers",
+          "publisher": "wshobson/agents repository on GitHub",
+          "date": "2026-12-24",
+          "url": "https://raw.githubusercontent.com/wshobson/agents/main/docs/authoring.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "practitioner documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "writing agent skills portable across Claude Code Codex Gemini CLI Cursor tool names host-specific guidance",
+      "trust": {
+        "score": 70,
+        "basis": "Maintainers stating the scope of their own project."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ruler-lists-drift-of-many-files",
+      "question": "experts-view",
+      "claim": "Ruler's maintainers list inconsistent guidance and duplicated effort among the results of keeping a separate configuration file for each agent.",
+      "quote": "Different agents (GitHub Copilot, Claude, Cursor, Aider, etc.) require their own configuration files, leading to: - **Inconsistent guidance** across AI tools - **Duplicated effort** maintaining multiple config files",
+      "citations": [
+        {
+          "title": "Ruler README",
+          "author": "Ruler maintainers",
+          "publisher": "intellectronica/ruler repository on GitHub",
+          "date": "2026-12-26",
+          "url": "https://raw.githubusercontent.com/intellectronica/ruler/main/README.md",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "source_type": "tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the Ruler README",
+      "trust": {
+        "score": 58,
+        "basis": "Tool maintainers arguing for their own tool; an interest is plain."
+      },
+      "independence": "single"
+    }
+  ],
+  "verdicts": [
+    {
+      "rule": "should-write-for-any-agent",
+      "verdict": "new",
+      "claims": [
+        "registries-should-promote-agent-neutral-skills",
+        "agents-md-made-for-any-tool",
+        "adopters-rewrite-skills-for-their-host",
+        "superpowers-actions-not-tools"
+      ]
+    },
+    {
+      "rule": "should-mark-content-for-one-agent",
+      "verdict": "new",
+      "claims": [
+        "spec-compatibility-names-intended-product",
+        "spec-most-skills-need-no-compatibility",
+        "claude-accepts-compatibility-without-acting",
+        "claude-specific-text-below-shared-import",
+        "wshobson-document-capability-gap"
+      ]
+    },
+    {
+      "rule": "should-name-the-action-not-the-host-tool",
+      "verdict": "new",
+      "claims": [
+        "superpowers-actions-not-tools",
+        "wshobson-actions-not-tools",
+        "wshobson-hosts-differ-in-tool-vocabulary",
+        "portability-defects-in-public-skills",
+        "copilot-ignores-unrecognized-tools"
+      ]
+    },
+    {
+      "rule": "should-name-exact-external-tools",
+      "verdict": "new",
+      "claims": [
+        "spec-guide-name-particular-tools",
+        "spec-guide-exact-command-when-fragile",
+        "anthropic-fully-qualified-mcp-names",
+        "mcp-tool-names-unique-only-per-server",
+        "named-tool-in-context-file-raises-use",
+        "openai-refer-to-tools-only-when-available"
+      ]
+    },
+    {
+      "rule": "should-not-write-one-hosts-invocation-syntax",
+      "verdict": "new",
+      "claims": [
+        "client-guide-invocation-syntax-is-each-hosts",
+        "superpowers-actions-not-tools"
+      ]
+    },
+    {
+      "rule": "should-not-hardcode-model-names",
+      "verdict": "new",
+      "claims": [
+        "defect-guideline-no-platform-assumptions",
+        "portability-defects-in-public-skills",
+        "superpowers-do-not-copy-model-names"
+      ]
+    },
+    {
+      "rule": "should-keep-one-shared-body",
+      "verdict": "new",
+      "claims": [
+        "superpowers-actions-not-tools",
+        "superpowers-do-not-edit-body-per-host",
+        "wshobson-one-source-with-adapters",
+        "local-copies-miss-upstream-changes",
+        "updated-copies-diverge-from-upstream",
+        "one-body-behaviour-contract-rarely-changes",
+        "ruler-lists-drift-of-many-files"
+      ]
+    },
+    {
+      "rule": "should-put-host-differences-in-additions",
+      "verdict": "new",
+      "claims": [
+        "superpowers-mapping-per-host",
+        "superpowers-get-real-tool-names",
+        "claude-specific-text-below-shared-import",
+        "codex-host-settings-in-own-file",
+        "openai-shared-guidance-plus-variant-references"
+      ]
+    },
+    {
+      "rule": "may-generate-host-copies-from-one-source",
+      "verdict": "new",
+      "claims": [
+        "per-framework-compilation-raised-pass-rates",
+        "compiled-format-does-not-transfer",
+        "wshobson-one-source-with-adapters",
+        "ruler-one-source-many-hosts",
+        "rulesync-generates-per-tool-files"
+      ]
+    },
+    {
+      "rule": "should-choose-a-host-sharing-mechanism",
+      "verdict": "slot",
+      "slot": "host-sharing-mechanism",
+      "claims": [
+        "agents-skills-directory-is-a-convention",
+        "codex-scans-agents-skills",
+        "copilot-skill-directories",
+        "gemini-agents-skills-alias",
+        "grok-build-loads-claude-and-codex-directories",
+        "claude-follows-symlinked-skill-folders",
+        "codex-follows-symlinked-skill-folders",
+        "ruler-one-source-many-hosts",
+        "rulesync-generates-per-tool-files",
+        "vscode-portable-but-features-vary"
+      ]
+    },
+    {
+      "rule": "should-not-depend-on-symlinks-in-windows-clones",
+      "verdict": "new",
+      "claims": [
+        "git-checks-out-links-as-text-files",
+        "git-for-windows-disables-links-by-default",
+        "anthropic-import-instead-of-link-on-windows"
+      ]
+    },
+    {
+      "rule": "should-state-a-condition-and-fallback-for-host-only-capabilities",
+      "verdict": "new",
+      "claims": [
+        "superpowers-missing-subagent-fallback",
+        "superpowers-native-tool-then-fallback",
+        "wshobson-document-capability-gap",
+        "spec-state-prerequisites",
+        "superpowers-some-capabilities-are-essential",
+        "openai-refer-to-tools-only-when-available"
+      ]
+    },
+    {
+      "rule": "must-include-name-and-description",
+      "verdict": "new",
+      "claims": [
+        "spec-name-and-description-required",
+        "codex-requires-name-and-description",
+        "claude-frontmatter-fields-all-optional",
+        "spec-name-matches-directory"
+      ]
+    },
+    {
+      "rule": "should-prefer-specification-fields",
+      "verdict": "new",
+      "claims": [
+        "claude-outside-only-spec-fields",
+        "claude-packaging-rejects-extra-fields",
+        "reference-validator-rejects-extra-fields",
+        "claude-ignores-unknown-fields-silently",
+        "spec-metadata-holds-extra-properties"
+      ]
+    },
+    {
+      "rule": "should-not-rely-on-an-extension-field",
+      "verdict": "new",
+      "claims": [
+        "claude-ignores-unknown-fields-silently",
+        "spec-allowed-tools-support-varies",
+        "vscode-portable-but-features-vary",
+        "claude-accepts-compatibility-without-acting"
+      ]
+    },
+    {
+      "rule": "should-give-skills-names-that-describe-the-task",
+      "verdict": "new",
+      "claims": [
+        "codex-cli-omits-descriptions-by-default",
+        "codex-name-should-describe-the-task"
+      ]
+    },
+    {
+      "rule": "should-use-relative-paths-for-bundled-files",
+      "verdict": "new",
+      "claims": [
+        "spec-relative-paths-from-skill-root",
+        "vscode-relative-paths",
+        "kimi-relative-paths",
+        "claude-substitutes-its-own-variables"
+      ]
+    },
+    {
+      "rule": "should-use-forward-slashes-in-paths",
+      "verdict": "new",
+      "claims": [
+        "anthropic-forward-slashes",
+        "vscode-forward-slashes"
+      ]
+    },
+    {
+      "rule": "should-validate-against-the-specification",
+      "verdict": "new",
+      "claims": [
+        "skills-ref-checks-frontmatter",
+        "gh-skill-validates-against-specification",
+        "skills-ref-is-for-demonstration",
+        "openai-validator-does-not-prove-quality"
+      ]
+    },
+    {
+      "rule": "should-run-content-in-each-supported-host",
+      "verdict": "new",
+      "claims": [
+        "skills-need-evaluation-under-several-harnesses",
+        "harness-choice-changes-skill-benefit",
+        "every-configuration-gained-from-skills",
+        "small-ablation-gain-differs-by-harness",
+        "same-context-file-given-to-several-agents",
+        "context-files-no-general-gain-across-agents",
+        "anthropic-test-with-every-model-planned",
+        "superpowers-transcript-proves-support",
+        "openai-validator-does-not-prove-quality"
+      ]
+    },
+    {
+      "rule": "should-scan-shared-content-for-host-assumptions",
+      "verdict": "new",
+      "claims": [
+        "wshobson-lints-for-host-tool-names",
+        "portability-defects-in-public-skills",
+        "defect-guideline-no-platform-assumptions"
+      ]
+    },
+    {
+      "rule": "should-name-the-supported-hosts",
+      "verdict": "slot",
+      "slot": "supported-hosts",
+      "claims": [
+        "wshobson-names-supported-hosts",
+        "spec-compatibility-names-intended-product",
+        "anthropic-test-with-every-model-planned",
+        "skills-need-evaluation-under-several-harnesses"
+      ]
+    }
+  ]
+}

@@ -1,115 +1,676 @@
 {
-  "base": "0005775",
+  "base": "ad709d0ab53d36b7d0890c6d35b4e236facd4865",
   "moved": [
     {
-      "sentence": "The file **MUST** stay concise and high-signal.",
-      "to": "must-stay-concise",
+      "sentence": "`should-state-conventions`: the file states code style, naming and project-specific patterns, or the repo says why not",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "revised": "vscode-omit-linter-rules and cursor-omit-style-guides leave out what a formatter or linter enforces; the rest is kept.",
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "must-stay-concise keeps the MUST to stay concise and high-signal, verbatim in substance.",
-        "pin": "e213fbc27c4d0cc3bb96c701d7cec863b48b7356d81cc2ef8a24c1af4f615e68"
+        "note": "Code style, naming and project-specific patterns are all kept at the same level; the only change leaves out what a formatter or linter enforces, which both named claims support.",
+        "pin": "f0f838e7f7b15197c0a1201c19366c8828578fc5ff70925f83edc6ef1ab87758"
       }
     },
     {
-      "sentence": "A widely-reported failure mode is that bloated, stale instruction files get partially ignored and can degrade task success — keep durable, load-bearing instructions only.",
+      "sentence": "`should-state-out-of-scope`: the file lists what is off-limits and the \"ask first\" actions, or the repo says why not",
       "to": [
-        "must-stay-concise",
-        "rationale"
+        "a-build-must-establish"
       ],
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "must-stay-concise keeps 'keep durable, load-bearing instructions only' and the rationale keeps the reported failure mode of bloated, stale files being partially ignored and degrading task success.",
-        "pin": "fd434583cb07302660b83f7ece4b4c1455bf7e68bdff8d31424dfdf755dd7ff6"
+        "note": "The off-limits list, the ask-first actions and the 'or the repo says why not' escape are all kept, with more detail added.",
+        "pin": "4c5eff2d9cfb0fb3dc0717283fd2d54575c1d2dee7a41936585ace1c7152a645"
       }
     },
     {
-      "sentence": "Note this is a practitioner heuristic, not a settled empirical result; the durable principle is signal-to-noise, so you **SHOULD** delete instructions that are obsolete, obvious, or contradicted by the code.",
+      "sentence": "`may-include-commit-security-deploy-notes`: any commit/PR, security or deployment notes in the file match the project",
       "to": [
-        "should-delete-obsolete-instructions",
-        "rationale"
+        "a-build-must-establish"
       ],
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "should-delete-obsolete-instructions keeps the SHOULD delete obsolete, obvious or contradicted instructions; the rationale keeps the practitioner-heuristic caveat and the signal-to-noise principle.",
-        "pin": "22ecde396b211a0d4b34fd07615a67db8373272af86130caf1eb7fa5619fcc6f"
+        "note": "Commit/PR, security and deployment notes still have to match the project; a further check is added.",
+        "pin": "2294ef39cf583dff8ea8bddbfcecaed3cac64c7aec73bb4e889035703cb68c95"
       }
     },
     {
-      "sentence": "The root file **SHOULD** hold repo-wide guidance; nested files **SHOULD** hold only what differs for that package, to avoid duplication.",
+      "sentence": "`should-nest-per-package-files`: each package of a multi-package repo has a scoped instruction file, or the repo says why not",
       "to": [
-        "should-keep-repo-wide-guidance-at-root",
+        "a-build-must-establish"
+      ],
+      "revised": "aaif-nested-only-local-instructions and claude-nested-one-per-package put in a nested file only what is specific to that part, so a package with no instructions of its own needs none.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "A scoped file inside each package is kept at the same level; the only change limits it to packages with instructions of their own, which follows from the named claims putting only part-specific instructions in a nested file.",
+        "pin": "ae7c9d71b89734a9becfbeadda01937dccca799be10611aaec3b600bf4622804"
+      }
+    },
+    {
+      "sentence": "`should-keep-repo-wide-guidance-at-root`: repo-wide guidance is in the root file, or the repo says why not",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The bullet still requires the root file to hold the repo-wide guidance, with the same escape.",
+        "pin": "d0482161ccb540cd65b658906da699e80fce5c23883cc54e843f6cbaaf94f864"
+      }
+    },
+    {
+      "sentence": "`should-keep-only-differences-in-nested-files`: no nested file repeats the root file's guidance, or the repo says why",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The bullet still says a nested file repeats none of the root file's guidance, with the same escape.",
+        "pin": "0e1d550b0a47a13505f2fa875120ed8584d5f737e5d0137876d4ec214144dbc7"
+      }
+    },
+    {
+      "sentence": "`should-delete-obsolete-instructions`: no instruction is obsolete, obvious, or contradicted by the code, or the repo says why it stays",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Obsolete, obvious and contradicted instructions are all kept; 'obvious from the repository' together with the added 'without effect on what the agent does' covers the plain 'obvious'.",
+        "pin": "f35f77d7ce1dbc186d7f098e1138c0eaef1200cdd20c8ad537bf0052e5650cc2"
+      }
+    },
+    {
+      "sentence": "`should-be-specific-and-verifiable`: every instruction names a command, a path or a rule, or the repo says why not",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Every instruction is still tested, and naming a command, a path or a rule is still the measure. The wording makes these the pattern of a specific and verifiable instruction, and any such instruction states one of the three, so nothing that failed before now passes.",
+        "pin": "c2d5a6942e6cdc2484ace3f5ec47883877f435a404272dbbff26d2ec6fa306fa"
+      }
+    },
+    {
+      "sentence": "`should-review-on-structure-change`: the file matches the current build/test commands and project structure",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The file still has to match the current build/test commands and structure ('matches them now'); a review with each change and dependencies are added.",
+        "pin": "fc7511865796038d8b7098b4debcb44e3475c0521cd5a48f589e38a499f07c0e"
+      }
+    },
+    {
+      "sentence": "`should-state-conventions`: whether the file states code style, naming and project-specific patterns",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "revised": "vscode-omit-linter-rules and cursor-omit-style-guides leave out what a formatter or linter enforces; the rest is kept.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Code style, naming and project-specific patterns are all kept at the same level; the only change leaves out what a formatter or linter enforces, which both named claims support.",
+        "pin": "0631e12e41f674ab542749feb88cacd5ea3bd16a7c6f0254699052c68156befd"
+      }
+    },
+    {
+      "sentence": "`should-state-out-of-scope`: whether the file states what is off-limits and which actions need asking first",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Whether the file states what is off-limits and any ask-first actions is kept, with the kinds spelled out.",
+        "pin": "8753f97036915685c2ecbb438aacbfee8762cffc4fd1a117b853fbd851dd99f0"
+      }
+    },
+    {
+      "sentence": "`may-include-commit-security-deploy-notes`: whether any commit/PR, security or deployment notes the file carries are correct",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Whether the commit/PR, security and deployment notes are correct for the project is kept; a further check is added.",
+        "pin": "467ead929587aa7fb7ecc59437a305a697317d78ca6d6be585ec205696395191"
+      }
+    },
+    {
+      "sentence": "`should-nest-per-package-files`: whether each package of a multi-package repo has its own scoped instruction file",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "revised": "aaif-nested-only-local-instructions and claude-nested-one-per-package put in a nested file only what is specific to that part, so a package with no instructions of its own needs none.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "A scoped file inside each package is kept at the same level; the only change limits it to packages with instructions of their own, which follows from the named claims putting only part-specific instructions in a nested file.",
+        "pin": "cdedb575e1bf27e79c98e56e61c857361cd0d87eb99b5f25c9c7b41ff9477336"
+      }
+    },
+    {
+      "sentence": "`should-keep-repo-wide-guidance-at-root`: whether repo-wide guidance lives in the root file",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Whether the root file holds the repo-wide guidance is kept in the merged bullet.",
+        "pin": "4ba154a14206c545168394492f40830d9ae90c897d58c310e6442aa7c4a7b070"
+      }
+    },
+    {
+      "sentence": "`should-keep-only-differences-in-nested-files`: whether nested files hold only what differs for their package",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Whether nested files hold only what differs for their own package is kept, and extended to directories.",
+        "pin": "b8ddcb1b12061c7272d445bfeb33d0afc369888455b9e62fb966ec779ec9d33e"
+      }
+    },
+    {
+      "sentence": "`should-delete-obsolete-instructions`: whether the file still holds instructions that are obsolete, obvious, or contradicted by the code",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Obsolete, obvious and contradicted instructions are all kept; the added 'would not change what the agent does' covers what is obvious other than from the repository.",
+        "pin": "769d655949cda86aee77ae17f811c8b313e18541129b840d5e33a16fda7fef0f"
+      }
+    },
+    {
+      "sentence": "`should-review-on-structure-change`: whether the file was updated with the change to build/test commands or project structure",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The check that the file was updated along with a command or structure change is kept, as reviewed with each change and updated where it no longer matched; an update with nothing to correct was never the point.",
+        "pin": "61d94e37c82aace520402449dc98cef601fd58667cca4942bbbcb4ca69a9f228"
+      }
+    },
+    {
+      "sentence": "A repository consumed by AI coding agents **MUST** ship a machine-targeted instruction file at its root that tells an agent how to build, test, and run the project, plus the conventions and boundaries a new teammate would need.",
+      "to": [
+        "should-state-build-test-run-commands",
+        "should-state-conventions",
+        "should-state-out-of-scope"
+      ],
+      "follows": "must-ship-root-instruction-file",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote of must-ship-root-instruction-file states the whole sentence at MUST: the root file, build, test and run, conventions and boundaries. The three targets carry the contents as well.",
+        "pin": "a7ce721a237dd6e34e86c33f3efe8640a968b0d00ea000f9101c3a31323b37b4"
+      }
+    },
+    {
+      "sentence": "`must-state-build-test-run-commands`: the exact build, test and run commands, with setup and environment variables, in the file — or prose standing in for them",
+      "to": [
+        "look-for"
+      ],
+      "follows": "must-state-build-test-run-commands",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The bullet keeps the commands, their setup and prose standing in for them; the prior quote carries exactness and environment variables.",
+        "pin": "64a72470bae24887bacaf33e86360bf4313db16e28354e6b863deb4a070f82ce"
+      }
+    },
+    {
+      "sentence": "`should-state-conventions`: code style, naming and project-specific patterns stated in the file",
+      "to": [
+        "look-for"
+      ],
+      "revised": "vscode-omit-linter-rules and cursor-omit-style-guides leave out what a formatter or linter enforces; the rest is kept.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Code style, naming and project-specific patterns are all kept at the same level; the only change leaves out what a formatter or linter enforces, which both named claims support.",
+        "pin": "84e9a7f22d05e8614110e2a7525b3725e2f4077f34e6a9a9c93bce6517cf400b"
+      }
+    },
+    {
+      "sentence": "`should-state-out-of-scope`: files or directories not to edit, commands not to run, and \"ask first\" actions, listed in the file",
+      "to": [
+        "look-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Files or directories not to edit, commands not to run and ask-first actions are all kept as things the file must list. The changed wording only limits the added check on an alternative to paths that have one.",
+        "pin": "1e57f95d032f9de1e83eface3c8bd27ec0a9513557373d42b7044431a5e0859d"
+      }
+    },
+    {
+      "sentence": "`may-include-commit-security-deploy-notes`: commit/PR conventions, security gotchas or deployment steps, when present, kept accurate",
+      "to": [
+        "look-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "All three kinds of note, 'when present' and the accuracy check are kept; a further check is added.",
+        "pin": "3d2e43448a17fe20cf2fa8f2bbc9c2bb081be1747ed803f347cf7f56e191a54b"
+      }
+    },
+    {
+      "sentence": "`should-nest-per-package-files`: in a multi-package repo, a scoped instruction file inside each package",
+      "to": [
+        "look-for"
+      ],
+      "revised": "aaif-nested-only-local-instructions and claude-nested-one-per-package put in a nested file only what is specific to that part, so a package with no instructions of its own needs none.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "A scoped file inside each package is kept at the same level; the only change limits it to packages with instructions of their own, which follows from the named claims putting only part-specific instructions in a nested file.",
+        "pin": "e80572df2e79a2c71d403dea7a0fc9c1839e2bbd177218ba7c82cbe59e626a1f"
+      }
+    },
+    {
+      "sentence": "`should-keep-repo-wide-guidance-at-root`: repo-wide guidance held in the root file rather than repeated per package",
+      "to": [
+        "look-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Both halves are kept: repo-wide guidance held in the root file, and not repeated per package.",
+        "pin": "18a5a9ea5fae50405cbd7fa94b9cf1d56a308a482d69238b844eebb97e8e120b"
+      }
+    },
+    {
+      "sentence": "`should-keep-only-differences-in-nested-files`: nested files that repeat root guidance instead of holding only what differs",
+      "to": [
+        "look-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Nested files that repeat root guidance instead of holding only what differs are still flagged.",
+        "pin": "5ce6faa62871c6e9e85ffd5282b522615bf99367f1d3553600c52170858aaedd"
+      }
+    },
+    {
+      "sentence": "`should-delete-obsolete-instructions`: instructions that are obsolete, obvious, or contradicted by the code",
+      "to": [
+        "look-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Obsolete, obvious and contradicted instructions are all flagged; the added 'would not change what the agent does' covers the rest of 'obvious'.",
+        "pin": "c46e7233e7583e2a11ceb4e537246353e37d18ff013852e10f2e8ac09d1193ec"
+      }
+    },
+    {
+      "sentence": "`should-be-specific-and-verifiable`: vague aspirations (\"write clean code\") where a command, path or named rule belongs",
+      "to": [
+        "look-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The bullet is the same word for word.",
+        "pin": "ef02125a1bb14bd93c3b876ccdaac0673ca5578782ebc43ace2e38482d4c8365"
+      }
+    },
+    {
+      "sentence": "`should-review-on-structure-change`: a change to build/test commands or project structure that leaves the file unchanged",
+      "to": [
+        "look-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "A command or structure change that leaves the file unchanged is flagged again wherever the file no longer matches, whether a statement is now wrong or something is missing, and also when there is no sign of review. What stays unflagged is only a file that was reviewed and still matches, which breaks no rule; dependencies are added.",
+        "pin": "5874ec62df2b87e6ec34a3edbfe2ba0ce46196e784c8147f13431bf14d8bcd58"
+      }
+    },
+    {
+      "sentence": "`should-symlink-one-canonical-file`: two maintained copies drift; a symlink keeps one source.",
+      "to": [
+        "rationale",
+        "should-share-one-canonical-file"
+      ],
+      "revised": "claude-import-shares-agents-md and claude-specific-lines-below-import support an import as well as a symbolic link as the way to keep one source.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rationale keeps that two maintained copies drift and that a symlink keeps one source; the only change adds an import, which both named claims support.",
+        "pin": "a8961ea39af79ac45ec40d5b3e1c9b80ec3ae6420f7697bcb96802882e07743d"
+      }
+    },
+    {
+      "sentence": "`should-nest-per-package-files`: Agents read the **nearest** file up the directory tree, so the closest one takes precedence over the root file.",
+      "to": [
+        "rationale"
+      ],
+      "revised": "claude-files-concatenated, codex-concatenates-root-down, gemini-concatenates-files, cursor-nested-combined and kimi-loads-root-to-leaf show that most agents add the files together and do not read the nearest one alone. That the closest file takes precedence over the root is kept for conflicts, where codex-concatenates-root-down, cursor-nested-combined, copilot-github-nearest-precedence and agents-md-closest-wins support it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The closest file taking precedence over the root is kept where files conflict, for Codex, Cursor, Copilot on GitHub and the convention, as the four claims named for it say. 'Read the nearest file' becomes 'most agents do not read only the nearest', which the five concatenation claims support.",
+        "pin": "83d309e085b00faf6cbb16b0cf0cd673ba237474ffab8108ebb7615f1f02b3fc"
+      }
+    },
+    {
+      "sentence": "**should-state-conventions**: The instruction file **SHOULD** state code style, naming, and project-specific patterns the agent must follow.",
+      "to": [
+        "should-state-conventions"
+      ],
+      "revised": "vscode-omit-linter-rules and cursor-omit-style-guides leave out what a formatter or linter enforces; the rest is kept.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Code style, naming and project-specific patterns are all kept at the same level; the only change leaves out what a formatter or linter enforces, which both named claims support.",
+        "pin": "815158b183b65639818929ade7495f0e7e72d64ab74035b47f2ca5e31bf07f12"
+      }
+    },
+    {
+      "sentence": "**should-state-out-of-scope**: The instruction file **SHOULD** state what is off-limits: files or directories not to edit, commands not to run, and any \"ask first\" actions.",
+      "to": [
+        "should-state-out-of-scope"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Every off-limits kind is kept at SHOULD; naming the path and the alternative is added.",
+        "pin": "4f5cf8a096909d8ec56cfec418508a44aad352305455e61d195ccfd38c6181da"
+      }
+    },
+    {
+      "sentence": "**may-include-commit-security-deploy-notes**: The instruction file **MAY** include commit/PR conventions, security gotchas, and deployment steps.",
+      "to": [
+        "may-include-commit-security-deploy-notes"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The permission keeps all three kinds at MAY. 'That a new teammate would be told' describes such notes as the convention does, and matching the project was already required by the old build bar.",
+        "pin": "6783eea075067728124aa8e928a5820f3a2660a2da4f4dc2380441472d513430"
+      }
+    },
+    {
+      "sentence": "**should-nest-per-package-files**: For multi-package repos you **SHOULD** place a scoped instruction file inside each package.",
+      "to": [
+        "should-nest-per-package-files"
+      ],
+      "revised": "aaif-nested-only-local-instructions and claude-nested-one-per-package put in a nested file only what is specific to that part, so a package with no instructions of its own needs none.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "A scoped file inside each package is kept at the same level; the only change limits it to packages with instructions of their own, which follows from the named claims putting only part-specific instructions in a nested file.",
+        "pin": "7234334c8de78d0f0256d644721869dd7249ff707095e8106c644143116f3346"
+      }
+    },
+    {
+      "sentence": "**should-keep-repo-wide-guidance-at-root**: The root file **SHOULD** hold repo-wide guidance.",
+      "to": [
         "should-keep-only-differences-in-nested-files"
       ],
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The two rules keep both SHOULDs: root holds repo-wide guidance, nested files hold only what differs, with the 'to avoid duplication' reason.",
-        "pin": "333ab98ecda433e6e821b682c88a96d938e6f5cb69398ade62df2c572c3e120b"
+        "note": "The root file still SHOULD hold the repo-wide guidance. The condition 'with nested instruction files' takes nothing away, since without them the root file is the only instruction file there is.",
+        "pin": "9c15bf653783228494fcc00f56691fa0e406df9896191f4659ee8d9d4f7fc15d"
       }
     },
     {
-      "sentence": "**build-test-run**: It **MUST** state the exact commands to build, test, and run the project (e.g.",
-      "to": "must-state-build-test-run-commands",
+      "sentence": "**should-keep-only-differences-in-nested-files**: Nested files **SHOULD** hold only what differs for that package, to avoid duplication.",
+      "to": [
+        "should-keep-only-differences-in-nested-files"
+      ],
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "must-state-build-test-run-commands keeps the MUST state exact build, test and run commands, with the examples and setup/env-var scope.",
-        "pin": "fcaaee8c29b9a04d847d1676424ba5d82824e94a91d1a7c1a5eabff6f5284674"
+        "note": "Only what differs for the package, the SHOULD level and the reason (to avoid duplication) are kept; directories are added.",
+        "pin": "a27d4b9a949f4b99fb8cfda1cb780b0629a1e50ecaf98dde8c3c7f72c944bf7d"
       }
     },
     {
-      "sentence": "**conventions**: It **SHOULD** state code style, naming, and project-specific patterns the agent must follow.",
-      "to": "should-state-conventions",
+      "sentence": "**should-delete-obsolete-instructions**: You **SHOULD** delete instructions that are obsolete, obvious, or contradicted by the code.",
+      "to": [
+        "should-delete-obsolete-instructions"
+      ],
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "should-state-conventions keeps the SHOULD state code style, naming and project-specific patterns.",
-        "pin": "f625b58f1c4beb8465db6d998e2a41abf7f549ed12e86bf65bc31251b2f1f581"
+        "note": "All three kinds are kept at SHOULD, with 'without effect' covering the rest of 'obvious'. Correcting one that is still needed also ends its being obsolete or contradicted, so none may stay as it is.",
+        "pin": "4d89864b0696222e5a8a22ac67e3cb70ca306391e5395e2d698f625ecb841628"
       }
     },
     {
-      "sentence": "**layout**: It **SHOULD** describe the project layout — where source, tests, and config live — so the agent navigates without guessing.",
-      "to": "should-describe-project-layout",
+      "sentence": "**should-be-specific-and-verifiable**: Every instruction **SHOULD** be specific and verifiable (a command, a path, a named rule) rather than vague aspiration (\"write clean code\").",
+      "to": [
+        "should-be-specific-and-verifiable"
+      ],
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "should-describe-project-layout keeps the SHOULD, the source/tests/config scope and the navigate-without-guessing reason.",
-        "pin": "c2eeb79b42eac219e1ce36de7cff75e0b75c266d068822e010e884008ab4c20e"
+        "note": "The rule text is the same word for word.",
+        "pin": "143a55be7ca9e1144443a04f129cb85993fe1e793558058565b400bdbe52910b"
       }
     },
     {
-      "sentence": "**out-of-scope**: It **SHOULD** state what is off-limits: files or directories not to edit, commands not to run, and any \"ask first\" actions.",
-      "to": "should-state-out-of-scope",
+      "sentence": "**should-review-on-structure-change**: You **SHOULD** review the file whenever build/test commands or project structure change, treating it as code that rots.",
+      "to": [
+        "should-review-on-structure-change"
+      ],
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "should-state-out-of-scope keeps the SHOULD and all three off-limits kinds: files/dirs, commands, ask-first actions.",
-        "pin": "dc27745032390073e502ba97996cd0ab002e5cc8ffbe9d425a055c4134daf4aa"
-      }
-    },
-    {
-      "sentence": "It **MAY** include commit/PR conventions, security gotchas, and deployment steps.",
-      "to": "may-include-commit-security-deploy-notes",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "may-include-commit-security-deploy-notes keeps the MAY for commit/PR conventions, security gotchas and deployment steps.",
-        "pin": "199bb26d304762bf24d296cbd470f5a9de8e3e8b979fd17e380076190e3b46be"
-      }
-    },
-    {
-      "sentence": "The repo **MUST** ship at least one such file.",
-      "to": "must-ship-root-instruction-file",
-      "judged": {
-        "by": "independent judge (opus)",
-        "verdict": "pass",
-        "note": "must-ship-root-instruction-file keeps the MUST ship at least one such file, and adds the root location and AGENTS.md/CLAUDE.md naming.",
-        "pin": "e8f51a01b3e4fe77dea105062444015cde372e3aff6dd9dba7ca5c053e76eba2"
+        "note": "The SHOULD, both triggers and 'code that rots' are kept; dependencies and the update are added.",
+        "pin": "f552d1d620e06f1b0fd31178ea37c589155ca0ad77f19621d8775807e3685598"
       }
     }
   ],
-  "obsolete": []
+  "follows": [
+    {
+      "sentence": "`must-ship-root-instruction-file`: the repository root holds an AGENTS.md or CLAUDE.md covering how to build, test and run the project, plus its conventions and boundaries",
+      "follows": "must-ship-root-instruction-file",
+      "reason": "It only restated must-ship-root-instruction-file, which the routing replaced with should-ship-root-instruction-file: agents-md-at-root and agents-md-no-required-fields support a root file at SHOULD, and what it holds is in the rules on commands, conventions and off-limits things.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote has the root AGENTS.md or CLAUDE.md, build, test and run, conventions and boundaries; the sentence adds nothing.",
+        "pin": "8c24fbc439ff63230b6c350806fd3e4c1d681a3853cb3ad6f351b8a1bc159519"
+      }
+    },
+    {
+      "sentence": "`should-symlink-one-canonical-file`: where both files exist, one is a symlink to the other, or the repo says why not",
+      "follows": "should-symlink-one-canonical-file",
+      "reason": "It only restated should-symlink-one-canonical-file, which the routing replaced with should-share-one-canonical-file: claude-import-shares-agents-md and claude-specific-lines-below-import support an import as well as a symbolic link.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote has one canonical file and the other a symlink to it at SHOULD; 'or the repo says why not' only words that level as a bar.",
+        "pin": "2d0882c87f09bb91b434f4a226b859bb293d757720842caf790989be5e3aa7b4"
+      }
+    },
+    {
+      "sentence": "`must-state-build-test-run-commands`: the file states the exact build, test and run commands and any required setup or environment variables",
+      "follows": "must-state-build-test-run-commands",
+      "reason": "It only restated must-state-build-test-run-commands, which the routing replaced with should-state-build-test-run-commands: claude-exact-commands, claude-what-to-hold and agents-md-no-required-fields support the commands at SHOULD.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote has the exact build, test and run commands and the required setup or environment variables; the sentence adds nothing.",
+        "pin": "32ec15c12aba18c94ae1d0b27e7697f8864b26fc2bd5056a02727fe075dcbdc0"
+      }
+    },
+    {
+      "sentence": "`should-describe-project-layout`: the file says where source, tests and config live, or the repo says why not",
+      "follows": "should-describe-project-layout",
+      "reason": "It only restated should-describe-project-layout, which the routing replaced with should-describe-only-non-obvious-layout: claude-omit-architecture-and-layout, study-overviews-do-not-help and aaif-layout-only-when-not-obvious support only the layout that names do not reveal.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote has where source, tests and config live at SHOULD; 'or the repo says why not' only words that level as a bar.",
+        "pin": "7173752a630591ea3d85288017f40e61331e61b670df2648c914090e86953eff"
+      }
+    },
+    {
+      "sentence": "`must-stay-concise`: every instruction in the file is durable and load-bearing",
+      "follows": "must-stay-concise",
+      "reason": "It only restated must-stay-concise, which the routing replaced with should-stay-concise: copilot-short-self-contained and claude-target-200-lines support a concise file at SHOULD.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote has 'keep durable, load-bearing instructions only'; the sentence adds nothing.",
+        "pin": "8d7d4d4309d93fd7037c12b586983e0289b7e781f10a30c4fa6cf8c90ae3b384"
+      }
+    },
+    {
+      "sentence": "`must-ship-root-instruction-file`: whether the repository root holds at least one machine-targeted instruction file covering build, test, run, conventions and boundaries",
+      "follows": "must-ship-root-instruction-file",
+      "reason": "It only restated must-ship-root-instruction-file, which the routing replaced with should-ship-root-instruction-file: agents-md-at-root and agents-md-no-required-fields support a root file at SHOULD, and what it holds is in the rules on commands, conventions and off-limits things.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote has at least one machine-targeted root file and all five subjects; the sentence adds nothing.",
+        "pin": "573c92e0f9f9ca207ea6d4f039fc3a1024efa7b9a00f85cff314f09126f57dc1"
+      }
+    },
+    {
+      "sentence": "`should-symlink-one-canonical-file`: whether a repo serving both Claude Code and other agents keeps one canonical file with the other a symlink",
+      "follows": "should-symlink-one-canonical-file",
+      "reason": "It only restated should-symlink-one-canonical-file, which the routing replaced with should-share-one-canonical-file: claude-import-shares-agents-md and claude-specific-lines-below-import support an import as well as a symbolic link.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote has the same condition (Claude Code and other agents), one canonical file and the symlink; the sentence adds nothing.",
+        "pin": "caee63ed707302d6546f6aa9944ee6c6029c09c75e08dc8a06460eaeadc43c6e"
+      }
+    },
+    {
+      "sentence": "`must-state-build-test-run-commands`: whether the file states the exact build, test and run commands, including required setup and environment variables",
+      "follows": "must-state-build-test-run-commands",
+      "reason": "It only restated must-state-build-test-run-commands, which the routing replaced with should-state-build-test-run-commands: claude-exact-commands, claude-what-to-hold and agents-md-no-required-fields support the commands at SHOULD.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote has the exact commands with required setup and environment variables; the sentence adds nothing.",
+        "pin": "c4bf63c19d2dcba27a1c04c0a9557149978cb2a2a86117bf752d67f27179132d"
+      }
+    },
+    {
+      "sentence": "`should-describe-project-layout`: whether the file says where source, tests and config live",
+      "follows": "should-describe-project-layout",
+      "reason": "It only restated should-describe-project-layout, which the routing replaced with should-describe-only-non-obvious-layout: claude-omit-architecture-and-layout, study-overviews-do-not-help and aaif-layout-only-when-not-obvious support only the layout that names do not reveal.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote has where source, tests and config live; the sentence adds nothing.",
+        "pin": "9bf864df723d38e60281aafa828ac2386420312492581b0ea98858028cab68a0"
+      }
+    },
+    {
+      "sentence": "`must-stay-concise`: whether the file is concise and high-signal, holding only durable, load-bearing instructions",
+      "follows": "must-stay-concise",
+      "reason": "It only restated must-stay-concise, which the routing replaced with should-stay-concise: copilot-short-self-contained and claude-target-200-lines support a concise file at SHOULD.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote has concise, high-signal and only durable, load-bearing instructions; the sentence adds nothing.",
+        "pin": "e750ba4b899dc7f68f25052a528a9841a722c5aac9a1129ab06949ff21b287ef"
+      }
+    },
+    {
+      "sentence": "`must-ship-root-instruction-file`: an AGENTS.md or CLAUDE.md at the repository root, or its absence in a repo agents work in",
+      "follows": "must-ship-root-instruction-file",
+      "reason": "It only restated must-ship-root-instruction-file, which the routing replaced with should-ship-root-instruction-file: agents-md-at-root and agents-md-no-required-fields support a root file at SHOULD, and what it holds is in the rules on commands, conventions and off-limits things.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote has an AGENTS.md or CLAUDE.md at the root of a repo agents work in; its absence is only the breach of that.",
+        "pin": "3c21bc1dfde3b341b42c8807d513e610a9fc73371264a94bab0809dce96cec23"
+      }
+    },
+    {
+      "sentence": "`should-symlink-one-canonical-file`: whether AGENTS.md and CLAUDE.md are two separately edited copies or one file and a symlink to it",
+      "follows": "should-symlink-one-canonical-file",
+      "reason": "It only restated should-symlink-one-canonical-file, which the routing replaced with should-share-one-canonical-file: claude-import-shares-agents-md and claude-specific-lines-below-import support an import as well as a symbolic link.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote sets one file and a symlink against two copies that drift; the sentence adds nothing.",
+        "pin": "8780a174ad3acba0567e742376110fae4a8a7def30f4e5c7ba77f055d1cc213a"
+      }
+    },
+    {
+      "sentence": "`should-describe-project-layout`: where source, tests and config live, described in the file",
+      "follows": "should-describe-project-layout",
+      "reason": "It only restated should-describe-project-layout, which the routing replaced with should-describe-only-non-obvious-layout: claude-omit-architecture-and-layout, study-overviews-do-not-help and aaif-layout-only-when-not-obvious support only the layout that names do not reveal.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote has the layout, where source, tests and config live, described in the file; the sentence adds nothing.",
+        "pin": "967b0dde471ed8760945c3a0a886057097600bae5ef4bcdabfde87d91b358454"
+      }
+    },
+    {
+      "sentence": "`must-stay-concise`: bloat, stale or non-load-bearing instructions in the file",
+      "follows": "must-stay-concise",
+      "reason": "It only restated must-stay-concise, which the routing replaced with should-stay-concise: copilot-short-self-contained and claude-target-200-lines support a concise file at SHOULD.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Bloat, stale and non-load-bearing text are the breaches of the prior quote's concise, durable and load-bearing; the sentence adds nothing.",
+        "pin": "5b2e4f577e8ecc24b5b7bf48c04ef186131cbaa0bca74530c83a9ecbd35b919b"
+      }
+    }
+  ],
+  "dropped": [
+    {
+      "sentence": "As of 2026 it is stewarded by the Agentic AI Foundation under the Linux Foundation and is read by many agent tools. (Adoption breadth is broad but cross-vendor counts come from project maintainers — treat specific repo-count figures as vendor-reported, not independently audited.)",
+      "reason": "Its first half, on stewardship and the many agent tools, stays word for word in which-file-to-ship. The rest, a caution on adoption counts, is a claim about figures that the research leaves unsupported: agents-md-at-root, codex-discovery-order, copilot-github-nearest-precedence, cursor-nested-combined and kimi-loads-root-to-leaf show which tools read the file and none holds a count or says who made one. The guideline gives no count, so no rule should carry the caution.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The evidence is true: the stewardship and many-tools half stands word for word in which-file-to-ship, and none of the claims named, nor any other in research.json, holds an adoption count or says who made one. The guideline states no count, so no rule needs the caution.",
+        "pin": "25130b5a19b50036af2ec377460f8d225cf72c4f32433a6b904cf146927bc769"
+      }
+    },
+    {
+      "sentence": "`must-stay-concise`: A widely-reported failure mode is that bloated, stale instruction files get partially ignored and can degrade task success.",
+      "reason": "Research refutes it as stated: study-length-no-effect and factorial-study-size-null found no detectable effect of length, study-no-significant-success-gain found none of instruction files on task success, and humanlayer-irrelevant-content-ignored is one practitioner's statement about content that does not apply to the task, not a widely reported finding about bloat. What the claims do support is in the rationale's Length bullet: the vendors' warnings about long files (claude-target-200-lines, copilot-review-1000-lines, kimi-32-kb-warning), and that practitioner's statement. The practice stays in should-stay-concise and should-delete-obsolete-instructions.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The evidence is true. The two studies found no detectable effect of length and a third no significant change in task success, so 'can degrade task success' is unsupported, and HumanLayer is one practitioner writing about inapplicable content, so 'widely-reported' is too. The sentence sets no requirement: concise files and deleting stale text stay in should-stay-concise and should-delete-obsolete-instructions, and what the sources do say about long, inapplicable and stale text is in the rationale.",
+        "pin": "508b792f1de967f0eb623c10f47d874fb1663612a97aaca14fde8436cd948ff2"
+      }
+    },
+    {
+      "sentence": "`should-delete-obsolete-instructions`: Note this is a practitioner heuristic, not a settled empirical result; the durable principle is signal-to-noise.",
+      "reason": "It describes the rule's evidence, not a practice, and the research leaves it unsupported: the evidence is advice from a vendor and the convention's owner (claude-review-remove-outdated, aaif-remove-dead-instructions, aaif-remove-the-obvious, aaif-ask-if-it-changes-action) and a study's conclusion (study-only-additional-instructions), not a practitioner heuristic, and no claim states a signal-to-noise principle. The rationale's Deleting instructions bullet now gives the reason those claims state, and the practice stays in should-delete-obsolete-instructions.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The evidence is true: the rule rests on advice from Anthropic and the convention's owner and on one study's conclusion, and no research claim states a signal-to-noise principle. The sentence describes evidence and sets no requirement. That the result is not settled is itself fair, but the rationale bullet attributes each source as advice or a conclusion and claims no proof, and the practice stays in should-delete-obsolete-instructions.",
+        "pin": "9077cf0facfaef7c6536398f03963927f07bc7b3dcd3dd7c78f9005176cb6ba5"
+      }
+    }
+  ]
 }

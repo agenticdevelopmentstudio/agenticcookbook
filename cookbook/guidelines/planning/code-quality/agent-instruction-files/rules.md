@@ -1,15 +1,43 @@
 
-- **must-ship-root-instruction-file**: A repository consumed by AI coding agents **MUST** ship at least one such machine-targeted instruction file (AGENTS.md or CLAUDE.md) at the repo root that tells an agent how to build, test, and run the project, plus the conventions and boundaries a new teammate would need.
-- **should-symlink-one-canonical-file**: To serve both Claude Code and other agents from one source, you **SHOULD** keep a single canonical file and make the other a symlink (e.g. `CLAUDE.md` → `AGENTS.md`) rather than maintaining two copies that drift.
-- **must-state-build-test-run-commands**: The instruction file **MUST** state the exact commands to build, test, and run the project (e.g. `npm test`, `make build`), including any required setup or environment variables.
-- **should-state-conventions**: The instruction file **SHOULD** state code style, naming, and project-specific patterns the agent must follow.
-- **should-describe-project-layout**: The instruction file **SHOULD** describe the project layout — where source, tests, and config live — so the agent navigates without guessing.
-- **should-state-out-of-scope**: The instruction file **SHOULD** state what is off-limits: files or directories not to edit, commands not to run, and any "ask first" actions.
-- **may-include-commit-security-deploy-notes**: The instruction file **MAY** include commit/PR conventions, security gotchas, and deployment steps.
-- **should-nest-per-package-files**: For multi-package repos you **SHOULD** place a scoped instruction file inside each package.
-- **should-keep-repo-wide-guidance-at-root**: The root file **SHOULD** hold repo-wide guidance.
-- **should-keep-only-differences-in-nested-files**: Nested files **SHOULD** hold only what differs for that package, to avoid duplication.
-- **must-stay-concise**: The file **MUST** stay concise and high-signal — keep durable, load-bearing instructions only.
-- **should-delete-obsolete-instructions**: You **SHOULD** delete instructions that are obsolete, obvious, or contradicted by the code.
-- **should-be-specific-and-verifiable**: Every instruction **SHOULD** be specific and verifiable (a command, a path, a named rule) rather than vague aspiration ("write clean code").
-- **should-review-on-structure-change**: You **SHOULD** review the file whenever build/test commands or project structure change, treating it as code that rots.
+### Which file, and how agents share it
+
+- **should-ship-root-instruction-file**: A repository that coding agents work in SHOULD have an instruction file for them at its root: `AGENTS.md`, or another name, such as `CLAUDE.md`, when every agent used there reads that name. (claims: agents-md-at-root, agents-md-no-required-fields, codex-discovery-order, claude-project-file-locations, claude-reads-agents-md-by-default, copilot-github-root-claude-md)
+- **should-share-one-canonical-file**: Where the agents used in a repository read different file names, the guidance they share SHOULD be kept in one canonical file, normally `AGENTS.md`, that each other agent reaches by a means it supports, such as an import line (`@AGENTS.md` in a `CLAUDE.md`), a symbolic link, a setting that names the file, or a tool that generates the other files from the one source. It is not kept in copies edited by hand. (claims: claude-import-shares-agents-md, claude-specific-lines-below-import, agents-md-symlink-for-old-names, aaif-avoid-two-sources, vscode-shared-format-where-possible, codex-fallback-file-names, gemini-file-name-setting, copilot-cli-imports, gemini-imports, ruler-generates-from-one-source, copilot-cli-no-import-in-gemini-md, cursor-does-not-inline-references)
+- **should-import-instead-of-symlink-for-windows-clones**: Where anyone clones the repository on Windows, an import SHOULD be used instead of a symbolic link to give the canonical file to an agent that follows imports. (claims: claude-windows-use-import, claude-windows-symlink-text-file, git-symlinks-false-plain-files, git-for-windows-symlinks-off, windows-symlink-right-admins)
+- **should-put-the-wrapper-beside-every-agents-md**: Where a repository has a `CLAUDE.md`, every `AGENTS.md` in it SHOULD have a `CLAUDE.md` beside it, or in `.claude/` for the one at the root, that brings it in by an import or a symbolic link. (claims: claude-md-hides-agents-md, claude-reads-agents-md-by-default, claude-import-shares-agents-md, claude-specific-lines-below-import, claude-project-file-locations)
+- **should-verify-each-host-loads-the-file**: When an instruction file is set up, nested or shared between agents, each agent the repository relies on SHOULD be checked to load it, for example with `/context all` in Claude Code or by asking Codex to summarize its current instructions. (claims: claude-verify-loaded, codex-verify-setup, aaif-test-nested-behaviour)
+
+### What the file holds
+
+- **should-state-build-test-run-commands**: The instruction file SHOULD give the exact commands, with their flags, that the project has for building, testing, typechecking and linting it and for its common workflows, such as running it, and any setup those commands need, such as an environment variable. (claims: claude-exact-commands, claude-what-to-hold, agents-md-popular-sections, claude-env-vars-example, ghblog-commands-early)
+- **should-state-conventions**: The instruction file SHOULD state the code style, naming, and project-specific patterns the agent is to follow, apart from what a formatter or linter enforces. (claims: claude-what-to-hold, copilot-standards-and-conventions, agents-md-popular-sections, vscode-omit-linter-rules)
+- **should-describe-only-non-obvious-layout**: The instruction file SHOULD describe the project's layout only where the structure carries meaning that file and directory names do not reveal, and not as a copied directory listing. (claims: aaif-layout-only-when-not-obvious, claude-omit-architecture-and-layout, study-overviews-do-not-help)
+- **should-state-out-of-scope**: The instruction file SHOULD state what is off-limits: files or directories not to edit, named by path and with what to change instead where there is something, commands not to run, and any "ask first" actions. (claims: ghblog-clear-boundaries, ghblog-three-tier-boundaries, aaif-name-restricted-paths, claude-off-limits-example)
+- **may-include-commit-security-deploy-notes**: The instruction file MAY include commit/PR conventions, security gotchas, and deployment steps that a new teammate would be told, as long as they match the project. (claims: agents-md-extra-notes, aaif-change-with-repository)
+
+### What stays out of the file
+
+- **should-leave-tool-enforced-style-to-the-tool**: The instruction file SHOULD NOT repeat rules that a formatter or linter enforces for the project. (claims: vscode-omit-linter-rules, cursor-omit-style-guides)
+- **should-not-hold-credentials**: An instruction file SHOULD NOT contain credentials, secrets or private operational details. (claim: aaif-no-credentials)
+- **should-keep-personal-preferences-out**: An instruction file that a team shares SHOULD NOT hold one person's preferences, unless the team wants them too. (claims: claude-personal-preferences-elsewhere, vscode-personal-preferences-elsewhere)
+- **should-enforce-hard-limits-outside-the-file**: A limit that has to hold whatever the agent decides SHOULD be enforced by a control outside the instruction file, such as a hook, a permission, a sandbox or managed policy, and not only stated in the file. (claims: claude-hard-limits-in-hooks, vscode-instructions-no-guarantee, csa-treat-files-as-code)
+
+### Several files in one repository
+
+- **should-nest-per-package-files**: In a multi-package repo, each package that has instructions of its own SHOULD have a scoped instruction file inside it. (claims: agents-md-nested-per-package, claude-nested-one-per-package, aaif-nested-only-local-instructions, agents-md-closest-wins, copilot-github-nearest-precedence, cursor-nested-combined)
+- **should-keep-only-differences-in-nested-files**: In a repository with nested instruction files the root file SHOULD hold the repo-wide guidance and nested files only what differs for their own package or directory to avoid duplication. (claims: claude-nested-one-per-package, aaif-nested-only-local-instructions, claude-files-concatenated, codex-concatenates-root-down, gemini-concatenates-files, cursor-nested-combined, kimi-loads-root-to-leaf)
+- **should-not-contradict-across-instruction-files**: Instruction files that an agent can load together SHOULD NOT contradict each other. (claims: copilot-cli-no-precedence, vscode-no-universal-precedence, claude-contradictions-arbitrary)
+
+### How the file is written
+
+- **should-be-specific-and-verifiable**: Every instruction SHOULD be specific and verifiable (a command, a path, a named rule) rather than vague aspiration ("write clean code"). (claims: claude-specific-verifiable, vscode-actionable-details, ghblog-vague-files-fail)
+- **should-stay-concise**: The instruction file SHOULD stay concise, written as short, self-contained statements. (claims: copilot-short-self-contained, claude-target-200-lines)
+- **should-set-instruction-file-size-limit**: Instruction files SHOULD stay within the team's `instruction-file-size-limit`. (claims: claude-target-200-lines, codex-32-kib-limit, kimi-32-kb-warning, copilot-review-1000-lines, copilot-two-pages-in-prompt, cursor-500-lines, claude-4-mib-skip, humanlayer-line-counts)
+
+### How the file is kept true and safe
+
+- **should-delete-obsolete-instructions**: The team SHOULD delete instructions that are obsolete, obvious from the repository, contradicted by the code, or without effect on what the agent does, or correct the ones that are still needed. (claims: claude-review-remove-outdated, aaif-remove-dead-instructions, aaif-remove-the-obvious, aaif-ask-if-it-changes-action, study-only-additional-instructions, study-stale-references, aaif-change-with-repository)
+- **should-review-on-structure-change**: The instruction file SHOULD be reviewed as code that rots whenever build/test commands, project structure or dependencies change, along with that change, and updated where it no longer matches. (claims: vscode-maintain-with-code, aaif-change-with-repository, study-review-with-refactors, study-stale-references, aaif-old-warning-worse-than-none)
+- **should-review-instruction-files-as-code**: An instruction file SHOULD be reviewed as code is: a code owner reviews each change, the change is scanned for hidden Unicode characters, and a file from an untrusted source is reviewed before an agent runs with it. (claims: csa-treat-files-as-code, csa-poisoned-file-can-act, nvidia-trusted-context-attack, claude-external-import-approval, kimi-agents-md-is-reference-data, gemini-untrusted-folder)
+- **should-not-ship-a-generated-file-unedited**: An instruction file that a model drafted SHOULD NOT be shipped until it has been edited down to what the repository does not already say. (claims: study-omit-generated-files, humanlayer-avoid-auto-generating, claude-trim-generated-file, study-only-additional-instructions)
+

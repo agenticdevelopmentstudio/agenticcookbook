@@ -27,7 +27,7 @@ Guidelines are organized by **use case** — the phase of work where they apply.
 | Use Case | Guidelines | When to use |
 |----------|-----------|-------------|
 | [Planning](#planning-42-guidelines) | 42 | Architecture, data modeling, choosing patterns |
-| [Implementing](#implementing-184-guidelines) | 184 | Writing new code |
+| [Implementing](#implementing-185-guidelines) | 185 | Writing new code |
 | [Testing](#testing-19-guidelines) | 19 | Writing and structuring tests |
 | [Reviewing](#reviewing-11-guidelines) | 11 | Checking code quality, security, accessibility |
 | [Shipping](#shipping-10-guidelines) | 10 | Pre-commit, pre-PR, packaging |
@@ -36,7 +36,7 @@ Guidelines are organized by **use case** — the phase of work where they apply.
 | [Storytelling](#storytelling-6-guidelines) | 6 | Telling a project's story: positioning, explanation, narrative, grounded in the record |
 | [Brainstorming](#brainstorming-4-guidelines) | 4 | Framing a problem, generating ideas and converging, without anchoring |
 
-298 guidelines.
+299 guidelines.
 
 ---
 
@@ -103,7 +103,7 @@ Guidelines are organized by **use case** — the phase of work where they apply.
 
 ---
 
-### Implementing (184 guidelines)
+### Implementing (185 guidelines)
 
 
 **accessibility**
@@ -269,6 +269,7 @@ Guidelines are organized by **use case** — the phase of work where they apply.
 - [Codex configuration](implementing/skills-and-agents/codex-configuration/)
 - [Context and memory management for agents](implementing/skills-and-agents/context-and-memory-management/)
 - [GitHub Copilot configuration](implementing/skills-and-agents/copilot-configuration/)
+- [Host-neutral agent content](implementing/skills-and-agents/host-neutral-agent-content/)
 - [Kimi configuration](implementing/skills-and-agents/kimi-configuration/)
 - [Never overwrite a user's files](implementing/skills-and-agents/never-clobber-user-files/)
 - [Performance: Speed and Token Efficiency](implementing/skills-and-agents/performance/)

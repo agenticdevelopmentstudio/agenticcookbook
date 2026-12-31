@@ -1,15 +1,26 @@
 
-- `must-ship-root-instruction-file`: the repository root holds an AGENTS.md or CLAUDE.md covering how to build, test and run the project, plus its conventions and boundaries
-- `should-symlink-one-canonical-file`: where both files exist, one is a symlink to the other, or the repo says why not
-- `must-state-build-test-run-commands`: the file states the exact build, test and run commands and any required setup or environment variables
-- `should-state-conventions`: the file states code style, naming and project-specific patterns, or the repo says why not
-- `should-describe-project-layout`: the file says where source, tests and config live, or the repo says why not
-- `should-state-out-of-scope`: the file lists what is off-limits and the "ask first" actions, or the repo says why not
-- `may-include-commit-security-deploy-notes`: any commit/PR, security or deployment notes in the file match the project
-- `should-nest-per-package-files`: each package of a multi-package repo has a scoped instruction file, or the repo says why not
-- `should-keep-repo-wide-guidance-at-root`: repo-wide guidance is in the root file, or the repo says why not
-- `should-keep-only-differences-in-nested-files`: no nested file repeats the root file's guidance, or the repo says why
-- `must-stay-concise`: every instruction in the file is durable and load-bearing
-- `should-delete-obsolete-instructions`: no instruction is obsolete, obvious, or contradicted by the code, or the repo says why it stays
-- `should-be-specific-and-verifiable`: every instruction names a command, a path or a rule, or the repo says why not
-- `should-review-on-structure-change`: the file matches the current build/test commands and project structure
+- `should-ship-root-instruction-file`: the repository root holds an instruction file, either `AGENTS.md` or one under a name that every agent used there reads, or the repo says why not
+- `should-share-one-canonical-file`: the guidance shared by agents that read different file names is in one canonical file, which each other agent reaches by a means it supports, and not in copies edited by hand, or the repo says why not
+- `should-import-instead-of-symlink-for-windows-clones`: in a repository someone clones on Windows, an import is used instead of a symbolic link to give the canonical file to every agent that follows imports, or the repo says why not
+- `should-put-the-wrapper-beside-every-agents-md`: in a repository that has a `CLAUDE.md`, every `AGENTS.md` has a `CLAUDE.md` beside it, or in `.claude/` for the one at the root, that brings it in by an import or a symbolic link, or the repo says why not
+- `should-verify-each-host-loads-the-file`: each agent the repository relies on was checked to load every instruction file that was set up, nested or shared, or the repo says why not
+- `should-state-build-test-run-commands`: the file gives the exact commands, with their flags, that the project has for building, testing, typechecking and linting it and for its common workflows, such as running it, and any setup those commands need, such as an environment variable, or the repo says why not
+- `should-state-conventions`: the file states the code style, naming and project-specific patterns that the agent is to follow and no formatter or linter enforces, or the repo says why not
+- `should-describe-only-non-obvious-layout`: everything the file says about the layout is a meaning that file and directory names do not reveal, with no copied directory listing, or the repo says why not
+- `should-state-out-of-scope`: the file lists what is off-limits: files or directories not to edit, by path and with what to change instead where there is something, commands not to run, and any "ask first" actions, or the repo says why not
+- `may-include-commit-security-deploy-notes`: any commit/PR conventions, security gotchas and deployment steps or notes in the file are ones a new teammate would be told and match the project
+- `should-leave-tool-enforced-style-to-the-tool`: no instruction repeats a rule that a formatter or linter enforces for the project, or the repo says why not
+- `should-not-hold-credentials`: no instruction file contains credentials, secrets or private operational details, or the repo says why not
+- `should-keep-personal-preferences-out`: no shared instruction file holds one person's preferences that the team does not also want, or the repo says why not
+- `should-enforce-hard-limits-outside-the-file`: every limit that has to hold whatever the agent decides is enforced by a control outside the instruction file, or the repo says why not
+- `should-nest-per-package-files`: each package of a multi-package repo that has instructions of its own has a scoped instruction file inside it, or the repo says why not
+- `should-keep-only-differences-in-nested-files`: the root file holds the repo-wide guidance, and each nested file holds only what differs for its own package or directory and repeats none of the root file's guidance, or the repo says why not
+- `should-not-contradict-across-instruction-files`: no two instruction files that an agent can load together contradict each other, or the repo says why not
+- `should-be-specific-and-verifiable`: every instruction is specific and verifiable, as one that names a command, a path or a rule is, or the repo says why not
+- `should-stay-concise`: the file is concise, written as short, self-contained statements, or the repo says why not
+- `should-set-instruction-file-size-limit`: `instruction-file-size-limit` has a value set by the team, and the instruction files stay within it, or the repo says why not
+- `should-delete-obsolete-instructions`: no instruction is obsolete, obvious from the repository, contradicted by the code, or without effect on what the agent does, or the repo says why not
+- `should-review-on-structure-change`: the instruction file was reviewed along with each change to the build or test commands, the project's structure or its dependencies, and matches them now, or the repo says why not
+- `should-review-instruction-files-as-code`: a code owner reviews each change to an instruction file, the change is scanned for hidden Unicode characters, and a file from an untrusted source is reviewed before an agent runs with it, or the repo says why not
+- `should-not-ship-a-generated-file-unedited`: every instruction file that a model drafted was edited down to what the repository does not already say, or the repo says why not
+

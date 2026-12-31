@@ -1,0 +1,22 @@
+
+- `should-write-for-any-agent`: whether all content for agents is either written for any agent or says in its own text which product it is meant for
+- `should-name-the-supported-hosts`: whether the shared content, or its collection, names the hosts it supports, and they are those in `supported-hosts`
+- `should-name-the-action-not-the-host-tool`: whether every instruction in shared content describes its action without naming a host's built-in tool or using one host's syntax for invoking a skill
+- `should-name-exact-external-tools`: whether every particular external tool that the work needs and the target environment has is named exactly, an MCP tool with its server and the command for a fragile operation given exactly
+- `should-not-hardcode-model-names`: whether any instruction in shared content hardcodes a model's name
+- `should-state-a-condition-and-fallback-for-host-only-capabilities`: whether every use of a capability that not every supported host has is conditional, and says the fallback or, where there is no equivalent, the constraint
+- `should-keep-one-shared-body`: whether the content has one shared body and no copy of it edited by hand to fit a host
+- `should-put-host-differences-in-additions`: whether everything that differs from host to host, other than a condition, fallback or constraint, is in an addition for the host it concerns, outside the shared body, and every tool name there was taken from the host, with none invented
+- `may-generate-host-copies-from-one-source`: whether every copy or file presented as generated for a host comes from the one shared source
+- `should-choose-a-host-sharing-mechanism`: whether the team has set `host-sharing-mechanism` and it covers each supported host
+- `should-not-depend-on-symlinks-in-windows-clones`: whether, in a repository that anyone clones on Windows, shared content depends on a symbolic link kept in Git
+- `must-include-name-and-description`: whether every shared skill has a `description` and a `name` that matches its parent directory's name
+- `should-prefer-specification-fields`: whether the frontmatter of every shared skill has only fields the specification defines, with any other property under `metadata`
+- `should-not-rely-on-a-field-a-host-may-ignore`: whether any shared skill relies on a frontmatter field that a supported host may ignore
+- `should-give-skills-names-that-describe-the-task`: whether the name of every shared skill describes its task, or its users always mention the skill explicitly
+- `should-use-relative-paths-for-bundled-files`: whether every reference to a bundled file is a path relative to the skill's root, with no variable that one host substitutes
+- `should-use-forward-slashes-in-paths`: whether every path in shared content uses `/` separators
+- `should-validate-against-the-specification`: whether every shared skill passes validation against the specification
+- `should-scan-shared-content-for-host-assumptions`: whether the shared content has been scanned for assumptions about one host or platform
+- `should-run-content-in-each-supported-host`: whether the content has been run in every host it claims to support, with each model it is planned for, and no validator's pass stands in for a run
+
