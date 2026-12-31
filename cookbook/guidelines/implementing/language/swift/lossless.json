@@ -1,16 +1,747 @@
 {
-  "base": "0005775",
+  "base": "460cd17e17189a2fd55e1ce65f876d3c811764f7",
   "moved": [
     {
-      "sentence": "Review changed Swift against [adc.guideline.implementing.language.swift](cookbook:e0fa9d85-2143-4869-bea9-e085bc4c2f9d), then against the guidelines it links for concurrency, testing and lint.",
-      "to": "look-for",
+      "sentence": "`should-start-with-value-types`: every new type is a `struct` or `enum` unless it needs a class feature",
+      "to": [
+        "a-build-must-establish"
+      ],
       "judged": {
         "by": "independent judge (opus)",
         "verdict": "pass",
-        "note": "The look-for part keeps both steps: review against this guideline (now 'the rules above'), then against the guidelines it links for concurrency, testing and lint, which this artifact still links (related-swift-guidelines and the strict-concurrency rule).",
-        "pin": "85cb9da416dee900c59db09b9b92de911b40af49ef73b00d17807caac9594c10"
+        "note": "The build bar keeps the sentence whole: a struct or enum unless a class feature is needed.",
+        "pin": "c2da2dffc4cf18de528f1a5f9e7c3c368cbca1db75983bfadfa9a78829f11fbe"
+      }
+    },
+    {
+      "sentence": "`should-use-classes-only-for-class-features`: every class exists for identity, Objective-C interoperability or inheritance from a framework class meant to be subclassed, and the code says which",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "All three reasons for a class are kept in the merged bar, with 'the code says which'.",
+        "pin": "41a3e6e54968ca8f136025551aabc3d4cc98a956cb7f6486c56f06bb546fc21e"
+      }
+    },
+    {
+      "sentence": "`should-model-related-failures-as-an-enum`: related failures are cases of one `enum` conforming to `Error`",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "revised": "errors-as-enum recommends a structure when the errors share common data, so the bar accepts that too.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The enum conforming to `Error` is kept; the only change is accepting a structure where the errors share data, which errors-as-enum recommends.",
+        "pin": "451e1deb81649662dd9c3aedffaa102b882f348dbfd09f38a8d9e4891981eeab"
+      }
+    },
+    {
+      "sentence": "`must-make-do-catch-exhaustive`: every `do`/`catch` is exhaustive or sits in a throwing function",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "revised": "catch-exhaustive-compile-error lets an enclosing do/catch handle the rest, so the bar accepts that too.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The exhaustive and throwing-function cases are kept; the added enclosing do/catch is what catch-exhaustive-compile-error says may handle the rest.",
+        "pin": "5cb662c688dcf8b1fc1e50370631308aba3adf675ff33396c94d67a8d2d9c1ca"
+      }
+    },
+    {
+      "sentence": "`should-prefer-exhaustive-enum-catches`: catches over an error enum match its cases rather than a catch-all, or the code says why",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "revised": "typed-catch-switch-finds-new-cases holds only where the thrown type is known, so the bar is scoped to a known error enum.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Matching the cases over a catch-all is kept; the scope to a known error enum is what typed-catch-switch-finds-new-cases supports, since the compile error needs a known thrown type. 'Or the code says why' stays.",
+        "pin": "2975b07ecba1b09bd635733efba6c8e12a8837bba140e88cd4cbd9130f5c5068"
+      }
+    },
+    {
+      "sentence": "`should-throw-plain-error`: functions throw plain `Error` unless the typed-throws case applies",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Plain `Error` unless the typed-throws case applies is kept word for word in the merged bar.",
+        "pin": "4f2f5b13f8654b24851a860a4e1176ae48cf855c1f435eb99533a9fdcc945a13"
+      }
+    },
+    {
+      "sentence": "`should-limit-typed-throws`: every `throws(SomeError)` is embedded code avoiding boxing, a library-internal error, or a generic closure's forwarded errors",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "revised": "typed-throws-three-cases names the three cases: constrained dependency-free code (such as Embedded Swift, or code that cannot allocate memory), errors that stay inside a module or package, and generic code that passes errors through.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "All three cases are kept, each with the conditions typed-throws-three-cases gives it: dependency-free code in a constrained environment (embedded code is the example) or that cannot allocate memory; an internal error a module or package always handles; and generic code forwarding the errors of a closure parameter.",
+        "pin": "2c4afc396ff0c50d3848ff9f7cc60cfb97943a5c6d7ee21a4104477b7c35dd70"
+      }
+    },
+    {
+      "sentence": "`should-state-narrowest-access-level`: every declaration has the narrowest access level that works",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The narrowest level that works, for every declaration, is kept word for word.",
+        "pin": "8b79b025f909e798e17cb9d5e64fa8c57ecf94e5d03424a7167cfea224cfe8bc"
+      }
+    },
+    {
+      "sentence": "`should-start-with-value-types`: whether each new type starts as a `struct` or `enum` unless it needs a class feature",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The review bar keeps the sentence whole, with the class-feature condition.",
+        "pin": "efcb774f255d883b0394c8fc629a630d5492cdb6c1be00da3db961c06e6f221b"
+      }
+    },
+    {
+      "sentence": "`should-use-classes-only-for-class-features`: whether each new class is there for identity, Objective-C interoperability or required inheritance",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Identity, Objective-C interoperability and required inheritance are all kept for each new class.",
+        "pin": "d961ceb3cb03d698efb8b5cf8ce90b27a0df3aec1cf5c18d62eb768eb7e9b5ee"
+      }
+    },
+    {
+      "sentence": "`should-model-related-failures-as-an-enum`: whether related failures are an `enum` conforming to `Error`",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "revised": "errors-as-enum recommends a structure when the errors share common data, so the bar accepts that too.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The enum conforming to `Error` is kept; the only change is accepting a structure where the errors share data, which errors-as-enum recommends.",
+        "pin": "a62fd64ab1da542979d652a34851ccf61f7d72a0d944bedc7353bb4c69648d13"
+      }
+    },
+    {
+      "sentence": "`must-make-do-catch-exhaustive`: whether every `do`/`catch` is exhaustive or sits in a throwing function",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "revised": "catch-exhaustive-compile-error lets an enclosing do/catch handle the rest, so the bar accepts that too.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The exhaustive and throwing-function cases are kept; the added enclosing do/catch is what catch-exhaustive-compile-error says may handle the rest.",
+        "pin": "b703d5132db046952335551d72b6cebd60e1d2a7b81d5bfe16e8b89e5d14a2f6"
+      }
+    },
+    {
+      "sentence": "`should-prefer-exhaustive-enum-catches`: whether catches switch over the error enum rather than using a catch-all",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "revised": "typed-catch-switch-finds-new-cases holds only where the thrown type is known, so the bar is scoped to a known error enum.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Matching the cases over a catch-all is kept; the scope to a known error enum is what typed-catch-switch-finds-new-cases supports, since the compile error needs a known thrown type.",
+        "pin": "b1f452777ec0ef75e2e3f99594b6443529f1b26df1454de4ce94be51bbeba20f"
+      }
+    },
+    {
+      "sentence": "`should-throw-plain-error`: whether functions throw plain `Error` by default",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Plain `Error` by default is kept word for word in the merged bar.",
+        "pin": "60801d12b3250c6139bf0b3636ef47fa37b360ed8569aa7b8476bc9376608a3b"
+      }
+    },
+    {
+      "sentence": "`should-limit-typed-throws`: whether each typed throw has a stable, closed error set",
+      "to": [
+        "a-complete-review-must-establish",
+        "rationale"
+      ],
+      "revised": "typed-throws-three-cases gives three cases as the condition and no claim asks for a stable, closed error set; its case of generic code that forwards errors has no closed set. typed-throws-single-error-temptation warns against typing today's one kind of error. So the three cases replace the closed-set test.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "A search of research.json confirms that no claim asks for a stable, closed error set. The test on each typed throw is kept, with the three cases of typed-throws-three-cases in place of the closed set, and rationale records why it went.",
+        "pin": "1f2dad430f9bfde7920a35fc7e8a53de764d68b5e1e70b57eb98180597264ac0"
+      }
+    },
+    {
+      "sentence": "`should-state-narrowest-access-level`: whether each new declaration has the narrowest access level that works",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The narrowest level that works, for each new declaration, is kept word for word.",
+        "pin": "43e4acfb1d8ae6dc44cdf253507880350d48a09cb6fd0d72e7ba8d311909570f"
+      }
+    },
+    {
+      "sentence": "`must-mark-only-interface-members-public`: whether every `public` or `open` member belongs to the intended interface",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "revised": "The sentence checked the MUST in must-mark-only-interface-members-public that nothing outside the interface is public. public-only-for-intended-api says keeping public and open for the intended API is advised, not required, and strictest-access-level is style-guide advice, so this check is kept in the same words at SHOULD, under should-use-narrowest-access-level. public-members-opt-in supports MUST only for marking the interface's own members, which must-mark-interface-members-public keeps.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The check is kept in the same words with its full scope, `public` and `open`; only its level drops from MUST to SHOULD. The named claims support that: strictest-access-level says 'should', public-only-for-intended-api states no requirement, and public-members-opt-in backs MUST only for marking interface members, which must-mark-interface-members-public keeps.",
+        "pin": "0f24fddec2e360d36114edce35217d1f02d10a156d098571b98d33266c27a999"
+      }
+    },
+    {
+      "sentence": "`should-start-with-value-types`: structs, enums and protocols are preferred;",
+      "to": [
+        "look-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "look-for says structs, enums and protocols are preferred, under the same rule.",
+        "pin": "ad961b0d57f152133b82c84bf0f2861ce0f5f16bd05d4bc6b0ea4072ea69e218"
+      }
+    },
+    {
+      "sentence": "`should-pass-repository-lint-and-tests`: concurrency, UI-framework, lint and test guidelines are satisfied.",
+      "to": [
+        "look-for"
+      ],
+      "revised": "apple-recommends-swiftui contradicts the UI-framework rule, which leaves this guideline; the reviewer is pointed to the UI-framework guideline, which stays linked under References, and swift6-prevents-data-races, swift-project-tests-must-pass and swiftlint-config-per-repository support the concurrency, test and lint rules that carry the rest.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The concurrency, lint and test guidelines must still be satisfied. Only the UI-framework check changes, to a pointer to the guideline that owns the choice, which apple-recommends-swiftui explains because it contradicts the AppKit and UIKit preference.",
+        "pin": "8aa7f26eb7bd3dbc5bead5cb76b3cbd8b92f3407737699e214a567cc26f1be1c"
+      }
+    },
+    {
+      "sentence": "`should-start-with-value-types`, `should-use-classes-only-for-class-features`: A new class has a stated reason: identity, Objective-C interoperability or required inheritance.",
+      "to": [
+        "look-for"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "look-for keeps the sentence word for word, with all three reasons.",
+        "pin": "386fd3221c36fc7d6ba6e6ea7f687a2fbfbd8d875b3d3bda5d1fbe1704ed60f8"
+      }
+    },
+    {
+      "sentence": "`must-not-force-unwrap`, `must-not-declare-implicitly-unwrapped-optionals`, `should-keep-injected-values-private-and-documented`: No new `!`, `try!` or `as!` without a comment that says why failure is a programmer error.",
+      "to": [
+        "look-for",
+        "should-not-force-unwrap"
+      ],
+      "revised": "force-unwrap-discouraged-not-banned asks for a comment on a force unwrap or force cast, giving the invariant that makes it safe, and does not ask for one on try!; force-unwrap-for-unrecoverable-failure keeps the programmer-error case.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The comment is kept for `!` and `as!`, giving the invariant or why a failure is a programmer error, and should-not-force-unwrap keeps the limit on all three operators. Only the comment on `try!` goes, as the reason says: force-unwrap-discouraged-not-banned asks for none there and forbids `try!` instead.",
+        "pin": "96d0a806974e153c3086e117d6677d578503334e218cfe02654ee6761d82dbec"
+      }
+    },
+    {
+      "sentence": "Related failures are an enum that conforms to `Error`.",
+      "to": [
+        "look-for"
+      ],
+      "revised": "errors-as-enum recommends a structure when the errors share common data, so the reviewer accepts that too.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The enum conforming to `Error` is kept; the only change is accepting a structure where the errors share data, which errors-as-enum recommends.",
+        "pin": "bf2d36e0c2cb29567b9fb689e6a04f5d98c310ce09d27c76b643be91969ef719"
+      }
+    },
+    {
+      "sentence": "`should-limit-typed-throws`, `should-throw-plain-error`: Typed throws appear only where the closed error set is part of the design.",
+      "to": [
+        "look-for",
+        "rationale"
+      ],
+      "revised": "typed-throws-three-cases gives three cases as the condition and no claim asks for a stable, closed error set; its case of generic code that forwards errors has no closed set. typed-throws-single-error-temptation warns against typing today's one kind of error. So the three cases replace the closed-set test.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "A search of research.json confirms that no claim asks for a stable, closed error set. 'Typed throws appear only' is kept, with the three cases of typed-throws-three-cases as the condition, and rationale records why the closed set went.",
+        "pin": "a7b9c8e06922c7befdf38ce0289fd3912a5fbd637a615815d5afe967b7f2e9ad"
+      }
+    },
+    {
+      "sentence": "`must-mark-only-interface-members-public`: Every `public` or `open` member is part of an intended interface.",
+      "to": [
+        "look-for"
+      ],
+      "revised": "The sentence checked the MUST in must-mark-only-interface-members-public that nothing outside the interface is public. public-only-for-intended-api says keeping public and open for the intended API is advised, not required, and strictest-access-level is style-guide advice, so this check is kept in the same words at SHOULD, under should-use-narrowest-access-level. public-members-opt-in supports MUST only for marking the interface's own members, which must-mark-interface-members-public keeps.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The check is kept in the same words with its full scope, `public` and `open`; only its level drops from MUST to SHOULD. The named claims support that: strictest-access-level says 'should', public-only-for-intended-api states no requirement, and public-members-opt-in backs MUST only for marking interface members, which must-mark-interface-members-public keeps.",
+        "pin": "37df5bd90448d596766e0fe52ca75b266ae3353422a0918b037f818b2fb1061d"
+      }
+    },
+    {
+      "sentence": "Use AppKit and UIKit, not SwiftUI ([adc.guideline.implementing.platform-integration.prefer-explicit-apple-apis](cookbook:095b33a1-2835-4ed5-bf01-f1e492148819)) for the choice of UI framework, and AppKit and UIKit patterns ([adc.guideline.implementing.ui.appkit-and-uikit-patterns](cookbook:8aa22a6b-2328-4a2d-8fe3-53c339390808)) for using them.",
+      "to": [
+        "references"
+      ],
+      "revised": "apple-recommends-swiftui contradicts the choice the link text stated, so the link to the guideline that owns the choice stays and its title, which stated AppKit and UIKit, is left out.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Both links and what each is for are kept. Only the title that stated AppKit and UIKit is gone, which apple-recommends-swiftui contradicts.",
+        "pin": "cd2b23976460a1e8acc50a38f0c0cd4587124baeea9c039809b1a86207694c66"
+      }
+    },
+    {
+      "sentence": "**should-start-with-value-types**: Code SHOULD start with a `struct` (or `enum`) and move to a `class` only when it needs a class feature.",
+      "to": [
+        "should-start-with-value-types"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Starting with a struct or enum and moving to a class only for a class feature is kept at SHOULD; 'a new type' is what 'start' already meant.",
+        "pin": "2950fa1d42a56b5040dc71cbb4ff71de9ba0bf8043c421d41ef1d9dec1f273a4"
+      }
+    },
+    {
+      "sentence": "Apple's guidance is to choose structures by default.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps the sentence word for word.",
+        "pin": "b2c266efaff57e5d89c9b5864a63fcefc148fe7c1367b7777d7b987091ebd0c5"
+      }
+    },
+    {
+      "sentence": "**should-use-classes-only-for-class-features**: Code SHOULD use a class for identity (compare with `===`, one shared mutable instance such as a file handle, a connection or a hardware intermediary), for Objective-C interoperability, or for inheritance from a framework class you are expected to subclass.",
+      "to": [
+        "should-start-with-value-types"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Identity with `===` and its three examples, Objective-C interoperability and framework inheritance are all kept at SHOULD in the merged rule.",
+        "pin": "bd64dfaa7e1b85724f8e8b7c53890bede113e45df439134af46409e099595e04"
+      }
+    },
+    {
+      "sentence": "**should-model-related-failures-as-an-enum**: Errors are values of a type that conforms to `Error`; related failures SHOULD be modeled as an `enum`.",
+      "to": [
+        "should-model-related-failures-as-an-enum"
+      ],
+      "revised": "errors-as-enum recommends a structure when the errors share common data, so the rule allows that too.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The rule again says errors are values of a type that conforms to `Error`, word for word, and keeps the enum at SHOULD. The only change is allowing a structure when the errors share common data, which errors-as-enum recommends.",
+        "pin": "336e404aa5c7191ac3effb582c06b58f706d729c558dd7a5d64ca1628f84ba30"
+      }
+    },
+    {
+      "sentence": "**should-pick-catch-try-or-propagate**: Handle an error with `do`/`catch`, code SHOULD convert it to an optional with `try?` only when the reason does not matter, and let it propagate when the caller is better placed to decide.",
+      "to": [
+        "should-pick-catch-try-or-propagate"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "All three choices are kept at SHOULD with their conditions: catch, `try?` only when the reason does not matter, propagate when the caller is better placed.",
+        "pin": "11c3fece8ecc2c58bdeff972fe87195291319692efbdfabeae9f08fe4813d841"
+      }
+    },
+    {
+      "sentence": "**must-make-do-catch-exhaustive**: A `do`/`catch` MUST be exhaustive or sit in a throwing function.",
+      "to": [
+        "must-make-do-catch-exhaustive"
+      ],
+      "revised": "catch-exhaustive-compile-error lets an enclosing do/catch handle the rest, so the rule allows that too.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "MUST is kept. The exhaustive and throwing-function cases are kept; the added enclosing do/catch is what catch-exhaustive-compile-error says may handle the rest.",
+        "pin": "79e486edb554a9c1bf04667d26d8c0bbd84f8d69b7919add732e4ff7f6192a3b"
+      }
+    },
+    {
+      "sentence": "**should-prefer-exhaustive-enum-catches**: A `catch` that matches every case of an enum by switch gets a compile error if a case is added later; code SHOULD prefer that to a catch-all that hides new cases.",
+      "to": [
+        "should-prefer-exhaustive-enum-catches"
+      ],
+      "revised": "typed-catch-switch-finds-new-cases holds only where the thrown type is known, so the rule is scoped to a known enum.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "SHOULD and the reason, a compile error when a case is added, are kept. Matching the cases over a catch-all is kept; the scope to a known error enum is what typed-catch-switch-finds-new-cases supports, since the compile error needs a known thrown type.",
+        "pin": "bc1fd9fa877b9a473e07183e30be767594cdd39473215457b01ccb68e41d5850"
+      }
+    },
+    {
+      "sentence": "**should-throw-plain-error**: Most functions SHOULD throw plain `Error`.",
+      "to": [
+        "should-throw-plain-error"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Plain `Error` stays the SHOULD default, now for every throwing function outside the typed-throws cases, which is no weaker than 'most'.",
+        "pin": "fe30891a0c29281ba6b66ef6689de07529d215560c842934cf688dd5054c86a9"
+      }
+    },
+    {
+      "sentence": "**should-limit-typed-throws**: Code SHOULD use typed throws (`throws(MyError)`) only where the error type is a stable, closed set: embedded code that avoids boxing, an error that is an internal detail of a library, or code that forwards the errors of a generic closure parameter.",
+      "to": [
+        "should-throw-plain-error",
+        "rationale"
+      ],
+      "revised": "typed-throws-three-cases gives three cases as the condition and no claim asks for a stable, closed error set; its case of generic code that forwards errors has no closed set. typed-throws-single-error-temptation warns against typing today's one kind of error. So the three cases replace the closed-set test.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "A search of research.json confirms that no claim asks for a stable, closed error set. SHOULD, 'only' and all three cases are kept as typed-throws-three-cases words them, the limit on today's single error follows typed-throws-single-error-temptation, and rationale records why the closed set went.",
+        "pin": "5c7a9ef45072b67dcf6d9efdabde24a8a5deadd9d757352bbb9f2a27d4d6f4d5"
+      }
+    },
+    {
+      "sentence": "**should-state-narrowest-access-level**: Code SHOULD state the narrowest level that works: `private` for the enclosing declaration and its same-file extensions, `fileprivate` for the file, `internal` for the module, `package` for the Swift package, `public` for use outside the module, and `open` only for classes designed for outside subclassing and overriding.",
+      "to": [
+        "should-use-narrowest-access-level"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The narrowest level at SHOULD and the meaning of all six levels are kept, with `public` narrowed to what is meant to be API.",
+        "pin": "ea3a285d28461bac47b056aec6a62a1a748078fe922ff65aabb8629326ec5b5e"
+      }
+    },
+    {
+      "sentence": "Naming them lets a reviewer check them quickly and spend attention on design.",
+      "to": [
+        "rationale"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps the sentence; 'them' becomes 'the rules', which are what the old themes named.",
+        "pin": "b76dabf8342d1fe0dcca329e8a73078c6b791ae447083b3b5878644400a93f1a"
+      }
+    },
+    {
+      "sentence": "Value types, honest optionals, typed failure and narrow access are what let the compiler find bugs that other languages find in production.",
+      "to": [
+        "rationale"
+      ],
+      "revised": "apple-structures-by-default supports only that a value change stays local; optional-models-absence, try-and-handling-enforced, typed-catch-switch-finds-new-cases and no-more-restricted-type-exposed support what the compiler checks, and none compares Swift with other languages or with bugs found in production.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "rationale keeps all four features and the compiler finding bugs early. The comparison with other languages and production goes, and value types are credited only with keeping a change local, as the named claims support.",
+        "pin": "edea8c464e81018b53175adae7cdd9eacce01ef32ec989a7f0b5de51deef5403"
+      }
+    },
+    {
+      "sentence": "`should-unwrap-safely`: optionals are unwrapped with `if let`, `guard let`, optional chaining or `??`",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "revised": "unwrap-with-binding-or-chaining covers optional binding and chaining, for code that handles a possible nil rather than force unwrapping it, and names no `??`; so binding and chaining are given as examples, and only unwrapping by force is advised against. force-unwrap-for-unrecoverable-failure keeps the force unwrap for a nil that means a programmer error.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The content moved into should-not-force-unwrap: binding and chaining stay as the named ways to handle a possible `nil`, and taking it by force is still advised against; unwrap-with-binding-or-chaining and force-unwrap-for-unrecoverable-failure support that wording and scope. As examples, they leave `??`, which no claim names, allowed.",
+        "pin": "16ffc72c045d9aeee08414bcad46d6363bf12a17c1684d436a6a6e28edb86bd9"
+      }
+    },
+    {
+      "sentence": "`should-follow-strict-concurrency-guideline`: the code builds under Swift 6 strict concurrency, following that guideline",
+      "to": [
+        "a-build-must-establish"
+      ],
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Building under Swift 6 strict concurrency and following the guideline are kept word for word. The added 'or the code says why not' is what the SHOULD of its rule already allows, and an earlier stage is only an example of such a reason.",
+        "pin": "984acb1eb49db3add641dc645b78fd8e34a3722f1b1c6ed1e9d3ddca786fbccd"
+      }
+    },
+    {
+      "sentence": "`should-unwrap-safely`: whether optionals are unwrapped with `if let`, `guard let`, chaining or `??`",
+      "to": [
+        "a-complete-review-must-establish"
+      ],
+      "revised": "unwrap-with-binding-or-chaining covers optional binding and chaining, for code that handles a possible nil rather than force unwrapping it, and names no `??`; so binding and chaining are given as examples, and only unwrapping by force is advised against. force-unwrap-for-unrecoverable-failure keeps the force unwrap for a nil that means a programmer error.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The content moved into should-not-force-unwrap: binding and chaining stay as the named ways to handle a possible `nil`, and taking it by force is still advised against; unwrap-with-binding-or-chaining and force-unwrap-for-unrecoverable-failure support that wording and scope. As examples, they leave `??`, which no claim names, allowed.",
+        "pin": "e55b7ea1415327a41c3d0f697c4a98ea3bf4589ff5b06fb39201ed5d7eeef809"
+      }
+    },
+    {
+      "sentence": "`should-unwrap-safely`: optionals unwrapped with `if let`, `guard let`, chaining or `??` rather than by force.",
+      "to": [
+        "look-for",
+        "should-not-force-unwrap"
+      ],
+      "revised": "unwrap-with-binding-or-chaining covers optional binding and chaining, for code that handles a possible nil rather than force unwrapping it, and names no `??`; so binding and chaining are given as examples, and only unwrapping by force is advised against. force-unwrap-for-unrecoverable-failure keeps the force unwrap for a nil that means a programmer error.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The content moved into should-not-force-unwrap: binding and chaining stay as the named ways to handle a possible `nil`, and taking it by force is still advised against; unwrap-with-binding-or-chaining and force-unwrap-for-unrecoverable-failure support that wording and scope. As examples, they leave `??`, which no claim names, allowed.",
+        "pin": "0afcb431487d90ad812a91a7595f64c28c6a07040135bf38be84112ab7ff1df6"
+      }
+    },
+    {
+      "sentence": "**should-unwrap-safely**: Code SHOULD unwrap with `if let`, `guard let`, optional chaining or `??`.",
+      "to": [
+        "should-not-force-unwrap"
+      ],
+      "revised": "unwrap-with-binding-or-chaining covers optional binding and chaining, for code that handles a possible nil rather than force unwrapping it, and names no `??`; so binding and chaining are given as examples, and only unwrapping by force is advised against. force-unwrap-for-unrecoverable-failure keeps the force unwrap for a nil that means a programmer error.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The content moved into should-not-force-unwrap: binding and chaining stay as the named ways to handle a possible `nil`, and taking it by force is still advised against; unwrap-with-binding-or-chaining and force-unwrap-for-unrecoverable-failure support that wording and scope. As examples, they leave `??`, which no claim names, allowed. The level holds: SHOULD NOT force leaves handling the `nil` as the only course, so the sentence naming the ways needs no keyword of its own.",
+        "pin": "4c5b6772c36095b381cc846ea6a2718d48061b78834a851df95c0776b73f6194"
       }
     }
   ],
-  "obsolete": []
+  "follows": [
+    {
+      "sentence": "`must-model-absence-with-optional`: no `-1`, `\"\"`, `NSNotFound` or other sentinel stands for absence",
+      "follows": "must-model-absence-with-optional",
+      "reason": "Only restated the replaced rule; its replacement is written from the research claims. optional-models-absence and google-avoids-sentinels support SHOULD.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote bans sentinel values, with the same three as examples, so 'other sentinel' adds nothing.",
+        "pin": "0984f8870c71518a8e6a9f1d09bc915002b8c33bcca13c1975313e201391f9e7"
+      }
+    },
+    {
+      "sentence": "`must-not-force-unwrap`: every `!`, `try!` and `as!` marks a programmer error, with `preconditionFailure` and a message preferred",
+      "follows": "must-not-force-unwrap",
+      "reason": "Only restated the replaced rule; its replacement is written from the research claims. force-unwrap-for-unrecoverable-failure and force-unwrap-discouraged-not-banned support SHOULD NOT.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The programmer-error exception for all three operators and the preference for `preconditionFailure` with a message are both in the prior quote.",
+        "pin": "6576afddf037fb5d954ca2a7a200aee8b4c88302b77279d29ae63ed8a344d494"
+      }
+    },
+    {
+      "sentence": "`must-not-declare-implicitly-unwrapped-optionals`: no new declaration is an implicitly unwrapped optional outside an injection point",
+      "follows": [
+        "must-not-declare-implicitly-unwrapped-optionals",
+        "should-keep-injected-values-private-and-documented"
+      ],
+      "reason": "Only restated the replaced rule; its replacement is written from the research claims. iuo-avoid-with-lifecycle-exceptions and iuo-used-in-class-initialization give the exceptions.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The two prior quotes together ban new implicitly unwrapped optionals and give the injected value, private and documented, as the legitimate case; the sentence adds nothing.",
+        "pin": "96fb942d1d96e0ff7c882f7c1e6fa6d31ced50da00efd559522a4d728e1972ba"
+      }
+    },
+    {
+      "sentence": "`should-keep-injected-values-private-and-documented`: every injected implicitly unwrapped value is `private` and its injection point is documented",
+      "follows": [
+        "must-not-declare-implicitly-unwrapped-optionals",
+        "should-keep-injected-values-private-and-documented"
+      ],
+      "reason": "Only restated the replaced rule; its replacement is written from the research claims. outlets-private-opt-in supports private outlets only, and no source supports documenting the injection point.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The two prior quotes together ban new implicitly unwrapped optionals and give the injected value, private and documented, as the legitimate case; the sentence adds nothing.",
+        "pin": "3f9cfec7e508e938179a517930c40fa5eb450496755952c2501686898a31d754"
+      }
+    },
+    {
+      "sentence": "`must-mark-throws-and-try`: every function that can fail is `throws` and every call to it is marked `try`",
+      "follows": "must-mark-throws-and-try",
+      "reason": "Only restated the replaced rule; its replacement is written from the research claims. try-and-handling-enforced and optional-for-single-obvious-failure narrow it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote already says a function that can fail is marked `throws` and each call site `try`; the sentence adds nothing.",
+        "pin": "7ffa43d7a331677b1feb4b3905c6835924dd9dc15dce67cc1134a1ce982096ce"
+      }
+    },
+    {
+      "sentence": "`must-mark-only-interface-members-public`: every `public` member belongs to the interface and no other member is `public`",
+      "follows": "must-mark-only-interface-members-public",
+      "reason": "Only restated the replaced rule; its replacement is written from the research claims. public-members-opt-in supports the MUST, and public-only-for-intended-api the narrower advice now in should-use-narrowest-access-level.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "Both halves, marking interface members and nothing else, are in the prior quote.",
+        "pin": "64066c42f103e8ec673dda64d9a895ff3f11765593f2ce7ad07eae78744c94d3"
+      }
+    },
+    {
+      "sentence": "`must-not-force-unwrap`: whether any `!`, `try!` or `as!` appears where failure is not a programmer error",
+      "follows": "must-not-force-unwrap",
+      "reason": "Only restated the replaced rule; its replacement is written from the research claims. force-unwrap-for-unrecoverable-failure adds corrupted state.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote bans all three operators except where failure is a programmer error; the sentence only asks whether that holds.",
+        "pin": "b0efcc4a98fa1b0a62e426c8e7082e9d252c0ca211423c5f8b639ccbec2eaba0"
+      }
+    },
+    {
+      "sentence": "`must-not-declare-implicitly-unwrapped-optionals`: whether new code declares an implicitly unwrapped optional",
+      "follows": "must-not-declare-implicitly-unwrapped-optionals",
+      "reason": "Only restated the replaced rule; its replacement is written from the research claims. iuo-avoid-with-lifecycle-exceptions and iuo-used-in-class-initialization give the exceptions.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The sentence only asks whether the prior quote's ban on new implicitly unwrapped optionals holds.",
+        "pin": "7f70c141828d30a23274c42c4f9f7956a3340116611839f461980d762e79d1c6"
+      }
+    },
+    {
+      "sentence": "`should-keep-injected-values-private-and-documented`: whether each injected implicitly unwrapped value is `private` with its injection point documented",
+      "follows": [
+        "must-not-declare-implicitly-unwrapped-optionals",
+        "should-keep-injected-values-private-and-documented"
+      ],
+      "reason": "Only restated the replaced rule; its replacement is written from the research claims. outlets-private-opt-in supports private outlets only, and no source supports documenting the injection point.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The two prior quotes together ban new implicitly unwrapped optionals and give the injected value, private and documented, as the legitimate case; the sentence adds nothing.",
+        "pin": "247a5332c41a33f1fe56e04ae3a8c56dd5c868e6d482d6078bc928bc14bab3c0"
+      }
+    },
+    {
+      "sentence": "`must-mark-throws-and-try`: whether every failing function is `throws` and every call site `try`",
+      "follows": "must-mark-throws-and-try",
+      "reason": "Only restated the replaced rule; its replacement is written from the research claims. try-and-handling-enforced and optional-for-single-obvious-failure narrow it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote already says a function that can fail is marked `throws` and each call site `try`; the sentence adds nothing.",
+        "pin": "7520b59d83e3fff7020ab16f2a3ae5d1863d3400ba627112ef82bccdfe27ca55"
+      }
+    },
+    {
+      "sentence": "`must-model-absence-with-optional`: No sentinel values where an optional fits.",
+      "follows": "must-model-absence-with-optional",
+      "reason": "Only restated the replaced rule; its replacement is written from the research claims. optional-models-absence and google-avoids-sentinels support SHOULD.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote already requires an optional and not a sentinel for absence; the sentence adds nothing.",
+        "pin": "c396533df236335848286aaf3b6826b9f5674d4e56acaa0e4c6d758cc7974d99"
+      }
+    },
+    {
+      "sentence": "No new implicitly unwrapped optional outside an injection point.",
+      "follows": [
+        "must-not-declare-implicitly-unwrapped-optionals",
+        "should-keep-injected-values-private-and-documented"
+      ],
+      "reason": "Only restated the replaced rule; its replacement is written from the research claims. iuo-avoid-with-lifecycle-exceptions and iuo-used-in-class-initialization give the exceptions.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The two prior quotes together ban new implicitly unwrapped optionals and give the injected value, private and documented, as the legitimate case; the sentence adds nothing.",
+        "pin": "c674e8b2bb834c114a5170da94b1baad584f4c1878d552c1b8e4dd7829e70c1b"
+      }
+    },
+    {
+      "sentence": "`must-mark-throws-and-try`, `should-model-related-failures-as-an-enum`: Failing functions are `throws` and every call is marked `try`.",
+      "follows": "must-mark-throws-and-try",
+      "reason": "Only restated the replaced rule; its replacement is written from the research claims. try-and-handling-enforced and optional-for-single-obvious-failure narrow it.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "The prior quote already says a function that can fail is marked `throws` and each call site `try`; the sentence adds nothing.",
+        "pin": "d4a1f349ad1a40285e097b8ed0c25ce9560d923cd2350c81d0a007ae0e43f960"
+      }
+    }
+  ],
+  "dropped": [
+    {
+      "sentence": "Most Swift review comments repeat the same four themes.",
+      "reason": "Unsupported by the research, and no rule should carry it: no claim counts the themes of Swift review comments. The one study of many projects, msr-generic-catch-common, measures error handling in code, and try-optional-silences-compiler counts uses of try? in one app; neither looks at reviews.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "True of the research: no claim is about review comments, and the two named claims count error handling in code. The sentence is an observation, not a practice, so no rule is owed.",
+        "pin": "db0d36ecdf932a61aacb744241df07a682799fbf0570331958d4b127cb55b028"
+      }
+    },
+    {
+      "sentence": "`should-use-appkit-and-uikit`: UI is built with AppKit and UIKit, not SwiftUI, or the code says why",
+      "reason": "Research claim apple-recommends-swiftui refutes the rule this sentence states (Apple names SwiftUI the recommended technology), and no rule of this topic should carry it: the owner decided (2026-12-30) that the choice of UI framework has its one home in prefer-explicit-apple-apis, which References links.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "apple-recommends-swiftui names SwiftUI the recommended technology, against this sentence, and research.json records the rule as contradicted. The owner's approval of the area plan (approval.md, 2026-12-30, question 8) gives the choice its home in prefer-explicit-apple-apis, which References links.",
+        "pin": "695dc8e7663285ccbbb73c8c99f12d11a9bbfe0a8bff4aa32fae47ee23affb45"
+      }
+    },
+    {
+      "sentence": "`should-use-appkit-and-uikit`: whether new UI uses AppKit and UIKit rather than SwiftUI",
+      "reason": "Research claim apple-recommends-swiftui refutes the rule this sentence states (Apple names SwiftUI the recommended technology), and no rule of this topic should carry it: the owner decided (2026-12-30) that the choice of UI framework has its one home in prefer-explicit-apple-apis, which References links.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "apple-recommends-swiftui names SwiftUI the recommended technology, against this sentence, and research.json records the rule as contradicted. The owner's approval of the area plan (approval.md, 2026-12-30, question 8) gives the choice its home in prefer-explicit-apple-apis, which References links.",
+        "pin": "50c9acec6466de83d707b5bf28a52fc95782b6eb82b08b836e49b76a08a1fd9c"
+      }
+    },
+    {
+      "sentence": "`should-use-appkit-and-uikit`: UI framework: Use AppKit and UIKit, not SwiftUI ([adc.guideline.implementing.platform-integration.prefer-explicit-apple-apis](cookbook:095b33a1-2835-4ed5-bf01-f1e492148819)).",
+      "reason": "Research claim apple-recommends-swiftui refutes the rule this sentence states (Apple names SwiftUI the recommended technology), and no rule of this topic should carry it: the owner decided (2026-12-30) that the choice of UI framework has its one home in prefer-explicit-apple-apis, which References links.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "apple-recommends-swiftui names SwiftUI the recommended technology, against this sentence, and research.json records the rule as contradicted. The owner's approval of the area plan (approval.md, 2026-12-30, question 8) gives the choice its home in prefer-explicit-apple-apis, which References links.",
+        "pin": "60923a14f783f80c5660091c3b575cc8f576aa8bb3b5337294a0473ac998f902"
+      }
+    },
+    {
+      "sentence": "**should-use-appkit-and-uikit**: The UI framework SHOULD be AppKit and UIKit, not SwiftUI ([adc.guideline.implementing.platform-integration.prefer-explicit-apple-apis](cookbook:095b33a1-2835-4ed5-bf01-f1e492148819)).",
+      "reason": "Research claim apple-recommends-swiftui refutes the rule this sentence states (Apple names SwiftUI the recommended technology), and no rule of this topic should carry it: the owner decided (2026-12-30) that the choice of UI framework has its one home in prefer-explicit-apple-apis, which References links.",
+      "judged": {
+        "by": "independent judge (opus)",
+        "verdict": "pass",
+        "note": "apple-recommends-swiftui names SwiftUI the recommended technology, against this sentence, and research.json records the rule as contradicted. The owner's approval of the area plan (approval.md, 2026-12-30, question 8) gives the choice its home in prefer-explicit-apple-apis, which References links.",
+        "pin": "bc4ed6f69afa79a4a566ec99f7852f5f707eb44f3fb0b951e3e1c1f99450ae2e"
+      }
+    }
+  ]
 }

@@ -1,26 +1,39 @@
 
-- `should-start-with-value-types`: every new type is a `struct` or `enum` unless it needs a class feature
-- `should-use-classes-only-for-class-features`: every class exists for identity, Objective-C interoperability or inheritance from a framework class meant to be subclassed, and the code says which
+- `should-start-with-value-types`: every new type is a `struct` or `enum` unless it needs a class feature, and every class exists for identity, Objective-C interoperability or inheritance from a framework class meant to be subclassed, and the code says which
 - `should-prefer-let`: every `var` and mutable property is mutated somewhere, or the code says why not
 - `should-share-behavior-with-protocols`: behavior shared across structures uses protocols and protocol extensions, with no base class for it
 - `should-mark-classes-final`: every class is `final` unless a subclass is part of the design
-- `must-model-absence-with-optional`: no `-1`, `""`, `NSNotFound` or other sentinel stands for absence
-- `should-unwrap-safely`: optionals are unwrapped with `if let`, `guard let`, optional chaining or `??`
+- `should-model-absence-with-optional`: no `-1`, `""`, `NSNotFound` or other sentinel stands for absence, or the code says why
 - `should-guard-for-early-exit`: early exits use `guard`
-- `must-not-force-unwrap`: every `!`, `try!` and `as!` marks a programmer error, with `preconditionFailure` and a message preferred
-- `must-not-declare-implicitly-unwrapped-optionals`: no new declaration is an implicitly unwrapped optional outside an injection point
-- `should-keep-injected-values-private-and-documented`: every injected implicitly unwrapped value is `private` and its injection point is documented
-- `must-mark-throws-and-try`: every function that can fail is `throws` and every call to it is marked `try`
-- `should-model-related-failures-as-an-enum`: related failures are cases of one `enum` conforming to `Error`
+- `should-not-declare-implicitly-unwrapped-optionals`: every new implicitly unwrapped optional is set during class initialization or the UI lifecycle and is not set back to `nil`, or the code says why
+- `should-keep-outlets-private`: every `@IBOutlet` is `private`, or the code says why
+- `should-not-force-unwrap`: every `!`, `try!` and `as!` marks a failure that can only mean a programmer error or corrupted state from which the program cannot recover, and optionals with a possible `nil` are handled instead, for example unwrapped with `if let`, `guard let` or optional chaining, or the code says why
+- `should-comment-force-unwrap-invariant`: every force unwrap and force cast has a comment that describes its invariant, or its safety is recorded elsewhere in the code
+- `should-prefer-precondition-for-unrecoverable-failure`: every detected unrecoverable condition calls a `precondition` function, or `fatalError` where its message is dynamic
+- `must-mark-throws-and-try`: the code compiles with every throwing call marked `try` and every function that lets an error propagate marked `throws`
+- `may-return-optional-for-single-obvious-failure`: every function that returns an optional for a failure has one obvious failure or a natural `nil`
+- `should-model-related-failures-as-an-enum`: related failures are cases of one `enum` conforming to `Error`, or a structure where they share data
+- `should-throw-plain-error`: functions throw plain `Error` unless the typed-throws case applies, and every `throws(SomeError)` is in dependency-free code that runs in a constrained environment, such as embedded code, or cannot allocate memory, is for an internal error, of a library or an app, that stays inside a module or package that always handles it, or is in generic code that only forwards the errors of the caller's components, such as a closure parameter
 - `should-pick-catch-try-or-propagate`: every `try?` is where the failure reason does not matter, and other errors are caught or propagated
-- `must-make-do-catch-exhaustive`: every `do`/`catch` is exhaustive or sits in a throwing function
-- `should-prefer-exhaustive-enum-catches`: catches over an error enum match its cases rather than a catch-all, or the code says why
+- `must-make-do-catch-exhaustive`: every `do`/`catch` is exhaustive or sits in an enclosing `do`/`catch` or a throwing function
+- `should-prefer-exhaustive-enum-catches`: catches over a known error enum match its cases rather than a catch-all, or the code says why
 - `should-defer-cleanup`: cleanup that must run on every exit is in `defer`
-- `should-throw-plain-error`: functions throw plain `Error` unless the typed-throws case applies
-- `should-limit-typed-throws`: every `throws(SomeError)` is embedded code avoiding boxing, a library-internal error, or a generic closure's forwarded errors
-- `should-state-narrowest-access-level`: every declaration has the narrowest access level that works
+- `should-use-narrowest-access-level`: every declaration has the narrowest access level that works, and every `public` member belongs to the interface
+- `should-omit-internal-keyword`: no declaration spells out `internal`, or the repository's lint configuration asks for it
+- `must-mark-interface-members-public`: every member the interface needs is marked `public`, shown by code outside the module that compiles against it
 - `must-not-expose-more-restricted-types`: no declaration exposes a type with a more restrictive level than its own
-- `must-mark-only-interface-members-public`: every `public` member belongs to the interface and no other member is `public`
-- `should-follow-strict-concurrency-guideline`: the code builds under Swift 6 strict concurrency, following that guideline
-- `should-use-appkit-and-uikit`: UI is built with AppKit and UIKit, not SwiftUI, or the code says why
+- `should-declare-own-conformance-in-one-of-two-places`: every conformance of the module's own type is in an extension of its own or on the type's declaration, or the code says why
+- `must-use-extension-for-conditional-conformance`: every conditional conformance is in an extension
+- `must-keep-synthesized-and-sendable-conformance-in-type-file`: every synthesized and every checked `Sendable` conformance is in the type's own file
+- `should-not-declare-retroactive-conformances`: no `@retroactive` conformance is declared, or the code says why
+- `must-keep-in-declaration-what-extensions-cannot-hold`: no extension declares a stored instance property or its observer, or a class's designated initializer or deinitializer
+- `should-keep-required-init-in-class-definition`: every initializer a protocol requires of a non-final class is `required` in the class definition
+- `should-keep-objc-members-out-of-generic-extensions`: no extension of a generic class holds an `@objc` member
+- `must-keep-private-access-in-type-file`: every extension that uses a `private` member of its type is in the type's file
+- `must-declare-overridable-members-in-class`: every overridden member is declared in its class or exposed to Objective-C
+- `should-keep-one-main-type-per-file`: every file holds one main top-level type, or the code says why
+- `may-keep-small-related-types-beside-main-type`: every further type in a file is a delegate protocol, a small helper or one of a group of small related types
+- `should-name-file-for-main-type`: every file is named for its main type or as `Type+Protocol.swift` for a conformance, or the code says why
+- `should-follow-strict-concurrency-guideline`: the code builds under Swift 6 strict concurrency, following that guideline, or the code says why not, such as a module still at an earlier stage that guideline allows
 - `should-pass-repository-lint-and-tests`: lint and tests pass under the repository's own configuration
+

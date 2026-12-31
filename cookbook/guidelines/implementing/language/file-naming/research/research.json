@@ -1,0 +1,1712 @@
+{
+  "topic": "file-naming",
+  "artifact": "cookbook/guidelines/implementing/language/file-naming",
+  "scope": "How files and directories in a source repository are named across languages: whether a language's or framework's own convention takes precedence over a house style, whether a repository keeps one style for the names no convention covers, how names stay safe on case-insensitive file systems, and what is left to the team as a value. Out of scope: .NET identifier casing (naming), what belongs together in a directory (shared-components-and-tiers), each language's own file-name rule in full (that language's topic), trees shared between WSL and Windows (wsl), and names unsafe for reasons other than case.",
+  "base_commit": "460cd17e17189a2fd55e1ce65f876d3c811764f7",
+  "research_type": "Technology / software (intent Evaluate; domain file and directory names in source repositories; method language and framework owners' documentation and style guides, file system and Git documentation, published style guides, practitioner sources). Technical bar MEDIUM, no escalation; any claim that one name style reads better takes the Scientific / empirical bar, and none is made.",
+  "questions": [
+    {
+      "id": "best-practices",
+      "text": "Best practices: what is current best practice for this topic?"
+    },
+    {
+      "id": "known-solutions",
+      "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"
+    },
+    {
+      "id": "platform-guidelines",
+      "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"
+    },
+    {
+      "id": "experts-view",
+      "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"
+    }
+  ],
+  "methodology": {
+    "method": "guidelines/researching/process/research-methodology-and-sources: orient and classify (technology / software); go first to the owners' documentation for each language, framework, file system and Git; then to published style guides; then to practitioner articles only where no owner's page covers the point (case-only renames).",
+    "search_strategy": "Topic-only web searches for general guidance, case handling, detection, linters, import case and style studies, then direct fetches of each owner's page. Each claim records its search, or says that the page was fetched directly.",
+    "inclusion": "Pages that state a rule, a recommendation or a tool's behaviour in their own words, fetched and read on 2026-12-30.",
+    "exclusion": "Pages not fetched or refused to the fetcher; search-result summaries; forum threads; the cookbook's own rules; blog posts that only state the author's preferred case.",
+    "verification": "Pages were read through a summarising fetcher; most quotes were then checked against the page's own text. Quotes drop link markup."
+  },
+  "agents": [
+    "grow-cookbook research agent"
+  ],
+  "sources": [
+    "https://guides.rubyonrails.org/autoloading_and_reloading_constants.html",
+    "https://learn.microsoft.com/en-us/powershell/scripting/developer/module/installing-a-powershell-module",
+    "https://nextjs.org/docs/app/getting-started/project-structure",
+    "https://pkg.go.dev/cmd/go",
+    "https://doc.rust-lang.org/reference/items/modules.html",
+    "https://docs.oracle.com/javase/specs/jls/se21/html/jls-7.html",
+    "https://peps.python.org/pep-0008/",
+    "https://kotlinlang.org/docs/coding-conventions.html",
+    "https://developer.android.com/kotlin/style-guide",
+    "https://rubystyle.guide/",
+    "https://angular.dev/style-guide",
+    "https://google.github.io/swift/",
+    "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions",
+    "https://google.github.io/styleguide/cppguide.html",
+    "https://google.github.io/styleguide/jsguide.html",
+    "https://developers.google.com/style/filenames",
+    "https://make.wordpress.org/docs/style-guide/formatting/filenames/",
+    "https://google.github.io/eng-practices/review/reviewer/standard.html",
+    "https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/APFS_Guide/FAQ/FAQ.html",
+    "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file",
+    "https://learn.microsoft.com/en-us/windows/wsl/case-sensitivity",
+    "https://docs.kernel.org/admin-guide/ext4.html",
+    "https://learn.microsoft.com/en-us/azure/devops/repos/git/case-sensitivity",
+    "https://raw.githubusercontent.com/git/git/master/Documentation/RelNotes/2.20.0.adoc",
+    "https://go.dev/ref/mod",
+    "https://support.atlassian.com/bitbucket-cloud/kb/warning-the-following-paths-have-collided-during-clone-in-bitbucket-cloud/",
+    "https://www.hanselman.com/blog/git-is-casesensitive-and-your-filesystem-may-not-be-weird-folder-merging-on-windows",
+    "https://www.typescriptlang.org/tsconfig/",
+    "https://vercel.com/kb/guide/how-do-i-resolve-a-module-not-found-error",
+    "https://peps.python.org/pep-0235/",
+    "https://raw.githubusercontent.com/import-js/eslint-plugin-import/main/docs/rules/no-unresolved.md",
+    "https://raw.githubusercontent.com/git/git/master/Documentation/config/core.adoc",
+    "https://adamj.eu/tech/2022/12/09/git-change-case-of-filenames/",
+    "https://github.com/pre-commit/pre-commit-hooks",
+    "https://raw.githubusercontent.com/sindresorhus/eslint-plugin-unicorn/main/docs/rules/filename-case.md",
+    "https://biomejs.dev/linter/rules/use-filenaming-convention/",
+    "https://docs.rubocop.org/rubocop/latest/cops_naming.html",
+    "https://realm.github.io/SwiftLint/file_name.html",
+    "https://raw.githubusercontent.com/DotNetAnalyzers/StyleCopAnalyzers/master/documentation/SA1649.md",
+    "https://docs.astral.sh/ruff/rules/invalid-module-name/",
+    "https://ls-lint.org/2.3/configuration/the-rules.html",
+    "https://google.github.io/styleguide/tsguide.html"
+  ],
+  "dates": {
+    "researched": "2026-12-30",
+    "accessed": "2026-12-30"
+  },
+  "summary": "Where a compiler, loader or framework reads a name, the name is a requirement: PowerShell and Rails say so outright, and Next.js, Go and Rust give names a meaning. Where an owner only recommends a name (PEP 8, Kotlin, Angular), it is the default to follow, but not binding: PEP 8 gives a project's own guide precedence. For names nothing covers, the guides agree on following the project's existing style, and disagree on the separator (hyphen in Angular and in Google's and WordPress's documentation guides, underscore in Google's TypeScript guide and as the C++ fallback), so the style is a team setting. macOS and Windows ignore case by default and Linux does not; Git loses one of two files that differ only by case, imports with the wrong case fail only on Linux, and Git misses a rename that changes only case. Microsoft advises avoiding such names, and Git warns against changing core.ignoreCase.",
+  "open_questions": [],
+  "limitations": [
+    "No study of file-name styles was found; the studies the search returned concern identifiers in code, and were not read. Nothing here claims that one style reads better.",
+    "No source states a rule for a repository that holds several languages. That each language's files follow that language's convention is an inference from the owners' separate conventions.",
+    "No owner's document was found that says a language's convention outranks a house style; PEP 8 says the opposite for a project with its own guide. The precedence rule at SHOULD rests on the owners' recommendations and that limit.",
+    "No search was made for a file-name rule from Apple or the Swift project, whose convention belongs to the swift topic; the Swift claim here rests on Google's guide.",
+    "Microsoft's C# conventions page states no source file-name rule; the C# file-name evidence is a community analyzer.",
+    "Apple's current page About Apple File System returned only its title to the fetcher, so the macOS default rests on Apple's retired 2018 guide and on Microsoft's 2026 page.",
+    "Git's git-mv page does not cover renames that change only case. A JetBrains article and a Git mailing-list thread on the subject refused the fetcher, so the rename steps rest on practitioners and Vercel.",
+    "No source read requires an automated check for case conflicts; Microsoft advises avoiding them and offers enforcement, and other tools offer the check.",
+    "No source read covers renames that break links or imports for reasons other than case.",
+    "The Angular and .NET statements on consistency concern code style in general, and are used for file names by extension.",
+    "Databases have no bearing on source file names and were not researched."
+  ],
+  "license": "MIT (this research record); quoted material remains under its sources' terms and is quoted for verification.",
+  "claims": [
+    {
+      "id": "rails-file-names-must-match-constants",
+      "question": "platform-guidelines",
+      "claim": "In a Rails application a file's name has to match the constant it defines, and its directories act as namespaces, because the autoloader finds constants by file name.",
+      "quote": "In a Rails application file names have to match the constants they define, with directories acting as namespaces.",
+      "citations": [
+        {
+          "title": "Autoloading and Reloading Constants",
+          "author": "Ruby on Rails",
+          "publisher": "Rails Guides",
+          "date": "n.d.",
+          "url": "https://guides.rubyonrails.org/autoloading_and_reloading_constants.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Rails autoloading",
+      "trust": {
+        "score": 88,
+        "basis": "Framework owner's current guide, stating its own loader's requirement; the page also gives a command that checks it."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "powershell-module-directory-must-match",
+      "question": "platform-guidelines",
+      "claim": "PowerShell requires a module's directory name to match the base name of at least one file in it, and does not recognise a module that breaks this.",
+      "quote": "In a well-formed module, the name of the directory that contains the module files must match the base name of at least one file in the module.",
+      "citations": [
+        {
+          "title": "Installing a PowerShell Module",
+          "author": "Microsoft",
+          "publisher": "Microsoft Learn",
+          "date": "2025-05-20",
+          "url": "https://learn.microsoft.com/en-us/powershell/scripting/developer/module/installing-a-powershell-module",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on PowerShell module names",
+      "trust": {
+        "score": 68,
+        "basis": "Platform owner's current documentation; uses 'must' and names the failure. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote covers only the directory-name requirement. That a module breaking it is not recognised comes from an unquoted sentence just before: \"If a module is not well-formed, Windows PowerShell does not recognize it as a module.\" Adding that sentence to the quote would cover the claim; lowered 88->68."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "nextjs-page-and-route-files",
+      "question": "platform-guidelines",
+      "claim": "Next.js gives reserved file names a meaning: a route is not public until a file named page or route exists in its folder.",
+      "quote": "However, even though route structure is defined through folders, a route is **not publicly accessible** until a `page.js` or `route.js` file is added to a route segment.",
+      "citations": [
+        {
+          "title": "Project structure and organization",
+          "author": "Vercel",
+          "publisher": "Next.js documentation",
+          "date": "2026-07-21",
+          "url": "https://nextjs.org/docs/app/getting-started/project-structure",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Next.js file conventions",
+      "trust": {
+        "score": 86,
+        "basis": "Framework owner's current documentation of its own router."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "go-file-name-suffix-is-a-constraint",
+      "question": "platform-guidelines",
+      "claim": "The Go tool reads meaning from file names: a name matching *_GOOS, *_GOARCH or *_GOOS_GOARCH gets an implicit build constraint.",
+      "quote": "then the file is considered to have an implicit build constraint requiring those terms (in addition to any explicit constraints in the file).",
+      "citations": [
+        {
+          "title": "go command documentation",
+          "author": "The Go Authors",
+          "publisher": "pkg.go.dev",
+          "date": "n.d.",
+          "url": "https://pkg.go.dev/cmd/go",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on the go command's file name patterns",
+      "trust": {
+        "score": 68,
+        "basis": "Owner's documentation of the tool's own behaviour. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote is only the second half of the sentence and never mentions file names or the patterns. The unquoted first half has them: \"If a file's name, after stripping the extension and a possible _test suffix, matches any of the following patterns: *_GOOS *_GOARCH *_GOOS_GOARCH\". The source supports the claim if the quote is extended. Checked in the full page text, because WebFetch cut the page off before this passage; lowered 88->68."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "rust-module-file-mirrors-path",
+      "question": "platform-guidelines",
+      "claim": "Rust loads an external module from a file whose path mirrors the module path, unless a path attribute says otherwise.",
+      "quote": "When the module does not have a `path` attribute, the path to the file mirrors the logical module path.",
+      "citations": [
+        {
+          "title": "The Rust Reference: Modules",
+          "author": "The Rust Project",
+          "publisher": "doc.rust-lang.org",
+          "date": "n.d.",
+          "url": "https://doc.rust-lang.org/reference/items/modules.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Rust module source filenames",
+      "trust": {
+        "score": 88,
+        "basis": "The language's own reference."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "java-host-may-enforce-file-name",
+      "question": "platform-guidelines",
+      "claim": "The Java specification lets the host system make it a compile-time error when a public type is not in a file named after it.",
+      "quote": "the host system may choose to enforce the restriction that it is a compile-time error if a class or interface is not found in a file under a name composed of the class or interface name plus an extension (such as `.java` or `.jav`)",
+      "citations": [
+        {
+          "title": "The Java Language Specification, Java SE 21, chapter 7",
+          "author": "Oracle",
+          "publisher": "Oracle",
+          "date": "n.d.",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-7.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "language specification",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Java type and file names",
+      "trust": {
+        "score": 70,
+        "basis": "The language specification; it permits the restriction ('may') and does not itself require it. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote stops before its conditions and never says \"public\". The source applies it \"If and only if packages are stored in a file system\", and if the type is either declared public or referred to by code in other compilation units of its package. The claim omits the file-system condition and the second trigger; lowered 90->70."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pep8-module-names",
+      "question": "platform-guidelines",
+      "claim": "PEP 8 recommends short, all-lowercase Python module names, with underscores where they help reading, and discourages underscores in package names.",
+      "quote": "Modules should have short, all-lowercase names. Underscores can be used in the module name if it improves readability. Python packages should also have short, all-lowercase names, although the use of underscores is discouraged.",
+      "citations": [
+        {
+          "title": "PEP 8 - Style Guide for Python Code",
+          "author": "Guido van Rossum, Barry Warsaw, Alyssa Coghlan",
+          "publisher": "Python Software Foundation",
+          "date": "n.d.",
+          "url": "https://peps.python.org/pep-0008/",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Python module and package names",
+      "trust": {
+        "score": 88,
+        "basis": "Language owner's style guide; a recommendation ('should')."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "project-guide-beats-pep8",
+      "question": "best-practices",
+      "claim": "PEP 8 gives a project's own style guide precedence over it in a conflict, so an owner's recommended convention is not binding on a project that has written its own.",
+      "quote": "In the event of any conflicts, such project-specific guides take precedence for that project.",
+      "citations": [
+        {
+          "title": "PEP 8 - Style Guide for Python Code",
+          "author": "Guido van Rossum, Barry Warsaw, Alyssa Coghlan",
+          "publisher": "Python Software Foundation",
+          "date": "n.d.",
+          "url": "https://peps.python.org/pep-0008/",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Python module and package names",
+      "trust": {
+        "score": 86,
+        "basis": "Language owner's own statement of its guide's authority; it limits precedence of a recommended name to SHOULD."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "kotlin-single-class-file-name",
+      "question": "platform-guidelines",
+      "claim": "Kotlin's conventions recommend naming a file that holds one class after that class, and other files in upper camel case for what they contain.",
+      "quote": "If a Kotlin file contains a single class or interface (potentially with related top-level declarations), its name should be the same as the name of the class, with the `.kt` extension appended.",
+      "citations": [
+        {
+          "title": "Kotlin coding conventions",
+          "author": "JetBrains",
+          "publisher": "Kotlin documentation (JetBrains)",
+          "date": "n.d.",
+          "url": "https://kotlinlang.org/docs/coding-conventions.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Kotlin source file names",
+      "trust": {
+        "score": 67,
+        "basis": "Language owner's current conventions; a recommendation ('should'). Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote covers only the single-class case. The rule for other files is in the unquoted sentences that follow: \"choose a name describing what the file contains ... Use upper camel case\"; lowered 87->67."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "android-kotlin-file-name",
+      "question": "platform-guidelines",
+      "claim": "Android's Kotlin style guide names a file with one top-level class after that class, keeping its case, and other files in PascalCase for their contents.",
+      "quote": "If a source file contains only a single top-level class, the file name should reflect the case-sensitive name plus the `.kt` extension.",
+      "citations": [
+        {
+          "title": "Kotlin style guide",
+          "author": "Google",
+          "publisher": "Android Developers",
+          "date": "n.d.",
+          "url": "https://developer.android.com/kotlin/style-guide",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Android Kotlin file names",
+      "trust": {
+        "score": 65,
+        "basis": "Platform owner's coding standard; agrees with kotlin-single-class-file-name. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote covers only the single-class case. The next, unquoted sentence covers other files and has an exception the claim omits: \"apply PascalCase (camelCase is acceptable if the filename is plural)\"; lowered 85->65."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ruby-snake-case-files",
+      "question": "platform-guidelines",
+      "claim": "The community Ruby Style Guide names files in snake_case, and directories likewise.",
+      "quote": "Use `snake_case` for naming files, e.g. `hello_world.rb`.",
+      "citations": [
+        {
+          "title": "The Ruby Style Guide",
+          "author": "RuboCop maintainers and community contributors",
+          "publisher": "rubystyle.guide",
+          "date": "n.d.",
+          "url": "https://rubystyle.guide/",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Ruby file names",
+      "trust": {
+        "score": 56,
+        "basis": "Community guide, not the language owner's, though RuboCop enforces it by default (rubocop-filename). Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote covers files only. Directories are in a separate, unquoted rule on the same page: \"Use snake_case for naming directories, e.g. lib/hello_world/hello_world.rb.\"; lowered 76->56."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "angular-hyphenated-file-names",
+      "question": "platform-guidelines",
+      "claim": "Angular's style guide separates words in a file name with hyphens.",
+      "quote": "Separate words within a file name with hyphens (`-`). For example, a component named `UserProfile` has a file name `user-profile.ts`.",
+      "citations": [
+        {
+          "title": "Angular coding style guide",
+          "author": "Angular team (Google)",
+          "publisher": "angular.dev",
+          "date": "n.d.",
+          "url": "https://angular.dev/style-guide",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Angular file names",
+      "trust": {
+        "score": 85,
+        "basis": "Framework owner's current style guide."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "google-swift-file-names",
+      "question": "platform-guidelines",
+      "claim": "Google's Swift style guide names a file for the primary entity it contains.",
+      "quote": "In general, the name of a source file best describes the primary entity that it contains.",
+      "citations": [
+        {
+          "title": "Google Swift Style Guide",
+          "author": "Google",
+          "publisher": "Google",
+          "date": "n.d.",
+          "url": "https://google.github.io/swift/",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Swift file names",
+      "trust": {
+        "score": 68,
+        "basis": "Secondary for Swift: published by a large user of the language, and no page from Apple or the Swift project was searched for (see limitations)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "dotnet-conventions-are-adaptable",
+      "question": "platform-guidelines",
+      "claim": "Microsoft offers its C# coding conventions for a team to take as they are or to change, not as a requirement.",
+      "quote": "You can take our conventions as-is, or modify them to suit your team's needs.",
+      "citations": [
+        {
+          "title": ".NET Coding Conventions - C#",
+          "author": "Microsoft",
+          "publisher": "Microsoft Learn",
+          "date": "2026-03-30",
+          "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on C# conventions",
+      "trust": {
+        "score": 80,
+        "basis": "Platform owner's current page; it states no file-name rule, so it speaks to the strength of a recommended convention only."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "angular-consistency-over-guide",
+      "question": "best-practices",
+      "claim": "Angular's guide puts consistency within a file above its own rules when the two conflict.",
+      "quote": "Whenever you encounter a situation in which these rules contradict the style of a particular file, prioritize maintaining consistency within a file.",
+      "citations": [
+        {
+          "title": "Angular coding style guide",
+          "author": "Angular team (Google)",
+          "publisher": "angular.dev",
+          "date": "n.d.",
+          "url": "https://angular.dev/style-guide",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Angular file names",
+      "trust": {
+        "score": 74,
+        "basis": "Framework owner's guide; about style inside a file, so indirect evidence for file names."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "kotlin-name-describes-file",
+      "question": "best-practices",
+      "claim": "A file's name should say what its code does, and empty words such as Util should be avoided.",
+      "quote": "The name of the file should describe what the code in the file does. Therefore, you should avoid using meaningless words such as `Util` in file names.",
+      "citations": [
+        {
+          "title": "Kotlin coding conventions",
+          "author": "JetBrains",
+          "publisher": "Kotlin documentation (JetBrains)",
+          "date": "n.d.",
+          "url": "https://kotlinlang.org/docs/coding-conventions.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Kotlin source file names",
+      "trust": {
+        "score": 66,
+        "basis": "Language owner's guidance; Angular and Google's C++ guide say the same (angular-name-describes-contents, cpp-specific-file-names). Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The claim is written as a rule for files in any language, but the source states it only as a Kotlin coding convention. The wording matches otherwise; attributing the claim to Kotlin's conventions would fix it; lowered 86->66."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "angular-name-describes-contents",
+      "question": "best-practices",
+      "claim": "Angular recommends file names that describe the contents, and that reflect the class name when the file holds one.",
+      "quote": "File names should generally describe the contents of the code in the file. When the file contains a TypeScript class, the file name should reflect that class name.",
+      "citations": [
+        {
+          "title": "Angular coding style guide",
+          "author": "Angular team (Google)",
+          "publisher": "angular.dev",
+          "date": "n.d.",
+          "url": "https://angular.dev/style-guide",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Angular file names",
+      "trust": {
+        "score": 85,
+        "basis": "Framework owner's current guide; agrees with kotlin-name-describes-file."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "cpp-specific-file-names",
+      "question": "best-practices",
+      "claim": "Google's C++ guide asks for very specific file names.",
+      "quote": "In general, make your filenames very specific. For example, use `http_server_logs.h` rather than `logs.h`.",
+      "citations": [
+        {
+          "title": "Google C++ Style Guide: File Names",
+          "author": "Google",
+          "publisher": "Google",
+          "date": "n.d.",
+          "url": "https://google.github.io/styleguide/cppguide.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on C++ file names",
+      "trust": {
+        "score": 76,
+        "basis": "Published guide of a large user; agrees with two framework and language owners."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pep8-project-consistency",
+      "question": "best-practices",
+      "claim": "PEP 8 ranks consistency within a project above consistency with the style guide itself.",
+      "quote": "Consistency with this style guide is important. Consistency within a project is more important.",
+      "citations": [
+        {
+          "title": "PEP 8 - Style Guide for Python Code",
+          "author": "Guido van Rossum, Barry Warsaw, Alyssa Coghlan",
+          "publisher": "Python Software Foundation",
+          "date": "n.d.",
+          "url": "https://peps.python.org/pep-0008/",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Python module and package names",
+      "trust": {
+        "score": 84,
+        "basis": "Language owner's guide; general to code style, not only file names."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "cpp-follow-project-file-convention",
+      "question": "best-practices",
+      "claim": "Google's C++ guide allows underscores or dashes in file names, tells the author to follow the project's convention, and prefers the underscore only where there is no local pattern.",
+      "quote": "Filenames should be all lowercase and can include underscores (`_`) or dashes (`-`). Follow the convention that your project uses. If there is no consistent local pattern to follow, prefer “`_`”.",
+      "citations": [
+        {
+          "title": "Google C++ Style Guide: File Names",
+          "author": "Google",
+          "publisher": "Google",
+          "date": "n.d.",
+          "url": "https://google.github.io/styleguide/cppguide.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on C++ file names",
+      "trust": {
+        "score": 82,
+        "basis": "Speaks to file names directly; its fallback is for C++ in one company's guide."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "js-follow-project-file-convention",
+      "question": "best-practices",
+      "claim": "Google's JavaScript guide allows lowercase names with underscores or dashes and tells the author to follow the project's convention.",
+      "quote": "File names must be all lowercase and may include underscores (`_`) or dashes (`-`), but no additional punctuation. Follow the convention that your project uses.",
+      "citations": [
+        {
+          "title": "Google JavaScript Style Guide",
+          "author": "Google",
+          "publisher": "Google",
+          "date": "n.d.",
+          "url": "https://google.github.io/styleguide/jsguide.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on JavaScript file names and consistency",
+      "trust": {
+        "score": 78,
+        "basis": "Speaks to file names directly; same publisher as cpp-follow-project-file-convention, and the guide is no longer updated."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "google-docs-match-existing-directory",
+      "question": "best-practices",
+      "claim": "Google's documentation guide lets a new file keep the separator its directory already uses when changing every name is not feasible.",
+      "quote": "If you're adding to a directory where everything else already uses underscores, and it's not feasible to change everything to hyphens, it's okay to use underscores to stay consistent.",
+      "citations": [
+        {
+          "title": "Filenames and file types (Google developer documentation style guide)",
+          "author": "Google",
+          "publisher": "Google for Developers",
+          "date": "n.d.",
+          "url": "https://developers.google.com/style/filenames",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "file naming conventions source files directories case-insensitive file system style guide lowercase underscores hyphens",
+      "trust": {
+        "score": 80,
+        "basis": "Speaks to new files in an existing directory; permits it ('okay') rather than requiring it."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "wordpress-match-existing-names",
+      "question": "best-practices",
+      "claim": "WordPress's documentation guide first asks whether existing names can be changed to the guideline, and otherwise accepts the existing style for new files.",
+      "quote": "If you cannot change existing filenames, it is acceptable to use underscores or other naming conventions that are in use, to remain consistent with the existing style.",
+      "citations": [
+        {
+          "title": "Filenames, file formats, and types (Documentation Style Guide)",
+          "author": "WordPress Documentation Team",
+          "publisher": "WordPress.org",
+          "date": "n.d.",
+          "url": "https://make.wordpress.org/docs/style-guide/formatting/filenames/",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "file naming conventions source files directories case-insensitive file system style guide lowercase underscores hyphens",
+      "trust": {
+        "score": 74,
+        "basis": "Separate publisher; close to google-docs-match-existing-directory in wording, so perhaps not an independent judgement."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "reviewer-style-matches-codebase",
+      "question": "best-practices",
+      "claim": "Google's review standard asks that style no guide settles be consistent with what is already there.",
+      "quote": "The style should be consistent with what is there. If there is no previous style, accept the author’s.",
+      "citations": [
+        {
+          "title": "The Standard of Code Review",
+          "author": "Google",
+          "publisher": "Google Engineering Practices",
+          "date": "n.d.",
+          "url": "https://google.github.io/eng-practices/review/reviewer/standard.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published engineering practice",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on consistency with existing code",
+      "trust": {
+        "score": 76,
+        "basis": "General to style, not only file names."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "google-js-new-files-use-guide",
+      "question": "best-practices",
+      "claim": "Google's JavaScript guide has brand new files follow the guide whatever the other files in the package do, which cuts against always copying the surrounding style.",
+      "quote": "Brand new files use Google Style, regardless of the style choices of other files in the same package.",
+      "citations": [
+        {
+          "title": "Google JavaScript Style Guide",
+          "author": "Google",
+          "publisher": "Google",
+          "date": "n.d.",
+          "url": "https://google.github.io/styleguide/jsguide.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on JavaScript file names and consistency",
+      "trust": {
+        "score": 66,
+        "basis": "About code style as a whole; the same guide's file-name section defers to the project's convention (js-follow-project-file-convention), so it does not change the advice on names."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "apfs-case-insensitive-default",
+      "question": "platform-guidelines",
+      "claim": "On macOS, APFS is case-insensitive by default; on iOS it is case-sensitive.",
+      "quote": "APFS, like HFS+, is case-sensitive on iOS and is available in case-sensitive and case-insensitive variants on macOS, with case-insensitive being the default.",
+      "citations": [
+        {
+          "title": "Apple File System Guide: Frequently Asked Questions",
+          "author": "Apple",
+          "publisher": "Apple Developer Documentation Archive",
+          "date": "2018-06-04",
+          "url": "https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/APFS_Guide/FAQ/FAQ.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "APFS case-insensitive case-preserving default Mac volume format Apple documentation case-sensitive developer",
+      "trust": {
+        "score": 80,
+        "basis": "Platform owner's statement, on a page marked retired in 2018; Microsoft's 2026 page says the same of macOS (case-only-second-file-overwrites)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "windows-do-not-assume-case-sensitivity",
+      "question": "platform-guidelines",
+      "claim": "Microsoft tells developers not to assume case sensitivity and to treat names that differ only by case as the same name; NTFS can be case-sensitive but is not by default.",
+      "quote": "Do not assume case sensitivity. For example, consider the names OSCAR, Oscar, and oscar to be the same, even though some file systems (such as a POSIX-compliant file system) may consider them as different. Note that NTFS supports POSIX semantics for case sensitivity but this is not the default behavior.",
+      "citations": [
+        {
+          "title": "Naming Files, Paths, and Namespaces",
+          "author": "Microsoft",
+          "publisher": "Microsoft Learn",
+          "date": "2025-04-11",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Windows file names",
+      "trust": {
+        "score": 90,
+        "basis": "Platform owner's current rule, in the imperative."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "linux-case-sensitive-by-default",
+      "question": "platform-guidelines",
+      "claim": "Linux file systems treat names that differ only by case as different files as standard behaviour.",
+      "quote": "Linux file system treats file and directory names as case-sensitive. FOO.txt and foo.txt will be treated as distinct files.",
+      "citations": [
+        {
+          "title": "Case Sensitivity (Windows Subsystem for Linux)",
+          "author": "Microsoft",
+          "publisher": "Microsoft Learn",
+          "date": "2026-06-02",
+          "url": "https://learn.microsoft.com/en-us/windows/wsl/case-sensitivity",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Windows and Linux case sensitivity",
+      "trust": {
+        "score": 84,
+        "basis": "Microsoft's current page on both systems; the kernel's ext4 page agrees by making case-insensitive lookup an opt-in (ext4-casefold-per-directory)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ext4-casefold-per-directory",
+      "question": "platform-guidelines",
+      "claim": "On ext4, case-insensitive lookup is an optional feature switched on one directory at a time.",
+      "quote": "The case-insensitive file name lookup feature is supported on a per-directory basis, allowing the user to mix case-insensitive and case-sensitive directories in the same filesystem.",
+      "citations": [
+        {
+          "title": "ext4 General Information",
+          "author": "The kernel development community",
+          "publisher": "The Linux Kernel documentation",
+          "date": "n.d.",
+          "url": "https://docs.kernel.org/admin-guide/ext4.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on ext4 case-insensitive lookups",
+      "trust": {
+        "score": 88,
+        "basis": "The file system's own documentation."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "case-only-second-file-overwrites",
+      "question": "platform-guidelines",
+      "claim": "Checking out two files whose names differ only by case on Windows or macOS leaves the second over the first, and two such folders end up mixed together.",
+      "quote": "On Windows and macOS, checking out both files will result in the second one overwriting the first one. If two folders differ only by case, their contents will end up mixed together on case-insensitive filesystems.",
+      "citations": [
+        {
+          "title": "Case sensitivity - Azure Repos",
+          "author": "Microsoft",
+          "publisher": "Microsoft Learn",
+          "date": "2026-05-07",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/repos/git/case-sensitivity",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "file naming convention kebab-case vs PascalCase project inconsistent mixed styles pitfalls case-insensitive git rename engineering blog",
+      "trust": {
+        "score": 88,
+        "basis": "Microsoft's current Git documentation; Git's release notes report the same loss (git-clone-loses-colliding-file)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "git-clone-loses-colliding-file",
+      "question": "platform-guidelines",
+      "claim": "Cloning a repository with two paths that differ only by case onto a case-insensitive file system loses one of them; Git since 2.20 tries to detect this and warns.",
+      "quote": "Running \"git clone\" against a project that contain two files with pathnames that differ only in cases on a case insensitive filesystem would result in one of the files lost because the underlying filesystem is incapable of holding both at the same time. An attempt is made to detect such a case and warn.",
+      "citations": [
+        {
+          "title": "Git 2.20 Release Notes",
+          "author": "The Git project",
+          "publisher": "git/git repository",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/git/git/master/Documentation/RelNotes/2.20.0.adoc",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "detect files that differ only by case CI check-case-conflict pre-commit hook git clone \"paths have collided\"",
+      "trust": {
+        "score": 92,
+        "basis": "The tool owner's own release notes on its own behaviour."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "azure-avoid-case-conflicts",
+      "question": "platform-guidelines",
+      "claim": "Microsoft advises avoiding case conflicts in a Git repository, and Azure Repos has a setting that rejects pushes that would create one.",
+      "quote": "It's good to avoid creating this situation in the first place. Azure Repos offers a case-enforcement setting to prevent pushes which would lead to this situation.",
+      "citations": [
+        {
+          "title": "Case sensitivity - Azure Repos",
+          "author": "Microsoft",
+          "publisher": "Microsoft Learn",
+          "date": "2026-05-07",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/repos/git/case-sensitivity",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "file naming convention kebab-case vs PascalCase project inconsistent mixed styles pitfalls case-insensitive git rename engineering blog",
+      "trust": {
+        "score": 86,
+        "basis": "Platform owner's current advice; recommends, does not require."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "go-modules-forbid-case-collisions",
+      "question": "platform-guidelines",
+      "claim": "Go forbids two files in a module zip whose paths are equal when case is ignored, so that the zip extracts on a case-insensitive file system.",
+      "quote": "No two files within a zip file may have paths equal under Unicode case-folding (see `strings.EqualFold`). This ensures that zip files can be extracted on case-insensitive file systems without collisions.",
+      "citations": [
+        {
+          "title": "Go Modules Reference",
+          "author": "The Go Authors",
+          "publisher": "go.dev",
+          "date": "n.d.",
+          "url": "https://go.dev/ref/mod",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Go module zip file names",
+      "trust": {
+        "score": 88,
+        "basis": "Owner's specification; a requirement, but only for Go module zips."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "atlassian-rename-colliding-path",
+      "question": "known-solutions",
+      "claim": "Atlassian's fix for Git's collided-paths warning is to rename or remove one of the paths, or to work in a case-sensitive environment.",
+      "quote": "Once you've identified the colliding paths, you must rename or remove one to resolve the conflict. Choose a consistent naming convention, either by renaming one of the colliding paths or by removing one of them.",
+      "citations": [
+        {
+          "title": "Resolve warning \"the following paths have collided\" during clone in Bitbucket Cloud",
+          "author": "Atlassian",
+          "publisher": "Atlassian Support",
+          "date": "2025-09-26",
+          "url": "https://support.atlassian.com/bitbucket-cloud/kb/warning-the-following-paths-have-collided-during-clone-in-bitbucket-cloud/",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "vendor support article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "detect files that differ only by case CI check-case-conflict pre-commit hook git clone \"paths have collided\"",
+      "trust": {
+        "score": 58,
+        "basis": "Git host's support article; its 'must' is the repair for a repository already in conflict. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote covers only renaming or removing a path. The alternative is in an unquoted sentence soon after: \"you will need to clone and work on this repo in a case-sensitive environment instead.\"; lowered 78->58."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "hanselman-linux-only-build-failure",
+      "question": "experts-view",
+      "claim": "A practitioner's build passed on Windows and Mac and failed on Linux because two folders that differed only by case were merged on the first two and separate on the third.",
+      "quote": "When we checked them on Mac or Windows the files ended up in merged into one folder, but on Linux they were/are two, so the build fails.",
+      "citations": [
+        {
+          "title": "Git is case-sensitive and your filesystem may not be - Weird folder merging on Windows",
+          "author": "Scott Hanselman",
+          "publisher": "hanselman.com",
+          "date": "2019-06-27",
+          "url": "https://www.hanselman.com/blog/git-is-casesensitive-and-your-filesystem-may-not-be-weird-folder-merging-on-windows",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "practitioner article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "git core.ignoreCase rename only case case-insensitive filesystem git mv documentation",
+      "trust": {
+        "score": 68,
+        "basis": "One first-hand account; the mechanism is confirmed by Microsoft (case-only-second-file-overwrites)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "typescript-consistent-import-casing",
+      "question": "platform-guidelines",
+      "claim": "TypeScript's forceConsistentCasingInFileNames, on by default, reports an import whose case differs from the file's, because such an import resolves only on a case-insensitive file system.",
+      "quote": "If a file attempts to import `fileManager.ts` by specifying `./FileManager.ts` the file will be found in a case-insensitive file system, but not on a case-sensitive file system. When this option is set, TypeScript will issue an error if a program tries to include a file by a casing different from the casing on disk.",
+      "citations": [
+        {
+          "title": "TSConfig Reference: forceConsistentCasingInFileNames",
+          "author": "Microsoft",
+          "publisher": "typescriptlang.org",
+          "date": "n.d.",
+          "url": "https://www.typescriptlang.org/tsconfig/",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "import works on macOS fails on Linux CI file name case mismatch forceConsistentCasingInFileNames",
+      "trust": {
+        "score": 70,
+        "basis": "Language owner's reference; the page lists the option as recommended with default true. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote supports the behaviour and its reason but not \"on by default\". The entry's separate metadata, outside the quote, says \"Default: true\". Checked in the full page text, because WebFetch cut the page off before this entry; lowered 90->70."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "vercel-import-case-fails-on-linux",
+      "question": "experts-view",
+      "claim": "An import whose case differs from the file's can work on a Mac or Windows machine and fail in a Linux build; the import is made to match or the file renamed.",
+      "quote": "An import of `./header` can resolve to `Header.tsx` on the default macOS and Windows filesystems but fail on Vercel. Use `git ls-files` to check the spelling of each directory and filename. Fix the import to match, or rename the file.",
+      "citations": [
+        {
+          "title": "How do I resolve a \"Module not found\" error?",
+          "author": "Vercel",
+          "publisher": "Vercel Knowledge Base",
+          "date": "2026-12-16",
+          "url": "https://vercel.com/kb/guide/how-do-i-resolve-a-module-not-found-error",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "vendor support article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "import works on macOS fails on Linux CI file name case mismatch forceConsistentCasingInFileNames",
+      "trust": {
+        "score": 80,
+        "basis": "Host's current support page on its own builds; agrees with typescript-consistent-import-casing."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "python-import-is-case-sensitive",
+      "question": "platform-guidelines",
+      "claim": "PEP 235 has Python's import take only a case-sensitive match, on case-insensitive platforms too, unless PYTHONCASEOK is set.",
+      "quote": "Else search `sys.path` for the first case-sensitive match; raise `ImportError` if none found.",
+      "citations": [
+        {
+          "title": "PEP 235 - Import on Case-Insensitive Platforms",
+          "author": "Tim Peters",
+          "publisher": "Python Software Foundation",
+          "date": "n.d.",
+          "url": "https://peps.python.org/pep-0235/",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "language enhancement proposal",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Python import and case",
+      "trust": {
+        "score": 60,
+        "basis": "Language owner's specification, but an old one; the current import reference says nothing on case. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote begins at \"Else\" and omits the PYTHONCASEOK condition and the case-insensitive-platform scope. Both are in unquoted text just before it: \"If the PYTHONCASEOK environment variable exists, same as before: silently accept the first case-insensitive match\"; lowered 80->60."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "eslint-import-case-check",
+      "question": "known-solutions",
+      "claim": "eslint-plugin-import's no-unresolved rule reports, by default, an import path whose case does not match the file's on a file system that ignores case.",
+      "quote": "By default, this rule will report paths whose case do not match the underlying filesystem path, if the FS is not case-sensitive.",
+      "citations": [
+        {
+          "title": "eslint-plugin-import: import/no-unresolved",
+          "author": "eslint-plugin-import maintainers",
+          "publisher": "import-js/eslint-plugin-import repository",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/import-js/eslint-plugin-import/main/docs/rules/no-unresolved.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on import path case",
+      "trust": {
+        "score": 84,
+        "basis": "Tool's own documentation of its behaviour."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "git-ignorecase-remembers-old-name",
+      "question": "platform-guidelines",
+      "claim": "With core.ignoreCase on, which git init and git clone set after probing the file system, Git keeps the case it already recorded when the file on disk differs only by case.",
+      "quote": "For example, if a directory listing finds \"makefile\" when Git expects \"Makefile\", Git will assume it is really the same file, and continue to remember it as \"Makefile\".",
+      "citations": [
+        {
+          "title": "git-config documentation: core.ignoreCase (Documentation/config/core.adoc)",
+          "author": "The Git project",
+          "publisher": "git/git repository",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/git/git/master/Documentation/config/core.adoc",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "git core.ignoreCase rename only case case-insensitive filesystem git mv documentation",
+      "trust": {
+        "score": 72,
+        "basis": "The tool owner's documentation of its own behaviour. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote supports only Git keeping the recorded name. That clone and init set the option is in an unquoted sentence that follows: \"The default is false, except git-clone or git-init will probe and set core.ignoreCase true if appropriate when the repository is created.\"; lowered 92->72."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "git-mv-records-case-rename",
+      "question": "experts-view",
+      "claim": "git mv changes one file's case on disk and stages the change, where a plain mv goes unnoticed by Git.",
+      "quote": "You might have tried to use a standard mv to re-case the file, but due to the core.ignoreCase option, Git would not detect this change.",
+      "citations": [
+        {
+          "title": "Git: How to change the case of filenames",
+          "author": "Adam Johnson",
+          "publisher": "adamj.eu",
+          "date": "2022-12-09",
+          "url": "https://adamj.eu/tech/2022/12/09/git-change-case-of-filenames/",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "practitioner article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "git core.ignoreCase rename only case case-insensitive filesystem git mv documentation",
+      "trust": {
+        "score": 54,
+        "basis": "Practitioner who has written a book on Git, with shown output; consistent with git-ignorecase-remembers-old-name. Git's own git-mv page does not cover the case. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote covers only plain mv going unnoticed. What git mv does is in an earlier, unquoted sentence: \"This command both changes the file in the filesystem and stages the change in Git\". The source also ties the plain-mv behaviour to core.ignoreCase; lowered 74->54."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "two-step-directory-case-rename",
+      "question": "experts-view",
+      "claim": "A directory's case is changed in two renames, through a temporary name.",
+      "quote": "If you're renaming a directory, you'll do a two stage rename with a temp name.",
+      "citations": [
+        {
+          "title": "Git is case-sensitive and your filesystem may not be - Weird folder merging on Windows",
+          "author": "Scott Hanselman",
+          "publisher": "hanselman.com",
+          "date": "2019-06-27",
+          "url": "https://www.hanselman.com/blog/git-is-casesensitive-and-your-filesystem-may-not-be-weird-folder-merging-on-windows",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "practitioner article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "git core.ignoreCase rename only case case-insensitive filesystem git mv documentation",
+      "trust": {
+        "score": 72,
+        "basis": "Practitioner source, used because Git's own pages do not cover it; Vercel gives the same two steps for a file (vercel-temporary-name-rename)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "vercel-temporary-name-rename",
+      "question": "known-solutions",
+      "claim": "Vercel's fix for a change of case that Git missed is to rename the file through a temporary name.",
+      "quote": "If Git missed a change in case from `header.tsx` to `Header.tsx`, rename it through a temporary filename:",
+      "citations": [
+        {
+          "title": "How do I resolve a \"Module not found\" error?",
+          "author": "Vercel",
+          "publisher": "Vercel Knowledge Base",
+          "date": "2026-12-16",
+          "url": "https://vercel.com/kb/guide/how-do-i-resolve-a-module-not-found-error",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "vendor support article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "import works on macOS fails on Linux CI file name case mismatch forceConsistentCasingInFileNames",
+      "trust": {
+        "score": 78,
+        "basis": "Vendor's current support page; a separate publisher from two-step-directory-case-rename."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "git-do-not-modify-ignorecase",
+      "question": "platform-guidelines",
+      "claim": "Git's documentation warns that it relies on core.ignoreCase matching the file system and that changing it may cause unexpected behaviour.",
+      "quote": "Git relies on the proper configuration of this variable for your operating and file system. Modifying this value may result in unexpected behavior.",
+      "citations": [
+        {
+          "title": "git-config documentation: core.ignoreCase (Documentation/config/core.adoc)",
+          "author": "The Git project",
+          "publisher": "git/git repository",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/git/git/master/Documentation/config/core.adoc",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "git core.ignoreCase rename only case case-insensitive filesystem git mv documentation",
+      "trust": {
+        "score": 92,
+        "basis": "The tool owner's own warning."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "wsl-ignorecase-false-warning",
+      "question": "platform-guidelines",
+      "claim": "Microsoft warns that setting core.ignorecase to false on a case-insensitive file system may cause errors, false conflicts or duplicate files.",
+      "quote": "Setting this option to false on a case-insensitive file system may lead to confusing errors, false conflicts, or duplicate files.",
+      "citations": [
+        {
+          "title": "Case Sensitivity (Windows Subsystem for Linux)",
+          "author": "Microsoft",
+          "publisher": "Microsoft Learn",
+          "date": "2026-06-02",
+          "url": "https://learn.microsoft.com/en-us/windows/wsl/case-sensitivity",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Windows and Linux case sensitivity",
+      "trust": {
+        "score": 86,
+        "basis": "Platform owner's current page; agrees with git-do-not-modify-ignorecase."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "vercel-ignorecase-does-not-repair",
+      "question": "known-solutions",
+      "claim": "Vercel says core.ignorecase can be set to false so that Git reports case differences, but that this does not repair a rename Git already missed.",
+      "quote": "To make Git report case differences in this repository, you can run `git config core.ignorecase false`. Changing that setting alone won't fix a rename Git already missed.",
+      "citations": [
+        {
+          "title": "How do I resolve a \"Module not found\" error?",
+          "author": "Vercel",
+          "publisher": "Vercel Knowledge Base",
+          "date": "2026-12-16",
+          "url": "https://vercel.com/kb/guide/how-do-i-resolve-a-module-not-found-error",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "vendor support article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "import works on macOS fails on Linux CI file name case mismatch forceConsistentCasingInFileNames",
+      "trust": {
+        "score": 64,
+        "basis": "Vendor page that offers the setting without the warning Git and Microsoft give (git-do-not-modify-ignorecase, wsl-ignorecase-false-warning)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "pre-commit-check-case-conflict",
+      "question": "known-solutions",
+      "claim": "The pre-commit project's check-case-conflict hook looks for names that would collide on a case-insensitive file system.",
+      "quote": "Check for files with names that would conflict on a case-insensitive filesystem like MacOS HFS+ or Windows FAT.",
+      "citations": [
+        {
+          "title": "pre-commit-hooks",
+          "author": "pre-commit maintainers",
+          "publisher": "pre-commit/pre-commit-hooks repository",
+          "date": "n.d.",
+          "url": "https://github.com/pre-commit/pre-commit-hooks",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "detect files that differ only by case CI check-case-conflict pre-commit hook git clone \"paths have collided\"",
+      "trust": {
+        "score": 86,
+        "basis": "Tool's own documentation; it shows the check exists, not that it is required."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "unicorn-filename-case",
+      "question": "known-solutions",
+      "claim": "eslint-plugin-unicorn's filename-case rule checks the case of file and directory names, with kebab-case as its default and the case, the directories and ignored names configurable.",
+      "quote": "Enforces filenames and directory names of linted files to use a certain case style and lowercase file extension. The default is `kebabCase`.",
+      "citations": [
+        {
+          "title": "eslint-plugin-unicorn: filename-case",
+          "author": "eslint-plugin-unicorn maintainers",
+          "publisher": "sindresorhus/eslint-plugin-unicorn repository",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/sindresorhus/eslint-plugin-unicorn/main/docs/rules/filename-case.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "linter file name convention ls-lint unicorn filename-case SwiftLint file_name RuboCop Naming/FileName default options",
+      "trust": {
+        "score": 64,
+        "basis": "Tool's own documentation; its default is the tool's choice, not evidence that one case is better. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote supports the check on file and directory names and the kebab-case default, but not the configurable parts. Those are in the page's unquoted options: case/cases, checkDirectories, directoryRoots and ignore; lowered 84->64."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "unicorn-tool-required-exceptions",
+      "question": "known-solutions",
+      "claim": "eslint-plugin-unicorn lets a project exempt names from its case rule, noting that some tools require special names.",
+      "quote": "Some tools may require special names for some files.",
+      "citations": [
+        {
+          "title": "eslint-plugin-unicorn: filename-case",
+          "author": "eslint-plugin-unicorn maintainers",
+          "publisher": "sindresorhus/eslint-plugin-unicorn repository",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/sindresorhus/eslint-plugin-unicorn/main/docs/rules/filename-case.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "linter file name convention ls-lint unicorn filename-case SwiftLint file_name RuboCop Naming/FileName default options",
+      "trust": {
+        "score": 58,
+        "basis": "Tool's own documentation of why its ignore option exists. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote supports only the remark about tools needing special names. The exemption is in unquoted text on the same page about the `ignore` option: \"This option lets you ignore those files or directories.\"; lowered 78->58."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "biome-filenaming-convention",
+      "question": "known-solutions",
+      "claim": "Biome's useFilenamingConvention rule is off until enabled, and by default accepts camelCase, kebab-case, snake_case or the name of an export, so it does not hold a repository to one style until configured.",
+      "quote": "By default, the rule ensures that the name is either in camelCase, kebab-case, snake_case, or equal to the name of one export in the file.",
+      "citations": [
+        {
+          "title": "Biome: useFilenamingConvention",
+          "author": "Biome contributors",
+          "publisher": "biomejs.dev",
+          "date": "n.d.",
+          "url": "https://biomejs.dev/linter/rules/use-filenaming-convention/",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "linter file name convention ls-lint unicorn filename-case SwiftLint file_name RuboCop Naming/FileName default options",
+      "trust": {
+        "score": 64,
+        "basis": "Tool's own documentation. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote covers only the accepted names. That the rule is off is stated elsewhere on the page, unquoted: \"This rule isn't recommended, so you need to enable it.\"; lowered 84->64."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "rubocop-filename",
+      "question": "known-solutions",
+      "claim": "RuboCop's Naming/FileName cop, on by default, requires snake_case Ruby file names but skips scripts with a shebang; matching the class inside is a separate option that is off by default.",
+      "quote": "Makes sure that Ruby source files have snake_case names. Ruby scripts (i.e. source files with a shebang in the first line) are ignored.",
+      "citations": [
+        {
+          "title": "RuboCop: Naming cops",
+          "author": "RuboCop maintainers",
+          "publisher": "docs.rubocop.org",
+          "date": "n.d.",
+          "url": "https://docs.rubocop.org/rubocop/latest/cops_naming.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "linter file name convention ls-lint unicorn filename-case SwiftLint file_name RuboCop Naming/FileName default options",
+      "trust": {
+        "score": 66,
+        "basis": "Tool's own documentation, with the default shown in its table. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote covers snake_case and the shebang exception only. The page shows the other two parts outside the quote: \"Enabled by default: Enabled\" and \"ExpectMatchingDefinition (default: false)\". It also ignores .gemspec files, which the claim omits; lowered 86->66."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "swiftlint-file-name-opt-in",
+      "question": "known-solutions",
+      "claim": "SwiftLint's file_name rule checks that a file is named for a type or extension declared in it, and is not enabled by default.",
+      "quote": "File name should match a type or extension declared in the file (if any)",
+      "citations": [
+        {
+          "title": "SwiftLint: File Name",
+          "author": "Realm",
+          "publisher": "SwiftLint rule directory",
+          "date": "n.d.",
+          "url": "https://realm.github.io/SwiftLint/file_name.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "linter file name convention ls-lint unicorn filename-case SwiftLint file_name RuboCop Naming/FileName default options",
+      "trust": {
+        "score": 64,
+        "basis": "Tool's own documentation; the page lists 'Enabled by default: No'. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote covers what the rule checks but not its default. The page's metadata, outside the quote, says \"Enabled by default: No\"; lowered 84->64."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "stylecop-sa1649",
+      "question": "known-solutions",
+      "claim": "StyleCop.Analyzers' SA1649 reports a C# file whose name does not match the first type declared in it.",
+      "quote": "The file name of a C# code file does not match the first type declared in the file.",
+      "citations": [
+        {
+          "title": "SA1649: File name should match first type name",
+          "author": "StyleCop.Analyzers maintainers",
+          "publisher": "DotNetAnalyzers/StyleCopAnalyzers repository",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/DotNetAnalyzers/StyleCopAnalyzers/master/documentation/SA1649.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on C# file name analyzers",
+      "trust": {
+        "score": 80,
+        "basis": "Tool's own documentation; a community analyzer, not Microsoft's rule."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ruff-invalid-module-name",
+      "question": "known-solutions",
+      "claim": "Ruff's N999 rule reports Python module names that are not snake_case or are otherwise invalid.",
+      "quote": "Checks for module names that do not follow the `snake_case` naming convention or are otherwise invalid.",
+      "citations": [
+        {
+          "title": "Ruff: invalid-module-name (N999)",
+          "author": "Astral",
+          "publisher": "docs.astral.sh",
+          "date": "n.d.",
+          "url": "https://docs.astral.sh/ruff/rules/invalid-module-name/",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Python module name linting",
+      "trust": {
+        "score": 84,
+        "basis": "Tool's own documentation; it rests on PEP 8."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "ls-lint-any-language",
+      "question": "known-solutions",
+      "claim": "ls-lint checks file and directory names of any language against named cases or a regular expression the team configures.",
+      "quote": "The `regex` rule provides full flexibility for your configuration and matches your file and directory names by the `^{pattern}$` pattern",
+      "citations": [
+        {
+          "title": "ls-lint: The Rules",
+          "author": "ls-lint maintainers",
+          "publisher": "ls-lint.org",
+          "date": "n.d.",
+          "url": "https://ls-lint.org/2.3/configuration/the-rules.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "tool documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "linter file name convention ls-lint unicorn filename-case SwiftLint file_name RuboCop Naming/FileName default options",
+      "trust": {
+        "score": 60,
+        "basis": "Tool's own documentation; its rules are names and patterns only, with no rule on case collisions listed. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote supports only regex matching of file and directory names. The named cases are in an unquoted table on the page, and nothing I found on the cited page says the tool works for any language, so that part needs another source, such as the ls-lint home page or README (not checked); lowered 80->60."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "rails-zeitwerk-check",
+      "question": "known-solutions",
+      "claim": "Rails ships a task that checks whether a project's file names follow what its loader expects.",
+      "quote": "The task `zeitwerk:check` checks if the project tree follows the expected naming conventions and it is handy for manual checks.",
+      "citations": [
+        {
+          "title": "Autoloading and Reloading Constants",
+          "author": "Ruby on Rails",
+          "publisher": "Rails Guides",
+          "date": "n.d.",
+          "url": "https://guides.rubyonrails.org/autoloading_and_reloading_constants.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on Rails autoloading",
+      "trust": {
+        "score": 86,
+        "basis": "Framework owner's documentation of its own tool."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "dotnet-tools-enforce-conventions",
+      "question": "known-solutions",
+      "claim": "Microsoft says tools can help a team enforce its conventions, and that a CI build can report violations.",
+      "quote": "Tools can help your team enforce your conventions. You can enable code analysis to enforce the rules you prefer.",
+      "citations": [
+        {
+          "title": ".NET Coding Conventions - C#",
+          "author": "Microsoft",
+          "publisher": "Microsoft Learn",
+          "date": "2026-03-30",
+          "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on C# conventions",
+      "trust": {
+        "score": 58,
+        "basis": "Platform owner; offers enforcement ('can'), about conventions in general. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote covers tools and code analysis but not CI. That is in an unquoted sentence later in the same section: \"Then, each CI build notifies developers when they violate any of the rules.\"; lowered 78->58."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "google-docs-lowercase-hyphens",
+      "question": "best-practices",
+      "claim": "Google's documentation guide recommends lowercase names with hyphens, so that files are easier to find and search engines read the words.",
+      "quote": "Use hyphens, not underscores, to separate words—for example, `query-data.html`. Search engines interpret hyphens in file and directory names as spaces between words.",
+      "citations": [
+        {
+          "title": "Filenames and file types (Google developer documentation style guide)",
+          "author": "Google",
+          "publisher": "Google for Developers",
+          "date": "n.d.",
+          "url": "https://developers.google.com/style/filenames",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "file naming conventions source files directories case-insensitive file system style guide lowercase underscores hyphens",
+      "trust": {
+        "score": 50,
+        "basis": "One company's guide for documentation pages; its reason is web search, which does not carry over to source files. The page also calls case variants distinct files on macOS, which Apple's default contradicts (apfs-case-insensitive-default). Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote covers hyphens and the search-engine reason only. Lowercase and easier finding come from the unquoted sentence before it: \"Make file and directory names lowercase ... to make file searches easier and search results more useful.\"; lowered 70->50."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "google-docs-lowercase-names",
+      "question": "best-practices",
+      "claim": "Google's documentation guide recommends lowercase file and directory names, with exceptions for consistency.",
+      "quote": "Make file and directory names lowercase, with the occasional exception for consistency, to make file searches easier and search results more useful.",
+      "citations": [
+        {
+          "title": "Filenames and file types (Google developer documentation style guide)",
+          "author": "Google",
+          "publisher": "Google for Developers",
+          "date": "n.d.",
+          "url": "https://developers.google.com/style/filenames",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "file naming conventions source files directories case-insensitive file system style guide lowercase underscores hyphens",
+      "trust": {
+        "score": 76,
+        "basis": "Published guide; WordPress and Google's C++ guide also ask for lowercase (wordpress-lowercase-names, cpp-follow-project-file-convention)."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "wordpress-lowercase-names",
+      "question": "best-practices",
+      "claim": "WordPress's documentation guide recommends lowercase file, folder and directory names, separated by hyphens.",
+      "quote": "Use lowercase file, folder, and directory names. In general, separate words in filenames with hyphens, not underscores.",
+      "citations": [
+        {
+          "title": "Filenames, file formats, and types (Documentation Style Guide)",
+          "author": "WordPress Documentation Team",
+          "publisher": "WordPress.org",
+          "date": "n.d.",
+          "url": "https://make.wordpress.org/docs/style-guide/formatting/filenames/",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "file naming conventions source files directories case-insensitive file system style guide lowercase underscores hyphens",
+      "trust": {
+        "score": 74,
+        "basis": "Separate publisher; scoped to documentation files."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "google-ts-files-snake-case",
+      "question": "best-practices",
+      "claim": "Google's TypeScript guide uses snake_case file names, where Angular, also from Google, uses hyphens.",
+      "quote": "Module namespace imports are `lowerCamelCase` while files are `snake_case`",
+      "citations": [
+        {
+          "title": "Google TypeScript Style Guide",
+          "author": "Google",
+          "publisher": "Google",
+          "date": "n.d.",
+          "url": "https://google.github.io/styleguide/tsguide.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "no search: direct fetch of the owner's own page on TypeScript file names",
+      "trust": {
+        "score": 54,
+        "basis": "Published guide; with angular-hyphenated-file-names it shows that guides for one language differ on the separator. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote supports only snake_case files in Google's TypeScript guide. The cited page says nothing about Angular file names, so the comparison is unsupported; angular.dev/style-guide, cited by another claim, would be the source for that half; lowered 74->54."
+      },
+      "independence": "single"
+    }
+  ],
+  "verdicts": [
+    {
+      "rule": "must-use-names-tools-require",
+      "verdict": "new",
+      "claims": [
+        "rails-file-names-must-match-constants",
+        "powershell-module-directory-must-match",
+        "nextjs-page-and-route-files",
+        "go-file-name-suffix-is-a-constraint",
+        "rust-module-file-mirrors-path",
+        "java-host-may-enforce-file-name",
+        "unicorn-tool-required-exceptions"
+      ]
+    },
+    {
+      "rule": "should-follow-language-file-conventions",
+      "verdict": "new",
+      "claims": [
+        "pep8-module-names",
+        "project-guide-beats-pep8",
+        "kotlin-single-class-file-name",
+        "android-kotlin-file-name",
+        "ruby-snake-case-files",
+        "angular-hyphenated-file-names",
+        "google-swift-file-names",
+        "dotnet-conventions-are-adaptable"
+      ]
+    },
+    {
+      "rule": "should-name-files-for-their-contents",
+      "verdict": "new",
+      "claims": [
+        "kotlin-name-describes-file",
+        "angular-name-describes-contents",
+        "cpp-specific-file-names"
+      ]
+    },
+    {
+      "rule": "should-keep-one-file-name-style",
+      "verdict": "new",
+      "claims": [
+        "pep8-project-consistency",
+        "cpp-follow-project-file-convention",
+        "js-follow-project-file-convention",
+        "reviewer-style-matches-codebase",
+        "angular-consistency-over-guide"
+      ]
+    },
+    {
+      "rule": "should-match-existing-names-for-new-files",
+      "verdict": "new",
+      "claims": [
+        "google-docs-match-existing-directory",
+        "wordpress-match-existing-names",
+        "cpp-follow-project-file-convention",
+        "js-follow-project-file-convention",
+        "google-js-new-files-use-guide"
+      ]
+    },
+    {
+      "rule": "should-not-differ-only-by-case",
+      "verdict": "new",
+      "claims": [
+        "windows-do-not-assume-case-sensitivity",
+        "azure-avoid-case-conflicts",
+        "case-only-second-file-overwrites",
+        "git-clone-loses-colliding-file",
+        "apfs-case-insensitive-default",
+        "linux-case-sensitive-by-default",
+        "ext4-casefold-per-directory",
+        "go-modules-forbid-case-collisions",
+        "atlassian-rename-colliding-path",
+        "hanselman-linux-only-build-failure"
+      ]
+    },
+    {
+      "rule": "should-match-case-in-references",
+      "verdict": "new",
+      "claims": [
+        "typescript-consistent-import-casing",
+        "vercel-import-case-fails-on-linux",
+        "python-import-is-case-sensitive",
+        "eslint-import-case-check"
+      ]
+    },
+    {
+      "rule": "should-make-case-only-renames-through-git",
+      "verdict": "new",
+      "claims": [
+        "git-ignorecase-remembers-old-name",
+        "git-mv-records-case-rename",
+        "two-step-directory-case-rename",
+        "vercel-temporary-name-rename"
+      ]
+    },
+    {
+      "rule": "should-not-change-core-ignorecase",
+      "verdict": "new",
+      "claims": [
+        "git-do-not-modify-ignorecase",
+        "wsl-ignorecase-false-warning",
+        "vercel-ignorecase-does-not-repair"
+      ]
+    },
+    {
+      "rule": "should-check-case-conflicts-automatically",
+      "verdict": "new",
+      "claims": [
+        "azure-avoid-case-conflicts",
+        "pre-commit-check-case-conflict",
+        "git-clone-loses-colliding-file",
+        "typescript-consistent-import-casing",
+        "eslint-import-case-check"
+      ]
+    },
+    {
+      "rule": "may-lint-file-names",
+      "verdict": "new",
+      "claims": [
+        "dotnet-tools-enforce-conventions",
+        "unicorn-filename-case",
+        "biome-filenaming-convention",
+        "rubocop-filename",
+        "swiftlint-file-name-opt-in",
+        "stylecop-sa1649",
+        "ruff-invalid-module-name",
+        "ls-lint-any-language",
+        "rails-zeitwerk-check"
+      ]
+    },
+    {
+      "rule": "should-choose-a-file-name-style",
+      "verdict": "slot",
+      "slot": "file-name-style",
+      "claims": [
+        "cpp-follow-project-file-convention",
+        "js-follow-project-file-convention",
+        "google-docs-lowercase-hyphens",
+        "google-docs-lowercase-names",
+        "wordpress-lowercase-names",
+        "google-ts-files-snake-case",
+        "angular-hyphenated-file-names",
+        "unicorn-filename-case",
+        "biome-filenaming-convention"
+      ]
+    }
+  ]
+}

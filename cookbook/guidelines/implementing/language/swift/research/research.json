@@ -1,0 +1,2383 @@
+{
+  "topic": "swift",
+  "artifact": "cookbook/guidelines/implementing/language/swift",
+  "scope": "The language rules that apply to all Swift code (value types, optionals, errors, access levels), where a type's conformance to a protocol is declared, how many main types a file holds and what the file is then named. Out of scope: what Sendable and isolation require, test suites per file, identifier naming, and the choice of UI framework beyond a verdict on the listed rule.",
+  "base_commit": "460cd17e17189a2fd55e1ce65f876d3c811764f7",
+  "research_type": "Technology / software (Technical MEDIUM bar); a claim that a layout reduces defects or reading time takes the Scientific / empirical bar",
+  "questions": [
+    {
+      "id": "best-practices",
+      "text": "Best practices: what is current best practice for this topic?"
+    },
+    {
+      "id": "known-solutions",
+      "text": "Known solutions: what solutions, patterns, libraries and tools already exist, and how do they compare?"
+    },
+    {
+      "id": "platform-guidelines",
+      "text": "Platform guidelines: what do the platform owners' own guidelines say, for each platform the topic touches (Apple, Android, Windows, web, the databases and runtimes concerned)?"
+    },
+    {
+      "id": "experts-view",
+      "text": "The expert's view: if we hired an expert consultant in this topic, what would they tell us: what to do, what to avoid, and what people usually get wrong?"
+    }
+  ],
+  "methodology": {
+    "method": "guidelines/researching/process/research-methodology-and-sources: classify the domain, go to the language's owner first (The Swift Programming Language, accepted Swift Evolution proposals, the compiler's own diagnostics, Apple's documentation), then published style guides and linter documentation, then practitioners; record provenance as each claim is written.",
+    "search_strategy": "WebSearch for style guides, linter rules, typed throws, conformance in extensions, extension misuse, try? misuse, force unwrapping, SwiftUI versus UIKit, and empirical work on types per file; OpenAlex for \"one class per file\", \"classes per file\" and Swift optionals. Cited pages were read as raw text: Markdown and source from GitHub, Apple's documentation JSON, and page HTML retrieved with curl, because WebFetch returns a model's summary and not the page's words. WebFetch was used as well for the forum threads, the MSR paper page, the Mozilla wiki, and the Castor and Hudson articles, and their quotes were then taken from the raw text.",
+    "inclusion": "The language owner's documentation, proposals and compiler source; Apple's documentation; style guides published by an organization (Google, Airbnb, LinkedIn, Kodeco, Mozilla, swift-protobuf); documentation of SwiftLint and swift-format; named practitioners for the expert's view.",
+    "exclusion": "Search-result summaries, personal forks of style guides, vendor blog posts asserting one class per file without evidence, and pages that could not be fetched (Apple's technologyoverviews/swiftui page returned 404 to WebFetch).",
+    "scoring": "guidelines/researching/evidence/verification-and-trust-scoring: Authority 30 + Independent corroboration 25 + Accuracy 20 + Currency 10 + Transparency 15, capped by the domain bar. The Swift project and Apple are counted as one publisher, never as two independent ones."
+  },
+  "agents": [
+    "grow-cookbook research agent"
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/TheBasics.md",
+    "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/ClassesAndStructures.md",
+    "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/ControlFlow.md",
+    "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/ErrorHandling.md",
+    "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/AccessControl.md",
+    "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/Extensions.md",
+    "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/Protocols.md",
+    "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/ReferenceManual/Declarations.md",
+    "https://raw.githubusercontent.com/swiftlang/swift/main/include/swift/AST/DiagnosticsSema.def",
+    "https://raw.githubusercontent.com/swiftlang/swift/main/docs/OptimizationTips.rst",
+    "https://raw.githubusercontent.com/swiftlang/swift-evolution/main/proposals/0169-improve-interaction-between-private-declarations-and-extensions.md",
+    "https://raw.githubusercontent.com/swiftlang/swift-evolution/main/proposals/0185-synthesize-equatable-hashable.md",
+    "https://raw.githubusercontent.com/swiftlang/swift-evolution/main/proposals/0302-concurrent-value-and-concurrent-closures.md",
+    "https://raw.githubusercontent.com/swiftlang/swift-evolution/main/proposals/0364-retroactive-conformance-warning.md",
+    "https://raw.githubusercontent.com/swiftlang/swift-evolution/main/proposals/0386-package-access-modifier.md",
+    "https://raw.githubusercontent.com/swiftlang/swift-evolution/main/proposals/0413-typed-throws.md",
+    "https://raw.githubusercontent.com/swiftlang/swift-migration-guide/main/Guide.docc/DataRaceSafety.md",
+    "https://www.swift.org/contributing/",
+    "https://developer.apple.com/documentation/swift/choosing-between-structures-and-classes",
+    "https://developer.apple.com/documentation/swift/adopting-common-protocols",
+    "https://developer.apple.com/documentation/swift/sendable",
+    "https://developer.apple.com/documentation/swift/error",
+    "https://developer.apple.com/documentation/swift/preconditionfailure(_:file:line:)",
+    "https://developer.apple.com/documentation/xcode/addressing-crashes-from-swift-runtime-errors",
+    "https://developer.apple.com/documentation/technologyoverviews/apps",
+    "https://raw.githubusercontent.com/google/swift/gh-pages/index.md",
+    "https://raw.githubusercontent.com/airbnb/swift/master/README.md",
+    "https://raw.githubusercontent.com/kodecocodes/swift-style-guide/main/README.markdown",
+    "https://raw.githubusercontent.com/linkedin/swift-style-guide/master/README.md",
+    "https://raw.githubusercontent.com/apple/swift-protobuf/main/Documentation/STYLE_GUIDELINES.md",
+    "https://github.com/mozilla-mobile/firefox-ios/wiki/When-To-Use-Extensions",
+    "https://raw.githubusercontent.com/realm/SwiftLint/main/README.md",
+    "https://realm.github.io/SwiftLint/force_cast.html",
+    "https://realm.github.io/SwiftLint/force_try.html",
+    "https://realm.github.io/SwiftLint/force_unwrapping.html",
+    "https://realm.github.io/SwiftLint/implicitly_unwrapped_optional.html",
+    "https://realm.github.io/SwiftLint/private_outlet.html",
+    "https://realm.github.io/SwiftLint/one_declaration_per_file.html",
+    "https://realm.github.io/SwiftLint/file_name.html",
+    "https://realm.github.io/SwiftLint/no_grouping_extension.html",
+    "https://raw.githubusercontent.com/swiftlang/swift-format/main/Documentation/RuleDocumentation.md",
+    "https://raw.githubusercontent.com/swiftlang/swift-format/main/Sources/SwiftFormat/Core/RuleRegistry+Generated.swift",
+    "https://forums.swift.org/t/one-type-per-file-helpful-or-harmful/70524",
+    "https://2018.msrconf.org/details/msr-2018-papers/23/How-Swift-Developers-Handle-Errors",
+    "https://fernandocastor.github.io/general/2016/05/19/usage-of-swift-error-handling.html",
+    "https://www.hackingwithswift.com/books/understanding-swift/when-should-you-use-optional-try",
+    "https://www.hackingwithswift.com/books/understanding-swift/when-should-you-force-unwrap-optionals-in-swift"
+  ],
+  "dates": {
+    "started": "2026-12-30",
+    "completed": "2026-12-30"
+  },
+  "summary": "The language owner and the published style guides support 18 of the 25 rules at their stated strength. Two MUST rules only restate compile errors (exhaustive do/catch, no more-restricted type in a declaration). Four MUST rules hold in part or at a lower strength: sentinel values, force unwrapping and implicitly unwrapped optionals are SHOULD-level, and the public-interface rule is a MUST only for marking what is public. The throws rule is too broad: try is enforced, but a function that can fail may return an optional. The rule keeping injected values private holds only for outlets. Apple recommends SwiftUI, against the UI-framework rule. On layout, guides and SwiftLint's opt-in rules support one main type per file as a general habit with named exceptions; no measured evidence was found. Sources truly split on declaring a type's own conformance in an extension: Kodeco and LinkedIn lean to it, Mozilla and one opt-in SwiftLint rule are against it. The language itself fixes when an extension cannot be used: stored properties, required and designated initializers, synthesis or checked Sendable from another file, private members from another file, and @objc members on generic classes.",
+  "open_questions": [
+    "Should a type's own conformance to a protocol be declared in an extension of its own, or on the type's declaration with MARK comments?"
+  ],
+  "limitations": [
+    "No measured evidence was found, for Swift or any other language, that one type per file changes defects or reading time. The searches were a small number of web and OpenAlex queries, not a systematic review.",
+    "No source was found for documenting the injection point of an implicitly unwrapped property; Google asks for a comment on a force unwrap, which is a different practice.",
+    "Compiler behaviour is quoted from the diagnostic text on the main branch of the Swift repository. No code was compiled to confirm each message in a given release.",
+    "The Swift project's documentation and Apple's documentation are one publisher here, so a claim resting on both is marked single.",
+    "swift-protobuf's guidelines may share authors with Google's Swift guide, so their agreement on file layout is weaker corroboration than two unrelated guides.",
+    "Forum posts and practitioner articles are opinion. The Mozilla wiki page's last edit found was dated 2023-04-10.",
+    "The style guides, linter pages and Markdown sources carry no publication date, so they are cited as n.d. as read on 2026-12-30.",
+    "Android, Windows and the web have no bearing on this topic beyond Swift's own support for them, and were not researched."
+  ],
+  "license": "MIT (this document); quoted text remains under each source's own licence",
+  "claims": [
+    {
+      "id": "apple-structures-by-default",
+      "question": "platform-guidelines",
+      "claim": "Apple recommends structures by default because local changes to a value stay local.",
+      "quote": "Use structures by default. | Because structures are value types—unlike classes—local changes to a structure aren’t visible to the rest of your app unless you intentionally communicate those changes as part of the flow of your app.",
+      "citations": [
+        {
+          "title": "Choosing Between Structures and Classes",
+          "author": "Apple Inc.",
+          "publisher": "Apple Developer Documentation",
+          "date": "n.d.",
+          "url": "https://developer.apple.com/documentation/swift/choosing-between-structures-and-classes",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Apple choosing between structures and classes",
+      "trust": {
+        "score": 90,
+        "basis": "Platform owner's current documentation, stated directly as a recommendation; one publisher."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "value-types-preferred",
+      "question": "best-practices",
+      "claim": "The language guide and Kodeco both steer code to structures unless a class is needed for identity or lifecycle.",
+      "quote": "As a general guideline, prefer structures because they're easier to reason about, and use classes when they're appropriate or necessary. | Use structs for things that do not have an identity. | Use classes for things that do have an identity or a specific life cycle.",
+      "citations": [
+        {
+          "title": "The Swift Programming Language: Structures and Classes",
+          "author": "Apple Inc. and the Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/ClassesAndStructures.md",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "The Official Kodeco Swift Style Guide",
+          "author": "Kodeco",
+          "publisher": "Kodeco",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/kodecocodes/swift-style-guide/main/README.markdown",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs; published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift language guide structures classes general guideline; Kodeco Swift style guide",
+      "trust": {
+        "score": 90,
+        "basis": "The language owner's guide, corroborated by an unrelated publisher's style guide; both recommend and neither requires."
+      },
+      "independence": "multi-independent"
+    },
+    {
+      "id": "apple-classes-for-identity-and-objc",
+      "question": "platform-guidelines",
+      "claim": "Apple reserves classes for Objective-C interoperability, including frameworks you must subclass, and for controlling identity.",
+      "quote": "Use classes when you need Objective-C interoperability. | Use classes when you need to control the identity of the data you’re modeling. | many Objective-C frameworks expose classes that you are expected to subclass. | Common use cases are file handles, network connections, and shared hardware intermediaries like CBCentralManager.",
+      "citations": [
+        {
+          "title": "Choosing Between Structures and Classes",
+          "author": "Apple Inc.",
+          "publisher": "Apple Developer Documentation",
+          "date": "n.d.",
+          "url": "https://developer.apple.com/documentation/swift/choosing-between-structures-and-classes",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Apple choosing between structures and classes",
+      "trust": {
+        "score": 90,
+        "basis": "Platform owner's own article; it names every case the rule names."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "apple-protocols-share-behavior",
+      "question": "platform-guidelines",
+      "claim": "Apple recommends modelling shared behavior with protocols and structures before class inheritance.",
+      "quote": "Use structures along with protocols to adopt behavior by sharing implementations. | If you’re building an inheritance relationship from scratch, prefer protocol inheritance.",
+      "citations": [
+        {
+          "title": "Choosing Between Structures and Classes",
+          "author": "Apple Inc.",
+          "publisher": "Apple Developer Documentation",
+          "date": "n.d.",
+          "url": "https://developer.apple.com/documentation/swift/choosing-between-structures-and-classes",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Apple choosing between structures and classes",
+      "trust": {
+        "score": 88,
+        "basis": "Platform owner's recommendation in its own words; one publisher."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "let-unless-value-changes",
+      "question": "best-practices",
+      "claim": "A stored value that will not change should be declared with let.",
+      "quote": "If a stored value in your code won't change, always declare it as a constant with the `let` keyword. Use variables only for storing values that change. | Always use `let` instead of `var` if the value of the variable will not change. | Prefer `let` to `var` whenever possible.",
+      "citations": [
+        {
+          "title": "The Swift Programming Language: The Basics",
+          "author": "Apple Inc. and the Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/TheBasics.md",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "The Official Kodeco Swift Style Guide",
+          "author": "Kodeco",
+          "publisher": "Kodeco",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/kodecocodes/swift-style-guide/main/README.markdown",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "LinkedIn's Official Swift Style Guide",
+          "author": "LinkedIn",
+          "publisher": "LinkedIn",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/linkedin/swift-style-guide/master/README.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs; published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift let constant won't change; Kodeco and LinkedIn Swift style guides",
+      "trust": {
+        "score": 93,
+        "basis": "Language owner and two unrelated style guides agree; the compiler also warns about a local var never mutated."
+      },
+      "independence": "multi-independent"
+    },
+    {
+      "id": "final-by-default",
+      "question": "known-solutions",
+      "claim": "Airbnb makes classes final by default and uses open, or another explicit signal, for a class meant to be subclassed.",
+      "quote": "**Default classes to `final`.** | Most classes are never overridden, and composition is generally preferred over inheritance.",
+      "citations": [
+        {
+          "title": "Airbnb Swift Style Guide",
+          "author": "Airbnb",
+          "publisher": "Airbnb",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/airbnb/swift/master/README.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Airbnb Swift style guide final classes by default",
+      "trust": {
+        "score": 66,
+        "basis": "One maintained industry guide; the guides are not unanimous, since Kodeco calls final optional in tutorials."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "final-when-override-not-intended",
+      "question": "best-practices",
+      "claim": "The Swift project and LinkedIn advise final where a declaration is not meant to be overridden, with care in libraries.",
+      "quote": "Advice: Use 'final' when you know the declaration does not need to be overridden | When writing methods, keep in mind whether the method is intended to be overridden or not. If not, mark it as `final`",
+      "citations": [
+        {
+          "title": "Writing High-Performance Swift Code",
+          "author": "Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift/main/docs/OptimizationTips.rst",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "LinkedIn's Official Swift Style Guide",
+          "author": "LinkedIn",
+          "publisher": "LinkedIn",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/linkedin/swift-style-guide/master/README.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs; published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift optimization tips final dynamic dispatch; LinkedIn Swift style guide",
+      "trust": {
+        "score": 80,
+        "basis": "Two independent publishers; the Swift document gives it as performance advice and LinkedIn speaks of methods."
+      },
+      "independence": "multi-independent"
+    },
+    {
+      "id": "optional-models-absence",
+      "question": "platform-guidelines",
+      "claim": "The language guide directs code to an optional type when a value can be absent.",
+      "quote": "If a constant or variable in your code needs to work with the absence of a value under certain conditions, declare it as an optional value of the appropriate type.",
+      "citations": [
+        {
+          "title": "The Swift Programming Language: The Basics",
+          "author": "Apple Inc. and the Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/TheBasics.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift language guide optionals absence of a value",
+      "trust": {
+        "score": 88,
+        "basis": "Language owner's guide; it is guidance on nil, which the compiler enforces, and does not mention or forbid sentinels."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "google-avoids-sentinels",
+      "question": "known-solutions",
+      "claim": "Google's guide avoids sentinel values because the type system cannot tell them from valid results.",
+      "quote": "Sentinel values are avoided when designing algorithms | Sentinel values can easily and accidentally propagate through other layers of logic because the type system cannot distinguish between them and valid outcomes.",
+      "citations": [
+        {
+          "title": "Swift Style Guide",
+          "author": "Google",
+          "publisher": "Google",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/google/swift/gh-pages/index.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Google Swift style guide optional types sentinel values",
+      "trust": {
+        "score": 72,
+        "basis": "One respected guide that says avoided, not forbidden; consistent with the language guide's advice."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "unwrap-with-binding-or-chaining",
+      "question": "best-practices",
+      "claim": "Apple and Kodeco both direct code to optional binding or chaining when it handles a possible nil.",
+      "quote": "Instead of the force unwrap, gracefully handle the nil value where it first appears in your code by using optional binding | When accessing an optional value, use optional chaining if the value is only accessed once or if there are many optionals in the chain | Use optional binding when it's more convenient to unwrap once and perform multiple operations",
+      "citations": [
+        {
+          "title": "Addressing crashes from Swift runtime errors",
+          "author": "Apple Inc.",
+          "publisher": "Apple Developer Documentation",
+          "date": "n.d.",
+          "url": "https://developer.apple.com/documentation/xcode/addressing-crashes-from-swift-runtime-errors",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "The Official Kodeco Swift Style Guide",
+          "author": "Kodeco",
+          "publisher": "Kodeco",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/kodecocodes/swift-style-guide/main/README.markdown",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs; published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Apple addressing crashes from Swift runtime errors; Kodeco Swift style guide optionals",
+      "trust": {
+        "score": 88,
+        "basis": "Platform owner and an unrelated style guide agree."
+      },
+      "independence": "multi-independent"
+    },
+    {
+      "id": "guard-for-early-exit",
+      "question": "best-practices",
+      "claim": "Guides recommend guard for early exit because it keeps the main path unindented.",
+      "quote": "Using a `guard` statement for requirements improves the readability of your code, compared to doing the same check with an `if` statement. | `guard` statements improve readability by eliminating extra levels of nesting | When validating preconditions at the start of a scope, prefer using `guard` statements over `if` statements.",
+      "citations": [
+        {
+          "title": "The Swift Programming Language: Control Flow",
+          "author": "Apple Inc. and the Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/ControlFlow.md",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "Swift Style Guide",
+          "author": "Google",
+          "publisher": "Google",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/google/swift/gh-pages/index.md",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "Airbnb Swift Style Guide",
+          "author": "Airbnb",
+          "publisher": "Airbnb",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/airbnb/swift/master/README.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs; published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift guard early exit readability; Google and Airbnb Swift style guides",
+      "trust": {
+        "score": 91,
+        "basis": "Language owner and two unrelated guides agree; the readability gain is their judgement, not a measurement."
+      },
+      "independence": "multi-independent"
+    },
+    {
+      "id": "force-unwrap-for-unrecoverable-failure",
+      "question": "platform-guidelines",
+      "claim": "The language guide gives force unwrapping a legitimate use: a nil that means a programmer error or corrupted state.",
+      "quote": "When `nil` represents an unrecoverable failure, such as a programmer error or corrupted state, you can access the underlying value of the optional by adding an exclamation mark (`!`) to the end of the optional's name. | The `!` is, effectively, a shorter spelling of [`fatalError(_:file:line:)`][].",
+      "citations": [
+        {
+          "title": "The Swift Programming Language: The Basics",
+          "author": "Apple Inc. and the Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/TheBasics.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift language guide force unwrapping programmer error",
+      "trust": {
+        "score": 91,
+        "basis": "Language owner describing its own feature; directly on point."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "force-unwrap-discouraged-not-banned",
+      "question": "known-solutions",
+      "claim": "Google and swift-format strongly discourage force unwrapping and ask for a comment, while forbidding try! with exceptions; neither bans every force unwrap.",
+      "quote": "Force-unwrapping and force-casting are often code smells and are strongly discouraged. | a comment should be present that describes the invariant that ensures that the operation is safe | Force-unwraps are strongly discouraged and must be documented. | Force-try (`try!`) is forbidden.",
+      "citations": [
+        {
+          "title": "Swift Style Guide",
+          "author": "Google",
+          "publisher": "Google",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/google/swift/gh-pages/index.md",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "swift-format Lint and Format Rules",
+          "author": "Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-format/main/Documentation/RuleDocumentation.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide; official tool docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Google Swift style guide force unwrapping; swift-format NeverForceUnwrap NeverUseForceTry",
+      "trust": {
+        "score": 58,
+        "basis": "Two publishers with near-identical wording, so the tool rule likely derives from the guide and corroboration is discounted. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): Each source holds its own two parts, but the only try! text quoted is swift-format's flat \"is forbidden\", with no exceptions and nothing from Google. The pages do support the claim: Google says \"In general, with exceptions noted below, force-`try!` is forbidden\", and swift-format exempts test code, so quoting those lines would fix it. Google also waives the comment when safety is extremely clear from the surrounding code, and in tests; lowered 78->58."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "linkedin-bans-force-operators",
+      "question": "known-solutions",
+      "claim": "LinkedIn's guide is the strict outlier: it rules out force unwraps, as! and try!, and allows implicitly unwrapped optionals only for outlets.",
+      "quote": "The only time you should be using implicitly unwrapped optionals is with `@IBOutlet`s. | Similarly, don't use force unwraps. | Don't use `as!` or `try!`.",
+      "citations": [
+        {
+          "title": "LinkedIn's Official Swift Style Guide",
+          "author": "LinkedIn",
+          "publisher": "LinkedIn",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/linkedin/swift-style-guide/master/README.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "LinkedIn Swift style guide optionals force unwrap",
+      "trust": {
+        "score": 40,
+        "basis": "One company's guide, stricter than the language owner and Google. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): Rules 3.5.1 and 3.5.2 fully support the bans and the outlet-only exception. \"The strict outlier\" compares LinkedIn with other guides, which this single source cannot show; dropping those words would make the claim supported; lowered 60->40."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "unrecoverable-prefer-precondition",
+      "question": "known-solutions",
+      "claim": "For an unrecoverable condition Airbnb prefers precondition or fatalError, and fatalError when the message is dynamic, because a precondition's message is not in the crash report.",
+      "quote": "If the unexpected condition is not recoverable, prefer a `precondition` method or `fatalError()`. | Only prefer `fatalError` over a `precondition` method when the failure message is dynamic, since a `precondition` method won't report the message in the crash report.",
+      "citations": [
+        {
+          "title": "Airbnb Swift Style Guide",
+          "author": "Airbnb",
+          "publisher": "Airbnb",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/airbnb/swift/master/README.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Airbnb Swift style guide precondition fatalError assert",
+      "trust": {
+        "score": 68,
+        "basis": "One guide; Apple's documentation of preconditionFailure agrees that the message prints only in playground and -Onone builds."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "precondition-message-debug-only",
+      "question": "platform-guidelines",
+      "claim": "preconditionFailure prints its message only in playgrounds and -Onone builds, stops a -O build, and is assumed unreachable under -Ounchecked.",
+      "quote": "In playgrounds and -Onone builds (the default for Xcode’s Debug configuration), stops program execution in a debuggable state after printing message. | In -O builds (the default for Xcode’s Release configuration), stops program execution. | In -Ounchecked builds, the optimizer may assume that this function is never called.",
+      "citations": [
+        {
+          "title": "preconditionFailure(_:file:line:)",
+          "author": "Apple Inc.",
+          "publisher": "Apple Developer Documentation",
+          "date": "n.d.",
+          "url": "https://developer.apple.com/documentation/swift/preconditionfailure(_:file:line:)",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Apple preconditionFailure documentation build flags",
+      "trust": {
+        "score": 92,
+        "basis": "API owner's reference documentation of its own function."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "expert-force-unwrap-only-when-certain",
+      "question": "experts-view",
+      "claim": "Paul Hudson advises reserving force unwraps for code that is guaranteed safe, not merely very likely safe.",
+      "quote": "if you’re only 99% certain that a force unwrap is safe, you shouldn’t use it. | force unwraps should be reserved for times when your code is absolutely guaranteed to be safe",
+      "citations": [
+        {
+          "title": "When should you force unwrap optionals in Swift?",
+          "author": "Paul Hudson",
+          "publisher": "Hacking with Swift",
+          "date": "n.d.",
+          "url": "https://www.hackingwithswift.com/books/understanding-swift/when-should-you-force-unwrap-optionals-in-swift",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "expert practitioner article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "force unwrap Swift expert advice when acceptable",
+      "trust": {
+        "score": 60,
+        "basis": "Opinion of one well-known practitioner; agrees with the language guide's programmer-error case."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "iuo-avoid-with-lifecycle-exceptions",
+      "question": "known-solutions",
+      "claim": "Google and Airbnb say to avoid implicitly unwrapped optionals where possible, and Google allows them for values initialized during a UI lifecycle.",
+      "quote": "Implicitly unwrapped optionals are inherently unsafe and should be avoided whenever possible in favor of non-optional declarations or regular `Optional` types. | User-interface objects whose lifetimes are based on the UI lifecycle instead of being strictly based on the lifetime of the owning object are allowed to use implicitly unwrapped optionals. | Prefer initializing properties at `init` time whenever possible, rather than using implicitly unwrapped optionals.",
+      "citations": [
+        {
+          "title": "Swift Style Guide",
+          "author": "Google",
+          "publisher": "Google",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/google/swift/gh-pages/index.md",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "Airbnb Swift Style Guide",
+          "author": "Airbnb",
+          "publisher": "Airbnb",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/airbnb/swift/master/README.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Google and Airbnb Swift style guides implicitly unwrapped optionals",
+      "trust": {
+        "score": 84,
+        "basis": "Two independent guides agree on avoiding them where possible and neither bans them."
+      },
+      "independence": "multi-independent"
+    },
+    {
+      "id": "iuo-used-in-class-initialization",
+      "question": "platform-guidelines",
+      "claim": "The language guide names class initialization as the main use of implicitly unwrapped optionals and forbids them only where the value may become nil later.",
+      "quote": "The primary use of implicitly unwrapped optionals in Swift is during class initialization | Don't use an implicitly unwrapped optional when there's a possibility of a variable becoming `nil` at a later point.",
+      "citations": [
+        {
+          "title": "The Swift Programming Language: The Basics",
+          "author": "Apple Inc. and the Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/TheBasics.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift language guide implicitly unwrapped optionals",
+      "trust": {
+        "score": 90,
+        "basis": "Language owner on its own feature; gives a legitimate use beyond outlets."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "outlets-private-opt-in",
+      "question": "known-solutions",
+      "claim": "SwiftLint has an off-by-default rule that outlets should be private.",
+      "quote": "IBOutlets should be private to avoid leaking UIKit to higher layers | Enabled by default: No",
+      "citations": [
+        {
+          "title": "Private Outlets (private_outlet)",
+          "author": "JP Simard and SwiftLint contributors",
+          "publisher": "SwiftLint",
+          "date": "n.d.",
+          "url": "https://realm.github.io/SwiftLint/private_outlet.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "linter rule documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "SwiftLint private_outlet rule",
+      "trust": {
+        "score": 68,
+        "basis": "Tool's own documentation of its rule; the rule covers outlets only and is not on by default."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "injected-iuo-set-by-other-object",
+      "question": "known-solutions",
+      "claim": "Google's allowed cases include a property set from outside by a calling view controller, which cannot be private.",
+      "quote": "properties that are initialized externally like in the `prepareForSegue` implementation of a calling view controller",
+      "citations": [
+        {
+          "title": "Swift Style Guide",
+          "author": "Google",
+          "publisher": "Google",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/google/swift/gh-pages/index.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Google Swift style guide implicitly unwrapped optionals prepareForSegue",
+      "trust": {
+        "score": 54,
+        "basis": "The guide allows the case; that such a property cannot be private follows from the language's access rules and is this research's inference. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote supports the allowed case of a property initialized externally by a calling view controller. \"Which cannot be private\" is the researcher's inference; Google's passage says nothing about access level; lowered 74->54."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "try-and-handling-enforced",
+      "question": "platform-guidelines",
+      "claim": "The compiler rejects a throwing call not marked try, and only a throwing function may let an error propagate.",
+      "quote": "\"call can throw but is not marked with 'try'\" | Only throwing functions can propagate errors. Any errors thrown inside a nonthrowing function must be handled inside the function.",
+      "citations": [
+        {
+          "title": "DiagnosticsSema.def",
+          "author": "Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift/main/include/swift/AST/DiagnosticsSema.def",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "The Swift Programming Language: Error Handling",
+          "author": "Apple Inc. and the Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/ErrorHandling.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "compiler source; official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift compiler diagnostic call can throw but is not marked with try",
+      "trust": {
+        "score": 94,
+        "basis": "The compiler's own error text and the language guide; one publisher, but authoritative for the language."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "optional-for-single-obvious-failure",
+      "question": "best-practices",
+      "claim": "Google and LinkedIn allow a function that can fail to return an optional instead of throwing, when the failure is single and obvious or nil is the natural meaning.",
+      "quote": "`Optional` is also used for error scenarios when there is a single, obvious failure state | There are some exceptions in which it does make sense to use an optional as opposed to error handling.",
+      "citations": [
+        {
+          "title": "Swift Style Guide",
+          "author": "Google",
+          "publisher": "Google",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/google/swift/gh-pages/index.md",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "LinkedIn's Official Swift Style Guide",
+          "author": "LinkedIn",
+          "publisher": "LinkedIn",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/linkedin/swift-style-guide/master/README.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Google Swift style guide optional types error scenarios; LinkedIn Swift error handling",
+      "trust": {
+        "score": 62,
+        "basis": "Two independent guides agree; both otherwise prefer throwing where the reason matters. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): Google's part is supported. The quoted LinkedIn sentence says only that \"some exceptions\" exist and never states the \"nil is the natural meaning\" condition; LinkedIn's next sentence does (\"When the result should semantically potentially be `nil`...\"), so quoting it would fix this; lowered 82->62."
+      },
+      "independence": "multi-independent"
+    },
+    {
+      "id": "errors-as-enum",
+      "question": "platform-guidelines",
+      "claim": "Apple recommends an enumeration conforming to Error for simple errors, and a structure when the errors share common data.",
+      "quote": "Swift’s enumerations are well suited to represent simple errors. Create an enumeration that conforms to the Error protocol with a case for each possible error. | Sometimes you may want different error states to include the same common data | When you do, use a structure to represent errors.",
+      "citations": [
+        {
+          "title": "Error",
+          "author": "Apple Inc.",
+          "publisher": "Apple Developer Documentation",
+          "date": "n.d.",
+          "url": "https://developer.apple.com/documentation/swift/error",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Apple Error protocol using enumerations as errors",
+      "trust": {
+        "score": 91,
+        "basis": "Platform owner's documentation of the protocol, with its exception stated."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "catch-propagate-or-try-optional",
+      "question": "best-practices",
+      "claim": "Google and Paul Hudson allow try? when the reason for failure does not matter; otherwise the error is caught or propagated.",
+      "quote": "using `try?` when the specific reason for failure is unimportant and only the information about whether the call failed is needed. | If you want to run a function and care only that it succeeds or fails – you don’t need to distinguish between the various reasons why it might fail – then using optional try is a great fit",
+      "citations": [
+        {
+          "title": "Swift Style Guide",
+          "author": "Google",
+          "publisher": "Google",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/google/swift/gh-pages/index.md",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "When should you use optional try?",
+          "author": "Paul Hudson",
+          "publisher": "Hacking with Swift",
+          "date": "2020-05-28",
+          "url": "https://www.hackingwithswift.com/books/understanding-swift/when-should-you-use-optional-try",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide; expert practitioner article",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift try? when to use; Google Swift style guide error types",
+      "trust": {
+        "score": 82,
+        "basis": "Two independent publishers state the same condition for try?."
+      },
+      "independence": "multi-independent"
+    },
+    {
+      "id": "try-optional-silences-compiler",
+      "question": "experts-view",
+      "claim": "In one of two apps studied in 2016, try? was used 246 times, 124 of them discarding the result.",
+      "quote": "try? is arguably being employed in this context mostly to silence the Swift compiler | This impression is reinforced by the 124 times try? is employed using the pattern let _ = try? doSomething()",
+      "citations": [
+        {
+          "title": "Usage of Swift error handling",
+          "author": "Fernando Castor",
+          "publisher": "fernandocastor.github.io",
+          "date": "2016-05-19",
+          "url": "https://fernandocastor.github.io/general/2016/05/19/usage-of-swift-error-handling.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "researcher's blog analysis",
+      "generated_by": "grow-cookbook research agent",
+      "query": "empirical study Swift error handling try? misuse",
+      "trust": {
+        "score": 50,
+        "basis": "Counts from one app out of two, ten years old; shows the misuse exists and says nothing of how common it is."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "msr-generic-catch-common",
+      "question": "experts-view",
+      "claim": "A 2018 study of 78,760 Swift files from 2,733 projects found generic catch handlers common and developer-defined error types rare.",
+      "quote": "quantitative analysis of 78,760 Swift 4 files extracted from 2,733 open-source GitHub repositories | generic catch handlers are common in Swift | custom, developer-defined error types are rare",
+      "citations": [
+        {
+          "title": "How Swift Developers Handle Errors",
+          "author": "Nathan Cassee, Gustavo Pinto, Fernando Castor, Alexander Serebrenik",
+          "publisher": "MSR 2018",
+          "date": "2018",
+          "url": "https://2018.msrconf.org/details/msr-2018-papers/23/How-Swift-Developers-Handle-Errors",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "peer-reviewed (abstract)",
+      "generated_by": "grow-cookbook research agent",
+      "query": "empirical study Swift error handling mining repositories",
+      "trust": {
+        "score": 74,
+        "basis": "Peer-reviewed mining study with disclosed method; only the abstract was read, and the code predates typed throws."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "catch-exhaustive-compile-error",
+      "question": "platform-guidelines",
+      "claim": "An error no catch clause handles must be handled by an enclosing do/catch or a throwing function, or the code does not compile.",
+      "quote": "\"errors thrown from here are not handled because the \" \"enclosing catch is not exhaustive\" | In a nonthrowing function, an enclosing `do`-`catch` statement must handle the error. In a throwing function, either an enclosing `do`-`catch` statement or the caller must handle the error.",
+      "citations": [
+        {
+          "title": "DiagnosticsSema.def",
+          "author": "Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift/main/include/swift/AST/DiagnosticsSema.def",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "The Swift Programming Language: Error Handling",
+          "author": "Apple Inc. and the Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/ErrorHandling.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "compiler source; official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift compiler diagnostic enclosing catch is not exhaustive",
+      "trust": {
+        "score": 94,
+        "basis": "The compiler's own error text and the language guide; authoritative for the language."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "typed-catch-switch-finds-new-cases",
+      "question": "platform-guidelines",
+      "claim": "Where the thrown type is known, a switch over the caught error stops compiling when a case is added.",
+      "quote": "If you tried to add a new case to `StatisticsError` without updating the error-handling code, Swift would give you an error because the `switch` statement wouldn't be exhaustive anymore. For a library that catches all of its own errors, you could use this approach to ensure any new errors get corresponding new code to handle them.",
+      "citations": [
+        {
+          "title": "The Swift Programming Language: Error Handling",
+          "author": "Apple Inc. and the Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/ErrorHandling.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift typed throws catch switch exhaustive enumeration",
+      "trust": {
+        "score": 91,
+        "basis": "Language owner; describes the mechanism and offers it as an option, for typed errors only."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "enumerate-enum-cases-not-default",
+      "question": "known-solutions",
+      "claim": "Airbnb prefers listing every case over a default when switching over an enum, so new cases are considered.",
+      "quote": "When switching over an enum, generally prefer enumerating all cases rather than using the `default` case.",
+      "citations": [
+        {
+          "title": "Airbnb Swift Style Guide",
+          "author": "Airbnb",
+          "publisher": "Airbnb",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/airbnb/swift/master/README.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Airbnb Swift style guide switch avoid default",
+      "trust": {
+        "score": 70,
+        "basis": "One guide, about switches in general; it supplies the SHOULD that the language guide's description lacks."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "defer-for-cleanup",
+      "question": "platform-guidelines",
+      "claim": "defer exists for cleanup that should run however the scope is left; deferred actions run in reverse order and cannot leave the scope.",
+      "quote": "This statement lets you do any necessary cleanup that should be performed regardless of *how* execution leaves the current block of code | The deferred statements may not contain any code that would transfer control out of the statements | Deferred actions are executed in the reverse of the order that they're written in your source code.",
+      "citations": [
+        {
+          "title": "The Swift Programming Language: Error Handling",
+          "author": "Apple Inc. and the Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/ErrorHandling.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift language guide defer cleanup actions",
+      "trust": {
+        "score": 88,
+        "basis": "Language owner stating the statement's purpose and semantics; it presents defer as the tool for this and does not say must."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "untyped-throws-default",
+      "question": "platform-guidelines",
+      "claim": "Plain throws is the better default error mechanism for most Swift code.",
+      "quote": "the existing (untyped) `throws` remains the better default error-handling mechanism for most Swift code | Most Swift code doesn't specify the type for the errors it throws.",
+      "citations": [
+        {
+          "title": "SE-0413: Typed throws",
+          "author": "Swift Evolution authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-evolution/main/proposals/0413-typed-throws.md",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "The Swift Programming Language: Error Handling",
+          "author": "Apple Inc. and the Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/ErrorHandling.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "accepted language proposal; official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift typed throws when to use SE-0413",
+      "trust": {
+        "score": 93,
+        "basis": "The accepted proposal and the language guide agree; one publisher, but it owns the feature."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "typed-throws-three-cases",
+      "question": "platform-guidelines",
+      "claim": "Typed throws is for only three cases: errors internal to a module or package, generic code passing through errors, and constrained dependency-free code.",
+      "quote": "Consider typed throws only in the following circumstances: | In code that stays within a module or package where you always want to handle the error | In generic code that never produces its own errors, but only passes through errors that come from user components. | In dependency-free code that is meant to be used in a constrained environment (e.g., Embedded Swift) or cannot allocate memory",
+      "citations": [
+        {
+          "title": "SE-0413: Typed throws",
+          "author": "Swift Evolution authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-evolution/main/proposals/0413-typed-throws.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "accepted language proposal",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift typed throws when to use SE-0413",
+      "trust": {
+        "score": 93,
+        "basis": "The proposal that added the feature, implemented; the language guide lists the same three cases."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "typed-throws-single-error-temptation",
+      "question": "experts-view",
+      "claim": "The proposal's authors warn against typed throws merely because an implementation has one kind of error today, since that limits how the API can evolve.",
+      "quote": "Resist the temptation to use typed throws because there is only a single kind of error that the implementation can throw.",
+      "citations": [
+        {
+          "title": "SE-0413: Typed throws",
+          "author": "Swift Evolution authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-evolution/main/proposals/0413-typed-throws.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "accepted language proposal",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift typed throws when to use SE-0413",
+      "trust": {
+        "score": 91,
+        "basis": "The feature's designers naming the usual mistake."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "access-levels-defined",
+      "question": "platform-guidelines",
+      "claim": "Private reaches the declaration and its same-file extensions, internal is the default, package reaches the package, and open is for classes designed for outside subclassing.",
+      "quote": "*Private access* restricts the use of an entity to the enclosing declaration, and to extensions of that declaration that are in the same file. | have a default access level of internal if you don't specify an explicit access level yourself. | *Package access* enables entities to be used within any source files from their defining package but not in any source file outside of that package. | Marking a class as open explicitly indicates that you've considered the impact of code from other modules using that class as a superclass",
+      "citations": [
+        {
+          "title": "The Swift Programming Language: Access Control",
+          "author": "Apple Inc. and the Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/AccessControl.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift language guide access control levels",
+      "trust": {
+        "score": 94,
+        "basis": "Language owner defining its own access levels."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "strictest-access-level",
+      "question": "known-solutions",
+      "claim": "Airbnb asks for the strictest access level possible, and LinkedIn and Kodeco prefer private to fileprivate.",
+      "quote": "Access control should be at the strictest level possible. | Prefer `private` to `fileprivate` where possible. | Prefer `private` to `fileprivate`; use `fileprivate` only when the compiler insists.",
+      "citations": [
+        {
+          "title": "Airbnb Swift Style Guide",
+          "author": "Airbnb",
+          "publisher": "Airbnb",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/airbnb/swift/master/README.md",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "LinkedIn's Official Swift Style Guide",
+          "author": "LinkedIn",
+          "publisher": "LinkedIn",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/linkedin/swift-style-guide/master/README.md",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "The Official Kodeco Swift Style Guide",
+          "author": "Kodeco",
+          "publisher": "Kodeco",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/kodecocodes/swift-style-guide/main/README.markdown",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Airbnb, LinkedIn and Kodeco Swift style guides access control",
+      "trust": {
+        "score": 84,
+        "basis": "Three independent guides lean the same way; only Airbnb states the general rule, the others the private case."
+      },
+      "independence": "multi-independent"
+    },
+    {
+      "id": "package-level-for-cross-module-helpers",
+      "question": "platform-guidelines",
+      "claim": "The package level lets modules of one package share an API without making it public.",
+      "quote": "The `package` access modifier allows symbols to be accessed from outside of their defining module, but only from other modules in the same package.",
+      "citations": [
+        {
+          "title": "SE-0386: New access modifier: package",
+          "author": "Ellie Shin, Alexis Laferriere",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-evolution/main/proposals/0386-package-access-modifier.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "accepted language proposal",
+      "generated_by": "grow-cookbook research agent",
+      "query": "SE-0386 package access modifier",
+      "trust": {
+        "score": 93,
+        "basis": "The proposal that added the level, implemented in Swift 5.9."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "omit-internal-keyword",
+      "question": "known-solutions",
+      "claim": "Airbnb, LinkedIn and Kodeco leave the internal keyword out because it is the default.",
+      "quote": "**Omit the `internal` keyword** when defining types, properties, or functions with an internal access control level. | In general, do not write the `internal` access modifier keyword since it is the default. | Don't add modifiers such as `internal` when they're already the default.",
+      "citations": [
+        {
+          "title": "Airbnb Swift Style Guide",
+          "author": "Airbnb",
+          "publisher": "Airbnb",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/airbnb/swift/master/README.md",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "LinkedIn's Official Swift Style Guide",
+          "author": "LinkedIn",
+          "publisher": "LinkedIn",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/linkedin/swift-style-guide/master/README.md",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "The Official Kodeco Swift Style Guide",
+          "author": "Kodeco",
+          "publisher": "Kodeco",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/kodecocodes/swift-style-guide/main/README.markdown",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Airbnb, LinkedIn and Kodeco Swift style guides internal keyword default",
+      "trust": {
+        "score": 85,
+        "basis": "Three independent guides agree; SwiftLint offers the opposite only as an opt-in rule, explicit_acl."
+      },
+      "independence": "multi-independent"
+    },
+    {
+      "id": "no-more-restricted-type-exposed",
+      "question": "platform-guidelines",
+      "claim": "A declaration cannot use a type more restricted than itself; the compiler rejects it.",
+      "quote": "*No entity can be defined in terms of another entity that has a lower (more restrictive) access level.* | In fact, `someFunction()` won't compile as written below:",
+      "citations": [
+        {
+          "title": "The Swift Programming Language: Access Control",
+          "author": "Apple Inc. and the Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/AccessControl.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift language guide access control guiding principle",
+      "trust": {
+        "score": 95,
+        "basis": "Language owner stating a rule the compiler enforces."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "public-members-opt-in",
+      "question": "platform-guidelines",
+      "claim": "A public type's members are internal unless each is explicitly marked public.",
+      "quote": "A public type defaults to having internal members, not public members. If you want a type member to be public, you must explicitly mark it as such.",
+      "citations": [
+        {
+          "title": "The Swift Programming Language: Access Control",
+          "author": "Apple Inc. and the Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/AccessControl.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift language guide public type members internal by default",
+      "trust": {
+        "score": 95,
+        "basis": "Language owner stating a requirement of the language, with must."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "public-only-for-intended-api",
+      "question": "platform-guidelines",
+      "claim": "The language guide advises, but does not require, keeping public and open for what is meant to be API; Airbnb likewise says to avoid needless public.",
+      "quote": "You need to mark an entity as open or public only if you want it to become part of your framework's API. | Avoid using `public` in `internal` types.",
+      "citations": [
+        {
+          "title": "The Swift Programming Language: Access Control",
+          "author": "Apple Inc. and the Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/AccessControl.md",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "Airbnb Swift Style Guide",
+          "author": "Airbnb",
+          "publisher": "Airbnb",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/airbnb/swift/master/README.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs; published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift language guide access control frameworks; Airbnb limit access control",
+      "trust": {
+        "score": 65,
+        "basis": "Language owner and an independent guide point the same way; neither says must, and no compiler rule enforces it. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The language guide states when open or public is needed (\"only if you want it to become part of your framework's API\"); it does not advise restricting them. The quoted Airbnb line covers only `public` inside `internal` types, not needless public in general; Airbnb's broader line, \"Access control should be at the strictest level possible\", is not quoted; lowered 85->65."
+      },
+      "independence": "multi-independent"
+    },
+    {
+      "id": "swift6-prevents-data-races",
+      "question": "platform-guidelines",
+      "claim": "The Swift 6 language mode checks isolation and prevents data races at compile time.",
+      "quote": "The Swift 6 language mode eliminates these problems by preventing data races at compile time.",
+      "citations": [
+        {
+          "title": "Swift 6 Concurrency Migration Guide: Data Race Safety",
+          "author": "Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-migration-guide/main/Guide.docc/DataRaceSafety.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift 6 language mode data race safety migration guide",
+      "trust": {
+        "score": 92,
+        "basis": "Language owner on its own mode; it supports having strict checking, and the linked guideline holds the detail."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "apple-recommends-swiftui",
+      "question": "platform-guidelines",
+      "claim": "Apple names SwiftUI the recommended technology for building app content and describes UIKit and AppKit as traditional alternatives.",
+      "quote": "SwiftUI is the recommended technology for | UIKit offers a traditional, object-oriented approach to | AppKit offers a traditional, object-oriented approach to",
+      "citations": [
+        {
+          "title": "Apps (Technology Overviews)",
+          "author": "Apple Inc.",
+          "publisher": "Apple Developer Documentation",
+          "date": "n.d.",
+          "url": "https://developer.apple.com/documentation/technologyoverviews/apps",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Apple documentation SwiftUI recommended versus UIKit AppKit technology overview",
+      "trust": {
+        "score": 91,
+        "basis": "Platform owner's current overview. Link titles inside the sentences are left out of the quote."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "swift-project-tests-must-pass",
+      "question": "best-practices",
+      "claim": "The Swift project requires contributed code to pass its test suites.",
+      "quote": "Code must pass the appropriate test suites",
+      "citations": [
+        {
+          "title": "Contributing",
+          "author": "Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://www.swift.org/contributing/",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official project policy",
+      "generated_by": "grow-cookbook research agent",
+      "query": "swift.org contributing tests must pass",
+      "trust": {
+        "score": 78,
+        "basis": "The project's own policy for its own repository; an example of the practice, not a rule for all Swift code."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "swiftlint-config-per-repository",
+      "question": "known-solutions",
+      "claim": "SwiftLint is configured by a file in the directory it runs from, and its opt-in rules are off until that file enables them.",
+      "quote": "Configure SwiftLint by adding a `.swiftlint.yml` file from the directory you'll run SwiftLint from. | `opt_in_rules` are disabled by default (i.e., you have to explicitly enable them in your configuration file).",
+      "citations": [
+        {
+          "title": "SwiftLint README",
+          "author": "JP Simard and SwiftLint contributors",
+          "publisher": "SwiftLint",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/realm/SwiftLint/main/README.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official tool docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "SwiftLint configuration opt_in_rules",
+      "trust": {
+        "score": 88,
+        "basis": "The tool's own documentation of its behaviour."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "swiftlint-force-rules-defaults",
+      "question": "known-solutions",
+      "claim": "SwiftLint turns on force_cast and force_try by default, as errors, and leaves force_unwrapping and implicitly_unwrapped_optional off.",
+      "quote": "Force casts should be avoided Identifier: force_cast Enabled by default: Yes | Force tries should be avoided Identifier: force_try Enabled by default: Yes | Force unwrapping should be avoided Identifier: force_unwrapping Enabled by default: No | Implicitly unwrapped optionals should be avoided when possible Identifier: implicitly_unwrapped_optional Enabled by default: No",
+      "citations": [
+        {
+          "title": "Force Cast (force_cast)",
+          "author": "JP Simard and SwiftLint contributors",
+          "publisher": "SwiftLint",
+          "date": "n.d.",
+          "url": "https://realm.github.io/SwiftLint/force_cast.html",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "Force Try (force_try)",
+          "author": "JP Simard and SwiftLint contributors",
+          "publisher": "SwiftLint",
+          "date": "n.d.",
+          "url": "https://realm.github.io/SwiftLint/force_try.html",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "Force Unwrapping (force_unwrapping)",
+          "author": "JP Simard and SwiftLint contributors",
+          "publisher": "SwiftLint",
+          "date": "n.d.",
+          "url": "https://realm.github.io/SwiftLint/force_unwrapping.html",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "Implicitly Unwrapped Optional (implicitly_unwrapped_optional)",
+          "author": "JP Simard and SwiftLint contributors",
+          "publisher": "SwiftLint",
+          "date": "n.d.",
+          "url": "https://realm.github.io/SwiftLint/implicitly_unwrapped_optional.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "linter rule documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "SwiftLint force_unwrapping force_try force_cast implicitly_unwrapped_optional enabled by default",
+      "trust": {
+        "score": 68,
+        "basis": "The tool's own rule pages; all four say should be avoided. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): Each page holds its own part, and the on/off defaults are supported. The quote says nothing about \"as errors\"; the force_cast and force_try pages do list default severity \"error\", so adding that text to the quote would fix it; lowered 88->68."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "swift-format-optional-rules-off",
+      "question": "known-solutions",
+      "claim": "swift-format's rules against force unwraps, try! and implicitly unwrapped optionals are off by default.",
+      "quote": "\"NeverForceUnwrap\": false, \"NeverUseForceTry\": false, \"NeverUseImplicitlyUnwrappedOptionals\": false,",
+      "citations": [
+        {
+          "title": "RuleRegistry+Generated.swift",
+          "author": "Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-format/main/Sources/SwiftFormat/Core/RuleRegistry+Generated.swift",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "tool source",
+      "generated_by": "grow-cookbook research agent",
+      "query": "swift-format default rules NeverForceUnwrap",
+      "trust": {
+        "score": 90,
+        "basis": "The tool's own generated default table, on the main branch."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "conformance-extension-preferred",
+      "question": "known-solutions",
+      "claim": "Kodeco's guide prefers a separate extension for each protocol conformance added to a model.",
+      "quote": "In particular, when adding protocol conformance to a model, prefer adding a separate extension for the protocol methods. This keeps the related methods grouped together with the protocol",
+      "citations": [
+        {
+          "title": "The Official Kodeco Swift Style Guide",
+          "author": "Kodeco",
+          "publisher": "Kodeco",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/kodecocodes/swift-style-guide/main/README.markdown",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift style guide protocol conformance separate extension",
+      "trust": {
+        "score": 68,
+        "basis": "One widely copied guide, written for tutorials; states a preference."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "conformance-extension-cleaner-unless-overridden",
+      "question": "known-solutions",
+      "claim": "LinkedIn finds a same-file extension the cleaner separation, except where a subclass must override the methods.",
+      "quote": "Keep in mind that when using an extension, however, the methods in the extension can't be overridden by a subclass, which can make testing difficult. If this is a common use case, it might be better to stick with method #1 for consistency. Otherwise, method #2 allows for cleaner separation of concerns.",
+      "citations": [
+        {
+          "title": "LinkedIn's Official Swift Style Guide",
+          "author": "LinkedIn",
+          "publisher": "LinkedIn",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/linkedin/swift-style-guide/master/README.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "LinkedIn Swift style guide protocols extension MARK",
+      "trust": {
+        "score": 66,
+        "basis": "One guide, a conditional preference; the override limit matches the compiler's diagnostic."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "conformance-extension-obscures",
+      "question": "experts-view",
+      "claim": "Mozilla's Firefox for iOS team tells developers not to use extensions to manage protocol conformance, and to use MARK comments instead.",
+      "quote": "Please don’t use extensions as a way to improve navigation within a class or to manage protocol conformance. This obscures protocol conformance on a class as they will be scattered throughout the file and makes it harder to read or reason about what a class is doing.",
+      "citations": [
+        {
+          "title": "When To Use Extensions",
+          "author": "Mozilla",
+          "publisher": "Mozilla (firefox-ios wiki)",
+          "date": "2023-04-10",
+          "url": "https://github.com/mozilla-mobile/firefox-ios/wiki/When-To-Use-Extensions",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published team guideline",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift extensions overused to organize code criticism protocol conformance",
+      "trust": {
+        "score": 42,
+        "basis": "One team's stated policy for a large app; opinion with reasons, no measurement. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote supports the advice against extensions for conformance, but not \"use MARK comments instead\". The next sentence on the page says that (\"Instead use `// MARK: -` to add sensible break lines within a file\"), so extending the quote would fix it; lowered 62->42."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "swiftlint-no-grouping-extension",
+      "question": "known-solutions",
+      "claim": "SwiftLint has an off-by-default rule against same-file extensions of a type, and its triggering example is a conformance extension.",
+      "quote": "Extensions shouldn’t be used to group code within the same source file | Enabled by default: No | ↓extension Tea: Error {}",
+      "citations": [
+        {
+          "title": "No Grouping Extension (no_grouping_extension)",
+          "author": "JP Simard and SwiftLint contributors",
+          "publisher": "SwiftLint",
+          "date": "n.d.",
+          "url": "https://realm.github.io/SwiftLint/no_grouping_extension.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "linter rule documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "SwiftLint no_grouping_extension",
+      "trust": {
+        "score": 52,
+        "basis": "The tool's own page; opt-in status shows it is one style on offer, not a consensus. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The rule and its off-by-default status are supported. \"Its triggering example is a conformance extension\" is inaccurate: the page lists four triggering examples and only `extension Tea: Error {}` adds a conformance; the first is a plain `extension Fruit {}`. Constrained extensions (`extension Box where T: Vegetable {}`) are not flagged; lowered 72->52."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "extension-cannot-hold-storage-or-designated-init",
+      "question": "platform-guidelines",
+      "claim": "An extension cannot add stored properties, designated initializers or deinitializers, so whatever a conformance needs of these belongs in the declaration.",
+      "quote": "Extensions can add new computed properties, but they can't add stored properties, or add property observers to existing properties. | Designated initializers and deinitializers must always be provided by the original class implementation.",
+      "citations": [
+        {
+          "title": "The Swift Programming Language: Extensions",
+          "author": "Apple Inc. and the Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/Extensions.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift extension limitations stored properties designated initializer",
+      "trust": {
+        "score": 95,
+        "basis": "Language owner on a limit the compiler enforces."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "required-init-in-class-definition",
+      "question": "platform-guidelines",
+      "claim": "On a non-final class, a protocol's initializer requirement needs a required initializer in the class definition, and Decodable's initializer cannot be synthesized in an extension.",
+      "quote": "\"implementation of %0 for non-final class cannot be automatically \" \"synthesized in extension because initializer requirement %1 can only \" \"be satisfied by a 'required' initializer in the class definition\" | \"initializer requirement %0 can only be satisfied by a 'required' \" \"initializer in%select{| the definition of}1 non-final class %2\"",
+      "citations": [
+        {
+          "title": "DiagnosticsSema.def",
+          "author": "Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift/main/include/swift/AST/DiagnosticsSema.def",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "compiler source",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift protocol conformance extension required initializer non-final class Decodable synthesized",
+      "trust": {
+        "score": 72,
+        "basis": "The compiler's own error text; the placeholders name no protocol, so Decodable is the evident case of a synthesized initializer and is inferred. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The two diagnostics support the `required` initializer rule and the ban on synthesizing in an extension of a non-final class. Neither names Decodable: the protocol requirement is only a placeholder (%1), and nothing near it in the file ties it to Decodable; lowered 92->72."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "synthesis-same-file",
+      "question": "platform-guidelines",
+      "claim": "Synthesized conformance such as Equatable or Hashable works on the declaration or in an extension in the same file, and an extension in another file is an error.",
+      "quote": "This conformance must be part of the original type declaration or in an extension in the same file | \"extension outside of file declaring %kind0 prevents automatic synthesis \" \"of %1 for protocol %2\"",
+      "citations": [
+        {
+          "title": "SE-0185: Synthesizing Equatable and Hashable conformance",
+          "author": "Swift Evolution authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-evolution/main/proposals/0185-synthesize-equatable-hashable.md",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "DiagnosticsSema.def",
+          "author": "Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift/main/include/swift/AST/DiagnosticsSema.def",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "accepted language proposal; compiler source",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift synthesized Equatable Hashable Codable extension same file",
+      "trust": {
+        "score": 94,
+        "basis": "Implemented proposal and the compiler's own error agree; one publisher, authoritative for the language."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "sendable-same-file",
+      "question": "platform-guidelines",
+      "claim": "A checked Sendable conformance must be declared in the type's own file; @unchecked Sendable lifts that limit along with the checking.",
+      "quote": "Conformance to Sendable must be declared in the same file as the type’s declaration. | Unchecked conformance to Sendable also disables enforcement of the rule that conformance must be in the same file.",
+      "citations": [
+        {
+          "title": "Sendable",
+          "author": "Apple Inc.",
+          "publisher": "Apple Developer Documentation",
+          "date": "n.d.",
+          "url": "https://developer.apple.com/documentation/swift/sendable",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift Sendable conformance must occur in the same source file",
+      "trust": {
+        "score": 94,
+        "basis": "Platform owner; matches SE-0302 and the compiler's own error text."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "extension-member-not-overridable",
+      "question": "platform-guidelines",
+      "claim": "A member declared in an extension that is not exposed to Objective-C cannot be overridden by a subclass.",
+      "quote": "\"%select{|non-'@objc'}0 %kind2 %select{\" \"is declared in extension of %3 and cannot be overridden|\"",
+      "citations": [
+        {
+          "title": "DiagnosticsSema.def",
+          "author": "Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift/main/include/swift/AST/DiagnosticsSema.def",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "compiler source",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift override method declared in extension non-@objc cannot be overridden",
+      "trust": {
+        "score": 89,
+        "basis": "The compiler's own error text; LinkedIn's guide reports the same limit."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "objc-members-not-in-generic-extension",
+      "question": "platform-guidelines",
+      "claim": "An extension of a generic class cannot contain @objc members, so an Objective-C protocol's methods cannot be implemented there.",
+      "quote": "\"extensions of %select{classes from generic context|generic classes}0 \" \"cannot contain '@objc' members\"",
+      "citations": [
+        {
+          "title": "DiagnosticsSema.def",
+          "author": "Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift/main/include/swift/AST/DiagnosticsSema.def",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "compiler source",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift @objc members in extension generic class cannot contain '@objc' members",
+      "trust": {
+        "score": 70,
+        "basis": "The compiler's own error text; the consequence for Objective-C protocols is inferred from it. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The diagnostic supports the first half, that extensions of generic classes cannot contain '@objc' members. The conclusion that an Objective-C protocol's methods cannot be implemented there is an inference the source does not state; lowered 90->70."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "private-reaches-same-file-extensions",
+      "question": "platform-guidelines",
+      "claim": "An extension shares the type's private members only when both are in the same file.",
+      "quote": "members defined in an extension of a type have the same access as members defined on the type itself, so long as the type and extension are in the same source file.",
+      "citations": [
+        {
+          "title": "SE-0169: Improve Interaction Between private Declarations and Extensions",
+          "author": "David Hart, Chris Lattner",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-evolution/main/proposals/0169-improve-interaction-between-private-declarations-and-extensions.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "accepted language proposal",
+      "generated_by": "grow-cookbook research agent",
+      "query": "SE-0169 private extensions same file",
+      "trust": {
+        "score": 94,
+        "basis": "Implemented proposal; the language guide's access-control chapter says the same."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "conditional-conformance-needs-extension",
+      "question": "platform-guidelines",
+      "claim": "Swift encourages extensions as a logical grouping and requires one for a conditional conformance.",
+      "quote": "Swift encourages developers to use extensions as a logical grouping mechanism and requires them for conditional conformances.",
+      "citations": [
+        {
+          "title": "SE-0169: Improve Interaction Between private Declarations and Extensions",
+          "author": "David Hart, Chris Lattner",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-evolution/main/proposals/0169-improve-interaction-between-private-declarations-and-extensions.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "accepted language proposal",
+      "generated_by": "grow-cookbook research agent",
+      "query": "SE-0169 private extensions conditional conformances",
+      "trust": {
+        "score": 89,
+        "basis": "Implemented proposal's motivation text; the requirement is a language fact, the encouragement is its authors' reading."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "retroactive-conformance-harm",
+      "question": "platform-guidelines",
+      "claim": "Conforming another module's type to another module's protocol risks clashing conformances, so the compiler warns and swift-format forbids it by default.",
+      "quote": "protocol conformances are globally unique within a process in the Swift runtime, and if multiple modules declare the same conformance, it can cause major problems for library clients | `@retroactive` conformances are forbidden.",
+      "citations": [
+        {
+          "title": "SE-0364: Warning for Retroactive Conformances of External Types",
+          "author": "Swift Evolution authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-evolution/main/proposals/0364-retroactive-conformance-warning.md",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "swift-format Lint and Format Rules",
+          "author": "Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-format/main/Documentation/RuleDocumentation.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "accepted language proposal; official tool docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "SE-0364 retroactive conformance warning",
+      "trust": {
+        "score": 72,
+        "basis": "Implemented proposal and the project's own formatter agree; a warning that can be silenced, so SHOULD NOT and not MUST NOT. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote supports the clash risk and that swift-format forbids `@retroactive`, but not the compiler warning (SE-0364 states it elsewhere: \"This proposal adds a warning\"). \"By default\" is in neither cited page; a better source is swift-format's RuleRegistry+Generated.swift, which lists \"AvoidRetroactiveConformances\": true; lowered 92->72."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "one-top-level-type-per-file",
+      "question": "best-practices",
+      "claim": "Google's and swift-protobuf's guides say a source file generally holds one top-level type, with exceptions.",
+      "quote": "In general, most source files contain only one top-level type, especially when the type declaration is large. | For the most part, each Swift source file should contain only one type",
+      "citations": [
+        {
+          "title": "Swift Style Guide",
+          "author": "Google",
+          "publisher": "Google",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/google/swift/gh-pages/index.md",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "SwiftProtobuf Style Guidelines",
+          "author": "SwiftProtobuf project authors",
+          "publisher": "Apple (swift-protobuf)",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/apple/swift-protobuf/main/Documentation/STYLE_GUIDELINES.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift style guide one type per file",
+      "trust": {
+        "score": 74,
+        "basis": "Two published guides at general-habit strength; possible shared authorship, so corroboration is discounted. No measured evidence."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "separate-files-common-not-required",
+      "question": "platform-guidelines",
+      "claim": "The language guide calls one type per file common and says a file may hold several.",
+      "quote": "Although it's common to define individual types in separate source files, a single source file can contain definitions for multiple types, functions, and so on.",
+      "citations": [
+        {
+          "title": "The Swift Programming Language: Access Control",
+          "author": "Apple Inc. and the Swift project authors",
+          "publisher": "Swift project",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/AccessControl.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "official docs",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift language guide source file multiple types",
+      "trust": {
+        "score": 91,
+        "basis": "Language owner; descriptive, so it rules out a MUST and recommends neither."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "one-declaration-per-file-opt-in",
+      "question": "known-solutions",
+      "claim": "SwiftLint's one_declaration_per_file rule is off by default, and allows nested types and an extension of the type beside it.",
+      "quote": "Only a single declaration is allowed in a file | Enabled by default: No",
+      "citations": [
+        {
+          "title": "One Declaration per File (one_declaration_per_file)",
+          "author": "JP Simard and SwiftLint contributors",
+          "publisher": "SwiftLint",
+          "date": "n.d.",
+          "url": "https://realm.github.io/SwiftLint/one_declaration_per_file.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "linter rule documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "SwiftLint one_declaration_per_file enabled by default",
+      "trust": {
+        "score": 64,
+        "basis": "The tool's own page; what it allows is read from its non-triggering examples. Second check 2026-12-30: refuted (quote-found yes, supports-claim partly): The quote supports the rule and its off-by-default status, but not the allowance for nested types and extensions. The page's non-triggering examples do show it (`class Foo {} extension Foo {}` and `struct S { struct N {} }`), so quoting them would fix it; lowered 84->64."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "small-related-types-may-share",
+      "question": "best-practices",
+      "claim": "Google and swift-protobuf let a file also hold a delegate protocol, small helper types, or a group of small related types.",
+      "quote": "A class and its delegate protocol may be defined in the same file. | A type and its small related helper types may be defined in the same file. | In some cases, however, many small related types may be combined into a single .swift file for convenience.",
+      "citations": [
+        {
+          "title": "Swift Style Guide",
+          "author": "Google",
+          "publisher": "Google",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/google/swift/gh-pages/index.md",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "SwiftProtobuf Style Guidelines",
+          "author": "SwiftProtobuf project authors",
+          "publisher": "Apple (swift-protobuf)",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/apple/swift-protobuf/main/Documentation/STYLE_GUIDELINES.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift style guide one type per file exceptions helper types",
+      "trust": {
+        "score": 74,
+        "basis": "Two published guides with the same exceptions; possible shared authorship, so corroboration is discounted."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "rigid-one-type-per-file-criticized",
+      "question": "experts-view",
+      "claim": "Jordan Rose, who led Swift's original access control design, rejects one type per file because it pushes helpers from fileprivate to internal.",
+      "quote": "think one type per file is garbage. | way more things being `internal` when they could have been `fileprivate`.",
+      "citations": [
+        {
+          "title": "One type per file: helpful or harmful?",
+          "author": "Jordan Rose",
+          "publisher": "Swift Forums",
+          "date": "2024-03-08",
+          "url": "https://forums.swift.org/t/one-type-per-file-helpful-or-harmful/70524",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "expert forum post",
+      "generated_by": "grow-cookbook research agent",
+      "query": "one type per file helpful or harmful Swift forums",
+      "trust": {
+        "score": 58,
+        "basis": "Informed opinion from a former core developer; the harm he names is answered by the helper-type exceptions the guides allow."
+      },
+      "independence": "single"
+    },
+    {
+      "id": "file-named-for-main-type",
+      "question": "known-solutions",
+      "claim": "A file is named for its main type, and a file that adds a conformance is named Type+Protocol.swift.",
+      "quote": "A file containing a single type `MyType` is named `MyType.swift`. | A file containing a single extension to a type `MyType` that adds conformance to a protocol `MyProtocol` is named `MyType+MyProtocol.swift`. | File name should match a type or extension declared in the file (if any)",
+      "citations": [
+        {
+          "title": "Swift Style Guide",
+          "author": "Google",
+          "publisher": "Google",
+          "date": "n.d.",
+          "url": "https://raw.githubusercontent.com/google/swift/gh-pages/index.md",
+          "accessed": "2026-12-30"
+        },
+        {
+          "title": "File Name (file_name)",
+          "author": "JP Simard and SwiftLint contributors",
+          "publisher": "SwiftLint",
+          "date": "n.d.",
+          "url": "https://realm.github.io/SwiftLint/file_name.html",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "published style guide; linter rule documentation",
+      "generated_by": "grow-cookbook research agent",
+      "query": "Swift file naming Type+Protocol.swift; SwiftLint file_name",
+      "trust": {
+        "score": 82,
+        "basis": "A guide and an independent tool agree on naming after the type; the plus form is stated by Google and accepted by SwiftLint's default suffix pattern. The rule is off by default."
+      },
+      "independence": "multi-independent"
+    },
+    {
+      "id": "must-model-absence-with-optional-prior",
+      "question": "best-practices",
+      "claim": "Code MUST model absence with `Optional`, not with sentinel values such as `-1`, `\"\"` or `NSNotFound`.",
+      "quote": "Code MUST model absence with `Optional`, not with sentinel values such as `-1`, `\"\"` or `NSNotFound`.",
+      "citations": [
+        {
+          "title": "swift (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:460cd17e17189a2fd55e1ce65f876d3c811764f7:cookbook/guidelines/implementing/language/swift/rules.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "prior cookbook text",
+      "generated_by": "grow-cookbook research agent",
+      "query": "research brief, rules to verify",
+      "trust": {
+        "score": 0,
+        "basis": "optional-models-absence and google-avoids-sentinels support SHOULD, not MUST"
+      },
+      "independence": "uncorroborated"
+    },
+    {
+      "id": "must-not-force-unwrap-prior",
+      "question": "best-practices",
+      "claim": "Code MUST NOT force-unwrap (`!`) or use `try!` or `as!` except where failure is a programmer error that should crash, and then SHOULD prefer `preconditionFailure` with a message.",
+      "quote": "Code MUST NOT force-unwrap (`!`) or use `try!` or `as!` except where failure is a programmer error that should crash, and then SHOULD prefer `preconditionFailure` with a message.",
+      "citations": [
+        {
+          "title": "swift (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:460cd17e17189a2fd55e1ce65f876d3c811764f7:cookbook/guidelines/implementing/language/swift/rules.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "prior cookbook text",
+      "generated_by": "grow-cookbook research agent",
+      "query": "research brief, rules to verify",
+      "trust": {
+        "score": 0,
+        "basis": "force-unwrap-discouraged-not-banned, swiftlint-force-rules-defaults and force-unwrap-for-unrecoverable-failure support SHOULD NOT with the programmer-error exception; precondition-message-debug-only and unrecoverable-prefer-precondition qualify the preconditionFailure advice"
+      },
+      "independence": "uncorroborated"
+    },
+    {
+      "id": "must-not-declare-implicitly-unwrapped-optionals-prior",
+      "question": "best-practices",
+      "claim": "New Swift code MUST NOT declare implicitly unwrapped optionals (`Type!`).",
+      "quote": "New Swift code MUST NOT declare implicitly unwrapped optionals (`Type!`).",
+      "citations": [
+        {
+          "title": "swift (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:460cd17e17189a2fd55e1ce65f876d3c811764f7:cookbook/guidelines/implementing/language/swift/rules.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "prior cookbook text",
+      "generated_by": "grow-cookbook research agent",
+      "query": "research brief, rules to verify",
+      "trust": {
+        "score": 0,
+        "basis": "iuo-avoid-with-lifecycle-exceptions and iuo-used-in-class-initialization support SHOULD NOT, with exceptions"
+      },
+      "independence": "uncorroborated"
+    },
+    {
+      "id": "should-keep-injected-values-private-and-documented-prior",
+      "question": "best-practices",
+      "claim": "The legitimate case is a value injected before first use, such as an outlet; it SHOULD stay `private` and the code SHOULD document the injection point.",
+      "quote": "The legitimate case is a value injected before first use, such as an outlet; it SHOULD stay `private` and the code SHOULD document the injection point.",
+      "citations": [
+        {
+          "title": "swift (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:460cd17e17189a2fd55e1ce65f876d3c811764f7:cookbook/guidelines/implementing/language/swift/rules.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "prior cookbook text",
+      "generated_by": "grow-cookbook research agent",
+      "query": "research brief, rules to verify",
+      "trust": {
+        "score": 0,
+        "basis": "outlets-private-opt-in supports private for outlets only; injected-iuo-set-by-other-object and iuo-used-in-class-initialization show legitimate cases the rule excludes; no source found for documenting the injection point"
+      },
+      "independence": "uncorroborated"
+    },
+    {
+      "id": "must-mark-throws-and-try-prior",
+      "question": "best-practices",
+      "claim": "A function that can fail MUST be marked `throws`, and each call site MUST be marked `try`.",
+      "quote": "A function that can fail MUST be marked `throws`, and each call site MUST be marked `try`.",
+      "citations": [
+        {
+          "title": "swift (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:460cd17e17189a2fd55e1ce65f876d3c811764f7:cookbook/guidelines/implementing/language/swift/rules.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "prior cookbook text",
+      "generated_by": "grow-cookbook research agent",
+      "query": "research brief, rules to verify",
+      "trust": {
+        "score": 0,
+        "basis": "optional-for-single-obvious-failure is against throws for every function that can fail; try-and-handling-enforced keeps MUST for try and for a function that lets an error propagate"
+      },
+      "independence": "uncorroborated"
+    },
+    {
+      "id": "must-mark-only-interface-members-public-prior",
+      "question": "best-practices",
+      "claim": "Code MUST mark each member that belongs to the interface and nothing else, because the public surface of a framework is an API you must keep.",
+      "quote": "Code MUST mark each member that belongs to the interface and nothing else, because the public surface of a framework is an API you must keep.",
+      "citations": [
+        {
+          "title": "swift (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:460cd17e17189a2fd55e1ce65f876d3c811764f7:cookbook/guidelines/implementing/language/swift/rules.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "prior cookbook text",
+      "generated_by": "grow-cookbook research agent",
+      "query": "research brief, rules to verify",
+      "trust": {
+        "score": 0,
+        "basis": "public-members-opt-in requires marking interface members; public-only-for-intended-api supports the rest only at SHOULD"
+      },
+      "independence": "uncorroborated"
+    },
+    {
+      "id": "should-use-appkit-and-uikit-prior",
+      "question": "platform-guidelines",
+      "claim": "The UI framework SHOULD be AppKit and UIKit, not SwiftUI ([adc.guideline.implementing.platform-integration.prefer-explicit-apple-apis](cookbook:095b33a1-2835-4ed5-bf01-f1e492148819)).",
+      "quote": "The UI framework SHOULD be AppKit and UIKit, not SwiftUI ([adc.guideline.implementing.platform-integration.prefer-explicit-apple-apis](cookbook:095b33a1-2835-4ed5-bf01-f1e492148819)).",
+      "citations": [
+        {
+          "title": "swift (rules.md)",
+          "author": "Agentic Developer Cookbook",
+          "publisher": "agenticcookbook",
+          "date": "n.d.",
+          "url": "git:460cd17e17189a2fd55e1ce65f876d3c811764f7:cookbook/guidelines/implementing/language/swift/rules.md",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "source_type": "prior cookbook text",
+      "generated_by": "grow-cookbook research agent",
+      "query": "research brief, rules to verify",
+      "trust": {
+        "score": 0,
+        "basis": "apple-recommends-swiftui is against it"
+      },
+      "independence": "uncorroborated"
+    }
+  ],
+  "verdicts": [
+    {
+      "rule": "should-start-with-value-types",
+      "verdict": "supported",
+      "claims": [
+        "apple-structures-by-default",
+        "value-types-preferred"
+      ]
+    },
+    {
+      "rule": "should-use-classes-only-for-class-features",
+      "verdict": "supported",
+      "claims": [
+        "apple-classes-for-identity-and-objc",
+        "value-types-preferred"
+      ]
+    },
+    {
+      "rule": "should-prefer-let",
+      "verdict": "supported",
+      "claims": [
+        "let-unless-value-changes",
+        "apple-structures-by-default"
+      ]
+    },
+    {
+      "rule": "should-share-behavior-with-protocols",
+      "verdict": "supported",
+      "claims": [
+        "apple-protocols-share-behavior"
+      ]
+    },
+    {
+      "rule": "should-mark-classes-final",
+      "verdict": "supported",
+      "claims": [
+        "final-by-default",
+        "final-when-override-not-intended"
+      ]
+    },
+    {
+      "rule": "must-model-absence-with-optional",
+      "verdict": "contradicted",
+      "claims": [
+        "must-model-absence-with-optional-prior",
+        "optional-models-absence",
+        "google-avoids-sentinels"
+      ]
+    },
+    {
+      "rule": "should-unwrap-safely",
+      "verdict": "supported",
+      "claims": [
+        "unwrap-with-binding-or-chaining"
+      ]
+    },
+    {
+      "rule": "should-guard-for-early-exit",
+      "verdict": "supported",
+      "claims": [
+        "guard-for-early-exit"
+      ]
+    },
+    {
+      "rule": "must-not-force-unwrap",
+      "verdict": "contradicted",
+      "claims": [
+        "must-not-force-unwrap-prior",
+        "force-unwrap-for-unrecoverable-failure",
+        "force-unwrap-discouraged-not-banned",
+        "linkedin-bans-force-operators",
+        "unrecoverable-prefer-precondition",
+        "precondition-message-debug-only",
+        "expert-force-unwrap-only-when-certain",
+        "swiftlint-force-rules-defaults",
+        "swift-format-optional-rules-off"
+      ]
+    },
+    {
+      "rule": "must-not-declare-implicitly-unwrapped-optionals",
+      "verdict": "contradicted",
+      "claims": [
+        "must-not-declare-implicitly-unwrapped-optionals-prior",
+        "iuo-avoid-with-lifecycle-exceptions",
+        "iuo-used-in-class-initialization",
+        "linkedin-bans-force-operators",
+        "swiftlint-force-rules-defaults",
+        "swift-format-optional-rules-off"
+      ]
+    },
+    {
+      "rule": "should-keep-injected-values-private-and-documented",
+      "verdict": "contradicted",
+      "claims": [
+        "should-keep-injected-values-private-and-documented-prior",
+        "outlets-private-opt-in",
+        "injected-iuo-set-by-other-object",
+        "iuo-used-in-class-initialization"
+      ]
+    },
+    {
+      "rule": "must-mark-throws-and-try",
+      "verdict": "contradicted",
+      "claims": [
+        "must-mark-throws-and-try-prior",
+        "try-and-handling-enforced",
+        "optional-for-single-obvious-failure"
+      ]
+    },
+    {
+      "rule": "should-model-related-failures-as-an-enum",
+      "verdict": "supported",
+      "claims": [
+        "errors-as-enum",
+        "msr-generic-catch-common"
+      ]
+    },
+    {
+      "rule": "should-pick-catch-try-or-propagate",
+      "verdict": "supported",
+      "claims": [
+        "catch-propagate-or-try-optional",
+        "try-optional-silences-compiler"
+      ]
+    },
+    {
+      "rule": "must-make-do-catch-exhaustive",
+      "verdict": "supported",
+      "claims": [
+        "catch-exhaustive-compile-error"
+      ]
+    },
+    {
+      "rule": "should-prefer-exhaustive-enum-catches",
+      "verdict": "supported",
+      "claims": [
+        "typed-catch-switch-finds-new-cases",
+        "enumerate-enum-cases-not-default",
+        "msr-generic-catch-common"
+      ]
+    },
+    {
+      "rule": "should-defer-cleanup",
+      "verdict": "supported",
+      "claims": [
+        "defer-for-cleanup"
+      ]
+    },
+    {
+      "rule": "should-throw-plain-error",
+      "verdict": "supported",
+      "claims": [
+        "untyped-throws-default"
+      ]
+    },
+    {
+      "rule": "should-limit-typed-throws",
+      "verdict": "supported",
+      "claims": [
+        "typed-throws-three-cases",
+        "typed-throws-single-error-temptation"
+      ]
+    },
+    {
+      "rule": "should-state-narrowest-access-level",
+      "verdict": "supported",
+      "claims": [
+        "access-levels-defined",
+        "strictest-access-level",
+        "package-level-for-cross-module-helpers"
+      ]
+    },
+    {
+      "rule": "must-not-expose-more-restricted-types",
+      "verdict": "supported",
+      "claims": [
+        "no-more-restricted-type-exposed"
+      ]
+    },
+    {
+      "rule": "must-mark-only-interface-members-public",
+      "verdict": "contradicted",
+      "claims": [
+        "must-mark-only-interface-members-public-prior",
+        "public-members-opt-in",
+        "public-only-for-intended-api"
+      ]
+    },
+    {
+      "rule": "should-follow-strict-concurrency-guideline",
+      "verdict": "supported",
+      "claims": [
+        "swift6-prevents-data-races"
+      ]
+    },
+    {
+      "rule": "should-use-appkit-and-uikit",
+      "verdict": "contradicted",
+      "claims": [
+        "should-use-appkit-and-uikit-prior",
+        "apple-recommends-swiftui"
+      ]
+    },
+    {
+      "rule": "should-pass-repository-lint-and-tests",
+      "verdict": "supported",
+      "claims": [
+        "swift-project-tests-must-pass",
+        "swiftlint-config-per-repository"
+      ]
+    },
+    {
+      "rule": "should-declare-conformance-in-own-extension",
+      "verdict": "split",
+      "question": "Should a type's own conformance to a protocol be declared in an extension of its own, or on the type's declaration with MARK comments?",
+      "sides": [
+        [
+          "conformance-extension-preferred",
+          "conformance-extension-cleaner-unless-overridden"
+        ],
+        [
+          "conformance-extension-obscures",
+          "swiftlint-no-grouping-extension"
+        ]
+      ],
+      "claims": [
+        "conformance-extension-preferred",
+        "conformance-extension-cleaner-unless-overridden",
+        "conformance-extension-obscures",
+        "swiftlint-no-grouping-extension"
+      ]
+    },
+    {
+      "rule": "must-keep-in-declaration-what-extensions-cannot-hold",
+      "verdict": "new",
+      "claims": [
+        "extension-cannot-hold-storage-or-designated-init",
+        "required-init-in-class-definition",
+        "objc-members-not-in-generic-extension"
+      ]
+    },
+    {
+      "rule": "must-keep-synthesized-and-sendable-conformance-in-type-file",
+      "verdict": "new",
+      "claims": [
+        "synthesis-same-file",
+        "sendable-same-file"
+      ]
+    },
+    {
+      "rule": "must-keep-private-access-in-type-file",
+      "verdict": "new",
+      "claims": [
+        "private-reaches-same-file-extensions"
+      ]
+    },
+    {
+      "rule": "must-declare-overridable-members-in-class",
+      "verdict": "new",
+      "claims": [
+        "extension-member-not-overridable"
+      ]
+    },
+    {
+      "rule": "must-use-extension-for-conditional-conformance",
+      "verdict": "new",
+      "claims": [
+        "conditional-conformance-needs-extension"
+      ]
+    },
+    {
+      "rule": "should-not-declare-retroactive-conformances",
+      "verdict": "new",
+      "claims": [
+        "retroactive-conformance-harm"
+      ]
+    },
+    {
+      "rule": "should-keep-one-main-type-per-file",
+      "verdict": "new",
+      "claims": [
+        "one-top-level-type-per-file",
+        "separate-files-common-not-required",
+        "one-declaration-per-file-opt-in",
+        "rigid-one-type-per-file-criticized"
+      ]
+    },
+    {
+      "rule": "may-keep-small-related-types-beside-main-type",
+      "verdict": "new",
+      "claims": [
+        "small-related-types-may-share",
+        "one-declaration-per-file-opt-in"
+      ]
+    },
+    {
+      "rule": "should-name-file-for-main-type",
+      "verdict": "new",
+      "claims": [
+        "file-named-for-main-type"
+      ]
+    },
+    {
+      "rule": "should-omit-internal-keyword",
+      "verdict": "new",
+      "claims": [
+        "omit-internal-keyword"
+      ]
+    }
+  ]
+}

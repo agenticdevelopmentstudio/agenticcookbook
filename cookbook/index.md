@@ -2,11 +2,11 @@
 id: 00000000-0000-0000-0000-000000000001
 title: "Agentic Developer Cookbook"
 type: reference
-version: 4.3.6
+version: 4.3.7
 status: accepted
 language: en
 created: 2026-03-27
-modified: 2026-12-30
+modified: 2026-12-31
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
@@ -93,7 +93,7 @@ A library of principles, guidelines, ingredients, and recipes for building softw
 | Use Case | Guidelines | When to use |
 |----------|-----------|-------------|
 | [Planning](guidelines/planning/) | 42 | Architecture, data modeling, choosing patterns |
-| [Implementing](guidelines/implementing/) | 183 | Writing new code |
+| [Implementing](guidelines/implementing/) | 184 | Writing new code |
 | [Testing](guidelines/testing/) | 19 | Writing and structuring tests |
 | [Reviewing](guidelines/reviewing/) | 11 | Checking code quality, security, accessibility |
 | [Shipping](guidelines/shipping/) | 10 | Pre-commit, pre-PR, packaging |
@@ -180,6 +180,7 @@ A library of principles, guidelines, ingredients, and recipes for building softw
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 4.3.7 | 2026-12-31 | Mike Fullerton | Implementing guideline count 183→184, with File Naming |
 | 4.3.6 | 2026-12-30 | Mike Fullerton | Implementing guideline count 182→183, with Agent Git Sessions; the Workflows section is gone, its last file replaced by that guideline |
 | 4.3.5 | 2026-12-13 | Mike Fullerton | Reviewing guideline count 10→11, with Vibe Code Antipatterns |
 | 4.3.4 | 2026-12-07 | Mike Fullerton | Cookbook guideline count 18→17: the copy guidelines/cookbook/testing/properties-of-good-tests was folded into Testing's Properties of Good Tests |

@@ -6,7 +6,7 @@ version: 2.8.0
 status: accepted
 language: en
 created: 2026-03-27
-modified: '2026-12-30'
+modified: '2026-12-31'
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
@@ -27,7 +27,7 @@ Guidelines are organized by **use case** — the phase of work where they apply.
 | Use Case | Guidelines | When to use |
 |----------|-----------|-------------|
 | [Planning](#planning-42-guidelines) | 42 | Architecture, data modeling, choosing patterns |
-| [Implementing](#implementing-183-guidelines) | 183 | Writing new code |
+| [Implementing](#implementing-184-guidelines) | 184 | Writing new code |
 | [Testing](#testing-19-guidelines) | 19 | Writing and structuring tests |
 | [Reviewing](#reviewing-11-guidelines) | 11 | Checking code quality, security, accessibility |
 | [Shipping](#shipping-10-guidelines) | 10 | Pre-commit, pre-PR, packaging |
@@ -36,7 +36,7 @@ Guidelines are organized by **use case** — the phase of work where they apply.
 | [Storytelling](#storytelling-6-guidelines) | 6 | Telling a project's story: positioning, explanation, narrative, grounded in the record |
 | [Brainstorming](#brainstorming-4-guidelines) | 4 | Framing a problem, generating ideas and converging, without anchoring |
 
-297 guidelines.
+298 guidelines.
 
 ---
 
@@ -103,7 +103,7 @@ Guidelines are organized by **use case** — the phase of work where they apply.
 
 ---
 
-### Implementing (183 guidelines)
+### Implementing (184 guidelines)
 
 
 **accessibility**
@@ -193,6 +193,7 @@ Guidelines are organized by **use case** — the phase of work where they apply.
 - [RTL layout support](implementing/internationalization/rtl-support/)
 
 **language**
+- [File naming](implementing/language/file-naming/)
 - [Objective-C](implementing/language/objective-c/)
 - [PowerShell](implementing/language/powershell/)
 - [Python](implementing/language/python/)
