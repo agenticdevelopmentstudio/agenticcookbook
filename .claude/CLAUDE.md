@@ -18,8 +18,6 @@ guide/
   introduction/          # getting started, conventions, glossary
   appendix/              # research materials
 references/              # external best-practices links, schemas, examples
-tbd/
-  compliance/            # obsolete checks, kept until no other cookbook cites them
 docs/                    # project status, designs, plans, session records
 README.md                # human-facing documentation
 .claude/
@@ -35,7 +33,7 @@ The tools that check, index and compile the cookbook are adtoolkit's, in its `to
 - **`cookbook-project`** works on one cookbook project, the repo holding a `cookbook/cookbook.json` (this repo is one). `cookbook-project check` validates it (`--fix` applies the mechanical repairs), `cookbook-project lint` lints it, `cookbook-project reindex` fills frontmatter and regenerates the indexes, `cookbook-project docs` and `cookbook-project skills build` compile its docs and skills, and `cookbook-project <kind> <verb> <artifact>` works on one artifact (kinds: `principles`, `guidelines`, `ingredients`, `recipes`, `designs`). `cookbook-project --help` lists the rest.
 - **`cookbook`** is the store of cookbook projects on a machine: `cookbook install` clones a project into the store and installs its skills globally, `cookbook update` pulls the clones, and `cookbook list`, `status`, `path` and `uninstall` report on and remove them.
 
-The cookbook tools read some of this repo's content as they run: `cookbook/principles`, `guide/introduction/conventions.md` and `glossary.md`, the two `_template.md` files under `cookbook/ingredients/` and `cookbook/recipes/`, the guidelines `cookbook/guidelines/cookbook/recipe-quality` and `cookbook/guidelines/implementing/ui/platform-design-languages`, and `tbd/compliance/*.md`. They read it from the managed clone of this repo that `cookbook install` makes and `cookbook update` fast-forwards to `main`; adtoolkit commits no copy of it, so a change to any of those reaches the tools when it is on `main` and the clone is updated. The tools declare the range of this repo's versions they are written against and warn when the clone is outside it. This repo's version is the `version` in `cookbook/cookbook.json` (there is no `VERSION` file); versionr bumps it there.
+The cookbook tools read some of this repo's content as they run: `cookbook/principles`, `guide/introduction/conventions.md` and `glossary.md`, the two `_template.md` files under `cookbook/ingredients/` and `cookbook/recipes/`, and the guidelines `cookbook/guidelines/cookbook/recipe-quality` and `cookbook/guidelines/implementing/ui/platform-design-languages`. They read it from the managed clone of this repo that `cookbook install` makes and `cookbook update` fast-forwards to `main`; adtoolkit commits no copy of it, so a change to any of those reaches the tools when it is on `main` and the clone is updated. The tools declare the range of this repo's versions they are written against and warn when the clone is outside it. This repo's version is the `version` in `cookbook/cookbook.json` (there is no `VERSION` file); versionr bumps it there.
 
 The other direction is generated too. In `references/artifact.schema.json` the `type` enum and the entries of `meta.allOf` whose `if` tests `type` alone (the per-type `required` clauses), and in `references/index.schema.json` the `kind` enum, come from adtoolkit's type registry (`tools/development/cookbook/shared/cookbook_engine/registry.py`). Any other entry of `meta.allOf` is hand-written and the generator leaves it alone. Never edit the generated parts by hand: change the registry, run `python3 tools/development/cookbook/cookbook-upkeep/scripts/generate_schemas.py <this repo>` in an adtoolkit checkout, and commit what it writes here. The same command with `--check` writes nothing and exits 1 when a schema has drifted.
 
@@ -52,7 +50,7 @@ A **cookbook artifact** is any content item in the cookbook: a principle, guidel
 
 A **cookbook** (`cookbook.json`) assembles recipes and ingredients into a complete application, plugin, or widget. See `references/cookbook.schema.json` for the JSON Schema.
 
-Supporting content (not artifacts): reference material. The checks in `tbd/compliance/` are obsolete: a Compliance section cites a guideline's own rule (`guide/introduction/conventions.md`, *Compliance Section*).
+Supporting content (not artifacts): reference material. There is no separate list of compliance checks: a Compliance section cites a guideline's own rule (`guide/introduction/conventions.md`, *Compliance Section*).
 
 ## Sibling Projects
 

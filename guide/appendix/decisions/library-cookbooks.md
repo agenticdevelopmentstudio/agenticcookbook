@@ -19,7 +19,7 @@ tags:
 depends-on:
   - guide/appendix/decisions/ingredient-recipe-cookbook-hierarchy.md
 related:
-  - tbd/compliance/artifact-formatting/cookbook-formatting.md
+  - cookbook/guidelines/cookbook/authoring/cookbook-formatting/rules.md
   - guide/introduction/conventions.md
 references: []
 ---

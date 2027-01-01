@@ -2,7 +2,7 @@
 id: 7a3e1f2c-8b4d-4e6a-9c5f-1d2e3f4a5b6c
 title: "Conventions"
 type: reference
-version: 2.11.0
+version: 2.11.1
 status: accepted
 language: en
 created: 2026-03-27
@@ -306,8 +306,6 @@ Recipes and ingredients include a `## Compliance` section listing the guideline 
 
 **Architecture:** Recipes → guidelines → external standards. Recipes cite guideline rules; guidelines cite external standards (OWASP, WCAG, etc.).
 
-The checks in `tbd/compliance/` are obsolete. Each one's rule is now a guideline's, as `tbd/compliance/guideline-map.json` lists. They stay only until no other cookbook cites them: MUST NOT cite one in new work.
-
 ### Standards Alignment
 
 This format is aligned with:
@@ -371,7 +369,7 @@ People and agents write rdids; the tools store UUIDs.
 | In text | `[<rdid>](cookbook:<artifact-uuid>)` | `[<rdid>](cookbook:<cookbook-uuid>/<artifact-uuid>)` |
 
 The in-text label is a cached rdid for the reader; `cookbook-project <kind> rename` refreshes it. An in-text link
-names a whole artifact or check and carries no fragment.
+names a whole artifact and carries no fragment.
 
 ### Fragments — Addressing Sections Within a Document
 
@@ -544,6 +542,7 @@ A decision is `pending` while it is proposed, and `yes` once its stakeholders ag
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 2.11.1 | 2027-01-01 | Mike Fullerton | The obsolete compliance checks are deleted |
 | 2.11.0 | 2027-01-01 | Mike Fullerton | Compliance is part of the guidelines: a Compliance row cites a guideline's own rule, and the separate compliance checks are obsolete |
 | 2.10.0 | 2026-12-30 | Mike Fullerton | `activities`: a principle names the activities it is routed at |
 | 2.9.2 | 2026-12-12 | Mike Fullerton | `guidelines roles worklist` is shown with the three files it requires |

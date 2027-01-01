@@ -26,14 +26,12 @@ Structured knowledge base of principles, guidelines, ingredients, and recipes fo
 │   ├── standards/           # catalogue.json: the topics every design standard answers
 │   ├── index/               # triggers.yaml (generated)
 │   ├── cookbook.json        # the project file (format 3): id, rdid, version, dirs, skip, dependencies
-│   ├── index.json           # every artifact and check, by UUID
+│   ├── index.json           # every artifact, by UUID
 │   └── index.md
 ├── guide/
 │   ├── introduction/        # conventions.md, glossary.md, trigger-guide.md, top-10-guidelines.md, getting-started.md
 │   └── appendix/            # contributing/, decisions/, research/
 ├── references/              # best-practices/, examples/, the JSON schemas
-├── tbd/
-│   └── compliance/          # obsolete checks, kept until no other cookbook cites them
 ├── docs/                    # feedback/, grow-cookbook/, guides/, project/, research/, sessions/, superpowers/
 ├── .pre-commit-hooks.yaml   # two hooks: cookbook-project check, cookbook-project lint --no-llm
 └── README.md
@@ -47,7 +45,7 @@ Structured knowledge base of principles, guidelines, ingredients, and recipes fo
 - `cookbook-project reindex` — fills missing frontmatter and regenerates all indexes (incl. `index/triggers.yaml`). `cookbook-project` is not in this repo: it is a tool of adtoolkit (`tools/development/cookbook/cookbook-project/`, its code in `tools/development/cookbook/shared/cookbook_engine/` and the three `tools/development/cookbook/cookbook-*` tools), and adtoolkit's `./install` puts it in `~/.local/bin`.
 - `cookbook-project <kind> lint <artifact>` — checks one artifact's structure and frontmatter against its kind's formatting checks; `cookbook-project <kind> approve <artifact>` lints it and stamps `approved-by`/`approved-date`
 - `/create-artifact`, `/add-artifact`, `/repair-cookbook`, `/grow-cookbook` — the authoring skills. They are adtoolkit's, installed by its `./install`; none is in this repo
-- `tbd/compliance/artifact-formatting/` — per-type formatting specs (principle, guideline, ingredient, recipe, cookbook)
+- `cookbook/guidelines/cookbook/authoring/<type>-formatting/` (and `recipe-quality/template-conformance/` for recipes) — how an artifact of each type is written
 
 ## Claude Configuration
 `.claude/` holds three files and nothing else:

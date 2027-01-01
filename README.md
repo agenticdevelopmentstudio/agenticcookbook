@@ -134,7 +134,7 @@ The tools that check, index and compile the cookbook are not in this repo. This 
 
 The authoring skills, `/create-artifact`, `/add-artifact`, `/repair-cookbook` and `/grow-cookbook`, are adtoolkit's too and are installed with it.
 
-The cookbook tools read some of this repo's content as they run: `cookbook/principles`, `guide/introduction/conventions.md` and `glossary.md`, the two `_template.md` files under `cookbook/ingredients/` and `cookbook/recipes/`, the guidelines `cookbook/guidelines/cookbook/recipe-quality` and `cookbook/guidelines/implementing/ui/platform-design-languages`, and `tbd/compliance/*.md`. They read it from the managed clone of this repo that `cookbook install` makes and `cookbook update` fast-forwards to `main`; adtoolkit commits no copy of it, so a change to any of those reaches the tools when it is on `main` and the clone is updated. The tools declare the range of this repo's versions they are written against and warn when the clone is outside it. This repo's version is the `version` in `cookbook/cookbook.json` (there is no `VERSION` file); versionr bumps it there.
+The cookbook tools read some of this repo's content as they run: `cookbook/principles`, `guide/introduction/conventions.md` and `glossary.md`, the two `_template.md` files under `cookbook/ingredients/` and `cookbook/recipes/`, and the guidelines `cookbook/guidelines/cookbook/recipe-quality` and `cookbook/guidelines/implementing/ui/platform-design-languages`. They read it from the managed clone of this repo that `cookbook install` makes and `cookbook update` fast-forwards to `main`; adtoolkit commits no copy of it, so a change to any of those reaches the tools when it is on `main` and the clone is updated. The tools declare the range of this repo's versions they are written against and warn when the clone is outside it. This repo's version is the `version` in `cookbook/cookbook.json` (there is no `VERSION` file); versionr bumps it there.
 
 ## Sibling Projects
 
@@ -164,8 +164,6 @@ guide/
   introduction/          # getting started, conventions, glossary
   appendix/              # research materials
 references/              # external best-practices links, schemas (standard and standard-catalogue among them), examples
-tbd/
-  compliance/            # obsolete checks, kept until no other cookbook cites them
 README.md                # this file
 .claude/                 # how the repo is worked on
   CLAUDE.md              # project instructions
