@@ -6,6 +6,7 @@
 - `must-not-break-at-larger-text-sizes`: fixed sizes, clipping or overlap that appear when Dynamic Type or font scaling grows the text
 - `must-meet-wcag-aa-contrast`: a text/background pair below 4.5:1, or large text below 3:1
 - `must-follow-visual-layout-focus-order`: a focus order that jumps against the visual layout
+- `must-trap-focus-in-modals`: a modal that focus can leave while it is open
 - `must-respond-to-display-settings`: a component that ignores reduced motion, high contrast, color inversion, bold text or grayscale
 - `must-respond-to-swiftui-environment-values`: a SwiftUI view that never reads an environment value the Swift table lists, or reads it and does not take the action given
 - `must-respond-to-android-accessibility-settings`: an Android setting in the Kotlin table that the component never checks, or checks without taking the action given

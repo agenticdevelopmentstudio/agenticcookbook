@@ -1,6 +1,8 @@
 
 - `must-run-lengthy-work-in-background`: every lengthy operation runs on a background thread/task using the platform's async primitives
 - `must-not-block-main-thread`: no code path blocks the main/UI thread
+- `must-stay-quiet-when-idle`: an idle component runs no needless loop or timer and holds no needless memory
+- `must-not-delay-startup`: work not needed for the first screen runs after launch or in the background
 - `should-show-progress-while-waiting`: every UI wait on an async task shows determinate or indeterminate progress, or the code says why not
 - `should-use-swift-concurrency`: all Swift async work uses `async`/`await`, `Task` or actors, or the code says why not
 - `should-use-mainactor-for-ui-updates`: every Swift UI update runs on `@MainActor`, or the code says why not

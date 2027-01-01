@@ -16,3 +16,9 @@
 - `must-not-embed-secrets-in-server-rendered-output`: a secret, credential or internal-only value passed into a server-rendered component's output breaks it
 - `should-rate-limit-server-render-endpoints`: render or server-action endpoints with no rate limit
 - `must-pin-patched-framework-version`: a rendering framework on an unpinned version, or one missing current serialization-boundary security patches, breaks it
+- `must-detect-corrupt-data`: stored or transferred data used without a check that it is whole, or corruption passed over silently
+- `must-moderate-user-content`: user-generated content shown publicly with no moderation step
+- `must-filter-harmful-content`: a content pipeline with no filter for harmful, illegal or policy-violating material
+- `should-let-users-report-content`: user-generated content with no way to report it
+- `must-gate-content-by-age-rating`: age-restricted content with no classification or gate
+- `must-limit-abuse-of-input-surfaces`: a user-facing input surface with no rate limit or abuse control

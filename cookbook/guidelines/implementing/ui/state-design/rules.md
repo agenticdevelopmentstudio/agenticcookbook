@@ -10,3 +10,4 @@
 - **must-not-show-raw-errors**: Raw error codes or stack traces MUST NOT be shown.
 - **should-not-blame-the-user**: Don't blame the user — error text SHOULD NOT blame the user.
 - **should-design-empty-and-error-with-care**: SHOULD design empty and error states with the same care as the loaded state — they are often the user's first impression.
+- **must-restore-state-after-interruption**: A component MUST restore its state correctly after its process is interrupted or restarted.

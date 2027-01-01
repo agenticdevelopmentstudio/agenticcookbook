@@ -1,0 +1,51 @@
+{
+  "format": 2,
+  "meta": {
+    "id": "f48198bb-f5ad-49dd-9342-945af89a3ab4",
+    "title": "PR Evaluate Phase",
+    "type": "ingredient",
+    "version": "1.0.0",
+    "status": "wip",
+    "language": "en",
+    "created": "2026-10-04",
+    "modified": "2026-10-04",
+    "author": "Mike Fullerton",
+    "copyright": "2026 Mike Fullerton",
+    "license": "MIT",
+    "summary": "Phase 3 of the PR review pipeline: value and risk scoring, external research, and a structured recommendation to the human reviewer",
+    "platforms": [
+      "macos"
+    ],
+    "tags": [
+      "automation",
+      "review",
+      "evaluation",
+      "github"
+    ],
+    "depends-on": [],
+    "related": [
+      "c3f7a9e2-1b5d-4c8e-a2d6-9e4f1c3b7a5d"
+    ],
+    "references": [],
+    "approved-by": "approve-artifact v1.1.0",
+    "approved-date": "2026-10-04"
+  },
+  "names_hosts": "Specifies which Claude model runs the evaluate phase.",
+  "synced": "58c446d744ab9fb1",
+  "parts": [
+    {"part": "intro"},
+    {"part": "overview", "heading": "Overview"},
+    {"part": "behavioral-requirements", "heading": "Behavioral Requirements"},
+    {"part": "appearance", "heading": "Appearance"},
+    {"part": "states", "heading": "States"},
+    {"part": "accessibility", "heading": "Accessibility"},
+    {"part": "conformance-test-vectors", "heading": "Conformance Test Vectors"},
+    {"part": "edge-cases", "heading": "Edge Cases"},
+    {"part": "configuration", "heading": "Configuration"},
+    {"part": "logging", "heading": "Logging"},
+    {"part": "platform-notes", "heading": "Platform Notes"},
+    {"part": "design-decisions", "heading": "Design Decisions"},
+    {"part": "compliance", "heading": "Compliance"},
+    {"part": "history", "heading": "Change History"}
+  ]
+}

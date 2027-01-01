@@ -5,3 +5,4 @@
 - `should-make-dependencies-visible`: Make dependencies visible — skills that need files should read them explicitly, not rely on ambient context;
 - `must-not-hide-behavior-behind-magic-invocation`: no hidden behavior or magic invocation paths
 - `should-say-what-to-do-not-how-to-figure-it-out`: an agent instruction that leaves the agent to "figure it out" instead of saying what to do
+- `must-default-to-the-safest-option`: a risky option that is on by default, or turned on without being asked for

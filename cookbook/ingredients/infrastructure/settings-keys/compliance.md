@@ -1,8 +1,8 @@
 
 | Check | Status | Category |
 |-------|--------|----------|
-| [adc.check.best-practices.separation-of-concerns](cookbook:5ff14706-ab76-5c69-8a69-109919512b76) | partial | Best Practices |
-| [adc.check.reliability.state-recovery](cookbook:6e64e2f2-28ad-55d5-a8ed-cee075366674) | partial | Reliability |
+| should-separate-ui-logic-and-data ([adc.principle.separation-of-concerns](cookbook:1357be12-5a58-4143-a570-849c114770c5)) | partial | Best Practices |
+| must-restore-state-after-interruption ([adc.guideline.implementing.ui.state-design](cookbook:0935bc69-88a9-483e-a3c9-38447d880f45)) | partial | Reliability |
 
 > Status is `partial`: this ingredient specifies the requirements that satisfy these checks, but compliance is verified per concrete implementation, not at the ingredient level.
 

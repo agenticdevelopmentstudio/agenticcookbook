@@ -1,9 +1,9 @@
 
 | Check | Status | Category |
 |-------|--------|----------|
-| [adc.check.accessibility.screen-reader-support](cookbook:0720ed85-3747-546a-b2ed-6a909f44dd43) | partial | Accessibility |
-| [adc.check.accessibility.keyboard-navigable](cookbook:56755f54-b31f-59aa-a77d-eeb0cd87731a) | partial | Accessibility |
-| [adc.check.accessibility.reduced-motion](cookbook:412a8e85-ad91-5e53-b3ee-ae938dda2538) | partial | Accessibility |
+| must-fully-support-screen-readers ([adc.guideline.implementing.accessibility.accessibility](cookbook:3d970d6a-2d71-48f3-9f84-69c1d823d6e8)) | partial | Accessibility |
+| must-support-keyboard-and-switch-control ([adc.guideline.implementing.accessibility.accessibility](cookbook:3d970d6a-2d71-48f3-9f84-69c1d823d6e8)) | partial | Accessibility |
+| must-respect-reduced-motion ([adc.guideline.implementing.ui.animation-motion](cookbook:9f13dbec-cecb-482b-824b-f7d3e341878a)) | partial | Accessibility |
 
 > Status is `partial`: this ingredient specifies the requirements that satisfy these checks, but compliance is verified per concrete implementation, not at the ingredient level.
 

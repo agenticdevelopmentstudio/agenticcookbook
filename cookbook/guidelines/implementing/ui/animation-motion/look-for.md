@@ -7,3 +7,4 @@
 - `should-not-cover-large-distances-loop-or-flash`: motion across large distances, continuous loops, or flashing
 - `should-use-duration-defaults`: CSS transitions and JS animations use correct duration ranges per interaction type;
 - `must-respect-reduced-motion`: `prefers-reduced-motion: reduce` media query disables/simplifies all animations;
+- `must-hold-60-fps`: an animation that drops frames, or does layout or other heavy work on each frame

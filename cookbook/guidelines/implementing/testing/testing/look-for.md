@@ -3,6 +3,7 @@
 - `must-include-a-test-file-per-implementation`: an implementation file with no corresponding test file
 - `must-add-a-regression-test-per-bug-fix`: a bug fix with no regression test
 - `should-prioritize-unit-tests`: behavior covered by an integration test where a unit test would serve
+- `must-unit-test-business-logic`: business logic with no unit test, or with a test that asserts nothing about the result
 - `should-test-transitions-edge-cases-and-round-trips`: missing tests for state transitions, edge cases or serialization round-trips
 - `should-test-component-logic-as-unit-tests`: component logic tested only through a UI test
 - `should-use-playwright-for-end-to-end-tests`: TypeScript end-to-end or visual regression tests on a tool other than Playwright

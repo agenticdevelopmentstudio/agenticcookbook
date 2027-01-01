@@ -1,8 +1,8 @@
 
 | Check | Status | Category |
 |-------|--------|----------|
-| [adc.check.reliability.state-recovery](cookbook:6e64e2f2-28ad-55d5-a8ed-cee075366674) | partial | Reliability |
-| [adc.check.platform-compliance.platform-design-language](cookbook:cbd07fee-ca18-58a8-bb2f-0f8a6b83ac1c) | partial | Platform |
+| must-restore-state-after-interruption ([adc.guideline.implementing.ui.state-design](cookbook:0935bc69-88a9-483e-a3c9-38447d880f45)) | partial | Reliability |
+| [adc.guideline.implementing.ui.platform-design-languages](cookbook:3741ed5e-0b67-48f2-b227-36ae152c0f4b) | partial | Platform |
 
 > Status is `partial`: this ingredient specifies the requirements that satisfy these checks, but compliance is verified per concrete implementation, not at the ingredient level.
 

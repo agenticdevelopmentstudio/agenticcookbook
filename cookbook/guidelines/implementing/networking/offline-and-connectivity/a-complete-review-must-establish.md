@@ -10,3 +10,5 @@
 - `must-queue-mutations-and-keep-user-work`: whether mutations are queued locally and no user work is silently discarded
 - `should-test-offline-scenarios`: whether airplane mode, flaky connections and long offline periods are tested
 - `should-roll-back-failed-optimistic-updates`: optimistic UI rolled back on server error;
+- `must-define-offline-behavior`: whether every component that uses the network defines its behavior without it
+- `must-degrade-gracefully`: whether each component keeps working in reduced form when a dependency is unavailable

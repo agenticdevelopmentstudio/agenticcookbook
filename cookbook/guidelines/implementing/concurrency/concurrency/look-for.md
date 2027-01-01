@@ -1,6 +1,8 @@
 
 - `must-run-lengthy-work-in-background`: lengthy work (I/O, network, heavy computation) run inline instead of on a background thread or task
 - `must-not-block-main-thread`: a synchronous wait, sleep or blocking call on the main/UI thread
+- `must-stay-quiet-when-idle`: a polling loop, a running timer or a growing buffer in a component with nothing to do
+- `must-not-delay-startup`: work done during launch that could run later or in the background
 - `should-show-progress-while-waiting`: a UI that waits on an async task with no determinate or indeterminate progress shown
 - `should-use-swift-concurrency`: Swift async work done with GCD, callbacks or threads instead of `async`/`await`, `Task` or actors
 - `should-use-mainactor-for-ui-updates`: Swift UI updates not isolated to `@MainActor`

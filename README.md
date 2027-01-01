@@ -95,9 +95,9 @@ Each guideline has one source, under the use case it belongs to; a guideline tha
 
 *How things combine.* Compositions of configured ingredients into coherent features. Define how ingredients wire together: integration requirements, layout, shared state, and integration test vectors. Located in `cookbook/recipes/`.
 
-### Compliance (10 categories, 81 checks)
+### Compliance
 
-*What to verify.* Curated indexes of guideline-derived checks grouped by concern: Security, User Safety, Performance, Best Practices, Access Patterns, Accessibility, Privacy & Data, Platform Compliance, Reliability, Internationalization.
+A recipe or ingredient lists, in its Compliance section, the guideline rules it was judged against and the result for each. The rules are the guidelines' own.
 
 ## Cookbooks
 
@@ -165,7 +165,7 @@ guide/
   appendix/              # research materials
 references/              # external best-practices links, schemas (standard and standard-catalogue among them), examples
 tbd/
-  compliance/            # 10 compliance categories (81 checks)
+  compliance/            # obsolete checks, kept until no other cookbook cites them
 README.md                # this file
 .claude/                 # how the repo is worked on
   CLAUDE.md              # project instructions

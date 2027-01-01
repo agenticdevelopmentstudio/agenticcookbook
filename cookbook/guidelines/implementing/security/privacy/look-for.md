@@ -20,3 +20,5 @@
 - `should-respect-do-not-track`: tracking that ignores the Do Not Track header
 - `should-declare-only-required-capabilities`: `Package.appxmanifest` capabilities beyond those required, or `broadFileSystemAccess` without need
 - `should-use-dpapi-for-local-secrets`: a local secret on Windows stored without DPAPI
+- `must-request-minimum-permissions`: a permission requested that no feature uses, or a broad one where a narrow one serves
+- `must-disclose-third-party-sharing`: data sent to a third party without disclosure or consent

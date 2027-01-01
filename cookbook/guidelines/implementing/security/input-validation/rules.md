@@ -18,3 +18,9 @@
 - **must-not-embed-secrets-in-server-rendered-output**: Server-rendered output MUST NOT embed secrets, credentials, or internal-only data, since the rendered payload is sent to the client.
 - **should-rate-limit-server-render-endpoints**: Render and server-action endpoints SHOULD be rate-limited to bound the cost of crafted or repeated requests.
 - **must-pin-patched-framework-version**: The rendering framework MUST be pinned to a version that includes current security patches for its serialization boundary.
+- **must-detect-corrupt-data**: Read and write operations MUST check the integrity of their data, and corrupt data MUST be detected and reported.
+- **must-moderate-user-content**: User-generated content MUST be moderated before it is shown publicly.
+- **must-filter-harmful-content**: Content pipelines MUST filter harmful, illegal or policy-violating material.
+- **should-let-users-report-content**: Features with user-generated content SHOULD give users a way to report problem content.
+- **must-gate-content-by-age-rating**: Content MUST be classified and gated as the platform's age-rating requirements say.
+- **must-limit-abuse-of-input-surfaces**: User-facing input surfaces MUST have rate limits and other measures against abuse.

@@ -11,3 +11,7 @@
 - `should-follow-windows-strings-folder-structure`: whether `.resw` files follow `Strings/<language-tag>/Resources.resw`
 - `should-use-resource-loader-in-code-behind`: whether Windows code-behind uses `ResourceLoader`
 - `must-make-user-facing-strings-localizable`: No hardcoded user-facing string literals appear in source — every displayed string resolves through a resource file;
+- `must-format-with-locale-apis`: whether every date, number and currency goes through a locale-aware API
+- `must-use-locale-plural-rules`: whether pluralized strings use the locale's plural rules
+- `must-tolerate-text-expansion`: whether layouts hold text expanded by up to 200%
+- `must-support-full-unicode`: whether text processing handles the full Unicode character set

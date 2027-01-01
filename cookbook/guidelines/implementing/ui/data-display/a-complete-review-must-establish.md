@@ -7,3 +7,5 @@
 - `should-maintain-grid-aspect-ratios`: whether grid items keep consistent aspect ratios
 - `should-sort-or-filter-ten-plus-items`: whether collections of 10+ items provide sort and/or filter controls
 - `must-search-fifty-plus-items`: whether collections of 50+ items include search
+- `must-load-large-data-lazily`: whether large data sets and heavy resources load lazily or in pages
+- `must-optimize-images`: whether images are sized, compressed and in a platform-preferred format

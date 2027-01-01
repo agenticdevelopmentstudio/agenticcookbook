@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "meta": {
+    "id": "ca56f1aa-7089-498f-8bcc-c11a0d81be3d",
+    "title": "Package Document Type",
+    "type": "ingredient",
+    "version": "1.0.0",
+    "status": "accepted",
+    "language": "en",
+    "created": "2026-10-04",
+    "modified": "2026-10-04",
+    "author": "Mike Fullerton",
+    "copyright": "2026 Mike Fullerton",
+    "license": "MIT",
+    "summary": "Registers a directory-bundle document type with a custom UTType and wires it into DocumentGroup scenes with auto-save and session restoration",
+    "platforms": [
+      "ios",
+      "macos",
+      "swift"
+    ],
+    "tags": [
+      "infrastructure",
+      "package-document",
+      "uttype",
+      "documentgroup"
+    ],
+    "depends-on": [],
+    "related": [
+      "b2ba3ab9-743f-4c86-a75f-cc2e93fd3b07",
+      "ad558f24-29fa-430f-9ebd-0ec42f1aa9d1"
+    ],
+    "references": [],
+    "approved-by": "approve-artifact v1.1.0",
+    "approved-date": "2026-10-04"
+  },
+  "synced": "edf8bed5ee54b0bd",
+  "parts": [
+    {"part": "intro"},
+    {"part": "overview", "heading": "Overview"},
+    {"part": "behavioral-requirements", "heading": "Behavioral Requirements"},
+    {"part": "appearance", "heading": "Appearance"},
+    {"part": "states", "heading": "States"},
+    {"part": "accessibility", "heading": "Accessibility"},
+    {"part": "conformance-test-vectors", "heading": "Conformance Test Vectors"},
+    {"part": "edge-cases", "heading": "Edge Cases"},
+    {"part": "configuration", "heading": "Configuration"},
+    {"part": "logging", "heading": "Logging"},
+    {"part": "platform-notes", "heading": "Platform Notes"},
+    {"part": "design-decisions", "heading": "Design Decisions"},
+    {"part": "compliance", "heading": "Compliance"},
+    {"part": "history", "heading": "Change History"}
+  ]
+}

@@ -10,3 +10,7 @@
 - **should-use-mrt-core-resw-on-windows**: On Windows, you SHOULD use MRT Core with `.resw` resource files, with `x:Uid` in XAML.
 - **should-follow-windows-strings-folder-structure**: Windows resource files SHOULD follow the folder structure `Strings/<language-tag>/Resources.resw` (e.g., `Strings/en-US/Resources.resw`).
 - **should-use-resource-loader-in-code-behind**: Windows code-behind SHOULD access strings via `ResourceLoader` from MRT Core (`Microsoft.Windows.ApplicationModel.Resources.ResourceLoader`).
+- **must-format-with-locale-apis**: Dates, numbers and currencies MUST be formatted with locale-aware APIs.
+- **must-use-locale-plural-rules**: Pluralized strings MUST use the locale's plural rules, not a choice between one singular and one plural form.
+- **must-tolerate-text-expansion**: Layouts MUST accommodate text that expands by up to 200% in translation, without truncation or overflow.
+- **must-support-full-unicode**: Text processing MUST support the full Unicode character set, emoji included.

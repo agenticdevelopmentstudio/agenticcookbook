@@ -22,3 +22,4 @@
 - **should-carry-trace-id-on-log-lines**: Every log line **SHOULD** carry a trace/correlation ID (e.g., `trace_id` and `span_id`) propagated through the request context, so logs correlate with distributed traces.
 - **should-follow-otel-semantic-conventions**: Log and span field names **SHOULD** follow the OpenTelemetry [semantic conventions](https://opentelemetry.io/docs/specs/semconv/) rather than ad-hoc names.
 - **should-use-structured-json-in-production**: Production logs **SHOULD** be structured JSON to keep them machine-parseable for aggregation and trace correlation.
+- **should-emit-health-metrics**: Long-running components SHOULD emit health metrics suitable for monitoring.

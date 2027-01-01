@@ -10,3 +10,4 @@
 - `must-not-show-raw-errors`: a raw error code or stack trace shown to the user
 - `should-not-blame-the-user`: error text that blames the user
 - `should-design-empty-and-error-with-care`: empty or error states built with less care than the loaded state
+- `must-restore-state-after-interruption`: state lost, or restored wrongly, after the process is killed or restarted

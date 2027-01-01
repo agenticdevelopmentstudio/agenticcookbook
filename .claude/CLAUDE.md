@@ -19,7 +19,7 @@ guide/
   appendix/              # research materials
 references/              # external best-practices links, schemas, examples
 tbd/
-  compliance/            # compliance categories
+  compliance/            # obsolete checks, kept until no other cookbook cites them
 docs/                    # project status, designs, plans, session records
 README.md                # human-facing documentation
 .claude/
@@ -52,7 +52,7 @@ A **cookbook artifact** is any content item in the cookbook: a principle, guidel
 
 A **cookbook** (`cookbook.json`) assembles recipes and ingredients into a complete application, plugin, or widget. See `references/cookbook.schema.json` for the JSON Schema.
 
-Supporting content (not artifacts): compliance checks, reference material.
+Supporting content (not artifacts): reference material. The checks in `tbd/compliance/` are obsolete: a Compliance section cites a guideline's own rule (`guide/introduction/conventions.md`, *Compliance Section*).
 
 ## Sibling Projects
 

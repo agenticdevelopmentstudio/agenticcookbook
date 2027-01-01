@@ -1,9 +1,9 @@
 
 | Check | Status | Category |
 |-------|--------|----------|
-| [adc.check.performance.main-thread-freedom](cookbook:86dd71d6-1ab1-5d59-8c85-b9d469fbae0d) | partial | Performance |
-| [adc.check.reliability.graceful-degradation](cookbook:9a57e6ff-2e53-5163-8cce-6783d44f6b9f) | partial | Reliability |
-| [adc.check.reliability.data-integrity](cookbook:d773e5db-bb22-5da8-a6f1-953c35a3798d) | partial | Reliability |
+| must-not-block-main-thread ([adc.guideline.implementing.concurrency.concurrency](cookbook:6302654b-8200-4e03-862d-4734d4960d19)) | partial | Performance |
+| must-degrade-gracefully ([adc.guideline.implementing.networking.offline-and-connectivity](cookbook:67c59594-a5dc-46f2-aa61-3436921294c7)) | partial | Reliability |
+| must-detect-corrupt-data ([adc.guideline.implementing.security.input-validation](cookbook:4ca8a3d5-cdcc-4f74-a2ec-3a198608b419)) | partial | Reliability |
 
 > Status is `partial`: this recipe specifies the integration-level requirements that satisfy these checks, but compliance is verified per concrete implementation, not at the recipe level.
 

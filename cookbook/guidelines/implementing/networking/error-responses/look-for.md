@@ -6,3 +6,4 @@
 - `may-add-extension-fields`: occurrence data (such as per-field errors or a trace id) packed into `detail` or `title` instead of extension fields.
 - `may-add-extension-fields`: surface `errors[]` field for field-level validation;
 - `must-not-show-raw-status-codes`: a raw HTTP status code shown to the user.
+- `must-handle-documented-error-codes`: a documented error code that no client code path handles

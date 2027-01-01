@@ -15,3 +15,5 @@
 - `should-confirm-no-manual-release-step`: whether the change requires a manual step to become releasable
 - `should-confirm-risky-behavior-flagged`: whether risky behavior is gated behind a flag
 - `should-confirm-rollback-path`: whether a rollback or roll-forward path exists
+- `must-meet-app-store-guidelines`: whether an App Store release complies with the review guidelines
+- `must-meet-play-store-policies`: whether a Google Play release complies with its policies

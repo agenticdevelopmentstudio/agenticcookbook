@@ -9,3 +9,4 @@
 - `should-use-the-default-timeouts`: a total/request timeout bounding the full lifecycle including retries is present where applicable (~60-120s);
 - `must-not-use-infinite-timeouts`: no request uses an infinite, 0, null, or disabled timeout;
 - `should-use-202-for-long-running-operations`: long-running operations return 202 Accepted with a polling endpoint rather than extending or removing timeouts to wait out the work.
+- `must-leave-consistent-state-on-timeout`: whether every operation leaves consistent state behind when it times out

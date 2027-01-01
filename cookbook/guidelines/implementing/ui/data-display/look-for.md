@@ -8,3 +8,5 @@
 - `should-sort-or-filter-ten-plus-items`: a collection that can hold 10 or more items without sort or filter controls
 - `must-search-fifty-plus-items`: a collection that can hold 50 or more items without search
 - `should-sort-or-filter-ten-plus-items`, `must-search-fifty-plus-items`: sort/filter at 10+ items, search at 50+
+- `must-load-large-data-lazily`: a large collection or heavy resource loaded whole before anything is shown
+- `must-optimize-images`: an image much larger than its display size, uncompressed, or in a format the platform does not prefer

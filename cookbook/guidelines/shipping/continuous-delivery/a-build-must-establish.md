@@ -15,3 +15,5 @@
 - `should-confirm-no-manual-release-step`: the change becomes releasable with no manual step, or the PR says why not
 - `should-confirm-risky-behavior-flagged`: every risky behavior is behind a flag, or the PR says why not
 - `should-confirm-rollback-path`: the change has a stated rollback or roll-forward path, or the PR says why not
+- `must-meet-app-store-guidelines`: an App Store release complies with the Apple App Store Review Guidelines
+- `must-meet-play-store-policies`: a Google Play release complies with the Google Play Developer Program Policies

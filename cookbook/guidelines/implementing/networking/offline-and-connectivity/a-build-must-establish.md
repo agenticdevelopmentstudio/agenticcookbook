@@ -9,3 +9,5 @@
 - `should-show-connectivity-status`: the UI shows the current connectivity status, or the code says why not
 - `must-queue-mutations-and-keep-user-work`: every mutation goes through a local queue and no path discards user work silently
 - `should-test-offline-scenarios`: tests cover airplane mode, flaky connections and long offline periods, or the code says why not
+- `must-define-offline-behavior`: every component that uses the network defines and implements its behavior without it
+- `must-degrade-gracefully`: each component keeps its remaining function, without crashing, when a dependency is unavailable

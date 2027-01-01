@@ -15,3 +15,5 @@
 - `should-confirm-no-manual-release-step`: the change needs no manual step to become releasable
 - `should-confirm-risky-behavior-flagged`: risky behavior in the change is behind a flag, so merging does not force a release
 - `should-confirm-rollback-path`: the change has a rollback or roll-forward path
+- `must-meet-app-store-guidelines`: an App Store release with a feature the review guidelines forbid
+- `must-meet-play-store-policies`: a Google Play release with a feature the policies forbid

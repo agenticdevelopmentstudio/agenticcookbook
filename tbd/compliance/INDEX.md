@@ -22,6 +22,8 @@ references: []
 
 # Compliance
 
+> **Obsolete.** Every rule here now belongs to a guideline or principle, as `guideline-map.json` lists. These checks stay only until no other cookbook cites them; cite the guideline instead. `cite_guidelines.py` rewrites old citations.
+
 Compliance checks are curated indexes of guideline-derived requirements, grouped by concern. A recipe or guideline MAY include a Compliance section listing the checks that were evaluated and their status. The formatting checks for principles, guidelines, ingredients and cookbooks are now the named rules of the guidelines under `cookbook/guidelines/cookbook/authoring/`.
 
 ## Architecture

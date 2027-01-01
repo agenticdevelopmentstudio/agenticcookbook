@@ -7,3 +7,4 @@
 - `may-add-extension-fields`: field errors from `errors[]` shown inline;
 - `must-not-show-raw-status-codes`: no raw status codes shown to user;
 - `may-add-extension-fields`: field-level errors use `errors` array;
+- `must-handle-documented-error-codes`: whether the client handles every error code the API documents

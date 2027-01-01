@@ -9,3 +9,4 @@
 - `should-make-dependencies-visible`: No hidden global state accessed inside components;
 - `should-prefer-parameters-over-ambient-state`: no ambient context or service-locator lookups;
 - `must-not-hide-behavior-behind-magic-invocation`: no hidden behavior or magic invocation paths
+- `must-default-to-the-safest-option`: whether defaults are the safest configuration and riskier options are opt-in

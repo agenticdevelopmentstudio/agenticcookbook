@@ -1,8 +1,8 @@
 
 | Check | Status | Category |
 |-------|--------|----------|
-| [adc.check.best-practices.code-linting](cookbook:211d79ad-73a9-5890-9c79-a390f34e06d9) | partial | Best Practices |
-| [adc.check.best-practices.post-generation-verification](cookbook:55f00387-840c-508a-a01b-38b1f5091e9d) | partial | Best Practices |
+| must-be-lint-clean-before-any-pr ([adc.guideline.implementing.code-quality.linting](cookbook:775da457-30c7-47de-b179-0fae8a8b779d)) | partial | Best Practices |
+| [adc.guideline.testing.post-generation-verification](cookbook:563aebde-52bf-4011-8907-ecc473fd942c) | partial | Best Practices |
 
 > Status is `partial`: this ingredient specifies the requirements that satisfy these checks, but compliance is verified per concrete implementation, not at the ingredient level.
 

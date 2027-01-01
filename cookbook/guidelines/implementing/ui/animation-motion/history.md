@@ -1,6 +1,7 @@
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 1.2.0 | 2027-01-01 | Mike Fullerton | Takes in the rules of the retired compliance checks it owns |
 | 1.1.1 | 2026-11-19 | Mike Fullerton | Devteam's review text moved in (R7) |
 | 1.1.0 | 2026-11-19 | Mike Fullerton | Roles on parts; named rules; reviewer and build bars written from its own rules |
 | 1.0.4 | 2026-11-13 | Mike Fullerton | Repair the summary, which was cut off at a line wrap |

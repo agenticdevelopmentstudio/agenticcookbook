@@ -19,3 +19,4 @@
 - `should-use-structured-json-in-production`: whether production logs are structured JSON
 - `should-emit-telemetry-via-opentelemetry`: logs are emitted through OpenTelemetry over OTLP rather than per-platform-only pipelines;
 - `must-not-log-pii`: and no personally identifiable information appears in log output at any level, including debug and trace-correlated logs.
+- `should-emit-health-metrics`: whether long-running components emit health metrics

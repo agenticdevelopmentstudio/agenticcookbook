@@ -1,9 +1,9 @@
 
 | Check | Status | Category |
 |-------|--------|----------|
-| [adc.check.privacy-and-data.data-minimization](cookbook:991d2adb-3f9a-524d-8218-529592614159) | partial | Privacy |
-| [adc.check.security.secure-log-output](cookbook:b258657f-bb73-5491-9c70-0d14afdfa6ce) | partial | Security |
-| [adc.check.reliability.idempotent-operations](cookbook:b476dbc7-de81-5f6b-8d9e-de6d319e631b) | partial | Reliability |
+| should-collect-only-what-is-needed ([adc.guideline.implementing.security.privacy](cookbook:29057cf0-a38b-4c35-8b8b-52e12bf54784)) | partial | Privacy |
+| must-not-log-pii ([adc.guideline.implementing.security.sensitive-data](cookbook:22f1ca04-2d1d-4faf-8bf0-c6abcd60802c)) | partial | Security |
+| should-make-operations-safe-to-repeat ([adc.principle.idempotency](cookbook:39c2d053-006f-42c9-9db4-d991c1688024)) | partial | Reliability |
 
 > Status is `partial`: this ingredient specifies the requirements that satisfy these checks, but compliance is verified per concrete implementation, not at the ingredient level.
 

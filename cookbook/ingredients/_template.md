@@ -152,7 +152,7 @@ Record any decisions made during implementation that affect visual or behavioral
 
 | Check | Status | Category |
 |-------|--------|----------|
-| [adc.check.<document>.<check-name>](cookbook:<check-uuid>) | passed | Category |
+| <rule-name> ([adc.guideline.<path>](cookbook:<guideline-uuid>)) | passed | Category |
 
 ## Change History
 

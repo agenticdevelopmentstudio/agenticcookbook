@@ -1,0 +1,21 @@
+
+- `must-test-every-change`: a change with no tests
+- `must-include-a-test-file-per-implementation`: an implementation file with no corresponding test file
+- `must-add-a-regression-test-per-bug-fix`: a bug fix with no regression test
+- `should-prioritize-unit-tests`: behavior covered by an integration test where a unit test would serve
+- `should-test-transitions-edge-cases-and-round-trips`: missing tests for state transitions, edge cases or serialization round-trips
+- `should-test-component-logic-as-unit-tests`: component logic tested only through a UI test
+- `should-use-playwright-for-end-to-end-tests`: TypeScript end-to-end or visual regression tests on a tool other than Playwright
+- `should-use-screenshot-comparison-for-snapshot-tests`: a TypeScript snapshot test without screenshot comparison
+- `should-use-storybook-where-applicable`: TypeScript components with no Storybook catalog or visual tests where they apply
+- `should-use-xunit`: C# tests not on xUnit, or parameterized cases without `[Theory]`/`[InlineData]`
+- `should-use-fluentassertions`: C# assertions not written with FluentAssertions
+- `should-use-nsubstitute-for-mocking`: C# mocking with a library other than NSubstitute
+- `should-use-pytest`: Python tests not run by `pytest`
+- `must-not-touch-production-dashboard-data`: a test that touches production port 8888 or removes or modifies production dashboard data
+
+- `should-test-new-risk-bearing-paths`: Flag NEW risk-bearing code paths this diff introduces that no test in the diff (or named existing test) exercises: retry/backoff loops, network or subprocess I/O and its failure handling, new exception handlers or error-recovery branches, concurrency primitives (locks, async tasks, shared mutable state), and boundary parsing of external input.
+- `should-provoke-a-concrete-failure-mode`: Each finding names the specific untested path and the failure mode a test would have to provoke.
+- `should-test-new-risk-bearing-paths`: if the diff adds no such path — or every risky path it adds is exercised — report zero findings;
+- `should-test-new-risk-bearing-paths`: never file blanket "add more tests" advice, never flag pre-existing untested code the diff merely touches, and never re-argue the design of the path itself (that belongs to the owning lane — cross-reference it instead).
+- `should-test-component-logic-as-unit-tests`: avoid fragile UI tests — test component logic as units instead

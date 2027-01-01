@@ -15,3 +15,5 @@
 - **should-confirm-no-manual-release-step**: Before marking a PR ready, an agent SHOULD confirm the change does not require a manual step to become releasable.
 - **should-confirm-risky-behavior-flagged**: Before marking a PR ready, an agent SHOULD confirm risky behavior is gated behind a flag so merge does not force a release.
 - **should-confirm-rollback-path**: Before marking a PR ready, an agent SHOULD confirm a rollback or roll-forward path exists for the change.
+- **must-meet-app-store-guidelines**: An app released on iOS or macOS through the App Store MUST comply with the Apple App Store Review Guidelines.
+- **must-meet-play-store-policies**: An app released through Google Play MUST comply with the Google Play Developer Program Policies.

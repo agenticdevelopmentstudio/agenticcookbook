@@ -8,6 +8,7 @@
 - **must-not-break-at-larger-text-sizes**: Dynamic Type / font scaling — layouts MUST NOT break at larger text sizes
 - **must-meet-wcag-aa-contrast**: Components MUST meet WCAG AA minimum contrast (4.5:1 for text, 3:1 for large text).
 - **must-follow-visual-layout-focus-order**: Components MUST have a meaningful focus order following visual layout.
+- **must-trap-focus-in-modals**: Modal content MUST keep focus inside it while it is open.
 - **must-respond-to-display-settings**: Components MUST respond to platform accessibility and display settings including reduced motion, high contrast, color inversion, bold text, and grayscale — they respect accessibility display options.
   - See platform-specific files for the full list of settings and environment keys.
 

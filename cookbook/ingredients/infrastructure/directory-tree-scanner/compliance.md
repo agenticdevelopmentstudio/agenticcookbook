@@ -1,9 +1,9 @@
 
 | Check | Status | Category |
 |-------|--------|----------|
-| [adc.check.performance.main-thread-freedom](cookbook:86dd71d6-1ab1-5d59-8c85-b9d469fbae0d) | partial | Performance |
-| [adc.check.performance.resource-efficiency](cookbook:d5fe7b8e-1051-5581-b2c5-1adae8fdd5fc) | partial | Performance |
-| [adc.check.reliability.fault-tolerance](cookbook:bf974abf-71df-5370-9d43-fa7e563fc353) | partial | Reliability |
+| must-not-block-main-thread ([adc.guideline.implementing.concurrency.concurrency](cookbook:6302654b-8200-4e03-862d-4734d4960d19)) | partial | Performance |
+| must-stay-quiet-when-idle ([adc.guideline.implementing.concurrency.concurrency](cookbook:6302654b-8200-4e03-862d-4734d4960d19)) | partial | Performance |
+| should-fail-gracefully-in-production-loudly-in-debug ([adc.principle.fail-fast](cookbook:425271ea-92b6-4df6-9a83-94795f1be377)) | partial | Reliability |
 
 > Status is `partial`: this ingredient specifies the requirements that satisfy these checks, but compliance is verified per concrete implementation, not at the ingredient level.
 

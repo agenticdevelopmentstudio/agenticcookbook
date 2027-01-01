@@ -3,6 +3,7 @@
 - `must-include-a-test-file-per-implementation`: whether every implementation has a corresponding test file
 - `must-add-a-regression-test-per-bug-fix`: whether every bug fix has a regression test
 - `should-prioritize-unit-tests`: whether unit tests are prioritized over integration tests
+- `must-unit-test-business-logic`: whether business logic has unit tests with meaningful assertions
 - `should-test-transitions-edge-cases-and-round-trips`: whether state transitions, edge cases and serialization round-trips are tested
 - `should-test-component-logic-as-unit-tests`: whether component logic is tested as unit tests rather than UI tests
 - `should-use-playwright-for-end-to-end-tests`: whether TypeScript end-to-end and visual regression tests use Playwright

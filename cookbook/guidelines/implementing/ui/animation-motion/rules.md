@@ -7,3 +7,4 @@
   file's accessibility settings table. When reduced motion is enabled, replace animations
   with instant state changes or simple cross-fades.
 - **should-not-cover-large-distances-loop-or-flash**: Motion SHOULD NOT cover large distances, loop continuously, or flash
+- **must-hold-60-fps**: Animations MUST target 60 frames per second, with no frame taking longer than 16 ms.

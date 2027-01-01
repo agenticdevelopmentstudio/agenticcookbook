@@ -16,3 +16,9 @@
 - `must-not-embed-secrets-in-server-rendered-output`: no server-rendered output contains secrets, credentials or internal-only data
 - `should-rate-limit-server-render-endpoints`: render and server-action endpoints are rate-limited, or the code says why not
 - `must-pin-patched-framework-version`: the rendering framework is pinned to a version that includes current security patches for its serialization boundary
+- `must-detect-corrupt-data`: reads and writes check data integrity and report corrupt data
+- `must-moderate-user-content`: user-generated content passes moderation before it is public
+- `must-filter-harmful-content`: content pipelines filter harmful, illegal and policy-violating material
+- `should-let-users-report-content`: users can report problem content, or the code says why not
+- `must-gate-content-by-age-rating`: content is classified and gated as the platform's age ratings require
+- `must-limit-abuse-of-input-surfaces`: every user-facing input surface has a rate limit and abuse controls

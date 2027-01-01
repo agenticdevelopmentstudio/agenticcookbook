@@ -33,7 +33,7 @@ Structured knowledge base of principles, guidelines, ingredients, and recipes fo
 │   └── appendix/            # contributing/, decisions/, research/
 ├── references/              # best-practices/, examples/, the JSON schemas
 ├── tbd/
-│   └── compliance/          # 10 categories (security, accessibility, etc.), artifact-formatting/
+│   └── compliance/          # obsolete checks, kept until no other cookbook cites them
 ├── docs/                    # feedback/, grow-cookbook/, guides/, project/, research/, sessions/, superpowers/
 ├── .pre-commit-hooks.yaml   # two hooks: cookbook-project check, cookbook-project lint --no-llm
 └── README.md

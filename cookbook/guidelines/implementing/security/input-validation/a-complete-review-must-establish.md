@@ -17,3 +17,9 @@
 - `should-rate-limit-server-render-endpoints`: whether render and server-action endpoints are rate-limited
 - `must-pin-patched-framework-version`: whether the rendering framework is pinned to a version with current serialization-boundary security patches
 - `must-not-concatenate-input-into-queries`: database access uses parameterized queries with no user input concatenated into query strings;
+- `must-detect-corrupt-data`: whether reads and writes check integrity and report corruption
+- `must-moderate-user-content`: whether user-generated content is moderated before public display
+- `must-filter-harmful-content`: whether content pipelines filter prohibited material
+- `should-let-users-report-content`: whether users can report problem content
+- `must-gate-content-by-age-rating`: whether content is classified and gated by the platform's age ratings
+- `must-limit-abuse-of-input-surfaces`: whether user-facing input surfaces limit rate and abuse

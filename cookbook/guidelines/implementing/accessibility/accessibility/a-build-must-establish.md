@@ -6,6 +6,7 @@
 - `must-not-break-at-larger-text-sizes`: layouts hold at larger Dynamic Type and font scaling sizes
 - `must-meet-wcag-aa-contrast`: every text colour pair meets 4.5:1, and large text 3:1
 - `must-follow-visual-layout-focus-order`: focus moves in an order that follows the visual layout
+- `must-trap-focus-in-modals`: every modal keeps focus inside it while open
 - `must-respond-to-display-settings`: the component responds to reduced motion, high contrast, color inversion, bold text and grayscale
 - `must-respond-to-swiftui-environment-values`: each SwiftUI environment value in the Swift table is read and produces the action the table gives
 - `must-respond-to-android-accessibility-settings`: each Android setting in the Kotlin table produces the action the table gives

@@ -6,3 +6,4 @@
 - `should-use-202-for-long-running-operations`: for long-running operations, do not extend timeouts to accommodate them — use the 202 Accepted plus polling pattern instead.
 - `must-not-use-infinite-timeouts`: infinite timeouts must never be used, so flag any request configured with no timeout or with a 0/null/disabled timeout that lets it block forever.
 - `should-use-202-for-long-running-operations`: For long-running operations, the answer is not to stretch these timeouts — use the 202 Accepted plus polling pattern instead of extending or removing timeouts to accommodate slow work.
+- `must-leave-consistent-state-on-timeout`: a timeout that leaves a partial write, a held lock or a stale in-progress state behind

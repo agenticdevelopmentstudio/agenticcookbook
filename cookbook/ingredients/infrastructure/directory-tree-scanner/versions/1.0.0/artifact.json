@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "meta": {
+    "id": "13715ef0-3351-4477-8fa6-24541c65697a",
+    "title": "Directory Tree Scanner",
+    "type": "ingredient",
+    "version": "1.0.0",
+    "status": "accepted",
+    "language": "en",
+    "created": "2026-10-04",
+    "modified": "2026-10-04",
+    "author": "Mike Fullerton",
+    "copyright": "2026 Mike Fullerton",
+    "license": "MIT",
+    "summary": "Builds a file tree from the filesystem with parallel top-level scanning and reloads only the directories affected by a change",
+    "platforms": [
+      "ios",
+      "macos",
+      "swift",
+      "typescript"
+    ],
+    "tags": [
+      "directory-sync",
+      "infrastructure",
+      "scanner"
+    ],
+    "depends-on": [],
+    "related": [
+      "63659e2c-215a-44ed-b330-2bca8d88bd9a",
+      "01dc6100-4aa9-4b7b-9385-e056260b57b3"
+    ],
+    "references": [],
+    "approved-by": "approve-artifact v1.1.0",
+    "approved-date": "2026-10-04"
+  },
+  "synced": "c69efb207be92c59",
+  "parts": [
+    {"part": "intro"},
+    {"part": "overview", "heading": "Overview"},
+    {"part": "behavioral-requirements", "heading": "Behavioral Requirements"},
+    {"part": "appearance", "heading": "Appearance"},
+    {"part": "states", "heading": "States"},
+    {"part": "accessibility", "heading": "Accessibility"},
+    {"part": "conformance-test-vectors", "heading": "Conformance Test Vectors"},
+    {"part": "edge-cases", "heading": "Edge Cases"},
+    {"part": "configuration", "heading": "Configuration"},
+    {"part": "logging", "heading": "Logging"},
+    {"part": "platform-notes", "heading": "Platform Notes"},
+    {"part": "design-decisions", "heading": "Design Decisions"},
+    {"part": "compliance", "heading": "Compliance"},
+    {"part": "history", "heading": "Change History"}
+  ]
+}

@@ -20,3 +20,5 @@
 - **should-respect-do-not-track**: On the web, you **SHOULD** respect the Do Not Track header.
 - **should-declare-only-required-capabilities**: On Windows, you **SHOULD** declare only required capabilities in `Package.appxmanifest` — avoid `broadFileSystemAccess` unless essential.
 - **should-use-dpapi-for-local-secrets**: On Windows, you **SHOULD** use DPAPI for local secret storage (see secure-storage.md).
+- **must-request-minimum-permissions**: Features MUST request only the platform permissions they need.
+- **must-disclose-third-party-sharing**: Sharing data with third parties MUST be disclosed and MUST have the user's consent.

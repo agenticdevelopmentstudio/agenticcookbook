@@ -11,3 +11,5 @@
 - **should-show-connectivity-status**: The app SHOULD show clear connectivity status to the user.
 - **must-queue-mutations-and-keep-user-work**: Mutations MUST be queued locally; user work MUST NOT be silently discarded
 - **should-test-offline-scenarios**: Offline scenarios SHOULD be tested — airplane mode, flaky connections, long offline periods
+- **must-define-offline-behavior**: A component that uses the network MUST define what it does when the network is unavailable.
+- **must-degrade-gracefully**: When a service it depends on is unavailable, a component MUST degrade to reduced function and MUST NOT crash.

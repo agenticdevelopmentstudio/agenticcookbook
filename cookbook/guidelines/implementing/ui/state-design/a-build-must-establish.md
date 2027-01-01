@@ -10,3 +10,4 @@
 - `must-not-show-raw-errors`: no raw error code or stack trace reaches the user
 - `should-not-blame-the-user`: no error text blames the user, or the code says why
 - `should-design-empty-and-error-with-care`: empty and error states are built to the loaded state's standard, or the code says why not
+- `must-restore-state-after-interruption`: state is saved and restored correctly across an interruption or restart

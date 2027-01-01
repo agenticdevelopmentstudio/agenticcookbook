@@ -20,3 +20,5 @@
 - `should-respect-do-not-track`: tracking honors Do Not Track, or the code says why not
 - `should-declare-only-required-capabilities`: `Package.appxmanifest` declares only required capabilities, or the build says why `broadFileSystemAccess` is essential
 - `should-use-dpapi-for-local-secrets`: Windows local secrets use DPAPI, or the code says why not
+- `must-request-minimum-permissions`: every requested permission is needed, and is the narrowest that serves
+- `must-disclose-third-party-sharing`: every transfer of user data to a third party is disclosed and has consent

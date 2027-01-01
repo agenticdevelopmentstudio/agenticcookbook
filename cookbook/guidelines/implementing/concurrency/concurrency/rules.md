@@ -1,6 +1,8 @@
 
 - **must-run-lengthy-work-in-background**: All lengthy work MUST run on background threads/tasks using platform async primitives.
 - **must-not-block-main-thread**: Never block the main thread: the main/UI thread MUST NOT be blocked.
+- **must-stay-quiet-when-idle**: A component MUST keep its CPU use and memory allocation to a minimum while it is idle.
+- **must-not-delay-startup**: A component MUST NOT add measurable delay to app startup.
 - **should-show-progress-while-waiting**: Progress SHOULD be shown (determinate or indeterminate) when the UI is waiting on an async task.
 - **should-use-swift-concurrency**: In Swift, SHOULD use Swift Concurrency (`async`/`await`, `Task`, actors) for all async work.
 - **should-use-mainactor-for-ui-updates**: In Swift, SHOULD use `@MainActor` for UI updates.

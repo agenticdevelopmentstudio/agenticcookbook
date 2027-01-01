@@ -1,6 +1,8 @@
 
 - `must-run-lengthy-work-in-background`: whether all lengthy work runs on background threads/tasks using platform async primitives
 - `must-not-block-main-thread`: whether anything blocks the main/UI thread
+- `must-stay-quiet-when-idle`: whether the component uses CPU or allocates memory while idle
+- `must-not-delay-startup`: whether the component adds measurable delay to startup
 - `should-show-progress-while-waiting`: whether progress is shown wherever the UI waits on an async task
 - `should-use-swift-concurrency`: whether Swift async work uses Swift Concurrency
 - `should-use-mainactor-for-ui-updates`: whether Swift UI updates use `@MainActor`

@@ -10,3 +10,7 @@
 - `should-use-mrt-core-resw-on-windows`: Windows XAML text binds via `x:Uid` to `.resw` resources, or the code says why not
 - `should-follow-windows-strings-folder-structure`: `.resw` files sit at `Strings/<language-tag>/Resources.resw`, or the code says why not
 - `should-use-resource-loader-in-code-behind`: Windows code-behind loads strings with `ResourceLoader`, or the code says why not
+- `must-format-with-locale-apis`: every date, number and currency is formatted by a locale-aware API
+- `must-use-locale-plural-rules`: every pluralized string uses the platform's plural rules for the locale
+- `must-tolerate-text-expansion`: layouts show text expanded by up to 200% without truncation or overflow
+- `must-support-full-unicode`: text processing handles the full Unicode character set, emoji included

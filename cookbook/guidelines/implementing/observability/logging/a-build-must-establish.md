@@ -17,3 +17,4 @@
 - `should-carry-trace-id-on-log-lines`: every log line carries a trace/correlation ID from the request context, or the code says why not
 - `should-follow-otel-semantic-conventions`: log and span field names follow the OpenTelemetry semantic conventions, or the code says why not
 - `should-use-structured-json-in-production`: production logs are structured JSON, or the code says why not
+- `should-emit-health-metrics`: long-running components emit health metrics, or the code says why not

@@ -7,3 +7,5 @@
 - **should-maintain-grid-aspect-ratios**: Grids SHOULD maintain consistent aspect ratios.
 - **should-sort-or-filter-ten-plus-items**: Collections of **10+ items** SHOULD provide sort and/or filter controls.
 - **must-search-fifty-plus-items**: Collections of **50+ items** MUST include search.
+- **must-load-large-data-lazily**: Large data sets and heavy resources MUST be loaded lazily or in pages.
+- **must-optimize-images**: Images MUST be sized for where they are shown, compressed, and in a format the platform prefers.

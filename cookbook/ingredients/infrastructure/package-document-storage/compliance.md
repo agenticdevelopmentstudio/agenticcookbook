@@ -1,9 +1,9 @@
 
 | Check | Status | Category |
 |-------|--------|----------|
-| [adc.check.reliability.data-integrity](cookbook:d773e5db-bb22-5da8-a6f1-953c35a3798d) | partial | Reliability |
-| [adc.check.reliability.state-recovery](cookbook:6e64e2f2-28ad-55d5-a8ed-cee075366674) | partial | Reliability |
-| [adc.check.privacy-and-data.secure-data-storage](cookbook:9d865cfa-ff98-5b90-b5da-58a611d3535b) | partial | Privacy |
+| must-detect-corrupt-data ([adc.guideline.implementing.security.input-validation](cookbook:4ca8a3d5-cdcc-4f74-a2ec-3a198608b419)) | partial | Reliability |
+| must-restore-state-after-interruption ([adc.guideline.implementing.ui.state-design](cookbook:0935bc69-88a9-483e-a3c9-38447d880f45)) | partial | Reliability |
+| must-use-platform-secure-storage ([adc.guideline.implementing.security.secure-storage](cookbook:926dff1a-dc12-46a4-b8c1-bdedbc142afd)) | partial | Privacy |
 
 > Status is `partial`: this ingredient specifies the requirements that satisfy these checks, but compliance is verified per concrete implementation, not at the ingredient level.
 

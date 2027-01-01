@@ -2,11 +2,11 @@
 id: 7a3e1f2c-8b4d-4e6a-9c5f-1d2e3f4a5b6c
 title: "Conventions"
 type: reference
-version: 2.10.0
+version: 2.11.0
 status: accepted
 language: en
 created: 2026-03-27
-modified: 2026-12-30
+modified: 2027-01-01
 author: Mike Fullerton
 copyright: 2026 Mike Fullerton
 license: MIT
@@ -285,7 +285,7 @@ version comes first. Once a version is on main, it is immutable.
 
 ### Compliance Section
 
-Recipes and ingredients include a `## Compliance` section listing the compliance checks that were evaluated and their results. A guideline MAY include one; it is recommended when compliance checks reference the guideline. Compliance checks are defined in `tbd/compliance/` — see `tbd/compliance/INDEX.md` for the full list. Each named check (`### <check-name>` in a category file) has its own UUID and rdid in `cookbook/index.json` (`adc.check.<category>.<check-name>`), so it is linked like an artifact.
+Recipes and ingredients include a `## Compliance` section listing the guideline rules they were judged against, and the result for each. A guideline MAY include one. The rules are the guidelines' and principles' own named rules: there is no separate list of checks.
 
 **Format:**
 
@@ -294,17 +294,19 @@ Recipes and ingredients include a `## Compliance` section listing the compliance
 
 | Check | Status | Category |
 |-------|--------|----------|
-| [adc.check.security.secure-log-output](cookbook:b258657f-bb73-5491-9c70-0d14afdfa6ce) | passed | Security |
-| [adc.check.accessibility.keyboard-navigable](cookbook:56755f54-b31f-59aa-a77d-eeb0cd87731a) | passed | Accessibility |
+| must-not-log-pii ([adc.guideline.implementing.security.sensitive-data](cookbook:22f1ca04-2d1d-4faf-8bf0-c6abcd60802c)) | passed | Security |
+| must-support-keyboard-and-switch-control ([adc.guideline.implementing.accessibility.accessibility](cookbook:3d970d6a-2d71-48f3-9f84-69c1d823d6e8)) | passed | Accessibility |
 ```
 
 **Rules:**
-- Only list checks that are applicable — omit entire categories that don't apply
+- Only list rules that are applicable, and omit entire categories that don't apply
 - Status values: `passed`, `failed`, `partial`
-- Each check is an in-text link to its index entry: `[<check rdid>](cookbook:<check uuid>)`
+- Each row names the rule, then links the guideline or principle that holds it: `<rule-name> ([<rdid>](cookbook:<uuid>))`. A row judged against a whole guideline is the link alone
 - The Compliance section appears after Design Decisions and before Change History
 
-**Architecture:** Recipes → compliance checks → guidelines → external standards. Each layer is one level of indirection. Compliance checks reference guidelines; guidelines reference external standards (OWASP, WCAG, etc.).
+**Architecture:** Recipes → guidelines → external standards. Recipes cite guideline rules; guidelines cite external standards (OWASP, WCAG, etc.).
+
+The checks in `tbd/compliance/` are obsolete. Each one's rule is now a guideline's, as `tbd/compliance/guideline-map.json` lists. They stay only until no other cookbook cites them: MUST NOT cite one in new work.
 
 ### Standards Alignment
 
@@ -331,7 +333,6 @@ form `<cookbook-rdid>.<type>.<path, dotted>`:
 | `cookbook/guidelines/planning/testing/test-pyramid/` | `adc.guideline.testing.test-pyramid` |
 | `cookbook/ingredients/ui/components/empty-state/` | `adc.ingredient.ui.components.empty-state` |
 | `cookbook/recipes/ui/windows/settings-window/` | `adc.recipe.ui.windows.settings-window` |
-| `tbd/compliance/security.md`, `### secure-log-output` | `adc.check.security.secure-log-output` |
 
 This cookbook's rdid is `adc`. `cookbook-project <kind> rename <uuid|rdid> <new-rdid>` renames an rdid: it rewrites
 one index entry and refreshes the labels that show it; no link changes. `cookbook-project <kind> show <uuid|rdid>`
@@ -543,6 +544,7 @@ A decision is `pending` while it is proposed, and `yes` once its stakeholders ag
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 2.11.0 | 2027-01-01 | Mike Fullerton | Compliance is part of the guidelines: a Compliance row cites a guideline's own rule, and the separate compliance checks are obsolete |
 | 2.10.0 | 2026-12-30 | Mike Fullerton | `activities`: a principle names the activities it is routed at |
 | 2.9.2 | 2026-12-12 | Mike Fullerton | `guidelines roles worklist` is shown with the three files it requires |
 | 2.9.1 | 2026-12-12 | Mike Fullerton | The commands are `cookbook-project`'s: every command named here is one of its commands, `approved-by` is stamped by `cookbook-project <kind> approve`, and a project's code dirs are the `dirs` of `cookbook/cookbook.json` |

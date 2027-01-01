@@ -10,3 +10,7 @@
 - `should-use-mrt-core-resw-on-windows`: Windows XAML text set inline instead of through `x:Uid` and `.resw`
 - `should-follow-windows-strings-folder-structure`: `.resw` files outside `Strings/<language-tag>/Resources.resw`
 - `should-use-resource-loader-in-code-behind`: Windows code-behind strings not loaded through `ResourceLoader`
+- `must-format-with-locale-apis`: a date, number or currency formatted by hand or with a fixed pattern
+- `must-use-locale-plural-rules`: a string that picks between two forms by testing whether the count is 1
+- `must-tolerate-text-expansion`: a fixed-size container that truncates or overflows when its text grows
+- `must-support-full-unicode`: code that assumes one byte, or one code unit, per character

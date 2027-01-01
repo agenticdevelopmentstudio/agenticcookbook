@@ -10,3 +10,5 @@
 - `must-queue-mutations-and-keep-user-work`: a mutation sent only directly to the network, or a path that drops user work without telling the user.
 - `should-test-offline-scenarios`: offline handling with no tests for airplane mode, flaky connections or long offline periods.
 - `should-detect-conflicts-with-versions`: conflict detection via ETags/version numbers with 409 response;
+- `must-define-offline-behavior`: a component that uses the network and says nothing of what happens without it
+- `must-degrade-gracefully`: a crash, or a whole feature lost, because one dependency is unavailable

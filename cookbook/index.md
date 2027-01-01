@@ -131,23 +131,6 @@ A library of principles, guidelines, ingredients, and recipes for building softw
 | [Developer Tools](recipes/developer-tools/) | Claude Code pipelines — claude-rule-optimization-pipeline; MCP — mcp-server |
 | [Infrastructure](recipes/infrastructure/) | Non-visual patterns — directory-sync, package-document |
 
-## Compliance
-
-*What to verify.* Curated indexes of guideline-derived checks, grouped by concern.
-
-| Category | Checks | Scope |
-|----------|--------|-------|
-| [Security](../tbd/compliance/security.md) | 12 | Auth, storage, input, transport, logging, dependencies |
-| [User Safety](../tbd/compliance/user-safety.md) | 6 | Content moderation, age-gating, abuse prevention |
-| [Performance](../tbd/compliance/performance.md) | 8 | Render time, animation, resources, caching |
-| [Best Practices](../tbd/compliance/best-practices.md) | 8 | Testing, linting, error handling, code quality |
-| [Access Patterns](../tbd/compliance/access-patterns.md) | 8 | Client-server, offline, retry, pagination |
-| [Accessibility](../tbd/compliance/accessibility.md) | 8 | Screen readers, keyboard, contrast, motion |
-| [Privacy & Data](../tbd/compliance/privacy-and-data.md) | 8 | Collection, storage, retention, consent |
-| [Platform Compliance](../tbd/compliance/platform-compliance.md) | 8 | App Store, Google Play, design language |
-| [Reliability](../tbd/compliance/reliability.md) | 8 | Error recovery, degradation, state, idempotency |
-| [Internationalization](../tbd/compliance/internationalization.md) | 7 | Strings, RTL, locale formatting, Unicode |
-
 ## Reference
 
 *Where to find more.* External best-practices links organized by platform.

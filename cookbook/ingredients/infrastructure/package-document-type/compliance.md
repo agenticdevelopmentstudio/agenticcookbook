@@ -1,8 +1,8 @@
 
 | Check | Status | Category |
 |-------|--------|----------|
-| [adc.check.reliability.state-recovery](cookbook:6e64e2f2-28ad-55d5-a8ed-cee075366674) | partial | Reliability |
-| [adc.check.reliability.error-recovery](cookbook:694a971d-282d-501b-8861-c4ece3b01edd) | partial | Reliability |
+| must-restore-state-after-interruption ([adc.guideline.implementing.ui.state-design](cookbook:0935bc69-88a9-483e-a3c9-38447d880f45)) | partial | Reliability |
+| should-retry-transient-failures ([adc.guideline.implementing.networking.retry-and-resilience](cookbook:cef41f52-bfc6-4ff0-bb67-eb52521c7391)) | partial | Reliability |
 
 > Status is `partial`: this ingredient specifies the requirements that satisfy these checks, but compliance is verified per concrete implementation, not at the ingredient level.
 
