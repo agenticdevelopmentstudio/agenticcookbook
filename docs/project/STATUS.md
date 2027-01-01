@@ -1,6 +1,6 @@
 # Status — compiled artifacts and routed skills
 
-*Updated:* 2026-12-04 (design standards: the catalogue and schemas, `936434d9..aeb02c2f`); 2026-12-03 (cookr moved to adtoolkit); before that 2026-11-20 (PR #87). *Derives from:* `226f310` (PR #64, agenticcookbook),
+*Updated:* 2027-01-01 (compliance is part of the guidelines); 2026-12-04 (design standards: the catalogue and schemas, `936434d9..aeb02c2f`); 2026-12-03 (cookr moved to adtoolkit); before that 2026-11-20 (PR #87). *Derives from:* `226f310` (PR #64, agenticcookbook),
 `2ac4109` (PR #2, skill-router), PR #66 (`revise-corpus-conformance`),
 PR #72 (`dd2e4670`, `44c510bf`), PR #74 (`689ab01`, `e75c550`), PR #78
 (`48d460aa`, `40c02a7f`, `63522f3f`), `52df843b` (cookr 0.13.1), and
@@ -17,6 +17,11 @@ under `~/.cookr`. On 2026-12-12 adtoolkit renamed the cookr CLI to
 `cookbook-project`, and the `cookr` commands below are its old names. The
 settings and the data (compiled sets, install receipt) now live in
 `~/.adtoolkit/cookbook/` (`config.json` and `data/`).
+
+**2027-01-01: compliance is part of the guidelines.** The separate compliance checks are deleted (PRs #118 and
+#119). Their rules are named rules of the guidelines and principles, and a recipe's Compliance row cites one:
+`guide/introduction/conventions.md`, *Compliance Section*. Every cookbook that cited the checks was converted
+first. The record is [the session's](../sessions/2027-01-01-compliance-into-guidelines.md).
 
 **2026-12-03/04: design standards.** A design standard is a project's
 settled answers, topic by topic, to how its product is built, as a new
